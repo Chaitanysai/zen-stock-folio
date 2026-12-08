@@ -31,29 +31,19 @@ describe("StatGrid", () => {
     expect(within(today).getByText("Today · Live")).toBeInTheDocument();
   });
 
-  it("rolls today's P&L from zero to the first resolved figure", async () => {
+  it("shows today's P&L directly without a rolling zero placeholder", () => {
     const { container } = renderGrid([stock({ cmp: 110, quantity: 10 })], { "NSE:AAA": { change: 2 } });
-    const figure = container.querySelector(".zf-stat-hl .zf-count");
-
-    expect(figure).toHaveTextContent("₹0");
-    await waitFor(() => expect(figure).toHaveTextContent("+₹20"));
+    expect(container.querySelector(".zf-stat-hl .zf-stat-val")).toHaveTextContent("+₹20");
   });
 
-  it("rolls a losing day down from zero to a signed loss", async () => {
+  it("shows a signed loss directly without a rolling zero placeholder", () => {
     const { container } = renderGrid([stock({ cmp: 100, quantity: 10 })], { "NSE:AAA": { change: -3 } });
-    const figure = container.querySelector(".zf-stat-hl .zf-count");
-
-    expect(figure).toHaveTextContent("₹0");
-    await waitFor(() => expect(figure).toHaveTextContent("−₹30"));
+    expect(container.querySelector(".zf-stat-hl .zf-stat-val")).toHaveTextContent("−₹30");
   });
 
-  it("keeps a flat day at a plain zero", async () => {
+  it("keeps a flat day at a plain zero", () => {
     const { container } = renderGrid([stock({ cmp: 110, quantity: 10 })], { "NSE:AAA": { change: 0 } });
-    const figure = container.querySelector(".zf-stat-hl .zf-count");
-
-    expect(figure).toHaveTextContent("₹0");
-    await new Promise((resolve) => setTimeout(resolve, 80));
-    expect(figure).toHaveTextContent("₹0");
+    expect(container.querySelector(".zf-stat-hl .zf-stat-val")).toHaveTextContent("₹0");
   });
 
   it("rests at zero while quotes are pending instead of showing a blank value", async () => {

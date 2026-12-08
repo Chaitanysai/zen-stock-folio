@@ -4,7 +4,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
-import { MoreHorizontal, Pencil, Plus, Trash2 } from "lucide-react";
+import { CircleCheck, Eye, MoreHorizontal, Pencil, Plus, Target, Trash2, TriangleAlert } from "lucide-react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -152,7 +152,8 @@ const WatchlistTable = ({ watchlist, onAdd, onEdit, onDelete }: WatchlistTablePr
             </Button>
           </div>
         ) : (
-        <div className="overflow-x-auto">
+        <>
+        <div className="overflow-x-auto zf-watch-desktop-table">
           <Table className="min-w-[1180px] [font-variant-numeric:tabular-nums]">
             <TableHeader>
               <TableRow className="hover:bg-transparent border-border">
@@ -215,7 +216,8 @@ const WatchlistTable = ({ watchlist, onAdd, onEdit, onDelete }: WatchlistTablePr
                         status.level === "sl" ? "text-loss" :
                         "text-muted-foreground"
                       }`}>
-                        {status.emoji} {status.label}
+                        {status.level === "entry" ? <CircleCheck className="mr-1 inline h-3.5 w-3.5" aria-hidden="true" /> : status.level === "target" ? <Target className="mr-1 inline h-3.5 w-3.5" aria-hidden="true" /> : status.level === "sl" ? <TriangleAlert className="mr-1 inline h-3.5 w-3.5" aria-hidden="true" /> : <Eye className="mr-1 inline h-3.5 w-3.5" aria-hidden="true" />}
+                        {status.label}
                       </span>
                     </TableCell>
                   </TableRow>
@@ -224,6 +226,32 @@ const WatchlistTable = ({ watchlist, onAdd, onEdit, onDelete }: WatchlistTablePr
             </TableBody>
           </Table>
         </div>
+        <div className="zf-watch-mobile-list" role="group" aria-label="Watchlist cards">
+          {watchlist.map((stock) => {
+            const status = getWatchlistStatus(stock);
+            return (
+              <article className="zf-watch-mobile-card" key={"mobile-" + stock.stockName}>
+                <div className="zf-watch-mobile-head">
+                  <div className="min-w-0"><strong title={stock.stockName}>{stock.stockName}</strong><span>Current price · ₹{stock.cmp}</span></div>
+                  <span className="zf-watch-mobile-status" data-tone={status.level}>{status.label}</span>
+                </div>
+                <dl>
+                  <div><dt>Entry zone</dt><dd>₹{stock.entryZoneLow}–₹{stock.entryZoneHigh}</dd></div>
+                  <div><dt>Stop loss</dt><dd className="text-loss">₹{stock.stopLoss}</dd></div>
+                  <div><dt>Target 1</dt><dd>₹{stock.target1}</dd></div>
+                  <div><dt>Target 2</dt><dd>₹{stock.target2}</dd></div>
+                  <div><dt>Target 3</dt><dd>₹{stock.target3}</dd></div>
+                  <div><dt>RSI</dt><dd>{stock.rsi.toFixed(1)}</dd></div>
+                </dl>
+                <div className="zf-watch-mobile-actions">
+                  <Button variant="outline" size="sm" aria-label={"Edit " + stock.stockName + " watchlist entry"} onClick={() => openEdit(stock)}><Pencil aria-hidden="true" />Edit</Button>
+                  <Button variant="outline" size="sm" className="text-loss" aria-label={"Delete " + stock.stockName + " watchlist entry"} onClick={() => setDeleteTarget(stock.stockName)}><Trash2 aria-hidden="true" />Delete</Button>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+        </>
         )}
       </div>
 

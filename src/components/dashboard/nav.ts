@@ -51,9 +51,6 @@ export const NAV_GROUPS: { label: string; items: NavItem[] }[] = [
 
 export const NAV_ITEMS: NavItem[] = NAV_GROUPS.flatMap((g) => g.items);
 
-/** Destinations in the centre pill navigation. */
-export const PRIMARY_NAV: ActiveTab[] = ["overview", "holdings", "trades", "watchlist", "analytics"];
-
 export const PAGE_TITLES: Record<ActiveTab, string> = {
   overview: "Overview", holdings: "Portfolio holdings", trades: "Trades & F&O",
   watchlist: "Watchlist", ai: "AI insights", charts: "Charts", analytics: "Trade analytics",

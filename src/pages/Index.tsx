@@ -35,9 +35,6 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { useToast }          from "@/hooks/use-toast";
 import { useLivePrices }     from "@/hooks/useLivePrices";
-import { HomeAtmosphere }    from "@/components/dashboard/HomeAtmosphere";
-import { FestivalCanvas, type FestivalZoneSpec } from "@/components/events/FestivalCanvas";
-import { FestivalGreeting }  from "@/components/events/FestivalGreeting";
 import { useMarketStatus }   from "@/hooks/useMarketStatus";
 import { useFxRate }         from "@/hooks/useFxRate";
 import {
@@ -61,13 +58,12 @@ import { bestPerformer, describeAiTeaser } from "@/lib/dashboard/presentation";
 import { dataModeLabel } from "@/lib/market-data/freshness.ts";
 import { computeMetrics, dailyMovers, toHoldingRow } from "@/lib/dashboard/overview";
 import { buildPositions, unrealisedByHolding } from "@/lib/portfolio/positions";
-import { greeting, signedPct, stagger, toneOf, type Tone } from "@/lib/dashboard/format";
+import { greeting, signedPct, stagger } from "@/lib/dashboard/format";
 import { MobileMenu, Rail, TopBar } from "@/components/dashboard/Shell";
 import Brokers from "@/components/dashboard/Brokers";
 import { readBrokerCallback } from "@/lib/brokers/client";
 import { useThemeReveal } from "@/hooks/useThemeReveal";
 import { BalanceCard, StatGrid, UnrealisedCard } from "@/components/dashboard/Summary";
-import { DayGlow } from "@/components/dashboard/DayGlow";
 import { HoldingsCard } from "@/components/dashboard/Holdings";
 import { HoldingCharts } from "@/components/dashboard/HoldingCharts";
 import { FnoCard, InsightCard, PriceChartCard, SectorCard, WatchlistCard } from "@/components/dashboard/Sections";
@@ -77,19 +73,6 @@ import { sectionFromSlug, sectionPath } from "@/lib/navigation/routes";
 // Timing mirrors --dur-section-out / --dur-section-in in index.css.
 const SECTION_OUT_MS = 170;
 const SECTION_IN_MS = 350;
-
-/**
- * The dashboard celebration lives in space that already exists: between the
- * greeting and the price clock, under the top bar. These zones are the things
- * it must never paint over — the bar, the headline, the clock and the chip.
- */
-const DASH_ZONES: readonly FestivalZoneSpec[] = [
-  { role: "top", selector: ".zf-top" },
-  { role: "h1", selector: ".zf-h1" },
-  { role: "right", selector: ".zf-price-clock" },
-  { role: "right", selector: ".zf-fest-cluster > .fest-chip" },
-  { role: "chip", selector: ".zf-fest-cluster > .fest-chip" },
-];
 
 function sectionMotionEnabled() {
   if (typeof window === "undefined" || typeof window.matchMedia !== "function") return false;
@@ -112,9 +95,6 @@ export default function Index() {
 
   const [renderedTab, setRenderedTab] = useState<ActiveTab>(tab);
   const [phase, setPhase] = useState<SectionPhase>("idle");
-  // The seasonal ribbon waits for the night-to-day intro to finish.
-  const [chromeLit, setChromeLit] = useState(false);
-  const handleChromeLit = useCallback(() => setChromeLit(true), []);
   const renderedTabRef = useRef<ActiveTab>(tab);
   const sectionTimers = useRef<number[]>([]);
   const [chartScrollSignal, setChartScrollSignal] = useState(0);
@@ -183,6 +163,7 @@ export default function Index() {
   const [helpOpen,   setHelpOpen]   = useState(false);
   const [infoOpen,   setInfoOpen]   = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
+  const [assistantOpen, setAssistantOpen] = useState(false);
   const [nameOpen,   setNameOpen]   = useState(false);
   const [displayName,  setDisplayName]  = useState("");
   const [nameInput,    setNameInput]    = useState("");
@@ -597,9 +578,6 @@ export default function Index() {
     [visibleLive, fnoTrades, prices, usdInr],
   );
   const movers = useMemo(() => dailyMovers(visibleLive, prices, usdInr), [visibleLive, prices, usdInr]);
-  // Stale or failed quotes must not paint a directional glow: neutral only.
-  // The glow follows today's open-position move, never a closed trade.
-  const glowTone: Tone = priceError !== null || !m.hasDayData ? "flat" : toneOf(m.dayMove);
   const dayLabel = market.isOpen ? "Today" : "Last session";
   const totals = useMemo(
     () => portfolioTotals(m.active.map((stock) => ({ stock, cmp: stock.cmp })), usdInr),
@@ -732,13 +710,9 @@ export default function Index() {
       <div className={`zf${renderedTab === "overview" ? " zf-home" : ""}`}>
         <a className="zf-skip" href="#zf-main">Skip to content</a>
 
-        <HomeAtmosphere onSettled={handleChromeLit} />
-        <DayGlow tone={glowTone} />
         <Rail
           tab={tab}
           onSelect={goTo}
-          theme={theme}
-          onTheme={switchTheme}
           onHelp={() => setHelpOpen(true)}
           onSignOut={() => { void signOut(); }}
         />
@@ -748,6 +722,10 @@ export default function Index() {
             tab={tab}
             onSelect={goTo}
             onMenu={() => setMobileNav(true)}
+            theme={theme}
+            onTheme={switchTheme}
+            onAssistant={() => setAssistantOpen((open) => !open)}
+            assistantOpen={assistantOpen}
             market={{ isOpen: market.isOpen, label: market.label, description: market.description, istTime: market.istTime }}
             onRefresh={refresh}
             refreshing={Boolean(pricesLoading)}
@@ -766,25 +744,15 @@ export default function Index() {
           <main id="zf-main" className="zf-main" tabIndex={-1}>
           <div className="zf-section-body" data-phase={phase}>
             <div className="zf-page-head">
-              {/* Seasonal detail, absolutely positioned: no height, no shift.
-                  The overview gets the header gap; other tabs get the static
-                  garland only, so no canvas loop runs behind a table. */}
-              <FestivalCanvas
-                variant={renderedTab === "overview" ? "dashboard" : "minimal"}
-                alignTo={renderedTab === "overview" ? ".zf-top" : undefined}
-                zones={renderedTab === "overview" ? DASH_ZONES : undefined}
-                ready={chromeLit}
-              />
               <div>
                 {renderedTab === "overview" ? (
-                  <h1 className="zf-h1">{greeting()}, <em>{userName}</em></h1>
+                  <h1 className="zf-h1">{greeting()}, <span>{userName}</span></h1>
                 ) : (
                   <h1 className="zf-h1 zf-h1-plain">{PAGE_TITLES[renderedTab]}</h1>
                 )}
                 <p className="zf-sub">{renderedTab === "overview" ? pnlSentence : navItem(renderedTab).hint}</p>
               </div>
               <div className="zf-fest-cluster">
-                <FestivalGreeting surface={renderedTab === "overview" ? "dashboard" : "minimal"} />
                 {renderedTab === "overview" && (
                   <div
                     className="zf-price-clock"
@@ -956,6 +924,8 @@ export default function Index() {
       {/* Assistant: read-only in this phase. Mounted inside the authenticated
           shell so it only exists for a signed-in user. */}
       <AssistantRoot
+        open={assistantOpen}
+        onOpenChange={setAssistantOpen}
         chartEntity={
           sectionId === "charts" && chartSymbol
             ? { ticker: chartSymbol, market: chartMarket }
@@ -1019,7 +989,7 @@ export default function Index() {
         <DialogContent className="sm:max-w-lg">
           <DialogHeader>
             <DialogTitle>Where things are</DialogTitle>
-            <DialogDescription>Every section is in the left rail. Hover an icon to see its name.</DialogDescription>
+            <DialogDescription>Every section is in the left rail. Collapse it to keep just the icons, then hover one to see its name.</DialogDescription>
           </DialogHeader>
           <ul className="zf-guide">
             {NAV_ITEMS.map(({ id, label, icon: Icon, hint }) => (

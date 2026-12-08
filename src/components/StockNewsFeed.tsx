@@ -262,7 +262,7 @@ export default function StockNewsFeed({ stocks }: Props) {
             disabled={loading}
             aria-label="Refresh news"
             title="Refresh news"
-            className={`flex h-10 w-10 items-center justify-center rounded-lg border border-border/70 bg-background/50 text-primary transition-colors hover:bg-accent disabled:cursor-not-allowed disabled:opacity-50 ${focusRing}`}
+            className={`flex h-10 w-10 items-center justify-center rounded-lg border border-border/70 bg-background/50 text-primary transition-colors hover:bg-accent disabled:cursor-not-allowed disabled:opacity-50 max-[768px]:min-h-11 max-[768px]:min-w-11 ${focusRing}`}
           >
             <RefreshCw size={15} className={loading ? "motion-safe:animate-spin" : ""} aria-hidden="true" />
           </button>
@@ -308,7 +308,7 @@ export default function StockNewsFeed({ stocks }: Props) {
               key={ticker}
               onClick={() => setActiveTicker(ticker)}
               aria-pressed={selected}
-              className={`flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-3 text-xs transition-colors ${selected ? "border-primary/25 bg-primary/10 font-semibold text-primary" : "border-transparent font-medium text-muted-foreground hover:bg-muted hover:text-foreground"} ${focusRing}`}
+              className={`flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-3 text-xs transition-colors max-[768px]:min-h-11 ${selected ? "border-primary/25 bg-primary/10 font-semibold text-primary" : "border-transparent font-medium text-muted-foreground hover:bg-muted hover:text-foreground"} ${focusRing}`}
             >
               {ticker !== "ALL" && sentiment && (
                 <span className={`inline-block h-1.5 w-1.5 shrink-0 rounded-full ${sentiment.dot}`} aria-hidden="true" />

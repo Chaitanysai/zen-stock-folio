@@ -73,7 +73,7 @@ const postedBody = () => {
 };
 
 const openPanel = async () => {
-  fireEvent.click(screen.getByRole("button", { name: "Open AssistZF" }));
+  fireEvent.keyDown(window, { key: "j", ctrlKey: true });
   return screen.findByLabelText("Ask AssistZF");
 };
 
@@ -97,14 +97,20 @@ describe("AssistantRoot", () => {
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   });
 
-  it("opens the panel from the launcher and closes it again", async () => {
+  it("renders the panel when the shell drives it open", async () => {
+    render(
+      <MemoryRouter>
+        <AssistantRoot open onOpenChange={() => {}} />
+      </MemoryRouter>,
+    );
+
+    expect(await screen.findByRole("dialog")).toBeInTheDocument();
+  });
+
+  it("opens from the keyboard shortcut and closes it again", async () => {
     renderRoot();
 
-    const launcher = screen.getByRole("button", { name: "Open AssistZF" });
-    expect(launcher).toHaveAttribute("aria-expanded", "false");
-    expect(launcher).toHaveAttribute("aria-controls", "zf-assistant-panel");
-
-    fireEvent.click(launcher);
+    fireEvent.keyDown(window, { key: "j", ctrlKey: true });
     expect(await screen.findByRole("dialog")).toBeInTheDocument();
 
     fireEvent.keyDown(document, { key: "Escape" });

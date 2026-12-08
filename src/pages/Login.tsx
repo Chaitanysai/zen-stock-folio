@@ -236,7 +236,7 @@ const Login = () => {
     <RouteLink
       to="/"
       aria-label="ZenFolio home"
-      className="inline-flex items-center gap-3 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+      className="inline-flex items-center gap-3 rounded-lg max-[768px]:min-h-11 [@media(pointer:coarse)]:min-h-11 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
     >
       <LogoMark size={size} />
       <span className={`${text} font-bold tracking-tight`}>ZenFolio</span>
@@ -244,19 +244,19 @@ const Login = () => {
   );
 
   return (
-    <div className="atmosphere-bg min-h-screen text-foreground" data-festival-scope>
+    <div className="atmosphere-bg min-h-dvh text-foreground" data-festival-scope>
       {/* Sign-in and sign-up get the minimal variant: the garland and the chip,
           drawn once. Nothing loops while someone is typing a password. */}
       <FestivalCanvas variant="minimal" />
-      <div className="mx-auto grid min-h-screen max-w-7xl lg:grid-cols-[1.05fr_0.95fr]">
+      <div className="mx-auto grid min-h-dvh max-w-7xl lg:grid-cols-[1.05fr_0.95fr]">
         {/* Desktop hero */}
         <section className="hidden flex-col justify-between px-10 py-8 lg:flex">
           {brand(40, "text-xl")}
 
           <div className="max-w-lg space-y-10 py-10">
             <div className="space-y-5">
-              <p className="font-serif text-5xl leading-[1.05] tracking-tight xl:text-6xl">
-                Your market. Your strategy. <span className="italic text-brand-ink">Your next move.</span>
+              <p className="font-sans text-[clamp(32px,3.4vw,46px)] font-semibold leading-[1.08] tracking-[-0.04em]">
+                Your market. Your strategy. <span className="text-brand-ink">Your next move.</span>
               </p>
               <p className="max-w-md text-base leading-7 text-muted-foreground">
                 A clearer view of your investments, watchlists, and market opportunities, all in one focused workspace.
@@ -273,7 +273,7 @@ const Login = () => {
           <header className="flex items-center justify-between gap-3 lg:justify-end lg:gap-2">
             <RouteLink
               to="/"
-              className="inline-flex h-9 items-center gap-1.5 rounded-full px-3 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent/70 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background -ml-3"
+              className="inline-flex h-9 items-center gap-1.5 rounded-full px-3 text-sm font-medium max-[768px]:min-h-11 [@media(pointer:coarse)]:min-h-11 text-muted-foreground transition-colors hover:bg-accent/70 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background -ml-3"
             >
               <ArrowLeft className="h-4 w-4" aria-hidden="true" />
               Back to home
@@ -288,8 +288,8 @@ const Login = () => {
               <div className="mb-6 lg:hidden">
                 {brand(36, "text-lg")}
                 <div className="mt-6 hidden space-y-4 md:block">
-                  <p className="font-serif text-4xl leading-[1.05] tracking-tight">
-                    Your market. Your strategy. <span className="italic text-brand-ink">Your next move.</span>
+                  <p className="font-sans text-3xl font-semibold leading-[1.08] tracking-[-0.04em]">
+                    Your market. Your strategy. <span className="text-brand-ink">Your next move.</span>
                   </p>
                   <LoginHeroVisuals compact />
                 </div>
@@ -300,13 +300,13 @@ const Login = () => {
                   <div className="relative mb-6 grid grid-cols-2 rounded-full border border-[hsl(var(--glass-border))] bg-muted/70 p-1 text-sm">
                     <span
                       aria-hidden="true"
-                      className={`pointer-events-none absolute inset-y-1 left-1 w-[calc(50%-0.25rem)] rounded-full bg-[image:var(--grad-primary)] shadow-[0_4px_14px_-6px_hsl(var(--primary)/.7)] transition-transform duration-300 [transition-timing-function:var(--ease-out)] ${
+                      className={`pointer-events-none absolute inset-y-1 left-1 w-[calc(50%-0.25rem)] rounded-full bg-primary shadow-[0_4px_14px_-6px_hsl(var(--primary)/.7)] transition-transform duration-300 [transition-timing-function:var(--ease-out)] ${
                         mode === "signup" ? "translate-x-full" : "translate-x-0"
                       }`}
                     />
                     <button
                       type="button"
-                      className={`relative z-10 rounded-full px-3 py-2 font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background ${
+                      className={`relative z-10 rounded-full px-3 py-2 font-medium transition-colors duration-200 max-[768px]:min-h-11 [@media(pointer:coarse)]:min-h-11 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background ${
                         mode === "signin" ? "text-primary-foreground" : "text-muted-foreground hover:text-foreground"
                       }`}
                       onClick={() => switchMode("signin")}
@@ -316,7 +316,7 @@ const Login = () => {
                     </button>
                     <button
                       type="button"
-                      className={`relative z-10 rounded-full px-3 py-2 font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background ${
+                      className={`relative z-10 rounded-full px-3 py-2 font-medium transition-colors duration-200 max-[768px]:min-h-11 [@media(pointer:coarse)]:min-h-11 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background ${
                         mode === "signup" ? "text-primary-foreground" : "text-muted-foreground hover:text-foreground"
                       }`}
                       onClick={() => switchMode("signup")}
@@ -399,7 +399,7 @@ const Login = () => {
                         {mode === "signin" && (
                           <button
                             type="button"
-                            className="rounded-sm text-xs font-medium text-brand-ink underline-offset-4 hover:underline"
+                            className="inline-flex min-h-6 items-center rounded-sm text-xs font-medium text-brand-ink underline-offset-4 hover:underline max-[768px]:min-h-11 [@media(pointer:coarse)]:min-h-11"
                             onClick={() => switchMode("reset")}
                           >
                             Forgot password?
@@ -421,7 +421,7 @@ const Login = () => {
                         />
                         <button
                           type="button"
-                          className="absolute right-1.5 top-1/2 inline-flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent/70 hover:text-foreground"
+                          className="absolute right-1.5 top-1/2 inline-flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-md max-[768px]:min-h-11 [@media(pointer:coarse)]:min-h-11 max-[768px]:min-w-11 [@media(pointer:coarse)]:min-w-11 text-muted-foreground transition-colors hover:bg-accent/70 hover:text-foreground"
                           onClick={() => setShowPassword((value) => !value)}
                           aria-label={showPassword ? "Hide password" : "Show password"}
                           disabled={submitting || transitioning}

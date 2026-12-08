@@ -1,4 +1,5 @@
 import { Skeleton, SkeletonText } from "@/components/ui/skeleton";
+import { NAV_ITEMS } from "./nav";
 
 interface DashboardSkeletonProps {
   label?: string;
@@ -9,15 +10,16 @@ export function DashboardSkeleton({ label = "Loading your dashboard" }: Dashboar
     <div className="zf-shell-skel" role="status" aria-live="polite" aria-busy="true">
       <span className="zf-sr-only">{label}</span>
 
-      <div className="zf-skel-rail" aria-hidden="true">
-        <Skeleton width={40} height={40} radius={999} />
-        <Skeleton width={40} height={40} radius={999} />
-        <Skeleton width={40} height={40} radius={999} />
-      </div>
+      <aside className="zf-skel-rail" aria-hidden="true">
+        <Skeleton width={144} height={36} radius={6} />
+        <div className="zf-skel-rail-links">
+          {Array.from({ length: NAV_ITEMS.length }, (_, i) => <Skeleton key={i} width="100%" height={34} radius={6} />)}
+        </div>
+      </aside>
 
       <div className="zf-main-skel">
         <div className="zf-skel-top">
-          <Skeleton width={104} height={34} radius={10} />
+          <Skeleton width={180} height={34} radius={6} />
           <div className="zf-skel-pills">
             <Skeleton width={84} height={32} radius={999} />
             <Skeleton width={84} height={32} radius={999} />

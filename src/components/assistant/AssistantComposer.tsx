@@ -75,7 +75,7 @@ export function AssistantComposer({ onSend, disabled, sending }: Props) {
           type="submit"
           disabled={disabled || value.trim().length === 0}
           aria-label={sending ? "Waiting for the assistant" : "Send message"}
-          className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary text-primary-foreground transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-40"
+          className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary text-primary-foreground transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-40 max-[768px]:min-h-11 max-[768px]:min-w-11"
         >
           {sending ? (
             <Loader2 size={16} className="motion-safe:animate-spin" aria-hidden="true" />

@@ -215,11 +215,11 @@ export function getTargetStatus(strategy: TradeStrategy): string {
   return "Below T1";
 }
 
-export function getSLRiskIndicator(strategy: TradeStrategy): { label: string; emoji: string; level: "safe" | "risk" | "hit" } {
+export function getSLRiskIndicator(strategy: TradeStrategy): { label: string; level: "safe" | "risk" | "hit" } {
   const slDistance = ((strategy.livePrice - strategy.stopLoss) / strategy.stopLoss) * 100;
-  if (strategy.livePrice < strategy.stopLoss) return { label: "Stop Loss Hit", emoji: "❌", level: "hit" };
-  if (slDistance < 2) return { label: "Risk", emoji: "⚠️", level: "risk" };
-  return { label: "Safe (Above SL)", emoji: "✅", level: "safe" };
+  if (strategy.livePrice < strategy.stopLoss) return { label: "Stop Loss Hit", level: "hit" };
+  if (slDistance < 2) return { label: "Risk", level: "risk" };
+  return { label: "Safe (Above SL)", level: "safe" };
 }
 
 export function getProgressPercent(strategy: TradeStrategy): number {
@@ -228,11 +228,11 @@ export function getProgressPercent(strategy: TradeStrategy): number {
   return Math.max(0, Math.min(100, (current / range) * 100));
 }
 
-export function getWatchlistStatus(stock: WatchlistStock): { label: string; emoji: string; level: "entry" | "target" | "sl" | "neutral" } {
-  if (stock.cmp < stock.stopLoss) return { label: "SL Hit", emoji: "❌", level: "sl" };
-  if (stock.cmp >= stock.entryZoneLow && stock.cmp <= stock.entryZoneHigh) return { label: "Entry Opportunity", emoji: "🟢", level: "entry" };
-  if (stock.cmp > stock.target1) return { label: "Target Hit", emoji: "🎯", level: "target" };
-  return { label: "Watching", emoji: "👀", level: "neutral" };
+export function getWatchlistStatus(stock: WatchlistStock): { label: string; level: "entry" | "target" | "sl" | "neutral" } {
+  if (stock.cmp < stock.stopLoss) return { label: "SL Hit", level: "sl" };
+  if (stock.cmp >= stock.entryZoneLow && stock.cmp <= stock.entryZoneHigh) return { label: "Entry Opportunity", level: "entry" };
+  if (stock.cmp > stock.target1) return { label: "Target Hit", level: "target" };
+  return { label: "Watching", level: "neutral" };
 }
 
 /** `null` when the entry date is unknown: holding period is unavailable, not 0. */

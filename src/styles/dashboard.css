@@ -95,20 +95,9 @@
   scrollbar-width: none; padding: 4px 0;
 }
 .zf-rail-mid::-webkit-scrollbar { display: none; }
-.zf-rail-pill {
-  position: absolute; top: 0; left: 0; z-index: 0;
-  width: 42px; height: 42px;
-  border-radius: 50%; background: hsl(var(--primary));
-  box-shadow: var(--shadow-1);
-  opacity: 0; pointer-events: none;
-  transition: opacity var(--dur-hover) var(--ease-out), transform var(--dur-indicator) var(--ease-out);
-  will-change: transform;
-}
-.zf-rail-pill[data-ready] { opacity: 1; }
 .zf-rail-mid .zf-rbtn { z-index: 1; }
 .zf-rail .zf-rbtn[aria-current="page"] { background: transparent; box-shadow: none; color: hsl(var(--primary-foreground)); }
 .zf-rail .zf-rbtn[aria-current="page"]:hover { background: transparent; }
-.zf-rail-sep { width: 24px; height: 1px; background: hsl(var(--border)); margin: 5px 0; flex-shrink: 0; }
 
 /* Theme switch: two stacked buttons, the active one is a raised disc */
 .zf-theme {
@@ -135,38 +124,6 @@
 /* ════════ STAGE + TOP BAR ════════ */
 .zf-stage { flex: 1; min-width: 0; height: 100%; overflow: auto; scroll-behavior: auto; z-index: 1; }
 
-/* Today's P&L wash: fixed behind the rail, top bar and cards.
-   The base layer is neutral; the two tinted layers cross-fade with the tone. */
-.zf-dayglow {
-  position: fixed; inset: 0 0 auto 0; height: min(46vh, 520px);
-  z-index: 0; pointer-events: none;
-  background:
-    radial-gradient(60% 100% at 50% 0%, hsl(var(--foreground) / .045), transparent 70%),
-    linear-gradient(180deg, hsl(var(--foreground) / .025), transparent 78%);
-}
-.zf-dayglow::before, .zf-dayglow::after {
-  content: ""; position: absolute; inset: 0; opacity: 0;
-  transition: opacity var(--dur-reveal) var(--ease-out);
-}
-.zf-dayglow::before {
-  background:
-    radial-gradient(60% 100% at 50% 0%, hsl(var(--profit) / .20), hsl(var(--profit) / .06) 45%, transparent 75%),
-    linear-gradient(180deg, hsl(var(--profit) / .085), transparent 72%);
-}
-.zf-dayglow::after {
-  background:
-    radial-gradient(60% 100% at 50% 0%, hsl(var(--loss) / .14), hsl(var(--loss) / .045) 45%, transparent 75%),
-    linear-gradient(180deg, hsl(var(--loss) / .065), transparent 72%);
-}
-.zf-dayglow[data-tone="up"]::before { opacity: 1; }
-.zf-dayglow[data-tone="down"]::after { opacity: 1; }
-@media (prefers-reduced-motion: reduce) {
-  .zf-dayglow::before, .zf-dayglow::after { transition: none; }
-}
-@media (max-width: 720px) {
-  .zf-dayglow { height: min(38vh, 360px); }
-}
-
 .zf-top {
   position: sticky; top: 0; z-index: 40;
   display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px;
@@ -175,13 +132,6 @@
 }
 .zf-top > * { pointer-events: auto; }
 .zf-top-left { display: flex; align-items: center; gap: 8px; min-width: 0; justify-self: start; }
-.zf-top > .zf-nav { justify-self: center; min-width: 0; max-width: 100%; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
-.zf-top > .zf-nav::-webkit-scrollbar { display: none; }
-/* Between the rail breakpoint and the width where all pills fit, the rail
-   already navigates every section; the squeezed centre strip only clips. */
-@media (min-width: 769px) and (max-width: 1259px) {
-  .zf-top > .zf-nav { display: none; }
-}
 .zf-top-right { display: flex; align-items: center; gap: 8px; min-width: 0; justify-self: end; }
 
 .zf-brand {
@@ -192,35 +142,6 @@
 .zf-brand-mark svg { width: 34px; height: 34px; }
 
 .zf-pills { display: inline-flex; align-items: center; gap: 3px; padding: 4px; border-radius: 999px; position: relative; }
-.zf-nav-item {
-  flex-shrink: 0;
-  display: inline-flex; align-items: center; justify-content: center; white-space: nowrap;
-  min-height: 40px; padding: 0 18px; border-radius: 999px; border: 0; background: transparent;
-  font: 500 14px var(--ff-body); color: hsl(var(--muted-foreground)); cursor: pointer;
-  transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease;
-}
-.zf-nav-item:hover { color: hsl(var(--foreground)); background: hsl(var(--surface-3) / .8); }
-/* On the active pill, the hover tint would sit over the sliding fill. */
-.zf-nav-item[aria-current="page"]:hover { background: transparent; color: hsl(var(--primary-foreground)); }
-/* Active pill colour now comes from the sliding indicator behind it. */
-.zf-nav-item[aria-current="page"] { background: transparent; color: hsl(var(--primary-foreground)); font-weight: 600; }
-.zf-nav-item[aria-current="page"]:hover { background: transparent; }
-
-.zf-nav { position: relative; }
-.zf-nav-indicator {
-  position: absolute; top: 4px; bottom: 4px; left: 0; z-index: 0;
-  border-radius: 999px; background: hsl(var(--primary)); box-shadow: var(--shadow-1);
-  pointer-events: none; opacity: 0;
-  transition-property: transform, width, opacity;
-  transition-duration: var(--dur-indicator), var(--dur-indicator), var(--dur-hover);
-  transition-timing-function: var(--ease-out), var(--ease-out), var(--ease-out);
-}
-.zf-nav-indicator[data-ready] { opacity: 1; }
-.zf-nav-item { position: relative; z-index: 1; }
-@media (prefers-reduced-motion: reduce) {
-  .zf-rail-pill,
-  .zf-nav-indicator { transition-property: opacity; transition-duration: var(--dur-hover); }
-}
 
 .zf-iconbtn {
   position: relative; width: 40px; height: 40px; flex-shrink: 0;
@@ -291,40 +212,6 @@
   .zf-refresh[data-phase="spinning"] .zf-refresh-spinner { animation: none; }
   .zf-refresh[data-phase="spinning"] .zf-refresh-arc { opacity: 1; }
 }
-/* ── Odometer figure ─────────────────────────────────────────────────────────
-   Each digit is a one-character window onto a vertical strip; a new value slides
-   the strip, so the digits pass through the numbers between the old and the new
-   amount. Columns are one `ch` wide and the accessible amount is rendered
-   separately, so the roll can never reflow the card or confuse a screen reader. */
-.zf-odometer { display: inline-flex; align-items: baseline; }
-.zf-odo-row { display: inline-flex; align-items: baseline; }
-.zf-odo-fixed { font-variant-numeric: tabular-nums; }
-.zf-odo {
-  position: relative; display: inline-block; width: 1ch; height: 1em; overflow: hidden;
-  font-variant-numeric: tabular-nums;
-}
-/* The strip is absolutely positioned, so without an in-flow line the column's
-   baseline is its bottom edge and the digits ride high against ₹ and the
-   separators. A hidden zero in the same font gives the box a real baseline. */
-.zf-odo::before {
-  content: "0"; display: block; height: 1em; line-height: 1em; visibility: hidden;
-}
-.zf-odo-track {
-  position: absolute; left: 0; top: 0;
-  /* The rendered strip begins at −19, leaving headroom for a full final roll
-     before the component silently rebases to an identical copy of the digit. */
-  transform: translateY(calc((var(--slot) + 19) * -1em));
-  /* Duration mirrors ROLL_MS in AnimatedNumber.tsx; changing one without the
-     other exposes the strip rebase. The shared curve still comes from tokens. */
-  transition: transform 620ms var(--ease-out);
-  will-change: transform;
-}
-/* Rebase only after a roll has settled. The visible character is identical, so
-   suppressing this one transition prevents long-running positions from drifting. */
-.zf-odo-track[data-rebased] { transition-duration: 0ms; transition-delay: 0ms !important; }
-.zf-odo-track > span { display: block; height: 1em; line-height: 1em; text-align: center; }
-@media (prefers-reduced-motion: reduce) { .zf-odo-track { transition: none; } }
-
 .zf-dot {
   position: absolute; top: 9px; right: 10px; width: 9px; height: 9px; border-radius: 50%;
   background: hsl(var(--brand)); box-shadow: 0 0 0 2px hsl(var(--card));
@@ -414,7 +301,7 @@
   transition: transform var(--dur) var(--ease-out), box-shadow var(--dur) var(--ease-out), border-color var(--dur) ease;
 }
 @media (prefers-reduced-motion: no-preference) and (hover: hover) {
-  .zf-lift:hover { transform: translateY(-3px); box-shadow: var(--shadow-2); border-color: hsl(var(--border-strong)); }
+  .zf-lift:hover { transform: none; box-shadow: var(--shadow-1); border-color: hsl(var(--border-strong)); }
 }
 .zf-lift:focus-within { border-color: hsl(var(--border-strong)); box-shadow: var(--shadow-2); }
 .zf-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 20px var(--card-pad) 0; }
@@ -457,7 +344,7 @@
 .zf-btn-primary { background: hsl(var(--primary)); color: hsl(var(--primary-foreground)); box-shadow: var(--shadow-1); }
 .zf-btn-primary:hover { background: hsl(var(--primary) / .86); }
 @media (prefers-reduced-motion: no-preference) and (hover: hover) {
-  .zf-btn-primary:hover { transform: translateY(-1px); box-shadow: var(--shadow-2); }
+  .zf-btn-primary:hover { transform: none; box-shadow: var(--shadow-1); }
 }
 .zf-btn:active { transform: scale(.98); }
 .zf-btn-outline { background: transparent; color: hsl(var(--foreground)); border-color: hsl(var(--border-strong)); }
@@ -530,7 +417,7 @@
   transition: border-color var(--dur-fast) ease, transform var(--dur) var(--ease-out);
 }
 .zf-tile:hover { border-color: hsl(var(--border-strong)); }
-@media (prefers-reduced-motion: no-preference) { .zf-tile:hover { transform: translateY(-2px); } }
+@media (prefers-reduced-motion: no-preference) { .zf-tile:hover { transform: none; } }
 .zf-tile-ico { display: inline-flex; width: 28px; height: 28px; border-radius: 50%; align-items: center; justify-content: center; background: hsl(var(--surface-3)); }
 .zf-tile-ico svg { width: 14px; height: 14px; }
 .zf-tile-val { font: 650 15px var(--ff-num); font-variant-numeric: tabular-nums; letter-spacing: -.02em; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -547,11 +434,12 @@
    pinned to the bottom. The old `space-between` floated the figure into the
    middle and left 80–120px of nothing on a short tile. */
 .zf-stats { display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 1fr; gap: var(--gap); }
-.zf-stat { padding: 18px; justify-content: flex-start; gap: 10px; min-height: 0; overflow: hidden; }
+.zf-stat { padding: 18px; justify-content: flex-start; gap: 10px; min-height: 0; overflow: hidden; container-type: inline-size; }
 .zf-stat-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
 .zf-stat-val {
-  margin: 0; font: 600 clamp(23px, 2.3vw, 33px)/1.05 var(--ff-num); letter-spacing: -.03em; font-variant-numeric: tabular-nums;
-  min-height: 1.05em; overflow-wrap: anywhere;
+  margin: 0; font-size: clamp(20px, 15.5cqi, 33px); font-weight: 600; line-height: 1.05;
+  font-family: var(--ff-num); letter-spacing: -.03em; font-variant-numeric: tabular-nums;
+  min-height: 1.05em; white-space: nowrap;
 }
 /* The counting figure. Equal-width digits plus a reserved minimum keep the tile
    from reflowing while it rolls, and a currency figure never breaks mid-number. */
@@ -652,12 +540,6 @@
 .zf-pnl-foot { margin: 8px 2px 0; font-size: 12px; color: hsl(var(--muted-foreground)); }
 
 /* Sector concentration */
-.zf-conc-val { margin: 0; font: 600 40px/1 var(--ff-num); letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
-.zf-progress { height: 12px; border-radius: 999px; background: hsl(var(--surface-3)); overflow: hidden; margin-top: 14px; }
-.zf-progress > span {
-  display: block; height: 100%; border-radius: 999px; background: var(--grad-brand);
-  transition: width var(--dur-slow) var(--ease-out);
-}
 .zf-prog-meta { display: flex; justify-content: space-between; gap: 8px; margin-top: 8px; font-size: 12px; color: hsl(var(--muted-foreground)); font-variant-numeric: tabular-nums; }
 .zf-sectors { list-style: none; margin: 18px 0 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
 .zf-sectors li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 10px; align-items: center; font-size: 13px; }
@@ -733,7 +615,7 @@
   transition: border-color var(--dur-fast) ease, transform var(--dur) var(--ease-out);
 }
 .zf-wl-tile:hover { border-color: hsl(var(--border-strong)); }
-@media (prefers-reduced-motion: no-preference) { .zf-wl-tile:hover { transform: translateY(-2px); } }
+@media (prefers-reduced-motion: no-preference) { .zf-wl-tile:hover { transform: none; } }
 .zf-wl-open { display: flex; flex-direction: column; gap: 2px; text-align: left; background: none; border: 0; padding: 0; color: inherit; cursor: pointer; font-family: inherit; min-width: 0; }
 .zf-wl-name { font: 650 14px var(--ff-body); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding-right: 30px; }
 .zf-wl-price { font: 600 20px var(--ff-num); letter-spacing: -.03em; font-variant-numeric: tabular-nums; margin-top: 6px; }
@@ -1038,6 +920,8 @@
 }
 .zf-subtab:hover { color: hsl(var(--foreground)); background: hsl(var(--surface-3)); }
 .zf-subtab[aria-selected="true"] { background: hsl(var(--primary)); color: hsl(var(--primary-foreground)); font-weight: 600; }
+/* The panel re-skin pins muted text on every [role="tab"] with !important, so the selected subtab needs its own paired foreground. */
+.zf-tab-panel .zf-subtab[aria-selected="true"] { color: hsl(var(--primary-foreground)) !important; }
 .zf-subtab-count { display: inline-flex; align-items: center; justify-content: center; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 99px; font: 600 10.5px var(--ff-mono); background: hsl(var(--foreground) / .1); }
 
 .zf-panel-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding: 18px var(--card-pad); border-bottom: 1px solid hsl(var(--border)); }
@@ -1074,185 +958,15 @@
 .zf {
   --night-ink:   224 64% 5%;
   --night-deep:  223 58% 9%;
-  --night-lift:  214 62% 17%;
   --lucid-blue:  208 100% 63%;
-  --lucid-mist:  205 64% 74%;
   --ease-lucid:  cubic-bezier(.16, .84, .24, 1);
 }
 
-/* ── Atmosphere stack: sky → aurora → mist → veil ───────────────────────────
-   Four layers, each with one job. The sky owns depth, the aurora owns slow
-   movement, the mist owns blending, and the veil owns the dissolve.
-
-   `night` is the lit state and `dawn` is the transition — dawn's targets are the
-   final daylight values, so the fade *is* the reveal. A partial dawn (sky held
-   at 64%, say) would leave a dark page with fully lit cards sitting on it, which
-   is the defect this whole sequence exists to avoid. `day` needs no rules of its
-   own: the component unmounts these layers when it settles, so dawn is the last
-   frame any of them is ever painted in. */
-.zf-atmos {
-  position: fixed; inset: 0; z-index: 0;
-  pointer-events: none; overflow: hidden;
-}
-
-/* A low light source below the horizon, a band of horizon glow, and a star field
-   that goes out before dawn — so night reads as a place, not a tinted rectangle. */
-.zf-atmos-sky {
-  position: absolute; inset: 0;
-  background:
-    radial-gradient(64% 42% at 50% 114%, hsl(203 92% 66% / .52), transparent 62%),
-    radial-gradient(126% 62% at 50% 102%, hsl(206 84% 54% / .34), transparent 68%),
-    radial-gradient(80% 58% at 84% -8%, hsl(var(--lucid-blue) / .16), transparent 60%),
-    radial-gradient(70% 50% at 6% 6%, hsl(222 70% 40% / .24), transparent 62%),
-    linear-gradient(180deg, hsl(var(--night-ink)) 0%, hsl(var(--night-deep)) 52%, hsl(var(--night-lift)) 100%);
-  transition: opacity var(--dur-slow) var(--ease-lucid);
-}
-.zf-atmos-sky::before {
-  content: ''; position: absolute; inset: 0;
-  background-image:
-    radial-gradient(1.8px 1.8px at 14% 16%, hsl(210 90% 97% / .9), transparent 100%),
-    radial-gradient(1.5px 1.5px at 31% 9%,  hsl(210 90% 97% / .7), transparent 100%),
-    radial-gradient(2.1px 2.1px at 47% 22%, hsl(210 90% 97% / .6), transparent 100%),
-    radial-gradient(1.5px 1.5px at 63% 11%, hsl(210 90% 97% / .8), transparent 100%),
-    radial-gradient(1.9px 1.9px at 78% 26%, hsl(210 90% 97% / .55), transparent 100%),
-    radial-gradient(1.5px 1.5px at 89% 8%,  hsl(210 90% 97% / .65), transparent 100%);
-  opacity: .75;
-  transition: opacity var(--dur) var(--ease-lucid);
-}
-/* Stars go out first: they are the most "night" cue, so clearing them early is
-   what makes the sky read as lifting rather than merely thinning. */
-.zf-atmos[data-phase="dawn"] .zf-atmos-sky { opacity: 0; }
-.zf-atmos[data-phase="dawn"] .zf-atmos-sky::before { opacity: 0; }
-
-.zf-atmos-aurora {
-  position: absolute; inset: -10% -20%;
-  background:
-    radial-gradient(38% 26% at 28% 26%, hsl(var(--lucid-blue) / .18), transparent 70%),
-    radial-gradient(30% 22% at 72% 38%, hsl(var(--lucid-mist) / .12), transparent 72%);
-  filter: blur(28px) saturate(120%);
-  opacity: .9;
-  animation: zf-drift 26s ease-in-out infinite alternate;
-  transition: opacity var(--dur-slow) var(--ease-lucid);
-}
-.zf-atmos[data-phase="dawn"] .zf-atmos-aurora { opacity: 0; }
-@keyframes zf-drift {
-  from { transform: translate3d(-2%, 0, 0) scale(1); }
-  to   { transform: translate3d(2%, -1.5%, 0) scale(1.05); }
-}
-
-.zf-atmos-mist {
-  position: absolute; inset: 0;
-  background:
-    radial-gradient(70% 50% at 50% 8%, hsl(var(--lucid-mist) / .12), transparent 70%),
-    radial-gradient(50% 40% at 10% 60%, hsl(var(--on-night) / .05), transparent 70%);
-  mix-blend-mode: screen;
-  transition: opacity var(--dur-slow) var(--ease-lucid);
-}
-.zf-atmos[data-phase="dawn"] .zf-atmos-mist { opacity: 0; }
-
-/* Tile dissolve: 24 soft cells clearing in a diagonal wave, so the page lightens
-   from one corner instead of switching. The radial is deliberately wider than its
-   cell so neighbouring tiles overlap: at full night that makes one even field,
-   where a tighter gradient left each cell visible as a blob. */
-.zf-atmos-veil {
-  position: absolute; inset: 0;
-  display: grid; grid-template-columns: repeat(6, 1fr); grid-template-rows: repeat(4, 1fr);
-  filter: blur(10px);
-}
-.zf-atmos-veil i {
-  display: block;
-  background: radial-gradient(160% 160% at 50% 50%, hsl(var(--night-deep) / .95) 58%, transparent 100%);
-  opacity: 1;
-  transition: opacity var(--dur-slow) var(--ease-lucid);
-  transition-delay: calc((var(--t) * 12ms) + (var(--r) * 16ms));
-}
-.zf-atmos[data-phase="dawn"] .zf-atmos-veil i { opacity: 0; }
-
-@media (max-width: 768px) {
-  .zf-atmos-veil { filter: blur(6px); }
-  .zf-atmos-aurora { filter: blur(18px); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .zf-atmos-aurora { animation: none; }
-  .zf-atmos-sky,
-  .zf-atmos-sky::before,
-  .zf-atmos-aurora,
-  .zf-atmos-mist,
-  .zf-atmos-veil i { transition: none; }
-}
-
-/* ── Reveal: the sky first, then the cards ───────────────────────────────────
-   During night the page is chrome only — brand, heading, sub-line, in cool
-   on-night ink. The cards are gated on the phase rather than delayed, so they
-   start animating the instant the sky begins to lift and can never be a lit
-   rectangle sitting on a dark page. The gate disappears with the phase, so a
-   later section change runs the same entrance at normal speed. */
-.zf:has(.zf-atmos[data-phase="night"]) .zf-in { animation: none; opacity: 0; }
-/* Dawn is the handover. The sky clears on the slow token and the first card starts
-   after that token — so the numbers always arrive on daylight, never through it.
-   The last card finishes at 320 + 11×28 + 520 = 1148ms, inside the 1250ms dawn, which
-   means the flip to `day` never cuts an animation short. */
-.zf:has(.zf-atmos[data-phase="dawn"]) .zf-in {
-  animation: zf-card-in var(--dur-indicator) var(--ease-lucid) both;
-  animation-delay: calc(var(--dur-slow) + min(var(--i, 0), 11) * 28ms);
-}
-.zf:has(.zf-atmos[data-phase="night"]) .zf-h1,
-.zf:has(.zf-atmos[data-phase="night"]) .zf-sub,
-.zf:has(.zf-atmos[data-phase="night"]) .zf-brand,
-.zf:has(.zf-atmos[data-phase="night"]) .zf-brand-name { color: hsl(var(--on-night)); }
-.zf:has(.zf-atmos[data-phase="night"]) .zf-sub strong { color: hsl(var(--on-night)); }
-.zf:has(.zf-atmos[data-phase="night"]) .zf-page-head {
-  animation: zf-chrome-in var(--dur-reveal) var(--ease-lucid) both;
-}
-/* Chips are opaque by default, which makes them the brightest thing on a night
-   sky. They dim with the chrome and come back as the light does. */
 .zf .zf-chip {
   transition: background-color var(--dur-route) var(--ease-lucid), color var(--dur-route) var(--ease-lucid);
 }
-.zf:has(.zf-atmos[data-phase="night"]) .zf-chip {
-  background: hsl(var(--on-night) / .10);
-  color: hsl(var(--on-night));
-}
 
-/* The rest of the chrome. The nav indicator is a near-black pill in daylight, so
-   at night it reverses into on-night glass; the market chip, icon buttons and
-   refresh instrument drop their light fills for the same reason. Everything here
-   is bounded by the night phase, so the page is back to its normal furniture the
-   moment dawn starts. The nav items and icon buttons keep their own fast
-   interaction transitions — slowing them here would make hover feel sticky. */
 .zf .zf-market { transition: background-color var(--dur-route) var(--ease-lucid), color var(--dur-route) var(--ease-lucid); }
-.zf:has(.zf-atmos[data-phase="night"]) .zf-nav-indicator {
-  background: hsl(var(--on-night) / .13);
-  box-shadow: inset 0 0 0 1px hsl(var(--on-night) / .16);
-}
-.zf:has(.zf-atmos[data-phase="night"]) .zf-nav-item { color: hsl(var(--on-night) / .60); }
-.zf:has(.zf-atmos[data-phase="night"]) .zf-nav-item:hover {
-  color: hsl(var(--on-night)); background: hsl(var(--on-night) / .08);
-}
-.zf:has(.zf-atmos[data-phase="night"]) .zf-nav-item[aria-current="page"],
-.zf:has(.zf-atmos[data-phase="night"]) .zf-nav-item[aria-current="page"]:hover {
-  color: hsl(var(--on-night)); background: transparent;
-}
-.zf:has(.zf-atmos[data-phase="night"]) .zf-market {
-  background: hsl(var(--on-night) / .09);
-  color: hsl(var(--on-night));
-}
-.zf:has(.zf-atmos[data-phase="night"]) .zf-market .zf-mono { color: hsl(var(--on-night-dim)); }
-.zf:has(.zf-atmos[data-phase="night"]) .zf-iconbtn { color: hsl(var(--on-night-dim)); }
-.zf:has(.zf-atmos[data-phase="night"]) .zf-iconbtn:hover {
-  background: hsl(var(--on-night) / .10); color: hsl(var(--on-night));
-}
-/* The arc is chrome, so it keeps its blue on the night sky — a white arc there
-   would read as a second icon rather than the same control. Only the hover
-   wash needs lifting, because a blue tint on navy disappears. */
-.zf:has(.zf-atmos[data-phase="night"]) .zf-refresh:hover {
-  background: hsl(var(--on-night) / .10);
-}
-@keyframes zf-chrome-in {
-  from { opacity: 0; transform: translate3d(0, 8px, 0); }
-  to   { opacity: 1; transform: none; }
-}
 
 /* ── Glass discipline ───────────────────────────────────────────────────────
    Three recipes, three jobs: cards are near-opaque and still; the top bar and
@@ -1304,26 +1018,22 @@
    the two stop competing at the same weight. */
 .zf-balance-val { font-size: clamp(30px, 2.9vw, 38px); }
 .zf-stat-hl .zf-stat-val {
-  font-size: clamp(34px, 3.3vw, 48px);
+  font-size: clamp(28px, 20cqi, 48px);
   line-height: 1.04;
   letter-spacing: -.035em;
   font-weight: 600;
 }
 .zf-stat-val { letter-spacing: -.02em; }
 
-/* ── Home refinement: blue-white daylight, surfaces with specific jobs ──────
-   This stays on Overview only. Portfolio and the rest of the dashboard keep the
-   product-wide tokens, while the home screen carries the Lucid-inspired sky into
-   its chrome and data hierarchy without making the data itself translucent. */
+/* ── Overview hierarchy: emphasis comes from data scale and labels, not glow. ── */
 .zf-home {
-  --brand: 207 92% 56%;
-  --brand-strong: 208 78% 38%;
-  --brand-ink: 209 72% 30%;
-  --ring: 207 88% 46%;
-  --chart-1: 207 92% 56%;
-  --chart-ink: 214 28% 18%;
-  --shadow-brand: 0 22px 44px -24px hsl(207 78% 38% / .42);
-  --grad-brand: linear-gradient(135deg, hsl(207 92% 57%), hsl(213 72% 40%));
+  --brand: 217 78% 48%;
+  --brand-strong: 217 82% 39%;
+  --brand-ink: 217 82% 35%;
+  --ring: 217 78% 48%;
+  --chart-1: 217 78% 48%;
+  --chart-ink: 222 28% 14%;
+  --grad-brand: none;
 }
 .zf-home .zf-h1 {
   font-family: var(--ff-body);
@@ -1334,100 +1044,81 @@
 }
 .zf-home .zf-h1 em {
   color: hsl(var(--brand-ink));
-  font-family: var(--ff-display);
-  font-size: .91em;
-  font-weight: 400;
+  font-family: var(--ff-body);
+  font-size: inherit;
+  font-weight: 650;
+  font-style: normal;
 }
 .zf-home .zf-sub { margin-top: 6px; font-size: 13.5px; }
 
-/* Information is available from the first frame. The automatic night-to-day
-   sequence remains behind it, while this persistent marker prevents card
-   entrances from re-running when dawn settles or the user changes sections. */
-.zf-home:has(.zf-atmos[data-intro]) .zf-in {
-  animation: none;
-  opacity: 1;
-  transform: none;
-  filter: none;
-}
-.zf-home:has(.zf-atmos[data-phase="night"]) .zf-card {
-  border-color: hsl(210 70% 96% / .24);
-  box-shadow: 0 18px 42px -30px hsl(222 70% 4% / .72), inset 0 1px 0 hsl(210 80% 100% / .18);
-}
-
 /* Portfolio value is the stable ledger surface: pale, substantial and quiet. */
 .zf-home .zf-balance {
-  border-radius: 24px;
-  background:
-    radial-gradient(110% 72% at 100% 0%, hsl(204 100% 88% / .46), transparent 58%),
-    linear-gradient(145deg, hsl(0 0% 100% / .98), hsl(207 55% 98% / .96));
-  border-color: hsl(209 38% 84% / .92);
-  box-shadow: 0 22px 46px -36px hsl(216 42% 21% / .34), inset 0 1px 0 hsl(0 0% 100% / .96);
+  border-radius: var(--radius-card);
+  background: hsl(var(--card));
+  border-color: hsl(var(--border));
+  box-shadow: var(--shadow-1);
 }
 /* Supporting metrics are deliberately flatter, so the P&L remains the one
    dark, luminous surface rather than competing with four identical cards. */
 .zf-home .zf-stat:not(.zf-stat-hl) {
-  border-radius: 18px;
-  background: linear-gradient(160deg, hsl(0 0% 100% / .94), hsl(208 42% 97% / .92));
-  border-color: hsl(210 28% 87% / .9);
-  box-shadow: inset 0 1px 0 hsl(0 0% 100% / .82), 0 14px 28px -28px hsl(218 38% 18% / .30);
+  border-radius: var(--radius-card);
+  background: hsl(var(--card));
+  border-color: hsl(var(--border));
+  box-shadow: var(--shadow-1);
 }
 .zf-home .zf-card.zf-stat-hl {
-  border-radius: 20px;
-  background:
-    radial-gradient(118% 96% at 88% -12%, hsl(202 100% 72% / .38), transparent 58%),
-    radial-gradient(96% 80% at 4% 112%, hsl(215 82% 52% / .28), transparent 62%),
-    linear-gradient(162deg, hsl(220 60% 11%) 0%, hsl(226 66% 6%) 100%);
+  border-radius: var(--radius-card);
 }
 /* The chart is a calibrated analysis field, not another floating white card. */
 .zf-home .zf-pnl {
-  border-radius: 24px;
-  background: linear-gradient(155deg, hsl(207 62% 98%), hsl(212 42% 96%));
-  border-color: hsl(210 36% 83% / .95);
-  box-shadow: 0 22px 46px -38px hsl(216 40% 20% / .28), inset 0 1px 0 hsl(0 0% 100% / .86);
+  border-radius: var(--radius-card);
+  background: hsl(var(--card));
+  border-color: hsl(var(--border));
+  box-shadow: var(--shadow-1);
 }
 .zf-home .zf-pnl-panel {
-  background: hsl(210 46% 99% / .78);
-  border-color: hsl(210 34% 85% / .95);
-  box-shadow: inset 0 1px 0 hsl(0 0% 100% / .90);
+  background: hsl(var(--surface-2));
+  border-color: hsl(var(--border));
+  box-shadow: none;
 }
 .zf-home .zf-pnl-chart .recharts-text { fill: hsl(var(--muted-foreground)); }
 .zf-home .zf-pnl-panel .recharts-cartesian-grid line { stroke: hsl(var(--border)); }
 /* Holdings is the quiet ledger: straight data edges and a restrained top light. */
 .zf-home .zf-holdings {
-  border-radius: 20px;
-  background: linear-gradient(180deg, hsl(0 0% 100% / .98), hsl(210 36% 98% / .94));
-  border-color: hsl(210 28% 86% / .94);
-  box-shadow: inset 0 3px 0 hsl(207 92% 56% / .54), 0 18px 38px -34px hsl(216 36% 18% / .26);
+  border-radius: var(--radius-card);
+  background: hsl(var(--card));
+  border-color: hsl(var(--border));
+  box-shadow: var(--shadow-1);
 }
-.zf-home .zf-price-clock { border-color: hsl(207 72% 46% / .20); background: hsl(207 88% 97% / .78); }
+.zf-home .zf-price-clock { border-color: hsl(var(--brand) / .24); background: hsl(var(--accent)); }
 
 .dark .zf-home {
-  --brand: 202 94% 68%;
-  --brand-strong: 204 76% 50%;
-  --brand-ink: 203 96% 77%;
-  --ring: 202 94% 68%;
-  --chart-1: 202 94% 68%;
-  --chart-ink: 208 32% 88%;
+  --brand: 217 85% 60%;
+  --brand-strong: 217 82% 39%;
+  --brand-ink: 217 90% 72%;
+  --ring: 217 85% 60%;
+  --chart-1: 217 85% 60%;
+  --chart-ink: 210 18% 84%;
 }
 .dark .zf-home .zf-h1 em { color: hsl(var(--brand-ink)); }
 .dark .zf-home .zf-balance,
 .dark .zf-home .zf-stat:not(.zf-stat-hl),
 .dark .zf-home .zf-holdings {
-  background: linear-gradient(155deg, hsl(218 36% 14% / .98), hsl(222 33% 10% / .98));
-  border-color: hsl(207 48% 68% / .20);
-  box-shadow: inset 0 1px 0 hsl(208 70% 100% / .09), 0 22px 46px -34px hsl(222 70% 3% / .76);
+  background: hsl(var(--card));
+  border-color: hsl(var(--border));
+  box-shadow: var(--shadow-1);
 }
 .dark .zf-home .zf-pnl {
-  background: linear-gradient(155deg, hsl(216 38% 14%), hsl(222 36% 9%));
-  border-color: hsl(207 52% 70% / .24);
+  background: hsl(var(--card));
+  border-color: hsl(var(--border));
 }
 .dark .zf-home .zf-pnl-panel {
-  background: hsl(214 34% 12% / .88);
-  border-color: hsl(207 42% 72% / .24);
+  background: hsl(var(--surface-2));
+  border-color: hsl(var(--border));
 }
 .dark .zf-home .zf-pnl-chart .recharts-text { fill: hsl(var(--muted-foreground)); }
 .dark .zf-home .zf-pnl-panel .recharts-cartesian-grid line { stroke: hsl(var(--border)); }
-.dark .zf-home .zf-price-clock { background: hsl(208 58% 20% / .45); border-color: hsl(204 88% 72% / .26); color: hsl(207 36% 92%); }
+.dark .zf-home .zf-price-clock { background: hsl(var(--accent)); border-color: hsl(var(--brand) / .28); color: hsl(var(--foreground)); }
 
 /* ════════ MOTION ════════ */
 @keyframes zf-spin { to { transform: rotate(360deg); } }
@@ -1459,7 +1150,6 @@
 /* ════════ RESPONSIVE ════════ */
 @media (max-width: 1360px) {
   .zf-user-mail { display: none; }
-  .zf-nav-item { padding: 0 14px; }
 }
 @media (max-width: 1200px) {
   .zf-brand-name { display: none; }
@@ -1497,11 +1187,6 @@
   .zf-menu-btn { display: inline-flex; }
   .zf-iconbtn, .zf-refresh { width: 44px; height: 44px; }
   .zf-market span.zf-mono { display: none; }
-  .zf-top > .zf-nav {
-    grid-column: 1 / -1; grid-row: 2; justify-self: stretch; display: flex; -webkit-overflow-scrolling: touch;
-    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent);
-  }
-  .zf-nav-item { min-height: 44px; padding: 0 16px; }
   .zf-main { padding: 8px var(--pad-x) 40px; }
   .zf-card-head { padding: 16px var(--card-pad) 0; }
   .zf-card-body { padding: 14px var(--card-pad) 18px; }
@@ -1538,6 +1223,10 @@
   .zf-sheet-item { min-height: 48px; }
   .zf-rbtn, .zf-iconbtn, .zf-refresh { min-width: 44px; min-height: 44px; }
   .zf-tile { min-height: 44px; }
+  .zf-brand { min-width: 44px; min-height: 44px; }
+  .zf-symbtn { min-height: 44px; }
+  .zf-closecard-ranges button { min-width: 44px; min-height: 44px; padding: 4px 9px; display: inline-flex; align-items: center; justify-content: center; }
+  .zf a[href*="tradingview.com"] { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; }
 }
 @media (max-width: 420px) {
   .zf-market { position: relative; width: 44px; padding: 0; margin: 0; justify-content: center; }
@@ -1720,13 +1409,14 @@
 @media (prefers-reduced-motion: reduce) { .zf-skeleton-block::after { animation: none; opacity: 0; } }
 
 .zf-shell-skel {
-  display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 16px; padding: 16px;
-  min-height: 100dvh; align-items: start;
+  display: grid; grid-template-columns: 228px minmax(0, 1fr); gap: 16px; padding: 12px;
+  min-height: 100dvh; align-items: stretch;
 }
 .zf-skel-rail {
-  display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 14px 0;
-  border-radius: 16px; background: hsl(var(--surface-2)); border: 1px solid hsl(var(--border));
+  display: flex; flex-direction: column; align-items: stretch; gap: 14px; padding: 14px 10px;
+  height: calc(100dvh - 24px); border-radius: 10px; background: hsl(var(--card)); border: 1px solid hsl(var(--border));
 }
+.zf-skel-rail-links { display:flex; flex-direction:column; gap:7px; margin-top:12px; }
 .zf-main-skel { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
 .zf-skel-top { display: flex; align-items: center; gap: 12px; padding: 4px 0; }
 .zf-skel-pills { display: flex; gap: 8px; margin-left: auto; }
@@ -1744,9 +1434,11 @@
   .zf-skel-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .zf-skel-columns { grid-template-columns: 1fr; }
 }
-@media (max-width: 720px) {
+@media (max-width: 768px) {
   .zf-shell-skel { grid-template-columns: 1fr; padding: 12px; }
   .zf-skel-rail, .zf-skel-pills { display: none; }
+  .zf-skel-top { padding-top:max(4px, env(safe-area-inset-top)); }
+  .zf-main-skel { padding-bottom:max(12px, env(safe-area-inset-bottom)); }
 }
 
 .zf-broker-skel-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: var(--gap); }
@@ -1838,7 +1530,7 @@
 .zf-portfolio > .zf-card { background: transparent; box-shadow: none; }
 
 .zf-pstats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
-.zf-pstat { padding: 16px; justify-content: space-between; gap: 12px; min-height: 128px; }
+.zf-pstat { padding: 16px; justify-content: space-between; gap: 12px; min-height: 128px; container-type: inline-size; }
 .zf-pstat-val { font-size: clamp(19px, 1.9vw, 26px); }
 
 .zf-portfolio-scope {
@@ -1933,6 +1625,14 @@
 .zf-search-wrap { position: relative; display: block; }
 .zf-search-wrap svg { position: absolute; left: 10px; top: 50%; width: 14px; height: 14px; transform: translateY(-50%); color: hsl(var(--muted-foreground)); pointer-events: none; }
 .zf-filters .zf-search-wrap .zf-input { padding-left: 30px; }
+/* Touch: these selectors are specific enough to beat the global 16px floor in
+   index.css, so they are raised here. The tab-panel rule uses !important
+   because the panel re-skin it overrides is itself !important. */
+@media (pointer: coarse) {
+  .zf-searchpill input, .zf-filters .zf-input { font-size: 16px; }
+  .zf-tab-panel input:not([type="checkbox"]):not([type="radio"]),
+  .zf-tab-panel select, .zf-tab-panel textarea { font-size: 16px !important; }
+}
 .zf-table-status { padding: 34px 20px; text-align: center; font-size: 13px; color: hsl(var(--muted-foreground)); }
 .zf-link { border: 0; background: transparent; padding: 0; color: hsl(var(--brand-ink)); font: inherit; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
 .zf-table-foot {
@@ -1997,4 +1697,173 @@
   .zf-outcome { grid-template-columns: 1fr; gap: 14px; }
   .zf-outcome-donut { max-width: 170px; margin: 0 auto; }
   .zf-filters { padding: 12px; }
+}
+
+/* Enterprise workspace shell and shared panel primitives. */
+.zf {
+  --rail-w: 228px;
+  --rail-inset: 12px;
+  --atmosphere: none;
+  --dot: transparent;
+  background-image: none;
+  min-height: 100dvh;
+}
+.zf::before { display: none !important; }
+.zf-rail {
+  flex: 0 0 var(--rail-w);
+  width: var(--rail-w);
+  height: calc(100dvh - 24px);
+  margin: 12px;
+  align-items: stretch;
+  border-radius: 10px;
+  padding: 12px 8px;
+  gap: 12px;
+}
+.zf-rail[data-collapsed="true"] { --rail-w: 60px; align-items: center; }
+.zf-sidebar-brand { display:flex; align-items:center; gap:6px; min-height:40px; padding:0 4px; }
+.zf-sidebar-home { display:flex; align-items:center; gap:9px; min-width:0; flex:1; color:inherit; background:transparent; border:0; font:650 15px var(--ff-body); text-align:left; cursor:pointer; }
+.zf-sidebar-brand-name { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.zf-sidebar-collapse { display:inline-flex; align-items:center; justify-content:center; width:32px; height:32px; border:1px solid hsl(var(--border)); border-radius:6px; color:hsl(var(--muted-foreground)); background:transparent; cursor:pointer; }
+.zf-sidebar-collapse svg { width:16px; height:16px; }
+.zf-rail-mid { display:flex; flex:1; flex-direction:column; gap:16px; width:100%; overflow:auto; padding:2px 0; }
+.zf-rail-group { display:flex; flex-direction:column; align-items:stretch; gap:2px; }
+.zf-rail-group-label { padding:0 10px 5px; color:hsl(var(--muted-foreground)); font-size:10px; font-weight:600; }
+.zf-rail .zf-rbtn { width:100%; height:38px; min-height:38px; padding:0 10px; justify-content:flex-start; gap:10px; border-radius:6px; font-size:12px; }
+.zf-rail .zf-rbtn svg { width:16px; height:16px; flex:0 0 16px; }
+.zf-rail .zf-rbtn[aria-current="page"] { color:hsl(var(--brand-ink)); background:hsl(var(--accent)); font-weight:600; }
+.zf-rail .zf-rbtn[aria-current="page"]:hover { background:hsl(var(--accent)); color:hsl(var(--brand-ink)); }
+.zf-rail-footer { display:flex; flex-direction:column; align-items:stretch; gap:4px; border-top:1px solid hsl(var(--border)); padding-top:8px; }
+.zf-rail-footer [data-radix-popper-content-wrapper] { z-index:var(--z-pop); }
+.zf-rail[data-collapsed="true"] .zf-sidebar-brand-name,
+.zf-rail[data-collapsed="true"] .zf-rail-group-label,
+.zf-rail[data-collapsed="true"] .zf-rail-label { display:none; }
+.zf-rail[data-collapsed="true"] .zf-sidebar-brand { justify-content:center; flex-wrap:wrap; }
+.zf-rail[data-collapsed="true"] .zf-sidebar-home { justify-content:center; flex:0 0 100%; }
+.zf-rail[data-collapsed="true"] .zf-sidebar-collapse { width:42px; }
+.zf-rail[data-collapsed="true"] .zf-rail .zf-rbtn,
+.zf-rail[data-collapsed="true"] .zf-rbtn { justify-content:center; padding:0; }
+.zf-stage { min-width:0; height:100dvh; overflow:auto; }
+.zf-top { grid-template-columns:minmax(0,1fr) auto; gap:12px; padding-top:12px; }
+.zf-top-left { gap:12px; }
+.zf-brand { padding:0; background:transparent; border:0; box-shadow:none; }
+.zf-brand:hover { background:transparent; }
+.zf-section-context { border-left:1px solid hsl(var(--border)); padding-left:12px; color:hsl(var(--muted-foreground)); font-size:13px; font-weight:550; }
+.zf-top-right { gap:6px; }
+.zf-header-actions { display:inline-flex; align-items:center; gap:4px; }
+.zf-header-actions .zf-assistant-trigger { width:auto; gap:7px; padding-inline:10px; border:1px solid hsl(var(--border)); }
+.zf-header-actions .zf-assistant-trigger span { font-size:12px; font-weight:600; }
+.zf-glass, .zf-top .zf-glass { background:hsl(var(--card)); border-color:hsl(var(--border)); box-shadow:none; -webkit-backdrop-filter:none; backdrop-filter:none; }
+.zf-market, .zf-top-right > .zf-pills { border-radius:6px; }
+.zf-card, .zf-pstat, .zf-pchart, .zf-kpi, .glass-card { border-radius:var(--radius-card); box-shadow:var(--shadow-1); }
+.zf-card:hover, .zf-tile:hover, .zf-wl-tile:hover { transform:none; box-shadow:var(--shadow-1); }
+.zf-main { padding-top:18px; }
+.zf-h1 { font-family:var(--ff-body); font-style:normal; font-weight:650; letter-spacing:-.035em; }
+.zf-h1 em { color:inherit; font-style:normal; }
+.zf-num, .zf-mono, .font-mono, table { font-variant-numeric:tabular-nums; }
+.fno-sum-val { font-family:var(--ff-mono); font-variant-numeric:tabular-nums; }
+.zf-position-desktop-table { display:block; }
+.zf-position-mobile-list { display:none; }
+.zf-data-panel { min-width:0; border:1px solid hsl(var(--border)); border-radius:var(--radius-card); background:hsl(var(--card)); box-shadow:var(--shadow-1); }
+.zf-filter-toolbar { display:flex; align-items:center; flex-wrap:wrap; gap:8px; }
+.zf-section-header { display:flex; align-items:flex-start; justify-content:space-between; gap:16px; min-width:0; }
+.zf-status-indicator { display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:600; }
+.zf-status-indicator svg { width:14px; height:14px; }
+.zf-status-indicator[data-tone="up"] { color:hsl(var(--profit)); }
+.zf-status-indicator[data-tone="down"] { color:hsl(var(--loss)); }
+.zf-status-indicator[data-tone="warning"] { color:hsl(var(--warning)); }
+.zf-status-indicator[data-tone="flat"] { color:hsl(var(--muted-foreground)); }
+.zf-data-panel :where(input,textarea,select) { min-width:0; }
+.zf-tilt { transform:none !important; transition:none !important; will-change:auto !important; }
+.zf-tilt-spot { display:none !important; }
+@media (max-width:1200px) and (min-width:769px) {
+  .zf-rail { --rail-w:216px; }
+  .zf-user-text { display:none; }
+  .zf-user { padding-right:8px; }
+}
+@media (max-width:768px) {
+  .zf { --rail-w:0px; display:block; min-height:100dvh; height:auto; overflow:visible; }
+  .zf-rail { display:none; }
+  .zf-stage { height:auto; min-height:100dvh; overflow:visible; }
+  .zf-top { grid-template-columns:minmax(0,1fr) auto; }
+  .zf-section-context { display:none; }
+  .zf-top-right { gap:4px; }
+  .zf-top-right > .zf-pills { gap:2px; padding:2px; }
+  .zf-header-actions { gap:2px; }
+  .zf-header-actions .zf-assistant-trigger { width:44px; padding:0; justify-content:center; }
+  .zf-header-actions .zf-assistant-trigger span { display:none; }
+  .zf-position-desktop-table { display:none; }
+  .zf-position-mobile-list { display:grid; gap:8px; padding:10px; }
+  .zf-lot-table-scroll { display:block; }
+  .zf-pager { min-height:44px; }
+  .zf-position-mobile-list button { min-height:44px; }
+}
+@media (max-width:420px) {
+  .zf-market-text, .zf-market-time, .zf-header-actions .zf-theme-control[aria-label="Light theme"] { display:none; }
+  .zf-top { gap:6px; }
+  .zf-top-left { gap:6px; }
+  .zf-brand-mark, .zf-brand-mark svg { width:30px; height:30px; }
+  .zf-iconbtn, .zf-refresh { width:44px; height:44px; }
+  .zf-header-actions .zf-assistant-trigger { width:44px; min-width:44px; height:44px; }
+  .zf-top-right { gap:2px; }
+}
+
+.zf-position-mobile-card { min-width:0; padding:12px; border:1px solid hsl(var(--border)); border-radius:var(--radius-card); background:hsl(var(--card)); }
+.zf-position-mobile-head { display:flex; align-items:flex-start; justify-content:space-between; gap:10px; }
+.zf-position-market { flex:0 0 auto; border:1px solid hsl(var(--border)); border-radius:4px; padding:2px 5px; color:hsl(var(--muted-foreground)); font:500 9px var(--ff-mono); white-space:nowrap; }
+.zf-position-mobile-name { max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; margin:3px 0 0; color:hsl(var(--muted-foreground)); font-size:11px; }
+.zf-position-mobile-value { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:10px; padding:9px 0; border-top:1px solid hsl(var(--border)); border-bottom:1px solid hsl(var(--border)); color:hsl(var(--muted-foreground)); font-size:11px; }
+.zf-position-mobile-value strong { font:600 13px var(--ff-mono); font-variant-numeric:tabular-nums; }
+.zf-position-mobile-value[data-tone="up"] strong, .zf-position-mobile-metrics dd[data-tone="up"] { color:hsl(var(--profit)); }
+.zf-position-mobile-value[data-tone="down"] strong, .zf-position-mobile-metrics dd[data-tone="down"] { color:hsl(var(--loss)); }
+.zf-position-mobile-metrics { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px 12px; margin:10px 0 0; }
+.zf-position-mobile-metrics > div { min-width:0; }
+.zf-position-mobile-metrics dt { color:hsl(var(--muted-foreground)); font-size:10px; }
+.zf-position-mobile-metrics dd { margin:2px 0 0; overflow-wrap:anywhere; color:hsl(var(--foreground)); font:500 11px var(--ff-mono); font-variant-numeric:tabular-nums; }
+.zf-position-mobile-note { margin:8px 0 0; color:hsl(var(--muted-foreground)); font-size:11px; }
+.zf-position-details-toggle { display:flex; align-items:center; justify-content:center; width:100%; min-height:44px; gap:6px; margin-top:9px; border:0; border-top:1px solid hsl(var(--border)); background:transparent; color:hsl(var(--brand-ink)); font-size:12px; font-weight:600; }
+.zf-position-details-toggle svg { width:15px; height:15px; }
+.zf-position-mobile-lots { display:grid; gap:8px; padding-top:8px; }
+.zf-position-mobile-lot { min-width:0; padding:10px; border:1px solid hsl(var(--border)); border-radius:6px; background:hsl(var(--secondary)); }
+.zf-position-mobile-lot-head { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:6px; font-size:11px; }
+.zf-position-mobile-lot-head strong { font:600 11px var(--ff-mono); }
+.zf-position-mobile-actions { display:flex; gap:8px; margin-top:8px; }
+.zf-position-mobile-actions button { min-height:44px; flex:1; gap:6px; }
+@media (max-width:768px) {
+  .zf-filters input, .zf-filters [role="combobox"], .zf-filters > button { min-height:44px; height:44px; }
+  .zf-filters.zf-filter-toolbar { align-items:flex-end; }
+  .zf-menu-btn { display:inline-flex; }
+  .zf-top { position:sticky; top:0; z-index:30; background:hsl(var(--background) / .97); padding-top:max(8px, env(safe-area-inset-top)); }
+  .zf-main { padding-bottom:max(18px, env(safe-area-inset-bottom)); }
+  .zf-sheet { padding-bottom:max(16px, env(safe-area-inset-bottom)); }
+}
+@media (hover:hover) and (pointer:fine) {
+  .zf-rail .zf-rbtn:hover:not([aria-current="page"]) { background:hsl(var(--accent)); }
+  .zf-sidebar-collapse:hover { background:hsl(var(--accent)); }
+}
+.zf-watch-mobile-list, .zf-history-mobile-list { display:none; }
+.zf-watch-mobile-card, .zf-history-mobile-card { min-width:0; padding:12px; border:1px solid hsl(var(--border)); border-radius:var(--radius-card); background:hsl(var(--card)); }
+.zf-watch-mobile-head, .zf-history-mobile-head { display:flex; align-items:flex-start; justify-content:space-between; gap:10px; }
+.zf-watch-mobile-head > div { display:flex; min-width:0; flex-direction:column; }
+.zf-watch-mobile-head strong, .zf-history-mobile-head strong { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:hsl(var(--foreground)); font-size:13px; }
+.zf-watch-mobile-head > div > span, .zf-history-mobile-head > span { color:hsl(var(--muted-foreground)); font-size:11px; }
+.zf-watch-mobile-status { flex:0 0 auto; border:1px solid hsl(var(--border)); border-radius:999px; padding:3px 8px; color:hsl(var(--muted-foreground)); font-size:10px; font-weight:600; }
+.zf-watch-mobile-status[data-tone="entry"] { color:hsl(var(--profit)); border-color:hsl(var(--profit) / .28); }
+.zf-watch-mobile-status[data-tone="target"] { color:hsl(var(--brand-ink)); border-color:hsl(var(--brand) / .3); }
+.zf-watch-mobile-status[data-tone="sl"] { color:hsl(var(--warning)); border-color:hsl(var(--warning) / .35); }
+.zf-watch-mobile-card dl, .zf-history-mobile-card dl { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px 12px; margin:12px 0 0; }
+.zf-watch-mobile-card dl > div, .zf-history-mobile-card dl > div { min-width:0; }
+.zf-watch-mobile-card dt, .zf-history-mobile-card dt { color:hsl(var(--muted-foreground)); font-size:10px; }
+.zf-watch-mobile-card dd, .zf-history-mobile-card dd { margin:2px 0 0; overflow-wrap:anywhere; color:hsl(var(--foreground)); font:500 11px var(--ff-mono); font-variant-numeric:tabular-nums; }
+.zf-history-mobile-card dd[data-tone="up"] { color:hsl(var(--profit)); }
+.zf-history-mobile-card dd[data-tone="down"] { color:hsl(var(--loss)); }
+.zf-watch-mobile-actions { display:flex; gap:8px; margin-top:10px; }
+.zf-watch-mobile-actions button { min-height:44px; flex:1; gap:6px; }
+@media (max-width:768px) {
+  .zf-watch-desktop-table, .zf-history-desktop-table { display:none; }
+  .zf-watch-mobile-list, .zf-history-mobile-list { display:grid; gap:8px; padding:10px; }
+  .zf-watch-mobile-list button { min-height:44px; }
+}
+@media (max-width:390px) {
+  .zf-watch-mobile-card, .zf-history-mobile-card { padding:10px; }
+  .zf-watch-mobile-status { white-space:normal; text-align:center; }
 }

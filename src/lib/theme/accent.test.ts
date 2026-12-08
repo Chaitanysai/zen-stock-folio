@@ -32,7 +32,7 @@ describe("accent tokens", () => {
     expect(accentTokens({ h: 220, s: 85, l: 35 }, "light")["--brand-foreground"]).toBe("0 0% 100%");
   });
 
-  it("keeps the default brand close to today's orange", () => {
-    expect(DEFAULT_ACCENT).toEqual({ h: 16, s: 88, l: 59 });
+  it("defaults to the institutional steel-blue brand", () => {
+    expect(DEFAULT_ACCENT).toEqual({ h: 217, s: 78, l: 48 });
   });
 });

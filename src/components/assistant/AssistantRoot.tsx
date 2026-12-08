@@ -4,7 +4,6 @@ import { useAuth } from "@/contexts/AuthContext";
 import type { AssistantPageContext } from "@/lib/assistant/schemas";
 import { suggestionsForSection } from "@/lib/assistant/toolCatalog";
 import { sectionFromSlug } from "@/lib/navigation/routes";
-import { AssistantLauncher } from "./AssistantLauncher";
 import { AssistantPanel } from "./AssistantPanel";
 import { useAssistant } from "./useAssistant";
 
@@ -20,14 +19,26 @@ import { useAssistant } from "./useAssistant";
 export interface AssistantRootProps {
   /** Selected Charts instrument, passed only from the Charts section (B1.2). */
   chartEntity?: { ticker: string; market: "NSE" | "US" } | null;
+  /** Controlled drawer state. Omitted, the component keeps its own. */
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
 }
 
-export default function AssistantRoot({ chartEntity }: AssistantRootProps = {}) {
+export default function AssistantRoot({ chartEntity, open: controlledOpen, onOpenChange }: AssistantRootProps = {}) {
   const { user } = useAuth();
   const userId = user?.id ?? null;
   const params = useParams();
   const section = sectionFromSlug(params.section);
-  const [open, setOpen] = useState(false);
+  const [internalOpen, setInternalOpen] = useState(false);
+  const isControlled = controlledOpen !== undefined;
+  const open = isControlled ? controlledOpen : internalOpen;
+  const setOpen = useCallback(
+    (next: boolean) => {
+      if (!isControlled) setInternalOpen(next);
+      onOpenChange?.(next);
+    },
+    [isControlled, onOpenChange],
+  );
 
   // Screen hints come from the app's own router, never from arbitrary client
   // strings. An unknown route is omitted; the Charts ticker is a hint only.
@@ -42,8 +53,6 @@ export default function AssistantRoot({ chartEntity }: AssistantRootProps = {}) 
 
   const assistant = useAssistant(userId, pageContext);
 
-  const toggle = useCallback(() => setOpen((previous) => !previous), []);
-
   // ⌘/Ctrl + J toggles the panel. Not a browser shortcut, and it does not
   // intercept typing shortcuts inside inputs.
   useEffect(() => {
@@ -51,17 +60,16 @@ export default function AssistantRoot({ chartEntity }: AssistantRootProps = {}) 
       if (!(event.metaKey || event.ctrlKey) || event.altKey) return;
       if (event.key !== "j" && event.key !== "J") return;
       event.preventDefault();
-      setOpen((previous) => !previous);
+      setOpen(!open);
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, []);
+  }, [open, setOpen]);
 
   if (!userId) return null;
 
   return (
     <>
-      <AssistantLauncher open={open} onToggle={toggle} />
       <AssistantPanel
         open={open}
         onOpenChange={setOpen}

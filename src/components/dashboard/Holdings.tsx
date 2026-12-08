@@ -179,7 +179,7 @@ export function HoldingsCard({
                         </button>
                       </td>
                       <td>{r.qty.toLocaleString("en-IN")}</td>
-                      <td>₹{num2(r.avg)}</td>
+                      <td>{r.avg === null ? "—" : `₹${num2(r.avg)}`}</td>
                       <td>{r.ltp === null ? "—" : `₹${num2(r.ltp)}`}</td>
                       <td>{r.value === null ? "—" : inr(r.value)}</td>
                       <td className={cls}>{r.pnl === null ? "—" : signedInr(r.pnl)}</td>

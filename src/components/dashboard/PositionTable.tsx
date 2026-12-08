@@ -25,7 +25,7 @@ import {
   AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import EditTransactionDialog from "@/components/EditTransactionDialog";
-import { AddTradeButton, EmptyState, ImportButton } from "./ui";
+import { AddTradeButton, EmptyState, FilterToolbar, ImportButton, SectionHeader } from "./ui";
 
 const PAGE_SIZE = 10;
 
@@ -223,16 +223,12 @@ export default function PositionTable({
   return (
     <>
       <section className="glass-card overflow-hidden zf-in" aria-labelledby="zf-positions-title">
-        <div className="flex flex-wrap items-start justify-between gap-3 border-b border-border px-4 py-4 sm:px-5">
-          <div>
-            <h2 className="text-base font-semibold tracking-tight text-foreground" id="zf-positions-title">
-              Position history
-            </h2>
-            <p className="mt-0.5 font-mono text-[11px] text-muted-foreground">
-              {positions.length} position{positions.length === 1 ? "" : "s"} · open and closed · INR totals, native prices
-            </p>
-          </div>
-          <div className="flex flex-wrap items-center gap-2">
+        <SectionHeader
+          id="zf-positions-title"
+          title="Position history"
+          description={<><span className="font-mono">{positions.length}</span> position{positions.length === 1 ? "" : "s"} · open and closed · INR totals, native prices</>}
+          className="border-b border-border px-4 py-4 sm:px-5"
+          action={<div className="flex flex-wrap items-center gap-2">
             <Button variant="outline" size="sm" className="gap-1.5 text-xs" onClick={exportCsv} disabled={filtered.length === 0}>
               <Download className="h-3.5 w-3.5" /> Export CSV
             </Button>
@@ -246,10 +242,10 @@ export default function PositionTable({
             >
               <TriangleAlert className="h-3.5 w-3.5" /> Reset data
             </Button>
-          </div>
-        </div>
+          </div>}
+        />
 
-        <div className="zf-filters">
+        <FilterToolbar className="zf-filters" label="Filter position history">
           <label className="zf-field zf-field-search">
             <span className="zf-field-label">Search</span>
             <span className="zf-search-wrap">
@@ -300,7 +296,7 @@ export default function PositionTable({
           <Button variant="ghost" size="sm" className="gap-1.5 text-xs" onClick={resetFilters}>
             <X className="h-3.5 w-3.5" /> Reset
           </Button>
-        </div>
+        </FilterToolbar>
 
         {loading ? (
           <div className="zf-table-status" role="status">Loading positions…</div>
@@ -322,7 +318,7 @@ export default function PositionTable({
         ) : (
           <>
             <div
-              className="zf-wide-table-scroll"
+              className="zf-wide-table-scroll zf-position-desktop-table"
               role="region"
               aria-label="Position history table, scrolls sideways on small screens"
               tabIndex={0}
@@ -383,6 +379,36 @@ export default function PositionTable({
                   })}
                 </TableBody>
               </Table>
+            </div>
+            <div className="zf-position-mobile-list" role="group" aria-label="Position history cards">
+              {visible.map((position) => {
+                const factor = positionInrFactor(position, usdInr);
+                const currency: Currency = position.currency;
+                const invested = positionFact(position.invested, factor);
+                const marketValue = positionFact(position.marketValue, factor);
+                const unrealised = positionFact(position.unrealised, factor);
+                const total = positionFact(positionTotalPnl(position), factor);
+                const isOpen = expanded.has(position.key);
+                const detailId = `zf-mobile-detail-${position.key.replace(/[^a-z0-9]/gi, "-")}`;
+                return (
+                  <PositionMobileCard
+                    key={position.key}
+                    position={position}
+                    expanded={isOpen}
+                    detailId={detailId}
+                    currency={currency}
+                    invested={invested}
+                    marketValue={marketValue}
+                    unrealised={unrealised}
+                    totalInr={total}
+                    usdInr={usdInr}
+                    stocks={stocks}
+                    onToggle={() => toggleExpanded(position.key)}
+                    onEdit={(index, stock) => setEditing({ index, stock })}
+                    onDelete={(index, stock) => setDeleting({ index, stock, ticker: stock.ticker })}
+                  />
+                );
+              })}
             </div>
             <div className="zf-table-foot">
               <span>
@@ -502,6 +528,96 @@ export default function PositionTable({
         </AlertDialogContent>
       </AlertDialog>
     </>
+  );
+}
+
+function PositionMobileCard({
+  position, expanded, detailId, currency, invested, marketValue, unrealised, totalInr, usdInr,
+  stocks, onToggle, onEdit, onDelete,
+}: {
+  position: Position;
+  expanded: boolean;
+  detailId: string;
+  currency: Currency;
+  invested: number | null;
+  marketValue: number | null;
+  unrealised: number | null;
+  totalInr: number | null;
+  usdInr: number | null;
+  stocks: PortfolioStock[];
+  onToggle: () => void;
+  onEdit: (index: number, stock: PortfolioStock) => void;
+  onDelete: (index: number, stock: PortfolioStock) => void;
+}) {
+  const tone = (value: number | null) => value === null ? "flat" : value >= 0 ? "up" : "down";
+  const money = (value: number | null) => value === null ? "—" : formatInr(value);
+  const signed = (value: number | null) => value === null ? "—" : signedInr(value);
+  const factor = positionInrFactor(position, usdInr);
+  return (
+    <article className="zf-position-mobile-card" aria-labelledby={`${detailId}-title`}>
+      <div className="zf-position-mobile-head">
+        <div className="min-w-0">
+          <div className="flex min-w-0 items-center gap-2">
+            <strong id={`${detailId}-title`} className="truncate">{position.ticker}</strong>
+            <span className="zf-position-market">{position.market} · {position.currency}</span>
+          </div>
+          <p className="zf-position-mobile-name" title={position.name}>{position.name}</p>
+        </div>
+        <span className={`inline-flex shrink-0 rounded-full border px-2 py-0.5 font-mono text-[10px] font-semibold ${statusTone[position.status]}`}>
+          {POSITION_STATUS_LABEL[position.status]}
+        </span>
+      </div>
+      <div className="zf-position-mobile-value" data-tone={tone(totalInr)}>
+        <span>Total P&amp;L</span><strong>{signed(totalInr)}</strong>
+      </div>
+      <dl className="zf-position-mobile-metrics">
+        <div><dt>Held</dt><dd>{position.remainingQty || "—"}</dd></div>
+        <div><dt>Avg buy</dt><dd>{formatNative(position.avgBuy, currency, 2)}</dd></div>
+        <div><dt>CMP</dt><dd>{formatNative(position.price, currency, 2)}</dd></div>
+        <div><dt>Invested</dt><dd>{money(invested)}{position.investedUnknownLots > 0 && <sup aria-hidden="true">*</sup>}</dd></div>
+        <div><dt>Market value</dt><dd>{position.remainingQty === 0 ? "—" : money(marketValue)}</dd></div>
+        <div><dt>Realised</dt><dd data-tone={tone(positionFact(position.realised, factor))}>{signed(positionFact(position.realised, factor))}</dd></div>
+        <div><dt>Unrealised</dt><dd data-tone={tone(unrealised)}>{position.remainingQty === 0 ? "—" : signed(unrealised)}</dd></div>
+      </dl>
+      {position.investedUnknownLots > 0 && (
+        <p className="zf-position-mobile-note">* Excludes {position.investedUnknownLots} lot(s) with no recorded cost</p>
+      )}
+      <button type="button" className="zf-position-details-toggle" aria-expanded={expanded} aria-controls={detailId} onClick={onToggle}>
+        {expanded ? <ChevronDown aria-hidden="true" /> : <ChevronRight aria-hidden="true" />}
+        {expanded ? "Hide" : "Show"} {position.lots.length} transaction{position.lots.length === 1 ? "" : "s"}
+      </button>
+      {expanded && (
+        <div id={detailId} className="zf-position-mobile-lots">
+          {position.lots.map((lot, index) => {
+            const stock = lot.stock;
+            const stockIndex = stocks.indexOf(stock);
+            const result = positionFact(lot.realised, factor);
+            return (
+              <section className="zf-position-mobile-lot" key={`${stock.statementFingerprint ?? "lot"}-${index}`} aria-label={`${lotStatusLabel(stock)} transaction ${index + 1}`}>
+                <div className="zf-position-mobile-lot-head">
+                  <span>{lotStatusLabel(stock)}</span>
+                  <strong>{formatNative(stock.entryPrice, currency, 2)} × {stock.quantity}</strong>
+                </div>
+                <dl className="zf-position-mobile-metrics">
+                  <div><dt>Entry</dt><dd>{stock.entryDate ?? "Unknown"}</dd></div>
+                  <div><dt>Exit</dt><dd>{stock.exitDate ?? "—"}</dd></div>
+                  <div><dt>Exit price</dt><dd>{formatNative(stock.exitPrice, currency, 2)}</dd></div>
+                  <div><dt>Result</dt><dd data-tone={tone(result)}>{signed(result)}{lot.realisedBasis === "reported" && <span className="ml-1 text-[9px] text-muted-foreground">reported</span>}</dd></div>
+                </dl>
+                <div className="zf-position-mobile-actions">
+                  <Button variant="outline" size="sm" aria-label={`Edit ${stock.ticker} transaction`} disabled={stockIndex < 0} onClick={() => onEdit(stockIndex, stock)}>
+                    <Pencil aria-hidden="true" /> Edit
+                  </Button>
+                  <Button variant="outline" size="sm" className="text-loss" aria-label={`Delete ${stock.ticker} transaction`} disabled={stockIndex < 0} onClick={() => onDelete(stockIndex, stock)}>
+                    <Trash2 aria-hidden="true" /> Delete
+                  </Button>
+                </div>
+              </section>
+            );
+          })}
+        </div>
+      )}
+    </article>
   );
 }
 

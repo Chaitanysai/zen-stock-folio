@@ -1,6 +1,6 @@
-import { useLayoutEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
+import { useEffect, useState, type MouseEvent, type ReactNode } from "react";
 import {
-  Bell, ChevronDown, HelpCircle, Info, LogOut, Menu, Moon, Pencil, Search, Sun,
+  Bell, ChevronDown, ChevronLeft, ChevronRight, HelpCircle, Info, LogOut, Menu, Moon, Pencil, Search, Sparkles, Sun,
 } from "lucide-react";
 import LogoMark from "@/components/LogoMark";
 import AccentPicker from "@/components/AccentPicker";
@@ -13,7 +13,7 @@ import { Sheet, SheetContent, SheetDescription, SheetTitle } from "@/components/
 import type { PriceAlert } from "@/data/sampleData";
 import type { ThemeName } from "@/hooks/useThemeReveal";
 import { inr } from "@/lib/dashboard/format";
-import { NAV_GROUPS, PRIMARY_NAV, navItem, type ActiveTab } from "./nav";
+import { NAV_GROUPS, navItem, type ActiveTab } from "./nav";
 import { RefreshControl, type RefreshOutcome } from "./RefreshControl";
 
 export type { ThemeName };
@@ -27,125 +27,75 @@ function Tip({ label, side = "bottom", children }: { label: string; side?: "bott
   );
 }
 
-// ─── Left icon rail ───────────────────────────────────────────────────────────
+// ─── Labeled, collapsible workspace sidebar ───────────────────────────────────
 interface RailProps {
   tab: ActiveTab;
   onSelect: (id: ActiveTab) => void;
-  theme: ThemeName;
-  onTheme: (theme: ThemeName, event: MouseEvent<HTMLElement>) => void;
   onHelp: () => void;
   onSignOut: () => void;
 }
 
-export function Rail({ tab, onSelect, theme, onTheme, onHelp, onSignOut }: RailProps) {
-  const navRef = useRef<HTMLElement | null>(null);
-  const pillRef = useRef<HTMLSpanElement | null>(null);
-
-  // The pill is measured from the active button so its size always matches the
-  // button's box (the rail shrinks at short viewports). Width and height stay
-  // equal so the highlight remains a perfect circle while it travels. CSS owns
-  // the token-driven transition; this effect only measures and places it.
-  useLayoutEffect(() => {
-    const nav = navRef.current;
-    const pill = pillRef.current;
-    if (!nav || !pill) return;
-
-    const targetFor = () => {
-      const active = nav.querySelector<HTMLElement>('[aria-current="page"]');
-      return active
-        ? { x: active.offsetLeft, y: active.offsetTop, w: active.offsetWidth, h: active.offsetHeight }
-        : null;
-    };
-
-    const place = (target: { x: number; y: number; w: number; h: number }) => {
-      pill.style.transform = `translate(${target.x}px, ${target.y}px)`;
-      pill.style.width = `${target.w}px`;
-      pill.style.height = `${target.h}px`;
-    };
-
-    const sync = () => {
-      const next = targetFor();
-      if (!next) {
-        pill.style.opacity = "0";
-        return;
-      }
-      place(next);
-      pill.dataset.ready = "";
-    };
-
-    const next = targetFor();
-    if (!next) {
-      pill.style.opacity = "0";
-      return;
-    }
-
-    place(next);
-    pill.dataset.ready = "";
-
-    const observer = new ResizeObserver(sync);
-    observer.observe(nav);
-    return () => observer.disconnect();
-  }, [tab]);
-
+export function Rail({ tab, onSelect, onHelp, onSignOut }: RailProps) {
+  const [collapsed, setCollapsed] = useState(() => {
+    try { return localStorage.getItem("zf-sidebar-collapsed") === "1"; }
+    catch { return false; }
+  });
+  useEffect(() => {
+    try { localStorage.setItem("zf-sidebar-collapsed", collapsed ? "1" : "0"); }
+    catch { /* storage unavailable: keep the current in-memory preference */ }
+  }, [collapsed]);
   return (
-    <aside className="zf-rail zf-glass" aria-label="Section rail">
-      <div className="zf-theme" role="group" aria-label="Theme">
-        <Tip label="Light theme" side="right">
-          <button type="button" className="zf-rbtn" aria-label="Light theme" aria-pressed={theme === "light"} onClick={(e) => onTheme("light", e)}>
-            <Sun aria-hidden="true" />
-          </button>
-        </Tip>
-        <Tip label="Dark theme" side="right">
-          <button type="button" className="zf-rbtn" aria-label="Dark theme" aria-pressed={theme === "dark"} onClick={(e) => onTheme("dark", e)}>
-            <Moon aria-hidden="true" />
-          </button>
-        </Tip>
-        <AccentPicker />
+    <aside className="zf-rail zf-glass" aria-label="Workspace navigation" data-collapsed={collapsed}>
+      <div className="zf-sidebar-brand">
+        <button type="button" className="zf-sidebar-home" onClick={() => onSelect("overview")} aria-label="ZenFolio, go to overview">
+          <span className="zf-brand-mark"><LogoMark size={32} /></span>
+          <span className="zf-sidebar-brand-name">ZenFolio</span>
+        </button>
+        <button type="button" className="zf-sidebar-collapse" aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"} aria-expanded={!collapsed} aria-controls="zf-rail-nav" onClick={() => setCollapsed((value) => !value)}>
+          {collapsed ? <ChevronRight aria-hidden="true" /> : <ChevronLeft aria-hidden="true" />}
+        </button>
       </div>
-
-      <nav className="zf-rail-mid" aria-label="Sections" ref={navRef}>
-        <span ref={pillRef} className="zf-rail-pill" aria-hidden="true" />
-        {NAV_GROUPS.map((group, index) => (
+      <nav className="zf-rail-mid" id="zf-rail-nav" aria-label="Sections">
+        {NAV_GROUPS.map((group) => (
           <div key={group.label} className="zf-rail-group" role="group" aria-label={group.label}>
-            {index > 0 && <span className="zf-rail-sep" aria-hidden="true" />}
+            <span className="zf-rail-group-label">{group.label}</span>
             {group.items.map(({ id, label, icon: Icon }) => (
               <Tip key={id} label={label} side="right">
-                <button
-                  type="button"
-                  className="zf-rbtn"
-                  aria-label={label}
-                  aria-current={tab === id ? "page" : undefined}
-                  onClick={() => onSelect(id)}
-                >
-                  <Icon aria-hidden="true" />
+                <button type="button" className="zf-rbtn" aria-label={label}
+                  aria-current={tab === id ? "page" : undefined} onClick={() => onSelect(id)}>
+                  <Icon aria-hidden="true" /><span className="zf-rail-label">{label}</span>
                 </button>
               </Tip>
             ))}
           </div>
         ))}
       </nav>
-
-      <div className="zf-rail-group">
+      <div className="zf-rail-footer">
+        <AccentPicker />
         <Tip label="Help and guide" side="right">
           <button type="button" className="zf-rbtn" aria-label="Help and guide" onClick={onHelp}>
-            <HelpCircle aria-hidden="true" />
+            <HelpCircle aria-hidden="true" /><span className="zf-rail-label">Help and guide</span>
           </button>
         </Tip>
         <Tip label="Sign out" side="right">
           <button type="button" className="zf-rbtn zf-danger" aria-label="Sign out" onClick={onSignOut}>
-            <LogOut aria-hidden="true" />
+            <LogOut aria-hidden="true" /><span className="zf-rail-label">Sign out</span>
           </button>
         </Tip>
       </div>
     </aside>
   );
 }
-
 // ─── Top bar ──────────────────────────────────────────────────────────────────
 interface TopBarProps {
   tab: ActiveTab;
   onSelect: (id: ActiveTab) => void;
   onMenu: () => void;
+  theme: ThemeName;
+  onTheme: (theme: ThemeName, event: MouseEvent<HTMLElement>) => void;
+  onAssistant: () => void;
+  /** Whether the AssistZF drawer is open, so the trigger can report its own state. */
+  assistantOpen: boolean;
   market: { isOpen: boolean; label: string; description: string; istTime: string };
   onRefresh: () => Promise<RefreshOutcome>;
   refreshing: boolean;
@@ -165,88 +115,7 @@ interface TopBarProps {
 export function TopBar(props: TopBarProps) {
   const { tab, onSelect, market, triggeredAlerts } = props;
   const [bellOpen, setBellOpen] = useState(false);
-  const extraTab = PRIMARY_NAV.includes(tab) ? null : tab;
-  // The current section is appended as an extra pill only while the header has
-  // room for it; an overflowed pill leaves a clipped crescent of its indicator.
-  const [fitExtra, setFitExtra] = useState(true);
-  const pills = extraTab && fitExtra ? [...PRIMARY_NAV, extraTab] : PRIMARY_NAV;
   const count = triggeredAlerts.length;
-
-  // Sliding active-pill indicator: measure the active button so the fill can
-  // travel between pills instead of snapping. position starts hidden and only
-  // becomes visible once measured, so it never flies in from the left on mount.
-  const pillNavRef = useRef<HTMLElement | null>(null);
-  const [indicator, setIndicator] = useState({ x: 0, w: 0 });
-  const [indicatorReady, setIndicatorReady] = useState(false);
-
-  useLayoutEffect(() => {
-    const nav = pillNavRef.current;
-    if (!nav) return;
-    const header = nav.closest<HTMLElement>(".zf-top");
-
-    const syncExtra = () => {
-      if (!extraTab || nav.clientWidth === 0) return;
-      if (window.matchMedia("(max-width: 768px)").matches) {
-        setFitExtra(true);
-        return;
-      }
-      const left = header?.querySelector<HTMLElement>(".zf-top-left");
-      const right = header?.querySelector<HTMLElement>(".zf-top-right");
-      if (!left || !right) return;
-      const probe = document.createElement("span");
-      probe.className = "zf-nav-item";
-      probe.textContent = navItem(extraTab).label;
-      probe.style.cssText = "position:absolute;visibility:hidden;pointer-events:none;";
-      nav.appendChild(probe);
-      const extraWidth = probe.offsetWidth;
-      probe.remove();
-      const compactWidth = nav.scrollWidth - (fitExtra ? extraWidth : 0);
-      const available = right.getBoundingClientRect().left - left.getBoundingClientRect().right - 24;
-      const fits = available >= compactWidth + extraWidth + 2;
-      setFitExtra((current) => (current === fits ? current : fits));
-    };
-
-    const measure = () => {
-      const active = nav.querySelector<HTMLElement>('[aria-current="page"]');
-      if (!active) {
-        // Collapse the fill too: an absolutely positioned indicator left at its
-        // old width still counts toward the nav's scrollable overflow.
-        setIndicator({ x: 0, w: 0 });
-        setIndicatorReady(false);
-        return;
-      }
-      setIndicator({ x: active.offsetLeft, w: active.offsetWidth });
-      setIndicatorReady(true);
-      // Narrow headers scroll the pill row; reveal the active pill so the
-      // indicator never shows up as a clipped crescent at the scroll edge.
-      const pad = 4;
-      const start = active.offsetLeft - pad;
-      const end = active.offsetLeft + active.offsetWidth + pad;
-      let next = nav.scrollLeft;
-      if (start < nav.scrollLeft) next = start;
-      else if (end > nav.scrollLeft + nav.clientWidth) next = end - nav.clientWidth;
-      if (next !== nav.scrollLeft) {
-        const starts = Array.from(nav.querySelectorAll<HTMLElement>(".zf-nav-item"))
-          .map((el) => el.offsetLeft - pad)
-          .filter((s) => s <= start && s + nav.clientWidth >= end);
-        if (starts.length > 0) {
-          const ahead = starts.filter((s) => s >= next).sort((a, b) => a - b);
-          next = ahead[0] ?? starts.sort((a, b) => b - a)[0];
-        }
-        nav.scrollLeft = next;
-      }
-    };
-
-    syncExtra();
-    measure();
-    const ro = new ResizeObserver(() => {
-      syncExtra();
-      measure();
-    });
-    ro.observe(nav);
-    if (header) ro.observe(header);
-    return () => ro.disconnect();
-  }, [tab, pills.length, fitExtra, extraTab]);
 
   return (
     <header className="zf-top">
@@ -258,29 +127,10 @@ export function TopBar(props: TopBarProps) {
           <span className="zf-brand-mark"><LogoMark size={34} /></span>
           <span className="zf-brand-name">ZenFolio</span>
         </button>
+        <span className="zf-section-context">{navItem(tab).label}</span>
       </div>
 
-      <nav className="zf-nav zf-pills zf-glass" aria-label="Primary" ref={pillNavRef}>
-        {/* Decorative sliding fill behind the active pill. aria-hidden keeps it out of the
-            accessibility tree; each button still carries aria-current for assistive tech. */}
-        <span
-          className="zf-nav-indicator"
-          data-ready={indicatorReady ? "" : undefined}
-          style={{ transform: `translateX(${indicator.x}px)`, width: indicator.w }}
-          aria-hidden="true"
-        />
-        {pills.map((id) => (
-          <button
-            key={id}
-            type="button"
-            className="zf-nav-item"
-            aria-current={tab === id ? "page" : undefined}
-            onClick={() => onSelect(id)}
-          >
-            {navItem(id).label}
-          </button>
-        ))}
-      </nav>
+
 
       <div className="zf-top-right">
         <div className="zf-pills zf-glass">
@@ -292,6 +142,7 @@ export function TopBar(props: TopBarProps) {
 
           <RefreshControl busy={props.refreshing} onRefresh={props.onRefresh} />
           <span className="zf-sr-only" role="status" aria-live="polite">{props.refreshStatus}</span>
+
 
           <Tip label="Search symbols">
             <button type="button" className="zf-iconbtn" aria-label="Search symbols" aria-haspopup="dialog" onClick={props.onSearch}>
@@ -343,6 +194,11 @@ export function TopBar(props: TopBarProps) {
           </Tip>
         </div>
 
+        <div className="zf-header-actions">
+          <Tip label="Light theme"><button type="button" className="zf-iconbtn zf-theme-control" aria-label="Light theme" aria-pressed={props.theme === "light"} onClick={(event) => props.onTheme("light", event)}><Sun aria-hidden="true" /></button></Tip>
+          <Tip label="Dark theme"><button type="button" className="zf-iconbtn zf-theme-control" aria-label="Dark theme" aria-pressed={props.theme === "dark"} onClick={(event) => props.onTheme("dark", event)}><Moon aria-hidden="true" /></button></Tip>
+          <Tip label={props.assistantOpen ? "Close AssistZF" : "Open AssistZF"}><button type="button" className="zf-iconbtn zf-assistant-trigger" aria-label={props.assistantOpen ? "Close AssistZF" : "Open AssistZF"} aria-haspopup="dialog" aria-expanded={props.assistantOpen} aria-controls="zf-assistant-panel" onClick={props.onAssistant}><Sparkles aria-hidden="true" /><span>AssistZF</span></button></Tip>
+        </div>
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <button type="button" className="zf-user zf-glass" aria-label={`Account menu for ${props.userName}`}>

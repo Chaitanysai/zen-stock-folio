@@ -305,7 +305,7 @@ export default function AIInsights({ stocks, trades = [] }: Props) {
                 onClick={fetchAnalysis}
                 aria-label="Refresh portfolio analysis"
                 title="Refresh portfolio analysis"
-                className={`flex h-9 w-9 items-center justify-center rounded-lg border border-border/70 bg-background/50 text-primary transition-colors hover:bg-accent disabled:opacity-50 ${focusRing}`}
+                className={`flex h-9 w-9 items-center justify-center rounded-lg border border-border/70 bg-background/50 text-primary transition-colors hover:bg-accent disabled:opacity-50 max-[768px]:min-h-11 max-[768px]:min-w-11 ${focusRing}`}
               >
                 <RefreshCw size={15} className={analysisLoading ? "motion-safe:animate-spin" : ""} aria-hidden="true" />
               </button>
@@ -316,7 +316,7 @@ export default function AIInsights({ stocks, trades = [] }: Props) {
                 aria-expanded={analysisOpen}
                 aria-controls={analysisId}
                 title={analysisOpen ? "Collapse portfolio analysis" : "Expand portfolio analysis"}
-                className={`flex h-9 w-9 items-center justify-center rounded-lg border border-border/70 bg-background/50 text-muted-foreground transition-colors hover:bg-accent hover:text-foreground ${focusRing}`}
+                className={`flex h-9 w-9 items-center justify-center rounded-lg border border-border/70 bg-background/50 text-muted-foreground transition-colors hover:bg-accent hover:text-foreground max-[768px]:min-h-11 max-[768px]:min-w-11 ${focusRing}`}
               >
                 {analysisOpen
                   ? <ChevronUp size={15} aria-hidden="true" />
@@ -403,7 +403,7 @@ export default function AIInsights({ stocks, trades = [] }: Props) {
                 setChatError(null);
               }}
               aria-label="Clear chat"
-              className={`flex h-9 shrink-0 items-center gap-1.5 rounded-lg border border-loss/25 bg-loss/10 px-3 text-xs font-semibold text-loss transition-colors hover:bg-loss/15 ${focusRing}`}
+              className={`flex h-9 shrink-0 items-center gap-1.5 rounded-lg border border-loss/25 bg-loss/10 px-3 text-xs font-semibold text-loss transition-colors hover:bg-loss/15 max-[768px]:min-h-11 ${focusRing}`}
             >
               <Trash2 size={13} aria-hidden="true" /> Clear
             </button>
@@ -495,7 +495,7 @@ export default function AIInsights({ stocks, trades = [] }: Props) {
               disabled={!input.trim() || chatLoading}
               aria-label="Send message"
               title="Send message"
-              className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground shadow-sm transition-colors hover:bg-primary/90 disabled:cursor-not-allowed disabled:border disabled:border-border/70 disabled:bg-muted disabled:text-muted-foreground disabled:shadow-none ${focusRing}`}
+              className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground shadow-sm transition-colors hover:bg-primary/90 disabled:cursor-not-allowed disabled:border disabled:border-border/70 disabled:bg-muted disabled:text-muted-foreground disabled:shadow-none max-[768px]:min-h-11 max-[768px]:min-w-11 ${focusRing}`}
             >
               <Send size={16} aria-hidden="true" />
             </button>

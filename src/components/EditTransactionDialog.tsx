@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { AlertCircle, CheckCircle2, TrendingUp } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { currencyOf } from "@/lib/portfolio/valuation";
 import { currencySymbol } from "@/lib/portfolio/display";
@@ -147,9 +148,9 @@ const EditTransactionDialog = ({ stock, open, onOpenChange, onSave }: EditTransa
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="Active">🟢 Active (Open)</SelectItem>
-                    <SelectItem value="Sold Profit">✅ Closed (Profit)</SelectItem>
-                    <SelectItem value="Sold Loss">❌ Closed (Loss)</SelectItem>
+                    <SelectItem value="Active"><span className="inline-flex items-center gap-2"><TrendingUp className="h-3.5 w-3.5 text-profit" aria-hidden="true" />Active (Open)</span></SelectItem>
+                    <SelectItem value="Sold Profit"><span className="inline-flex items-center gap-2"><CheckCircle2 className="h-3.5 w-3.5 text-profit" aria-hidden="true" />Closed (Profit)</span></SelectItem>
+                    <SelectItem value="Sold Loss"><span className="inline-flex items-center gap-2"><AlertCircle className="h-3.5 w-3.5 text-loss" aria-hidden="true" />Closed (Loss)</span></SelectItem>
                     <SelectItem value="Sold">Closed (P&amp;L unavailable)</SelectItem>
                   </SelectContent>
                 </Select>

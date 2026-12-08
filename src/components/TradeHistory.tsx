@@ -3,7 +3,7 @@ import { PortfolioStock, calcProfitLoss, calcHoldingDays, hasKnownCost } from "@
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { History } from "lucide-react";
+import { CheckCircle2, History, XCircle } from "lucide-react";
 
 interface TradeHistoryProps {
   stocks: PortfolioStock[];
@@ -67,7 +67,8 @@ const TradeHistory = ({ stocks }: TradeHistoryProps) => {
           </p>
         </div>
       ) : (
-      <div className="overflow-x-auto">
+      <>
+      <div className="overflow-x-auto zf-history-desktop-table">
         <Table className="min-w-[860px] [font-variant-numeric:tabular-nums]">
           <TableHeader>
             <TableRow className="hover:bg-transparent border-border">
@@ -127,7 +128,7 @@ const TradeHistory = ({ stocks }: TradeHistoryProps) => {
                         </Badge>
                       ) : (
                         <Badge variant="outline" className={`text-xs ${pl >= 0 ? "border-profit text-profit bg-profit/10" : "border-loss text-loss bg-loss/10"}`}>
-                          {pl >= 0 ? "✅ Profit" : "❌ Loss"}
+                          <span className="inline-flex items-center gap-1"><span aria-hidden="true">{pl >= 0 ? <CheckCircle2 size={13} /> : <XCircle size={13} />}</span>{pl >= 0 ? "Profit" : "Loss"}</span>
                         </Badge>
                       )}
                     </TableCell>
@@ -137,6 +138,29 @@ const TradeHistory = ({ stocks }: TradeHistoryProps) => {
           </TableBody>
         </Table>
       </div>
+      <div className="zf-history-mobile-list" role="group" aria-label="Completed trade cards">
+        {filtered.map((stock, index) => {
+          const pl = calcProfitLoss(stock);
+          const plPct = pl !== null && hasKnownCost(stock) && stock.exitPrice
+            ? ((stock.exitPrice - stock.entryPrice) / stock.entryPrice) * 100
+            : null;
+          const days = calcHoldingDays(stock.entryDate, stock.exitDate);
+          return (
+            <article className="zf-history-mobile-card" key={"mobile-" + stock.ticker + "-" + index}>
+              <div className="zf-history-mobile-head"><strong>{stock.ticker}</strong><span>{stock.stockName}</span></div>
+              <dl>
+                <div><dt>Entry</dt><dd>{hasKnownCost(stock) ? "₹" + stock.entryPrice.toFixed(1) : "—"}</dd></div>
+                <div><dt>Exit</dt><dd>{stock.exitPrice === undefined ? "—" : "₹" + stock.exitPrice.toFixed(2)}</dd></div>
+                <div><dt>Quantity</dt><dd>{stock.quantity}</dd></div>
+                <div><dt>Holding</dt><dd>{days === null ? "—" : days + " days"}</dd></div>
+                <div><dt>P&amp;L</dt><dd data-tone={pl === null ? "flat" : pl >= 0 ? "up" : "down"}>{pl === null ? "Unavailable" : (pl >= 0 ? "+" : "−") + "₹" + Math.abs(pl).toLocaleString("en-IN", { maximumFractionDigits: 0 })}</dd></div>
+                <div><dt>P&amp;L %</dt><dd data-tone={plPct === null ? "flat" : plPct >= 0 ? "up" : "down"}>{plPct === null ? "—" : (plPct >= 0 ? "+" : "−") + Math.abs(plPct).toFixed(2) + "%"}</dd></div>
+              </dl>
+            </article>
+          );
+        })}
+      </div>
+      </>
       )}
     </div>
   );

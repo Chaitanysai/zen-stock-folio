@@ -22,8 +22,8 @@ const openTrade: FnOTrade = {
 
 function setup(trades: FnOTrade[] = [openTrade]) {
   const onUpdate = vi.fn();
-  render(<FnOTable trades={trades} onUpdate={onUpdate} />);
-  return { onUpdate };
+  const view = render(<FnOTable trades={trades} onUpdate={onUpdate} />);
+  return { ...view, onUpdate };
 }
 
 beforeEach(() => {
@@ -183,7 +183,7 @@ describe("FnOTable deletion", () => {
     fireEvent.click(within(alert).getByRole("button", { name: "Cancel" }));
     await waitFor(() => expect(screen.queryByRole("alertdialog")).not.toBeInTheDocument());
     expect(onUpdate).not.toHaveBeenCalled();
-    expect(screen.getByText("RELIANCE")).toBeInTheDocument();
+    expect(within(screen.getByRole("table")).getByText("RELIANCE")).toBeInTheDocument();
   });
 
   it("deletes only the confirmed trade through onUpdate", async () => {
@@ -194,5 +194,52 @@ describe("FnOTable deletion", () => {
     fireEvent.click(within(alert).getByRole("button", { name: "Delete trade" }));
 
     expect(onUpdate).toHaveBeenCalledWith([]);
+  });
+});
+
+describe("FnOTable mobile summary cards", () => {
+  it("keeps the long symbol visible and preserves edit and delete actions in expanded details", async () => {
+    const symbol = "INTERNATIONAL_DEVELOPMENT_FINANCE_CORPORATION";
+    const { container } = setup([{ ...openTrade, symbol }]);
+    const card = container.querySelector(".fno-mobile-card") as HTMLElement;
+
+    expect(within(card).getByText(symbol)).toHaveAttribute("title", symbol);
+    fireEvent.click(within(card).getByRole("button", { name: "Show trade details" }));
+    fireEvent.click(within(card).getByRole("button", { name: `Edit ${symbol} trade` }));
+    expect(await screen.findByRole("dialog", { name: "Edit F&O Trade" })).toBeInTheDocument();
+  });
+
+  it("handles a 9-digit position value, a -99.9% loss, missing live price, and 100+ rows", () => {
+    const stressTrade: FnOTrade = {
+      ...openTrade,
+      id: "fno-edge-stress",
+      symbol: "EDGE_STRESS",
+      entryPrice: 39_999,
+      exitPrice: 39.999,
+      lots: 100,
+      lotSize: 250,
+      ltp: undefined,
+      status: "Closed Loss",
+    };
+    const { container, rerender } = setup([stressTrade]);
+    const card = container.querySelector(".fno-mobile-card") as HTMLElement;
+
+    expect(within(card).getByText(/[−-]99\.9%/)).toBeInTheDocument();
+    expect(within(card).getByText(/₹9989\.75L/)).toBeInTheDocument();
+    expect(within(card).getByText("LTP").parentElement).toHaveTextContent("₹40.00");
+
+    const manyTrades = Array.from({ length: 101 }, (_, index) => ({
+      ...openTrade,
+      id: `fno-edge-${index}`,
+      symbol: `EDGE${index}`,
+    }));
+    rerender(<FnOTable trades={manyTrades} onUpdate={vi.fn()} />);
+    expect(container.querySelectorAll(".fno-mobile-card")).toHaveLength(101);
+  });
+
+  it("renders the empty state for zero trades", () => {
+    setup([]);
+    expect(screen.getByText("No F&O trades found")).toBeInTheDocument();
+    expect(document.querySelector(".fno-mobile-list")).not.toBeInTheDocument();
   });
 });

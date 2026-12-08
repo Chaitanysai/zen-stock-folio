@@ -311,7 +311,7 @@ const PortfolioCharts = ({ stocks }: PortfolioChartsProps) => {
               aria-label="Chart ticker"
               value={selectedKeyValue}
               onChange={(e) => setSelectedKey(e.target.value)}
-              className="h-9 rounded-lg border border-border bg-secondary px-3 text-xs font-medium font-mono text-foreground outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring"
+              className="h-9 rounded-lg border border-border bg-secondary px-3 text-xs font-medium font-mono text-foreground outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring max-[768px]:min-h-11"
             >
               {chartStocks.map((s) => (
                 <option key={positionKey(s)} value={positionKey(s)}>
@@ -328,7 +328,7 @@ const PortfolioCharts = ({ stocks }: PortfolioChartsProps) => {
                   type="button"
                   aria-pressed={candleRange === r}
                   onClick={() => setCandleRange(r)}
-                  className={`min-h-7 rounded-md px-2.5 py-1 text-[10px] font-mono transition-colors ${
+                  className={`min-h-7 rounded-md px-2.5 py-1 text-[10px] font-mono transition-colors max-[768px]:min-h-11 max-[768px]:min-w-11 ${
                     candleRange === r
                       ? "bg-primary text-primary-foreground font-semibold shadow-sm"
                       : "text-muted-foreground hover:bg-background/70 hover:text-foreground"

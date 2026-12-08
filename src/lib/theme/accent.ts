@@ -2,13 +2,13 @@ export interface Accent { h: number; s: number; l: number }
 export type AccentTheme = "light" | "dark";
 
 export const ACCENT_STORAGE_KEY = "zf-accent";
-export const DEFAULT_ACCENT: Accent = { h: 16, s: 88, l: 59 };
+export const DEFAULT_ACCENT: Accent = { h: 217, s: 78, l: 48 };
 
 export const ACCENT_PRESETS: { id: string; label: string; accent: Accent }[] = [
-  { id: "ember", label: "Ember", accent: DEFAULT_ACCENT },
+  { id: "ember", label: "Ember", accent: { h: 24, s: 86, l: 54 } },
   { id: "teal", label: "Teal", accent: { h: 174, s: 72, l: 38 } },
   { id: "emerald", label: "Emerald", accent: { h: 152, s: 62, l: 36 } },
-  { id: "blue", label: "Blue", accent: { h: 214, s: 78, l: 48 } },
+  { id: "blue", label: "Steel blue", accent: DEFAULT_ACCENT },
   { id: "violet", label: "Violet", accent: { h: 262, s: 68, l: 52 } },
   { id: "rose", label: "Rose", accent: { h: 344, s: 74, l: 50 } },
 ];

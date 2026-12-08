@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { PriceAlert } from "@/data/sampleData";
-import { Bell, BellRing, Plus, Trash2, X } from "lucide-react";
+import { Bell, BellRing, CircleDot, Plus, Target, Trash2, TriangleAlert, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
@@ -76,9 +76,9 @@ const PriceAlerts = ({ alerts, onAddAlert, onDeleteAlert, onDismissAlert }: Pric
                   <Select value={form.type} onValueChange={v => setForm(p => ({ ...p, type: v as PriceAlert["type"] }))}>
                     <SelectTrigger id="alert-type" aria-label="Alert type" className="bg-secondary border-border text-sm"><SelectValue /></SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="target_hit">🎯 Target Hit</SelectItem>
-                      <SelectItem value="sl_hit">🛑 Stop Loss Hit</SelectItem>
-                      <SelectItem value="entry_zone">🟢 Entry Zone</SelectItem>
+                      <SelectItem value="target_hit"><span className="inline-flex items-center gap-2"><Target className="h-3.5 w-3.5" aria-hidden="true" />Target Hit</span></SelectItem>
+                      <SelectItem value="sl_hit"><span className="inline-flex items-center gap-2"><TriangleAlert className="h-3.5 w-3.5 text-warning" aria-hidden="true" />Stop Loss Hit</span></SelectItem>
+                      <SelectItem value="entry_zone"><span className="inline-flex items-center gap-2"><CircleDot className="h-3.5 w-3.5 text-profit" aria-hidden="true" />Entry Zone</span></SelectItem>
                     </SelectContent>
                   </Select>
                 </div>
@@ -111,14 +111,14 @@ const PriceAlerts = ({ alerts, onAddAlert, onDeleteAlert, onDismissAlert }: Pric
         {/* Triggered alerts */}
         {triggeredAlerts.length > 0 && (
           <div className="space-y-2">
-            <h3 className="text-xs font-semibold text-warning uppercase tracking-wider">🔔 Triggered</h3>
+            <h3 className="inline-flex items-center gap-1.5 text-xs font-semibold text-warning uppercase tracking-wider"><BellRing className="h-3.5 w-3.5" aria-hidden="true" />Triggered</h3>
             {triggeredAlerts.map(a => (
               <div key={a.id} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-warning/30 bg-warning/10 px-3 py-2.5">
                 <div className="flex flex-wrap items-center gap-2">
                   <BellRing className="h-4 w-4 shrink-0 text-warning" />
                   <span className="font-mono text-sm font-semibold text-primary">{a.ticker}</span>
                   <span className="text-xs text-muted-foreground">
-                    {a.type === "target_hit" ? "🎯 Target" : a.type === "sl_hit" ? "🛑 SL" : "🟢 Entry"} — ₹{a.targetPrice}
+                    <AlertTypeLabel type={a.type} /> — ₹{a.targetPrice}
                   </span>
                 </div>
                 <Button variant="ghost" size="icon" className="h-8 w-8" aria-label={`Dismiss alert for ${a.ticker}`} onClick={() => onDismissAlert(a.id)}>
@@ -138,7 +138,7 @@ const PriceAlerts = ({ alerts, onAddAlert, onDeleteAlert, onDismissAlert }: Pric
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="font-mono text-sm font-semibold text-primary">{a.ticker}</span>
                   <Badge variant="outline" className="text-[10px]">
-                    {a.type === "target_hit" ? "🎯 Target" : a.type === "sl_hit" ? "🛑 SL" : "🟢 Entry"}
+                    <AlertTypeLabel type={a.type} />
                   </Badge>
                   <span className="text-xs text-muted-foreground">
                     {a.direction === "above" ? "≥" : "≤"} ₹{a.targetPrice}
@@ -168,5 +168,15 @@ const PriceAlerts = ({ alerts, onAddAlert, onDeleteAlert, onDismissAlert }: Pric
     </div>
   );
 };
+
+function AlertTypeLabel({ type }: { type: PriceAlert["type"] }) {
+  const config = {
+    target_hit: { Icon: Target, label: "Target" },
+    sl_hit: { Icon: TriangleAlert, label: "Stop loss" },
+    entry_zone: { Icon: CircleDot, label: "Entry" },
+  }[type];
+  const { Icon } = config;
+  return <span className="inline-flex items-center gap-1"><Icon className="h-3 w-3" aria-hidden="true" />{config.label}</span>;
+}
 
 export default PriceAlerts;

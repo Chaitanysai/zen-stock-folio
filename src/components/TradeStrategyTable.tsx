@@ -5,7 +5,7 @@ import { Progress } from "@/components/ui/progress";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
-import { MoreHorizontal, Pencil, Target, Trash2 } from "lucide-react";
+import { AlertTriangle, CheckCircle2, MoreHorizontal, Pencil, Target, Trash2, XCircle } from "lucide-react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -184,12 +184,13 @@ const TradeStrategyTable = ({ trades, onEdit, onDelete }: TradeStrategyTableProp
                       </span>
                     </TableCell>
                     <TableCell>
-                      <span className={`text-xs font-medium ${
+                      <span className={`inline-flex items-center gap-1.5 rounded border px-2 py-1 text-xs font-medium ${
                         slRisk.level === "safe" ? "text-profit" :
                         slRisk.level === "risk" ? "text-warning" :
                         "text-loss"
                       }`}>
-                        {slRisk.emoji} {slRisk.label}
+                        {slRisk.level === "safe" ? <CheckCircle2 size={13} aria-hidden="true" /> : slRisk.level === "risk" ? <AlertTriangle size={13} aria-hidden="true" /> : <XCircle size={13} aria-hidden="true" />}
+                        {slRisk.label}
                       </span>
                     </TableCell>
                   </TableRow>

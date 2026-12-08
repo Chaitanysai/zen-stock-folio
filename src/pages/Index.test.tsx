@@ -121,9 +121,7 @@ describe("Index dashboard", () => {
     fireEvent.click(within(rail).getByRole("button", { name: "Watchlist" }));
     expect(within(rail).getByRole("button", { name: "Watchlist" })).toHaveAttribute("aria-current", "page");
     expect(screen.getByRole("heading", { level: 1, name: "Watchlist" })).toBeInTheDocument();
-    // The pill navigation mirrors the active page.
-    const pills = screen.getByRole("navigation", { name: "Primary" });
-    expect(within(pills).getByRole("button", { name: "Watchlist" })).toHaveAttribute("aria-current", "page");
+    expect(screen.queryByRole("navigation", { name: "Primary" })).not.toBeInTheDocument();
   });
 
   it("opens the section named in the URL when loaded directly", async () => {

@@ -127,7 +127,7 @@ const Landing = () => {
   const marketLabel = market.isOpen ? "Market live" : market.phase === "pre-open" ? "Pre-open" : "Market closed";
 
   return (
-    <div ref={rootRef} className="zl">
+    <div ref={rootRef} className="zl zf-public">
       <a href="#zl-main" className="zl-skip">Skip to content</a>
       <div className="zl-atmos" aria-hidden="true" />
 

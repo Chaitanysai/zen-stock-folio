@@ -1,4 +1,4 @@
-﻿/**
+/**
  * FnOTable.tsx
  * F&O Portfolio Journal — tracks stock futures and options positions.
  *
@@ -7,10 +7,12 @@
  */
 
 import { useState, useEffect, useCallback } from "react";
+import "@/styles/fno.css";
 import { useMarketStatus } from "@/hooks/useMarketStatus";
 import { apiFetch } from "@/lib/api";
+import { DataPanel, FilterToolbar } from "@/components/dashboard/ui";
 import {
-  Plus, RefreshCw, CheckCircle2, XCircle, Clock,
+  Activity, Plus, RefreshCw, CheckCircle2, XCircle, Clock,
   AlertCircle, Trash2, Edit2,
 } from "lucide-react";
 import {
@@ -41,261 +43,7 @@ interface LivePrice {
 
 // Scoped to F&O. Portalled surfaces use the equivalent global shadcn tokens as
 // fallbacks because they render outside the .zf token scope.
-const CSS = `
-.fno-wrap {
-  font-family:var(--ff-body,'Inter',-apple-system,sans-serif); height:100%;
-  display:flex; flex-direction:column; background:var(--bg-card,hsl(var(--card)));
-  color:var(--tx-700,hsl(var(--foreground)));
-}
-.fno-wrap button { font-family:inherit; }
-.fno-wrap button:focus-visible, .fno-modal button:focus-visible,
-.fno-alert button:focus-visible, .fno-input:focus-visible, .fno-select:focus-visible {
-  outline:2px solid hsl(var(--ring)); outline-offset:2px;
-}
 
-/* Toolbar */
-.fno-toolbar {
-  display:flex; align-items:center; justify-content:space-between; gap:16px;
-  padding:14px 20px; border-bottom:1px solid var(--bd-50,hsl(var(--border)));
-  background:var(--bg-card,hsl(var(--card))); flex-shrink:0;
-}
-.fno-toolbar-left { min-width:0; }
-.fno-toolbar-right { display:flex; align-items:center; gap:8px; flex-shrink:0; }
-.fno-title { font-size:15px; font-weight:700; color:var(--tx-900,hsl(var(--foreground))); letter-spacing:-.02em; }
-.fno-sub-text { font-size:11px; color:var(--tx-400,hsl(var(--muted-foreground))); font-weight:500; margin-top:3px; }
-
-/* Filters */
-.fno-filter-row {
-  display:flex; align-items:center; gap:6px; padding:10px 20px;
-  border-bottom:1px solid var(--bd-50,hsl(var(--border)));
-  background:var(--bg-surface,hsl(var(--secondary))); overflow-x:auto;
-}
-.fno-chip {
-  flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center;
-  min-height:30px; padding:5px 12px; border-radius:999px;
-  border:1px solid var(--bd-100,hsl(var(--border))); background:var(--bg-solid,hsl(var(--card)));
-  color:var(--tx-500,hsl(var(--muted-foreground))); cursor:pointer;
-  font-size:11px; font-weight:600; white-space:nowrap;
-  transition:background var(--dur-fast,120ms), color var(--dur-fast,120ms), border-color var(--dur-fast,120ms);
-}
-.fno-chip:hover { border-color:hsl(var(--ring)); color:hsl(var(--brand-ink)); }
-.fno-chip.on { background:hsl(var(--brand-strong)); border-color:hsl(var(--brand-strong)); color:hsl(var(--on-brand)); }
-.fno-chip.ce.on { background:var(--green-bg,hsl(var(--profit)/.08)); border-color:var(--green-bd,hsl(var(--profit)/.22)); color:var(--green,hsl(var(--profit))); }
-.fno-chip.pe.on { background:var(--red-bg,hsl(var(--loss)/.07)); border-color:var(--red-bd,hsl(var(--loss)/.22)); color:var(--red,hsl(var(--loss))); }
-.fno-chip.fut.on { background:var(--accent-dim,hsl(var(--accent))); border-color:var(--accent-bd,hsl(var(--ring))); color:hsl(var(--brand-ink)); }
-.fno-count {
-  display:inline-flex; align-items:center; justify-content:center; min-width:18px; height:18px;
-  padding:0 5px; margin-left:6px; border-radius:999px; background:var(--accent-dim,hsl(var(--accent)));
-  color:currentColor; font-size:9px; font-weight:700; font-variant-numeric:tabular-nums;
-}
-
-/* Summary */
-.fno-summary {
-  display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px;
-  padding:14px 20px; border-bottom:1px solid var(--bd-50,hsl(var(--border)));
-  background:var(--bg-card,hsl(var(--card)));
-}
-.fno-sum-card {
-  min-width:0; padding:12px 14px; background:var(--bg-surface,hsl(var(--secondary)));
-  border:1px solid var(--bd-50,hsl(var(--border))); border-radius:var(--r-md,12px);
-  box-shadow:var(--sh-1,none);
-}
-.fno-sum-lbl { font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.07em; color:var(--tx-400,hsl(var(--muted-foreground))); margin-bottom:5px; }
-.fno-sum-val { font-family:var(--ff-mono,'DM Mono',monospace); font-size:19px; line-height:1.2; font-weight:600; color:var(--tx-900,hsl(var(--foreground))); letter-spacing:-.04em; font-variant-numeric:tabular-nums; }
-.fno-sum-sub { font-size:10px; color:var(--tx-500,hsl(var(--muted-foreground))); margin-top:5px; font-weight:500; font-variant-numeric:tabular-nums; }
-.fno-sum-card.green { background:var(--green-bg,hsl(var(--profit)/.08)); border-color:var(--green-bd,hsl(var(--profit)/.22)); }
-.fno-sum-card.green .fno-sum-val { color:var(--green,hsl(var(--profit))); }
-.fno-sum-card.red { background:var(--red-bg,hsl(var(--loss)/.07)); border-color:var(--red-bd,hsl(var(--loss)/.22)); }
-.fno-sum-card.red .fno-sum-val { color:var(--red,hsl(var(--loss))); }
-.fno-sum-card.amber .fno-sum-val { color:var(--amber,hsl(var(--warning))); }
-
-/* Table */
-.fno-table-wrap { flex:1; min-height:0; overflow:auto; background:var(--bg-solid,hsl(var(--card))); }
-.fno-table-wrap::-webkit-scrollbar { width:6px; height:6px; }
-.fno-table-wrap::-webkit-scrollbar-thumb { background:var(--bd-200,hsl(var(--border))); border-radius:6px; }
-.fno-table { width:100%; min-width:980px; border-collapse:separate; border-spacing:0; }
-.fno-table thead th {
-  position:sticky; top:0; z-index:2; padding:10px 14px;
-  font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.08em;
-  color:var(--tx-400,hsl(var(--muted-foreground))); background:var(--bg-surface,hsl(var(--secondary)));
-  border-bottom:1px solid var(--bd-100,hsl(var(--border))); white-space:nowrap; text-align:left;
-}
-.fno-table thead th.r, .fno-table tbody td.r { text-align:right; }
-.fno-table thead th.c, .fno-table tbody td.c { text-align:center; }
-.fno-table tbody tr { transition:background var(--dur-fast,120ms); }
-.fno-table tbody tr:hover { background:var(--bg-hover,hsl(var(--accent))); }
-.fno-table tbody td {
-  padding:12px 14px; font-size:12.5px; color:var(--tx-500,hsl(var(--muted-foreground)));
-  border-bottom:1px solid var(--bd-50,hsl(var(--border))); vertical-align:middle; white-space:nowrap;
-}
-.fno-table tbody tr:last-child td { border-bottom:none; }
-.fno-symbol { font-size:13px; font-weight:700; color:var(--tx-900,hsl(var(--foreground))); letter-spacing:-.01em; }
-.fno-expiry { font-size:10px; color:var(--tx-400,hsl(var(--muted-foreground))); margin-top:2px; font-weight:500; }
-.fno-expiry-date { font-size:12px; color:var(--tx-700,hsl(var(--foreground))); font-weight:600; }
-.fno-cell-sub { font-size:10px; color:var(--tx-400,hsl(var(--muted-foreground))); margin-top:2px; font-variant-numeric:tabular-nums; }
-.fno-price, .fno-ltp, .fno-pnl, .fno-pnl-sub { font-family:var(--ff-mono,'DM Mono',monospace); font-variant-numeric:tabular-nums; }
-.fno-price { font-size:12.5px; color:var(--tx-700,hsl(var(--foreground))); font-weight:500; }
-.fno-ltp { font-size:12.5px; font-weight:600; color:hsl(var(--brand-ink)); }
-.fno-ltp.live::before { content:''; display:inline-block; width:5px; height:5px; border-radius:50%; background:var(--green,hsl(var(--profit))); margin-right:4px; vertical-align:middle; }
-.fno-pnl { font-size:13px; font-weight:700; }
-.fno-pnl-sub { font-size:10px; margin-top:2px; }
-.fno-pnl.pos, .fno-pnl-sub.pos { color:var(--green,hsl(var(--profit))); }
-.fno-pnl.neg, .fno-pnl-sub.neg { color:var(--red,hsl(var(--loss))); }
-
-/* Badges */
-.fno-badge, .fno-status {
-  display:inline-flex; align-items:center; justify-content:center; white-space:nowrap;
-  font-size:10px; font-weight:700; border:1px solid transparent;
-}
-.fno-badge { min-width:34px; padding:3px 8px; border-radius:var(--r-sm,8px); letter-spacing:.05em; }
-.fno-badge-CE { background:var(--green-bg,hsl(var(--profit)/.08)); color:var(--green,hsl(var(--profit))); border-color:var(--green-bd,hsl(var(--profit)/.22)); }
-.fno-badge-PE { background:var(--red-bg,hsl(var(--loss)/.07)); color:var(--red,hsl(var(--loss))); border-color:var(--red-bd,hsl(var(--loss)/.22)); }
-.fno-badge-FUT, .fno-status-open { background:var(--accent-dim,hsl(var(--accent))); color:hsl(var(--brand-ink)); border-color:var(--accent-bd,hsl(var(--border))); }
-.fno-status { gap:5px; padding:3px 10px; border-radius:999px; }
-.fno-status-profit { background:var(--green-bg,hsl(var(--profit)/.08)); color:var(--green,hsl(var(--profit))); border-color:var(--green-bd,hsl(var(--profit)/.22)); }
-.fno-status-loss { background:var(--red-bg,hsl(var(--loss)/.07)); color:var(--red,hsl(var(--loss))); border-color:var(--red-bd,hsl(var(--loss)/.22)); }
-.fno-status-exp { background:var(--bg-surface,hsl(var(--secondary))); color:var(--tx-500,hsl(var(--muted-foreground))); border-color:var(--bd-100,hsl(var(--border))); }
-
-/* Actions */
-.fno-actions { display:flex; gap:5px; }
-.fno-act-btn {
-  width:30px; height:30px; border-radius:var(--r-sm,8px);
-  border:1px solid var(--bd-50,hsl(var(--border))); background:transparent;
-  display:inline-flex; align-items:center; justify-content:center; cursor:pointer;
-  color:var(--tx-400,hsl(var(--muted-foreground)));
-  transition:background var(--dur-fast,120ms), color var(--dur-fast,120ms), border-color var(--dur-fast,120ms);
-}
-.fno-act-btn:hover { background:var(--red-bg,hsl(var(--loss)/.07)); border-color:var(--red-bd,hsl(var(--loss)/.22)); color:var(--red,hsl(var(--loss))); }
-.fno-act-btn.fno-edit-btn { color:var(--tx-500,hsl(var(--muted-foreground))); }
-.fno-act-btn.fno-edit-btn:hover { background:var(--accent-dim,hsl(var(--accent))); border-color:var(--accent-bd,hsl(var(--ring))); color:hsl(var(--brand-ink)); }
-
-/* Buttons */
-.fno-add-btn, .fno-refresh-btn, .fno-btn-primary, .fno-btn-ghost {
-  display:inline-flex; align-items:center; justify-content:center; gap:7px;
-  min-height:36px; padding:8px 14px; border-radius:var(--r-sm,8px);
-  font-size:12px; font-weight:600; cursor:pointer;
-  transition:background var(--dur-fast,120ms), color var(--dur-fast,120ms), border-color var(--dur-fast,120ms), transform var(--dur-fast,120ms) var(--ease-out);
-}
-.fno-add-btn, .fno-btn-primary {
-  background:hsl(var(--brand-strong)); color:hsl(var(--on-brand));
-  border:1px solid hsl(var(--brand-strong)); box-shadow:var(--sh-1,none);
-}
-.fno-add-btn:hover, .fno-btn-primary:hover { filter:brightness(1.06); transform:translateY(-1px); }
-.fno-refresh-btn, .fno-btn-ghost {
-  background:var(--bg-surface,hsl(var(--secondary))); color:var(--tx-700,hsl(var(--foreground)));
-  border:1px solid var(--bd-100,hsl(var(--border)));
-}
-.fno-refresh-btn:hover, .fno-btn-ghost:hover { background:var(--accent-dim,hsl(var(--accent))); border-color:var(--accent-bd,hsl(var(--ring))); color:hsl(var(--brand-ink)); }
-.fno-add-btn:disabled, .fno-refresh-btn:disabled, .fno-btn-primary:disabled { opacity:.5; cursor:not-allowed; transform:none; }
-.fno-btn-primary { min-height:38px; padding:9px 20px; font-size:13px; }
-.fno-btn-ghost { min-height:38px; padding:9px 20px; font-size:13px; background:transparent; }
-.fno-btn-danger { background:var(--red,hsl(var(--destructive))); color:hsl(var(--destructive-foreground)); border-color:var(--red,hsl(var(--destructive))); }
-.fno-btn-danger:hover { background:var(--red,hsl(var(--destructive))); color:hsl(var(--destructive-foreground)); filter:brightness(1.06); }
-
-/* Empty state */
-.fno-empty { display:flex; flex-direction:column; align-items:center; justify-content:center; padding:56px 20px; gap:12px; }
-.fno-empty-icon { width:48px; height:48px; border-radius:var(--r-md,12px); background:var(--accent-dim,hsl(var(--accent))); border:1px solid var(--accent-bd,hsl(var(--border))); display:flex; align-items:center; justify-content:center; font-size:22px; }
-.fno-empty-title { font-size:15px; font-weight:700; color:var(--tx-900,hsl(var(--foreground))); }
-.fno-empty-sub { font-size:12.5px; color:var(--tx-500,hsl(var(--muted-foreground))); text-align:center; max-width:340px; line-height:1.6; }
-
-/* Radix Dialog / AlertDialog surfaces */
-.fno-modal, .fno-alert {
-  --fno-accent-ink:hsl(var(--primary-foreground));
-  background:var(--bg-solid,hsl(var(--popover))); color:var(--tx-700,hsl(var(--popover-foreground)));
-  border-color:var(--bd-100,hsl(var(--border))); box-shadow:var(--sh-3,0 24px 64px hsl(var(--foreground)/.16));
-}
-.fno-modal { max-width:560px; padding:0; gap:0; border-radius:var(--r-lg,16px); }
-.fno-alert { max-width:440px; border-radius:var(--r-lg,16px); }
-.fno-modal-head { padding:20px 52px 16px 22px; border-bottom:1px solid var(--bd-50,hsl(var(--border))); background:var(--bg-surface,hsl(var(--secondary))); text-align:left; }
-.fno-modal-title { font-size:16px; font-weight:700; color:var(--tx-900,hsl(var(--popover-foreground))); letter-spacing:-.02em; }
-.fno-modal-description { margin-top:5px; font-size:12px; line-height:1.5; color:var(--tx-500,hsl(var(--muted-foreground))); }
-.fno-modal-body { padding:20px 22px; display:flex; flex-direction:column; gap:16px; }
-.fno-modal-footer { padding:14px 22px; border-top:1px solid var(--bd-50,hsl(var(--border))); display:flex; flex-direction:row; gap:10px; justify-content:flex-end; background:var(--bg-surface,hsl(var(--secondary))); }
-.fno-alert-title { color:var(--tx-900,hsl(var(--popover-foreground))); }
-.fno-alert-description { color:var(--tx-500,hsl(var(--muted-foreground))); line-height:1.6; }
-.fno-alert-footer { gap:8px; }
-
-/* Form */
-.fno-field { display:flex; flex-direction:column; gap:6px; min-width:0; }
-.fno-field-row { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
-.fno-label { font-size:11.5px; font-weight:600; color:var(--tx-500,hsl(var(--muted-foreground))); letter-spacing:.01em; }
-.fno-label span { color:var(--red,hsl(var(--destructive))); margin-left:2px; }
-.fno-input, .fno-select {
-  width:100%; min-height:40px; padding:9px 12px; border:1px solid var(--bd-100,hsl(var(--input)));
-  border-radius:var(--r-sm,8px); font-size:13px; color:var(--tx-900,hsl(var(--foreground)));
-  background:var(--bg-surface,hsl(var(--secondary))); font-family:inherit; outline:none;
-  transition:border-color var(--dur-fast,120ms), background var(--dur-fast,120ms), box-shadow var(--dur-fast,120ms);
-}
-.fno-input:focus, .fno-select:focus { border-color:hsl(var(--ring)); background:var(--bg-solid,hsl(var(--card))); box-shadow:0 0 0 3px var(--accent-dim,hsl(var(--accent))); }
-.fno-input::placeholder { color:var(--tx-300,hsl(var(--muted-foreground))); }
-.fno-input[type='number'] { font-variant-numeric:tabular-nums; }
-.fno-select { cursor:pointer; }
-.fno-hint { font-size:10.5px; color:var(--tx-400,hsl(var(--muted-foreground))); }
-.fno-seg { display:flex; gap:5px; }
-.fno-seg-btn {
-  flex:1; min-height:38px; padding:8px; border-radius:var(--r-sm,8px);
-  border:1px solid var(--bd-100,hsl(var(--border))); font-size:12px; font-weight:600;
-  cursor:pointer; font-family:inherit; background:var(--bg-surface,hsl(var(--secondary)));
-  color:var(--tx-500,hsl(var(--muted-foreground))); text-align:center;
-  transition:background var(--dur-fast,120ms), color var(--dur-fast,120ms), border-color var(--dur-fast,120ms);
-}
-.fno-seg-btn:hover { border-color:hsl(var(--ring)); color:hsl(var(--brand-ink)); }
-.fno-seg-btn.on { background:var(--accent-dim,hsl(var(--accent))); border-color:var(--accent-bd,hsl(var(--ring))); color:hsl(var(--brand-ink)); }
-.fno-seg-btn.CE.on { background:var(--green-bg,hsl(var(--profit)/.08)); border-color:var(--green-bd,hsl(var(--profit)/.22)); color:var(--green,hsl(var(--profit))); }
-.fno-seg-btn.PE.on { background:var(--red-bg,hsl(var(--loss)/.07)); border-color:var(--red-bd,hsl(var(--loss)/.22)); color:var(--red,hsl(var(--loss))); }
-.fno-lot-hint { padding:9px 12px; background:var(--accent-dim,hsl(var(--accent))); border:1px solid var(--accent-bd,hsl(var(--border))); border-radius:var(--r-sm,8px); font-size:11.5px; color:hsl(var(--brand-ink)); font-weight:500; }
-.fno-preview { background:var(--bg-surface,hsl(var(--secondary))); border:1px solid var(--bd-50,hsl(var(--border))); border-radius:var(--r-md,12px); padding:12px 14px; display:flex; justify-content:space-between; align-items:center; gap:12px; }
-.fno-preview-item { text-align:center; min-width:0; }
-.fno-preview-lbl { font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.07em; color:var(--tx-400,hsl(var(--muted-foreground))); margin-bottom:4px; }
-.fno-preview-val { font-family:var(--ff-mono,'DM Mono',monospace); font-size:14px; font-weight:700; color:var(--tx-900,hsl(var(--foreground))); font-variant-numeric:tabular-nums; }
-.fno-preview-val.pos { color:var(--green,hsl(var(--profit))); }
-.fno-preview-val.neg { color:var(--red,hsl(var(--loss))); }
-
-@keyframes fno-pulse { 0%,100%{opacity:1} 50%{opacity:.35} }
-@keyframes fno-spin { to { transform:rotate(360deg); } }
-.fno-live-dot { display:inline-block; width:6px; height:6px; border-radius:50%; background:var(--green,hsl(var(--profit))); animation:fno-pulse 2s infinite; vertical-align:middle; margin-right:4px; }
-.fno-spinning { animation:fno-spin .8s linear infinite; }
-
-/* Pinned instrument column while the wide table scrolls (matches the dashboard
-   tables). Backgrounds layer the row's translucent state over the solid surface
-   so scrolled cells never show through. !important beats the .zf-tab-panel
-   th/td reskin in dashboard.css, which would otherwise make the pin translucent. */
-@media (max-width:768px) {
-  .fno-table .fno-pin {
-    position:sticky; left:0; z-index:1;
-    background:var(--bg-solid,hsl(var(--card))) !important;
-    box-shadow:1px 0 0 var(--bd-100,hsl(var(--border)));
-  }
-  .fno-table thead th.fno-pin {
-    z-index:3;
-    background:linear-gradient(var(--bg-surface,hsl(var(--secondary))),var(--bg-surface,hsl(var(--secondary)))),var(--bg-solid,hsl(var(--card))) !important;
-  }
-  .fno-table tbody tr:hover > .fno-pin {
-    background:linear-gradient(var(--bg-hover,hsl(var(--accent))),var(--bg-hover,hsl(var(--accent)))),var(--bg-solid,hsl(var(--card))) !important;
-  }
-}
-@media (max-width:720px) {
-  .fno-toolbar { align-items:stretch; flex-direction:column; gap:12px; padding:12px 14px; }
-  .fno-toolbar-right { display:grid; grid-template-columns:1fr 1fr; width:100%; }
-  .fno-summary { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; padding:12px 14px; }
-  .fno-sum-card { padding:11px 12px; }
-  .fno-sum-val { font-size:17px; }
-  .fno-filter-row { padding:9px 14px; scrollbar-width:thin; }
-}
-@media (max-width:560px) {
-  .fno-modal { width:calc(100% - 1rem); max-height:calc(100dvh - 1rem); }
-  .fno-modal-head { padding:18px 48px 14px 16px; }
-  .fno-modal-body { padding:16px; gap:14px; }
-  .fno-modal-footer { padding:12px 16px; }
-  .fno-field-row { grid-template-columns:1fr; }
-  .fno-preview { flex-wrap:wrap; }
-  .fno-preview-item { flex:1 1 30%; }
-  .fno-alert { width:calc(100% - 2rem); }
-}
-@media (prefers-reduced-motion:reduce) {
-  .fno-wrap *, .fno-modal *, .fno-alert * { animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
-}
-`;
 
 function fmt(n: number) {
   const abs = Math.abs(n);
@@ -525,6 +273,7 @@ export default function FnOTable({ trades, onUpdate }: Props) {
   const [showModal, setShowModal] = useState(false);
   const [editTrade, setEditTrade] = useState<FnOTrade | null>(null);
   const [deleteTarget, setDeleteTarget] = useState<FnOTrade | null>(null);
+  const [expandedTrade, setExpandedTrade] = useState<string | null>(null);
   const [refreshing, setRefreshing] = useState(false);
   const [ltpMap, setLtpMap] = useState<Record<string, number>>({});
   const [ltpSource, setLtpSource] = useState<string>("");
@@ -610,8 +359,8 @@ export default function FnOTable({ trades, onUpdate }: Props) {
 
   return (
     <>
-      <style>{CSS}</style>
-      <div className="fno-wrap">
+
+      <DataPanel className="fno-wrap" aria-label="F&O positions">
         <div className="fno-toolbar">
           <div className="fno-toolbar-left">
             <div>
@@ -654,7 +403,7 @@ export default function FnOTable({ trades, onUpdate }: Props) {
           </div>
         </div>
 
-        <div className="fno-filter-row" role="group" aria-label="Filter F&O trades">
+        <FilterToolbar className="fno-filter-row" label="Filter F&O trades">
           {(["ALL", "Open", "Closed", "FUT", "CE", "PE"] as const).map(f => (
             <button key={f} type="button" aria-pressed={filter === f}
               className={`fno-chip ${f !== "ALL" && f !== "Open" && f !== "Closed" ? f.toLowerCase() : ""} ${filter === f ? "on" : ""}`}
@@ -664,12 +413,12 @@ export default function FnOTable({ trades, onUpdate }: Props) {
               {f === "Closed" && <span className="fno-count">{closed.length}</span>}
             </button>
           ))}
-        </div>
+        </FilterToolbar>
 
         <div className="fno-table-wrap">
           {filtered.length === 0 ? (
             <div className="fno-empty">
-              <div className="fno-empty-icon">📊</div>
+              <div className="fno-empty-icon" aria-hidden="true"><Activity size={20} /></div>
               <div className="fno-empty-title">No F&O trades found</div>
               <div className="fno-empty-sub">
                 {filter === "ALL"
@@ -749,8 +498,58 @@ export default function FnOTable({ trades, onUpdate }: Props) {
               </tbody>
             </table>
           )}
+          {filtered.length > 0 && (
+            <div className="fno-mobile-list" role="group" aria-label="F&amp;O position cards">
+              {filtered.map((t) => {
+                const ltp = t.ltp ?? t.exitPrice ?? t.entryPrice;
+                const pnl = calcFnOPnL(t);
+                const pnlPct = t.entryPrice > 0 ? pnl / (t.entryPrice * t.lots * t.lotSize) * 100 : 0;
+                const pos = pnl >= 0;
+                const hasLive = market.isOpen && t.status === "Open" && !!ltpMap[t.id];
+                const isExpanded = expandedTrade === t.id;
+                const detailId = `fno-mobile-detail-${t.id.replace(/[^a-z0-9]/gi, "-")}`;
+                return (
+                  <article className="fno-mobile-card" key={t.id}>
+                    <div className="fno-mobile-card-top">
+                      <div className="fno-mobile-symbol-wrap">
+                        <strong className="fno-symbol" title={t.symbol}>{t.symbol}</strong>
+                        <span className={`fno-badge fno-badge-${t.instrumentType}`}>{t.instrumentType}</span>
+                        <StatusBadge status={t.status} />
+                      </div>
+                      <div className={`fno-pnl ${pos ? "pos" : "neg"}`}>{sign(pnl)}{fmt(Math.abs(pnl))}</div>
+                    </div>
+                    <dl className="fno-mobile-metrics">
+                      <div><dt>Expiry</dt><dd>{fmtExpiry(t.expiry)}</dd></div>
+                      <div><dt>Strike</dt><dd>{t.strike ? `₹${t.strike.toLocaleString("en-IN")}` : "—"}</dd></div>
+                      <div><dt>Lots × size</dt><dd>{t.lots} × {t.lotSize.toLocaleString("en-IN")}</dd></div>
+                      <div><dt>Entry</dt><dd>₹{fmtP(t.entryPrice)}</dd></div>
+                      <div><dt>LTP</dt><dd className={hasLive ? "fno-ltp live" : "fno-ltp"}>₹{fmtP(ltp)}</dd></div>
+                      <div><dt>P&amp;L</dt><dd className={`fno-pnl-sub ${pos ? "pos" : "neg"}`}>{sign(pnlPct)}{Math.abs(pnlPct).toFixed(1)}%</dd></div>
+                    </dl>
+                    <button type="button" className="fno-mobile-details-toggle" aria-expanded={isExpanded} aria-controls={detailId}
+                      onClick={() => setExpandedTrade(isExpanded ? null : t.id)}>
+                      {isExpanded ? "Hide trade details" : "Show trade details"}
+                    </button>
+                    {isExpanded && (
+                      <div id={detailId} className="fno-mobile-details">
+                        <div><span>Units</span><strong>{(t.lots * t.lotSize).toLocaleString("en-IN")}</strong></div>
+                        <div><span>Entry value</span><strong>{fmt(t.entryPrice * t.lots * t.lotSize)}</strong></div>
+                        <div><span>Position</span><strong>{t.instrumentType} · {t.status}</strong></div>
+                        {!!t.iv && <div><span>IV / Delta</span><strong>{t.iv.toFixed(1)}%{t.delta ? ` · ${t.delta.toFixed(2)}` : ""}</strong></div>}
+                        {t.notes && <p className="fno-mobile-note">{t.notes}</p>}
+                        <div className="fno-mobile-actions">
+                          <button type="button" className="fno-act-btn fno-edit-btn" aria-label={`Edit ${t.symbol} trade`} onClick={() => setEditTrade(t)}><Edit2 size={14} /> Edit</button>
+                          <button type="button" className="fno-act-btn" aria-label={`Delete ${t.symbol} trade`} onClick={() => setDeleteTarget(t)}><Trash2 size={14} /> Delete</button>
+                        </div>
+                      </div>
+                    )}
+                  </article>
+                );
+              })}
+            </div>
+          )}
         </div>
-      </div>
+      </DataPanel>
 
       {showModal && <FnOModal onSave={addTrade} onClose={() => setShowModal(false)} />}
       {editTrade && <FnOModal initial={editTrade} onSave={saveTrade} onClose={() => setEditTrade(null)} />}

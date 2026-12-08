@@ -63,7 +63,7 @@ export default function DashboardPreview({ className }: { className?: string }) 
               </span>
               <div className="zl-pv-split" aria-hidden="true">
                 <span style={{ width: "62%", background: "hsl(0 0% 100% / .92)" }} />
-                <span style={{ width: "26%", background: "hsl(36 100% 80% / .9)" }} />
+                <span style={{ width: "26%", background: "hsl(211 80% 82% / .9)" }} />
                 <span style={{ width: "12%", background: "hsl(0 0% 0% / .35)" }} />
               </div>
             </div>

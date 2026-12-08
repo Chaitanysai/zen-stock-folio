@@ -40,11 +40,15 @@ export function BrokerTile({ provider, connection, onAction }: BrokerTileProps) 
   return (
     <article className="zf-broker-tile" data-state={state}>
       <div className="zf-broker-id">
-        <span className="zf-broker-logo" style={{ background: `${brand.brandColor}14`, color: brand.brandColor }}>
+        <span
+          className="zf-broker-logo"
+          aria-hidden={brand.logo ? undefined : true}
+          style={{ background: `${brand.brandColor}1f`, color: "hsl(var(--foreground))" }}
+        >
           {brand.logo ? (
             <img src={brand.logo} alt={brand.logoAlt} width={28} height={28} loading="lazy" />
           ) : (
-            brand.displayName
+            brand.displayName.slice(0, 1)
           )}
         </span>
         <div>

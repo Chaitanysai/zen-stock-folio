@@ -6,7 +6,7 @@ type LogoMarkProps = {
 /**
  * ZenFolio mark: a folded folio with a rising price path.
  * Fills come from the theme tokens, so the mark inverts with light/dark and
- * carries the brand orange on its two top facets.
+ * carries the steel-blue brand across both facets.
  */
 export default function LogoMark({ size = 28, className }: LogoMarkProps) {
   return (

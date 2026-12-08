@@ -151,7 +151,7 @@ export function MarketIndexStrip() {
             </div>
           ))}
         </div>
-        <p className="zf-pulse-meta"><Skeleton width={112} height={9} radius={999} /></p>
+        <div className="zf-pulse-meta"><Skeleton width={112} height={9} radius={999} /></div>
       </>
     );
   }
