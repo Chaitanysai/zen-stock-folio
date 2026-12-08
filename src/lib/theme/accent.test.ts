@@ -27,6 +27,17 @@ describe("accent tokens", () => {
     expect(light["--chart-1"]).toBe("210 80% 50%");
   });
 
+  it("drives primary surfaces from the readable accent fill", () => {
+    const light = accentTokens({ h: 210, s: 80, l: 50 }, "light");
+    expect(light["--primary"]).toBe("210 80% 33%");
+    expect(light["--primary-foreground"]).toBe("0 0% 100%");
+    const ember = accentTokens({ h: 24, s: 86, l: 54 }, "light");
+    expect(ember["--primary"]).toBe("24 86% 37%");
+    expect(ember["--primary-foreground"]).toBe("0 0% 100%");
+    const dark = accentTokens({ h: 210, s: 80, l: 50 }, "dark");
+    expect(dark["--primary"]).toBe("210 80% 50%");
+  });
+
   it("chooses a readable foreground for light and dark accents", () => {
     expect(accentTokens({ h: 50, s: 95, l: 62 }, "light")["--brand-foreground"]).toBe("24 14% 10%");
     expect(accentTokens({ h: 220, s: 85, l: 35 }, "light")["--brand-foreground"]).toBe("0 0% 100%");

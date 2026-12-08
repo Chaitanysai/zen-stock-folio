@@ -1031,15 +1031,11 @@
 }
 .zf-stat-val { letter-spacing: -.02em; }
 
-/* ── Overview hierarchy: emphasis comes from data scale and labels, not glow. ── */
+/* ── Overview hierarchy: emphasis comes from data scale and labels, not glow.
+   Brand tokens stay inherited so the accent picker (set on :root) reaches the
+   shell — pinning them here used to shadow every chosen accent. ── */
 .zf-home {
-  --brand: 217 78% 48%;
-  --brand-strong: 217 82% 39%;
-  --brand-ink: 217 82% 35%;
-  --ring: 217 78% 48%;
-  --chart-1: 217 78% 48%;
   --chart-ink: 222 28% 14%;
-  --grad-brand: none;
 }
 .zf-home .zf-h1 {
   font-family: var(--ff-body);
@@ -1099,11 +1095,6 @@
 .zf-home .zf-price-clock { border-color: hsl(var(--brand) / .24); background: hsl(var(--accent)); }
 
 .dark .zf-home {
-  --brand: 217 85% 60%;
-  --brand-strong: 217 82% 39%;
-  --brand-ink: 217 90% 72%;
-  --ring: 217 85% 60%;
-  --chart-1: 217 85% 60%;
   --chart-ink: 210 18% 84%;
 }
 .dark .zf-home .zf-h1 em { color: hsl(var(--brand-ink)); }

@@ -15,6 +15,7 @@ export const ACCENT_PRESETS: { id: string; label: string; accent: Accent }[] = [
 
 export const ACCENT_TOKENS = [
   "--brand", "--brand-strong", "--brand-ink", "--brand-foreground", "--on-brand",
+  "--primary", "--primary-foreground",
   "--ring", "--accent", "--accent-foreground", "--shadow-brand", "--grad-brand",
   "--glass-sheen", "--atmosphere", "--chart-1",
 ] as const;
@@ -68,8 +69,7 @@ export const formatRgb = (a: Accent) => {
   return `rgb(${parseInt(hex.slice(1, 3), 16)}, ${parseInt(hex.slice(3, 5), 16)}, ${parseInt(hex.slice(5, 7), 16)})`;
 };
 
-function luminanceAccent(a: Accent): number {
-  const hex = accentToHex(a);
+function luminanceHex(hex: string): number {
   const channel = (v: number) => {
     const c = v / 255;
     return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
@@ -78,8 +78,20 @@ function luminanceAccent(a: Accent): number {
   return 0.2126 * r + 0.7152 * g + 0.0722 * b;
 }
 
+const luminanceAccent = (a: Accent): number => luminanceHex(accentToHex(a));
+
 const darkInk = "24 14% 10%";
 const lightInk = "0 0% 100%";
+
+const contrast = (a: number, b: number) => (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+
+// Pick whichever ink reads best on the fill. A luminance threshold alone
+// misjudges mid-tone fills (e.g. a 54% orange), where white drops to ~2.8:1.
+function bestForeground(fillLuminance: number): string {
+  const onWhite = contrast(fillLuminance, 1);
+  const onInk = contrast(fillLuminance, luminanceHex(accentToHex({ h: 24, s: 14, l: 10 })));
+  return onWhite >= onInk ? lightInk : darkInk;
+}
 
 export function accentTokens(a: Accent, theme: AccentTheme): Record<string, string> {
   const h = clamp(a.h, 0, 360);
@@ -88,7 +100,12 @@ export function accentTokens(a: Accent, theme: AccentTheme): Record<string, stri
   const strongL = theme === "light" ? Math.max(30, l - 17) : Math.max(34, Math.min(l, 48));
   const inkL = theme === "light" ? Math.max(22, l - 24) : Math.min(80, l + 12);
   const ringL = theme === "light" ? Math.max(28, l - 13) : Math.min(78, l + 4);
-  const foreground = luminanceAccent({ h, s, l }) > 0.42 ? darkInk : lightInk;
+  const foreground = bestForeground(luminanceAccent({ h, s, l }));
+  // Light theme buttons sit on the strong fill that is already paired with
+  // white text; dark theme keeps the lighter fill with ink, mirroring the
+  // --primary / --primary-foreground pairing in index.css.
+  const primaryL = theme === "light" ? strongL : l;
+  const primaryForeground = bestForeground(luminanceAccent({ h, s, l: primaryL }));
   const tintL = theme === "light" ? 95 : 16;
   return {
     "--brand": `${h} ${s}% ${l}%`,
@@ -96,6 +113,8 @@ export function accentTokens(a: Accent, theme: AccentTheme): Record<string, stri
     "--brand-ink": `${h} ${s}% ${inkL}%`,
     "--brand-foreground": foreground,
     "--on-brand": foreground,
+    "--primary": `${h} ${s}% ${primaryL}%`,
+    "--primary-foreground": primaryForeground,
     "--ring": `${h} ${s}% ${ringL}%`,
     "--accent": `${h} ${Math.round(s * 0.55)}% ${tintL}%`,
     "--accent-foreground": `${h} ${s}% ${inkL}%`,

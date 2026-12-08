@@ -13,5 +13,6 @@ describe("AccentPicker", () => {
     const stored = JSON.parse(localStorage.getItem(ACCENT_STORAGE_KEY) ?? "null");
     expect(stored.accent).toEqual({ h: 174, s: 72, l: 38 });
     expect(document.documentElement.style.getPropertyValue("--brand")).toBe("174 72% 38%");
+    expect(document.documentElement.style.getPropertyValue("--primary")).toBe("174 72% 30%");
   });
 });
