@@ -28,6 +28,8 @@
   --card-pad: 22px;
   --tool-gap: 8px;
   --ctl-h: 40px;
+  --radius-ctl: 8px;     /* shared radius for every top-bar control + container */
+  --ctl-pad: 12px;       /* shared horizontal padding inside controls */
 
   position: relative;
   display: flex;
@@ -126,13 +128,17 @@
 
 .zf-top {
   position: sticky; top: 0; z-index: 40;
-  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px;
-  padding: 12px var(--pad-x) 8px;
-  pointer-events: none;           /* the gaps between groups stay click-through */
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--tool-gap);
+  padding: 12px var(--pad-x) 10px;
+  /* Opaque surface so scrolled cards never bleed through the brand,
+     breadcrumb and controls. Blur softens the 6% translucency. */
+  background: hsl(var(--background) / .94);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+          backdrop-filter: blur(14px) saturate(140%);
+  border-bottom: 1px solid hsl(var(--border));
 }
-.zf-top > * { pointer-events: auto; }
-.zf-top-left { display: flex; align-items: center; gap: 8px; min-width: 0; justify-self: start; }
-.zf-top-right { display: flex; align-items: center; gap: 8px; min-width: 0; justify-self: end; }
+.zf-top-left { display: flex; align-items: center; gap: 12px; min-width: 0; justify-self: start; }
+.zf-top-right { display: flex; align-items: center; gap: var(--tool-gap); min-width: 0; justify-self: end; }
 
 .zf-brand {
   display: inline-flex; align-items: center; gap: 9px; padding: 4px 14px 4px 4px;
@@ -1743,17 +1749,36 @@
 .zf-rail[data-collapsed="true"] .zf-rail .zf-rbtn,
 .zf-rail[data-collapsed="true"] .zf-rbtn { justify-content:center; padding:0; }
 .zf-stage { min-width:0; height:100dvh; overflow:auto; }
-.zf-top { grid-template-columns:minmax(0,1fr) auto; gap:12px; padding-top:12px; }
-.zf-top-left { gap:12px; }
-.zf-brand { padding:0; background:transparent; border:0; box-shadow:none; }
-.zf-brand:hover { background:transparent; }
 .zf-section-context { border-left:1px solid hsl(var(--border)); padding-left:12px; color:hsl(var(--muted-foreground)); font-size:13px; font-weight:550; }
-.zf-top-right { gap:6px; }
-.zf-header-actions { display:inline-flex; align-items:center; gap:4px; }
-.zf-header-actions .zf-assistant-trigger { width:auto; gap:7px; padding-inline:10px; border:1px solid hsl(var(--border)); }
-.zf-header-actions .zf-assistant-trigger span { font-size:12px; font-weight:600; }
+/* Glass chrome is flattened inside the bar (the bar itself is now the surface). */
 .zf-glass, .zf-top .zf-glass { background:hsl(var(--card)); border-color:hsl(var(--border)); box-shadow:none; -webkit-backdrop-filter:none; backdrop-filter:none; }
-.zf-market, .zf-top-right > .zf-pills { border-radius:6px; }
+/* Brand is a text link, never a box — declared after the flatten so it wins. */
+.zf-top .zf-brand { padding:0; background:transparent; border:0; box-shadow:none; }
+.zf-top .zf-brand:hover { background:transparent; }
+
+/* ── Unified top-bar control language ───────────────────────────────────────
+   One radius and one surface token across the whole top bar. The two segmented
+   groups and the profile chip share a card surface + hairline border and a
+   single row height (--ctl-h + bar padding); the controls inside are borderless
+   so no capsule / oval / circle mix remains. The brand mark and avatar stay
+   circular as identity, never as controls. */
+.zf-header-actions {
+  display:inline-flex; align-items:center; gap:3px; padding:4px;
+  border:1px solid hsl(var(--border)); border-radius:var(--radius-ctl); background:hsl(var(--card));
+}
+.zf-top-right > .zf-pills { padding:4px; gap:3px; }
+.zf-top-right > .zf-pills,
+.zf-market,
+.zf-top .zf-iconbtn,
+.zf-top .zf-refresh,
+.zf-top .zf-assistant-trigger,
+.zf-top .zf-user,
+.zf-price-clock { border-radius:var(--radius-ctl); }
+.zf-top .zf-market { min-height:var(--ctl-h); margin:0; padding-inline:var(--ctl-pad); background:transparent; }
+.zf-top .zf-assistant-trigger { width:auto; height:var(--ctl-h); gap:7px; padding-inline:var(--ctl-pad); border:0; background:transparent; }
+.zf-header-actions .zf-assistant-trigger span { font-size:12px; font-weight:600; }
+.zf-top .zf-user { min-height:calc(var(--ctl-h) + 8px); padding:3px 6px 3px 3px; }
+.zf-price-clock { min-height:28px; padding-block:0; }
 .zf-card, .zf-pstat, .zf-pchart, .zf-kpi, .glass-card { border-radius:var(--radius-card); box-shadow:var(--shadow-1); }
 .zf-card:hover, .zf-tile:hover, .zf-wl-tile:hover { transform:none; box-shadow:var(--shadow-1); }
 .zf-main { padding-top:18px; }
@@ -1866,4 +1891,28 @@
 @media (max-width:390px) {
   .zf-watch-mobile-card, .zf-history-mobile-card { padding:10px; }
   .zf-watch-mobile-status { white-space:normal; text-align:center; }
+}
+
+/* ── Tablet band: the expanded rail (216px) + desktop bar outgrow the stage at
+   834px. Collapse non-essential chrome instead of letting the bar clip against
+   the rail: the breadcrumb duplicates the rail's current-page state, AssistZF
+   keeps its aria-label as an icon, and the market pill keeps its state word.
+   The right column is allowed to shrink and the market label ellipsizes as a
+   last-resort guard, so horizontal overflow is impossible. */
+@media (max-width:1080px) and (min-width:769px) {
+  .zf-top { grid-template-columns: minmax(0, auto) minmax(0, 1fr); }
+  .zf-section-context { display: none; }
+  .zf-top-right { gap: 6px; justify-self: stretch; justify-content: flex-end; }
+  .zf-top-right > .zf-pills { min-width: 0; flex: 0 1 auto; }
+  .zf-top .zf-market { min-width: 0; flex: 0 1 auto; }
+  .zf-market-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .zf-market-time { display: none; }
+  .zf-header-actions .zf-assistant-trigger { width: var(--ctl-h); padding: 0; justify-content: center; }
+  .zf-header-actions .zf-assistant-trigger span { display: none; }
+}
+/* Below ~900px even the market label is too wide for the rail gutter: reduce
+   the pill to its status dot, matching the phone treatment. */
+@media (max-width:900px) and (min-width:769px) {
+  .zf-market-text { display: none; }
+  .zf-top .zf-market { width: 44px; padding-inline: 0; justify-content: center; }
 }
