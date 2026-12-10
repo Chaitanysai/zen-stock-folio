@@ -248,32 +248,32 @@ const Login = () => {
       {/* Sign-in and sign-up get the minimal variant: the garland and the chip,
           drawn once. Nothing loops while someone is typing a password. */}
       <FestivalCanvas variant="minimal" />
-      <div className="mx-auto grid min-h-dvh max-w-7xl lg:grid-cols-[1.05fr_0.95fr]">
+      <div className="mx-auto grid min-h-dvh max-w-[1360px] lg:grid-cols-2">
         {/* Desktop hero */}
-        <section className="hidden flex-col justify-between px-10 py-8 lg:flex">
+        <section className="hidden flex-col justify-between border-r border-border/70 px-10 py-7 lg:flex">
           {brand(40, "text-xl")}
 
-          <div className="max-w-lg space-y-10 py-10">
-            <div className="space-y-5">
-              <p className="font-sans text-[clamp(32px,3.4vw,46px)] font-semibold leading-[1.08] tracking-[-0.04em]">
+          <div className="max-w-lg space-y-8">
+            <div className="space-y-4">
+              <p className="font-sans text-[clamp(32px,3.2vw,50px)] font-semibold leading-[1.06] tracking-[-0.04em]">
                 Your market. Your strategy. <span className="text-brand-ink">Your next move.</span>
               </p>
-              <p className="max-w-md text-base leading-7 text-muted-foreground">
+              <p className="max-w-md text-[15px] leading-6 text-muted-foreground">
                 A clearer view of your investments, watchlists, and market opportunities, all in one focused workspace.
               </p>
             </div>
-            <LoginHeroVisuals className="relative max-w-md" />
+            <LoginHeroVisuals className="relative max-w-lg" />
           </div>
 
           <p className="text-xs tracking-wide text-muted-foreground">Portfolio &middot; Watchlist &middot; Market context</p>
         </section>
 
         {/* Authentication */}
-        <section className="flex flex-col px-4 py-5 sm:px-6 lg:px-10 lg:py-8">
+        <section className="flex flex-col px-4 py-5 sm:px-6 lg:px-8 lg:py-6">
           <header className="flex items-center justify-between gap-3 lg:justify-end lg:gap-2">
             <RouteLink
               to="/"
-              className="inline-flex h-9 items-center gap-1.5 rounded-full px-3 text-sm font-medium max-[768px]:min-h-11 [@media(pointer:coarse)]:min-h-11 text-muted-foreground transition-colors hover:bg-accent/70 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background -ml-3"
+              className="inline-flex h-9 items-center gap-1.5 rounded-md px-3 text-sm font-medium max-[768px]:min-h-11 [@media(pointer:coarse)]:min-h-11 text-muted-foreground transition-colors hover:bg-accent/70 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background -ml-3"
             >
               <ArrowLeft className="h-4 w-4" aria-hidden="true" />
               Back to home
@@ -282,32 +282,31 @@ const Login = () => {
             <ThemeToggle />
           </header>
 
-          <main className="flex flex-1 items-center justify-center py-6 sm:py-8">
-            <div className="w-full max-w-[420px]">
+          <main className="flex flex-1 items-center justify-center py-4 sm:py-6">
+            <div className="w-full max-w-[440px]">
               {/* Brand + compact hero below desktop */}
               <div className="mb-6 lg:hidden">
                 {brand(36, "text-lg")}
-                <div className="mt-6 hidden space-y-4 md:block">
-                  <p className="font-sans text-3xl font-semibold leading-[1.08] tracking-[-0.04em]">
+                <div className="mt-6 hidden md:block">
+                  <p className="font-sans text-[clamp(24px,3vw,30px)] font-semibold leading-[1.1] tracking-[-0.04em]">
                     Your market. Your strategy. <span className="text-brand-ink">Your next move.</span>
                   </p>
-                  <LoginHeroVisuals compact />
                 </div>
               </div>
 
-              <div className="glass-elevated rounded-2xl p-6 shadow-[var(--glass-highlight),var(--shadow-3)] sm:p-8">
+              <div className="rounded-lg border border-border bg-card p-6 sm:p-7">
                 {mode !== "reset" && (
-                  <div className="relative mb-6 grid grid-cols-2 rounded-full border border-[hsl(var(--glass-border))] bg-muted/70 p-1 text-sm">
+                  <div className="relative mb-5 grid grid-cols-2 rounded-md border border-border bg-muted/60 p-1 text-sm">
                     <span
                       aria-hidden="true"
-                      className={`pointer-events-none absolute inset-y-1 left-1 w-[calc(50%-0.25rem)] rounded-full bg-primary shadow-[0_4px_14px_-6px_hsl(var(--primary)/.7)] transition-transform duration-300 [transition-timing-function:var(--ease-out)] ${
+                      className={`pointer-events-none absolute inset-y-1 left-1 w-[calc(50%-0.25rem)] rounded bg-secondary transition-transform duration-300 [transition-timing-function:var(--ease-out)] ${
                         mode === "signup" ? "translate-x-full" : "translate-x-0"
                       }`}
                     />
                     <button
                       type="button"
-                      className={`relative z-10 rounded-full px-3 py-2 font-medium transition-colors duration-200 max-[768px]:min-h-11 [@media(pointer:coarse)]:min-h-11 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background ${
-                        mode === "signin" ? "text-primary-foreground" : "text-muted-foreground hover:text-foreground"
+                      className={`relative z-10 rounded px-3 py-2 font-medium transition-colors duration-200 max-[768px]:min-h-11 [@media(pointer:coarse)]:min-h-11 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background ${
+                        mode === "signin" ? "text-foreground" : "text-muted-foreground hover:text-foreground"
                       }`}
                       onClick={() => switchMode("signin")}
                       aria-pressed={mode === "signin"}
@@ -316,8 +315,8 @@ const Login = () => {
                     </button>
                     <button
                       type="button"
-                      className={`relative z-10 rounded-full px-3 py-2 font-medium transition-colors duration-200 max-[768px]:min-h-11 [@media(pointer:coarse)]:min-h-11 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background ${
-                        mode === "signup" ? "text-primary-foreground" : "text-muted-foreground hover:text-foreground"
+                      className={`relative z-10 rounded px-3 py-2 font-medium transition-colors duration-200 max-[768px]:min-h-11 [@media(pointer:coarse)]:min-h-11 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background ${
+                        mode === "signup" ? "text-foreground" : "text-muted-foreground hover:text-foreground"
                       }`}
                       onClick={() => switchMode("signup")}
                       aria-pressed={mode === "signup"}
@@ -328,10 +327,10 @@ const Login = () => {
                 )}
 
                 <div key={mode} className="animate-fade-up">
-                  <h1 ref={headingRef} tabIndex={-1} className="text-2xl font-bold tracking-tight focus:outline-none">
+                  <h1 ref={headingRef} tabIndex={-1} className="text-[26px] font-bold leading-tight tracking-[-0.03em] focus:outline-none">
                     {title}
                   </h1>
-                  <p className="mb-6 mt-1.5 text-sm text-muted-foreground">
+                  <p className="mb-5 mt-1.5 text-sm text-muted-foreground">
                     {mode === "reset"
                       ? "We'll email a link to choose a new password."
                       : mode === "signup"
@@ -341,11 +340,11 @@ const Login = () => {
                 </div>
 
                 {mode !== "reset" && (
-                  <div className="mb-5 space-y-4">
+                  <div className="mb-4 space-y-3.5">
                     <Button
                       type="button"
                       variant="outline"
-                      className="h-11 w-full gap-2 rounded-full"
+                      className="h-10 w-full gap-2 rounded-md"
                       onClick={handleGoogleSignIn}
                       disabled={googleLoading || submitting || transitioning || !isConfigured}
                     >
@@ -371,9 +370,9 @@ const Login = () => {
                   </div>
                 )}
 
-                <form className="space-y-5" onSubmit={handleSubmit} noValidate>
+                <form className="space-y-4" onSubmit={handleSubmit} noValidate>
                   <div className="space-y-1.5">
-                    <Label htmlFor="email" className="text-sm font-medium">
+                    <Label htmlFor="email" className="text-[11px] font-semibold uppercase tracking-[0.08em] text-muted-foreground">
                       Email
                     </Label>
                     <Input
@@ -384,7 +383,7 @@ const Login = () => {
                       inputMode="email"
                       value={email}
                       onChange={(event) => setEmail(event.target.value)}
-                      className="h-11"
+                      className="h-10"
                       disabled={submitting || transitioning}
                       required
                     />
@@ -393,7 +392,7 @@ const Login = () => {
                   {mode !== "reset" && (
                     <div className="space-y-1.5">
                       <div className="flex items-center justify-between">
-                        <Label htmlFor="password" className="text-sm font-medium">
+                        <Label htmlFor="password" className="text-[11px] font-semibold uppercase tracking-[0.08em] text-muted-foreground">
                           Password
                         </Label>
                         {mode === "signin" && (
@@ -414,7 +413,7 @@ const Login = () => {
                           autoComplete={mode === "signup" ? "new-password" : "current-password"}
                           value={password}
                           onChange={(event) => setPassword(event.target.value)}
-                          className="h-11 pr-11"
+                          className="h-10 pr-11"
                           disabled={submitting || transitioning}
                           required
                           minLength={8}
@@ -434,7 +433,7 @@ const Login = () => {
 
                   {mode === "signup" && (
                     <div className="space-y-1.5">
-                      <Label htmlFor="confirm" className="text-sm font-medium">
+                      <Label htmlFor="confirm" className="text-[11px] font-semibold uppercase tracking-[0.08em] text-muted-foreground">
                         Confirm password
                       </Label>
                       <Input
@@ -444,7 +443,7 @@ const Login = () => {
                         autoComplete="new-password"
                         value={confirm}
                         onChange={(event) => setConfirm(event.target.value)}
-                        className="h-11"
+                        className="h-10"
                         disabled={submitting || transitioning}
                         required
                         minLength={8}
@@ -510,7 +509,7 @@ const Login = () => {
 
                   <Button
                     type="submit"
-                    className="h-11 w-full rounded-full text-[15px] font-semibold"
+                    className="h-10 w-full rounded-md text-sm font-semibold"
                     disabled={submitting || transitioning || !isConfigured}
                   >
                     {submitting ? (

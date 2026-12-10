@@ -41,7 +41,7 @@ function IntegrationRow({ integration }: { integration: IntegrationHealth }) {
         background: "var(--bg-card)",
         border: "1px solid var(--bd-100)",
         borderLeftWidth: 3,
-        borderRadius: 9,
+        borderRadius: 8,
         padding: "11px 14px",
         marginBottom: 8,
       }}
@@ -53,7 +53,7 @@ function IntegrationRow({ integration }: { integration: IntegrationHealth }) {
           style={{
             fontSize: 9, fontWeight: 700, textTransform: "uppercase", letterSpacing: ".08em",
             fontFamily: "var(--ff-mono)", color: style.color, background: style.bg,
-            padding: "2px 7px", borderRadius: 20,
+            padding: "2px 7px", borderRadius: 4,
           }}
         >
           {style.label}
@@ -139,7 +139,7 @@ export function HealthPanel() {
               style={{
                 fontSize: 9, fontWeight: 700, textTransform: "uppercase", letterSpacing: ".08em",
                 fontFamily: "var(--ff-mono)", color: STATE_STYLE[data.summary].color,
-                background: STATE_STYLE[data.summary].bg, padding: "2px 7px", borderRadius: 20,
+                background: STATE_STYLE[data.summary].bg, padding: "2px 7px", borderRadius: 4,
               }}
             >
               {STATE_STYLE[data.summary].label}

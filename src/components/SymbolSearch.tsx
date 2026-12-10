@@ -118,7 +118,7 @@ export function SymbolSearch({
             width: 320,
             maxHeight: 320,
             overflowY: "auto",
-            borderRadius: 12,
+            borderRadius: "var(--radius-card)",
             zIndex: 60,
             padding: 4,
           }}
@@ -155,7 +155,7 @@ export function SymbolSearch({
                 width: "100%",
                 textAlign: "left",
                 padding: "7px 10px",
-                borderRadius: 6,
+                borderRadius: 4,
                 border: "none",
                 background: "transparent",
                 cursor: "pointer",

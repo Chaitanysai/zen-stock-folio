@@ -23,8 +23,8 @@
   --zl-up-tx:     hsl(156 72% 21%);
   --zl-ring:      0 0 0 2px hsl(var(--background)), 0 0 0 4px hsl(var(--ring));
 
-  --zl-r-sm: 10px; --zl-r-md: 14px; --zl-r-lg: 20px; --zl-r-xl: 28px;
-  --zl-blur: 18px;
+  --zl-r-sm: 6px; --zl-r-md: 8px; --zl-r-lg: 10px; --zl-r-xl: 12px;
+  --zl-blur: 12px;
   --zl-ease: cubic-bezier(.16, 1, .3, 1);
   --zl-ease-in-out: cubic-bezier(.65, 0, .35, 1);
   --zl-max: 1680px;
@@ -87,8 +87,8 @@
 /* ── Buttons ─────────────────────────────────────────────────────────────── */
 .zl-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  min-height: 48px; padding: 0 22px; border-radius: 999px;
-  font: 600 14px/1 'Geist', system-ui, sans-serif; letter-spacing: -.005em;
+  min-height: 44px; padding: 0 18px; border-radius: 8px;
+  font: 600 13.5px/1 'Geist', system-ui, sans-serif; letter-spacing: -.005em;
   text-decoration: none; white-space: nowrap; cursor: pointer;
   border: 1px solid transparent;
   transition: transform 220ms var(--zl-ease), box-shadow 220ms var(--zl-ease),
@@ -97,9 +97,9 @@
 .zl-btn svg { width: 16px; height: 16px; flex-shrink: 0; }
 .zl-btn-primary {
   color: #fff; background: hsl(var(--brand-strong));
-  box-shadow: 0 16px 34px -16px hsl(var(--brand-strong) / .9), inset 0 1px 0 hsl(0 0% 100% / .22);
+  box-shadow: inset 0 1px 0 hsl(0 0% 100% / .14);
 }
-.zl-btn-primary:hover { filter: brightness(1.07); transform: translateY(-1px); box-shadow: 0 20px 38px -16px hsl(var(--brand-strong) / .95), inset 0 1px 0 hsl(0 0% 100% / .24); }
+.zl-btn-primary:hover { filter: brightness(1.07); transform: none; box-shadow: inset 0 1px 0 hsl(0 0% 100% / .16); }
 .zl-btn-primary svg { transition: transform 200ms var(--zl-ease); }
 .zl-btn-primary:hover svg { transform: translateX(2px); }
 .zl-btn-ghost {
@@ -111,41 +111,41 @@
 .zl-btn-ghost:hover svg { transform: translateY(2px); }
 .zl-btn-ghost svg { transition: transform 200ms var(--zl-ease); }
 .zl-btn-sm { min-height: 38px; padding: 0 16px; font-size: 13px; }
-.zl-btn:focus-visible { box-shadow: var(--zl-ring); border-radius: 999px; }
+.zl-btn:focus-visible { box-shadow: var(--zl-ring); border-radius: 8px; }
 
 /* ── Nav ─────────────────────────────────────────────────────────────────── */
 .zl-header { position: fixed; top: 0; left: 0; right: 0; z-index: 50; padding-top: 12px; }
 .zl-nav {
   display: flex; align-items: center; gap: 12px;
-  height: 60px; padding: 0 10px 0 16px;
-  border-radius: 18px; border: 1px solid var(--zl-bd);
+  height: 56px; padding: 0 8px 0 14px;
+  border-radius: 8px; border: 1px solid var(--zl-bd);
   background: var(--zl-glass);
-  backdrop-filter: blur(22px) saturate(150%); -webkit-backdrop-filter: blur(22px) saturate(150%);
-  box-shadow: var(--zl-sh-1), var(--zl-hl);
+  backdrop-filter: blur(12px) saturate(140%); -webkit-backdrop-filter: blur(12px) saturate(140%);
+  box-shadow: var(--zl-hl);
 }
 .zl-brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: inherit; flex-shrink: 0; }
 .zl-brand-name { font-size: 16px; font-weight: 700; letter-spacing: -.02em; }
 .zl-links { display: flex; align-items: center; gap: 2px; margin: 0 auto; list-style: none; padding: 0; }
 .zl-links a {
-  display: inline-flex; align-items: center; min-height: 36px; padding: 0 13px; border-radius: 10px;
-  font-size: 13.5px; font-weight: 500; color: var(--zl-tx-2); text-decoration: none;
+  display: inline-flex; align-items: center; min-height: 34px; padding: 0 12px; border-radius: 6px;
+  font-size: 13px; font-weight: 500; color: var(--zl-tx-2); text-decoration: none;
 }
 .zl-links a:hover { color: hsl(var(--foreground)); background: hsl(var(--foreground) / .05); }
 .zl-nav-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
 .zl-signin {
-  display: inline-flex; align-items: center; min-height: 38px; padding: 0 12px; border-radius: 10px;
-  font-size: 13.5px; font-weight: 600; color: hsl(var(--foreground)); text-decoration: none;
+  display: inline-flex; align-items: center; min-height: 34px; padding: 0 10px; border-radius: 6px;
+  font-size: 13px; font-weight: 600; color: hsl(var(--foreground)); text-decoration: none;
 }
 .zl-signin:hover { background: hsl(var(--foreground) / .05); }
 .zl-menu-btn {
   display: none; align-items: center; justify-content: center;
-  width: 40px; height: 40px; border-radius: 12px; cursor: pointer;
+  width: 40px; height: 40px; border-radius: 6px; cursor: pointer;
   color: hsl(var(--foreground)); background: transparent; border: 1px solid var(--zl-bd-ctl);
 }
 .zl-menu-btn:hover { background: hsl(var(--foreground) / .05); }
 .zl-mobile {
   margin-top: 8px; padding: 8px;
-  border-radius: 18px; border: 1px solid var(--zl-bd);
+  border-radius: 8px; border: 1px solid var(--zl-bd);
   background: var(--zl-glass-hi);
   backdrop-filter: blur(22px) saturate(150%); -webkit-backdrop-filter: blur(22px) saturate(150%);
   box-shadow: var(--zl-sh-2), var(--zl-hl);
@@ -218,7 +218,7 @@
   position: relative;
   display: flex; align-items: center;
   min-height: calc(100svh - var(--zl-nav-h));
-  padding: clamp(12px, 1.8vw, 28px) 0 clamp(24px, 2.8vw, 44px);
+  padding: clamp(10px, 1.4vh, 20px) 0 clamp(14px, 1.8vh, 26px);
   isolation: isolate;
 }
 /* The scene is the room, not a picture in a frame: it fills the hero and the
@@ -243,15 +243,19 @@
 }
 .zl-hero-grid {
   position: relative; z-index: 2;
-  display: grid; grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr);
-  align-items: center; gap: clamp(24px, 2.9vw, 56px);
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: stretch; gap: clamp(28px, 3.2vw, 64px);
+  min-height: clamp(520px, calc(100svh - var(--zl-nav-h) - 48px), 860px);
 }
-.zl-hero-copy { min-width: 0; }
+.zl-hero-copy {
+  min-width: 0; max-width: 40rem;
+  display: flex; flex-direction: column; justify-content: center;
+}
 
 .zl-eyebrow {
   display: inline-flex; align-items: center; gap: 8px;
-  padding: 6px 12px 6px 7px; border-radius: 999px;
-  font: 600 11.5px/1 'Geist Mono', monospace; letter-spacing: .04em; text-transform: uppercase;
+  padding: 5px 10px 5px 6px; border-radius: 6px;
+  font: 600 10.5px/1 'Geist Mono', monospace; letter-spacing: .05em; text-transform: uppercase;
   color: hsl(var(--brand-ink));
   background: var(--zl-glass); border: 1px solid var(--zl-bd-hi);
   box-shadow: var(--zl-hl);
@@ -262,8 +266,8 @@
   background: hsl(var(--brand) / .16); color: hsl(var(--brand-ink));
 }
 .zl-h1 {
-  margin: 16px 0 0;
-  font-size: clamp(44px, 5.3vw, 92px); line-height: .98; font-weight: 600; letter-spacing: -.045em;
+  margin: 12px 0 0;
+  font-size: clamp(38px, 4vw, 68px); line-height: 1.02; font-weight: 650; letter-spacing: -.05em;
   text-wrap: balance;
 }
 .zl-h1 em {
@@ -272,26 +276,25 @@
   padding-right: .05em;
 }
 .zl-lede {
-  margin: 18px 0 0; max-width: 34rem;
-  font-size: clamp(16px, 1.15vw, 20px); line-height: 1.62; color: var(--zl-tx-2);
+  margin: 14px 0 0; max-width: 33rem;
+  font-size: clamp(15px, 1.05vw, 18px); line-height: 1.6; color: var(--zl-tx-2);
   text-wrap: pretty;
 }
-.zl-cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
-.zl-hero-signin { margin: 12px 0 0; font-size: 13.5px; color: hsl(var(--muted-foreground)); }
+.zl-cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+.zl-hero-signin { margin: 10px 0 0; font-size: 13px; color: hsl(var(--muted-foreground)); }
 .zl-hero-signin a { color: hsl(var(--foreground)); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: hsl(var(--brand) / .5); }
 .zl-hero-signin a:hover { color: hsl(var(--brand-ink)); }
-.zl-hero-meta { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 24px 0 0; padding: 0; list-style: none; }
+.zl-hero-meta { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 18px 0 0; padding: 0; list-style: none; }
 .zl-hero-meta li { display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; color: hsl(var(--muted-foreground)); }
 .zl-hero-meta svg { width: 14px; height: 14px; color: hsl(var(--brand-ink)); }
 
 /* Hero field: one readable portfolio-growth curve, not a trading-terminal chart. */
 .zl-hero-visual {
-  position: relative; min-width: 0;
-  min-height: clamp(400px, calc(100svh - var(--zl-nav-h) - 40px), 660px);
+  position: relative; min-width: 0; min-height: 0; align-self: stretch;
 }
 .zl-scene { position: absolute; inset: 0; z-index: 0; overflow: hidden; }
 .zl-growth-chart {
-  position: absolute; right: -6%; bottom: 1%; width: min(100%, 860px); height: auto;
+  position: absolute; right: -4%; bottom: -2%; width: min(112%, 980px); height: auto;
   color: hsl(var(--brand)); opacity: .94;
 }
 .zl-growth-grid line { stroke: hsl(var(--foreground) / .075); stroke-width: 1; stroke-dasharray: 3 7; }
@@ -310,25 +313,25 @@
 
 .zl-hud {
   position: absolute; z-index: 3;
-  left: clamp(14px, 2vw, 26px); bottom: clamp(34px, 4vw, 48px);
-  width: min(320px, calc(100% - 44px));
-  padding: 18px 20px 16px;
-  border-radius: 20px; border: 1px solid var(--zl-bd-strong);
-  background: hsl(var(--card) / .62);
-  backdrop-filter: blur(22px) saturate(150%); -webkit-backdrop-filter: blur(22px) saturate(150%);
-  box-shadow: var(--zl-sh-2), var(--zl-hl);
+  left: clamp(12px, 1.6vw, 24px); bottom: clamp(16px, 3vh, 36px);
+  width: min(360px, calc(100% - 40px));
+  padding: 16px 18px 14px;
+  border-radius: 8px; border: 1px solid var(--zl-bd-strong);
+  background: hsl(var(--card) / .82);
+  backdrop-filter: blur(12px) saturate(140%); -webkit-backdrop-filter: blur(12px) saturate(140%);
+  box-shadow: none;
 }
 .zl-hud-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .zl-hud-label { font: 600 10.5px/1 'Geist Mono', monospace; letter-spacing: .12em; text-transform: uppercase; color: hsl(var(--muted-foreground)); }
 .zl-hud-tag {
-  padding: 3px 8px; border-radius: 999px;
+  padding: 3px 7px; border-radius: 4px;
   font: 600 9.5px/1 'Geist Mono', monospace; letter-spacing: .08em; text-transform: uppercase;
   color: hsl(var(--warning)); background: hsl(var(--warning) / .10); border: 1px solid hsl(var(--warning) / .28);
 }
 .zl-hud-value { margin-top: 12px; font: 600 clamp(26px, 2.4vw, 32px)/1 'Geist Mono', monospace; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
 .zl-hud-delta {
   display: inline-flex; align-items: center; gap: 4px; margin-top: 10px;
-  padding: 5px 10px; border-radius: 999px;
+  padding: 4px 8px; border-radius: 4px;
   font: 600 11.5px/1 'Geist Mono', monospace; font-variant-numeric: tabular-nums;
   color: hsl(var(--profit)); background: hsl(var(--profit) / .10); border: 1px solid hsl(var(--profit) / .24);
 }
@@ -352,11 +355,11 @@
 .zl-hud-chip {
   position: absolute; z-index: 3; top: clamp(14px, 2vw, 22px); right: clamp(14px, 2vw, 22px);
   display: inline-flex; align-items: center; gap: 8px;
-  padding: 8px 13px; border-radius: 999px;
+  padding: 6px 10px; border-radius: 4px;
   font: 500 11px/1 'Geist Mono', monospace; letter-spacing: .02em;
-  color: hsl(var(--foreground)); background: hsl(var(--card) / .6);
+  color: hsl(var(--foreground)); background: hsl(var(--card) / .92);
   border: 1px solid var(--zl-bd-strong);
-  backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: none; -webkit-backdrop-filter: none;
 }
 .zl-pulse { position: relative; width: 6px; height: 6px; border-radius: 50%; background: hsl(var(--muted-foreground)); }
 .zl-hud-chip[data-live="1"] .zl-pulse { background: hsl(var(--profit)); }
@@ -370,7 +373,7 @@
 
 .zl-hero-visual .zl-stage-note {
   position: absolute; z-index: 3; right: 16px; bottom: 14px; margin: 0;
-  padding: 5px 10px; border-radius: 999px;
+  padding: 5px 9px; border-radius: 4px;
   font: 500 10.5px/1.2 'Geist Mono', monospace; color: hsl(var(--muted-foreground));
   background: hsl(var(--card) / .55); border: 1px solid var(--zl-bd);
   backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
@@ -490,7 +493,7 @@
 .zl-viz {
   position: relative; width: 100%; max-width: 520px;
   padding: clamp(16px, 2vw, 24px);
-  border-radius: 26px; border: 1px solid var(--zl-bd-strong);
+  border-radius: 10px; border: 1px solid var(--zl-bd-strong);
   background: var(--zl-glass);
   backdrop-filter: blur(var(--zl-blur)) saturate(140%); -webkit-backdrop-filter: blur(var(--zl-blur)) saturate(140%);
   box-shadow: var(--zl-sh-2), var(--zl-hl);
@@ -539,7 +542,7 @@
 
 .zl-plan-row {
   display: grid; grid-template-columns: 38px minmax(0, 1fr) auto; gap: 12px; align-items: center;
-  padding: 14px 14px; border-radius: 16px;
+  padding: 12px 14px; border-radius: 8px;
   background: hsl(var(--card) / .55); border: 1px solid var(--zl-bd);
 }
 .zl-plan-row + .zl-plan-row { margin-top: 10px; }
@@ -552,7 +555,7 @@
 .zl-plan-body strong { display: block; font-size: 13px; font-weight: 650; letter-spacing: -.01em; }
 .zl-plan-body span { display: block; margin-top: 4px; font: 500 10.5px/1.3 'Geist Mono', monospace; color: hsl(var(--muted-foreground)); }
 .zl-plan-badge {
-  padding: 4px 9px; border-radius: 999px; white-space: nowrap;
+  padding: 4px 8px; border-radius: 4px; white-space: nowrap;
   font: 600 9.5px/1 'Geist Mono', monospace;
   color: hsl(var(--muted-foreground)); background: hsl(var(--foreground) / .05); border: 1px solid var(--zl-bd);
 }
@@ -567,8 +570,8 @@
 .zl-section + .zl-section { border-top: 1px solid var(--zl-bd); }
 .zl-kicker { margin: 0; font: 600 11px/1 'Geist Mono', monospace; letter-spacing: .16em; text-transform: uppercase; color: hsl(var(--brand-ink)); }
 .zl-h2 {
-  margin: 12px 0 0; max-width: 20ch;
-  font-size: clamp(30px, 3.5vw, 46px); line-height: 1.06; font-weight: 600; letter-spacing: -.04em;
+  margin: 10px 0 0; max-width: 22ch;
+  font-size: clamp(28px, 3vw, 40px); line-height: 1.08; font-weight: 650; letter-spacing: -.045em;
   text-wrap: balance;
 }
 .zl-h2 em { font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-weight: 400; letter-spacing: -.01em; color: hsl(var(--brand-ink)); }
@@ -607,7 +610,7 @@
 .zl-also ul { display: contents; list-style: none; }
 .zl-also li {
   display: inline-flex; align-items: center; gap: 7px;
-  padding: 7px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 500;
+  padding: 6px 10px; border-radius: 4px; font-size: 12px; font-weight: 500;
   background: var(--zl-glass); border: 1px solid var(--zl-bd);
 }
 .zl-also li svg { width: 14px; height: 14px; color: hsl(var(--brand-ink)); }
@@ -621,7 +624,7 @@
 }
 .zl-step-num {
   display: inline-flex; align-items: center; justify-content: center;
-  width: 56px; height: 56px; border-radius: 18px;
+  width: 52px; height: 52px; border-radius: 12px;
   font: 600 14px/1 'Geist Mono', monospace; color: hsl(var(--brand-ink));
   background: hsl(var(--background)); border: 1px solid var(--zl-bd-hi);
   box-shadow: 0 0 0 6px hsl(var(--background)), var(--zl-sh-1);
@@ -692,7 +695,7 @@
 .zl-pv-title { font-size: 12.5px; font-weight: 600; color: hsl(var(--foreground)); }
 .zl-pv-tag {
   margin-left: auto; display: inline-flex; align-items: center; gap: 6px;
-  padding: 4px 10px; border-radius: 999px;
+  padding: 4px 8px; border-radius: 4px;
   font: 600 10px/1 'Geist Mono', monospace; letter-spacing: .08em; text-transform: uppercase;
   color: hsl(var(--brand-ink)); background: hsl(var(--accent)); border: 1px solid hsl(var(--brand) / .24);
 }
@@ -714,7 +717,7 @@
 .zl-pv-val { margin-top: 8px; font: 600 clamp(22px, 2.6vw, 30px)/1 'Geist Mono', monospace; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
 .zl-pv-chip {
   display: inline-flex; align-items: center; gap: 4px; margin-top: 12px;
-  padding: 4px 9px; border-radius: 999px;
+  padding: 4px 8px; border-radius: 4px;
   font: 600 11px/1 'Geist Mono', monospace; font-variant-numeric: tabular-nums;
   background: hsl(0 0% 100% / .16); border: 1px solid hsl(0 0% 100% / .24);
 }
@@ -762,7 +765,7 @@
 .zl-pv-wl-zone { margin-top: 3px; font: 500 10.5px/1.2 'Geist Mono', monospace; color: hsl(var(--muted-foreground)); }
 .zl-pv-badge {
   display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0;
-  padding: 3px 8px; border-radius: 999px;
+  padding: 3px 7px; border-radius: 4px;
   font: 600 10px/1 'Geist Mono', monospace;
   color: var(--zl-up-tx); background: hsl(var(--profit) / .10); border: 1px solid hsl(var(--profit) / .26);
 }

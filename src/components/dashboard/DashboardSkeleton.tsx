@@ -29,7 +29,7 @@ export function DashboardSkeleton({ label = "Loading your dashboard" }: Dashboar
         </div>
 
         <div className="zf-skel-head">
-          <Skeleton width={320} height={40} radius={10} />
+          <Skeleton width={320} height={40} radius={8} />
           <Skeleton width={220} height={16} radius={6} />
         </div>
 
@@ -60,7 +60,7 @@ export function DashboardSkeleton({ label = "Loading your dashboard" }: Dashboar
           <div className="zf-skel-stack">
             {Array.from({ length: 3 }, (_, i) => (
               <div key={i} className="zf-skel-card">
-                <Skeleton width="50%" height={14} radius={5} />
+                <Skeleton width="50%" height={14} radius={4} />
                 <SkeletonText lines={2} widths={["100%", "72%"]} />
               </div>
             ))}

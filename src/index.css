@@ -24,19 +24,19 @@
 @layer base {
   :root {
     /* ── Surfaces & text ── */
-    --background:           220 26% 96.5%;
-    --foreground:           222 32% 11%;
+    --background:           220 18% 96.5%;
+    --foreground:           222 28% 11%;
     --card:                 0 0% 100%;
-    --card-foreground:      222 32% 11%;
+    --card-foreground:      222 28% 11%;
     --popover:              0 0% 100%;
-    --popover-foreground:   222 32% 11%;
-    --surface-2:            220 30% 99%;
-    --surface-3:            220 20% 94.5%;
-    --secondary:            220 22% 95%;
-    --secondary-foreground: 222 20% 22%;
-    --muted:                220 20% 95%;
-    --muted-foreground:     220 12% 39%;   /* 6.6:1 on white, 5.6:1 on surface-3 */
-    --faint-foreground:     220 10% 44%;   /* placeholders / captions, ≥4.5:1 */
+    --popover-foreground:   222 28% 11%;
+    --surface-2:            220 20% 98.5%;
+    --surface-3:            220 14% 94%;
+    --secondary:            220 16% 95%;
+    --secondary-foreground: 222 18% 22%;
+    --muted:                220 14% 95%;
+    --muted-foreground:     220 10% 39%;   /* 6.6:1 on white, 5.6:1 on surface-3 */
+    --faint-foreground:     220 8% 44%;    /* placeholders / captions, ≥4.5:1 */
 
     /* ── Action colours ── steel-blue brand and slate surfaces */
     --primary:              217 78% 48%;
@@ -52,12 +52,12 @@
     --destructive-foreground: 0 0% 100%;
 
     /* ── Borders & focus ── */
-    --border:               220 20% 90%;
-    --border-strong:        220 15% 79%;
+    --border:               220 12% 88%;
+    --border-strong:        220 10% 76%;
     --input:                220 10% 52%;   /* control boundary ≥3:1 on white + page */
     --ring:                 217 78% 48%;
-    --radius:               0.5rem;
-    --radius-card:          0.625rem;
+    --radius:               0.375rem;      /* 6px controls */
+    --radius-card:          0.5rem;         /* 8px panels */
 
     /* ── Financial semantics (text-safe) ── */
     --profit:               156 70% 24%;
@@ -86,11 +86,11 @@
     --glass-highlight:      inset 0 1px 0 hsl(0 0% 100% / .8);
     /* Card surfaces: near-opaque, cool, one hairline and one soft shadow. The
        top rim comes from a token so dark mode never inherits a white edge. */
-    --card-rim:             inset 0 1px 0 hsl(0 0% 100% / .72);
-    --card-veil:            inset 0 0 0 1px hsl(0 0% 100% / .34);
-    --card-sheen:           linear-gradient(168deg, hsl(0 0% 100% / .55), hsl(210 60% 98% / 0) 46%);
-    --sheen-spot:           hsl(0 0% 100% / .45);
-    --shadow-card:          0 2px 8px hsl(222 45% 16% / .06);
+    --card-rim:             inset 0 1px 0 hsl(0 0% 100% / .6);
+    --card-veil:            none;
+    --card-sheen:           none;
+    --sheen-spot:           hsl(0 0% 100% / .3);
+    --shadow-card:          0 1px 2px hsl(222 30% 16% / .05);
     /* On-night ink for the hero card, which keeps its dark glass in both themes. */
     --on-night:             210 40% 98%;
     --on-night-dim:         210 28% 78%;
@@ -126,10 +126,8 @@
     --grad-brand:         none;
     /* Restrained cool page tints give the card system depth without a glow. */
     --atmosphere:
-      radial-gradient(46rem 28rem at 88% -6%,  hsl(var(--brand) / .09), transparent 62%),
-      radial-gradient(44rem 28rem at -4% 4%,   hsl(210 92% 70% / .20), transparent 60%),
-      radial-gradient(38rem 26rem at 50% 112%, hsl(212 80% 64% / .12), transparent 62%);
-    --dot: 222 30% 12% / .09;
+      radial-gradient(46rem 28rem at 88% -6%, hsl(var(--brand) / .05), transparent 62%);
+    --dot: 222 20% 12% / .05;
 
     /* ── Motion ── */
     --dur-fast: 120ms;
@@ -200,26 +198,26 @@
     --sh-1: var(--shadow-1);
     --sh-2: var(--shadow-2);
     --sh-3: var(--shadow-3);
-    --r-sm: 8px; --r-md: 12px; --r-lg: 16px; --r-xl: 20px;
+    --r-sm: 6px; --r-md: 8px; --r-lg: 10px; --r-xl: 12px;
     --ff-body: 'Geist', -apple-system, system-ui, sans-serif;
     --ff-mono: 'Geist Mono', 'SF Mono', ui-monospace, monospace;
     --ff-display: 'Geist', -apple-system, system-ui, sans-serif;
   }
 
   .dark {
-    --background:           222 30% 7%;
-    --foreground:           210 30% 95%;
-    --card:                 222 26% 10%;
-    --card-foreground:      210 30% 95%;
-    --popover:              222 26% 12.5%;
-    --popover-foreground:   210 30% 95%;
-    --surface-2:            222 24% 13.5%;
-    --surface-3:            222 22% 17%;
-    --secondary:            222 22% 15%;
-    --secondary-foreground: 214 20% 82%;
-    --muted:                222 22% 15%;
-    --muted-foreground:     216 14% 66%;
-    --faint-foreground:     216 12% 60%;
+    --background:           222 16% 6.5%;
+    --foreground:           210 22% 94%;
+    --card:                 222 14% 9.5%;
+    --card-foreground:      210 22% 94%;
+    --popover:              222 14% 11%;
+    --popover-foreground:   210 22% 94%;
+    --surface-2:            222 12% 12.5%;
+    --surface-3:            222 10% 15.5%;
+    --secondary:            222 10% 14%;
+    --secondary-foreground: 214 14% 82%;
+    --muted:                222 10% 14%;
+    --muted-foreground:     216 10% 64%;
+    --faint-foreground:     216 8% 58%;
 
     --primary:              217 85% 60%;
     --primary-foreground:   222 30% 8%;
@@ -231,9 +229,9 @@
     --destructive:          356 72% 63%;
     --destructive-foreground: 24 12% 9%;
 
-    --border:               220 16% 20%;
-    --border-strong:        220 15% 30%;
-    --input:                220 12% 48%;
+    --border:               220 10% 17%;
+    --border-strong:        220 10% 27%;
+    --input:                220 10% 48%;
     --ring:                 217 85% 60%;
 
     --profit:               152 62% 56%;
@@ -251,43 +249,40 @@
     --chart-ink:            210 18% 84%;
     --chart-grid:           210 40% 100% / .07;
 
-    --glass:                222 26% 11% / .62;
-    --glass-surface:        222 26% 10% / .82;
-    --glass-elevated:       222 26% 12% / .94;
-    --glass-overlay:        222 26% 12% / .90;
-    --glass-border:         210 40% 100% / .10;
-    --glass-border-strong:  210 40% 100% / .16;
-    --glass-highlight:      inset 0 1px 0 hsl(210 60% 100% / .07);
-    /* Dark cards are cool ink with a hairline, never a white rim. */
-    --card-rim:             inset 0 1px 0 hsl(210 60% 100% / .07);
-    --card-veil:            inset 0 0 0 1px hsl(210 60% 100% / .04);
-    --card-sheen:           linear-gradient(168deg, hsl(210 60% 100% / .06), hsl(210 60% 100% / 0) 46%);
-    --sheen-spot:           hsl(210 60% 100% / .06);
-    --shadow-card:          0 20px 44px -30px hsl(222 60% 2% / .75);
+    --glass:                222 14% 9% / .86;
+    --glass-surface:        222 14% 9.5% / .92;
+    --glass-elevated:       222 14% 11% / .96;
+    --glass-overlay:        222 14% 11% / .94;
+    --glass-border:         210 30% 100% / .08;
+    --glass-border-strong:  210 30% 100% / .12;
+    --glass-highlight:      inset 0 1px 0 hsl(210 60% 100% / .05);
+    /* Dark cards are ink with a hairline, never a white rim. */
+    --card-rim:             inset 0 1px 0 hsl(210 60% 100% / .04);
+    --card-veil:            none;
+    --card-sheen:           none;
+    --sheen-spot:           hsl(210 60% 100% / .04);
+    --shadow-card:          0 1px 2px hsl(222 40% 2% / .35);
     --on-night:             210 40% 98%;
     --on-night-dim:         210 24% 76%;
     --night-rim:            inset 0 1px 0 hsl(210 70% 100% / .12);
-    --glass-pop:            222 26% 10% / .60;
-    --glass-pop-border:     210 40% 100% / .14;
+    --glass-pop:            222 14% 10% / .92;
+    --glass-pop-border:     210 30% 100% / .10;
     --glass-sheen:
-      radial-gradient(120% 90% at 100% 0%, hsl(205 90% 62% / .16), transparent 60%),
-      linear-gradient(160deg, hsl(210 60% 100% / .08), transparent 45%);
-    --glass-edge: inset 0 1px 0 hsl(210 60% 100% / .12), inset 0 0 0 1px hsl(210 40% 100% / .05);
-    --shadow-pop: 0 1px 2px hsl(222 60% 3% / .40), 0 10px 24px -8px hsl(222 60% 3% / .55), 0 28px 56px -20px hsl(222 60% 3% / .70);
+      linear-gradient(160deg, hsl(210 60% 100% / .04), transparent 45%);
+    --glass-edge: inset 0 1px 0 hsl(210 60% 100% / .08), inset 0 0 0 1px hsl(210 40% 100% / .03);
+    --shadow-pop: 0 1px 2px hsl(222 60% 3% / .30), 0 8px 20px -8px hsl(222 60% 3% / .45);
 
-    --shadow-1: 0 1px 2px hsl(222 60% 3% / .35);
-    --shadow-2: 0 3px 12px hsl(222 60% 3% / .30);
-    --shadow-3: 0 8px 24px hsl(222 60% 3% / .38);
-    --shadow-brand: 0 2px 8px hsl(217 80% 30% / .32);
-    --scrim: 222 40% 3%;
+    --shadow-1: 0 1px 2px hsl(222 60% 3% / .25);
+    --shadow-2: 0 2px 8px hsl(222 60% 3% / .22);
+    --shadow-3: 0 6px 18px hsl(222 60% 3% / .28);
+    --shadow-brand: 0 1px 4px hsl(217 80% 30% / .25);
+    --scrim: 222 30% 3%;
 
     --grad-primary:       none;
     --grad-primary-hover: none;
     --atmosphere:
-      radial-gradient(46rem 28rem at 88% -8%,  hsl(var(--brand) / .10), transparent 62%),
-      radial-gradient(44rem 28rem at -4% 6%,   hsl(205 100% 62% / .11), transparent 60%),
-      radial-gradient(38rem 26rem at 50% 114%, hsl(208 90% 56% / .09), transparent 62%);
-    --dot: 210 40% 100% / .08;
+      radial-gradient(46rem 28rem at 88% -8%, hsl(var(--brand) / .06), transparent 62%);
+    --dot: 210 40% 100% / .035;
 
     --sidebar-background: 222 30% 8%;
     --sidebar-foreground: 214 16% 78%;
@@ -355,20 +350,20 @@
   }
   .glass-overlay {
     background-color: hsl(var(--glass-overlay));
-    background-image: var(--glass-sheen);
+    background-image: none;
     border-color: hsl(var(--glass-border-strong));
-    box-shadow: var(--glass-edge), var(--shadow-3);
-    -webkit-backdrop-filter: blur(var(--blur-pop)) saturate(170%);
-    backdrop-filter: blur(var(--blur-pop)) saturate(170%);
+    box-shadow: var(--shadow-3);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
   /* Floating panels: shared by every menu, popover, select, tooltip and search list. */
   .glass-pop {
     background-color: hsl(var(--glass-pop));
-    background-image: var(--glass-sheen);
+    background-image: none;
     border: 1px solid hsl(var(--glass-pop-border));
-    box-shadow: var(--glass-edge), var(--shadow-pop);
-    -webkit-backdrop-filter: blur(var(--blur-pop)) saturate(170%);
-    backdrop-filter: blur(var(--blur-pop)) saturate(170%);
+    box-shadow: var(--shadow-pop);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
   /* Fill that always carries white text (used with `text-white` on CTAs).
      !important so it wins over the Button's default gradient utility. */
