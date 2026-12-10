@@ -346,7 +346,7 @@ export default function PositionTable({
                   </TableRow>
                 </TableHeader>
                 <TableBody>
-                  {visible.map((position) => {
+                  {visible.map((position, index) => {
                     const factor = positionInrFactor(position, usdInr);
                     const currency: Currency = position.currency;
                     const total = positionTotalPnl(position);
@@ -359,7 +359,7 @@ export default function PositionTable({
                     const detailId = `zf-detail-${position.key.replace(/[^a-z0-9]/gi, "-")}`;
                     return (
                       <PositionRow
-                        key={position.key}
+                        key={`${position.key}-${index}`}
                         position={position}
                         detailId={detailId}
                         expanded={isOpen}
@@ -381,7 +381,7 @@ export default function PositionTable({
               </Table>
             </div>
             <div className="zf-position-mobile-list" role="group" aria-label="Position history cards">
-              {visible.map((position) => {
+              {visible.map((position, index) => {
                 const factor = positionInrFactor(position, usdInr);
                 const currency: Currency = position.currency;
                 const invested = positionFact(position.invested, factor);
@@ -392,7 +392,7 @@ export default function PositionTable({
                 const detailId = `zf-mobile-detail-${position.key.replace(/[^a-z0-9]/gi, "-")}`;
                 return (
                   <PositionMobileCard
-                    key={position.key}
+                    key={`${position.key}-${index}`}
                     position={position}
                     expanded={isOpen}
                     detailId={detailId}
@@ -479,7 +479,7 @@ export default function PositionTable({
           </AlertDialogHeader>
 
           <div role="note" className="rounded-lg border border-loss/40 bg-loss/10 p-3">
-            <p className="font-mono text-[10px] font-semibold uppercase tracking-wider text-loss">
+            <p className="font-mono text-[11px] font-semibold r text-loss">
               This cannot be undone
             </p>
             <ul className="mt-2 list-disc space-y-1 pl-4 text-[13px] text-foreground">
@@ -563,7 +563,7 @@ function PositionMobileCard({
           </div>
           <p className="zf-position-mobile-name" title={position.name}>{position.name}</p>
         </div>
-        <span className={`inline-flex shrink-0 rounded-full border px-2 py-0.5 font-mono text-[10px] font-semibold ${statusTone[position.status]}`}>
+        <span className={`inline-flex shrink-0 rounded border px-2 py-0.5 font-mono text-[11px] font-semibold ${statusTone[position.status]}`}>
           {POSITION_STATUS_LABEL[position.status]}
         </span>
       </div>
@@ -602,7 +602,7 @@ function PositionMobileCard({
                   <div><dt>Entry</dt><dd>{stock.entryDate ?? "Unknown"}</dd></div>
                   <div><dt>Exit</dt><dd>{stock.exitDate ?? "—"}</dd></div>
                   <div><dt>Exit price</dt><dd>{formatNative(stock.exitPrice, currency, 2)}</dd></div>
-                  <div><dt>Result</dt><dd data-tone={tone(result)}>{signed(result)}{lot.realisedBasis === "reported" && <span className="ml-1 text-[9px] text-muted-foreground">reported</span>}</dd></div>
+                  <div><dt>Result</dt><dd data-tone={tone(result)}>{signed(result)}{lot.realisedBasis === "reported" && <span className="ml-1 text-[11px] text-muted-foreground">reported</span>}</dd></div>
                 </dl>
                 <div className="zf-position-mobile-actions">
                   <Button variant="outline" size="sm" aria-label={`Edit ${stock.ticker} transaction`} disabled={stockIndex < 0} onClick={() => onEdit(stockIndex, stock)}>
@@ -664,16 +664,16 @@ function PositionRow({
         <TableCell className="zf-position-key zf-sticky-col">
           <div className="flex items-center gap-1.5">
             <span className="font-medium text-foreground">{position.ticker}</span>
-            <span className="shrink-0 whitespace-nowrap rounded border border-border px-1 py-0.5 font-mono text-[9px] text-muted-foreground">
+            <span className="shrink-0 whitespace-nowrap rounded border border-border px-1 py-0.5 font-mono text-[11px] text-muted-foreground">
               {position.market} · {position.currency}
             </span>
           </div>
           <span className="block max-w-[190px] truncate text-[12px] text-muted-foreground">{position.name}</span>
-          {position.isin && <span className="block font-mono text-[10px] text-muted-foreground/80">{position.isin}</span>}
+          {position.isin && <span className="block font-mono text-[11px] text-muted-foreground/80">{position.isin}</span>}
         </TableCell>
         <TableCell className="zf-col-source text-[12px] text-muted-foreground">{position.sourceLabel}</TableCell>
         <TableCell>
-          <span className={`inline-flex rounded-full border px-2 py-0.5 font-mono text-[10px] font-semibold ${statusTone[position.status]}`}>
+          <span className={`inline-flex rounded border px-2 py-0.5 font-mono text-[11px] font-semibold ${statusTone[position.status]}`}>
             {POSITION_STATUS_LABEL[position.status]}
           </span>
         </TableCell>
@@ -741,7 +741,7 @@ function PositionRow({
                       return (
                         <TableRow key={`${stock.statementFingerprint ?? "lot"}-${index}`} className="border-border">
                           <TableCell>
-                            <span className="rounded-full border border-border px-2 py-0.5 font-mono text-[10px]">
+                            <span className="rounded border border-border px-2 py-0.5 font-mono text-[11px]">
                               {lotStatusLabel(stock)}
                             </span>
                           </TableCell>
@@ -752,9 +752,9 @@ function PositionRow({
                           <TableCell className="text-right font-mono text-[11px]">{formatNative(stock.exitPrice, currency, 2)}</TableCell>
                           <TableCell className={`text-right font-mono text-[11px] ${tone(result)}`}>
                             {result === null ? "—" : signedInr(result)}
-                            {lot.realisedBasis === "reported" && <span className="ml-1 text-[9px] text-muted-foreground">reported</span>}
+                            {lot.realisedBasis === "reported" && <span className="ml-1 text-[11px] text-muted-foreground">reported</span>}
                           </TableCell>
-                          <TableCell className="max-w-[150px] truncate font-mono text-[10px] text-muted-foreground" title={stock.statementFingerprint}>
+                          <TableCell className="max-w-[150px] truncate font-mono text-[11px] text-muted-foreground" title={stock.statementFingerprint}>
                             {stock.statementFingerprint ? stock.statementFingerprint.slice(0, 18) : "—"}
                           </TableCell>
                           <TableCell className="text-right">

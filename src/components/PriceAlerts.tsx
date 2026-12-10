@@ -111,7 +111,7 @@ const PriceAlerts = ({ alerts, onAddAlert, onDeleteAlert, onDismissAlert }: Pric
         {/* Triggered alerts */}
         {triggeredAlerts.length > 0 && (
           <div className="space-y-2">
-            <h3 className="inline-flex items-center gap-1.5 text-xs font-semibold text-warning uppercase tracking-wider"><BellRing className="h-3.5 w-3.5" aria-hidden="true" />Triggered</h3>
+            <h3 className="inline-flex items-center gap-1.5 text-xs font-semibold text-warning r"><BellRing className="h-3.5 w-3.5" aria-hidden="true" />Triggered</h3>
             {triggeredAlerts.map(a => (
               <div key={a.id} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-warning/30 bg-warning/10 px-3 py-2.5">
                 <div className="flex flex-wrap items-center gap-2">
@@ -132,12 +132,12 @@ const PriceAlerts = ({ alerts, onAddAlert, onDeleteAlert, onDismissAlert }: Pric
         {/* Active alerts */}
         {activeAlerts.length > 0 ? (
           <div className="space-y-2">
-            <h3 className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">Active Alerts</h3>
+            <h3 className="text-xs font-semibold text-muted-foreground r">Active Alerts</h3>
             {activeAlerts.map(a => (
               <div key={a.id} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border bg-secondary/40 px-3 py-2.5">
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="font-mono text-sm font-semibold text-primary">{a.ticker}</span>
-                  <Badge variant="outline" className="text-[10px]">
+                  <Badge variant="outline" className="text-[11px]">
                     <AlertTypeLabel type={a.type} />
                   </Badge>
                   <span className="text-xs text-muted-foreground">

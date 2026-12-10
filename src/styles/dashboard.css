@@ -14,7 +14,7 @@
 .zf {
   --ff-num: 'Geist', -apple-system, system-ui, sans-serif;
   --card-r: var(--radius-card);
-  --gap: 16px;
+  --gap: 14px;
   --rail-w: 68px;
   --rail-inset: 12px;
 
@@ -25,9 +25,9 @@
   --pad-x: max(var(--gutter), calc((100% - var(--content-max)) / 2));
 
   /* Spacing tokens: cards, toolbars, controls */
-  --card-pad: 20px;
+  --card-pad: 18px;
   --tool-gap: 8px;
-  --ctl-h: 38px;
+  --ctl-h: 34px;
   --radius-ctl: 6px;     /* shared radius for every top-bar control + container */
   --ctl-pad: 12px;       /* shared horizontal padding inside controls */
 
@@ -63,7 +63,7 @@
 }
 .zf-skip {
   position: absolute; left: 14px; top: -64px; z-index: 200;
-  padding: 10px 16px; border-radius: 999px;
+  padding: 10px 16px; border-radius: 6px;
   background: hsl(var(--primary)); color: hsl(var(--primary-foreground));
   font: 600 13px var(--ff-body); text-decoration: none;
 }
@@ -129,7 +129,7 @@
 .zf-top {
   position: sticky; top: 0; z-index: 40;
   display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--tool-gap);
-  padding: 10px var(--pad-x) 8px;
+  padding: 8px var(--pad-x);
   /* Opaque surface so scrolled cards never bleed through the brand,
      breadcrumb and controls. No blur: the bar is structure, not glass. */
   background: hsl(var(--background));
@@ -142,7 +142,7 @@
 
 .zf-brand {
   display: inline-flex; align-items: center; gap: 9px; padding: 4px 14px 4px 4px;
-  border-radius: 999px; color: inherit; text-decoration: none; font-weight: 700; letter-spacing: -.02em; font-size: 15px;
+  border-radius: 6px; color: inherit; text-decoration: none; font-weight: 700; letter-spacing: -.02em; font-size: 15px;
 }
 .zf-brand-mark { display: inline-flex; width: 34px; height: 34px; border-radius: 50%; overflow: hidden; flex-shrink: 0; }
 .zf-brand-mark svg { width: 34px; height: 34px; }
@@ -235,9 +235,9 @@
 /* Price data as-of badge: proves auto-refresh without opening a menu. */
 .zf-price-clock {
   display: inline-flex; align-items: center; gap: 7px; align-self: flex-end;
-  padding: 5px 9px; border-radius: 4px; white-space: nowrap;
-  border: 1px solid hsl(var(--glass-border)); background: hsl(var(--glass-surface));
-  font: 500 10px/1 var(--ff-mono); color: hsl(var(--muted-foreground));
+  padding: 0; border-radius: 0; white-space: nowrap;
+  border: 0; background: transparent;
+  font: 500 11px/1.4 var(--ff-mono); color: hsl(var(--muted-foreground));
 }
 .zf-price-clock i { width: 6px; height: 6px; border-radius: 50%; background: hsl(var(--muted-foreground)); flex-shrink: 0; }
 .zf-price-clock i[data-live="1"] { background: hsl(var(--profit)); animation: zf-breathe 2.4s ease-in-out infinite; }
@@ -274,21 +274,21 @@
 
 /* ════════ MAIN ════════ */
 .zf-main {
-  padding: 10px var(--pad-x) 48px;
+  padding: 12px var(--pad-x) 40px;
   display: flex; flex-direction: column; gap: var(--gap);
 }
 .zf-main:focus-visible { outline: none; box-shadow: none; }
 /* One animated body so rail/top bar never move; internal gap keeps the previous layout. */
 .zf-section-body { display: flex; flex-direction: column; gap: var(--gap); min-width: 0; }
 .zf-section-overview { display: flex; flex-direction: column; gap: var(--gap); min-width: 0; }
-.zf-page-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 6px 4px 4px; }
+.zf-page-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 2px 2px 0; }
 .zf-h1 {
   margin: 0; font-family: var(--ff-display); font-weight: 700; letter-spacing: -.04em; line-height: 1.08;
-  font-size: clamp(26px, 2.6vw, 34px); color: hsl(var(--foreground));
+  font-size: clamp(20px, 1.8vw, 24px); color: hsl(var(--foreground));
 }
 .zf-h1 em { font-style: italic; color: hsl(var(--brand-ink)); }
 .zf-h1-plain { font-family: var(--ff-display); }
-.zf-sub { margin: 6px 0 0; font-size: 13px; color: hsl(var(--muted-foreground)); max-width: 62ch; }
+.zf-sub { margin: 4px 0 0; font-size: 12.5px; color: hsl(var(--muted-foreground)); max-width: 68ch; }
 .zf-sub strong { color: hsl(var(--foreground)); font-weight: 600; }
 
 .zf-notice {
@@ -310,23 +310,23 @@
   .zf-lift:hover { transform: none; box-shadow: var(--shadow-1); border-color: hsl(var(--border-strong)); }
 }
 .zf-lift:focus-within { border-color: hsl(var(--border-strong)); box-shadow: var(--shadow-2); }
-.zf-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 18px var(--card-pad) 0; }
+.zf-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 16px var(--card-pad) 0; }
 .zf-card-head > div { min-width: 0; }
-.zf-card-title { margin: 0; font-size: 15px; font-weight: 600; letter-spacing: -.02em; overflow-wrap: anywhere; }
-.zf-card-sub { margin: 4px 0 0; font-size: 12px; color: hsl(var(--muted-foreground)); overflow-wrap: anywhere; }
+.zf-card-title { margin: 0; font-size: 14px; font-weight: 600; letter-spacing: -.01em; overflow-wrap: anywhere; }
+.zf-card-sub { margin: 3px 0 0; font-size: 11.5px; color: hsl(var(--muted-foreground)); overflow-wrap: anywhere; }
 .zf-card-body { padding: 14px var(--card-pad) var(--card-pad); min-width: 0; }
 .zf-label { font-size: 12px; font-weight: 500; color: hsl(var(--muted-foreground)); }
 
 .zf-chip {
-  display: inline-flex; align-items: center; gap: 6px; min-height: 24px; padding: 0 8px; border-radius: 4px;
-  font: 600 11px var(--ff-body); background: hsl(var(--surface-3)); color: hsl(var(--foreground)); white-space: nowrap;
+  display: inline-flex; align-items: center; gap: 6px; min-height: 22px; padding: 0 7px; border-radius: 4px;
+  font: 600 10.5px var(--ff-body); background: hsl(var(--surface-3)); color: hsl(var(--foreground)); white-space: nowrap;
 }
 .zf-chip-ico {
-  width: 30px; height: 30px; border-radius: 6px; flex-shrink: 0;
+  width: 26px; height: 26px; border-radius: 4px; flex-shrink: 0;
   display: inline-flex; align-items: center; justify-content: center;
   background: hsl(var(--surface-3)); color: hsl(var(--foreground));
 }
-.zf-chip-ico svg { width: 17px; height: 17px; }
+.zf-chip-ico svg { width: 15px; height: 15px; }
 
 /* Delta pill. Direction is carried by the arrow + sign in the text; colour is a second cue. */
 .zf-delta {
@@ -342,7 +342,7 @@
 
 /* Buttons */
 .zf-btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; padding: 0 16px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 36px; padding: 0 14px;
   border-radius: var(--radius-ctl); border: 1px solid transparent; font: 600 13.5px var(--ff-body); cursor: pointer; white-space: nowrap;
   transition: background-color var(--dur-fast) ease, border-color var(--dur-fast) ease, transform var(--dur-fast) ease;
 }
@@ -356,7 +356,7 @@
 .zf-btn:active { transform: scale(.98); }
 .zf-btn-outline { background: transparent; color: hsl(var(--foreground)); border-color: hsl(var(--border-strong)); }
 .zf-btn-outline:hover { background: hsl(var(--surface-3)); }
-.zf-btn-sm { min-height: 32px; padding: 0 12px; font-size: 12.5px; }
+.zf-btn-sm { min-height: 30px; padding: 0 11px; font-size: 12px; }
 .zf-link {
   background: none; border: 0; padding: 4px 2px; cursor: pointer; font: 600 13px var(--ff-body);
   color: hsl(var(--brand-ink)); border-radius: 6px;
@@ -398,7 +398,7 @@
 .zf-balance { padding: var(--card-pad); gap: 0; }
 .zf-balance-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .zf-balance-val {
-  margin: 12px 0 0; font: 650 clamp(28px, 2.3vw, 34px)/1.04 var(--ff-num); letter-spacing: -.04em;
+  margin: 10px 0 0; font: 650 clamp(26px, 2.2vw, 32px)/1.04 var(--ff-num); letter-spacing: -.035em;
   font-variant-numeric: tabular-nums; min-height: 1.02em; overflow-wrap: anywhere;
 }
 .zf-balance-delta { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 12px; min-height: 24px; }
@@ -408,7 +408,7 @@
 .zf-balance-actions .zf-btn { width: 100%; }
 
 .zf-inset {
-  margin-top: 16px; padding: 12px; border-radius: 8px; background: hsl(var(--surface-2)); border: 1px solid hsl(var(--border));
+  margin-top: 16px; padding: 12px; border-radius: 8px; background: hsl(var(--surface-2)); border: 0;
   /* Content height, not fill: stretching the box only inflates the empty area
      under the tiles when the row is tall. */
   flex: 0 0 auto; display: flex; flex-direction: column; gap: 12px;
@@ -416,6 +416,25 @@
 .zf-inset-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; }
 .zf-inset-head b { font-weight: 650; }
 .zf-inset-head span { color: hsl(var(--muted-foreground)); }
+.zf-mix { list-style: none; margin: 0; padding: 0; display: grid; }
+.zf-mix li + li { border-top: 1px solid hsl(var(--border) / .65); }
+.zf-mix-row {
+  display: grid; grid-template-columns: 26px minmax(0, 1fr) auto;
+  grid-template-areas: "ico name val" "ico cap val";
+  align-items: center; column-gap: 10px;
+  width: 100%; padding: 7px 4px; border: 0; border-radius: 4px;
+  background: transparent; color: inherit; text-align: left; cursor: pointer; font: inherit;
+}
+.zf-mix-row:hover { background: hsl(var(--surface-3)); }
+.zf-mix-ico {
+  grid-area: ico; display: inline-flex; align-items: center; justify-content: center;
+  width: 26px; height: 26px; border-radius: 4px;
+  background: hsl(var(--card)); border: 1px solid hsl(var(--border)); color: hsl(var(--muted-foreground));
+}
+.zf-mix-ico svg { width: 14px; height: 14px; }
+.zf-mix-name { grid-area: name; font-size: 12.5px; font-weight: 600; line-height: 1.25; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.zf-mix-cap { grid-area: cap; font-size: 11px; color: hsl(var(--muted-foreground)); line-height: 1.25; }
+.zf-mix-val { grid-area: val; font: 600 12.5px var(--ff-num); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .zf-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .zf-tile {
   display: flex; flex-direction: column; gap: 6px; align-items: flex-start; min-width: 0; text-align: left;
@@ -441,10 +460,10 @@
    pinned to the bottom. The old `space-between` floated the figure into the
    middle and left 80–120px of nothing on a short tile. */
 .zf-stats { display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 1fr; gap: var(--gap); }
-.zf-stat { padding: 18px; justify-content: flex-start; gap: 10px; min-height: 0; overflow: hidden; container-type: inline-size; }
+.zf-stat { padding: 16px; justify-content: flex-start; gap: 10px; min-height: 0; overflow: hidden; container-type: inline-size; }
 .zf-stat-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
 .zf-stat-val {
-  margin: 0; font-size: clamp(20px, 15.5cqi, 33px); font-weight: 650; line-height: 1.05;
+  margin: 0; font-size: clamp(19px, 15cqi, 28px); font-weight: 650; line-height: 1.05;
   font-family: var(--ff-num); letter-spacing: -.035em; font-variant-numeric: tabular-nums;
   min-height: 1.05em; white-space: nowrap;
 }
@@ -518,7 +537,7 @@
 
 /* P&L chart card */
 .zf-pnl { padding: var(--card-pad); gap: 14px; }
-.zf-pnl-panel { flex: 1; min-height: 240px; display: flex; flex-direction: column; padding: 12px 12px 8px; border-radius: 8px; background: hsl(var(--surface-2)); border: 1px solid hsl(var(--border)); }
+.zf-pnl-panel { flex: 1; min-height: 240px; display: flex; flex-direction: column; padding: 12px 12px 8px; border-radius: 8px; background: hsl(var(--surface-2)); border: 0; }
 .zf-pnl-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
 .zf-pnl-head b { font-size: 14px; font-weight: 650; }
 .zf-legend { display: inline-flex; gap: 6px; flex-wrap: wrap; }
@@ -527,7 +546,7 @@
 .zf-swatch-profit { background: hsl(var(--profit)); border: 1px solid hsl(var(--profit)); }
 .zf-swatch-loss { background: hsl(var(--loss)); border: 1px solid hsl(var(--loss)); }
 .zf-pnl-chart { flex: 1 1 220px; height: 220px; min-height: 190px; width: 100%; }
-.zf-pnl-chart .recharts-text { fill: hsl(var(--muted-foreground)); font-family: var(--ff-mono); font-size: 10.5px; }
+.zf-pnl-chart .recharts-text { fill: hsl(var(--muted-foreground)); font-family: var(--ff-mono); font-size: 11px; }
 .zf-empty-state.zf-chart-empty { min-height: 220px; justify-content: center; animation: none; }
 /* One floating surface for SVG (Recharts) and canvas (lightweight-charts) data tips. */
 .zf-chart-tooltip,
@@ -582,12 +601,12 @@
 .zf-tbl { width: 100%; min-width: 760px; border-collapse: separate; border-spacing: 0; font-variant-numeric: tabular-nums; }
 .zf-tbl th {
   position: sticky; top: 0; padding: 0; text-align: right; background: hsl(var(--card)); white-space: nowrap;
-  font: 600 11.5px var(--ff-body); color: hsl(var(--muted-foreground)); border-bottom: 1px solid hsl(var(--border));
+  font: 600 11px var(--ff-body); color: hsl(var(--muted-foreground)); border-bottom: 1px solid hsl(var(--border));
 }
 .zf-tbl th:first-child, .zf-tbl td:first-child { text-align: left; padding-left: var(--card-pad); }
 .zf-tbl th:last-child, .zf-tbl td:last-child { padding-right: var(--card-pad); }
 .zf-th-btn {
-  display: inline-flex; align-items: center; gap: 4px; width: 100%; min-height: 40px; padding: 0 10px; justify-content: flex-end;
+  display: inline-flex; align-items: center; gap: 4px; width: 100%; min-height: 38px; padding: 0 10px; justify-content: flex-end;
   background: transparent; border: 0; color: inherit; font: inherit; cursor: pointer; border-radius: 0;
 }
 .zf-tbl th:first-child .zf-th-btn { justify-content: flex-start; padding-left: 0; }
@@ -595,8 +614,8 @@
 .zf-th-btn svg { width: 12px; height: 12px; opacity: .4; }
 .zf-tbl th[aria-sort] .zf-th-btn { color: hsl(var(--foreground)); }
 .zf-tbl th[aria-sort] .zf-th-btn svg { opacity: 1; }
-.zf-th-plain { display: block; padding: 0 10px; min-height: 40px; line-height: 40px; }
-.zf-tbl td { padding: 11px 10px; text-align: right; border-bottom: 1px solid hsl(var(--border) / .7); font: 500 13px var(--ff-mono); white-space: nowrap; }
+.zf-th-plain { display: block; padding: 0 10px; min-height: 38px; line-height: 38px; }
+.zf-tbl td { padding: 9px 10px; text-align: right; border-bottom: 1px solid hsl(var(--border) / .7); font: 500 12.5px var(--ff-mono); white-space: nowrap; }
 .zf-tbl tbody tr { transition: background-color var(--dur-fast) ease; }
 .zf-tbl tbody tr:hover { background: hsl(var(--surface-2)); }
 .zf-tbl tbody tr[data-selected="true"] { background: hsl(var(--brand) / .07); }
@@ -628,7 +647,7 @@
 .zf-wl-price { font: 600 20px var(--ff-num); letter-spacing: -.03em; font-variant-numeric: tabular-nums; margin-top: 6px; }
 .zf-wl-zone { font: 500 11.5px var(--ff-mono); color: hsl(var(--muted-foreground)); font-variant-numeric: tabular-nums; }
 .zf-wl-rm {
-  position: absolute; top: 8px; right: 8px; width: 28px; height: 28px; border-radius: 50%;
+  position: absolute; top: 8px; right: 8px; width: 28px; height: 28px; border-radius: 4px;
   display: inline-flex; align-items: center; justify-content: center; border: 0; background: transparent; color: hsl(var(--muted-foreground)); cursor: pointer;
 }
 .zf-wl-rm:hover { background: hsl(var(--loss) / .12); color: hsl(var(--loss)); }
@@ -646,7 +665,7 @@
 .zf-ai-ico { color: hsl(var(--brand-ink)); background: hsl(var(--brand) / .12); }
 .zf-ai-text { margin: 10px 0 14px; font-size: 13.5px; line-height: 1.55; color: hsl(var(--muted-foreground)); }
 .zf-mini { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0; }
-.zf-mini > div { padding: 10px 12px; border-radius: 8px; background: hsl(var(--surface-2)); border: 1px solid hsl(var(--border)); min-width: 0; }
+.zf-mini > div { padding: 10px 12px; border-radius: 6px; background: hsl(var(--surface-2)); border: 0; min-width: 0; }
 .zf-mini dt { font-size: 11.5px; color: hsl(var(--muted-foreground)); }
 .zf-mini dd { margin: 3px 0 0; font: 650 16px var(--ff-num); letter-spacing: -.02em; font-variant-numeric: tabular-nums; overflow: hidden; text-overflow: ellipsis; }
 
@@ -722,9 +741,9 @@
 /* Empty / loading */
 .zf-skel { display: inline-block; vertical-align: middle; border-radius: 8px; background: hsl(var(--surface-3)); }
 @media (prefers-reduced-motion: no-preference) { .zf-skel { animation: zf-pulse 1.5s ease-in-out infinite; } }
-.zf-empty-state { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; padding: 36px 24px; }
+.zf-empty-state { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; padding: 28px 20px; }
 .zf-empty-icon {
-  width: 48px; height: 48px; border-radius: 50%; margin-bottom: 6px; display: flex; align-items: center; justify-content: center;
+  width: 40px; height: 40px; border-radius: 8px; margin-bottom: 6px; display: flex; align-items: center; justify-content: center;
   background: hsl(var(--brand) / .12); color: hsl(var(--brand-ink));
 }
 .zf-empty-icon svg { width: 21px; height: 21px; }
@@ -739,7 +758,7 @@
 .zf-menu-head span { display: block; font-size: 12px; color: hsl(var(--muted-foreground)); overflow: hidden; text-overflow: ellipsis; }
 .zf-form-row { display: flex; flex-direction: column; gap: 8px; }
 .zf-input {
-  min-height: 44px; padding: 0 14px; border-radius: 8px; border: 1px solid hsl(var(--input) / .7);
+  min-height: 38px; padding: 0 12px; border-radius: 6px; border: 1px solid hsl(var(--input) / .7);
   background: hsl(var(--surface-2)); color: inherit; font: 500 14px var(--ff-body);
 }
 .zf-input:focus-visible { outline: none; border-color: hsl(var(--ring)); box-shadow: 0 0 0 3px hsl(var(--brand) / .18); }
@@ -843,7 +862,7 @@
 .zf-sheet-account {
   display: flex; flex-direction: column; gap: 3px;
   margin: 0 4px 4px; padding: 11px 12px;
-  border: 1px solid hsl(var(--border)); border-radius: 8px;
+  border: 0; border-radius: 6px;
   background: hsl(var(--surface-2)); min-width: 0;
 }
 .zf-sheet-account-name { display: block; font-size: 14px; overflow-wrap: anywhere; }
@@ -855,16 +874,16 @@
 .zf-tab-panel {
   display: flex; flex-direction: column; min-height: 0;
   background: hsl(var(--card)); border: 1px solid hsl(var(--border)); border-radius: var(--card-r);
-  box-shadow: var(--shadow-1); overflow: hidden;
+  box-shadow: none; overflow: hidden;
 }
 .zf-tab-panel > * { flex: 1; overflow: auto; min-height: 0; }
 .zf-tab-panel table { font-variant-numeric: tabular-nums; }
 .zf-tab-panel th {
   background: hsl(var(--surface-2)) !important; color: hsl(var(--muted-foreground)) !important;
-  font-size: 11px !important; font-weight: 600 !important; text-transform: uppercase !important; letter-spacing: .08em !important;
-  border-bottom: 1px solid hsl(var(--border)) !important; padding: 10px 16px !important;
+  font-size: 11px !important; font-weight: 600 !important; text-transform: none !important; letter-spacing: .01em !important;
+  border-bottom: 1px solid hsl(var(--border)) !important; padding: 9px 14px !important;
 }
-.zf-tab-panel td { padding: 11px 16px !important; font-size: 12.5px !important; border-bottom: 1px solid hsl(var(--border) / .7) !important; vertical-align: middle !important; }
+.zf-tab-panel td { padding: 9px 14px !important; font-size: 12.5px !important; border-bottom: 1px solid hsl(var(--border) / .7) !important; vertical-align: middle !important; }
 .zf-tab-panel tr:hover td { background: hsl(var(--surface-2)) !important; }
 .zf-tab-panel tbody tr:last-child td { border-bottom: none !important; }
 .zf-tab-panel .text-profit { color: hsl(var(--profit)) !important; }
@@ -920,22 +939,22 @@
   background: hsl(var(--border-strong)); border: 2px solid transparent; border-radius: 8px; background-clip: padding-box;
 }
 
-.zf-subtabs { display: flex; align-items: center; gap: 4px; padding: 12px 16px; border-bottom: 1px solid hsl(var(--border)); flex: 0 0 auto !important; overflow: visible !important; }
+.zf-subtabs { display: flex; align-items: center; gap: 2px; padding: 6px 14px 0; border-bottom: 1px solid hsl(var(--border)); flex: 0 0 auto !important; overflow: visible !important; }
 .zf-subtab {
-  display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 12px; border-radius: 6px; border: 0; background: transparent;
+  display: inline-flex; align-items: center; gap: 7px; min-height: 34px; padding: 0 10px; border-radius: 4px 4px 0 0; border: 0; background: transparent;
   font: 500 13px var(--ff-body); color: hsl(var(--muted-foreground)); cursor: pointer;
 }
 .zf-subtab:hover { color: hsl(var(--foreground)); background: hsl(var(--surface-3)); }
-.zf-subtab[aria-selected="true"] { background: hsl(var(--primary)); color: hsl(var(--primary-foreground)); font-weight: 600; }
+.zf-subtab[aria-selected="true"] { background: transparent; color: hsl(var(--foreground)); font-weight: 600; box-shadow: inset 0 -2px 0 hsl(var(--brand)); }
 /* The panel re-skin pins muted text on every [role="tab"] with !important, so the selected subtab needs its own paired foreground. */
-.zf-tab-panel .zf-subtab[aria-selected="true"] { color: hsl(var(--primary-foreground)) !important; }
-.zf-subtab-count { display: inline-flex; align-items: center; justify-content: center; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 99px; font: 600 10.5px var(--ff-mono); background: hsl(var(--foreground) / .1); }
+.zf-tab-panel .zf-subtab[aria-selected="true"] { color: hsl(var(--foreground)) !important; }
+.zf-subtab-count { display: inline-flex; align-items: center; justify-content: center; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 4px; font: 600 10.5px var(--ff-mono); background: hsl(var(--foreground) / .1); }
 
-.zf-panel-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding: 18px var(--card-pad); border-bottom: 1px solid hsl(var(--border)); }
+.zf-panel-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding: 14px var(--card-pad); border-bottom: 1px solid hsl(var(--border)); }
 .zf-panel-title { font-size: 16px; font-weight: 650; letter-spacing: -.015em; margin: 0; }
 .zf-panel-sub { font-size: 12px; color: hsl(var(--muted-foreground)); margin-top: 3px; font-variant-numeric: tabular-nums; }
 .zf-hbtn {
-  width: 36px; height: 36px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+  width: 36px; height: 36px; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
   background: hsl(var(--surface-2)); border: 1px solid hsl(var(--border)); color: hsl(var(--muted-foreground));
 }
 .zf-search { display: inline-flex; align-items: center; gap: 8px; }
@@ -1020,7 +1039,7 @@
 /* ── Type scale: one dominant figure ────────────────────────────────────────
    Today's P&L is the largest number on the page; portfolio value steps down so
    the two stop competing at the same weight. */
-.zf-balance-val { font-size: clamp(30px, 2.9vw, 38px); }
+.zf-balance-val { font-size: clamp(26px, 2.2vw, 32px); }
 .zf-stat-hl .zf-stat-val {
   font-size: clamp(26px, 18cqi, 40px);
   line-height: 1.04;
@@ -1037,9 +1056,9 @@
 }
 .zf-home .zf-h1 {
   font-family: var(--ff-body);
-  font-size: clamp(27px, 2.7vw, 38px);
-  font-weight: 500;
-  letter-spacing: -.035em;
+  font-size: clamp(21px, 1.9vw, 26px);
+  font-weight: 600;
+  letter-spacing: -.025em;
   line-height: 1.1;
 }
 .zf-home .zf-h1 em {
@@ -1135,7 +1154,7 @@
 @media (prefers-reduced-motion: no-preference) {
   .zf-in {
     animation: zf-card-in var(--dur-reveal) var(--ease-lucid) both;
-    animation-delay: calc(min(var(--i, 0), 11) * 45ms);
+    animation-delay: calc(min(var(--i, 0), 11) * 18ms);
   }
   .zf-section-body[data-phase="leaving"] { animation: zf-section-out var(--dur-section-out) var(--ease-out) both; }
   .zf-section-body[data-phase="entering"] { animation: zf-section-in var(--dur-section-in) var(--ease-section) both; }
@@ -1285,8 +1304,8 @@
 .zf-broker-error svg, .zf-broker-notice svg { width: 15px; height: 15px; flex-shrink: 0; margin-top: 1px; }
 .zf-broker-notice code, .zf-notice code { font-family: var(--ff-mono); font-size: 10.5px; }
 .zf-broker-sync, .zf-broker-history, .zf-broker-callback {
-  display: flex; flex-direction: column; gap: 8px; padding: 12px 13px; border-radius: 8px;
-  background: hsl(var(--surface-2)); border: 1px solid hsl(var(--border));
+  display: flex; flex-direction: column; gap: 8px; padding: 12px 13px; border-radius: 6px;
+  background: hsl(var(--surface-2)); border: 0;
 }
 .zf-broker-sync-head {
   display: flex; align-items: center; gap: 8px; flex-wrap: wrap; row-gap: 4px; margin: 0; font-size: 9.5px; font-weight: 700;
@@ -1373,7 +1392,7 @@
 .zf-accent-row-label { font-size: 12.5px; font-weight: 600; color: hsl(var(--foreground)); }
 
 /* ── Sector concentration meter ─────────────────────────────────────────────── */
-.zf-meter { display: flex; width: 100%; height: 12px; border-radius: 999px; overflow: hidden; background: hsl(var(--surface-3)); margin-top: 10px; }
+.zf-meter { display: flex; width: 100%; height: 10px; border-radius: 3px; overflow: hidden; background: hsl(var(--surface-3)); margin-top: 10px; }
 .zf-meter-lg { height: 18px; margin-top: 0; }
 .zf-meter-seg { height: 100%; min-width: 2px; transition: width var(--dur-indicator) var(--ease-out); }
 .zf-meter-seg[data-other] { opacity: .55; }
@@ -1404,12 +1423,12 @@
 @media (prefers-reduced-motion: reduce) { .zf-skeleton-block::after { animation: none; opacity: 0; } }
 
 .zf-shell-skel {
-  display: grid; grid-template-columns: 228px minmax(0, 1fr); gap: 16px; padding: 12px;
+  display: grid; grid-template-columns: 228px minmax(0, 1fr); gap: 0; padding: 0;
   min-height: 100dvh; align-items: stretch;
 }
 .zf-skel-rail {
   display: flex; flex-direction: column; align-items: stretch; gap: 14px; padding: 14px 10px;
-  height: calc(100dvh - 24px); border-radius: 8px; background: hsl(var(--card)); border: 1px solid hsl(var(--border));
+  height: 100dvh; border-radius: 0; background: hsl(var(--card)); border: 0; border-right: 1px solid hsl(var(--border));
 }
 .zf-skel-rail-links { display:flex; flex-direction:column; gap:7px; margin-top:12px; }
 .zf-main-skel { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
@@ -1550,8 +1569,8 @@
   display: block; margin-top: 6px; font: 600 10.5px var(--ff-mono);
   text-transform: uppercase; letter-spacing: .08em; color: hsl(var(--muted-foreground));
 }
-.zf-combined-bar { display: flex; gap: 3px; height: 16px; border-radius: 999px; background: hsl(var(--surface-3)); overflow: hidden; }
-.zf-combined-part { display: block; height: 100%; min-width: 0; border-radius: 999px; background: hsl(var(--profit)); }
+.zf-combined-bar { display: flex; gap: 3px; height: 14px; border-radius: 3px; background: hsl(var(--surface-3)); overflow: hidden; }
+.zf-combined-part { display: block; height: 100%; min-width: 0; border-radius: 2px; background: hsl(var(--profit)); }
 .zf-combined-part[data-tone="down"] { background: hsl(var(--loss)); }
 .zf-combined-keys { display: flex; flex-wrap: wrap; gap: 10px 22px; margin: 0; }
 .zf-combined-keys > div { display: flex; align-items: center; gap: 8px; }
@@ -1582,8 +1601,8 @@
 .zf-source-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
 .zf-source-head b { font-size: 13px; }
 .zf-source-head span { font: 500 11px var(--ff-mono); color: hsl(var(--muted-foreground)); }
-.zf-source-bar { height: 8px; border-radius: 999px; background: hsl(var(--surface-3)); overflow: hidden; }
-.zf-source-bar > span { display: block; height: 100%; border-radius: 999px; background: hsl(var(--brand)); }
+.zf-source-bar { height: 6px; border-radius: 3px; background: hsl(var(--surface-3)); overflow: hidden; }
+.zf-source-bar > span { display: block; height: 100%; border-radius: 2px; background: hsl(var(--brand)); }
 .zf-source-figures { display: flex; flex-wrap: wrap; gap: 4px 18px; font: 500 11.5px var(--ff-mono); font-variant-numeric: tabular-nums; }
 .zf-source-figures em { font-style: normal; margin-right: 4px; color: hsl(var(--muted-foreground)); }
 .zf-source-note { margin: 0; font-size: 11px; color: hsl(var(--warning)); }
@@ -1599,7 +1618,7 @@
 }
 .zf-field { display: flex; flex-direction: column; gap: 4px; flex: 1 1 132px; min-width: 0; }
 .zf-field-search { flex: 2 1 220px; }
-.zf-field-label { font: 600 10px var(--ff-mono); text-transform: uppercase; letter-spacing: .07em; color: hsl(var(--muted-foreground)); }
+.zf-field-label { font: 500 11px var(--ff-body); text-transform: none; letter-spacing: 0; color: hsl(var(--muted-foreground)); }
 /* Filters share the pill language of the holdings toolbar, not a legacy form. */
 .zf-filters .zf-input,
 .zf-filters .zf-select {
@@ -1697,7 +1716,7 @@
 /* Enterprise workspace shell and shared panel primitives. */
 .zf {
   --rail-w: 228px;
-  --rail-inset: 12px;
+  --rail-inset: 0px;
   --atmosphere: none;
   --dot: transparent;
   background-image: none;
@@ -1707,11 +1726,13 @@
 .zf-rail {
   flex: 0 0 var(--rail-w);
   width: var(--rail-w);
-  height: calc(100dvh - 24px);
-  margin: 12px;
+  height: 100dvh;
+  margin: 0;
   align-items: stretch;
-  border-radius: 8px;
-  padding: 12px 8px;
+  border-radius: 0;
+  border: 0;
+  border-right: 1px solid hsl(var(--border));
+  padding: 14px 10px;
   gap: 12px;
 }
 .zf-rail[data-collapsed="true"] { --rail-w: 60px; align-items: center; }
@@ -1722,10 +1743,10 @@
 .zf-sidebar-collapse svg { width:16px; height:16px; }
 .zf-rail-mid { display:flex; flex:1; flex-direction:column; gap:16px; width:100%; overflow:auto; padding:2px 0; }
 .zf-rail-group { display:flex; flex-direction:column; align-items:stretch; gap:2px; }
-.zf-rail-group-label { padding:0 10px 6px; color:hsl(var(--muted-foreground)); font-size:10px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; }
-.zf-rail .zf-rbtn { width:100%; height:36px; min-height:36px; padding:0 10px; justify-content:flex-start; gap:10px; border-radius:6px; font-size:12.5px; }
+.zf-rail-group-label { padding:0 10px 5px; color:hsl(var(--muted-foreground)); font-size:11px; font-weight:600; letter-spacing:0; text-transform:none; }
+.zf-rail .zf-rbtn { width:100%; height:34px; min-height:34px; padding:0 10px; justify-content:flex-start; gap:10px; border-radius:6px; font-size:13px; }
 .zf-rail .zf-rbtn svg { width:16px; height:16px; flex:0 0 16px; }
-.zf-rail .zf-rbtn[aria-current="page"] { color:hsl(var(--brand-ink)); background:hsl(var(--accent)); font-weight:600; }
+.zf-rail .zf-rbtn[aria-current="page"] { color:hsl(var(--brand-ink)); background:hsl(var(--accent)); font-weight:600; box-shadow: inset 2px 0 0 hsl(var(--brand)); }
 .zf-rail .zf-rbtn[aria-current="page"]:hover { background:hsl(var(--accent)); color:hsl(var(--brand-ink)); }
 .zf-rail-footer { display:flex; flex-direction:column; align-items:stretch; gap:4px; border-top:1px solid hsl(var(--border)); padding-top:8px; }
 .zf-rail-footer [data-radix-popper-content-wrapper] { z-index:var(--z-pop); }
@@ -1738,12 +1759,13 @@
 .zf-rail[data-collapsed="true"] .zf-rail .zf-rbtn,
 .zf-rail[data-collapsed="true"] .zf-rbtn { justify-content:center; padding:0; }
 .zf-stage { min-width:0; height:100dvh; overflow:auto; }
-.zf-section-context { border-left:1px solid hsl(var(--border)); padding-left:12px; color:hsl(var(--muted-foreground)); font-size:13px; font-weight:550; }
+.zf-section-context { border-left:0; padding-left:0; color:hsl(var(--foreground)); font-size:13.5px; font-weight:600; letter-spacing:-.01em; }
 /* Glass chrome is flattened inside the bar (the bar itself is now the surface). */
 .zf-glass, .zf-top .zf-glass { background:hsl(var(--card)); border-color:hsl(var(--border)); box-shadow:none; -webkit-backdrop-filter:none; backdrop-filter:none; }
 /* Brand is a text link, never a box — declared after the flatten so it wins. */
 .zf-top .zf-brand { padding:0; background:transparent; border:0; box-shadow:none; }
 .zf-top .zf-brand:hover { background:transparent; }
+@media (min-width:769px){ .zf-top .zf-brand { display:none; } }
 
 /* ── Unified top-bar control language ───────────────────────────────────────
    One radius and one surface token across the whole top bar. The two segmented
@@ -1752,10 +1774,10 @@
    so no capsule / oval / circle mix remains. The brand mark and avatar stay
    circular as identity, never as controls. */
 .zf-header-actions {
-  display:inline-flex; align-items:center; gap:3px; padding:4px;
-  border:1px solid hsl(var(--border)); border-radius:var(--radius-ctl); background:hsl(var(--card));
+  display:inline-flex; align-items:center; gap:2px; padding:0;
+  border:0; border-radius:var(--radius-ctl); background:transparent;
 }
-.zf-top-right > .zf-pills { padding:4px; gap:3px; }
+.zf-top-right > .zf-pills { padding:0; gap:2px; }
 .zf-top-right > .zf-pills,
 .zf-market,
 .zf-top .zf-iconbtn,
@@ -1766,12 +1788,24 @@
 .zf-top .zf-market { min-height:var(--ctl-h); margin:0; padding-inline:var(--ctl-pad); background:transparent; }
 .zf-top .zf-assistant-trigger { width:auto; height:var(--ctl-h); gap:7px; padding-inline:var(--ctl-pad); border:0; background:transparent; }
 .zf-header-actions .zf-assistant-trigger span { font-size:12px; font-weight:600; }
-.zf-top .zf-user { min-height:calc(var(--ctl-h) + 8px); padding:3px 6px 3px 3px; }
+.zf-top .zf-user { min-height:calc(var(--ctl-h) + 6px); padding:3px 6px 3px 3px; border:0; background:transparent; }
 .zf-price-clock { min-height:28px; padding-block:0; }
 .zf-card, .zf-pstat, .zf-pchart, .zf-kpi, .glass-card { border-radius:var(--radius-card); box-shadow:none; }
 .zf-card:hover, .zf-tile:hover, .zf-wl-tile:hover { transform:none; box-shadow:none; }
-.zf-main { padding-top:14px; }
-.zf-h1 { font-family:var(--ff-body); font-style:normal; font-weight:700; letter-spacing:-.04em; }
+.zf-main { padding-top:12px; }
+/* Dashboard-scoped density and elevation. These deliberately shadow the
+   global tokens only inside the authenticated shell, so the public landing
+   and authentication pages keep their own design language untouched. */
+.zf {
+  --shadow-1: none;
+  --card-rim: none;
+  --dur-reveal: 260ms;
+  --enter-y: 4px;
+}
+.zf .zf-kpi { box-shadow: none; }
+.zf .zf-kpi-label { font-size: 11.5px; font-weight: 500; letter-spacing: 0; text-transform: none; }
+.zf .zf-kpi-value { font-size: 26px; }
+.zf-h1 { font-family:var(--ff-body); font-style:normal; font-weight:600; letter-spacing:-.025em; }
 .zf-h1 em { color:inherit; font-style:normal; }
 .zf-num, .zf-mono, .font-mono, table { font-variant-numeric:tabular-nums; }
 .fno-sum-val { font-family:var(--ff-mono); font-variant-numeric:tabular-nums; }
@@ -1823,17 +1857,17 @@
 
 .zf-position-mobile-card { min-width:0; padding:12px; border:1px solid hsl(var(--border)); border-radius:var(--radius-card); background:hsl(var(--card)); }
 .zf-position-mobile-head { display:flex; align-items:flex-start; justify-content:space-between; gap:10px; }
-.zf-position-market { flex:0 0 auto; border:1px solid hsl(var(--border)); border-radius:4px; padding:2px 5px; color:hsl(var(--muted-foreground)); font:500 9px var(--ff-mono); white-space:nowrap; }
-.zf-position-mobile-name { max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; margin:3px 0 0; color:hsl(var(--muted-foreground)); font-size:11px; }
-.zf-position-mobile-value { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:10px; padding:9px 0; border-top:1px solid hsl(var(--border)); border-bottom:1px solid hsl(var(--border)); color:hsl(var(--muted-foreground)); font-size:11px; }
+.zf-position-market { flex:0 0 auto; border:1px solid hsl(var(--border)); border-radius:4px; padding:2px 5px; color:hsl(var(--muted-foreground)); font:500 11px var(--ff-mono); white-space:nowrap; }
+.zf-position-mobile-name { max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; margin:3px 0 0; color:hsl(var(--muted-foreground)); font-size:12px; }
+.zf-position-mobile-value { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:10px; padding:9px 0; border-top:1px solid hsl(var(--border)); border-bottom:1px solid hsl(var(--border)); color:hsl(var(--muted-foreground)); font-size:12px; }
 .zf-position-mobile-value strong { font:600 13px var(--ff-mono); font-variant-numeric:tabular-nums; }
 .zf-position-mobile-value[data-tone="up"] strong, .zf-position-mobile-metrics dd[data-tone="up"] { color:hsl(var(--profit)); }
 .zf-position-mobile-value[data-tone="down"] strong, .zf-position-mobile-metrics dd[data-tone="down"] { color:hsl(var(--loss)); }
 .zf-position-mobile-metrics { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px 12px; margin:10px 0 0; }
 .zf-position-mobile-metrics > div { min-width:0; }
-.zf-position-mobile-metrics dt { color:hsl(var(--muted-foreground)); font-size:10px; }
-.zf-position-mobile-metrics dd { margin:2px 0 0; overflow-wrap:anywhere; color:hsl(var(--foreground)); font:500 11px var(--ff-mono); font-variant-numeric:tabular-nums; }
-.zf-position-mobile-note { margin:8px 0 0; color:hsl(var(--muted-foreground)); font-size:11px; }
+.zf-position-mobile-metrics dt { color:hsl(var(--muted-foreground)); font-size:11px; }
+.zf-position-mobile-metrics dd { margin:2px 0 0; overflow-wrap:anywhere; color:hsl(var(--foreground)); font:500 12px var(--ff-mono); font-variant-numeric:tabular-nums; }
+.zf-position-mobile-note { margin:8px 0 0; color:hsl(var(--muted-foreground)); font-size:12px; }
 .zf-position-details-toggle { display:flex; align-items:center; justify-content:center; width:100%; min-height:44px; gap:6px; margin-top:9px; border:0; border-top:1px solid hsl(var(--border)); background:transparent; color:hsl(var(--brand-ink)); font-size:12px; font-weight:600; }
 .zf-position-details-toggle svg { width:15px; height:15px; }
 .zf-position-mobile-lots { display:grid; gap:8px; padding-top:8px; }
@@ -1866,8 +1900,8 @@
 .zf-watch-mobile-status[data-tone="sl"] { color:hsl(var(--warning)); border-color:hsl(var(--warning) / .35); }
 .zf-watch-mobile-card dl, .zf-history-mobile-card dl { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px 12px; margin:12px 0 0; }
 .zf-watch-mobile-card dl > div, .zf-history-mobile-card dl > div { min-width:0; }
-.zf-watch-mobile-card dt, .zf-history-mobile-card dt { color:hsl(var(--muted-foreground)); font-size:10px; }
-.zf-watch-mobile-card dd, .zf-history-mobile-card dd { margin:2px 0 0; overflow-wrap:anywhere; color:hsl(var(--foreground)); font:500 11px var(--ff-mono); font-variant-numeric:tabular-nums; }
+.zf-watch-mobile-card dt, .zf-history-mobile-card dt { color:hsl(var(--muted-foreground)); font-size:11px; }
+.zf-watch-mobile-card dd, .zf-history-mobile-card dd { margin:2px 0 0; overflow-wrap:anywhere; color:hsl(var(--foreground)); font:500 12px var(--ff-mono); font-variant-numeric:tabular-nums; }
 .zf-history-mobile-card dd[data-tone="up"] { color:hsl(var(--profit)); }
 .zf-history-mobile-card dd[data-tone="down"] { color:hsl(var(--loss)); }
 .zf-watch-mobile-actions { display:flex; gap:8px; margin-top:10px; }
@@ -1889,19 +1923,136 @@
    The right column is allowed to shrink and the market label ellipsizes as a
    last-resort guard, so horizontal overflow is impossible. */
 @media (max-width:1080px) and (min-width:769px) {
-  .zf-top { grid-template-columns: minmax(0, auto) minmax(0, 1fr); }
-  .zf-section-context { display: none; }
-  .zf-top-right { gap: 6px; justify-self: stretch; justify-content: flex-end; }
-  .zf-top-right > .zf-pills { min-width: 0; flex: 0 1 auto; }
+  .zf-top-right { gap: 6px; }
   .zf-top .zf-market { min-width: 0; flex: 0 1 auto; }
   .zf-market-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
-  .zf-market-time { display: none; }
-  .zf-header-actions .zf-assistant-trigger { width: var(--ctl-h); padding: 0; justify-content: center; }
-  .zf-header-actions .zf-assistant-trigger span { display: none; }
+  .zf-top .zf-market-time { display: none; }
+  .zf-top .zf-assistant-trigger { width: 32px; padding: 0; justify-content: center; }
+  .zf-top .zf-assistant-trigger span { display: none; }
 }
 /* Below ~900px even the market label is too wide for the rail gutter: reduce
    the pill to its status dot, matching the phone treatment. */
 @media (max-width:900px) and (min-width:769px) {
-  .zf-market-text { display: none; }
-  .zf-top .zf-market { width: 44px; padding-inline: 0; justify-content: center; }
+  .zf-top .zf-market-time { display: none; }
+}
+
+/* ════════ TOP BAR V2 ════════
+   One bar, three zones: workspace context on the left; market status, data
+   controls, display controls and the account on the right. No capsules: every
+   control is a flat 32px hit area, groups are separated by a single hairline,
+   and the market status is text with one restrained dot. */
+.zf-top {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 16px; min-height: 56px; padding: 7px var(--pad-x);
+}
+.zf-top-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.zf-top-right { display: flex; align-items: center; gap: 8px; min-width: 0; margin-left: auto; }
+
+.zf-top .zf-section-context {
+  border: 0; padding: 0; color: hsl(var(--foreground));
+  font-size: 13.5px; font-weight: 600; letter-spacing: -.01em;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+
+/* Market status: a dot, an exchange, a state and a clock. */
+.zf-top .zf-market {
+  display: inline-flex; align-items: center; gap: 6px;
+  min-height: 28px; margin: 0; padding: 0 2px;
+  background: transparent; border-radius: 0;
+  font: 500 11.5px var(--ff-body); color: hsl(var(--muted-foreground));
+  white-space: nowrap; flex: 0 0 auto;
+}
+.zf-top .zf-market i { width: 6px; height: 6px; border-radius: 50%; background: hsl(var(--profit)); flex-shrink: 0; }
+.zf-top .zf-market[data-open="false"] i { background: hsl(var(--warning)); }
+.zf-market-exch { font-weight: 700; color: hsl(var(--foreground)); letter-spacing: .01em; }
+.zf-market-text { text-transform: lowercase; }
+.zf-top .zf-market .zf-mono { font-weight: 500; color: hsl(var(--muted-foreground)); font-size: 11px; }
+
+/* Control groups: one hairline each, never a filled capsule. */
+.zf-top .zf-top-group {
+  display: inline-flex; align-items: center; gap: 2px;
+  min-height: 32px; padding-left: 8px;
+  border-left: 1px solid hsl(var(--border));
+  background: transparent; border-radius: 0;
+}
+.zf-top .zf-iconbtn,
+.zf-top .zf-refresh {
+  width: 32px; height: 32px; min-width: 32px; min-height: 32px;
+  border-radius: 6px; color: hsl(var(--muted-foreground));
+}
+.zf-top .zf-iconbtn svg,
+.zf-top .zf-refresh svg { width: 16px; height: 16px; }
+.zf-top .zf-iconbtn:hover,
+.zf-top .zf-refresh:hover { background: hsl(var(--surface-3)); color: hsl(var(--foreground)); }
+
+/* Search reads as a control, not another icon. */
+.zf-top .zf-search-trigger {
+  width: auto; max-width: 220px; gap: 7px; padding: 0 7px;
+  justify-content: flex-start; color: hsl(var(--muted-foreground));
+}
+.zf-search-label { font: 500 12.5px var(--ff-body); }
+.zf-search-kbd {
+  margin-left: 2px; padding: 1px 4px;
+  border: 1px solid hsl(var(--border)); border-radius: 4px;
+  font: 500 10px var(--ff-mono); color: hsl(var(--muted-foreground));
+  background: hsl(var(--surface-2)); white-space: nowrap;
+}
+
+/* Theme pair: pressed state, no segmented capsule. */
+.zf-theme-switch { display: inline-flex; align-items: center; gap: 2px; }
+.zf-top .zf-theme-control[aria-pressed="true"] { background: hsl(var(--surface-3)); color: hsl(var(--foreground)); }
+
+/* Assistant: quiet, labelled, one accent glyph. */
+.zf-top .zf-assistant-trigger {
+  width: auto; height: 32px; gap: 6px; padding: 0 8px;
+  border-radius: 6px; border: 0; background: transparent;
+  color: hsl(var(--muted-foreground));
+}
+.zf-top .zf-assistant-trigger:hover { background: hsl(var(--surface-3)); color: hsl(var(--foreground)); }
+.zf-top .zf-assistant-trigger svg { color: hsl(var(--brand-ink)); }
+.zf-top .zf-assistant-trigger span { font: 600 12px var(--ff-body); }
+
+/* Account: flat row, avatar as the only circle. */
+.zf-top .zf-user {
+  display: inline-flex; align-items: center; gap: 8px;
+  max-width: 230px; min-height: 34px; padding: 2px 4px 2px 2px;
+  border: 0; border-radius: 6px; background: transparent;
+}
+.zf-top .zf-user:hover { background: hsl(var(--surface-3)); }
+.zf-top .zf-avatar { width: 28px; height: 28px; font-size: 12px; }
+.zf-user-name { font-size: 12.5px; font-weight: 600; }
+.zf-user-mail { font-size: 10.5px; }
+.zf-top .zf-user svg { width: 14px; height: 14px; }
+
+/* Collapse in priority order: e-mail, then control labels, then clock, then text. */
+@media (max-width: 1360px) { .zf-user-mail { display: none; } }
+@media (max-width: 1200px) {
+  .zf-search-label, .zf-search-kbd { display: none; }
+  .zf-top .zf-search-trigger { width: 32px; padding: 0; justify-content: center; }
+  .zf-top .zf-user-text { display: none; }
+  .zf-top .zf-user { padding-right: 2px; }
+}
+@media (max-width: 768px) {
+  .zf-top { gap: 6px; padding: 8px 14px 6px; min-height: 52px; }
+  .zf-top .zf-section-context { display: none; }
+  .zf-top .zf-theme-switch { display: none; } /* theme stays available in the menu sheet */
+  .zf-top .zf-user { display: none; }
+  .zf-top .zf-market-time { display: none; }
+  .zf-top .zf-top-group { padding-left: 4px; }
+  /* Restore the touch floor superseded by the compact desktop sizing above. */
+  .zf-top .zf-iconbtn,
+  .zf-top .zf-refresh,
+  .zf-top .zf-search-trigger,
+  .zf-top .zf-assistant-trigger { width: 44px; height: 44px; min-width: 44px; min-height: 44px; padding: 0; justify-content: center; }
+  .zf-top .zf-assistant-trigger span { display: none; }
+}
+@media (max-width: 430px) {
+  .zf-top .zf-market { position: relative; width: 24px; padding: 0; margin: 0; justify-content: center; }
+  /* Keep the status readable to assistive tech when the text is visually hidden. */
+  .zf-market-exch, .zf-market-text {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden;
+    clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+  }
+  .zf-top .zf-market i { width: 7px; height: 7px; }
+  .zf-top .zf-top-group { padding-left: 2px; }
 }

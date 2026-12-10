@@ -158,11 +158,11 @@ export function HoldingsCard({
                 </tr>
               </thead>
               <tbody>
-                {shown.map((r) => {
+                {shown.map((r, index) => {
                   const tone = r.pnl === null ? "flat" : Math.round(r.pnl) === 0 ? "flat" : r.pnl > 0 ? "up" : "down";
                   const cls = tone === "up" ? "zf-up" : tone === "down" ? "zf-down" : "";
                   return (
-                    <tr key={r.key} data-selected={selected === r.key}>
+                    <tr key={`${r.key}-${index}`} data-selected={selected === r.key}>
                       <td>
                         <button
                           type="button"

@@ -77,11 +77,11 @@ const RangeMeter = React.forwardRef<HTMLDivElement, RangeMeterProps>(
           aria-valuemin={min}
           aria-valuemax={max}
           aria-valuenow={Number.isFinite(value) ? value : undefined}
-          className="relative w-full overflow-hidden rounded-full bg-[hsl(var(--surface-3))]"
+          className="relative w-full overflow-hidden rounded-[3px] bg-[hsl(var(--surface-3))]"
           style={{ height }}
         >
           <div
-            className="h-full rounded-full transition-[width] duration-500 ease-out"
+            className="h-full rounded-[2px] transition-[width] duration-500 ease-out"
             style={{ width: `${pct}%`, backgroundColor: toneColor }}
           />
           {markerPct !== null && (
@@ -93,7 +93,7 @@ const RangeMeter = React.forwardRef<HTMLDivElement, RangeMeterProps>(
           )}
         </div>
         {(minLabel !== undefined || maxLabel !== undefined) && (
-          <div className="mt-1 flex justify-between font-mono text-[10px] tabular-nums text-muted-foreground">
+          <div className="mt-1 flex justify-between font-mono text-[11px] tabular-nums text-muted-foreground">
             <span>{minLabel}</span>
             <span>{maxLabel}</span>
           </div>

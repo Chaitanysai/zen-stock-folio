@@ -85,7 +85,7 @@ export function AssistantComposer({ onSend, disabled, sending }: Props) {
         </button>
       </form>
 
-      <p id="zf-assistant-hint" className="m-0 mt-2 text-[10.5px] leading-relaxed text-muted-foreground">
+      <p id="zf-assistant-hint" className="m-0 mt-2 text-[11px] leading-relaxed text-muted-foreground">
         {remaining < 200 ? `${remaining} characters left. ` : ""}
         {ASSISTANT_DISCLOSURE}
       </p>

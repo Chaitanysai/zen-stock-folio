@@ -102,26 +102,32 @@ export function BalanceCard({
           <b>Asset mix</b>
           <span>3 sources</span>
         </div>
-        <div className="zf-tiles">
-          <button type="button" className="zf-tile" onClick={() => goTo("holdings")} aria-label={`Equity: ${hasEquity ? `${compact(m.equityValue)} across ${m.active.length} holdings` : "no holdings"}. Open portfolio`}>
-            <span className="zf-tile-ico"><Wallet aria-hidden="true" /></span>
-            <span className="zf-tile-val">{loading ? <Skeleton width={52} height={16} radius={4} /> : hasEquity ? compact(m.equityValue) : "—"}</span>
-            <span className="zf-tile-cap">{m.active.length} equity holding{m.active.length === 1 ? "" : "s"}</span>
-            <span className="zf-status" data-state={hasEquity ? "on" : "off"}><i aria-hidden="true" />{hasEquity ? "Active" : "Inactive"}</span>
-          </button>
-          <button type="button" className="zf-tile" onClick={openFno} aria-label={`F and O: ${m.fnoOpen.length} open positions. Open trades`}>
-            <span className="zf-tile-ico"><Layers aria-hidden="true" /></span>
-            <span className="zf-tile-val">{loading ? <Skeleton width={52} height={16} radius={4} /> : hasFno ? compact(m.fnoValue) : "—"}</span>
-            <span className="zf-tile-cap">{m.fnoOpen.length} open F&amp;O</span>
-            <span className="zf-status" data-state={hasFno ? "on" : "off"}><i aria-hidden="true" />{hasFno ? "Active" : "Inactive"}</span>
-          </button>
-          <button type="button" className="zf-tile" onClick={() => goTo("watchlist")} aria-label={`Watchlist: ${watchCount} symbols. Open watchlist`}>
-            <span className="zf-tile-ico"><Eye aria-hidden="true" /></span>
-            <span className="zf-tile-val">{loading ? <Skeleton width={28} height={16} radius={4} /> : watchCount}</span>
-            <span className="zf-tile-cap">watchlist symbol{watchCount === 1 ? "" : "s"}</span>
-            <span className="zf-status" data-state={watchCount > 0 ? "on" : "off"}><i aria-hidden="true" />{watchCount > 0 ? "Active" : "Inactive"}</span>
-          </button>
-        </div>
+        <ul className="zf-mix">
+          <li>
+            <button type="button" className="zf-mix-row" onClick={() => goTo("holdings")} aria-label={`Equity: ${hasEquity ? `${compact(m.equityValue)} across ${m.active.length} holdings` : "no holdings"}. Open portfolio`}>
+              <span className="zf-mix-ico" aria-hidden="true"><Wallet /></span>
+              <span className="zf-mix-name">Equity</span>
+              <span className="zf-mix-cap">{m.active.length} holding{m.active.length === 1 ? "" : "s"}</span>
+              <span className="zf-mix-val">{loading ? <Skeleton width={46} height={14} radius={4} /> : hasEquity ? compact(m.equityValue) : "—"}</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" className="zf-mix-row" onClick={openFno} aria-label={`F and O: ${m.fnoOpen.length} open positions. Open trades`}>
+              <span className="zf-mix-ico" aria-hidden="true"><Layers /></span>
+              <span className="zf-mix-name">F&amp;O</span>
+              <span className="zf-mix-cap">{m.fnoOpen.length} open</span>
+              <span className="zf-mix-val">{loading ? <Skeleton width={46} height={14} radius={4} /> : hasFno ? compact(m.fnoValue) : "—"}</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" className="zf-mix-row" onClick={() => goTo("watchlist")} aria-label={`Watchlist: ${watchCount} symbols. Open watchlist`}>
+              <span className="zf-mix-ico" aria-hidden="true"><Eye /></span>
+              <span className="zf-mix-name">Watchlist</span>
+              <span className="zf-mix-cap">{watchCount} symbol{watchCount === 1 ? "" : "s"}</span>
+              <span className="zf-mix-val">{loading ? <Skeleton width={28} height={14} radius={4} /> : watchCount}</span>
+            </button>
+          </li>
+        </ul>
       </div>
     </article>
   );
@@ -182,9 +188,9 @@ function HoldingsDayCard({ loading, changes, index }: { loading: boolean; change
             <p className="zf-stat-cap">No open holdings</p>
           ) : (
             <ul className="zf-daylist">
-              {changes.map((row) => (
+              {changes.map((row, index) => (
                 <li
-                  key={row.key}
+                  key={`${row.key}-${index}`}
                   className="zf-dayrow"
                   data-tone={row.dayPct === null ? "flat" : toneOf(row.dayPct)}
                 >

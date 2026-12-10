@@ -126,7 +126,7 @@ const RiskAnalysis = ({ stocks, trades, onEditTrade }: RiskAnalysisProps) => {
                 {r.rrRatio < 1.5 && (
                   <div className="flex items-center gap-1 text-warning mt-1">
                     <AlertTriangle className="h-3 w-3" />
-                    <span className="text-[10px]">Low R:R — review setup</span>
+                    <span className="text-[11px]">Low R:R — review setup</span>
                   </div>
                 )}
               </div>

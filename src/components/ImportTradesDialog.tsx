@@ -619,7 +619,7 @@ const ImportTradesDialog = ({ onImport, existingStocks = [], trigger }: ImportTr
                           {s.exitPrice !== undefined ? formatNative(s.exitPrice, s.currency, 2) : "—"}
                         </TableCell>
                         <TableCell>
-                          <Badge variant="outline" className="text-[10px] whitespace-nowrap">
+                          <Badge variant="outline" className="text-[11px] whitespace-nowrap">
                             {statusLabel(s.status)}
                           </Badge>
                         </TableCell>

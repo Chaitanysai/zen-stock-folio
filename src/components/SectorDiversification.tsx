@@ -42,7 +42,7 @@ const SectorDiversification = ({ stocks }: SectorDiversificationProps) => {
           <div className="text-[11px] font-mono font-semibold text-primary">
             {topSector.sector}
           </div>
-          <div className="text-[10px] text-muted-foreground font-mono">
+          <div className="text-[11px] text-muted-foreground font-mono">
             top sector · {topSector.percentage.toFixed(1)}%
           </div>
         </div>

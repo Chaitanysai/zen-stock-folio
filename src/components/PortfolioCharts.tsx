@@ -279,7 +279,7 @@ const PortfolioCharts = ({ stocks }: PortfolioChartsProps) => {
 
   const axisStyle = {
     fill: "hsl(var(--muted-foreground))",
-    fontSize: 10,
+    fontSize: 11,
     fontFamily: "'Geist Mono', monospace",
   };
 
@@ -328,7 +328,7 @@ const PortfolioCharts = ({ stocks }: PortfolioChartsProps) => {
                   type="button"
                   aria-pressed={candleRange === r}
                   onClick={() => setCandleRange(r)}
-                  className={`min-h-7 rounded-md px-2.5 py-1 text-[10px] font-mono transition-colors max-[768px]:min-h-11 max-[768px]:min-w-11 ${
+                  className={`min-h-7 rounded-md px-2.5 py-1 text-[11px] font-mono transition-colors max-[768px]:min-h-11 max-[768px]:min-w-11 ${
                     candleRange === r
                       ? "bg-primary text-primary-foreground font-semibold shadow-sm"
                       : "text-muted-foreground hover:bg-background/70 hover:text-foreground"
@@ -342,7 +342,7 @@ const PortfolioCharts = ({ stocks }: PortfolioChartsProps) => {
             {/* Market status badge — shared market-status service, not API state */}
             <span
               title={market.description}
-              className={`text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full border ${
+              className={`text-[11px] font-mono font-semibold px-2 py-0.5 rounded border ${
                 market.isOpen
                   ? "bg-profit/10 text-profit border-profit/20"
                   : "bg-muted text-muted-foreground border-border"

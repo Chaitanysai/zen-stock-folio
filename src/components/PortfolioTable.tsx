@@ -45,7 +45,7 @@ const StatusBadge = ({ status }: { status: string }) => {
     return (
       <Badge
         variant="outline"
-        className="border-primary/30 text-primary bg-primary/8 text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full"
+        className="border-primary/30 text-primary bg-primary/8 text-[11px] font-mono font-semibold px-2 py-0.5 rounded"
       >
         Open
       </Badge>
@@ -54,7 +54,7 @@ const StatusBadge = ({ status }: { status: string }) => {
     return (
       <Badge
         variant="outline"
-        className="border-profit/30 text-profit bg-profit/8 text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full"
+        className="border-profit/30 text-profit bg-profit/8 text-[11px] font-mono font-semibold px-2 py-0.5 rounded"
       >
         Closed ↑
       </Badge>
@@ -63,7 +63,7 @@ const StatusBadge = ({ status }: { status: string }) => {
     return (
       <Badge
         variant="outline"
-        className="border-border text-muted-foreground bg-muted/40 text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full"
+        className="border-border text-muted-foreground bg-muted/40 text-[11px] font-mono font-semibold px-2 py-0.5 rounded"
         title="Closed, but the statement had no cost or realised P&L"
       >
         Closed
@@ -72,7 +72,7 @@ const StatusBadge = ({ status }: { status: string }) => {
   return (
     <Badge
       variant="outline"
-      className="border-loss/30 text-loss bg-loss/8 text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full"
+      className="border-loss/30 text-loss bg-loss/8 text-[11px] font-mono font-semibold px-2 py-0.5 rounded"
     >
       Closed ↓
     </Badge>
@@ -259,7 +259,7 @@ const PortfolioTable = ({ stocks, onAdd, onImport, onEdit, onDelete, usdInr = nu
                     <TableCell className="zf-sticky-col">
                       <div className="flex items-center gap-1.5">
                         <span className="font-medium">{stock.ticker}</span>
-                        <Badge variant="outline" className="h-4 px-1 text-[9px] font-mono">
+                        <Badge variant="outline" className="h-4 px-1 text-[11px] font-mono">
                           {marketCode(stock)} · {currency}
                         </Badge>
                       </div>

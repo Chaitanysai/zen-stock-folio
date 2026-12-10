@@ -50,7 +50,7 @@ export function PortfolioHistoryPanel({ stocks, height = 130 }: PortfolioHistory
           </span>
           <span
             style={{
-              fontSize: 10,
+              fontSize: 11,
               color: "var(--tx-300)",
               fontFamily: "var(--ff-mono)",
               maxWidth: 320,

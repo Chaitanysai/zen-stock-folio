@@ -129,7 +129,7 @@ export function AssistantThread({ messages, sending, onSuggestion, onRetry, sugg
               )}
               {message.cards && message.cards.length > 0 ? <AssistantCards cards={message.cards} /> : null}
               {message.degraded ? (
-                <p className="m-0 mt-1 text-[10.5px] text-muted-foreground">
+                <p className="m-0 mt-1 text-[11px] text-muted-foreground">
                   Answered without AI — the model service was unavailable.
                 </p>
               ) : null}

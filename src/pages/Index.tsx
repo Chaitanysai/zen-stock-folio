@@ -848,7 +848,7 @@ export default function Index() {
             )}
 
             {renderedTab !== "overview" && (
-              <div key={renderedTab} className="zf-tab-panel" style={{ minHeight: "calc(100dvh - 240px)" }}>
+              <div key={renderedTab} className="zf-tab-panel">
                 {renderedTab === "holdings" && (
                   <div className="zf-tab-stack">
                     {user && <BrokerSyncCard userId={user.id} onApplied={reloadPortfolio} />}

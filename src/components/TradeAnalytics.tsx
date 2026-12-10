@@ -97,7 +97,7 @@ const TradeAnalytics = ({ stocks }: TradeAnalyticsProps) => {
             Based on {analytics.closedTrades} closed trades
           </p>
         </div>
-        <span className="text-[10px] font-mono font-semibold px-2.5 py-1 rounded-full border border-border bg-secondary text-muted-foreground">
+        <span className="text-[11px] font-mono font-semibold px-2.5 py-1 rounded border border-border bg-secondary text-muted-foreground">
           Analytics
         </span>
       </div>
@@ -111,7 +111,7 @@ const TradeAnalytics = ({ stocks }: TradeAnalyticsProps) => {
               <div className={`h-7 w-7 rounded-lg flex items-center justify-center ${m.bg}`}>
                 <m.icon className={`h-3.5 w-3.5 ${m.color}`} />
               </div>
-              <span className="text-[9.5px] font-mono font-semibold uppercase tracking-widest text-muted-foreground text-right">
+              <span className="text-[11px] font-mono font-semibold st text-muted-foreground text-right">
                 {m.label}
               </span>
             </div>
@@ -119,7 +119,7 @@ const TradeAnalytics = ({ stocks }: TradeAnalyticsProps) => {
               <p className={`text-lg font-semibold font-mono tracking-tight leading-none ${m.color}`}>
                 {m.value}
               </p>
-              <p className="text-[10px] text-muted-foreground font-mono mt-1">{m.note}</p>
+              <p className="text-[11px] text-muted-foreground font-mono mt-1">{m.note}</p>
             </div>
           </div>
         ))}

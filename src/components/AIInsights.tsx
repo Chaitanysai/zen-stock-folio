@@ -355,7 +355,7 @@ export default function AIInsights({ stocks, trades = [] }: Props) {
 
         <Panel>
           <div className="p-4 sm:px-5">
-            <h2 className="mb-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">Quick questions</h2>
+            <h2 className="mb-3 text-xs font-semibold r text-muted-foreground">Quick questions</h2>
             <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
               {QUICK.map(({ label, icon: Icon, prompt }) => (
                 <button
@@ -375,7 +375,7 @@ export default function AIInsights({ stocks, trades = [] }: Props) {
 
         <Panel>
           <div className="p-4 sm:px-5">
-            <h2 className="mb-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">Context sent to AI</h2>
+            <h2 className="mb-2 text-xs font-semibold r text-muted-foreground">Context sent to AI</h2>
             <pre className="max-h-40 overflow-y-auto whitespace-pre-wrap rounded-lg border border-border/60 bg-muted/35 p-3 font-mono text-xs leading-5 text-muted-foreground tabular-nums">
               {ctx}
             </pre>

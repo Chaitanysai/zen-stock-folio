@@ -184,7 +184,7 @@ export function MarketCandlestick({ symbol, market = "NSE", range, height = 260,
                 <button
                   onClick={() => setAttempt((n) => n + 1)}
                   style={{
-                    fontSize: 10.5,
+                    fontSize: 11,
                     fontFamily: "var(--ff-mono)",
                     cursor: "pointer",
                     padding: "3px 8px",
@@ -216,7 +216,7 @@ export function MarketCandlestick({ symbol, market = "NSE", range, height = 260,
         <div
           style={{
             marginTop: 6,
-            fontSize: 10,
+            fontSize: 11,
             fontFamily: "var(--ff-mono)",
             color: "var(--tx-400)",
             display: "flex",

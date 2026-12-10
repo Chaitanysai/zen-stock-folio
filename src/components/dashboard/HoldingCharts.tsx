@@ -27,9 +27,9 @@ export function HoldingCharts({ holdings }: HoldingChartsProps) {
         </div>
       </div>
       <div className="zf-chartgrid">
-        {shown.map((holding) => (
+        {shown.map((holding, index) => (
           <CloseBarCard
-            key={`${holding.market ?? "NSE"}:${holding.symbol}`}
+            key={`${holding.market ?? "NSE"}:${holding.symbol}-${index}`}
             symbol={holding.symbol}
             name={holding.name}
             market={holding.market}

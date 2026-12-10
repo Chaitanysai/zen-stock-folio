@@ -269,9 +269,9 @@ export function PriceChartCard({
           <>
             <MarketCandlestick symbol={symbol} market={market} range={range} height={250} />
             <div className="zf-chartbar" role="group" aria-label="Chart symbol">
-              {instruments.slice(0, 10).map((instrument) => (
+              {instruments.slice(0, 10).map((instrument, index) => (
                 <button
-                  key={instrument.key}
+                  key={`${instrument.key}-${index}`}
                   type="button"
                   className="zf-chipbtn"
                   aria-pressed={selected === instrument.key}

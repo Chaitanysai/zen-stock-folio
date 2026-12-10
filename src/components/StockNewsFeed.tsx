@@ -1,4 +1,4 @@
-﻿import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   Newspaper,
   RefreshCw,
@@ -252,7 +252,7 @@ export default function StockNewsFeed({ stocks }: Props) {
 
         <div className="flex items-center gap-2">
           {news.length > 0 && !loading && !error && (
-            <div className={`flex h-8 items-center gap-1.5 rounded-full border px-3 text-xs font-semibold ${overall.classes}`}>
+            <div className={`flex h-8 items-center gap-1.5 rounded border px-3 text-xs font-semibold ${overall.classes}`}>
               <overall.Icon size={12} aria-hidden="true" /> {overall.label} overall
             </div>
           )}
@@ -283,7 +283,7 @@ export default function StockNewsFeed({ stocks }: Props) {
               <div className="font-mono text-xl font-bold leading-6 tabular-nums">
                 {sentCounts[sentiment.key] ?? 0}
               </div>
-              <div className="mt-0.5 text-xs font-semibold uppercase tracking-wider">
+              <div className="mt-0.5 text-xs font-semibold r">
                 {sentiment.label}
               </div>
             </div>
@@ -308,13 +308,13 @@ export default function StockNewsFeed({ stocks }: Props) {
               key={ticker}
               onClick={() => setActiveTicker(ticker)}
               aria-pressed={selected}
-              className={`flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-3 text-xs transition-colors max-[768px]:min-h-11 ${selected ? "border-primary/25 bg-primary/10 font-semibold text-primary" : "border-transparent font-medium text-muted-foreground hover:bg-muted hover:text-foreground"} ${focusRing}`}
+              className={`flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md border px-3 text-xs transition-colors max-[768px]:min-h-11 ${selected ? "border-primary/25 bg-primary/10 font-semibold text-primary" : "border-transparent font-medium text-muted-foreground hover:bg-muted hover:text-foreground"} ${focusRing}`}
             >
               {ticker !== "ALL" && sentiment && (
                 <span className={`inline-block h-1.5 w-1.5 shrink-0 rounded-full ${sentiment.dot}`} aria-hidden="true" />
               )}
               {ticker}
-              <span className={`inline-flex h-5 min-w-5 items-center justify-center rounded-full px-1.5 text-xs font-semibold tabular-nums ${selected ? "bg-primary/10 text-primary" : "bg-muted text-muted-foreground"}`}>
+              <span className={`inline-flex h-5 min-w-5 items-center justify-center rounded px-1.5 text-xs font-semibold tabular-nums ${selected ? "bg-primary/10 text-primary" : "bg-muted text-muted-foreground"}`}>
                 {count}
               </span>
             </button>

@@ -113,40 +113,56 @@ interface TopBarProps {
 }
 
 export function TopBar(props: TopBarProps) {
-  const { tab, onSelect, market, triggeredAlerts } = props;
+  const { tab, onSelect, market, triggeredAlerts, onSearch } = props;
   const [bellOpen, setBellOpen] = useState(false);
   const count = triggeredAlerts.length;
+
+  // ⌘K / Ctrl+K opens the same symbol search dialog as the search control.
+  // Ignored while typing in a field, so it never steals a keystroke there.
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key.toLowerCase() !== "k" || !(event.metaKey || event.ctrlKey)) return;
+      const target = event.target as HTMLElement | null;
+      if (target?.closest("input, textarea, select, [contenteditable='true']")) return;
+      event.preventDefault();
+      onSearch();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [onSearch]);
+  const searchShortcut = typeof navigator !== "undefined" && /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent) ? "⌘K" : "Ctrl K";
 
   return (
     <header className="zf-top">
       <div className="zf-top-left">
-        <button type="button" className="zf-iconbtn zf-glass zf-menu-btn" aria-label="Open menu" aria-haspopup="dialog" onClick={props.onMenu}>
+        <button type="button" className="zf-iconbtn zf-menu-btn" aria-label="Open menu" aria-haspopup="dialog" onClick={props.onMenu}>
           <Menu aria-hidden="true" />
         </button>
-        <button type="button" className="zf-brand zf-glass" aria-label="ZenFolio, go to overview" onClick={() => onSelect("overview")}>
-          <span className="zf-brand-mark"><LogoMark size={34} /></span>
+        <button type="button" className="zf-brand" aria-label="ZenFolio, go to overview" onClick={() => onSelect("overview")}>
+          <span className="zf-brand-mark"><LogoMark size={30} /></span>
           <span className="zf-brand-name">ZenFolio</span>
         </button>
         <span className="zf-section-context">{navItem(tab).label}</span>
       </div>
 
-
-
       <div className="zf-top-right">
-        <div className="zf-pills zf-glass">
-          <div className="zf-market" data-open={market.isOpen} title={market.description}>
-            <i aria-hidden="true" />
-            <span className="zf-market-text">NSE {market.label}</span>
-            <span className="zf-mono zf-market-time">{market.istTime} IST</span>
-          </div>
+        <div className="zf-market" data-open={market.isOpen} title={market.description}>
+          <i aria-hidden="true" />
+          <span className="zf-market-exch">NSE</span>
+          <span className="zf-market-text">{market.label}</span>
+          <span className="zf-mono zf-market-time">{market.istTime} IST</span>
+        </div>
 
+        <div className="zf-top-group zf-top-data" role="group" aria-label="Market data and search">
           <RefreshControl busy={props.refreshing} onRefresh={props.onRefresh} />
           <span className="zf-sr-only" role="status" aria-live="polite">{props.refreshStatus}</span>
 
 
           <Tip label="Search symbols">
-            <button type="button" className="zf-iconbtn" aria-label="Search symbols" aria-haspopup="dialog" onClick={props.onSearch}>
+            <button type="button" className="zf-iconbtn zf-search-trigger" aria-label="Search symbols" aria-haspopup="dialog" onClick={onSearch}>
               <Search aria-hidden="true" />
+              <span className="zf-search-label">Search</span>
+              <kbd className="zf-search-kbd" aria-hidden="true">{searchShortcut}</kbd>
             </button>
           </Tip>
 
@@ -194,14 +210,16 @@ export function TopBar(props: TopBarProps) {
           </Tip>
         </div>
 
-        <div className="zf-header-actions">
-          <Tip label="Light theme"><button type="button" className="zf-iconbtn zf-theme-control" aria-label="Light theme" aria-pressed={props.theme === "light"} onClick={(event) => props.onTheme("light", event)}><Sun aria-hidden="true" /></button></Tip>
-          <Tip label="Dark theme"><button type="button" className="zf-iconbtn zf-theme-control" aria-label="Dark theme" aria-pressed={props.theme === "dark"} onClick={(event) => props.onTheme("dark", event)}><Moon aria-hidden="true" /></button></Tip>
+        <div className="zf-top-group zf-top-actions" role="group" aria-label="Display and assistant">
+          <div className="zf-theme-switch" role="group" aria-label="Theme">
+            <Tip label="Light theme"><button type="button" className="zf-iconbtn zf-theme-control" aria-label="Light theme" aria-pressed={props.theme === "light"} onClick={(event) => props.onTheme("light", event)}><Sun aria-hidden="true" /></button></Tip>
+            <Tip label="Dark theme"><button type="button" className="zf-iconbtn zf-theme-control" aria-label="Dark theme" aria-pressed={props.theme === "dark"} onClick={(event) => props.onTheme("dark", event)}><Moon aria-hidden="true" /></button></Tip>
+          </div>
           <Tip label={props.assistantOpen ? "Close AssistZF" : "Open AssistZF"}><button type="button" className="zf-iconbtn zf-assistant-trigger" aria-label={props.assistantOpen ? "Close AssistZF" : "Open AssistZF"} aria-haspopup="dialog" aria-expanded={props.assistantOpen} aria-controls="zf-assistant-panel" onClick={props.onAssistant}><Sparkles aria-hidden="true" /><span>AssistZF</span></button></Tip>
         </div>
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <button type="button" className="zf-user zf-glass" aria-label={`Account menu for ${props.userName}`}>
+            <button type="button" className="zf-user" aria-label={`Account menu for ${props.userName}`}>
               <span className="zf-avatar" aria-hidden="true">{props.userName.slice(0, 1).toUpperCase()}</span>
               <span className="zf-user-text">
                 <span className="zf-user-name">{props.userName}</span>

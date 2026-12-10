@@ -44,7 +44,7 @@ const ChangeRow = ({ change, kind }: { change: HoldingChange; kind: "open" | "cl
       <span className="font-mono text-[11px] tabular-nums text-muted-foreground">
         {describeSide(change.before)} → {describeSide(change.after)}
       </span>
-      <span className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">{action}</span>
+      <span className="text-[11px] font-semibold  text-muted-foreground">{action}</span>
     </li>
   );
 };
@@ -85,7 +85,7 @@ const PreviewPanel = ({ preview, busy, locked, onApply }: PreviewPanelProps) => 
 
       {preview.openPositions.length > 0 && (
         <div>
-          <h4 className="mb-1 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
+          <h4 className="mb-1 text-[11px] font-semibold  text-muted-foreground">
             Open positions
           </h4>
           <ul aria-label="Open position changes">
@@ -98,7 +98,7 @@ const PreviewPanel = ({ preview, busy, locked, onApply }: PreviewPanelProps) => 
 
       {preview.closedPositions.length > 0 && (
         <div>
-          <h4 className="mb-1 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
+          <h4 className="mb-1 text-[11px] font-semibold  text-muted-foreground">
             Closed positions
           </h4>
           <ul aria-label="Closed position changes">
@@ -123,7 +123,7 @@ const PreviewPanel = ({ preview, busy, locked, onApply }: PreviewPanelProps) => 
 
       {preview.unmatched.length > 0 && (
         <div>
-          <h4 className="mb-1 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
+          <h4 className="mb-1 text-[11px] font-semibold  text-muted-foreground">
             Not imported from the broker
           </h4>
           <ul aria-label="Unmatched broker rows" className="space-y-1 text-[11px] text-muted-foreground">
@@ -227,7 +227,7 @@ const BrokerSyncCard = ({ userId, onApplied }: BrokerSyncCardProps) => {
         </div>
         <Badge
           variant="outline"
-          className="text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full"
+          className="text-[11px] font-mono font-semibold px-2 py-0.5 rounded"
         >
           {loading ? "Checking" : connection ? "Connected" : "Not linked"}
         </Badge>

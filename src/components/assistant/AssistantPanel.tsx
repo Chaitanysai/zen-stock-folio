@@ -47,7 +47,7 @@ export function AssistantPanel({ open, onOpenChange, assistant, suggestions }: P
                 : "Asks your portfolio, not the internet"}
             </SheetDescription>
           </div>
-          <span className="shrink-0 rounded-full border border-border px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">
+          <span className="shrink-0 rounded-full border border-border px-2 py-0.5 text-[11px] font-semibold  text-muted-foreground">
             {badge}
           </span>
           <button

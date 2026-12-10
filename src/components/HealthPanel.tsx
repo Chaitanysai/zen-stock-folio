@@ -51,7 +51,7 @@ function IntegrationRow({ integration }: { integration: IntegrationHealth }) {
         <span style={{ fontSize: 12.5, fontWeight: 700, color: "var(--tx-900)" }}>{integration.label}</span>
         <span
           style={{
-            fontSize: 9, fontWeight: 700, textTransform: "uppercase", letterSpacing: ".08em",
+            fontSize: 11, fontWeight: 600, letterSpacing: ".01em",
             fontFamily: "var(--ff-mono)", color: style.color, background: style.bg,
             padding: "2px 7px", borderRadius: 4,
           }}
@@ -59,7 +59,7 @@ function IntegrationRow({ integration }: { integration: IntegrationHealth }) {
           {style.label}
         </span>
         {integration.latencyMs !== null && (
-          <span style={{ fontSize: 10, fontFamily: "var(--ff-mono)", color: "var(--tx-300)", marginLeft: "auto" }}>
+          <span style={{ fontSize: 11, fontFamily: "var(--ff-mono)", color: "var(--tx-300)", marginLeft: "auto" }}>
             {integration.latencyMs} ms
           </span>
         )}
@@ -77,7 +77,7 @@ function IntegrationRow({ integration }: { integration: IntegrationHealth }) {
                 key={name}
                 title={present ? `${name} is set` : `${name} is not set`}
                 style={{
-                  fontSize: 9.5, fontFamily: "var(--ff-mono)",
+                  fontSize: 11, fontFamily: "var(--ff-mono)",
                   padding: "2px 6px", borderRadius: 4,
                   border: `1px solid ${present ? "hsl(var(--profit) / .26)" : "var(--bd-100)"}`,
                   color: present ? "var(--green)" : "var(--tx-300)",
@@ -94,7 +94,7 @@ function IntegrationRow({ integration }: { integration: IntegrationHealth }) {
       {facts.length > 0 && (
         <div style={{ marginTop: 7, display: "flex", flexWrap: "wrap", gap: 12 }}>
           {facts.map(([key, value]) => (
-            <span key={key} style={{ fontSize: 10, fontFamily: "var(--ff-mono)", color: "var(--tx-400)" }}>
+            <span key={key} style={{ fontSize: 11, fontFamily: "var(--ff-mono)", color: "var(--tx-400)" }}>
               {key}: <span style={{ color: "var(--tx-600, var(--tx-500))" }}>{String(value)}</span>
             </span>
           ))}
@@ -137,7 +137,7 @@ export function HealthPanel() {
           {data && (
             <span
               style={{
-                fontSize: 9, fontWeight: 700, textTransform: "uppercase", letterSpacing: ".08em",
+                fontSize: 11, fontWeight: 600, letterSpacing: ".01em",
                 fontFamily: "var(--ff-mono)", color: STATE_STYLE[data.summary].color,
                 background: STATE_STYLE[data.summary].bg, padding: "2px 7px", borderRadius: 4,
               }}
@@ -160,14 +160,14 @@ export function HealthPanel() {
               onClick={() => void load(true)}
               disabled={loading}
               title="Run live upstream probes. May be slow and may consume provider quota."
-              style={{ width: "auto", padding: "0 10px", fontSize: 10.5, fontFamily: "var(--ff-mono)" }}
+              style={{ width: "auto", padding: "0 10px", fontSize: 11, fontFamily: "var(--ff-mono)" }}
             >
               Deep probe
             </button>
           </div>
         </div>
 
-        <div style={{ fontSize: 10.5, color: "var(--tx-400)", fontFamily: "var(--ff-mono)" }}>
+        <div style={{ fontSize: 11, color: "var(--tx-400)", fontFamily: "var(--ff-mono)" }}>
           {deep
             ? "Live probes were run against upstream providers."
             : "Configuration only — no upstream requests were made."}

@@ -176,7 +176,7 @@ const AddTransactionDialog = ({ onAdd, trigger }: AddTransactionDialogProps) => 
 
           {/* Market */}
           <div className="space-y-1.5">
-            <Label className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">
+            <Label className="text-xs font-semibold text-muted-foreground ">
               Market
             </Label>
             <Select
@@ -213,7 +213,7 @@ const AddTransactionDialog = ({ onAdd, trigger }: AddTransactionDialogProps) => 
           {/* Ticker + live price fetch */}
           <div className="grid grid-cols-2 gap-3">
             <div className="space-y-1.5">
-              <Label className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">
+              <Label className="text-xs font-semibold text-muted-foreground ">
                 Ticker Symbol *
               </Label>
               <div className="relative">
@@ -231,7 +231,7 @@ const AddTransactionDialog = ({ onAdd, trigger }: AddTransactionDialogProps) => 
               </div>
             </div>
             <div className="space-y-1.5">
-              <Label className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">
+              <Label className="text-xs font-semibold text-muted-foreground ">
                 Stock Name *
               </Label>
               <Input
@@ -285,7 +285,7 @@ const AddTransactionDialog = ({ onAdd, trigger }: AddTransactionDialogProps) => 
           {/* Entry Price + Qty + Date */}
           <div className="grid grid-cols-3 gap-3">
             <div className="space-y-1.5">
-              <Label className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">
+              <Label className="text-xs font-semibold text-muted-foreground ">
                 Entry Price ({symbol}) *
               </Label>
               <Input
@@ -296,7 +296,7 @@ const AddTransactionDialog = ({ onAdd, trigger }: AddTransactionDialogProps) => 
               />
             </div>
             <div className="space-y-1.5">
-              <Label className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">
+              <Label className="text-xs font-semibold text-muted-foreground ">
                 Quantity *
               </Label>
               <Input
@@ -307,7 +307,7 @@ const AddTransactionDialog = ({ onAdd, trigger }: AddTransactionDialogProps) => 
               />
             </div>
             <div className="space-y-1.5">
-              <Label className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">
+              <Label className="text-xs font-semibold text-muted-foreground ">
                 Entry Date
               </Label>
               <DateField
@@ -322,7 +322,7 @@ const AddTransactionDialog = ({ onAdd, trigger }: AddTransactionDialogProps) => 
 
           {/* Status */}
           <div className="space-y-1.5">
-            <Label className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">
+            <Label className="text-xs font-semibold text-muted-foreground ">
               Trade Status
             </Label>
             <Select value={form.status} onValueChange={v => f("status", v)}>
@@ -341,7 +341,7 @@ const AddTransactionDialog = ({ onAdd, trigger }: AddTransactionDialogProps) => 
           {form.status !== "Active" && (
             <div className="grid grid-cols-2 gap-3">
               <div className="space-y-1.5">
-                <Label className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">
+                <Label className="text-xs font-semibold text-muted-foreground ">
                   Exit Price ({symbol})
                 </Label>
                 <Input
@@ -352,7 +352,7 @@ const AddTransactionDialog = ({ onAdd, trigger }: AddTransactionDialogProps) => 
                 />
               </div>
               <div className="space-y-1.5">
-                <Label className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">
+                <Label className="text-xs font-semibold text-muted-foreground ">
                   Exit Date
                 </Label>
                 <DateField

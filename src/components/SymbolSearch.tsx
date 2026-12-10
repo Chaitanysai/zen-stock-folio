@@ -167,7 +167,7 @@ export function SymbolSearch({
                 <span style={{ fontSize: 12, fontWeight: 700, fontFamily: "var(--ff-mono)", color: "var(--tx-900)" }}>
                   {hit.symbol}
                 </span>
-                <span style={{ fontSize: 9.5, fontFamily: "var(--ff-mono)", color: "var(--tx-300)" }}>
+                <span style={{ fontSize: 11, fontFamily: "var(--ff-mono)", color: "var(--tx-300)" }}>
                   {hit.exchange}{hit.instrumentType ? ` · ${hit.instrumentType}` : ""}
                 </span>
               </div>

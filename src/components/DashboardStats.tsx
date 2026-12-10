@@ -140,7 +140,7 @@ const DashboardStats = ({ stocks }: DashboardStatsProps) => {
             >
               <stat.icon className={`h-4 w-4 ${stat.iconColor}`} />
             </div>
-            <span className="text-[10px] font-semibold tracking-widest uppercase text-muted-foreground font-mono">
+            <span className="text-[11px] font-semibold  text-muted-foreground font-mono">
               {stat.label}
             </span>
           </div>

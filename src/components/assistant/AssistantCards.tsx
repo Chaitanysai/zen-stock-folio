@@ -20,7 +20,7 @@ const DATA_MODE_LABEL: Record<string, string> = {
   unknown: "Time unknown",
 };
 
-const chip = "inline-flex items-center rounded-full border border-border px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-muted-foreground";
+const chip = "inline-flex items-center rounded-full border border-border px-2 py-0.5 text-[11px] font-semibold  text-muted-foreground";
 
 export function AssistantCards({ cards }: { cards: AssistantCard[] }) {
   if (cards.length === 0) return null;
@@ -42,13 +42,13 @@ function CardView({ card }: { card: AssistantCard }) {
           <div className="grid grid-cols-2 gap-x-4 gap-y-3 px-3.5 pb-3.5">
             {card.metrics.map((metric) => (
               <div key={metric.label} className="min-w-0">
-                <div className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">
+                <div className="text-[11px] font-semibold  text-muted-foreground">
                   {metric.label}
                 </div>
                 <div className={`truncate font-mono text-sm font-semibold tabular-nums ${signedToneClass(metric.value)}`}>
                   {metric.currency === null ? (metric.value === null ? "—" : formatQuantity(metric.value)) : formatNative(metric.value, metric.currency)}
                 </div>
-                {metric.hint ? <div className="text-[10px] text-muted-foreground">{metric.hint}</div> : null}
+                {metric.hint ? <div className="text-[11px] text-muted-foreground">{metric.hint}</div> : null}
               </div>
             ))}
           </div>
@@ -81,11 +81,11 @@ function CardView({ card }: { card: AssistantCard }) {
                       </div>
                     </div>
                   </div>
-                  <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[10px] text-muted-foreground">
+                  <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-muted-foreground">
                     <span className="font-mono tabular-nums">{formatQuantity(row.quantity)} qty</span>
                     <span className="font-mono tabular-nums">avg {formatNative(row.averageCost, row.currency)}</span>
-                    <span className="uppercase tracking-wide">{row.market}</span>
-                    {row.status !== "Active" ? <span className="uppercase tracking-wide">{row.status}</span> : null}
+                    <span className="">{row.market}</span>
+                    {row.status !== "Active" ? <span className="">{row.status}</span> : null}
                   </div>
                 </li>
               ))}
@@ -192,7 +192,7 @@ function CardView({ card }: { card: AssistantCard }) {
 function CardHead({ title, right }: { title: string; right?: React.ReactNode }) {
   return (
     <div className="flex items-center justify-between gap-2 px-3.5 pb-2 pt-3">
-      <h3 className="m-0 truncate text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
+      <h3 className="m-0 truncate text-[11px] font-semibold  text-muted-foreground">
         {title}
       </h3>
       {right}
@@ -202,7 +202,7 @@ function CardHead({ title, right }: { title: string; right?: React.ReactNode }) 
 
 function CardNote({ text }: { text: string }) {
   return (
-    <p className="m-0 border-t border-border/60 bg-muted/30 px-3.5 py-2 text-[10.5px] leading-relaxed text-muted-foreground">
+    <p className="m-0 border-t border-border/60 bg-muted/30 px-3.5 py-2 text-[11px] leading-relaxed text-muted-foreground">
       {text}
     </p>
   );
