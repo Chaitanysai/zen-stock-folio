@@ -1958,8 +1958,28 @@
    control is a flat 32px hit area, groups are separated by a single hairline,
    and the market status is text with one restrained dot. */
 .zf-top {
+  /* Floating workspace surface: the same language as the rail (card fill,
+     hairline, 16px radius) kept to one compact row. The ::before strip masks
+     scrolled content above the sticky card so the inset stays clean. */
+  --zf-top-gap: 8px;
+  --zf-top-side: 10px;
+  position: sticky; top: var(--zf-top-gap); z-index: 40;
   display: flex; align-items: center; justify-content: space-between;
-  gap: 16px; min-height: 56px; padding: 7px var(--pad-x);
+  gap: 16px; min-height: 56px;
+  margin: var(--zf-top-gap) var(--zf-top-side) 0;
+  padding: 6px 12px;
+  background: hsl(var(--card));
+  border: 1px solid hsl(var(--border));
+  border-radius: var(--zf-r-2xl);
+  box-shadow: var(--zf-shadow-card);
+}
+.zf-top::before {
+  content: ""; position: absolute; pointer-events: none;
+  left: calc(-1 * var(--zf-top-side) - 1px);
+  right: calc(-1 * var(--zf-top-side) - 1px);
+  top: calc(-1 * var(--zf-top-gap) - 1px);
+  height: calc(var(--zf-top-gap) + 1px);
+  background: hsl(var(--background));
 }
 .zf-top-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
 .zf-top-right { display: flex; align-items: center; gap: 8px; min-width: 0; margin-left: auto; }
@@ -2049,7 +2069,7 @@
   .zf-top .zf-user { padding-right: 2px; }
 }
 @media (max-width: 768px) {
-  .zf-top { gap: 6px; padding: 8px 14px 6px; min-height: 52px; }
+  .zf-top { --zf-top-gap: 6px; --zf-top-side: 8px; gap: 6px; padding: 6px 10px; min-height: 52px; }
   .zf-top .zf-section-context { display: none; }
   .zf-top .zf-theme-switch { display: none; } /* theme stays available in the menu sheet */
   .zf-top .zf-user { display: none; }
