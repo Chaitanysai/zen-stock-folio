@@ -13,7 +13,18 @@
 
 .zf {
   --ff-num: 'Geist', -apple-system, system-ui, sans-serif;
-  --card-r: var(--radius-card);
+  /* Radius hierarchy: container > card > nested card > inset > control > micro.
+     Pills are reserved for search, segmented controls and status chips. */
+  --zf-r-xs: 6px;
+  --zf-r-sm: 8px;
+  --zf-r-md: 10px;
+  --zf-r-lg: 12px;
+  --zf-r-xl: 14px;
+  --zf-r-2xl: 16px;
+  --zf-r-pill: 999px;
+  --card-r: var(--zf-r-xl);
+  --radius: var(--zf-r-md);
+  --radius-card: var(--zf-r-xl);
   --gap: 14px;
   --rail-w: 68px;
   --rail-inset: 12px;
@@ -28,7 +39,7 @@
   --card-pad: 18px;
   --tool-gap: 8px;
   --ctl-h: 34px;
-  --radius-ctl: 6px;     /* shared radius for every top-bar control + container */
+  --radius-ctl: var(--zf-r-sm); /* shared radius for every top-bar control + container */
   --ctl-pad: 12px;       /* shared horizontal padding inside controls */
 
   position: relative;
@@ -204,7 +215,12 @@
 /* Running: request-driven only. Full accent, continuous rotation. */
 .zf-refresh[data-phase="spinning"] .zf-refresh-arc { opacity: 1; }
 .zf-refresh[data-phase="spinning"] .zf-refresh-spinner {
-  animation: zf-refresh-spin .75s linear infinite;
+  /* One turn per 0.9s, driven only by the request phase. The animation sits on
+     the SVG, never on the button, so the hit area and its states stay still.
+     Removing data-phase removes the animation, so a repeat refresh restarts
+     from a clean single animation instead of stacking. */
+  animation: zf-refresh-spin .9s linear infinite;
+  will-change: transform;
 }
 @keyframes zf-refresh-spin { to { transform: rotate(1turn); } }
 
@@ -2056,3 +2072,118 @@
   .zf-top .zf-market i { width: 7px; height: 7px; }
   .zf-top .zf-top-group { padding-left: 2px; }
 }
+
+/* ════════ PREMIUM ROUNDED REFINEMENT ════════
+   Softer enterprise geometry with a deliberate hierarchy instead of one
+   radius everywhere: 16 container · 14 card · 12 nested card · 10 inset ·
+   8 control · 6 micro · full pill for search, segmented controls and status.
+   Scoped under .zf; public pages keep their own geometry. */
+
+/* One hairline plus the faintest lift. No glow, no gradient. */
+.zf { --zf-shadow-card: 0 1px 2px hsl(222 40% 20% / .04), 0 1px 1px hsl(222 40% 20% / .02); }
+.dark .zf { --zf-shadow-card: 0 1px 2px hsl(0 0% 0% / .22); }
+
+/* ── Containers ─────────────────────────────────────────────────────────── */
+.zf-rail {
+  margin: 10px 0 10px 10px;
+  height: calc(100dvh - 20px);
+  border: 1px solid hsl(var(--border));
+  border-radius: var(--zf-r-2xl);
+}
+.zf-tab-panel { border-radius: var(--zf-r-2xl); }
+.zf-card, .zf-kpi, .glass-card {
+  border-radius: var(--zf-r-xl);
+  box-shadow: var(--zf-shadow-card);
+}
+.zf-pstat, .zf-pchart, .zf-broker-tile, .zf-closecard, .zf-wl-tile,
+.zf-position-mobile-card, .zf-broker-sync, .zf-broker-history, .zf-broker-callback,
+.zf-watch-mobile-card, .zf-history-mobile-card, .zf-broker-skel-tile {
+  border-radius: var(--zf-r-lg);
+}
+.zf-pnl-panel, .zf-inset, .zf-mini > div, .zf-sheet-account { border-radius: var(--zf-r-md); }
+.zf-notice { border-radius: var(--zf-r-md); }
+.zf-data-panel { border-radius: var(--zf-r-xl); }
+
+/* ── Navigation ────────────────────────────────────────────────────────── */
+.zf-rail .zf-rbtn, .zf-sidebar-collapse { border-radius: var(--zf-r-sm); }
+.zf-rail .zf-rbtn[aria-current="page"] { border-radius: var(--zf-r-sm); }
+.zf-sheet-item { border-radius: var(--zf-r-sm); }
+.zf-sheet-theme { border-radius: var(--zf-r-pill); }
+.zf-sheet-theme button { border-radius: var(--zf-r-pill); }
+
+/* ── Top bar: pills for search, theme, status and identity ─────────────── */
+.zf-top .zf-search-trigger {
+  padding: 0 10px;
+  border: 1px solid hsl(var(--border));
+  border-radius: var(--zf-r-pill);
+  background: hsl(var(--surface-2));
+}
+.zf-top .zf-search-trigger:hover { border-color: hsl(var(--border-strong)); background: hsl(var(--surface-3)); }
+.zf-search-kbd { border-radius: var(--zf-r-pill); }
+.zf-top .zf-theme-switch {
+  gap: 2px; padding: 2px;
+  border-radius: var(--zf-r-pill);
+  background: hsl(var(--surface-3));
+}
+.zf-top .zf-theme-control { width: 28px; height: 28px; min-width: 28px; min-height: 28px; border-radius: var(--zf-r-pill); }
+.zf-top .zf-theme-control[aria-pressed="true"] { background: hsl(var(--card)); box-shadow: 0 1px 2px hsl(var(--scrim) / .12); }
+.zf-top .zf-assistant-trigger {
+  padding-inline: 8px;
+  border: 0;
+  border-radius: var(--zf-r-sm);
+}
+.zf-top .zf-market {
+  min-height: 26px; padding: 0 9px;
+  border-radius: var(--zf-r-pill);
+  background: hsl(var(--surface-2));
+}
+.zf-top .zf-user { border-radius: var(--zf-r-sm); }
+
+/* ── Buttons, inputs, filters ──────────────────────────────────────────── */
+.zf-btn, .zf-btn-sm, .zf-filterbtn, .zf-input { border-radius: var(--zf-r-sm); }
+.zf-link { border-radius: var(--zf-r-xs); }
+.zf-searchpill { border-radius: var(--zf-r-pill); }
+.zf-chipbtn { border-radius: var(--zf-r-pill); }
+.zf-closecard-ranges button { border-radius: var(--zf-r-pill); }
+
+/* ── Status, chips and badges ──────────────────────────────────────────── */
+.zf-chip, .zf-delta, .zf-broker-chip, .zf-position-market, .zf-watch-mobile-status,
+.zf-conc-badge, .zf-subtab-count, .zf-status, .zf-state { border-radius: var(--zf-r-pill); }
+.zf-delta { padding-inline: 8px; }
+.zf-chip { padding-inline: 9px; }
+
+/* ── Segmented controls and tabs ───────────────────────────────────────── */
+.zf-seg { border-radius: var(--zf-r-pill); }
+.zf-seg button { border-radius: var(--zf-r-pill); }
+.zf-subtab { border-radius: var(--zf-r-md); }
+.zf-subtab[aria-selected="true"] {
+  border-radius: var(--zf-r-md);
+  background: hsl(var(--surface-3));
+  box-shadow: none;
+}
+.zf-subtab-count { border-radius: var(--zf-r-pill); }
+
+/* ── Tables: rounded hover and selected rows, cells stay cells ─────────── */
+.zf table { border-collapse: separate; border-spacing: 0; }
+.zf table tbody tr td { border-bottom: 1px solid hsl(var(--border) / .7); }
+.zf table tbody tr:last-child td { border-bottom: 0; }
+.zf table tbody tr:hover { background: transparent; }
+.zf table tbody tr:hover td { background: hsl(var(--muted) / .5); }
+.zf table tbody tr:hover td:first-child { border-top-left-radius: var(--zf-r-sm); border-bottom-left-radius: var(--zf-r-sm); }
+.zf table tbody tr:hover td:last-child { border-top-right-radius: var(--zf-r-sm); border-bottom-right-radius: var(--zf-r-sm); }
+.zf table tbody tr[data-state="selected"] td, .zf-tbl tbody tr[data-selected="true"] td { background: hsl(var(--brand) / .07); }
+.zf table tbody tr[data-state="selected"] td:first-child, .zf-tbl tbody tr[data-selected="true"] td:first-child { border-top-left-radius: var(--zf-r-sm); border-bottom-left-radius: var(--zf-r-sm); }
+.zf table tbody tr[data-state="selected"] td:last-child, .zf-tbl tbody tr[data-selected="true"] td:last-child { border-top-right-radius: var(--zf-r-sm); border-bottom-right-radius: var(--zf-r-sm); }
+
+/* ── Floating layers ──────────────────────────────────────────────────── */
+.zf-dialog { border-radius: var(--zf-r-2xl); }
+.zf-sheet { border-radius: var(--zf-r-2xl) 0 0 var(--zf-r-2xl); }
+.zf-accent-pop, .zf-pop { border-radius: var(--zf-r-lg); }
+.zf-pop .zf-accent-swatch { border-radius: 50%; }
+
+/* ── Meters, skeletons, empty states ──────────────────────────────────── */
+.zf-meter, .zf-source-bar, .zf-combined-bar { border-radius: var(--zf-r-pill); }
+.zf-meter-seg, .zf-source-bar > span, .zf-combined-part { border-radius: var(--zf-r-pill); }
+.zf-skel, .zf-skeleton-block { border-radius: var(--zf-r-sm); }
+.zf-empty-icon { border-radius: var(--zf-r-lg); }
+

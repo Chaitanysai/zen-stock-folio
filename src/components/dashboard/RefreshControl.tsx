@@ -10,8 +10,8 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip
  *
  * The arc is a ~270° stroke whose tail fades out through a gradient, which is
  * how the official component reads: a leading edge you can follow and a tail
- * that dissolves instead of stopping dead. Rotation is 0.75s linear, matching
- * HeroUI's `--animate-spin-fast`.
+ * that dissolves instead of stopping dead. Rotation is 0.9s linear while a
+ * request is in flight, then it stops with the phase.
  *
  * The motion is driven by the real price request, never by a timer of its own:
  * a click starts the rotation, it stops when the parent's request settles, and

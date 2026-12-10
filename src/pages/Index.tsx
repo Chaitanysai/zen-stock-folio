@@ -950,7 +950,7 @@ export default function Index() {
 
       {/* Symbol search */}
       <Dialog open={searchOpen} onOpenChange={setSearchOpen}>
-        <DialogContent className="sm:max-w-md">
+        <DialogContent className="zf-pop sm:max-w-md">
           <DialogHeader>
             <DialogTitle>Search symbols</DialogTitle>
             <DialogDescription>Pick a symbol to see its price chart on the overview.</DialogDescription>
@@ -963,7 +963,7 @@ export default function Index() {
 
       {/* Display name */}
       <Dialog open={nameOpen} onOpenChange={setNameOpen}>
-        <DialogContent className="sm:max-w-sm">
+        <DialogContent className="zf-pop sm:max-w-sm">
           <DialogHeader>
             <DialogTitle>Display name</DialogTitle>
             <DialogDescription>Shown in your greeting and account menu.</DialogDescription>
@@ -986,7 +986,7 @@ export default function Index() {
 
       {/* Help */}
       <Dialog open={helpOpen} onOpenChange={setHelpOpen}>
-        <DialogContent className="sm:max-w-lg">
+        <DialogContent className="zf-pop sm:max-w-lg">
           <DialogHeader>
             <DialogTitle>Where things are</DialogTitle>
             <DialogDescription>Every section is in the left rail. Collapse it to keep just the icons, then hover one to see its name.</DialogDescription>
@@ -1004,7 +1004,7 @@ export default function Index() {
 
       {/* Data + integrations */}
       <Dialog open={infoOpen} onOpenChange={setInfoOpen}>
-        <DialogContent className="sm:max-w-2xl max-h-[85vh] overflow-y-auto">
+        <DialogContent className="zf-pop sm:max-w-2xl max-h-[85vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle>Data and integrations</DialogTitle>
             <DialogDescription>How fresh your prices are and which providers are connected.</DialogDescription>

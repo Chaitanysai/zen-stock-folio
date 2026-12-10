@@ -175,7 +175,7 @@ export function TopBar(props: TopBarProps) {
                 </button>
               </PopoverTrigger>
             </Tip>
-            <PopoverContent align="end" className="w-80 p-3">
+            <PopoverContent align="end" className="zf-pop w-80 p-3">
               <p className="zf-card-title" style={{ padding: "4px 6px 8px" }}>Triggered alerts</p>
               {count === 0 ? (
                 <p className="zf-empty" style={{ padding: "12px 8px" }}>
@@ -228,7 +228,7 @@ export function TopBar(props: TopBarProps) {
               <ChevronDown aria-hidden="true" />
             </button>
           </DropdownMenuTrigger>
-          <DropdownMenuContent align="end" className="w-64">
+          <DropdownMenuContent align="end" className="zf-pop w-64">
             <DropdownMenuLabel>
               <span className="zf-menu-head" style={{ padding: 0 }}>
                 <b>{props.userName}</b>
