@@ -66,10 +66,6 @@
 .zf-num { font-family: var(--ff-num); font-variant-numeric: tabular-nums; font-feature-settings: "tnum"; }
 .zf-mono { font-family: var(--ff-mono); font-variant-numeric: tabular-nums; }
 
-.zf-sr-only {
-  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden;
-  clip: rect(0,0,0,0); white-space: nowrap; border: 0;
-}
 .zf-skip {
   position: absolute; left: 14px; top: -64px; z-index: 200;
   padding: 10px 16px; border-radius: 6px;
@@ -1374,62 +1370,8 @@
 .zf-sector-legend-lg .zf-sector-pct { min-width: 48px; text-align: right; }
 @media (prefers-reduced-motion: reduce) { .zf-meter-seg { transition: none; } }
 
-/* ── Skeleton loading system ────────────────────────────────────────────────── */
-.zf-skeleton-block { position: relative; overflow: hidden; border-radius: 8px; background: hsl(var(--surface-3)); flex-shrink: 0; }
-.zf-skeleton-block::after {
-  content: ""; position: absolute; inset: 0; transform: translateX(-100%);
-  background: linear-gradient(90deg, transparent, hsl(var(--card) / .55), transparent);
-  animation: zf-skeleton-shimmer 1.5s ease-in-out infinite;
-}
-.zf-skeleton-text { display: flex; flex-direction: column; gap: 8px; }
-@keyframes zf-skeleton-shimmer { to { transform: translateX(100%); } }
-@media (prefers-reduced-motion: reduce) { .zf-skeleton-block::after { animation: none; opacity: 0; } }
-
-.zf-shell-skel {
-  display: grid; grid-template-columns: 228px minmax(0, 1fr); gap: 0; padding: 0;
-  min-height: 100dvh; align-items: stretch;
-}
-.zf-skel-rail {
-  display: flex; flex-direction: column; align-items: stretch; gap: 14px; padding: 14px 10px;
-  height: 100dvh; border-radius: 0; background: hsl(var(--card)); border: 0; border-right: 1px solid hsl(var(--border));
-}
-.zf-skel-rail-links { display:flex; flex-direction:column; gap:7px; margin-top:12px; }
-.zf-main-skel { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
-.zf-skel-top { display: flex; align-items: center; gap: 12px; padding: 4px 0; }
-.zf-skel-pills { display: flex; gap: 8px; margin-left: auto; }
-.zf-skel-head { display: flex; flex-direction: column; gap: 10px; padding: 8px 4px; }
-.zf-skel-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
-.zf-skel-card {
-  display: flex; flex-direction: column; gap: 12px; padding: 18px; min-width: 0;
-  border-radius: var(--radius-card); background: hsl(var(--card)); border: 1px solid hsl(var(--border));
-}
-.zf-skel-columns { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(240px, .7fr); gap: 16px; align-items: start; }
-.zf-skel-holdings { gap: 14px; }
-.zf-skel-row { display: flex; align-items: center; gap: 12px; min-height: 56px; padding-top: 10px; border-top: 1px solid hsl(var(--border)); }
-.zf-skel-stack { display: flex; flex-direction: column; gap: 16px; }
-/* Loading state for a lazily fetched section: same card vocabulary as the
-   shell skeleton, sized for a panel rather than a whole page. */
-.zf-section-skel { display: flex; flex-direction: column; gap: 16px; animation: zf-fade var(--dur-fast) var(--ease-out) both; }
-.zf-section-skel .zf-skel-card { box-shadow: none; }
-@media (max-width: 1100px) {
-  .zf-skel-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .zf-skel-columns { grid-template-columns: 1fr; }
-}
-@media (max-width: 768px) {
-  .zf-shell-skel { grid-template-columns: 1fr; padding: 12px; }
-  .zf-skel-rail, .zf-skel-pills { display: none; }
-  .zf-skel-top { padding-top:max(4px, env(safe-area-inset-top)); }
-  .zf-main-skel { padding-bottom:max(12px, env(safe-area-inset-bottom)); }
-}
-
-.zf-broker-skel-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: var(--gap); }
-.zf-broker-skel-tile {
-  display: flex; flex-direction: column; gap: 14px; padding: 18px;
-  border-radius: var(--radius-card); background: hsl(var(--card)); border: 1px solid hsl(var(--border));
-}
-.zf-broker-skel-id { display: flex; align-items: center; gap: 12px; min-width: 0; }
-.zf-broker-skel-lines { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
-@media (max-width: 640px) { .zf-broker-skel-grid { grid-template-columns: 1fr; } }
+/* Skeleton primitives and shell/section skeletons live in src/index.css so
+   pre-dashboard routes (Login, Suspense fallback) render them immediately. */
 
 /* ── Broker connection tiles ────────────────────────────────────────────────── */
 .zf-broker-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: var(--gap); }
