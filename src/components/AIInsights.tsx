@@ -186,6 +186,39 @@ function PrimaryBadge({ icon: Icon }: { icon: React.ElementType }) {
   );
 }
 
+interface AiApiResponse {
+  response?: string;
+  insights?: string;
+  source?: string;
+  model?: string;
+}
+
+const PROVIDER_LABELS: Record<string, string> = {
+  groq: "Groq",
+  openrouter: "OpenRouter",
+  openai: "OpenAI",
+  gemini: "Gemini",
+};
+
+const MODEL_LABELS: Record<string, string> = {
+  "llama-3.3-70b-versatile": "Llama 3.3 70B",
+  "llama-3.1-8b-instant": "Llama 3.1 8B",
+  "meta-llama/llama-3.3-70b-instruct:free": "Llama 3.3 70B",
+  "meta-llama/llama-3.1-8b-instruct:free": "Llama 3.1 8B",
+  "gpt-4o-mini": "GPT-4o mini",
+  "gpt-4.1-mini": "GPT-4.1 mini",
+  "gemini-3.5-flash-lite": "Gemini 3.5 Flash-Lite",
+};
+
+function formatProviderLabel(meta: { source?: string; model?: string } | null): { provider: string; full: string } {
+  if (!meta?.source) {
+    return { provider: "Groq", full: "Groq · Llama 3.3 70B" };
+  }
+  const provider = PROVIDER_LABELS[meta.source] ?? meta.source;
+  const model = meta.model ? (MODEL_LABELS[meta.model] ?? meta.model) : undefined;
+  return { provider, full: model ? `${provider} · ${model}` : provider };
+}
+
 export default function AIInsights({ stocks, trades = [] }: Props) {
   const [chatHistory, setChatHistory] = useState<ChatMessage[]>([]);
   const [input, setInput] = useState("");
@@ -195,9 +228,12 @@ export default function AIInsights({ stocks, trades = [] }: Props) {
   const [analysisLoading, setAnalysisLoading] = useState(false);
   const [analysisError, setAnalysisError] = useState<string | null>(null);
   const [chatError, setChatError] = useState<string | null>(null);
+  const [analysisProvider, setAnalysisProvider] = useState<{ source?: string; model?: string } | null>(null);
+  const [chatProvider, setChatProvider] = useState<{ source?: string; model?: string } | null>(null);
 
   const chatEndRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
+  const autoRequestedRef = useRef(false);
   const analysisId = useId();
   const inputId = useId();
   const ctx = useMemo(() => buildCtx(stocks, trades), [stocks, trades]);
@@ -211,13 +247,16 @@ export default function AIInsights({ stocks, trades = [] }: Props) {
     setAnalysisLoading(true);
     setAnalysisError(null);
     try {
-      const data = await fetchApi<{ response?: string; insights?: string }>("/api/ai", {
+      const data = await fetchApi<AiApiResponse>("/api/ai", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ type: "analysis", portfolioContext: ctx, portfolioSummary: ctx }),
         label: "AI analysis",
       });
       setAnalysis(data.response || data.insights || null);
+      if (data.source || data.model) {
+        setAnalysisProvider({ source: data.source, model: data.model });
+      }
     } catch (error: unknown) {
       setAnalysisError(error instanceof Error && error.message
         ? error.message
@@ -228,10 +267,11 @@ export default function AIInsights({ stocks, trades = [] }: Props) {
   }, [ctx]);
 
   useEffect(() => {
-    if (stocks.length > 0) fetchAnalysis();
-    // Analysis is requested once on mount; refreshes remain user-initiated.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+    if (stocks.length > 0 && !autoRequestedRef.current) {
+      autoRequestedRef.current = true;
+      void fetchAnalysis();
+    }
+  }, [stocks.length, fetchAnalysis]);
 
   const sendMessage = useCallback(async (override?: string) => {
     const text = (override ?? input).trim();
@@ -246,7 +286,7 @@ export default function AIInsights({ stocks, trades = [] }: Props) {
     if (inputRef.current) inputRef.current.style.height = "auto";
 
     try {
-      const data = await fetchApi<{ response?: string; insights?: string }>("/api/ai", {
+      const data = await fetchApi<AiApiResponse>("/api/ai", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -256,6 +296,9 @@ export default function AIInsights({ stocks, trades = [] }: Props) {
         }),
         label: "AI chat",
       });
+      if (data.source || data.model) {
+        setChatProvider({ source: data.source, model: data.model });
+      }
       setChatHistory((prev) => [...prev, {
         role: "assistant",
         content: data.response || data.insights || "No response received.",
@@ -264,7 +307,7 @@ export default function AIInsights({ stocks, trades = [] }: Props) {
     } catch (error: unknown) {
       const message = error instanceof Error && error.message
         ? error.message
-        : getApiUnavailableMessage("AI analysis");
+        : getApiUnavailableMessage("AI chat");
       setChatError(message);
       setChatHistory((prev) => [...prev, {
         role: "assistant",
@@ -286,6 +329,8 @@ export default function AIInsights({ stocks, trades = [] }: Props) {
 
   const fmtTime = (ts: number) =>
     new Date(ts).toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" });
+  const analysisBadge = formatProviderLabel(analysisProvider);
+  const chatBadge = formatProviderLabel(chatProvider ?? analysisProvider);
 
   return (
     <div className="ledger-insights">
@@ -296,7 +341,7 @@ export default function AIInsights({ stocks, trades = [] }: Props) {
               <PrimaryBadge icon={Brain} />
               <div className="min-w-0">
                 <h2 className="text-sm font-semibold text-card-foreground">Portfolio Analysis</h2>
-                <p className="mt-0.5 text-xs text-muted-foreground">Powered by Groq · Llama 3.3 70B</p>
+                <p className="mt-0.5 text-xs text-muted-foreground">Powered by {analysisBadge.full}</p>
               </div>
             </div>
             <div className="flex shrink-0 gap-1.5">
@@ -500,7 +545,7 @@ export default function AIInsights({ stocks, trades = [] }: Props) {
               <Send size={16} aria-hidden="true" />
             </button>
           </div>
-          <p className="mt-2 text-center text-xs text-muted-foreground">Enter to send · Shift+Enter for new line · Powered by Groq</p>
+          <p className="mt-2 text-center text-xs text-muted-foreground">Enter to send · Shift+Enter for new line · Powered by {chatBadge.provider}</p>
         </div>
       </Panel>
     </div>

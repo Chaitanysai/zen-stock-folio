@@ -116,4 +116,47 @@ describe("AIInsights chat", () => {
       "Unpriced: 1 position with no market price (excluded from Current and Unrealised P&L)",
     );
   });
+
+  it("runs portfolio analysis once after stocks hydrate asynchronously", async () => {
+    const { rerender } = render(<AIInsights stocks={[]} />);
+    expect(fetchApiMock).not.toHaveBeenCalled();
+
+    rerender(<AIInsights stocks={[stock]} />);
+    expect(await screen.findByText("Analysis complete")).toBeInTheDocument();
+    expect(fetchApiMock).toHaveBeenCalledTimes(1);
+
+    rerender(<AIInsights stocks={[{ ...stock, cmp: 1150 }]} />);
+    expect(fetchApiMock).toHaveBeenCalledTimes(1);
+  });
+
+  it("displays the actual provider/model returned by the API and labels chat errors as AI chat", async () => {
+    fetchApiMock.mockResolvedValueOnce({
+      response: "Fallback analysis",
+      source: "openai",
+      model: "gpt-4o-mini",
+    });
+
+    render(<AIInsights stocks={[stock]} />);
+    expect(await screen.findByText("Fallback analysis")).toBeInTheDocument();
+    expect(screen.getByText("Powered by OpenAI · GPT-4o mini")).toBeInTheDocument();
+
+    fetchApiMock.mockResolvedValueOnce({
+      response: "Gemini reply",
+      source: "gemini",
+      model: "gemini-3.5-flash-lite",
+    });
+    fireEvent.change(screen.getByLabelText("Message Stock AI"), {
+      target: { value: "Check RELIANCE" },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Send message" }));
+    expect(await screen.findByText("Gemini reply")).toBeInTheDocument();
+    expect(screen.getByText(/Powered by Gemini$/)).toBeInTheDocument();
+
+    fetchApiMock.mockRejectedValueOnce("raw non-error rejection");
+    fireEvent.change(screen.getByLabelText("Message Stock AI"), {
+      target: { value: "Follow up" },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Send message" }));
+    expect(await screen.findByRole("alert")).toHaveTextContent("AI chat is unavailable");
+  });
 });

@@ -20,11 +20,8 @@ export interface Env {
   UPSTOX_ACCESS_TOKEN?: string;
   NEWS_API_KEY?: string;
   FINNHUB_API_KEY?: string;
-  /** AI providers. */
-  /**
-   * Primary assistant provider. Server-side only: never a VITE_* variable, so
-   * it cannot be inlined into the browser bundle by Vite.
-   */
+  /** AI providers (server-side only; never VITE_*). */
+  GEMINI_API_KEY?: string;
   OPENAI_API_KEY?: string;
   GROQ_API_KEY?: string;
   OPENROUTER_API_KEY?: string;
