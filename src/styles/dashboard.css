@@ -2245,22 +2245,6 @@
 .zf-home .zf-section-overview .zf-empty-icon { background: hsl(var(--secondary)); border: 0; color: hsl(var(--secondary-foreground)); }
 .zf-home .zf-row2 .zf-holdings .zf-empty-state { flex-direction: row; flex-wrap: wrap; justify-content: center; column-gap: 14px; }
 .zf-home .zf-row2 .zf-holdings .zf-empty-body { flex-basis: 100%; max-width: none; }
-@media (min-width: 901px) {
-  .zf-home .zf-rail {
-    margin: 0; height: 100dvh; border: 0; border-right: 1px solid hsl(var(--border));
-    border-radius: 0; box-shadow: none;
-  }
-  .zf-home .zf-top {
-    --zf-top-gap: 0px; --zf-top-side: 0px;
-    border: 0; border-bottom: 1px solid hsl(var(--border)); border-radius: 0;
-    padding-inline: var(--gutter); box-shadow: none;
-  }
-  .zf-home .zf-rail .zf-rbtn[aria-current="page"] {
-    background: hsl(var(--secondary)); color: hsl(var(--foreground));
-    box-shadow: inset 3px 0 hsl(var(--ledger-gold));
-  }
-  .zf-home .zf-rail .zf-rbtn[aria-current="page"] svg { color: hsl(var(--brand-ink)); }
-}
 @media (max-width: 480px) {
   .zf-home .zf-stats .zf-stat .zf-label { font-size: 11.5px; }
   .zf-home .zf-stats .zf-stat-cap { font-size: 11px; }
