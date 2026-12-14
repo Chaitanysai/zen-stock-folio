@@ -145,7 +145,7 @@ function TypingDots() {
 
 function MDContent({ content }: { content: string }) {
   return (
-    <div className="max-w-[70ch] text-sm text-card-foreground">
+    <div className="ledger-response max-w-[70ch] text-sm text-card-foreground">
       <ReactMarkdown
         components={{
           h1: ({ children }) => <h1 className="mb-1.5 mt-3 font-sans text-base font-bold text-foreground">{children}</h1>,
@@ -288,7 +288,7 @@ export default function AIInsights({ stocks, trades = [] }: Props) {
     new Date(ts).toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" });
 
   return (
-    <div className="grid grid-cols-1 items-start gap-4 xl:grid-cols-[minmax(0,380px)_minmax(0,1fr)]">
+    <div className="ledger-insights">
       <div className="flex min-w-0 flex-col gap-4">
         <Panel>
           <PanelHead>
@@ -355,8 +355,8 @@ export default function AIInsights({ stocks, trades = [] }: Props) {
 
         <Panel>
           <div className="p-4 sm:px-5">
-            <h2 className="mb-3 text-xs font-semibold r text-muted-foreground">Quick questions</h2>
-            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+            <h2 className="mb-3 text-xs font-semibold text-muted-foreground">Quick questions</h2>
+            <div className="ledger-prompts grid grid-cols-1 gap-2 sm:grid-cols-2">
               {QUICK.map(({ label, icon: Icon, prompt }) => (
                 <button
                   type="button"
@@ -375,7 +375,7 @@ export default function AIInsights({ stocks, trades = [] }: Props) {
 
         <Panel>
           <div className="p-4 sm:px-5">
-            <h2 className="mb-2 text-xs font-semibold r text-muted-foreground">Context sent to AI</h2>
+            <h2 className="mb-2 text-xs font-semibold text-muted-foreground">Context sent to AI</h2>
             <pre className="max-h-40 overflow-y-auto whitespace-pre-wrap rounded-lg border border-border/60 bg-muted/35 p-3 font-mono text-xs leading-5 text-muted-foreground tabular-nums">
               {ctx}
             </pre>
@@ -383,7 +383,7 @@ export default function AIInsights({ stocks, trades = [] }: Props) {
         </Panel>
       </div>
 
-      <Panel className="flex min-h-[560px] max-h-[760px] min-w-0 flex-col">
+      <Panel className="ledger-chat flex min-w-0 flex-col">
         <PanelHead>
           <div className="flex min-w-0 items-center gap-3">
             <PrimaryBadge icon={Bot} />
@@ -391,7 +391,7 @@ export default function AIInsights({ stocks, trades = [] }: Props) {
               <h2 className="text-sm font-semibold text-card-foreground">Stock AI Chat</h2>
               <div className="mt-1 flex items-center gap-1.5">
                 <span className="inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-profit" aria-hidden="true" />
-                <p className="truncate text-xs text-muted-foreground">Portfolio-aware · Ask anything about stocks</p>
+                <p className="text-xs leading-relaxed text-muted-foreground">Portfolio-aware · Ask anything about stocks</p>
               </div>
             </div>
           </div>
@@ -452,12 +452,12 @@ export default function AIInsights({ stocks, trades = [] }: Props) {
           })}
 
           {chatLoading && (
-            <div className="flex items-start gap-2.5" role="status">
-              <span className="sr-only">Stock AI is responding</span>
+            <div className="ledger-typing flex items-start gap-2.5" role="status">
               <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-primary/20 bg-primary/10 text-primary" aria-hidden="true">
                 <Bot size={14} />
               </div>
               <div className="rounded-xl rounded-tl-sm border border-border/70 bg-popover/80 px-3.5 py-2.5">
+                <span>Stock AI is responding</span>
                 <TypingDots />
               </div>
             </div>
@@ -471,7 +471,7 @@ export default function AIInsights({ stocks, trades = [] }: Props) {
               {chatError}
             </div>
           )}
-          <div className="flex items-end gap-2 rounded-xl border border-border/70 bg-popover/60 p-2 focus-within:ring-2 focus-within:ring-ring/40">
+          <div className="ledger-composer flex items-end gap-2 rounded-xl border border-border/70 bg-popover/60 p-2 focus-within:ring-2 focus-within:ring-ring/40">
             <label htmlFor={inputId} className="sr-only">Message Stock AI</label>
             <textarea
               id={inputId}

@@ -24,10 +24,10 @@ const STATE_STYLE: Record<IntegrationState, { color: string; bg: string; stripe:
 
 function StateIcon({ state }: { state: IntegrationState }) {
   const size = 13;
-  if (state === "connected") return <CheckCircle2 size={size} color="var(--green)" />;
-  if (state === "degraded") return <AlertTriangle size={size} color="var(--amber)" />;
-  if (state === "error") return <XCircle size={size} color="var(--red)" />;
-  return <HelpCircle size={size} color="var(--tx-400)" />;
+  if (state === "connected") return <CheckCircle2 size={size} color="var(--green)" aria-hidden="true" />;
+  if (state === "degraded") return <AlertTriangle size={size} color="var(--amber)" aria-hidden="true" />;
+  if (state === "error") return <XCircle size={size} color="var(--red)" aria-hidden="true" />;
+  return <HelpCircle size={size} color="var(--tx-400)" aria-hidden="true" />;
 }
 
 function IntegrationRow({ integration }: { integration: IntegrationHealth }) {
@@ -132,7 +132,7 @@ export function HealthPanel() {
     <div>
       <div className="zf-card" style={{ padding: "16px 18px", marginBottom: 12 }}>
         <div style={{ display: "flex", alignItems: "center", gap: 9, marginBottom: 10 }}>
-          <Activity size={15} color="hsl(var(--brand-ink))" />
+          <Activity size={15} color="hsl(var(--brand-ink))" aria-hidden="true" />
           <div style={{ fontSize: 13, fontWeight: 700, color: "var(--tx-900)" }}>Integration Health</div>
           {data && (
             <span
@@ -148,14 +148,17 @@ export function HealthPanel() {
 
           <div style={{ marginLeft: "auto", display: "flex", gap: 6 }}>
             <button
+              type="button"
               className="zf-hbtn"
               onClick={() => void load(false)}
               disabled={loading}
+              aria-label="Re-check configuration and local state"
               title="Re-check configuration and local state"
             >
-              <RefreshCw size={12} className={loading ? "zf-spin" : ""} />
+              <RefreshCw size={12} className={loading ? "zf-spin" : ""} aria-hidden="true" />
             </button>
             <button
+              type="button"
               className="zf-hbtn"
               onClick={() => void load(true)}
               disabled={loading}
@@ -179,7 +182,7 @@ export function HealthPanel() {
       </div>
 
       {error && (
-        <div className="zf-card" style={{ padding: "14px 18px", color: "var(--red)", fontSize: 11.5 }}>
+        <div role="alert" className="zf-card" style={{ padding: "14px 18px", color: "var(--red)", fontSize: 11.5 }}>
           {error}
         </div>
       )}
@@ -189,7 +192,7 @@ export function HealthPanel() {
       ))}
 
       {loading && !data && (
-        <div style={{ fontSize: 11, color: "var(--tx-400)", fontFamily: "var(--ff-mono)", padding: 8 }}>
+        <div role="status" style={{ fontSize: 11, color: "var(--tx-400)", fontFamily: "var(--ff-mono)", padding: 8 }}>
           Checking integrations…
         </div>
       )}

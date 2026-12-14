@@ -87,8 +87,8 @@ const ExportPortfolio = ({ stocks }: ExportPortfolioProps) => {
           <p className="zf-empty-body">Add positions to your portfolio, then download them here as CSV or XLSX.</p>
         </div>
       ) : (
-        <div className="grid gap-3 p-4 sm:grid-cols-2 sm:p-5">
-          <div className="flex flex-col gap-3 rounded-xl border border-border p-4">
+        <div className="ledger-formats">
+          <div className="ledger-format">
             <div className="flex items-center gap-2.5">
               <FileText className="h-4 w-4 text-primary" aria-hidden="true" />
               <h3 className="text-sm font-semibold">CSV</h3>
@@ -98,7 +98,7 @@ const ExportPortfolio = ({ stocks }: ExportPortfolioProps) => {
               <Download className="h-3.5 w-3.5" /> Export CSV
             </Button>
           </div>
-          <div className="flex flex-col gap-3 rounded-xl border border-border p-4">
+          <div className="ledger-format">
             <div className="flex items-center gap-2.5">
               <FileSpreadsheet className="h-4 w-4 text-primary" aria-hidden="true" />
               <h3 className="text-sm font-semibold">Excel (XLSX)</h3>

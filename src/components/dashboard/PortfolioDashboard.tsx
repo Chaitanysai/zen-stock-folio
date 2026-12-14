@@ -1,4 +1,4 @@
-import { useMemo, type CSSProperties } from "react";
+import { memo, useMemo, type CSSProperties } from "react";
 import {
   AlertTriangle, Archive, CircleDollarSign, History, Layers, ListChecks, PackageCheck, Scale, TrendingUp, Wallet,
   type LucideIcon,
@@ -66,7 +66,7 @@ function SummaryCard({
  * included in the history. Home deliberately never renders this section's
  * realised or historical figures.
  */
-export default function PortfolioDashboard({
+function PortfolioDashboard({
   stocks, usdInr, loading, onAdd, onImport, existingStocks = [], onEditLot, onDeleteLot, onResetAll,
 }: PortfolioDashboardProps) {
   const { positions, issues } = useMemo(() => buildPositions(stocks), [stocks]);
@@ -187,14 +187,6 @@ export default function PortfolioDashboard({
         mixed into these totals. Home shows active holdings only.
       </p>
 
-      <div className="zf-pcharts">
-        <RealisedChartCard data={realised} index={8} />
-        <UnrealisedChartCard data={unrealised} index={9} />
-        <CombinedChartCard summary={summary} index={10} />
-        <OutcomeChartCard outcome={outcome} index={11} />
-        <SourceChartCard rows={sources} index={12} />
-      </div>
-
       <PositionTable
         stocks={stocks}
         positions={positions}
@@ -207,6 +199,21 @@ export default function PortfolioDashboard({
         onDeleteLot={onDeleteLot}
         onResetAll={onResetAll}
       />
+
+      <div className="zf-pcharts">
+        <RealisedChartCard data={realised} index={8} />
+        <UnrealisedChartCard data={unrealised} index={9} />
+        <CombinedChartCard summary={summary} index={10} />
+        <OutcomeChartCard outcome={outcome} index={11} />
+        <SourceChartCard rows={sources} index={12} />
+      </div>
     </div>
   );
 }
+
+/**
+ * Memoised so the portfolio section does not re-render when unrelated
+ * dashboard state changes (a dialog, the assistant, the mobile menu). Its own
+ * derived figures are already memoised inside.
+ */
+export default memo(PortfolioDashboard);

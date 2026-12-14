@@ -348,7 +348,7 @@ const ImportTradesDialog = ({ onImport, existingStocks = [], trigger }: ImportTr
           </Button>
         )}
       </DialogTrigger>
-      <DialogContent className="zf-dialog zf-dialog-wide bg-card border-border">
+      <DialogContent className="ledger-feature ledger-import zf-dialog zf-dialog-wide bg-card border-border">
         <DialogHeader className="zf-dialog-header">
           <DialogTitle className="text-foreground flex items-center gap-2">
             <FileSpreadsheet className="h-5 w-5 text-primary" /> Import Past Trades
@@ -361,27 +361,29 @@ const ImportTradesDialog = ({ onImport, existingStocks = [], trigger }: ImportTr
 
         <div className="zf-dialog-body space-y-4">
           {/* Upload area */}
-          <div
-            className="zf-import-dropzone border-2 border-dashed border-border rounded-lg p-6 text-center cursor-pointer hover:border-primary/50 transition-colors"
+          <button
+            type="button"
+            className="zf-import-dropzone w-full border-2 border-dashed border-border rounded-lg p-6 text-center cursor-pointer hover:border-primary/50 transition-colors"
             onClick={() => fileRef.current?.click()}
           >
             <Upload className="h-8 w-8 mx-auto mb-2 text-muted-foreground" />
-            <p className="text-sm text-muted-foreground">
+            <span className="text-sm text-muted-foreground">
               {fileName ? (
                 <span className="text-foreground font-medium">{fileName}</span>
               ) : (
-                <>Click to upload or drag & drop</>
+                <>Choose a statement or template</>
               )}
-            </p>
-            <p className="text-xs text-muted-foreground mt-1">Supports .csv and .xlsx files</p>
-            <input
-              ref={fileRef}
-              type="file"
-              accept=".csv,.xlsx,.xls"
-              onChange={handleFile}
-              className="hidden"
-            />
-          </div>
+            </span>
+            <span className="text-xs text-muted-foreground mt-1">Supports .csv and .xlsx files</span>
+          </button>
+          <input
+            ref={fileRef}
+            type="file"
+            accept=".csv,.xlsx,.xls"
+            aria-label="Choose CSV or XLSX statement file"
+            onChange={handleFile}
+            className="hidden"
+          />
 
           {/* Download template */}
           <Button variant="ghost" size="sm" onClick={downloadTemplate} className="gap-1.5 text-xs text-muted-foreground">
@@ -432,7 +434,7 @@ const ImportTradesDialog = ({ onImport, existingStocks = [], trigger }: ImportTr
                 ))}
               </div>
               {source && existingSourceCount > 0 && (
-                <p className="text-[11px] text-amber-600 dark:text-amber-400">
+                <p className="text-[11px] text-warning">
                   {existingSourceCount} existing {BROKER_LABEL[source]} row{existingSourceCount === 1 ? "" : "s"} will be
                   compared against this statement. Rows absent from the new file are removed; other sources are untouched.
                 </p>
@@ -448,10 +450,10 @@ const ImportTradesDialog = ({ onImport, existingStocks = [], trigger }: ImportTr
 
           {/* Warnings */}
           {warnings.length > 0 && (
-            <div className="bg-amber-500/10 border border-amber-500/30 rounded-lg p-3 space-y-1">
+            <div role="status" className="bg-warning/10 border border-warning/30 rounded-lg p-3 space-y-1">
               {warnings.map((warning, i) => (
-                <div key={i} className="flex items-start gap-2 text-xs text-amber-600 dark:text-amber-400">
-                  <AlertCircle className="h-3.5 w-3.5 mt-0.5 shrink-0" />
+                <div key={i} className="flex items-start gap-2 text-xs text-warning">
+                  <AlertCircle className="h-3.5 w-3.5 mt-0.5 shrink-0" aria-hidden="true" />
                   <span>{warning}</span>
                 </div>
               ))}
@@ -460,10 +462,10 @@ const ImportTradesDialog = ({ onImport, existingStocks = [], trigger }: ImportTr
 
           {/* Errors */}
           {errors.length > 0 && (
-            <div className="bg-destructive/10 border border-destructive/30 rounded-lg p-3 space-y-1">
+            <div role="alert" className="bg-destructive/10 border border-destructive/30 rounded-lg p-3 space-y-1">
               {errors.map((err, i) => (
                 <div key={i} className="flex items-start gap-2 text-xs text-destructive">
-                  <AlertCircle className="h-3.5 w-3.5 mt-0.5 shrink-0" />
+                  <AlertCircle className="h-3.5 w-3.5 mt-0.5 shrink-0" aria-hidden="true" />
                   <span>{err}</span>
                 </div>
               ))}
@@ -477,12 +479,12 @@ const ImportTradesDialog = ({ onImport, existingStocks = [], trigger }: ImportTr
                 {parsed.exclusions.length} row{parsed.exclusions.length === 1 ? "" : "s"} in the statement cannot be imported
               </p>
               {parsed.exclusions.slice(0, 8).map((row) => (
-                <p key={`${row.rowNumber}-${row.reason}`} className="text-[11px] text-amber-600 dark:text-amber-400">
+                <p key={`${row.rowNumber}-${row.reason}`} className="text-[11px] text-warning">
                   Row {row.rowNumber} · {row.reason === "invalid-quantity" ? "invalid quantity" : "missing price"} — {row.detail}
                 </p>
               ))}
               {parsed.exclusions.length > 8 && (
-                <p className="text-[11px] text-amber-600 dark:text-amber-400">
+                <p className="text-[11px] text-warning">
                   …and {parsed.exclusions.length - 8} more.
                 </p>
               )}
@@ -534,14 +536,14 @@ const ImportTradesDialog = ({ onImport, existingStocks = [], trigger }: ImportTr
                   : "Every row in this import stays open, so Home's active holdings include them."}
               </p>
               {(unknownCostCount > 0 || missingDateCount > 0 || closedWithoutPnl > 0) && (
-                <p className="text-[11px] text-amber-600 dark:text-amber-400">
+                <p className="text-[11px] text-warning">
                   {unknownCostCount > 0 && `${unknownCostCount} row${unknownCostCount === 1 ? " has" : "s have"} no purchase price; invested value and P&L stay unavailable for them. `}
                   {missingDateCount > 0 && `${missingDateCount} row${missingDateCount === 1 ? " has" : "s have"} no transaction date; the date is shown as unknown. `}
                   {closedWithoutPnl > 0 && `${closedWithoutPnl} closed row${closedWithoutPnl === 1 ? "" : "s"} cannot derive a realised result.`}
                 </p>
               )}
               {discrepancies && discrepancies.differing.length > 0 && (
-                <p className="text-[11px] text-amber-600 dark:text-amber-400">
+                <p className="text-[11px] text-warning">
                   {discrepancies.differing.length} closed row
                   {discrepancies.differing.length === 1 ? " reports" : "s report"} a P&amp;L that differs from the
                   computed result:{" "}

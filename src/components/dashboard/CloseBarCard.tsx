@@ -7,11 +7,13 @@
  * dashboard does not build twenty canvases up front.
  */
 
-import { useEffect, useRef, useState } from "react";
+import { memo, useEffect, useRef, useState } from "react";
 import {
   ColorType,
   createChart,
   HistogramSeries,
+  type IChartApi,
+  type ISeriesApi,
   type MouseEventParams,
   type UTCTimestamp,
 } from "lightweight-charts";
@@ -45,12 +47,21 @@ export interface CloseBarCardProps {
   market?: Market;
 }
 
-export function CloseBarCard({ symbol, name, market = "NSE" }: CloseBarCardProps) {
+function CloseBarCardBase({ symbol, name, market = "NSE" }: CloseBarCardProps) {
   const [range, setRange] = useState<CandleRange>("1mo");
   const { status, envelope, retry } = useCandleHistory(symbol, range, market);
   const colors = useChartColors();
   const hostRef = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(() => typeof IntersectionObserver === "undefined");
+  const chartRef = useRef<IChartApi | null>(null);
+  const seriesRef = useRef<ISeriesApi<"Histogram"> | null>(null);
+  // The chart is built once and then re-themed in place: a theme or accent
+  // switch repaints colours instead of destroying and rebuilding a canvas per
+  // card, which is what made switching themes on a populated dashboard costly.
+  const colorsRef = useRef(colors);
+  colorsRef.current = colors;
+  /** Close price per bar time, for the hover tooltip of the current series. */
+  const closesRef = useRef<Map<number, number>>(new Map());
 
   const candles = envelope?.candles ?? [];
   const last = candles[candles.length - 1];
@@ -75,18 +86,21 @@ export function CloseBarCard({ symbol, name, market = "NSE" }: CloseBarCardProps
     return () => observer.disconnect();
   }, [visible]);
 
+  // 1. Build the canvas once, when the card is about to be seen and there is
+  //    a series to draw. Later range switches reuse this canvas.
   useEffect(() => {
     const host = hostRef.current;
-    if (!host || !visible || status !== "ready" || !envelope || envelope.candles.length === 0) return;
+    if (!host || !visible || status !== "ready" || chartRef.current) return;
 
     const axis = chartTimeAxisOptions("1d");
-    const themed = chartThemeOptions(colors);
+    const initial = colorsRef.current;
+    const themed = chartThemeOptions(initial);
     const chart = createChart(host, {
       width: host.clientWidth,
       height: 132,
       ...themed,
       layout: { ...themed.layout, background: { type: ColorType.Solid, color: "transparent" }, attributionLogo: false },
-      grid: { horzLines: { color: colors.grid }, vertLines: { visible: false } },
+      grid: { horzLines: { color: initial.grid }, vertLines: { visible: false } },
       rightPriceScale: { borderVisible: false },
       timeScale: { ...axis.timeScale, borderVisible: false },
       localization: axis.localization,
@@ -97,27 +111,20 @@ export function CloseBarCard({ symbol, name, market = "NSE" }: CloseBarCardProps
     });
 
     const series = chart.addSeries(HistogramSeries, {
-      base: closeBarBase(envelope.candles),
       priceFormat: { type: "price", precision: 2, minMove: 0.01 },
       lastValueVisible: false,
       priceLineVisible: false,
     });
-    series.setData(
-      buildCloseBars(envelope.candles).map((bar) => ({
-        time: bar.time as UTCTimestamp,
-        value: bar.value,
-        color: bar.up ? colors.up : colors.down,
-      })),
-    );
+    chartRef.current = chart;
+    seriesRef.current = series;
 
-    const closes = new Map(envelope.candles.map((candle) => [candle.time, candle.close]));
     const tip = document.createElement("div");
     tip.className = "zf-chart-tooltip zf-closecard-tip";
     tip.style.display = "none";
     host.appendChild(tip);
 
     const onMove = (param: MouseEventParams) => {
-      const close = param.time !== undefined ? closes.get(param.time as number) : undefined;
+      const close = param.time !== undefined ? closesRef.current.get(param.time as number) : undefined;
       if (close === undefined || !param.point) {
         tip.style.display = "none";
         return;
@@ -128,7 +135,6 @@ export function CloseBarCard({ symbol, name, market = "NSE" }: CloseBarCardProps
       tip.style.top = `${Math.max(2, Math.min(param.point.y - 30, 132 - 28))}px`;
     };
     chart.subscribeCrosshairMove(onMove);
-    chart.timeScale().fitContent();
 
     const observer = new ResizeObserver(() => chart.applyOptions({ width: host.clientWidth }));
     observer.observe(host);
@@ -138,8 +144,35 @@ export function CloseBarCard({ symbol, name, market = "NSE" }: CloseBarCardProps
       chart.unsubscribeCrosshairMove(onMove);
       tip.remove();
       chart.remove();
+      chartRef.current = null;
+      seriesRef.current = null;
     };
-  }, [visible, status, envelope, colors]);
+  }, [visible, status]);
+
+  // 2. Paint the current series, and repaint it when the theme changes.
+  useEffect(() => {
+    const chart = chartRef.current;
+    const series = seriesRef.current;
+    const host = hostRef.current;
+    if (!chart || !series || !host) return;
+    if (status !== "ready" || !envelope || envelope.candles.length === 0) return;
+
+    const themed = chartThemeOptions(colors);
+    chart.applyOptions({
+      ...themed,
+      grid: { horzLines: { color: colors.grid }, vertLines: { visible: false } },
+    });
+    series.applyOptions({ base: closeBarBase(envelope.candles) });
+    series.setData(
+      buildCloseBars(envelope.candles).map((bar) => ({
+        time: bar.time as UTCTimestamp,
+        value: bar.value,
+        color: bar.up ? colors.up : colors.down,
+      })),
+    );
+    chart.timeScale().fitContent();
+    closesRef.current = new Map(envelope.candles.map((candle) => [candle.time, candle.close]));
+  }, [status, envelope, colors]);
 
   return (
     <article className="zf-closecard" aria-labelledby={`zc-${symbol}`}>
@@ -153,6 +186,7 @@ export function CloseBarCard({ symbol, name, market = "NSE" }: CloseBarCardProps
           {changePct !== null && (
             <span className={`zf-closecard-move ${changePct >= 0 ? "up" : "down"}`}>
               {signedPct(changePct, 2)}
+              <span className="zf-sr-only">{changePct >= 0 ? " gain" : " loss"}</span>
             </span>
           )}
         </div>
@@ -167,7 +201,13 @@ export function CloseBarCard({ symbol, name, market = "NSE" }: CloseBarCardProps
       </div>
 
       <div className="zf-closecard-canvas">
-        <div className="zf-closecard-plot" ref={hostRef} />
+        <div className="zf-closecard-plot" ref={hostRef} aria-hidden="true" />
+        {status === "ready" && candles.length > 0 && last && (
+          <p className="zf-sr-only">
+            {symbol} daily close histogram for {RANGE_LABEL[range]} across {candles.length} sessions. Latest close {inr(last.close)}
+            {changePct !== null ? `, ${signedPct(changePct, 2)} (${changePct >= 0 ? "gain" : "loss"})` : ""}.
+          </p>
+        )}
         {(!visible || status === "loading") && (
           <div className="zf-closecard-skel">
             <Skeleton height="100%" radius={12} />
@@ -192,3 +232,10 @@ export function CloseBarCard({ symbol, name, market = "NSE" }: CloseBarCardProps
     </article>
   );
 }
+
+/**
+ * Memoised: a card only repaints when its own symbol, series or theme
+ * changes, not when the dashboard around it re-renders for a dialog or a
+ * quote refresh.
+ */
+export const CloseBarCard = memo(CloseBarCardBase);

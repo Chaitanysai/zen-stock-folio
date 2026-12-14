@@ -1,3 +1,5 @@
+import type { IChartApi, ISeriesApi, UTCTimestamp } from "lightweight-charts";
+import MarketIndexStrip from "./MarketIndexStrip";
 import { PortfolioStock, calcInvestedValue, hasKnownCost } from "@/data/sampleData";
 import {
   BarChart, Bar, Cell,
@@ -14,7 +16,7 @@ import { RANGE_PRESETS } from "@/lib/market-data/freshness";
 import { chartTimeAxisOptions } from "@/lib/charts/timeAxis";
 import { isValidPrice, marketOf, positionKey, quoteFor } from "@/lib/portfolio/valuation";
 import type { Instrument, Market } from "@/lib/market-data/types";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { candleThemeOptions, chartThemeOptions, readChartColors, useChartColors } from "@/hooks/useChartTheme";
 
 const PALETTE = [
@@ -23,7 +25,7 @@ const PALETTE = [
 ];
 
 // ── Custom Tooltip ────────────────────────────────────────────────────────────
-const CustomTooltip = ({ active, payload, label }: any) => {
+const CustomTooltip = ({ active, payload, label }: { active?: boolean; payload?: { value?: number | string | null }[]; label?: string | number }) => {
   if (!active || !payload?.length) return null;
   return (
     <div className="zf-chart-tooltip">
@@ -51,8 +53,8 @@ interface CandlestickPanelProps {
 
 function CandlestickPanel({ ticker, market, range }: CandlestickPanelProps) {
   const containerRef = useRef<HTMLDivElement>(null);
-  const chartRef = useRef<any>(null);
-  const seriesRef = useRef<any>(null);
+  const chartRef = useRef<IChartApi | null>(null);
+  const seriesRef = useRef<ISeriesApi<"Candlestick"> | null>(null);
   // The chart is created by an async import, so the data effect would otherwise
   // run before the series exists and never be retried.
   const [ready, setReady] = useState(false);
@@ -71,7 +73,6 @@ function CandlestickPanel({ ticker, market, range }: CandlestickPanelProps) {
   useEffect(() => {
     if (!containerRef.current) return;
 
-    let chart: any;
     let observer: ResizeObserver | null = null;
     let isMounted = true;
 
@@ -85,7 +86,7 @@ function CandlestickPanel({ ticker, market, range }: CandlestickPanelProps) {
         const initial = readChartColors();
         const themed = chartThemeOptions(initial);
 
-        chart = createChart(containerRef.current!, {
+        const chart = createChart(containerRef.current!, {
           width: containerRef.current!.clientWidth,
           height: 280,
           ...themed,
@@ -120,10 +121,10 @@ function CandlestickPanel({ ticker, market, range }: CandlestickPanelProps) {
         } else {
           chart.remove();
         }
-      } catch (err: any) {
+      } catch (err: unknown) {
         console.error("Chart initialization error:", err);
         if (isMounted) {
-          setError(`Failed to initialize chart: ${err?.message || 'Unknown error'}`);
+          setError(`Failed to initialize chart: ${err instanceof Error ? err.message : 'Unknown error'}`);
           setLoading(false);
         }
       }
@@ -138,7 +139,6 @@ function CandlestickPanel({ ticker, market, range }: CandlestickPanelProps) {
         seriesRef.current = null;
       }
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   // Fetch OHLC data whenever ticker, market or range changes
@@ -153,7 +153,7 @@ function CandlestickPanel({ ticker, market, range }: CandlestickPanelProps) {
     fetchCandles({ market, ticker }, range)
       .then((envelope) => {
         const candles = (envelope.candles ?? []).map(({ time, open, high, low, close }) => ({
-          time,
+          time: time as UTCTimestamp,
           open,
           high,
           low,
@@ -243,6 +243,8 @@ const PortfolioCharts = ({ stocks }: PortfolioChartsProps) => {
   const [selectedKey, setSelectedKey] = useState(
     chartStocks[0] ? positionKey(chartStocks[0]) : ""
   );
+  const allocationId = useId();
+  const [showAll, setShowAll] = useState(false);
   const [candleRange, setCandleRange] = useState<CandleRange>("1d");
 
   const selectedStock =
@@ -270,6 +272,8 @@ const PortfolioCharts = ({ stocks }: PortfolioChartsProps) => {
     const value = calcInvestedValue(s) ?? (isValidPrice(cmp) ? cmp * s.quantity : 0);
     return { name: s.ticker, value };
   });
+  const allocationTotal = allocationData.reduce((sum, item) => sum + item.value, 0);
+  const remaining = allocationData.length - 7;
   const hasPnlChartData = plData.some(
     (entry) => entry.pl !== null && Number.isFinite(entry.pl) && entry.pl !== 0,
   );
@@ -291,82 +295,101 @@ const PortfolioCharts = ({ stocks }: PortfolioChartsProps) => {
   };
 
   return (
-    <div className="flex flex-col gap-4">
-
-      {/* ── Candlestick Chart — full width ── */}
-      <div className="glass-card p-4 sm:p-5">
-        <div className="flex flex-wrap items-start justify-between gap-3 mb-4">
-          <div>
-            <h3 className="text-sm font-semibold text-foreground">
-              Candlestick{selectedLabel ? ` — ${selectedLabel}` : ""}
-            </h3>
-            <p className="text-[11px] text-muted-foreground font-mono mt-0.5">
-              Real-time OHLC · Yahoo Finance
-            </p>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2">
-            {/* Ticker selector */}
-            <select
-              aria-label="Chart ticker"
-              value={selectedKeyValue}
-              onChange={(e) => setSelectedKey(e.target.value)}
-              className="h-9 rounded-lg border border-border bg-secondary px-3 text-xs font-medium font-mono text-foreground outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring max-[768px]:min-h-11"
-            >
-              {chartStocks.map((s) => (
-                <option key={positionKey(s)} value={positionKey(s)}>
-                  {s.ticker} ({marketOf(s)})
-                </option>
-              ))}
-            </select>
-
-            {/* Range pills */}
-            <div className="flex gap-1 rounded-lg bg-secondary/60 p-1" role="group" aria-label="Chart range">
-              {RANGES.map((r) => (
-                <button
-                  key={r}
-                  type="button"
-                  aria-pressed={candleRange === r}
-                  onClick={() => setCandleRange(r)}
-                  className={`min-h-7 rounded-md px-2.5 py-1 text-[11px] font-mono transition-colors max-[768px]:min-h-11 max-[768px]:min-w-11 ${
-                    candleRange === r
-                      ? "bg-primary text-primary-foreground font-semibold shadow-sm"
-                      : "text-muted-foreground hover:bg-background/70 hover:text-foreground"
-                  }`}
-                >
-                  {RANGE_LABELS[r]}
-                </button>
-              ))}
+    <div className="ledger-markets">
+      <section className="ledger-indices" aria-label="Market indices">
+        <h2>Market indices</h2>
+        <MarketIndexStrip />
+      </section>
+      <div className="ledger-chart-workspace">
+        <div className="glass-card p-4 sm:p-5">
+          <div className="flex flex-wrap items-start justify-between gap-3 mb-4">
+            <div>
+              <h2 className="text-sm font-semibold text-foreground">
+                Candlestick{selectedLabel ? ` — ${selectedLabel}` : ""}
+              </h2>
+              <p className="text-[11px] text-muted-foreground font-mono mt-0.5">
+                Open, high, low and close · Yahoo Finance
+              </p>
             </div>
 
-            {/* Market status badge — shared market-status service, not API state */}
-            <span
-              title={market.description}
-              className={`text-[11px] font-mono font-semibold px-2 py-0.5 rounded border ${
-                market.isOpen
-                  ? "bg-profit/10 text-profit border-profit/20"
-                  : "bg-muted text-muted-foreground border-border"
-              }`}
-            >
-              {market.label}
-            </span>
+            <div className="flex flex-wrap items-center gap-2">
+              {/* Ticker selector */}
+              <select
+                aria-label="Chart ticker" disabled={!selectedStock}
+                value={selectedKeyValue}
+                onChange={(e) => setSelectedKey(e.target.value)}
+                className="h-9 rounded-lg border border-border bg-secondary px-3 text-xs font-medium font-mono text-foreground outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring max-[768px]:min-h-11"
+              >
+                {!selectedStock && <option value="">No holdings</option>}
+                {chartStocks.map((s) => (
+                  <option key={positionKey(s)} value={positionKey(s)}>
+                    {s.ticker} ({marketOf(s)})
+                  </option>
+                ))}
+              </select>
+
+              {/* Range pills */}
+              <div className="flex gap-1 rounded-lg bg-secondary/60 p-1" role="group" aria-label="Chart range">
+                {RANGES.map((r) => (
+                  <button
+                    key={r}
+                    type="button"
+                    aria-pressed={candleRange === r}
+                    onClick={() => setCandleRange(r)}
+                    className={`min-h-7 rounded-md px-2.5 py-1 text-[11px] font-mono transition-colors max-[768px]:min-h-11 max-[768px]:min-w-11 ${
+                      candleRange === r
+                        ? "bg-primary text-primary-foreground font-semibold shadow-sm"
+                        : "text-muted-foreground hover:bg-background/70 hover:text-foreground"
+                    }`}
+                  >
+                    {RANGE_LABELS[r]}
+                  </button>
+                ))}
+              </div>
+
+              {/* Market status badge — shared market-status service, not API state */}
+              <span
+                title={market.description}
+                className={`text-[11px] font-mono font-semibold px-2 py-0.5 rounded border ${
+                  market.isOpen
+                    ? "bg-profit/10 text-profit border-profit/20"
+                    : "bg-muted text-muted-foreground border-border"
+                }`}
+              >
+                {market.label}
+              </span>
+            </div>
           </div>
+
+          {selectedStock ? (
+            <CandlestickPanel
+              key={`${selectedKeyValue}-${candleRange}`}
+              ticker={selectedStock.ticker}
+              market={marketOf(selectedStock)}
+              range={candleRange}
+            />
+          ) : (
+            <div className="zf-empty-state ledger-chart-empty">
+              <span className="zf-empty-icon"><BarChart3 aria-hidden="true" /></span>
+              <h3 className="zf-empty-title">No listing selected</h3>
+              Add stocks to your portfolio to view the candlestick chart.
+            </div>
+          )}
         </div>
 
-        {selectedStock ? (
-          <CandlestickPanel
-            key={`${selectedKeyValue}-${candleRange}`}
-            ticker={selectedStock.ticker}
-            market={marketOf(selectedStock)}
-            range={candleRange}
-          />
-        ) : (
-          <div className="flex h-[280px] items-center justify-center px-6 text-center text-sm text-muted-foreground">
-            Add stocks to your portfolio to view the candlestick chart.
-          </div>
-        )}
+        <aside className="ledger-listings" aria-label="Chart holdings">
+          <h2>{activeStocks.length ? "Active holdings" : "Portfolio listings"}</h2>
+          {chartStocks.length === 0 && <p>Holdings will appear here when you add a position.</p>}
+          {chartStocks.map(stock => (
+            <button type="button" key={positionKey(stock)}
+              aria-pressed={positionKey(stock) === selectedKeyValue}
+              onClick={() => setSelectedKey(positionKey(stock))}>
+              <strong>{stock.ticker}</strong><span>{marketOf(stock)}</span>
+              <small>{stock.stockName}</small>
+            </button>
+          ))}
+        </aside>
       </div>
-
       {/* ── Bottom row: P&L bar + Allocation donut ── */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
 
@@ -374,7 +397,7 @@ const PortfolioCharts = ({ stocks }: PortfolioChartsProps) => {
         <div className="glass-card p-4 sm:p-5">
           <div className="flex items-center justify-between mb-4">
             <div>
-              <h3 className="text-sm font-semibold text-foreground">P&L per Stock</h3>
+              <h2 className="text-sm font-semibold text-foreground">P&L per Stock</h2>
               <p className="text-[11px] text-muted-foreground font-mono mt-0.5">
                 Live unrealized
               </p>
@@ -386,38 +409,54 @@ const PortfolioCharts = ({ stocks }: PortfolioChartsProps) => {
             </div>
           </div>
           {hasPnlChartData ? (
-            <ResponsiveContainer width="100%" height={220}>
-              <BarChart data={plData} barSize={16}>
-                <CartesianGrid
-                  strokeDasharray="3 3"
-                  stroke="hsl(var(--border) / 0.55)"
-                  vertical={false}
-                />
-                <XAxis
-                  dataKey="name"
-                  tick={axisStyle}
-                  axisLine={false}
-                  tickLine={false}
-                />
-                <YAxis
-                  tick={axisStyle}
-                  axisLine={false}
-                  tickLine={false}
-                  tickFormatter={(v) => `₹${(v / 1000).toFixed(0)}k`}
-                  width={52}
-                />
-                <Tooltip content={<CustomTooltip />} />
-                <Bar dataKey="pl" radius={[4, 4, 0, 0]}>
-                  {plData.map((entry, i) => (
-                    <Cell
-                      key={i}
-                      fill={entry.pl === null ? "hsl(var(--muted-foreground) / 0.35)" : entry.pl >= 0 ? "hsl(var(--profit))" : "hsl(var(--loss))"}
-                      fillOpacity={0.85}
+            <>
+              <div aria-hidden="true">
+                <ResponsiveContainer width="100%" height={220}>
+                  <BarChart data={plData} barSize={16}>
+                    <CartesianGrid
+                      strokeDasharray="3 3"
+                      stroke="hsl(var(--border) / 0.55)"
+                      vertical={false}
                     />
+                    <XAxis
+                      dataKey="name"
+                      tick={axisStyle}
+                      axisLine={false}
+                      tickLine={false}
+                    />
+                    <YAxis
+                      tick={axisStyle}
+                      axisLine={false}
+                      tickLine={false}
+                      tickFormatter={(v) => `₹${(v / 1000).toFixed(0)}k`}
+                      width={52}
+                    />
+                    <Tooltip isAnimationActive={false} content={<CustomTooltip />} />
+                    <Bar isAnimationActive={false} dataKey="pl" radius={[4, 4, 0, 0]}>
+                      {plData.map((entry, i) => (
+                        <Cell
+                          key={i}
+                          fill={entry.pl === null ? "hsl(var(--muted-foreground) / 0.35)" : entry.pl >= 0 ? "hsl(var(--profit))" : "hsl(var(--loss))"}
+                          fillOpacity={0.85}
+                        />
+                      ))}
+                    </Bar>
+                  </BarChart>
+                </ResponsiveContainer>
+              </div>
+              <table className="sr-only">
+                <caption>Unrealized profit and loss per stock</caption>
+                <thead><tr><th scope="col">Symbol</th><th scope="col">Unrealized P&amp;L</th></tr></thead>
+                <tbody>
+                  {plData.map((entry, i) => (
+                    <tr key={`${entry.name}-${i}`}>
+                      <th scope="row">{entry.name}</th>
+                      <td>{entry.pl === null ? "Unavailable" : `${entry.pl >= 0 ? "+" : "−"}₹${Math.abs(Math.round(entry.pl)).toLocaleString("en-IN")} (${entry.pl >= 0 ? "gain" : "loss"})`}</td>
+                    </tr>
                   ))}
-                </Bar>
-              </BarChart>
-            </ResponsiveContainer>
+                </tbody>
+              </table>
+            </>
           ) : (
             <div className="zf-empty-state zf-chart-empty">
               <span className="zf-empty-icon" aria-hidden="true"><BarChart3 /></span>
@@ -433,7 +472,7 @@ const PortfolioCharts = ({ stocks }: PortfolioChartsProps) => {
         <div className="glass-card p-4 sm:p-5">
           <div className="flex items-center justify-between mb-4">
             <div>
-              <h3 className="text-sm font-semibold text-foreground">Allocation</h3>
+              <h2 className="text-sm font-semibold text-foreground">Allocation</h2>
               <p className="text-[11px] text-muted-foreground font-mono mt-0.5">
                 By invested value
               </p>
@@ -441,49 +480,53 @@ const PortfolioCharts = ({ stocks }: PortfolioChartsProps) => {
           </div>
 
           {hasAllocationChartData ? (
-            <div className="flex flex-col items-center gap-5 min-[420px]:flex-row">
-              <ResponsiveContainer width={130} height={130}>
-                <PieChart>
-                  <Pie
-                    data={allocationData}
-                    dataKey="value"
-                    nameKey="name"
-                    outerRadius={58}
-                    innerRadius={32}
-                    strokeWidth={2}
-                    stroke="hsl(var(--card))"
-                  >
-                    {allocationData.map((_, i) => (
-                      <Cell key={i} fill={PALETTE[i % PALETTE.length]} />
-                    ))}
-                  </Pie>
-                  <Tooltip content={<CustomTooltip />} />
-                </PieChart>
-              </ResponsiveContainer>
-
-              <div className="flex flex-col gap-2 flex-1 min-w-0">
-                {allocationData.slice(0, 7).map((item, i) => {
-                  const total = allocationData.reduce((s, d) => s + d.value, 0);
-                  const pct =
-                    total > 0 ? ((item.value / total) * 100).toFixed(1) : "0";
-                  return (
-                    <div
-                      key={item.name}
-                      className="flex items-center gap-2 min-w-0"
+            <div className="zf-allocation">
+              <div aria-hidden="true">
+                <ResponsiveContainer width={130} height={130}>
+                  <PieChart>
+                    <Pie
+                      isAnimationActive={false}
+                      data={allocationData}
+                      dataKey="value"
+                      nameKey="name"
+                      outerRadius={58}
+                      innerRadius={32}
+                      strokeWidth={2}
+                      stroke="hsl(var(--card))"
                     >
-                      <div
-                        className="w-2 h-2 rounded-sm flex-shrink-0"
-                        style={{ background: PALETTE[i % PALETTE.length] }}
-                      />
-                      <span className="text-[11px] text-muted-foreground font-mono truncate flex-1">
-                        {item.name}
-                      </span>
-                      <span className="text-[11px] font-mono font-semibold text-foreground flex-shrink-0">
-                        {pct}%
-                      </span>
-                    </div>
-                  );
-                })}
+                      {allocationData.map((_, i) => (
+                        <Cell key={i} fill={PALETTE[i % PALETTE.length]} />
+                      ))}
+                    </Pie>
+                    <Tooltip isAnimationActive={false} content={<CustomTooltip />} />
+                  </PieChart>
+                </ResponsiveContainer>
+              </div>
+
+              <div className="min-w-0">
+                {remaining > 0 && (
+                  <button
+                    type="button"
+                    data-allocation-toggle=""
+                    aria-expanded={showAll}
+                    aria-controls={allocationId}
+                    onClick={() => setShowAll(current => !current)}
+                  >
+                    {showAll ? "Show first 7" : "Show " + remaining + " more"}
+                  </button>
+                )}
+                <ol id={allocationId} tabIndex={showAll && remaining > 0 ? 0 : undefined} aria-label="Allocation by invested value">
+                  {allocationData.slice(0, showAll ? undefined : 7).map((item, i) => (
+                    <li key={positionKey(stocks[i]) + "-" + i}>
+                      <span aria-hidden="true" style={{ background: PALETTE[i % PALETTE.length] }} />
+                      <div>
+                        <strong>{item.name}</strong> <small>{marketOf(stocks[i])}</small>
+                        {(showAll || remaining <= 0) && <small className="block">{stocks[i].stockName}</small>}
+                      </div>
+                      <b>{allocationTotal > 0 ? ((item.value / allocationTotal) * 100).toFixed(1) : "0"}%</b>
+                    </li>
+                  ))}
+                </ol>
               </div>
             </div>
           ) : (

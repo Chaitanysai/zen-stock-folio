@@ -187,3 +187,21 @@ describe("PortfolioCharts controls", () => {
     expect(screen.getByTestId("allocation-chart")).toBeInTheDocument();
   });
 });
+
+it("keeps allocation order and full denominator across the seven-row boundary", async () => {
+  const data = Array.from({ length: 12 }, (_, i) => row({ ticker: "ZEN" + i }));
+  const { rerender } = render(<PortfolioCharts stocks={data.slice(0, 7)} />);
+  await waitForChart();
+  expect(screen.queryByRole("button", { name: /Show .*more/ })).toBeNull();
+  rerender(<PortfolioCharts stocks={data} />);
+  const button = screen.getByRole("button", { name: /Show 5 more/ });
+  const list = screen.getByRole("list", { name: "Allocation by invested value" });
+  expect(list.children).toHaveLength(7);
+  fireEvent.click(button);
+  expect(button).toHaveAttribute("aria-expanded", "true");
+  expect(Array.from(list.querySelectorAll("strong"), el => el.textContent)).toEqual(data.map(x => x.ticker));
+  expect(list.querySelectorAll("b")).toHaveLength(12);
+  expect(Array.from(list.querySelectorAll("b")).every(el => el.textContent === "8.3%")).toBe(true);
+  fireEvent.click(button);
+  expect(list.children).toHaveLength(7);
+});

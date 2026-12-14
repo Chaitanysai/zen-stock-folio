@@ -1,0 +1,198 @@
+/* Authenticated workspaces only. Keep the approved Overview unchanged. */
+.zf:is([data-screen="holdings"], [data-screen="trades"], [data-screen="watchlist"],
+       [data-screen="journal"], [data-screen="charts"], [data-screen="ai"]) {
+  .zf-page-head { padding-block: 6px; }
+  .zf-h1 { font-size: clamp(23px, 2vw, 30px); letter-spacing: -.035em; }
+  .zf-sub { margin-top: 6px; font-size: var(--type-body); }
+  .zf-tab-panel { min-width: 0; min-height: 0; border-radius: var(--radius-card); }
+  .zf-tab-panel > * { min-width: 0; }
+  .zf-tab-panel h2, .zf-tab-panel h3 { letter-spacing: -.025em; }
+  .zf-tab-panel .glass-card > .border-b { background: hsl(var(--surface-2)); }
+  .zf-tab-panel th { background: hsl(var(--surface-2)); text-transform: none; letter-spacing: .015em; }
+  .zf-tab-panel td { font-variant-numeric: tabular-nums; }
+  .zf-tab-panel td.text-right { white-space: nowrap; }
+  .zf-empty-icon, .fno-empty-icon {
+    display: grid; place-items: center; width: 42px; height: 42px;
+    background: hsl(var(--accent)); color: hsl(var(--ledger-gold-ink));
+    border-radius: var(--radius-card); border: 0;
+  }
+  .zf-empty-title, .fno-empty-title { font-size: 17px; letter-spacing: -.02em; }
+  .zf-empty-body { max-width: 42ch; font-size: var(--type-body); }
+  .zf-empty-state { gap: 10px; }
+  .zf-tab-panel :is(input, select, textarea, button):focus-visible {
+    outline: 2px solid hsl(var(--ring)); outline-offset: 2px;
+  }
+}
+.zf:is([data-screen="watchlist"],[data-screen="journal"],[data-screen="trades"]) .zf-empty-state,
+.zf[data-screen="trades"] .fno-empty {
+  padding: clamp(40px, 8vh, 96px) var(--space-4);
+  background: hsl(var(--card));
+}
+.zf:is([data-screen="holdings"],[data-screen="charts"],[data-screen="ai"]) .zf-tab-panel {
+  background: transparent; border: 0; border-radius: 0;
+}
+.zf[data-screen="holdings"] .zf-portfolio { padding: 0; }
+.zf[data-screen="holdings"] .zf-section-header { flex-wrap: wrap; }
+.zf[data-screen="holdings"] .zf-section-header > * { max-width: 100%; }
+.zf[data-screen="holdings"] .zf-pstats {
+  background: hsl(var(--border)); gap: 1px; overflow: hidden;
+  border: 1px solid hsl(var(--border)); border-radius: var(--radius-card);
+}
+.zf[data-screen="holdings"] .zf-pstat {
+  background: hsl(var(--card)); border: 0; border-radius: 0; box-shadow: none;
+  min-height: 118px; padding: var(--panel-pad); gap: 8px;
+}
+.zf[data-screen="holdings"] .zf-pstat:nth-child(-n+2) { background: hsl(var(--surface-2)); }
+.zf[data-screen="holdings"] .zf-pstat-val {
+  font-size: clamp(18px, 12cqi, 28px); white-space: normal; overflow-wrap: anywhere;
+}
+.zf[data-screen="holdings"] .zf-pstat .zf-stat-foot { margin-top: 0; }
+.zf[data-screen="holdings"] .zf-portfolio > .zf-card,
+.zf[data-screen="holdings"] .zf-tab-stack > .glass-card {
+  background: hsl(var(--card)); border-radius: var(--radius-card);
+}
+.zf[data-screen="holdings"] .zf-tab-stack > * { flex-shrink: 0; }
+.zf[data-screen="holdings"] .zf-pchart .zf-pnl-panel { background: transparent; padding-inline: 0; }
+.zf[data-screen="trades"] .zf-subtabs { padding: 6px; gap: 6px; }
+.zf[data-screen="trades"] .zf-subtab { min-height: 40px; padding-inline: 14px; }
+.zf[data-screen="trades"] .zf-subtab[aria-selected="true"] {
+  background: hsl(var(--card)); box-shadow: inset 0 -2px hsl(var(--ledger-gold));
+}
+.zf[data-screen="trades"] .fno-toolbar { background: hsl(var(--surface-2)); padding: var(--space-4); }
+.zf[data-screen="trades"] .fno-table-wrap { overflow-x: auto; }
+.ledger-filter { display: flex; align-items: center; gap: 12px; padding: 12px var(--space-4); color: hsl(var(--muted-foreground)); font-size: 12px; }
+.ledger-filter label { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.ledger-filter input { width: min(320px, 56vw); padding: 9px 12px; border: 1px solid hsl(var(--input)); border-radius: var(--radius); }
+.ledger-filter [role="status"] { margin-left: auto; }
+.zf[data-screen="journal"] .ledger-filter { padding: 0 0 16px; }
+@media (max-width: 480px) {
+  .zf[data-screen="journal"] .ledger-filter { flex-direction: column; align-items: stretch; gap: 4px; }
+  .zf[data-screen="journal"] .ledger-filter input { width: 100%; min-width: 0; }
+}
+.ledger-note { box-shadow: var(--shadow-card); overflow-wrap: anywhere; }
+.ledger-note:focus-within { border-color: hsl(var(--ring)); }
+.ledger-date { margin-top: 6px; font: 500 11px var(--ff-mono); color: hsl(var(--muted-foreground)); }
+
+/* Give the price plot and the listing selector a common baseline. */
+.ledger-markets, .ledger-insights { display: grid; gap: var(--grid-gap); grid-template-columns: minmax(0,1fr); align-content: start; }
+.ledger-chart-workspace { display: grid; grid-template-columns: minmax(0,1fr) minmax(215px,24%); gap: var(--grid-gap); }
+.ledger-markets .glass-card, .ledger-indices, .ledger-listings, .ledger-insights section {
+  min-width: 0; background: hsl(var(--card)); border: 1px solid hsl(var(--border));
+  border-radius: var(--radius-card); box-shadow: none;
+}
+.ledger-indices, .ledger-listings { padding: var(--panel-pad); }
+.ledger-indices h2, .ledger-listings h3 { font-size: var(--type-card); font-weight: 600; margin-bottom: 10px; }
+.ledger-indices .zf-pulse-list { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,225px),1fr)); gap: 12px; }
+.ledger-indices .zf-pulse-row { padding: 0; border: 0; }
+.ledger-listings { overflow: auto; max-height: 440px; }
+.ledger-listings p, .ledger-chart-empty { color: hsl(var(--muted-foreground)); font-size: var(--type-body); }
+.ledger-listings button {
+  display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 4px; text-align: left;
+  width: 100%; padding: 12px; border-radius: var(--radius); font-size: var(--type-body);
+}
+.ledger-listings small { grid-column: 1/-1; overflow-wrap: anywhere; }
+.ledger-listings button:hover { background: hsl(var(--surface-2)); }
+.ledger-listings button[aria-pressed="true"] { background: hsl(var(--accent)); color: hsl(var(--accent-foreground)); }
+.ledger-chart-empty { min-height: 208px; justify-content: center; background: hsl(var(--surface-2)); border-radius: var(--radius); }
+.ledger-chart-empty h3 { color: hsl(var(--foreground)); }
+.ledger-insights { grid-template-columns: minmax(300px,34%) minmax(0,1fr); align-items: start; }
+.ledger-insights section { backdrop-filter: none; }
+.ledger-chat { height: clamp(520px,72dvh,800px); }
+.ledger-response, .ledger-insights pre, .ledger-insights [role="alert"] { overflow-wrap: anywhere; }
+.ledger-response p { line-height: 1.75; }
+.ledger-insights textarea { min-width: 0; }
+.ledger-chat > div:last-child { background: hsl(var(--surface-2)); }
+.ledger-search-dialog { max-height: calc(100dvh - 32px); overflow-y: auto; }
+.ledger-symbol-field {
+  display: flex; align-items: center; gap: 10px; padding: 0 12px; min-height: 48px;
+  background: hsl(var(--surface-2)); border: 1px solid hsl(var(--input)); border-radius: var(--radius);
+}
+.ledger-symbol-field:focus-within { box-shadow: var(--focus-ring); }
+.ledger-symbol-field input { width: 100%; min-width: 0; background: transparent; outline: none; font-size: 16px; }
+.ledger-search-hint { margin-top: 16px; color: hsl(var(--muted-foreground)); font-size: 13px; }
+.ledger-results { margin-top: 12px; max-height: min(340px,45dvh); overflow-y: auto; overflow-wrap: anywhere; }
+.ledger-results button { display: block; width: 100%; text-align: left; padding: 12px; border-radius: var(--radius); }
+.ledger-results button:hover { background: hsl(var(--surface-2)); }
+.ledger-results button[aria-selected="true"] { background: hsl(var(--accent)); box-shadow: inset 3px 0 hsl(var(--ring)); }
+@media (max-width: 1050px) {
+  .ledger-insights, .ledger-chart-workspace { grid-template-columns: minmax(0,1fr); }
+  .ledger-listings { max-height: 240px; }
+  .ledger-chat { height: clamp(400px,62dvh,590px); }
+}
+@media (max-width: 768px) {
+  .zf[data-screen="holdings"] .zf-section-header { flex-direction: column; }
+  .zf[data-screen="holdings"] .zf-section-header > .shrink-0 { width: 100%; }
+  .zf[data-screen="holdings"] .zf-section-header > .shrink-0 > div {
+    display: grid; grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+  .zf[data-screen="holdings"] .zf-section-header button { width: 100%; min-height: 44px; }
+  .zf[data-screen="holdings"] .zf-pstat { padding: 12px; }
+  .zf[data-screen="holdings"] .zf-pstat .zf-stat-top { gap: 4px; }
+  .zf[data-screen="holdings"] .zf-chip-ico { width: 22px; height: 22px; flex-shrink: 0; }
+  .zf[data-screen="trades"] .zf-subtab { min-height: 44px; padding-inline: 8px; }
+  .ledger-filter input { min-height: 44px; }
+  .ledger-chat { grid-row: 1; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ledger-results button, .ledger-listings button, .ledger-filter input {
+    transition: background-color var(--dur), border-color var(--dur), box-shadow var(--dur);
+  }
+  .ledger-results, .ledger-chat [role="alert"] { animation: zf-fade var(--dur) var(--ease-out); }
+}
+
+/* Populated portfolios. Keep the chart fixed as its list grows. */
+.zf-allocation {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr));
+  align-items: start;
+  gap: 16px;
+}
+.zf-allocation > :first-child { justify-self: center; }
+.zf-allocation li {
+  display: grid;
+  grid-template-columns: 8px minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: baseline;
+  padding: 7px 0;
+  border-bottom: 1px solid hsl(var(--border));
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.zf-allocation li > span { width: 8px; height: 8px; border-radius: 2px; }
+.zf-allocation small, .zf-results small {
+  font: 400 12px/1.45 var(--ff-body);
+  color: hsl(var(--muted-foreground));
+}
+.zf-allocation b, .zf-results td { font: 600 13px var(--ff-mono); font-variant-numeric: tabular-nums; }
+.zf-allocation button, .zf-results summary {
+  min-height: 44px;
+  width: 100%;
+  cursor: pointer;
+  padding: 12px;
+  border-radius: var(--radius);
+  font-size: 13px;
+  font-weight: 600;
+  background: hsl(var(--surface-2));
+  color: hsl(var(--foreground));
+  text-align: left;
+}
+.zf-allocation button::after { content: "+"; float: right; }
+.zf-allocation button[aria-expanded=true]::after { content: "−"; }
+.zf-allocation button:focus-visible, .zf-results summary:focus-visible { outline: 2px solid hsl(var(--ring)); }
+.zf-results table { width: 100%; font-size: 12px; }
+.zf-results small { display: block; }
+.zf-results th, .zf-results td { padding: 9px 0; text-align: left; border-bottom: 1px solid hsl(var(--border)); overflow-wrap: anywhere; }
+.zf-results td, .zf-results th:last-child { text-align: right; padding-left: 8px; white-space: nowrap; }
+.zf-position-mobile-card .zf-position-mobile-name { white-space: normal; overflow-wrap: anywhere; }
+
+.zf-results > div, .zf-allocation ol[tabindex] {
+  max-height: min(42dvh, 21rem);
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  padding-inline: 4px;
+}
+.zf-results > div:focus-visible, .zf-allocation ol:focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: -2px;
+}
+.zf-results thead { position: sticky; top: 0; background: hsl(var(--card)); }

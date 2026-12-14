@@ -6,7 +6,7 @@
  *       (entry - ltp) × lots × lotSize  (PE)
  */
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import "@/styles/fno.css";
 import { useMarketStatus } from "@/hooks/useMarketStatus";
 import { apiFetch } from "@/lib/api";
@@ -121,7 +121,7 @@ function FnOModal({ initial, onSave, onClose }: ModalProps) {
 
   return (
     <Dialog open onOpenChange={open => { if (!open) onClose(); }}>
-      <DialogContent className="fno-modal">
+      <DialogContent className="ledger-feature ledger-derivative fno-modal">
         <DialogHeader className="fno-modal-head">
           <DialogTitle className="fno-modal-title">{isEdit ? "Edit F&O Trade" : "Add F&O Trade"}</DialogTitle>
           <DialogDescription className="fno-modal-description">
@@ -272,6 +272,7 @@ export default function FnOTable({ trades, onUpdate }: Props) {
   const [filter, setFilter] = useState<"ALL" | FnOInstrumentType | "Open" | "Closed">("ALL");
   const [showModal, setShowModal] = useState(false);
   const [editTrade, setEditTrade] = useState<FnOTrade | null>(null);
+  const deleteOrigin = useRef<HTMLButtonElement | null>(null);
   const [deleteTarget, setDeleteTarget] = useState<FnOTrade | null>(null);
   const [expandedTrade, setExpandedTrade] = useState<string | null>(null);
   const [refreshing, setRefreshing] = useState(false);
@@ -487,7 +488,7 @@ export default function FnOTable({ trades, onUpdate }: Props) {
                           <button type="button" className="fno-act-btn fno-edit-btn" aria-label={`Edit ${t.symbol} trade`} title={`Edit ${t.symbol} trade`} onClick={() => setEditTrade(t)}>
                             <Edit2 size={12} />
                           </button>
-                          <button type="button" className="fno-act-btn" aria-label={`Delete ${t.symbol} trade`} title={`Delete ${t.symbol} trade`} onClick={() => setDeleteTarget(t)}>
+                          <button type="button" className="fno-act-btn" aria-label={`Delete ${t.symbol} trade`} title={`Delete ${t.symbol} trade`} onClick={event => { deleteOrigin.current = event.currentTarget; setDeleteTarget(t); }}>
                             <Trash2 size={12} />
                           </button>
                         </div>
@@ -539,7 +540,7 @@ export default function FnOTable({ trades, onUpdate }: Props) {
                         {t.notes && <p className="fno-mobile-note">{t.notes}</p>}
                         <div className="fno-mobile-actions">
                           <button type="button" className="fno-act-btn fno-edit-btn" aria-label={`Edit ${t.symbol} trade`} onClick={() => setEditTrade(t)}><Edit2 size={14} /> Edit</button>
-                          <button type="button" className="fno-act-btn" aria-label={`Delete ${t.symbol} trade`} onClick={() => setDeleteTarget(t)}><Trash2 size={14} /> Delete</button>
+                          <button type="button" className="fno-act-btn" aria-label={`Delete ${t.symbol} trade`} onClick={event => { deleteOrigin.current = event.currentTarget; setDeleteTarget(t); }}><Trash2 size={14} /> Delete</button>
                         </div>
                       </div>
                     )}
@@ -555,7 +556,12 @@ export default function FnOTable({ trades, onUpdate }: Props) {
       {editTrade && <FnOModal initial={editTrade} onSave={saveTrade} onClose={() => setEditTrade(null)} />}
 
       <AlertDialog open={!!deleteTarget} onOpenChange={openState => { if (!openState) setDeleteTarget(null); }}>
-        <AlertDialogContent className="fno-alert">
+        <AlertDialogContent className="ledger-confirm fno-alert" onCloseAutoFocus={event => {
+          if (deleteOrigin.current?.isConnected) {
+            event.preventDefault();
+            deleteOrigin.current.focus();
+          }
+        }}>
           <AlertDialogHeader>
             <AlertDialogTitle className="fno-alert-title">Delete F&amp;O trade?</AlertDialogTitle>
             <AlertDialogDescription className="fno-alert-description">

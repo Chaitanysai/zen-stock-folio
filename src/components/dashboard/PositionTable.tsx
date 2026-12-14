@@ -326,7 +326,7 @@ export default function PositionTable({
               <Table className="zf-position-table [font-variant-numeric:tabular-nums]">
                 <TableHeader>
                   <TableRow className="border-border hover:bg-transparent">
-                    <TableHead className="w-8" />
+                    <TableHead className="w-8"><span className="sr-only">Lot details</span></TableHead>
                     <TableHead className="zf-position-key zf-sticky-col">Position</TableHead>
                     <TableHead className="zf-col-source">Source</TableHead>
                     <SortHead label="Status" sortKey="status" sort={sort} onSort={toggleSort} />
@@ -439,7 +439,7 @@ export default function PositionTable({
       />
 
       <AlertDialog open={deleting !== null} onOpenChange={(open) => { if (!open) setDeleting(null); }}>
-        <AlertDialogContent>
+        <AlertDialogContent className="ledger-confirm">
           <AlertDialogHeader>
             <AlertDialogTitle>Delete transaction</AlertDialogTitle>
             <AlertDialogDescription>
@@ -467,7 +467,7 @@ export default function PositionTable({
           if (!open) setResetPhrase("");
         }}
       >
-        <AlertDialogContent>
+        <AlertDialogContent className="ledger-confirm">
           <AlertDialogHeader>
             <AlertDialogTitle className="flex items-center gap-2">
               <TriangleAlert className="h-5 w-5 text-loss" aria-hidden="true" />
@@ -479,7 +479,7 @@ export default function PositionTable({
           </AlertDialogHeader>
 
           <div role="note" className="rounded-lg border border-loss/40 bg-loss/10 p-3">
-            <p className="font-mono text-[11px] font-semibold r text-loss">
+            <p className="font-mono text-[11px] font-semibold text-loss">
               This cannot be undone
             </p>
             <ul className="mt-2 list-disc space-y-1 pl-4 text-[13px] text-foreground">
@@ -558,7 +558,7 @@ function PositionMobileCard({
       <div className="zf-position-mobile-head">
         <div className="min-w-0">
           <div className="flex min-w-0 items-center gap-2">
-            <strong id={`${detailId}-title`} className="truncate">{position.ticker}</strong>
+            <strong id={`${detailId}-title`} className="break-all">{position.ticker}</strong>
             <span className="zf-position-market">{position.market} · {position.currency}</span>
           </div>
           <p className="zf-position-mobile-name" title={position.name}>{position.name}</p>

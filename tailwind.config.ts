@@ -1,4 +1,5 @@
 import type { Config } from "tailwindcss";
+import tailwindcssAnimate from "tailwindcss-animate";
 
 export default {
   darkMode: ["class"],
@@ -19,6 +20,7 @@ export default {
       fontFamily: {
         sans: ["Geist", "system-ui", "sans-serif"],
         mono: ["Geist Mono", "monospace"],
+        serif: ["Instrument Serif", "Georgia", "serif"],
       },
       colors: {
         border: "hsl(var(--border))",
@@ -60,6 +62,11 @@ export default {
           ink: "hsl(var(--brand-ink))",
           foreground: "hsl(var(--brand-foreground))",
         },
+        gold: {
+          DEFAULT: "hsl(var(--ledger-gold))",
+          strong: "hsl(var(--ledger-gold-strong))",
+          ink: "hsl(var(--ledger-gold-ink))",
+        },
         profit: "hsl(var(--profit))",
         loss: "hsl(var(--loss))",
         warning: "hsl(var(--warning))",
@@ -75,12 +82,18 @@ export default {
         },
       },
       borderRadius: {
+        xs: "var(--radius-xs)",
         sm: "calc(var(--radius) - 2px)",
         md: "var(--radius)",
         lg: "var(--radius-card)",
         xl: "var(--radius-card)",
-        "2xl": "calc(var(--radius-card) + 2px)",
-        "3xl": "calc(var(--radius-card) + 4px)",
+        "2xl": "var(--radius-panel)",
+        "3xl": "calc(var(--radius-panel) + 4px)",
+      },
+      transitionDuration: { ledger: "var(--dur)" },
+      transitionTimingFunction: {
+        ledger: "var(--ease-out)",
+        drawer: "var(--ease-drawer)",
       },
       keyframes: {
         "accordion-down": {
@@ -108,10 +121,13 @@ export default {
       },
       // Panel open/close durations (tailwindcss-animate reads this scale).
       animationDuration: {
+        "125": "125ms",
+        "ledger": "var(--dur)",
+        "160": "160ms",
         "180": "180ms",
         "220": "220ms",
       },
     },
   },
-  plugins: [require("tailwindcss-animate")],
+  plugins: [tailwindcssAnimate],
 } satisfies Config;

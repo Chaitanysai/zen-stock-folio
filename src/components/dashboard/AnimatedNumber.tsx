@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "react";
 import { signedInr } from "@/lib/dashboard/format";
 
 interface OdometerProps {
@@ -8,5 +9,19 @@ interface OdometerProps {
 
 /** Stable financial text: values update without rolling digit animation. */
 export function OdometerInr({ value, format = signedInr }: OdometerProps) {
-  return <span className="zf-count tabular-nums">{format(value)}</span>;
+  const node = useRef<HTMLSpanElement>(null);
+  const text = format(value);
+  const previous = useRef(text);
+
+  useEffect(() => {
+    if (previous.current === text) return;
+    previous.current = text;
+    const el = node.current;
+    if (!el) return;
+    el.dataset.updated = "true";
+    const timer = window.setTimeout(() => delete el.dataset.updated, 320);
+    return () => window.clearTimeout(timer);
+  }, [text]);
+
+  return <span ref={node} className="zf-count tabular-nums">{text}</span>;
 }

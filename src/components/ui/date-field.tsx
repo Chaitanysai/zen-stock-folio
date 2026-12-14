@@ -92,50 +92,42 @@ const DateField = React.forwardRef<HTMLButtonElement, DateFieldProps>(
 
     const defaultMonth = selected ?? toDate ?? new Date();
 
+    const showClear = Boolean(clearable && selected && !disabled);
+
     return (
       <Popover open={open} onOpenChange={setOpen}>
-        <PopoverTrigger asChild>
-          <Button
-            ref={ref}
-            id={id}
-            type="button"
-            variant="outline"
-            disabled={disabled}
-            data-empty={!selected}
-            className={cn(
-              "h-10 w-full justify-start gap-2 bg-secondary border-border px-3 text-sm font-normal data-[empty=true]:text-muted-foreground",
-              className,
-            )}
-            {...aria}
-          >
-            <CalendarIcon aria-hidden="true" className="h-4 w-4 shrink-0 opacity-70" />
-            <span className="truncate">{selected ? defaultFormat(selected) : placeholder}</span>
-            {clearable && selected && !disabled && (
-              <span
-                role="button"
-                tabIndex={-1}
-                aria-label="Clear date"
-                className="ml-auto rounded-sm p-0.5 opacity-60 transition-opacity hover:opacity-100"
-                onClick={(event) => {
-                  // Clear without opening the calendar or submitting the form.
-                  event.preventDefault();
-                  event.stopPropagation();
-                  onChange("");
-                }}
-                onKeyDown={(event) => {
-                  if (event.key === "Enter" || event.key === " ") {
-                    event.preventDefault();
-                    event.stopPropagation();
-                    onChange("");
-                  }
-                }}
-              >
-                <X aria-hidden="true" className="h-3.5 w-3.5" />
-              </span>
-            )}
-          </Button>
-        </PopoverTrigger>
-        <PopoverContent align="start" className="w-auto p-0">
+        <div className="relative flex items-center">
+          <PopoverTrigger asChild>
+            <Button
+              ref={ref}
+              id={id}
+              type="button"
+              variant="outline"
+              disabled={disabled}
+              data-empty={!selected}
+              className={cn(
+                "h-10 w-full justify-start gap-2 bg-secondary border-input px-3 text-sm font-normal data-[empty=true]:text-muted-foreground",
+                showClear && "pr-9 max-[768px]:pr-11",
+                className,
+              )}
+              {...aria}
+            >
+              <CalendarIcon aria-hidden="true" className="h-4 w-4 shrink-0 opacity-70" />
+              <span className="truncate">{selected ? defaultFormat(selected) : placeholder}</span>
+            </Button>
+          </PopoverTrigger>
+          {showClear && (
+            <button
+              type="button"
+              aria-label="Clear date"
+              className="absolute right-1.5 top-1/2 inline-flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring max-[768px]:right-0.5 max-[768px]:min-h-11 max-[768px]:min-w-11 [@media(pointer:coarse)]:min-h-11 [@media(pointer:coarse)]:min-w-11"
+              onClick={() => onChange("")}
+            >
+              <X aria-hidden="true" className="h-3.5 w-3.5" />
+            </button>
+          )}
+        </div>
+        <PopoverContent align="start" className="ledger-calendar w-auto p-0">
           <Calendar
             mode="single"
             selected={selected}

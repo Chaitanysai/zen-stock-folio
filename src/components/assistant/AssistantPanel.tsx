@@ -1,3 +1,4 @@
+import { useRef } from "react";
 import { Trash2 } from "lucide-react";
 import { Sheet, SheetContent, SheetDescription, SheetTitle } from "@/components/ui/sheet";
 import { AssistantComposer } from "./AssistantComposer";
@@ -21,6 +22,7 @@ interface Props {
  */
 export function AssistantPanel({ open, onOpenChange, assistant, suggestions }: Props) {
   const { messages, status, error, hydration, send, retry, clear, canSend } = assistant;
+  const origin = useRef<HTMLElement | null>(null);
   const badge = hydration.degraded ? "Fallback" : "Read-only";
 
   return (
@@ -30,6 +32,18 @@ export function AssistantPanel({ open, onOpenChange, assistant, suggestions }: P
         side="right"
         className="flex w-full flex-col gap-0 p-0 sm:w-[440px] sm:max-w-[440px]"
         aria-label="AssistZF"
+        onOpenAutoFocus={() => {
+          origin.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+        }}
+        onCloseAutoFocus={event => {
+          const previous = origin.current;
+          const target = previous?.isConnected && previous !== document.body
+            ? previous : document.querySelector<HTMLElement>(".zf-assistant-trigger");
+          if (target) {
+            event.preventDefault();
+            target.focus({ preventScroll: true });
+          }
+        }}
       >
         <header className="flex items-center gap-2.5 border-b border-border/70 px-4 py-3 pr-12">
           <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground">
@@ -38,10 +52,10 @@ export function AssistantPanel({ open, onOpenChange, assistant, suggestions }: P
             </svg>
           </div>
           <div className="min-w-0 flex-1">
-            <SheetTitle className="truncate text-sm font-semibold leading-tight text-foreground">
+            <SheetTitle className="text-base font-semibold leading-tight text-foreground">
               AssistZF
             </SheetTitle>
-            <SheetDescription className="truncate text-[11px] leading-tight text-muted-foreground">
+            <SheetDescription className="text-xs leading-snug text-muted-foreground">
               {hydration.degraded
                 ? "AI unavailable — answering from live data"
                 : "Asks your portfolio, not the internet"}
@@ -56,7 +70,7 @@ export function AssistantPanel({ open, onOpenChange, assistant, suggestions }: P
             disabled={messages.length === 0}
             aria-label="Clear conversation"
             title="Clear conversation"
-            className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-40"
+            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-40"
           >
             <Trash2 size={14} aria-hidden="true" />
           </button>

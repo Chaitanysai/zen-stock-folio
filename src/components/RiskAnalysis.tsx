@@ -1,8 +1,8 @@
-import { useMemo, useState } from "react";
+import { useId, useMemo, useState } from "react";
 import { TradeStrategy, PortfolioStock, calcInvestedValue } from "@/data/sampleData";
 import { Shield, AlertTriangle, Pencil } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 
@@ -13,6 +13,7 @@ interface RiskAnalysisProps {
 }
 
 const RiskAnalysis = ({ stocks, trades, onEditTrade }: RiskAnalysisProps) => {
+  const uid = useId();
   const [editOpen, setEditOpen] = useState(false);
   const [editingTrade, setEditingTrade] = useState<TradeStrategy | null>(null);
   const [editForm, setEditForm] = useState<Record<string, string>>({});
@@ -84,7 +85,7 @@ const RiskAnalysis = ({ stocks, trades, onEditTrade }: RiskAnalysisProps) => {
     <>
       <div className="bg-card rounded-lg border border-border overflow-hidden">
         <div className="p-4 border-b border-border flex items-center gap-2">
-          <Shield className="h-4 w-4 text-primary" />
+          <Shield className="h-4 w-4 text-primary" aria-hidden="true" />
           <h2 className="text-lg font-semibold">Risk Analysis</h2>
           <span className="text-xs text-muted-foreground ml-2">All values in ₹ INR</span>
         </div>
@@ -93,8 +94,8 @@ const RiskAnalysis = ({ stocks, trades, onEditTrade }: RiskAnalysisProps) => {
             <div key={r.trade.ticker} className="bg-secondary/50 rounded-lg p-3 border border-border">
               <div className="flex items-center justify-between mb-2">
                 <div className="font-mono font-semibold text-primary text-sm">{r.trade.ticker}</div>
-                <Button variant="ghost" size="sm" className="h-7 px-2 text-[11px]" onClick={() => openEdit(r.trade)}>
-                  <Pencil className="h-3 w-3 mr-1" />
+                <Button variant="ghost" size="sm" className="h-7 px-2 text-[11px]" aria-label={`Edit ${r.trade.ticker} strategy`} onClick={() => openEdit(r.trade)}>
+                  <Pencil className="h-3 w-3 mr-1" aria-hidden="true" />
                   Edit
                 </Button>
               </div>
@@ -111,21 +112,22 @@ const RiskAnalysis = ({ stocks, trades, onEditTrade }: RiskAnalysisProps) => {
                 </div>
                 <div className="flex justify-between">
                   <span className="text-muted-foreground">Risk to SL</span>
-                  <span className="font-mono text-loss">₹{r.risk.toFixed(1)}</span>
+                  <span className="font-mono text-loss">−₹{Math.abs(r.risk).toFixed(1)}<span className="sr-only"> potential loss</span></span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-muted-foreground">Reward to T3</span>
-                  <span className="font-mono text-profit">₹{r.reward.toFixed(1)}</span>
+                  <span className="font-mono text-profit">+₹{r.reward.toFixed(1)}<span className="sr-only"> potential gain</span></span>
                 </div>
                 <div className="flex justify-between items-center pt-1 border-t border-border">
                   <span className="text-muted-foreground">R:R Ratio</span>
                   <span className={`font-mono font-semibold ${r.rrRatio >= 2 ? "text-profit" : r.rrRatio >= 1 ? "text-warning" : "text-loss"}`}>
                     1:{r.rrRatio.toFixed(1)}
+                    <span className="sr-only">{r.rrRatio >= 2 ? " (favorable)" : r.rrRatio >= 1 ? " (moderate)" : " (unfavorable)"}</span>
                   </span>
                 </div>
                 {r.rrRatio < 1.5 && (
                   <div className="flex items-center gap-1 text-warning mt-1">
-                    <AlertTriangle className="h-3 w-3" />
+                    <AlertTriangle className="h-3 w-3" aria-hidden="true" />
                     <span className="text-[11px]">Low R:R — review setup</span>
                   </div>
                 )}
@@ -139,40 +141,41 @@ const RiskAnalysis = ({ stocks, trades, onEditTrade }: RiskAnalysisProps) => {
         <DialogContent className="sm:max-w-lg bg-card border-border">
           <DialogHeader>
             <DialogTitle className="text-foreground">Edit Trade from Risk Analysis</DialogTitle>
+            <DialogDescription>Adjust entry, target and stop-loss levels in ₹ INR.</DialogDescription>
           </DialogHeader>
           <form onSubmit={saveEdit} className="space-y-3">
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <Label className="text-xs text-muted-foreground">Ticker</Label>
-                <Input value={editForm.ticker ?? ""} onChange={e => updateField("ticker", e.target.value)} className="bg-secondary border-border text-sm font-mono" />
+                <Label htmlFor={`${uid}-ticker`} className="text-xs text-muted-foreground">Ticker</Label>
+                <Input id={`${uid}-ticker`} value={editForm.ticker ?? ""} onChange={e => updateField("ticker", e.target.value)} className="bg-secondary border-border text-sm font-mono" />
               </div>
               <div>
-                <Label className="text-xs text-muted-foreground">Entry Price (₹)</Label>
-                <Input type="number" step="0.01" value={editForm.entryPrice ?? ""} onChange={e => updateField("entryPrice", e.target.value)} className="bg-secondary border-border text-sm font-mono" />
+                <Label htmlFor={`${uid}-entry`} className="text-xs text-muted-foreground">Entry Price (₹)</Label>
+                <Input id={`${uid}-entry`} type="number" step="0.01" value={editForm.entryPrice ?? ""} onChange={e => updateField("entryPrice", e.target.value)} className="bg-secondary border-border text-sm font-mono" />
               </div>
             </div>
             <div className="grid grid-cols-3 gap-3">
               <div>
-                <Label className="text-xs text-muted-foreground">Target 1 (₹)</Label>
-                <Input type="number" step="0.01" value={editForm.target1 ?? ""} onChange={e => updateField("target1", e.target.value)} className="bg-secondary border-border text-sm font-mono" />
+                <Label htmlFor={`${uid}-t1`} className="text-xs text-muted-foreground">Target 1 (₹)</Label>
+                <Input id={`${uid}-t1`} type="number" step="0.01" value={editForm.target1 ?? ""} onChange={e => updateField("target1", e.target.value)} className="bg-secondary border-border text-sm font-mono" />
               </div>
               <div>
-                <Label className="text-xs text-muted-foreground">Target 2 (₹)</Label>
-                <Input type="number" step="0.01" value={editForm.target2 ?? ""} onChange={e => updateField("target2", e.target.value)} className="bg-secondary border-border text-sm font-mono" />
+                <Label htmlFor={`${uid}-t2`} className="text-xs text-muted-foreground">Target 2 (₹)</Label>
+                <Input id={`${uid}-t2`} type="number" step="0.01" value={editForm.target2 ?? ""} onChange={e => updateField("target2", e.target.value)} className="bg-secondary border-border text-sm font-mono" />
               </div>
               <div>
-                <Label className="text-xs text-muted-foreground">Target 3 (₹)</Label>
-                <Input type="number" step="0.01" value={editForm.target3 ?? ""} onChange={e => updateField("target3", e.target.value)} className="bg-secondary border-border text-sm font-mono" />
+                <Label htmlFor={`${uid}-t3`} className="text-xs text-muted-foreground">Target 3 (₹)</Label>
+                <Input id={`${uid}-t3`} type="number" step="0.01" value={editForm.target3 ?? ""} onChange={e => updateField("target3", e.target.value)} className="bg-secondary border-border text-sm font-mono" />
               </div>
             </div>
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <Label className="text-xs text-muted-foreground">Stop Loss (₹)</Label>
-                <Input type="number" step="0.01" value={editForm.stopLoss ?? ""} onChange={e => updateField("stopLoss", e.target.value)} className="bg-secondary border-border text-sm font-mono" />
+                <Label htmlFor={`${uid}-sl`} className="text-xs text-muted-foreground">Stop Loss (₹)</Label>
+                <Input id={`${uid}-sl`} type="number" step="0.01" value={editForm.stopLoss ?? ""} onChange={e => updateField("stopLoss", e.target.value)} className="bg-secondary border-border text-sm font-mono" />
               </div>
               <div>
-                <Label className="text-xs text-muted-foreground">Trailing SL (₹)</Label>
-                <Input type="number" step="0.01" value={editForm.trailingStopLoss ?? ""} onChange={e => updateField("trailingStopLoss", e.target.value)} className="bg-secondary border-border text-sm font-mono" />
+                <Label htmlFor={`${uid}-tsl`} className="text-xs text-muted-foreground">Trailing SL (₹)</Label>
+                <Input id={`${uid}-tsl`} type="number" step="0.01" value={editForm.trailingStopLoss ?? ""} onChange={e => updateField("trailingStopLoss", e.target.value)} className="bg-secondary border-border text-sm font-mono" />
               </div>
             </div>
             <Button type="submit" className="w-full mt-2">Save Changes</Button>

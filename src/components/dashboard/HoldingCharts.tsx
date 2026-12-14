@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { memo, useState } from "react";
 import type { Market } from "@/lib/market-data/types";
 import { CloseBarCard } from "./CloseBarCard";
 
@@ -8,7 +8,7 @@ export interface HoldingChartsProps {
   holdings: { symbol: string; name: string; market?: Market }[];
 }
 
-export function HoldingCharts({ holdings }: HoldingChartsProps) {
+function HoldingChartsGrid({ holdings }: HoldingChartsProps) {
   const [expanded, setExpanded] = useState(false);
   if (holdings.length === 0) return null;
 
@@ -44,3 +44,9 @@ export function HoldingCharts({ holdings }: HoldingChartsProps) {
     </section>
   );
 }
+
+/**
+ * Memoised so a parent state change that does not touch the holding list (a
+ * dialog opening, the assistant toggling) leaves the chart canvases alone.
+ */
+export const HoldingCharts = memo(HoldingChartsGrid);

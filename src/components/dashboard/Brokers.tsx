@@ -476,7 +476,7 @@ export default function Brokers({ stocks, onImportStocks, onConnectionsChanged }
       )}
 
       <Dialog open={disconnectTarget !== null} onOpenChange={(open) => { if (!open) setDisconnectTarget(null); }}>
-        <DialogContent className="sm:max-w-md">
+        <DialogContent className="ledger-feature ledger-disconnect sm:max-w-md">
           <DialogHeader>
             <DialogTitle>Disconnect {disconnectTarget?.displayName}?</DialogTitle>
             <DialogDescription>

@@ -57,9 +57,12 @@ function TypingDots() {
 }
 
 export function AssistantThread({ messages, sending, onSuggestion, onRetry, suggestions }: Props) {
+  const following = useRef(true);
   const endRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    if (!messages.length || messages[messages.length - 1]?.role === "user") following.current = true;
+    if (!following.current) return;
     const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
     endRef.current?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "end" });
   }, [messages, sending]);
@@ -69,7 +72,7 @@ export function AssistantThread({ messages, sending, onSuggestion, onRetry, sugg
 
   if (messages.length === 0) {
     return (
-      <div className="flex flex-1 flex-col justify-center gap-4 px-4 py-6">
+      <div className="ledger-starters flex flex-1 flex-col gap-4 px-4 py-6">
         <div className="flex flex-col gap-2">
           <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary/10 text-primary">
             <Sparkles size={17} aria-hidden="true" />
@@ -80,7 +83,7 @@ export function AssistantThread({ messages, sending, onSuggestion, onRetry, sugg
             numbers the dashboard shows.
           </p>
         </div>
-        <div className="flex flex-wrap gap-1.5">
+        <div className="ledger-questions">
           {(suggestions ?? ASSISTANT_SUGGESTIONS).map((suggestion) => (
             <button
               key={suggestion}
@@ -99,6 +102,9 @@ export function AssistantThread({ messages, sending, onSuggestion, onRetry, sugg
   return (
     <div
       className="flex flex-1 flex-col gap-3 overflow-y-auto px-4 py-4"
+      onScroll={({ currentTarget: log }) => {
+        following.current = log.scrollHeight - log.scrollTop - log.clientHeight < 48;
+      }}
       role="log"
       aria-live="polite"
       aria-relevant="additions text"
@@ -106,13 +112,13 @@ export function AssistantThread({ messages, sending, onSuggestion, onRetry, sugg
     >
       {messages.map((message) =>
         message.role === "user" ? (
-          <div key={message.id} className="flex justify-end">
+          <div key={message.id} data-latest={message === lastMessage || undefined} className="flex justify-end">
             <p className="m-0 max-w-[85%] whitespace-pre-wrap break-words rounded-2xl rounded-br-md bg-primary px-3 py-2 text-sm leading-relaxed text-primary-foreground">
               {message.content}
             </p>
           </div>
         ) : (
-          <div key={message.id} className="flex gap-2">
+          <div key={message.id} data-latest={message === lastMessage || undefined} className="flex gap-2">
             <div className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-muted text-muted-foreground">
               <Bot size={13} aria-hidden="true" />
             </div>
@@ -144,7 +150,7 @@ export function AssistantThread({ messages, sending, onSuggestion, onRetry, sugg
             <Bot size={13} aria-hidden="true" />
           </div>
           <TypingDots />
-          <span className="sr-only">Assistant is looking that up</span>
+          <span className="text-sm">Assistant is looking that up</span>
         </div>
       ) : null}
 

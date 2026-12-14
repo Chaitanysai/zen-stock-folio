@@ -189,7 +189,7 @@ const PortfolioTable = ({ stocks, onAdd, onImport, onEdit, onDelete, usdInr = nu
                     aria-label="Select all positions"
                   />
                 </TableHead>
-                <TableHead className="w-8" />
+                <TableHead className="w-8"><span className="sr-only">Expand</span></TableHead>
                 <TableHead className="zf-sticky-col">Ticker</TableHead>
                 <TableHead>Name</TableHead>
                 <TableHead className="zf-col-entry-date">Entry Date</TableHead>

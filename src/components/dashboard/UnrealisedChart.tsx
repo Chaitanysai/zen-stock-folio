@@ -9,7 +9,7 @@ interface TipProps {
 }
 
 /** Matches the CSS entrance so the grow is finished before the gate closes. */
-const ENTRY_MS = 620;
+const ENTRY_MS = 240;
 
 function motionQuery(): MediaQueryList | null {
   if (typeof window === "undefined" || typeof window.matchMedia !== "function") return null;
@@ -96,7 +96,7 @@ export default function UnrealisedChart({ holdings }: { holdings: UnrealisedHold
             tick={{ fontSize: 11, width: undefined }}
           />
           <ReferenceLine x={0} stroke="hsl(var(--border-strong))" />
-          <Tooltip content={<HoldingTip />} cursor={{ fill: "hsl(var(--foreground) / .05)" }} />
+          <Tooltip isAnimationActive={false} content={<HoldingTip />} cursor={{ fill: "hsl(var(--foreground) / .05)" }} />
           <Bar
             dataKey="value"
             radius={[6, 6, 6, 6]}

@@ -36,6 +36,7 @@ export function BrokerFormDialog({ provider, method, connection, onClose, onDone
   const [apiSecret, setApiSecret] = useState("");
   const [displayName, setDisplayName] = useState(connection?.displayName ?? "");
   const [submitting, setSubmitting] = useState(false);
+  const [touched, setTouched] = useState<{ key?: boolean; secret?: boolean }>({});
   const [error, setError] = useState<string | null>(null);
   const submittingRef = useRef(false);
 
@@ -44,6 +45,8 @@ export function BrokerFormDialog({ provider, method, connection, onClose, onDone
 
   const secretError = !editing && secretProblem(apiSecret) ? `Secret ${secretProblem(apiSecret)}.` : null;
   const keyError = !editing && secretProblem(apiKey) ? `API key ${secretProblem(apiKey)}.` : null;
+  const shownKeyError = touched.key ? keyError : null;
+  const shownSecretError = touched.secret ? secretError : null;
   const canSubmit = !submitting && !keyError && !secretError && (!editing || (apiKey !== "" && apiSecret !== ""));
 
   const close = () => {
@@ -99,9 +102,9 @@ export function BrokerFormDialog({ provider, method, connection, onClose, onDone
 
   return (
     <Dialog open onOpenChange={(open) => { if (!open && !submitting) close(); }}>
-      <DialogContent className="zf-dialog zf-dialog-compact">
+      <DialogContent className="ledger-feature ledger-connect zf-dialog zf-dialog-compact">
         <DialogHeader className="zf-dialog-header">
-          <DialogTitle id={titleId}>{title}</DialogTitle>
+          <DialogTitle>{title}</DialogTitle>
           <DialogDescription>
             {editing
               ? "A replacement secret is required; stored secrets are never shown again."
@@ -135,11 +138,14 @@ export function BrokerFormDialog({ provider, method, connection, onClose, onDone
               autoComplete="off"
               spellCheck={false}
               required
-              aria-describedby={`${titleId}-key-error`}
+              aria-required="true"
+              aria-invalid={shownKeyError ? true : undefined}
+              aria-describedby={shownKeyError ? `${titleId}-key-error` : undefined}
+              onBlur={() => setTouched((prev) => ({ ...prev, key: true }))}
               onChange={(event) => setApiKey(event.target.value)}
             />
             <span className="zf-broker-field-error" id={`${titleId}-key-error`} aria-live="polite">
-              {editing ? "" : keyError ?? ""}
+              {shownKeyError ?? ""}
             </span>
 
             <label className="zf-label" htmlFor={`${titleId}-secret`}>
@@ -153,11 +159,14 @@ export function BrokerFormDialog({ provider, method, connection, onClose, onDone
               autoComplete="new-password"
               spellCheck={false}
               required
-              aria-describedby={`${titleId}-secret-error`}
+              aria-required="true"
+              aria-invalid={shownSecretError ? true : undefined}
+              aria-describedby={shownSecretError ? `${titleId}-secret-error` : undefined}
+              onBlur={() => setTouched((prev) => ({ ...prev, secret: true }))}
               onChange={(event) => setApiSecret(event.target.value)}
             />
             <span className="zf-broker-field-error" id={`${titleId}-secret-error`} aria-live="polite">
-              {editing ? "" : secretError ?? ""}
+              {shownSecretError ?? ""}
             </span>
 
             <p className="zf-broker-hint">

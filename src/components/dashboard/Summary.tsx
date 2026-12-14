@@ -339,15 +339,25 @@ export function UnrealisedCard({
             <Suspense fallback={<div className="zf-pnl-chart" />}>
               <UnrealisedChart holdings={holdings} />
             </Suspense>
-            <table className="zf-sr-only">
-              <caption>Unrealised profit and loss by holding</caption>
-              <thead><tr><th scope="col">Holding</th><th scope="col">Unrealised P&amp;L</th></tr></thead>
-              <tbody>
-                {holdings.map((x) => (
-                  <tr key={x.key}><th scope="row">{x.axisLabel}</th><td>{signedInr(x.value)}</td></tr>
-                ))}
-              </tbody>
-            </table>
+            <details className="zf-results">
+              <summary>Holding results ({holdings.length})</summary>
+              <div tabIndex={0} role="region" aria-label="Holding results">
+                <table>
+                  <caption className="zf-sr-only">Unrealised profit and loss by holding</caption>
+                  <thead><tr><th scope="col">Holding</th><th scope="col">Unrealised P&amp;L</th></tr></thead>
+                  <tbody>
+                    {holdings.map((x) => (
+                      <tr key={x.key}>
+                        <th scope="row">{x.axisLabel}<small>{x.label}</small></th>
+                        <td className={x.value < 0 ? "text-loss" : x.value > 0 ? "text-profit" : undefined}>
+                          {signedInr(x.value)}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </details>
           </>
         )}
       </div>

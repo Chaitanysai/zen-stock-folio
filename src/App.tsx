@@ -12,7 +12,7 @@ import ProtectedRoute from "@/components/ProtectedRoute";
 import { DashboardSkeleton } from "@/components/dashboard/DashboardSkeleton";
 import { RouteEnter } from "@/components/RouteEnter";
 import { installHistoryRouteTransition, setLastRoutePath } from "@/lib/navigation/routeTransition";
-import { DASHBOARD_BASE } from "@/lib/navigation/routes";
+import { DASHBOARD_BASE, sectionPath, type DashboardSectionId } from "@/lib/navigation/routes";
 import Landing from "./pages/Landing";
 import Login from "./pages/Login";
 import NotFound from "./pages/NotFound";
@@ -34,6 +34,16 @@ const RouteLocationTracker = () => {
 };
 
 const queryClient = new QueryClient();
+
+const screenLinks = {
+  portfolio: "holdings", trades: "trades", watchlist: "watchlist",
+  journal: "journal", markets: "charts", ai: "ai",
+} satisfies Record<string, DashboardSectionId>;
+
+function ScreenRedirect({ section }: { section: DashboardSectionId }) {
+  const { search, hash } = useLocation();
+  return <Navigate replace to={{ pathname: sectionPath(section), search, hash }} />;
+}
 
 /**
  * `/`: the public landing page for signed-out visitors; a redirect into the
@@ -75,6 +85,9 @@ const App = () => (
               <Routes>
                 <Route path="/login" element={<RouteEnter><Login /></RouteEnter>} />
                 <Route path="/signup" element={<RouteEnter><Login /></RouteEnter>} />
+                {Object.entries(screenLinks).map(([path, section]) => (
+                  <Route key={path} path={`/${path}`} element={<ScreenRedirect section={section} />} />
+                ))}
                 <Route path="/" element={<HomeRedirect />} />
 
                 {/* Authenticated sections. `/dashboard` and `/dashboard/:section`

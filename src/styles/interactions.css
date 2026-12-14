@@ -1,0 +1,72 @@
+/* Stable geometry first. Feedback never owns application state. */
+.zf-home .zf-sector .zf-sector-name { white-space: normal; overflow-wrap: anywhere; }
+.zf :is(.zf-rbtn, .zf-position-details-toggle, .zf-results summary, .ledger-filter, .zf-allocation button):focus-visible,
+.ledger-access-card button:focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 2px;
+}
+.zf-tab-panel tbody tr:focus-within td { background: hsl(var(--surface-2)) !important; }
+:is(.ledger-note, .zf-position-mobile-card, .ledger-compose, .ledger-filter):focus-within {
+  border-color: hsl(var(--ring));
+}
+.zf-allocation li:focus-within, .zf-results tbody tr:focus-within { background: hsl(var(--surface-2)); }
+
+@keyframes ledger-confirm {
+  from { background-color: hsl(var(--primary) / .14); }
+  to { background-color: transparent; }
+}
+@keyframes ledger-resolve {
+  from { opacity: .82; translate: 0 3px; }
+  to { opacity: 1; translate: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :is(.zf, .zf-sheet, .ledger-access, #zf-assistant-panel) :is(button, summary, [role=tab], input, textarea),
+  :is(.ledger-note, .ledger-filter, .ledger-compose, .zf-position-mobile-card, .zf-history-mobile-card, .zf-allocation li, .zf-results tbody tr, .zf-tab-panel td) {
+    transition-property: background-color, border-color, box-shadow, color, opacity, scale;
+    transition-duration: var(--dur-fast);
+    transition-timing-function: var(--ease-out);
+  }
+  :is(.zf-rbtn, .zf-sheet-item, .ledger-period button, .ledger-mode button, .zf-position-details-toggle,
+    .zf-allocation button, .zf-results summary, .ledger-questions button, .ledger-compose button):active:not(:disabled) {
+    scale: .985;
+  }
+  .zf-rbtn[aria-current=page] svg, .zf-sheet-item[aria-current=page] svg {
+    animation: ledger-resolve var(--dur-feedback) var(--ease-out);
+  }
+  .zf-count[data-updated] { animation: ledger-confirm var(--dur-slow) ease-out; }
+  .zf-position-mobile-lots, .zf-tab-panel td[id^=zf-detail-] > div,
+  .zf-results[open] > div, .zf-allocation ol[tabindex], .ledger-access-card [role=alert],
+  .ledger-access-card [role=status], .ledger-utility [role=alert], .ledger-starters,
+  #zf-assistant-panel [role=log] > :is([data-latest], [role=status]) {
+    animation: ledger-resolve var(--dur-feedback) var(--ease-out) backwards;
+  }
+  .ledger-mode > span { transition-duration: var(--dur-feedback); transition-timing-function: var(--ease-out); }
+  .ledger-period button[aria-pressed=true], .zf [role=tab][aria-selected=true] {
+    transition-duration: var(--dur-fast);
+  }
+  :is(.zf-pop, .ledger-feature, .zf-sheet, #zf-assistant-panel, .glass-scrim, [role=menu], [role=tooltip])[data-state=open] {
+    animation-duration: var(--dur-feedback);
+    animation-timing-function: var(--ease-out);
+  }
+  :is(.zf-pop, .ledger-feature, .zf-sheet, #zf-assistant-panel, .glass-scrim, [role=menu], [role=tooltip])[data-state=closed] {
+    animation-duration: var(--dur-fast);
+    animation-timing-function: ease-in;
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  :is(.zf-allocation li, .zf-results tbody tr, .zf-history-mobile-card, .zf-position-mobile-card, .ledger-note):hover {
+    background-color: hsl(var(--surface-2));
+  }
+  :is(.zf-position-details-toggle, .zf-results summary, .zf-allocation button):hover {
+    background-color: hsl(var(--primary) / .08);
+  }
+}
+@media (max-width: 768px) {
+  :is(.zf-pop, .ledger-feature, #zf-assistant-panel, .zf-sheet) button[aria-label="Close"],
+  .zf [aria-pressed], .zf [role=tab] { min-height: 44px; min-width: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .zf .zf-count, .zf .zf-tab-panel, .zf .zf-in, .ledger-mode > span,
+  #zf-assistant-panel [role=log] > * { transition: none; animation: none; }
+}

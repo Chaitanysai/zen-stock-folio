@@ -50,3 +50,13 @@ describe("TradeStrategyTable edit dialog", () => {
     expect(screen.getByRole("heading", { name: "No trade setups yet" })).toBeInTheDocument();
   });
 });
+
+it("limits bulk selection to visible tickers and clears it on a filter change", () => {
+  render(<TradeStrategyTable trades={[trade, { ...trade, ticker: "INFY" }]} onEdit={vi.fn()} onDelete={vi.fn()} />);
+  const search = screen.getByRole("searchbox");
+  fireEvent.change(search, {target: { value: "inf" }});
+  fireEvent.click(screen.getByLabelText("Select all"));
+  expect(screen.getByText("Delete 1 selected")).toBeInTheDocument();
+  fireEvent.change(search, {target: { value: "" }});
+  expect(screen.queryByText("Delete 1 selected")).toBeNull();
+});

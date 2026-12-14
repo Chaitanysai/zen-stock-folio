@@ -11,7 +11,7 @@
  * shows the server's own warning instead of a flat placeholder line.
  */
 
-import { useEffect, useRef, useState } from "react";
+import { memo, useEffect, useRef, useState } from "react";
 import {
   CandlestickSeries,
   ColorType,
@@ -73,7 +73,7 @@ function describeFailure(error: unknown): { message: string; retryable: boolean 
   return { message: "Chart data could not be loaded.", retryable: true };
 }
 
-export function MarketCandlestick({ symbol, market = "NSE", range, height = 260, showProvenance = true }: MarketCandlestickProps) {
+function MarketCandlestickBase({ symbol, market = "NSE", range, height = 260, showProvenance = true }: MarketCandlestickProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const chartRef = useRef<IChartApi | null>(null);
   const seriesRef = useRef<ISeriesApi<"Candlestick"> | null>(null);
@@ -156,10 +156,13 @@ export function MarketCandlestick({ symbol, market = "NSE", range, height = 260,
     return () => controller.abort();
   }, [symbol, market, range, attempt]);
 
+  const latestBar = state.kind === "ready" ? state.envelope.candles[state.envelope.candles.length - 1] : undefined;
+
   return (
     <div style={{ position: "relative", minHeight: height }}>
       {state.kind !== "ready" && (
         <div
+          role={state.kind === "error" ? "alert" : "status"}
           style={{
             position: "absolute",
             inset: 0,
@@ -182,12 +185,14 @@ export function MarketCandlestick({ symbol, market = "NSE", range, height = 260,
               </span>
               {state.kind === "error" && state.retryable && (
                 <button
+                  type="button"
                   onClick={() => setAttempt((n) => n + 1)}
                   style={{
                     fontSize: 11,
                     fontFamily: "var(--ff-mono)",
                     cursor: "pointer",
-                    padding: "3px 8px",
+                    minHeight: 24,
+                    padding: "4px 10px",
                     borderRadius: 4,
                     background: "transparent",
                     color: "hsl(var(--brand-ink))",
@@ -204,6 +209,7 @@ export function MarketCandlestick({ symbol, market = "NSE", range, height = 260,
 
       <div
         ref={containerRef}
+        aria-hidden="true"
         style={{
           width: "100%",
           height,
@@ -211,6 +217,12 @@ export function MarketCandlestick({ symbol, market = "NSE", range, height = 260,
           transition: "opacity .2s",
         }}
       />
+      {state.kind === "ready" && latestBar && (
+        <p className="sr-only">
+          {symbol} ({market}) {range} candlestick chart with {state.envelope.candles.length} bars at {state.envelope.resolution}.
+          Latest close {latestBar.close.toFixed(2)}, high {latestBar.high.toFixed(2)}, low {latestBar.low.toFixed(2)}.
+        </p>
+      )}
 
       {showProvenance && state.kind === "ready" && (
         <div
@@ -237,4 +249,5 @@ export function MarketCandlestick({ symbol, market = "NSE", range, height = 260,
   );
 }
 
+export const MarketCandlestick = memo(MarketCandlestickBase);
 export default MarketCandlestick;

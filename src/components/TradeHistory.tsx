@@ -32,16 +32,16 @@ const TradeHistory = ({ stocks }: TradeHistoryProps) => {
   });
 
   return (
-    <div className="glass-card overflow-hidden">
+    <div className="ledger-report ledger-history">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border p-4 sm:px-5">
         <div className="flex items-center gap-2">
-          <History className="h-4 w-4 text-primary" />
+          <History className="h-4 w-4 text-primary" aria-hidden="true" />
           <div>
             <h2 className="text-lg font-semibold">Trade History</h2>
             <p className="text-xs text-muted-foreground mt-1">{filtered.length} completed trades</p>
           </div>
         </div>
-        <div className="flex gap-1">
+        <div className="ledger-period" role="group" aria-label="History period">
           {(["7d", "30d", "all"] as FilterPeriod[]).map(p => (
             <Button
               key={p}
@@ -68,7 +68,7 @@ const TradeHistory = ({ stocks }: TradeHistoryProps) => {
         </div>
       ) : (
       <>
-      <div className="overflow-x-auto zf-history-desktop-table">
+      <div className="overflow-x-auto zf-history-desktop-table" role="region" aria-label="Completed trades" tabIndex={0}>
         <Table className="min-w-[860px] [font-variant-numeric:tabular-nums]">
           <TableHeader>
             <TableRow className="hover:bg-transparent border-border">
@@ -94,7 +94,7 @@ const TradeHistory = ({ stocks }: TradeHistoryProps) => {
                 return (
                   <TableRow key={`${stock.ticker}-${index}`} className="border-border hover:bg-accent/50">
                     <TableCell className="zf-sticky-col font-mono font-semibold text-primary text-sm">{stock.ticker}</TableCell>
-                    <TableCell className="text-sm truncate max-w-[140px]">{stock.stockName}</TableCell>
+                    <TableCell className="text-sm ledger-company">{stock.stockName}</TableCell>
                     <TableCell className="text-right font-mono text-sm">
                       {hasKnownCost(stock) ? `₹${stock.entryPrice.toFixed(1)}` : <span className="text-muted-foreground" title="The statement only reported a market value">—</span>}
                     </TableCell>
@@ -106,6 +106,7 @@ const TradeHistory = ({ stocks }: TradeHistoryProps) => {
                       ) : (
                         <span className={`font-mono text-sm font-medium ${pl >= 0 ? "text-profit" : "text-loss"}`}>
                           {pl >= 0 ? "+" : "−"}₹{Math.abs(pl).toLocaleString("en-IN", { maximumFractionDigits: 0 })}
+                          <span className="sr-only">{pl >= 0 ? " gain" : " loss"}</span>
                         </span>
                       )}
                     </TableCell>
@@ -115,6 +116,7 @@ const TradeHistory = ({ stocks }: TradeHistoryProps) => {
                       ) : (
                         <span className={`font-mono text-sm ${plPct >= 0 ? "text-profit" : "text-loss"}`}>
                           {plPct >= 0 ? "+" : "−"}{Math.abs(plPct).toFixed(2)}%
+                          <span className="sr-only">{plPct >= 0 ? " gain" : " loss"}</span>
                         </span>
                       )}
                     </TableCell>
@@ -153,8 +155,8 @@ const TradeHistory = ({ stocks }: TradeHistoryProps) => {
                 <div><dt>Exit</dt><dd>{stock.exitPrice === undefined ? "—" : "₹" + stock.exitPrice.toFixed(2)}</dd></div>
                 <div><dt>Quantity</dt><dd>{stock.quantity}</dd></div>
                 <div><dt>Holding</dt><dd>{days === null ? "—" : days + " days"}</dd></div>
-                <div><dt>P&amp;L</dt><dd data-tone={pl === null ? "flat" : pl >= 0 ? "up" : "down"}>{pl === null ? "Unavailable" : (pl >= 0 ? "+" : "−") + "₹" + Math.abs(pl).toLocaleString("en-IN", { maximumFractionDigits: 0 })}</dd></div>
-                <div><dt>P&amp;L %</dt><dd data-tone={plPct === null ? "flat" : plPct >= 0 ? "up" : "down"}>{plPct === null ? "—" : (plPct >= 0 ? "+" : "−") + Math.abs(plPct).toFixed(2) + "%"}</dd></div>
+                <div><dt>P&amp;L</dt><dd data-tone={pl === null ? "flat" : pl >= 0 ? "up" : "down"}>{pl === null ? "Unavailable" : (pl >= 0 ? "+" : "−") + "₹" + Math.abs(pl).toLocaleString("en-IN", { maximumFractionDigits: 0 })}{pl !== null && <span className="sr-only">{pl >= 0 ? " gain" : " loss"}</span>}</dd></div>
+                <div><dt>P&amp;L %</dt><dd data-tone={plPct === null ? "flat" : plPct >= 0 ? "up" : "down"}>{plPct === null ? "—" : (plPct >= 0 ? "+" : "−") + Math.abs(plPct).toFixed(2) + "%"}{plPct !== null && <span className="sr-only">{plPct >= 0 ? " gain" : " loss"}</span>}</dd></div>
               </dl>
             </article>
           );

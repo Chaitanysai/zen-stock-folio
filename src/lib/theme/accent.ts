@@ -101,6 +101,7 @@ export function accentTokens(a: Accent, theme: AccentTheme): Record<string, stri
   const inkL = theme === "light" ? Math.max(22, l - 24) : Math.min(80, l + 12);
   const ringL = theme === "light" ? Math.max(28, l - 13) : Math.min(78, l + 4);
   const foreground = bestForeground(luminanceAccent({ h, s, l }));
+  const strongForeground = bestForeground(luminanceAccent({ h, s, l: strongL }));
   // Light theme buttons sit on the strong fill that is already paired with
   // white text; dark theme keeps the lighter fill with ink, mirroring the
   // --primary / --primary-foreground pairing in index.css.
@@ -112,7 +113,7 @@ export function accentTokens(a: Accent, theme: AccentTheme): Record<string, stri
     "--brand-strong": `${h} ${s}% ${strongL}%`,
     "--brand-ink": `${h} ${s}% ${inkL}%`,
     "--brand-foreground": foreground,
-    "--on-brand": foreground,
+    "--on-brand": strongForeground,
     "--primary": `${h} ${s}% ${primaryL}%`,
     "--primary-foreground": primaryForeground,
     "--ring": `${h} ${s}% ${ringL}%`,

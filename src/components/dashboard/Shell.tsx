@@ -56,19 +56,22 @@ export function Rail({ tab, onSelect, onHelp, onSignOut }: RailProps) {
         </button>
       </div>
       <nav className="zf-rail-mid" id="zf-rail-nav" aria-label="Sections">
-        {NAV_GROUPS.map((group) => (
-          <div key={group.label} className="zf-rail-group" role="group" aria-label={group.label}>
-            <span className="zf-rail-group-label">{group.label}</span>
-            {group.items.map(({ id, label, icon: Icon }) => (
-              <Tip key={id} label={label} side="right">
-                <button type="button" className="zf-rbtn" aria-label={label}
-                  aria-current={tab === id ? "page" : undefined} onClick={() => onSelect(id)}>
-                  <Icon aria-hidden="true" /><span className="zf-rail-label">{label}</span>
-                </button>
-              </Tip>
-            ))}
-          </div>
-        ))}
+        {NAV_GROUPS.map((group) => {
+          const groupId = `zf-rail-grp-${group.label.toLowerCase()}`;
+          return (
+            <div key={group.label} className="zf-rail-group" role="group" aria-labelledby={groupId}>
+              <span id={groupId} className="zf-rail-group-label">{group.label}</span>
+              {group.items.map(({ id, label, icon: Icon }) => (
+                <Tip key={id} label={label} side="right">
+                  <button type="button" className="zf-rbtn" aria-label={label}
+                    aria-current={tab === id ? "page" : undefined} onClick={() => onSelect(id)}>
+                    <Icon aria-hidden="true" /><span className="zf-rail-label">{label}</span>
+                  </button>
+                </Tip>
+              ))}
+            </div>
+          );
+        })}
       </nav>
       <div className="zf-rail-footer">
         <AccentPicker />
@@ -146,7 +149,12 @@ export function TopBar(props: TopBarProps) {
       </div>
 
       <div className="zf-top-right">
-        <div className="zf-market" data-open={market.isOpen} title={market.description}>
+        <div
+          className="zf-market"
+          data-open={market.isOpen}
+          title={market.description}
+          aria-label={`NSE ${market.label}, ${market.istTime} IST. ${market.description}`}
+        >
           <i aria-hidden="true" />
           <span className="zf-market-exch">NSE</span>
           <span className="zf-market-text">{market.label}</span>
@@ -159,7 +167,14 @@ export function TopBar(props: TopBarProps) {
 
 
           <Tip label="Search symbols">
-            <button type="button" className="zf-iconbtn zf-search-trigger" aria-label="Search symbols" aria-haspopup="dialog" onClick={onSearch}>
+            <button
+              type="button"
+              className="zf-iconbtn zf-search-trigger"
+              aria-label="Search symbols"
+              aria-haspopup="dialog"
+              aria-keyshortcuts="Control+K Meta+K"
+              onClick={onSearch}
+            >
               <Search aria-hidden="true" />
               <span className="zf-search-label">Search</span>
               <kbd className="zf-search-kbd" aria-hidden="true">{searchShortcut}</kbd>
@@ -175,7 +190,7 @@ export function TopBar(props: TopBarProps) {
                 </button>
               </PopoverTrigger>
             </Tip>
-            <PopoverContent align="end" className="zf-pop w-80 p-3">
+            <PopoverContent align="end" className="ledger-bell zf-pop w-80 p-3">
               <p className="zf-card-title" style={{ padding: "4px 6px 8px" }}>Triggered alerts</p>
               {count === 0 ? (
                 <p className="zf-empty" style={{ padding: "12px 8px" }}>
@@ -215,7 +230,7 @@ export function TopBar(props: TopBarProps) {
             <Tip label="Light theme"><button type="button" className="zf-iconbtn zf-theme-control" aria-label="Light theme" aria-pressed={props.theme === "light"} onClick={(event) => props.onTheme("light", event)}><Sun aria-hidden="true" /></button></Tip>
             <Tip label="Dark theme"><button type="button" className="zf-iconbtn zf-theme-control" aria-label="Dark theme" aria-pressed={props.theme === "dark"} onClick={(event) => props.onTheme("dark", event)}><Moon aria-hidden="true" /></button></Tip>
           </div>
-          <Tip label={props.assistantOpen ? "Close AssistZF" : "Open AssistZF"}><button type="button" className="zf-iconbtn zf-assistant-trigger" aria-label={props.assistantOpen ? "Close AssistZF" : "Open AssistZF"} aria-haspopup="dialog" aria-expanded={props.assistantOpen} aria-controls="zf-assistant-panel" onClick={props.onAssistant}><Sparkles aria-hidden="true" /><span>AssistZF</span></button></Tip>
+          <Tip label={props.assistantOpen ? "Close AssistZF" : "Open AssistZF"}><button type="button" className="zf-iconbtn zf-assistant-trigger" aria-label={props.assistantOpen ? "Close AssistZF" : "Open AssistZF"} aria-haspopup="dialog" aria-expanded={props.assistantOpen} aria-controls="zf-assistant-panel" aria-keyshortcuts="Control+J Meta+J" onClick={props.onAssistant}><Sparkles aria-hidden="true" /><span>AssistZF</span></button></Tip>
         </div>
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
@@ -228,7 +243,7 @@ export function TopBar(props: TopBarProps) {
               <ChevronDown aria-hidden="true" />
             </button>
           </DropdownMenuTrigger>
-          <DropdownMenuContent align="end" className="zf-pop w-64">
+          <DropdownMenuContent align="end" className="zf-pop ledger-account w-64">
             <DropdownMenuLabel>
               <span className="zf-menu-head" style={{ padding: 0 }}>
                 <b>{props.userName}</b>
@@ -280,20 +295,23 @@ export function MobileMenu(p: MobileMenuProps) {
         </div>
 
         <nav aria-label="All sections">
-          {NAV_GROUPS.map((group) => (
-            <div key={group.label}>
-              <p className="zf-sheet-group">{group.label}</p>
-              <ul className="zf-sheet-list">
-                {group.items.map(({ id, label, icon: Icon }) => (
-                  <li key={id}>
-                    <button type="button" className="zf-sheet-item" aria-current={p.tab === id ? "page" : undefined} onClick={act(() => p.onSelect(id))}>
-                      <Icon aria-hidden="true" /> {label}
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+          {NAV_GROUPS.map((group) => {
+            const groupId = `zf-sheet-grp-${group.label.toLowerCase()}`;
+            return (
+              <div key={group.label} role="group" aria-labelledby={groupId}>
+                <p id={groupId} className="zf-sheet-group">{group.label}</p>
+                <ul className="zf-sheet-list">
+                  {group.items.map(({ id, label, icon: Icon }) => (
+                    <li key={id}>
+                      <button type="button" className="zf-sheet-item" aria-current={p.tab === id ? "page" : undefined} onClick={act(() => p.onSelect(id))}>
+                        <Icon aria-hidden="true" /> {label}
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            );
+          })}
         </nav>
 
         <p className="zf-sheet-group">Account</p>

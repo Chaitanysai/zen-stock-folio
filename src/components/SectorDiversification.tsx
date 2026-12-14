@@ -11,7 +11,7 @@ const SectorDiversification = ({ stocks }: SectorDiversificationProps) => {
 
   if (sectorData.length === 0) {
     return (
-      <div className="glass-card">
+      <div className="ledger-report ledger-sector">
         <div className="zf-empty-state">
           <div className="zf-empty-icon" aria-hidden="true"><PieChartIcon /></div>
           <h3 className="zf-empty-title">No active positions for sector analysis</h3>
@@ -28,7 +28,7 @@ const SectorDiversification = ({ stocks }: SectorDiversificationProps) => {
   const totalInvested = sectorData.reduce((sum, s) => sum + s.value, 0);
 
   return (
-    <div className="glass-card overflow-hidden">
+    <div className="ledger-report ledger-sector">
       <div className="flex items-center justify-between px-5 py-4 border-b border-border">
         <div>
           <h2 className="text-base font-semibold text-foreground tracking-tight">
@@ -38,7 +38,7 @@ const SectorDiversification = ({ stocks }: SectorDiversificationProps) => {
             Active portfolio breakdown
           </p>
         </div>
-        <div className="text-right">
+        <div className="ledger-leader">
           <div className="text-[11px] font-mono font-semibold text-primary">
             {topSector.sector}
           </div>
@@ -48,7 +48,7 @@ const SectorDiversification = ({ stocks }: SectorDiversificationProps) => {
         </div>
       </div>
 
-      <div className="p-5">
+      <div className="ledger-allocation">
         <div
           className="zf-meter zf-meter-lg"
           role="img"

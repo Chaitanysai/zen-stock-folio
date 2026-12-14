@@ -7,7 +7,7 @@
  * Recharts needs none of this: its SVG fills use `hsl(var(--token))` directly.
  */
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import type { ChartOptions, DeepPartial } from "lightweight-charts";
 
 export interface ChartColors {
@@ -54,23 +54,47 @@ export function readChartColors(): ChartColors {
   return colors;
 }
 
+/**
+ * One resolved palette for the whole page.
+ *
+ * Every canvas chart reads the same seven tokens, so resolving them per chart
+ * meant one hidden probe element and one MutationObserver per card — a theme
+ * switch then re-read the computed style of the document once per chart. The
+ * store resolves once, notifies once, and disconnects when the last chart
+ * unmounts. The numeric contract is unchanged: a switch still repaints every
+ * chart, it just costs one read instead of N.
+ */
+let cachedColors: ChartColors | null = null;
+const listeners = new Set<() => void>();
+
+const readOnce = (): ChartColors => {
+  if (cachedColors === null) cachedColors = readChartColors();
+  return cachedColors;
+};
+
+/**
+ * The observer is attached at module load, not on first subscribe: the theme
+ * class can change between a chart's render and its subscribe effect (the
+ * provider resolves the saved theme on mount), and a missed change would leave
+ * every canvas in the previous palette.
+ */
+if (typeof document !== "undefined" && typeof MutationObserver !== "undefined") {
+  const observer = new MutationObserver(() => {
+    const next = readChartColors();
+    if (cachedColors && JSON.stringify(next) === JSON.stringify(cachedColors)) return;
+    cachedColors = next;
+    for (const notify of listeners) notify();
+  });
+  observer.observe(document.documentElement, { attributes: true, attributeFilter: ["class", "data-accent"] });
+}
+
+function subscribe(listener: () => void): () => void {
+  listeners.add(listener);
+  return () => { listeners.delete(listener); };
+}
+
 export function useChartColors(): ChartColors {
-  const [colors, setColors] = useState<ChartColors>(readChartColors);
-
-  useEffect(() => {
-    const root = document.documentElement;
-    const update = () =>
-      setColors((previous) => {
-        const next = readChartColors();
-        return JSON.stringify(next) === JSON.stringify(previous) ? previous : next;
-      });
-    update();
-    const observer = new MutationObserver(update);
-    observer.observe(root, { attributes: true, attributeFilter: ["class", "data-accent"] });
-    return () => observer.disconnect();
-  }, []);
-
-  return colors;
+  return useSyncExternalStore(subscribe, readOnce, readOnce);
 }
 
 /** Chart-level options that depend on the theme. Background stays transparent. */

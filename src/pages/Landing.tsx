@@ -138,17 +138,14 @@ const Landing = () => {
         <section className="zl-hero" aria-labelledby="zl-hero-title" data-festival-scope>
           {/* Seasonal detail: decorative, non-interactive, absent when no event is active. */}
           <FestivalWash />
-          <HeroScene className="zl-hero-scene" />
-          <div className="zl-hero-scrim" aria-hidden="true" />
           <FestivalCanvas variant="public-hero" garnishInset={4} zones={HERO_ZONES} />
           <div className="zl-wrap zl-hero-grid">
             <div className="zl-hero-copy">
               <span className="zl-eyebrow zl-in">
-                <span className="zl-eyebrow-dot" aria-hidden="true"><Sparkles size={11} /></span>
                 Portfolio intelligence for Indian markets
               </span>
               <h1 id="zl-hero-title" className="zl-h1 zl-in zl-in-1">
-                Your wealth. <em>One clear</em> perspective.
+                Your wealth.<br /><em>One clear</em> <span>perspective.</span>
               </h1>
               <p className="zl-lede zl-in zl-in-2">
                 Track your investments, understand your portfolio and make informed decisions
@@ -172,7 +169,7 @@ const Landing = () => {
               </ul>
             </div>
 
-            <div className="zl-hero-visual zl-in-preview">
+            <div className="zl-hero-visual">
               <div className="zl-hud">
                 <div className="zl-hud-head">
                   <span className="zl-hud-label">Portfolio value</span>
@@ -182,6 +179,9 @@ const Landing = () => {
                 <div className="zl-hud-delta">
                   <ArrowUpRight aria-hidden="true" /> +₹1,62,340 <span>+14.9%</span>
                 </div>
+              </div>
+              <HeroScene className="zl-hero-scene" />
+              <div className="zl-allocation">
                 <div className="zl-hud-split" aria-hidden="true">
                   <span style={{ width: "34%" }} />
                   <span style={{ width: "22%" }} />
@@ -190,17 +190,19 @@ const Landing = () => {
                   <span style={{ width: "12%" }} />
                 </div>
                 <div className="zl-hud-foot">
-                  <span><i aria-hidden="true" />9 holdings</span>
-                  <span><i aria-hidden="true" />4 sectors</span>
-                  <span><i aria-hidden="true" />NSE · US</span>
+                  <span>9 holdings</span>
+                  <span>4 sectors</span>
+                  <span>NSE · US</span>
                 </div>
               </div>
-              <div className="zl-hud-chip" data-live={market.isOpen ? "1" : "0"} title={market.description}>
-                <span className="zl-pulse" aria-hidden="true" />
-                {marketLabel} · {market.istTime} IST
+              <div className="zl-statement-footer">
+                <p className="zl-stage-note">Illustrative scene with sample data.</p>
+                <div className="zl-hud-chip" data-live={market.isOpen ? "1" : "0"} title={market.description}>
+                  <span className="zl-pulse" aria-hidden="true" />
+                  {marketLabel} · {market.istTime} IST
+                </div>
               </div>
               <FestivalGreeting surface="public-hero" />
-              <p className="zl-stage-note">Illustrative scene with sample data.</p>
             </div>
           </div>
 

@@ -35,7 +35,7 @@
   transition:background var(--dur-fast,120ms), color var(--dur-fast,120ms), border-color var(--dur-fast,120ms);
 }
 .fno-chip:hover { border-color:hsl(var(--ring)); color:hsl(var(--brand-ink)); }
-.fno-chip.on { background:hsl(var(--brand-strong)); border-color:hsl(var(--brand-strong)); color:hsl(var(--on-brand)); }
+.fno-chip.on { background:hsl(var(--primary)); border-color:hsl(var(--primary)); color:hsl(var(--primary-foreground)); }
 .fno-chip.ce.on { background:var(--green-bg,hsl(var(--profit)/.08)); border-color:var(--green-bd,hsl(var(--profit)/.22)); color:var(--green,hsl(var(--profit))); }
 .fno-chip.pe.on { background:var(--red-bg,hsl(var(--loss)/.07)); border-color:var(--red-bd,hsl(var(--loss)/.22)); color:var(--red,hsl(var(--loss))); }
 .fno-chip.fut.on { background:var(--accent-dim,hsl(var(--accent))); border-color:var(--accent-bd,hsl(var(--ring))); color:hsl(var(--brand-ink)); }
@@ -133,8 +133,8 @@
   transition:background var(--dur-fast,120ms), color var(--dur-fast,120ms), border-color var(--dur-fast,120ms), transform var(--dur-fast,120ms) var(--ease-out);
 }
 .fno-add-btn, .fno-btn-primary {
-  background:hsl(var(--brand-strong)); color:hsl(var(--on-brand));
-  border:1px solid hsl(var(--brand-strong)); box-shadow:var(--sh-1,none);
+  background:hsl(var(--primary)); color:hsl(var(--primary-foreground));
+  border:1px solid hsl(var(--primary)); box-shadow:var(--sh-1,none);
 }
 .fno-add-btn:hover, .fno-btn-primary:hover { filter:brightness(1.06); transform:translateY(-1px); }
 .fno-refresh-btn, .fno-btn-ghost {

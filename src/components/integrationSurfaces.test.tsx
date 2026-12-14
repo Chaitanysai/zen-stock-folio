@@ -102,6 +102,26 @@ describe("SymbolSearch", () => {
     expect(spy).not.toHaveBeenCalled();
   });
 
+  it("moves the active option without moving input focus and selects it on Enter", async () => {
+    const onSelect = vi.fn();
+    globalThis.fetch = vi.fn(async () => jsonResponse({
+      ...searchPayload,
+      hits: ["RELIANCE", "RELINFRA"].map(symbol => ({
+        symbol, name: symbol, exchange: "NSE", instrumentType: "EQ", provider: "yahoo", isin: null,
+      })),
+    })) as unknown as typeof fetch;
+    render(<SymbolSearch onSelect={onSelect} debounceMs={0} />);
+    const input = screen.getByRole("combobox");
+    fireEvent.change(input, { target: { value: "reli" } });
+    await act(async () => { await vi.advanceTimersByTimeAsync(1); });
+    fireEvent.keyDown(input, { key: "ArrowDown" });
+    fireEvent.keyDown(input, { key: "ArrowDown" });
+    expect(input.getAttribute("aria-activedescendant")).toBe(screen.getAllByRole("option")[1].id);
+    fireEvent.keyDown(input, { key: "Enter" });
+    expect(onSelect).toHaveBeenCalledWith(expect.objectContaining({ symbol: "RELINFRA" }));
+    expect(input.getAttribute("aria-expanded")).toBe("false");
+  });
+
   it("hands the chosen hit to the caller and closes", async () => {
     const onSelect = vi.fn();
     globalThis.fetch = vi.fn(async () => jsonResponse({

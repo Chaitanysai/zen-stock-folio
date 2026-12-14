@@ -1,8 +1,9 @@
-import { useState, useEffect, useRef, useCallback, useMemo } from "react";
+import { lazy, Suspense, useState, useEffect, useRef, useCallback, useMemo } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { useTheme } from "next-themes";
 import { Activity, AlertTriangle, Loader2 } from "lucide-react";
 import "@/styles/dashboard.css";
+import "@/styles/screens.css";
 import {
   portfolioData as initialData,
   tradeStrategies as initialTrades,
@@ -10,25 +11,10 @@ import {
   PortfolioStock, TradeStrategy, WatchlistStock, PriceAlert, TradeJournalEntry,
   FnOTrade, fnOTradesData, getSectorAllocation,
 } from "@/data/sampleData";
-import PortfolioDashboard    from "@/components/dashboard/PortfolioDashboard";
-import TradeStrategyTable    from "@/components/TradeStrategyTable";
-import FnOTable             from "@/components/FnOTable";
-import WatchlistTable        from "@/components/WatchlistTable";
-import PortfolioCharts       from "@/components/PortfolioCharts";
-import TradeAnalytics        from "@/components/TradeAnalytics";
-import TradeHistory          from "@/components/TradeHistory";
-import TradeJournal          from "@/components/TradeJournal";
-import SectorDiversification from "@/components/SectorDiversification";
-import PriceAlerts           from "@/components/PriceAlerts";
-import AIInsights            from "@/components/AIInsights";
-import StockNewsFeed         from "@/components/StockNewsFeed";
-import ExportPortfolio       from "@/components/ExportPortfolio";
-import BrokerSyncCard        from "@/components/BrokerSyncCard";
 import MarketIndexStrip      from "@/components/MarketIndexStrip";
 import HealthPanel           from "@/components/HealthPanel";
 import SymbolSearch          from "@/components/SymbolSearch";
 import AuthModal             from "@/components/AuthModal";
-import AssistantRoot        from "@/components/assistant/AssistantRoot";
 import LogoMark              from "@/components/LogoMark";
 import NotFound              from "@/pages/NotFound";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -60,7 +46,9 @@ import { computeMetrics, dailyMovers, toHoldingRow } from "@/lib/dashboard/overv
 import { buildPositions, unrealisedByHolding } from "@/lib/portfolio/positions";
 import { greeting, signedPct, stagger } from "@/lib/dashboard/format";
 import { MobileMenu, Rail, TopBar } from "@/components/dashboard/Shell";
-import Brokers from "@/components/dashboard/Brokers";
+import PortfolioDashboard from "@/components/dashboard/PortfolioDashboard";
+import PortfolioCharts from "@/components/PortfolioCharts";
+import { SectionSkeleton } from "@/components/dashboard/SectionSkeleton";
 import { readBrokerCallback } from "@/lib/brokers/client";
 import { useThemeReveal } from "@/hooks/useThemeReveal";
 import { BalanceCard, StatGrid, UnrealisedCard } from "@/components/dashboard/Summary";
@@ -70,16 +58,40 @@ import { FnoCard, InsightCard, PriceChartCard, SectorCard, WatchlistCard } from 
 import { NAV_ITEMS, PAGE_TITLES, navItem, type ActiveTab } from "@/components/dashboard/nav";
 import { sectionFromSlug, sectionPath } from "@/lib/navigation/routes";
 
-// Timing mirrors --dur-section-out / --dur-section-in in index.css.
-const SECTION_OUT_MS = 170;
-const SECTION_IN_MS = 350;
+/**
+ * Section code splitting.
+ *
+ * Overview is the landing section and stays in the dashboard chunk; every
+ * other surface is fetched the first time it is opened. That keeps the
+ * dashboard's initial download to the overview's own dependencies instead of
+ * the whole app: the trade tables, analytics, journal, import/export, brokers
+ * screen and the markdown renderer (AI insights, assistant) are only needed
+ * after a navigation. The URL already selects the section, so the chunk a deep
+ * link needs is requested on that first render, behind the same skeleton.
+ *
+ * The Portfolio section is deliberately NOT split: it renders recharts, which
+ * the overview's own P&L chart already loads, so splitting it would add a
+ * round-trip to the most-used destination to save a few kilobytes.
+ *
+ * The Charts section is not split either, for the same reason: its charts are
+ * the section's whole content, and it shares the recharts chunk the Portfolio
+ * section already needs.
+ */
+const TradeStrategyTable    = lazy(() => import("@/components/TradeStrategyTable"));
+const FnOTable              = lazy(() => import("@/components/FnOTable"));
+const WatchlistTable        = lazy(() => import("@/components/WatchlistTable"));
+const TradeAnalytics        = lazy(() => import("@/components/TradeAnalytics"));
+const TradeHistory          = lazy(() => import("@/components/TradeHistory"));
+const TradeJournal          = lazy(() => import("@/components/TradeJournal"));
+const SectorDiversification = lazy(() => import("@/components/SectorDiversification"));
+const PriceAlerts           = lazy(() => import("@/components/PriceAlerts"));
+const AIInsights            = lazy(() => import("@/components/AIInsights"));
+const StockNewsFeed         = lazy(() => import("@/components/StockNewsFeed"));
+const ExportPortfolio       = lazy(() => import("@/components/ExportPortfolio"));
+const BrokerSyncCard        = lazy(() => import("@/components/BrokerSyncCard"));
+const Brokers               = lazy(() => import("@/components/dashboard/Brokers"));
+const AssistantRoot         = lazy(() => import("@/components/assistant/AssistantRoot"));
 
-function sectionMotionEnabled() {
-  if (typeof window === "undefined" || typeof window.matchMedia !== "function") return false;
-  return window.matchMedia("(prefers-reduced-motion: no-preference)").matches;
-}
-
-type SectionPhase = "idle" | "leaving" | "entering";
 
 // ════════════════════════════════════════════════════════════════════════════
 export default function Index() {
@@ -93,10 +105,7 @@ export default function Index() {
   // actual render on `sectionId`, so this fallback is never displayed.
   const tab: ActiveTab = sectionId ?? "overview";
 
-  const [renderedTab, setRenderedTab] = useState<ActiveTab>(tab);
-  const [phase, setPhase] = useState<SectionPhase>("idle");
-  const renderedTabRef = useRef<ActiveTab>(tab);
-  const sectionTimers = useRef<number[]>([]);
+  const renderedTab = tab;
   const [chartScrollSignal, setChartScrollSignal] = useState(0);
   const [mobileNav, setMobileNav] = useState(false);
 
@@ -115,41 +124,13 @@ export default function Index() {
     } catch { /* storage unavailable: keep the provider default */ }
   }, [setTheme]);
 
-  const clearSectionTimers = useCallback(() => {
-    sectionTimers.current.forEach((id) => window.clearTimeout(id));
-    sectionTimers.current = [];
-  }, []);
-
-  // `tab` (the URL) drives the rail and the sliding pill immediately; the body
-  // keeps the outgoing section until it has faded, then swaps and settles the
-  // new one. This runs on every change of `tab`, so a click, Back/Forward and a
-  // direct URL load all animate identically.
+  // Render directly from the URL. CSS handles entrance without queuing stale tabs.
   const goTo = useCallback((id: ActiveTab) => {
     setMobileNav(false);
     navigate(sectionPath(id));
   }, [navigate]);
 
-  useEffect(() => {
-    if (tab === renderedTabRef.current) return;
 
-    clearSectionTimers();
-    if (!sectionMotionEnabled()) {
-      renderedTabRef.current = tab;
-      setRenderedTab(tab);
-      setPhase("idle");
-      return;
-    }
-
-    setPhase("leaving");
-    sectionTimers.current.push(window.setTimeout(() => {
-      renderedTabRef.current = tab;
-      setRenderedTab(tab);
-      setPhase("entering");
-      sectionTimers.current.push(window.setTimeout(() => setPhase("idle"), SECTION_IN_MS));
-    }, SECTION_OUT_MS));
-  }, [tab, clearSectionTimers]);
-
-  useEffect(() => clearSectionTimers, [clearSectionTimers]);
 
   // A broker callback lands on the callback route with a short status query
   // string; open the Brokers section so the result is visible, then the section
@@ -159,9 +140,20 @@ export default function Index() {
   }, [goTo]);
 
   const { user, signOut, loading: authLoading } = useAuth();
+  // Mobile utilities replace the navigation sheet, so its original item unmounts.
+  const restoreUtilityFocus = (selector: string) => (event: Event) => {
+    const target = [selector, ".zf-menu-btn"]
+      .map(query => document.querySelector<HTMLElement>(query))
+      .find(element => element?.getClientRects().length);
+    if (target) {
+      event.preventDefault();
+      target.focus({ preventScroll: true });
+    }
+  };
   const [showAuth,   setShowAuth]   = useState(false);
   const [helpOpen,   setHelpOpen]   = useState(false);
   const [infoOpen,   setInfoOpen]   = useState(false);
+  const searchOrigin = useRef<HTMLElement | null>(null);
   const [searchOpen, setSearchOpen] = useState(false);
   const [assistantOpen, setAssistantOpen] = useState(false);
   const [nameOpen,   setNameOpen]   = useState(false);
@@ -599,6 +591,13 @@ export default function Index() {
     () => inrView.filter((stock) => stock.status === "Active").map(toHoldingRow),
     [inrView],
   );
+  // The chart grid only needs three fields per holding. Deriving it once keeps
+  // a new array from being handed to the memoised grid on every unrelated
+  // render (a dialog opening, the assistant toggling, a quote arriving).
+  const holdingChartSpecs = useMemo(
+    () => holdingRows.map((row) => ({ symbol: row.ticker, name: row.name, market: row.market })),
+    [holdingRows],
+  );
   const sectors = useMemo(() => getSectorAllocation(inrView), [inrView]);
   const chartInstruments = useMemo(
     () => m.active.map((stock) => ({ key: positionKey(stock), ticker: stock.ticker })),
@@ -618,13 +617,16 @@ export default function Index() {
   const chartSymbol = searchedSymbol ?? chartHeld?.ticker ?? null;
   const chartMarket: Market = chartHeld ? marketOf(chartHeld) : "NSE";
   const chartSelectedKey = searchedSymbol ? null : chartHeld ? positionKey(chartHeld) : null;
-  const chartQuote = chartHeld && isValidPrice(chartHeld.cmp)
-    ? {
-        price: chartHeld.cmp,
-        pct: quoteFor(prices, chartHeld)?.changePercent ?? null,
-        currency: currencyOf(chartHeld),
-      }
-    : null;
+  const chartQuote = useMemo(
+    () => (chartHeld && isValidPrice(chartHeld.cmp)
+      ? {
+          price: chartHeld.cmp,
+          pct: quoteFor(prices, chartHeld)?.changePercent ?? null,
+          currency: currencyOf(chartHeld),
+        }
+      : null),
+    [chartHeld, prices],
+  );
   const inrNotice = inrViewNote ? (
     <div className="zf-notice" role="status" style={{ marginBottom: 12 }}>
       <AlertTriangle aria-hidden="true" />
@@ -635,6 +637,12 @@ export default function Index() {
   const userName = displayName || userEmail.split("@")[0] || "Trader";
   const openFno = useCallback(() => { setTradesSubTab("fno"); goTo("trades"); }, [goTo]);
   const triggeredAlerts = useMemo(() => alerts.filter((a) => a.triggered && !a.dismissedAt), [alerts]);
+  // One handler for both chart pickers: selecting a held row clears any
+  // searched symbol, so the two controls must agree on that.
+  const selectChartPosition = useCallback((key: string) => {
+    setSearchedSymbol(null);
+    setSelectedChartKey(key);
+  }, []);
 
   const handleSearchSelect = useCallback((hit: { symbol: string }) => {
     setSearchedSymbol(hit.symbol.replace(/\.(NS|BO)$/i, "").toUpperCase());
@@ -643,15 +651,14 @@ export default function Index() {
     goTo("overview");
   }, [goTo]);
 
-  // The chart only exists once the overview has settled (the swap may be delayed
-  // by the section transition), so scroll after the entering phase ends.
+  // Scroll after the selected chart has mounted.
   useEffect(() => {
-    if (chartScrollSignal === 0 || phase !== "idle" || renderedTab !== "overview") return;
+    if (chartScrollSignal === 0 || renderedTab !== "overview") return;
     const raf = requestAnimationFrame(() =>
       document.getElementById("zf-chart-title")?.scrollIntoView?.({ block: "center" }),
     );
     return () => cancelAnimationFrame(raf);
-  }, [chartScrollSignal, phase, renderedTab]);
+  }, [chartScrollSignal, renderedTab]);
 
   const refreshStatus = priceError ? "Price refresh failed" : pricesLoading ? "Refreshing prices" : lastUpdated ? "Prices updated" : "";
   const istClock = useMemo(
@@ -707,7 +714,7 @@ export default function Index() {
 
   return (
     <TooltipProvider delayDuration={150}>
-      <div className={`zf${renderedTab === "overview" ? " zf-home" : ""}`}>
+      <div data-screen={renderedTab} className={`zf${renderedTab === "overview" ? " zf-home" : ""}`}>
         <a className="zf-skip" href="#zf-main">Skip to content</a>
 
         <Rail
@@ -730,7 +737,10 @@ export default function Index() {
             onRefresh={refresh}
             refreshing={Boolean(pricesLoading)}
             refreshStatus={refreshStatus}
-            onSearch={() => setSearchOpen(true)}
+            onSearch={() => {
+              searchOrigin.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+              setSearchOpen(true);
+            }}
             triggeredAlerts={triggeredAlerts}
             onDismissAlert={handleAlertDismiss}
             onManageAlerts={() => goTo("alerts")}
@@ -742,7 +752,10 @@ export default function Index() {
           />
 
           <main id="zf-main" className="zf-main" tabIndex={-1}>
-          <div className="zf-section-body" data-phase={phase}>
+          <span className="zf-sr-only" role="status" aria-live="polite">
+            {renderedTab === "overview" ? "Viewing Overview" : `Viewing ${PAGE_TITLES[renderedTab]}`}
+          </span>
+          <div className="zf-section-body">
             <div className="zf-page-head">
               <div>
                 {renderedTab === "overview" ? (
@@ -808,7 +821,7 @@ export default function Index() {
                   <HoldingsCard
                     rows={holdingRows} loading={loading}
                     selected={chartSelectedKey}
-                    onSelect={(key) => { setSearchedSymbol(null); setSelectedChartKey(key); }}
+                    onSelect={selectChartPosition}
                     openPortfolio={() => goTo("holdings")}
                     onAdd={handlePortfolioAdd} onImport={handlePortfolioImport} existingStocks={stocks}
                     convertedToInr={hasUsd}
@@ -816,7 +829,7 @@ export default function Index() {
                   />
                 </div>
 
-                <HoldingCharts holdings={holdingRows.map((row) => ({ symbol: row.ticker, name: row.name, market: row.market }))} />
+                <HoldingCharts holdings={holdingChartSpecs} />
 
                 <div className="zf-row3">
                   <PriceChartCard
@@ -824,7 +837,7 @@ export default function Index() {
                     selected={chartSelectedKey}
                     symbol={chartSymbol}
                     market={chartMarket}
-                    onSelect={(key) => { setSearchedSymbol(null); setSelectedChartKey(key); }}
+                    onSelect={selectChartPosition}
                     range={chartRange}
                     onRange={setChartRange}
                     quote={chartQuote}
@@ -848,10 +861,10 @@ export default function Index() {
             )}
 
             {renderedTab !== "overview" && (
+              <Suspense fallback={<SectionSkeleton label={PAGE_TITLES[renderedTab]} />}>
               <div key={renderedTab} className="zf-tab-panel">
                 {renderedTab === "holdings" && (
                   <div className="zf-tab-stack">
-                    {user && <BrokerSyncCard userId={user.id} onApplied={reloadPortfolio} />}
                     <PortfolioDashboard
                       stocks={visibleLive}
                       usdInr={usdInr}
@@ -863,6 +876,13 @@ export default function Index() {
                       onDeleteLot={handleVisibleLotDelete}
                       onResetAll={handleAccountReset}
                     />
+                    {/* Its own boundary: this card is a secondary panel, so its
+                        chunk must never hold the portfolio itself off screen. */}
+                    {user && (
+                      <Suspense fallback={null}>
+                        <BrokerSyncCard userId={user.id} onApplied={reloadPortfolio} />
+                      </Suspense>
+                    )}
                   </div>
                 )}
                 {renderedTab === "trades" && (
@@ -915,6 +935,7 @@ export default function Index() {
                   />
                 )}
               </div>
+              </Suspense>
             )}
           </div>
           </main>
@@ -923,15 +944,17 @@ export default function Index() {
 
       {/* Assistant: read-only in this phase. Mounted inside the authenticated
           shell so it only exists for a signed-in user. */}
-      <AssistantRoot
-        open={assistantOpen}
-        onOpenChange={setAssistantOpen}
-        chartEntity={
-          sectionId === "charts" && chartSymbol
-            ? { ticker: chartSymbol, market: chartMarket }
-            : null
-        }
-      />
+      <Suspense fallback={null}>
+        <AssistantRoot
+          open={assistantOpen}
+          onOpenChange={setAssistantOpen}
+          chartEntity={
+            sectionId === "charts" && chartSymbol
+              ? { ticker: chartSymbol, market: chartMarket }
+              : null
+          }
+        />
+      </Suspense>
 
       <MobileMenu
         open={mobileNav}
@@ -950,12 +973,19 @@ export default function Index() {
 
       {/* Symbol search */}
       <Dialog open={searchOpen} onOpenChange={setSearchOpen}>
-        <DialogContent className="zf-pop sm:max-w-md">
+        <DialogContent className="zf-pop ledger-search-dialog sm:max-w-lg"
+          onCloseAutoFocus={(event) => {
+            const origin = searchOrigin.current;
+            if (origin?.isConnected && origin !== document.body) {
+              event.preventDefault();
+              origin.focus();
+            }
+          }}>
           <DialogHeader>
             <DialogTitle>Search symbols</DialogTitle>
             <DialogDescription>Pick a symbol to see its price chart on the overview.</DialogDescription>
           </DialogHeader>
-          <div style={{ minHeight: 320 }}>
+          <div>
             <SymbolSearch onSelect={handleSearchSelect} placeholder="Search by name or ticker" />
           </div>
         </DialogContent>
@@ -963,7 +993,7 @@ export default function Index() {
 
       {/* Display name */}
       <Dialog open={nameOpen} onOpenChange={setNameOpen}>
-        <DialogContent className="zf-pop sm:max-w-sm">
+        <DialogContent className="zf-pop ledger-utility sm:max-w-sm" onCloseAutoFocus={restoreUtilityFocus(".zf-user")}>
           <DialogHeader>
             <DialogTitle>Display name</DialogTitle>
             <DialogDescription>Shown in your greeting and account menu.</DialogDescription>
@@ -986,10 +1016,10 @@ export default function Index() {
 
       {/* Help */}
       <Dialog open={helpOpen} onOpenChange={setHelpOpen}>
-        <DialogContent className="zf-pop sm:max-w-lg">
+        <DialogContent className="zf-pop ledger-utility sm:max-w-lg" onCloseAutoFocus={restoreUtilityFocus(".zf-rail-footer [aria-label=\"Help and guide\"]")}>
           <DialogHeader>
             <DialogTitle>Where things are</DialogTitle>
-            <DialogDescription>Every section is in the left rail. Collapse it to keep just the icons, then hover one to see its name.</DialogDescription>
+            <DialogDescription>Choose a section from the sidebar or open the menu on smaller screens.</DialogDescription>
           </DialogHeader>
           <ul className="zf-guide">
             {NAV_ITEMS.map(({ id, label, icon: Icon, hint }) => (
@@ -1004,7 +1034,7 @@ export default function Index() {
 
       {/* Data + integrations */}
       <Dialog open={infoOpen} onOpenChange={setInfoOpen}>
-        <DialogContent className="zf-pop sm:max-w-2xl max-h-[85vh] overflow-y-auto">
+        <DialogContent className="zf-pop ledger-utility sm:max-w-2xl max-h-[85vh] overflow-y-auto" onCloseAutoFocus={restoreUtilityFocus(".zf-top [aria-label=\"Data and integrations\"]")}>
           <DialogHeader>
             <DialogTitle>Data and integrations</DialogTitle>
             <DialogDescription>How fresh your prices are and which providers are connected.</DialogDescription>
@@ -1032,4 +1062,3 @@ export default function Index() {
     </TooltipProvider>
   );
 }
-

@@ -4,7 +4,9 @@ import { createChart } from "lightweight-charts";
 import type { CandlesEnvelope } from "@/lib/market-data/types";
 
 const chartApi = {
-  addSeries: vi.fn(() => ({ setData: vi.fn() })),
+  // `applyOptions` is part of the real series API and is used to re-base the
+  // histogram when the range (or theme) changes without rebuilding the chart.
+  addSeries: vi.fn(() => ({ setData: vi.fn(), applyOptions: vi.fn() })),
   timeScale: vi.fn(() => ({ fitContent: vi.fn() })),
   applyOptions: vi.fn(),
   subscribeCrosshairMove: vi.fn(),

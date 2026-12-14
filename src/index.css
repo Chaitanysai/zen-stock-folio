@@ -1,4 +1,6 @@
-@import url('https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600;700&family=Geist:wght@300;400;500;600;700;800;900&display=swap');
+/* The Geist stylesheet is linked from index.html: an @import here is only
+   discovered after this file loads, which delays first paint by one
+   round-trip. See the <link rel="stylesheet"> next to the font preconnects. */
 
 @tailwind base;
 @tailwind components;
@@ -18,60 +20,86 @@
      surface 2   --surface-2    inset panels, inputs
      surface 3   --surface-3    tracks, hover fills
      glass       --glass        nav / toolbar groups only (blur ≤ 16px)
-   Brand: institutional steel blue. Warm ember is reserved for warning and
+   Brand: ink and burnished gold. Warm ember is reserved for warning and
    concentration states; `--brand-strong` carries white text.
    ════════════════════════════════════════════════════════════════════════════ */
 @layer base {
   :root {
+    --ledger-mark-ink: 220 25% 12%;
+    --ledger-gold: 40 52% 52%;
+    --ledger-gold-strong: 37 62% 37%;
+    --ledger-gold-ink: 38 78% 26%;
+    --radius-xs: var(--space-1);
+    --radius-panel: 16px;
+    --stroke: 1px;
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 20px;
+    --panel-pad: clamp(var(--space-4), 1.4vw, var(--space-5));
+    --grid-gap: clamp(var(--space-3), 1.2vw, var(--space-4));
+    --page-inset: clamp(16px, 1.5vw, 28px);
+    --public-inset: clamp(20px, 3.2vw, 56px);
+    --workspace-max: 2200px;
+    --public-max: 1680px;
+    --type-page: clamp(1.25rem, 1.8vw, 1.5rem);
+    --type-section: 1.125rem;
+    --type-card: .9375rem;
+    --type-body: .875rem;
+    --type-support: .8125rem;
+    --type-label: .6875rem;
+    --type-figure: clamp(1.25rem, 1.8vw, 1.5rem);
+    --ease-drawer: cubic-bezier(.22, 1, .36, 1);
     /* ── Surfaces & text ── */
-    --background:           220 18% 96.5%;
-    --foreground:           222 28% 11%;
+    --background:           40 30% 96.1%;
+    --foreground:           220 25% 12%;
     --card:                 0 0% 100%;
-    --card-foreground:      222 28% 11%;
+    --card-foreground:      var(--foreground);
     --popover:              0 0% 100%;
-    --popover-foreground:   222 28% 11%;
-    --surface-2:            220 20% 98.5%;
-    --surface-3:            220 14% 94%;
-    --secondary:            220 16% 95%;
+    --popover-foreground:   var(--foreground);
+    --surface-2:            40 22% 98%;
+    --surface-3:            36 16% 92%;
+    --secondary:            36 15% 93%;
     --secondary-foreground: 222 18% 22%;
-    --muted:                220 14% 95%;
-    --muted-foreground:     220 10% 39%;   /* 6.6:1 on white, 5.6:1 on surface-3 */
-    --faint-foreground:     220 8% 44%;    /* placeholders / captions, ≥4.5:1 */
+    --muted:                var(--secondary);
+    --muted-foreground:     219 12% 36%;   /* 6.6:1 on white, 5.6:1 on surface-3 */
+    --faint-foreground:     220 8% 39%;    /* placeholders / captions, ≥4.5:1 */
 
-    /* ── Action colours ── steel-blue brand and slate surfaces */
-    --primary:              217 78% 48%;
+    /* ── Action colours ── ink actions and paper surfaces */
+    --primary:              218 42% 20%;
     --primary-foreground:   0 0% 100%;
-    --accent:               217 52% 94%;    /* hover tint (shadcn semantics) */
+    --accent:               40 45% 90%;    /* hover tint (shadcn semantics) */
     --accent-foreground:    222 30% 16%;
-    --brand:                217 78% 48%;
-    --brand-strong:         217 82% 39%;    /* fill that carries white text (5:1) */
-    --brand-ink:            217 82% 35%;
+    --brand:                var(--primary);
+    --brand-strong:         218 42% 20%;    /* fill that carries white text (5:1) */
+    --brand-ink:            var(--ledger-gold-ink);
     --brand-foreground:     0 0% 100%;
     --on-brand:             0 0% 100%;
     --destructive:          356 70% 42%;
     --destructive-foreground: 0 0% 100%;
 
     /* ── Borders & focus ── */
-    --border:               220 12% 88%;
-    --border-strong:        220 10% 76%;
-    --input:                220 10% 52%;   /* control boundary ≥3:1 on white + page */
-    --ring:                 217 78% 48%;
-    --radius:               0.375rem;      /* 6px controls */
-    --radius-card:          0.5rem;         /* 8px panels */
+    --border:               35 13% 84%;
+    --border-strong:        34 10% 70%;
+    --input:                220 9% 46%;   /* control boundary ≥3:1 on white + page */
+    --ring:                 var(--ledger-gold-ink);
+    --radius: 8px;
+    --radius-card: 12px;
 
     /* ── Financial semantics (text-safe) ── */
     --profit:               156 70% 24%;
     --profit-foreground:    156 72% 10%;
     --loss:                 356 70% 42%;
     --loss-foreground:      356 70% 96%;
-    --warning:              32 92% 32%;
+    --warning:              32 92% 29%;
     --warning-foreground:   32 92% 10%;
 
     /* ── Charts ── cool, distinct series; `--chart-ink` is the dark bar colour */
-    --chart-1:              217 78% 48%;
-    --chart-2:              222 22% 16%;
-    --chart-3:              264 58% 48%;
-    --chart-4:              190 42% 36%;
+    --chart-1:              215 45% 32%;
+    --chart-2:              var(--ledger-gold-ink);
+    --chart-3:              181 50% 28%;
+    --chart-4:              18 46% 40%;
     --chart-5:              220 10% 52%;
     --chart-ink:            222 28% 14%;
     --chart-grid:           222 30% 12% / .07;
@@ -80,7 +108,7 @@
     --glass:                212 60% 99% / .62;
     --glass-surface:        212 60% 99% / .86;
     --glass-elevated:       212 60% 99% / .94;
-    --glass-overlay:        212 60% 99% / .92;
+    --glass-overlay:        var(--popover);
     --glass-border:         220 30% 30% / .13;
     --glass-border-strong:  220 30% 30% / .20;
     --glass-highlight:      inset 0 1px 0 hsl(0 0% 100% / .8);
@@ -102,7 +130,7 @@
 
     /* Floating panels (menus, popovers, tooltips, search results): translucent,
        blurred behind the panel only. Opaque enough to read over charts and cards. */
-    --glass-pop:            212 40% 99% / .62;
+    --glass-pop:            var(--popover);
     --glass-pop-border:     220 24% 30% / .16;
     /* Sheen = the glass highlight layers above the fill: subtle blue tint and soft white falloff.
        Edge = inner light that separates the panel from the page. Shared by menus, popovers, dialogs. */
@@ -116,7 +144,7 @@
     --shadow-1: 0 1px 2px hsl(222 40% 20% / .05), 0 1px 1px hsl(222 40% 20% / .03);
     --shadow-2: 0 3px 12px hsl(222 40% 20% / .08);
     --shadow-3: 0 8px 24px hsl(222 40% 20% / .10);
-    --shadow-brand: 0 22px 40px -22px hsl(217 82% 39% / .55);
+    --shadow-brand: var(--shadow-2);
     --scrim: 222 30% 8%;
     --focus-ring: 0 0 0 2px hsl(var(--background)), 0 0 0 4px hsl(var(--ring));
 
@@ -130,17 +158,18 @@
     --dot: 222 20% 12% / .05;
 
     /* ── Motion ── */
-    --dur-fast: 120ms;
-    --dur: 200ms;
+    --dur-fast: 125ms;
+    --dur: 160ms;
     --dur-slow: 320ms;
     --ease-out: cubic-bezier(.16, 1, .3, 1);
     --dur-route: 420ms;
     --ease-route: cubic-bezier(.4, 0, .2, 1);
-    --dur-section-out: 170ms;
-    --dur-section-in: 350ms;
-    --dur-indicator: 520ms;
+    --dur-panel: 240ms;
+    --dur-feedback: 180ms;
+    --stagger-step: 15ms;
+    --dur-indicator: 240ms;
     --ease-section: cubic-bezier(.33, 0, .2, 1);
-    --dur-hover: 200ms;
+    --dur-hover: var(--dur);
     --enter-y: 8px;
     --dur-reveal: 640ms;
     --ease-reveal: cubic-bezier(.65, 0, .25, 1);
@@ -158,7 +187,7 @@
     --sidebar-accent: 220 22% 94%;
     --sidebar-accent-foreground: 222 32% 11%;
     --sidebar-border: 220 20% 90%;
-    --sidebar-ring: 217 78% 48%;
+    --sidebar-ring: var(--ring);
 
     /* ── Colour-value aliases ──
        Feature components (FnOTable, HealthPanel, SymbolSearch, MarketIndexStrip…)
@@ -198,41 +227,45 @@
     --sh-1: var(--shadow-1);
     --sh-2: var(--shadow-2);
     --sh-3: var(--shadow-3);
-    --r-sm: 6px; --r-md: 8px; --r-lg: 10px; --r-xl: 12px;
+    --r-sm: 6px; --r-md: var(--radius); --r-lg: 10px; --r-xl: var(--radius-card);
     --ff-body: 'Geist', -apple-system, system-ui, sans-serif;
     --ff-mono: 'Geist Mono', 'SF Mono', ui-monospace, monospace;
     --ff-display: 'Geist', -apple-system, system-ui, sans-serif;
   }
 
   .dark {
-    --background:           222 16% 6.5%;
-    --foreground:           210 22% 94%;
+    --ledger-gold-ink: 40 60% 68%;
+    --ledger-mark-ink: 214 19% 43%;
+    --on-brand: 0 0% 100%;
+    --brand-foreground: var(--primary-foreground);
+    --background:           220 21% 5.5%;
+    --foreground:           36 24% 94%;
     --card:                 222 14% 9.5%;
-    --card-foreground:      210 22% 94%;
+    --card-foreground:      var(--foreground);
     --popover:              222 14% 11%;
-    --popover-foreground:   210 22% 94%;
-    --surface-2:            222 12% 12.5%;
-    --surface-3:            222 10% 15.5%;
-    --secondary:            222 10% 14%;
+    --popover-foreground:   var(--foreground);
+    --surface-2:            220 17% 12%;
+    --surface-3:            220 15% 16%;
+    --secondary:            220 16% 14%;
     --secondary-foreground: 214 14% 82%;
-    --muted:                222 10% 14%;
-    --muted-foreground:     216 10% 64%;
-    --faint-foreground:     216 8% 58%;
+    --muted:                var(--secondary);
+    --muted-foreground:     216 13% 72%;
+    --faint-foreground:     216 10% 66%;
 
-    --primary:              217 85% 60%;
+    --primary:              40 60% 65%;
     --primary-foreground:   222 30% 8%;
-    --accent:               216 30% 18%;
+    --accent:               37 23% 18%;
     --accent-foreground:    210 30% 92%;
-    --brand:                217 85% 60%;
-    --brand-strong:         217 82% 39%;
-    --brand-ink:            217 90% 72%;
+    --brand:                var(--primary);
+    --brand-strong:         218 38% 26%;
+    --brand-ink:            var(--ledger-gold-ink);
     --destructive:          356 72% 63%;
     --destructive-foreground: 24 12% 9%;
 
-    --border:               220 10% 17%;
-    --border-strong:        220 10% 27%;
-    --input:                220 10% 48%;
-    --ring:                 217 85% 60%;
+    --border:               218 14% 22%;
+    --border-strong:        219 12% 35%;
+    --input:                217 11% 54%;
+    --ring:                 var(--ledger-gold-ink);
 
     --profit:               152 62% 56%;
     --profit-foreground:    152 58% 92%;
@@ -241,10 +274,10 @@
     --warning:              38 92% 62%;
     --warning-foreground:   38 88% 94%;
 
-    --chart-1:              217 85% 60%;
-    --chart-2:              210 20% 85%;
-    --chart-3:              264 68% 72%;
-    --chart-4:              190 45% 58%;
+    --chart-1:              212 52% 71%;
+    --chart-2:              var(--ledger-gold);
+    --chart-3:              178 40% 60%;
+    --chart-4:              18 56% 68%;
     --chart-5:              216 12% 62%;
     --chart-ink:            210 18% 84%;
     --chart-grid:           210 40% 100% / .07;
@@ -252,7 +285,7 @@
     --glass:                222 14% 9% / .86;
     --glass-surface:        222 14% 9.5% / .92;
     --glass-elevated:       222 14% 11% / .96;
-    --glass-overlay:        222 14% 11% / .94;
+    --glass-overlay:        var(--popover);
     --glass-border:         210 30% 100% / .08;
     --glass-border-strong:  210 30% 100% / .12;
     --glass-highlight:      inset 0 1px 0 hsl(210 60% 100% / .05);
@@ -265,7 +298,7 @@
     --on-night:             210 40% 98%;
     --on-night-dim:         210 24% 76%;
     --night-rim:            inset 0 1px 0 hsl(210 70% 100% / .12);
-    --glass-pop:            222 14% 10% / .92;
+    --glass-pop:            var(--popover);
     --glass-pop-border:     210 30% 100% / .10;
     --glass-sheen:
       linear-gradient(160deg, hsl(210 60% 100% / .04), transparent 45%);
@@ -275,7 +308,7 @@
     --shadow-1: 0 1px 2px hsl(222 60% 3% / .25);
     --shadow-2: 0 2px 8px hsl(222 60% 3% / .22);
     --shadow-3: 0 6px 18px hsl(222 60% 3% / .28);
-    --shadow-brand: 0 1px 4px hsl(217 80% 30% / .25);
+    --shadow-brand: var(--shadow-2);
     --scrim: 222 30% 3%;
 
     --grad-primary:       none;
@@ -291,7 +324,7 @@
     --sidebar-accent: 222 24% 14%;
     --sidebar-accent-foreground: 210 30% 95%;
     --sidebar-border: 220 16% 16%;
-    --sidebar-ring: 217 85% 60%;
+    --sidebar-ring: var(--ring);
   }
 }
 @layer base {
@@ -300,7 +333,7 @@
   html.dark { color-scheme: dark; }
   body {
     @apply bg-background text-foreground antialiased;
-    font-family: 'Geist', system-ui, sans-serif;
+    font-family: var(--ff-body);
     font-feature-settings: "cv01","cv02","ss01";
     /* clip, not hidden: hidden turns body into a scroll container, which
        silently disables every position: sticky descendant. */
@@ -308,7 +341,7 @@
     -webkit-overflow-scrolling: touch;
   }
   .font-mono { font-family: 'Geist Mono', monospace; }
-  .font-serif { font-family: var(--ff-body); }
+  table { font-variant-numeric: lining-nums tabular-nums; }
   ::selection { background: hsl(var(--brand) / .28); }
 }
 
@@ -648,6 +681,7 @@
     animation-duration: 1ms !important;
     animation-delay: 0ms !important;
     animation-iteration-count: 1 !important;
+    transition-delay: 0ms !important;
     transition-duration: 1ms !important;
   }
   button:active { transform: none; }
@@ -670,8 +704,9 @@
   to   { opacity: 1; transform: none; filter: none; }
 }
 .zf-route { animation: zf-route-in var(--dur-route) var(--ease-route) backwards; }
-/* A routed view fades as one piece: its own staggered entrances would compound with it. */
-.zf-route .zl-in, .zf-route .zl-in-preview, .zf-route .zf-in, .zf-route .animate-fade-up { animation: none; }
+/* The landing sequence owns its timing. Keep generic route motion elsewhere. */
+.zf-route:has(.zl-hero) { animation: none; }
+.zf-route .zf-in, .zf-route .animate-fade-up { animation: none; }
 @media (prefers-reduced-motion: no-preference) {
   html[data-route-transition]::view-transition-old(root),
   html[data-route-transition]::view-transition-new(root) { mix-blend-mode: normal; }
@@ -727,15 +762,15 @@
   display: flex;
   flex-direction: column;
   gap: 6px;
-  padding: 16px 18px;
+  padding: var(--space-4) var(--panel-pad);
   border-radius: var(--radius-card);
-  border: 1px solid hsl(var(--border));
+  border: var(--stroke) solid hsl(var(--border));
   background: hsl(var(--card));
   box-shadow: var(--card-rim), var(--shadow-1);
 }
 .zf-kpi-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .zf-kpi-label {
-  font-size: 10px;
+  font-size: var(--type-label);
   font-weight: 600;
   letter-spacing: 0.09em;
   text-transform: uppercase;
@@ -744,7 +779,7 @@
 .zf-kpi-action { display: inline-flex; align-items: center; color: hsl(var(--muted-foreground)); }
 .zf-kpi-value {
   font-family: var(--ff-mono);
-  font-size: 24px;
+  font-size: var(--type-figure);
   font-weight: 600;
   line-height: 1.15;
   font-variant-numeric: tabular-nums;
@@ -822,4 +857,25 @@ input, textarea, select { min-width: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; }
+}
+
+@media (forced-colors: active) {
+  *:focus-visible { outline: 2px solid Highlight !important; outline-offset: 2px; }
+  button, a, input, select, textarea, [role="button"], [role="tab"], [role="checkbox"] {
+    forced-color-adjust: auto;
+  }
+  .zf-card, .glass-card, .glass-overlay, .glass-pop, [role="dialog"], .zl-preview, .zl-pv-card, .zl-final {
+    border: 1px solid CanvasText !important;
+  }
+  .zf-rbtn[aria-current="page"],
+  [role="tab"][aria-selected="true"],
+  [aria-pressed="true"],
+  .zf-pill-active {
+    outline: 2px solid Highlight !important;
+    outline-offset: -2px;
+  }
+  .zf-dot, .zl-pulse, .zf-market i, .zf-status i, .zf-meter-seg, .zf-legend-dot {
+    forced-color-adjust: none;
+    border: 1px solid CanvasText;
+  }
 }

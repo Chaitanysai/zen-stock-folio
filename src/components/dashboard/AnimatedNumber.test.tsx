@@ -11,7 +11,11 @@ describe("OdometerInr", () => {
 
   it("updates values and preserves negative signs", () => {
     const { container, rerender } = render(<OdometerInr value={1250} />);
+    expect(container.firstElementChild).not.toHaveAttribute("data-updated");
+    const original = container.firstElementChild;
     rerender(<OdometerInr value={-480} />);
+    expect(container.firstElementChild).toBe(original);
+    expect(original).toHaveAttribute("data-updated", "true");
     expect(container.textContent).toBe("−₹480");
   });
 

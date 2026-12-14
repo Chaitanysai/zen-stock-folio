@@ -1,6 +1,7 @@
+import { ScreenFilter } from "./dashboard/ScreenFilter";
 import { useId, useState } from "react";
 import { PortfolioStock, TradeJournalEntry } from "@/data/sampleData";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
@@ -14,6 +15,10 @@ interface TradeJournalProps {
 const TradeJournal = ({ stocks, onUpdateNotes }: TradeJournalProps) => {
   const [editTicker, setEditTicker] = useState<string | null>(null);
   const [form, setForm] = useState<TradeJournalEntry>({});
+  const [query, setQuery] = useState("");
+  const visible = stocks.filter(stock =>
+    [stock.ticker, stock.stockName, stock.entryDate, ...Object.values(stock.notes ?? {})]
+      .join(" ").toLowerCase().includes(query.trim().toLowerCase()));
   const uid = useId();
 
   const openEdit = (stock: PortfolioStock) => {
@@ -33,7 +38,7 @@ const TradeJournal = ({ stocks, onUpdateNotes }: TradeJournalProps) => {
       <div className="flex items-center gap-3 border-b border-border p-4 sm:px-5">
         <BookOpen className="h-4 w-4 text-primary" />
         <div>
-          <h2 className="text-lg font-semibold">Trade Journal</h2>
+          <h2 className="text-lg font-semibold">Trading notes</h2>
           <p className="text-xs text-muted-foreground mt-1">Record your reasoning, strategy, and lessons for each trade</p>
         </div>
       </div>
@@ -48,27 +53,30 @@ const TradeJournal = ({ stocks, onUpdateNotes }: TradeJournalProps) => {
         </div>
       ) : (
       <div className="p-4 sm:p-5">
+        <ScreenFilter label="Search symbols or notes" value={query} count={visible.length} onChange={setQuery} />
         <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
-          {stocks.map(stock => {
+          {visible.map(stock => {
             const hasNotes = stock.notes && Object.values(stock.notes).some(v => v);
             return (
-              <div key={stock.ticker} className="rounded-xl border border-border bg-secondary/40 p-4 transition-colors hover:border-primary/25">
-                <div className="mb-3 flex items-start justify-between gap-2">
-                  <div className="min-w-0">
-                    <div className="font-mono text-sm font-semibold text-primary">{stock.ticker}</div>
-                    <div className="mt-0.5 truncate text-xs text-muted-foreground">{stock.stockName}</div>
+              <div key={stock.ticker} className="ledger-note rounded-xl border border-border bg-card p-4 transition-colors hover:border-primary/25">
+                <div className="mb-3 grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-2">
+                  <div className="contents">
+                    <div className="self-center font-mono text-sm font-semibold text-primary">{stock.ticker}</div>
+                    <div className="col-span-full text-xs leading-relaxed text-muted-foreground">{stock.stockName}</div>
+                    {stock.entryDate && <p className="ledger-date col-span-full">Entered {stock.entryDate}</p>}
                   </div>
                   <Dialog>
                     <DialogTrigger asChild>
-                      <Button variant="ghost" size="sm" className="h-8 shrink-0 gap-1.5 text-xs" onClick={() => openEdit(stock)}>
+                      <Button variant="ghost" size="sm" className="col-start-2 row-start-1 h-8 gap-1.5 text-xs" onClick={() => openEdit(stock)}>
                         <MessageSquare className="h-3 w-3" /> {hasNotes ? "Edit" : "Add Notes"}
                       </Button>
                     </DialogTrigger>
-                    <DialogContent className="sm:max-w-lg bg-card border-border" aria-describedby={undefined}>
+                    <DialogContent className="ledger-feature ledger-journal sm:max-w-lg bg-card border-border">
                       <DialogHeader>
                         <DialogTitle className="text-foreground">Trade Journal — {stock.ticker}</DialogTitle>
+                        <DialogDescription>Record reasoning, market context, strategy and lessons for {stock.ticker}.</DialogDescription>
                       </DialogHeader>
-                      <div className="space-y-4">
+                      <div className="ledger-notes space-y-4">
                         <div className="space-y-1.5">
                           <Label htmlFor={`${uid}-${stock.ticker}-reason`} className="text-xs text-muted-foreground">Trade Reason</Label>
                           <Textarea

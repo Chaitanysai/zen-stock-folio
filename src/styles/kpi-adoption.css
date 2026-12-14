@@ -48,10 +48,6 @@
   min-height: 24px;
 }
 
-/* Preserve the highlighted figure's contrast on its existing night surface. */
-.zf-stat-hl .zf-stat-kpi .zf-kpi-value {
-  color: hsl(var(--on-night));
-}
 
 /* KpiStat owns loading; match the dimensions reserved by Summary before
    adoption rather than introducing a second skeleton implementation. */

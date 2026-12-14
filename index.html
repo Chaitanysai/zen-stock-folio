@@ -50,9 +50,9 @@
     <meta name="author" content="ZenFolio" />
     <meta name="application-name" content="ZenFolio" />
 
-    <!-- Theme color matching navy brand -->
-    <meta name="theme-color" content="#f5f7fa" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0c111b" media="(prefers-color-scheme: dark)" />
+    <!-- Theme color matching Sovereign Ledger Alabaster / Obsidian surfaces -->
+    <meta name="theme-color" content="#f8f6f2" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0b0d11" media="(prefers-color-scheme: dark)" />
 
     <!-- iOS PWA -->
     <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -78,9 +78,18 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/favicon.svg" />
 
-    <!-- Preconnect for Google Fonts used in app -->
+    <!--
+      Preconnect + the stylesheet itself, discovered while the HTML is parsed.
+      It used to be an `@import` at the top of src/index.css, which the browser
+      only finds after that stylesheet has arrived: one blocking round-trip
+      before first paint could start. Same families, weights and swap strategy.
+    -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600;700&family=Geist:wght@300;400;500;600;700;800;900&display=swap"
+    />
   </head>
 
   <body>

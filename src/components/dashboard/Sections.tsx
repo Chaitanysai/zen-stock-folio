@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { memo, useState } from "react";
 import { Brain, Eye, Layers, PieChart, Plus, Sparkles, X } from "lucide-react";
 import {
   AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription,
@@ -49,7 +49,9 @@ export function SectorCard({
             <Skeleton width="100%" height={12} radius={4} />
           </div>
         ) : !top ? (
-          <p className="zf-empty">Sector weights appear once you hold at least one position.</p>
+          <EmptyState icon={Layers} title="No sector allocation yet">
+            Sector weights appear once you hold at least one position.
+          </EmptyState>
         ) : (
           <>
             <p className="zf-label">
@@ -238,7 +240,7 @@ interface ChartProps {
   quote: { price: number; pct: number | null; currency: "INR" | "USD" } | null;
 }
 
-export function PriceChartCard({
+function PriceChartCardBase({
   instruments, selected, symbol, market, onSelect, range, onRange, quote,
 }: ChartProps) {
   return (
@@ -291,3 +293,10 @@ export function PriceChartCard({
     </section>
   );
 }
+
+/**
+ * Memoised alongside the candle panel it hosts: the surrounding dashboard
+ * re-renders on every quote, but this card only needs to when its instrument,
+ * range or quote actually change.
+ */
+export const PriceChartCard = memo(PriceChartCardBase);

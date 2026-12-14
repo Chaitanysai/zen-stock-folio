@@ -224,7 +224,7 @@ export default function StockNewsFeed({ stocks }: Props) {
   }
 
   return (
-    <section className="flex flex-col overflow-hidden rounded-xl border border-border/70 bg-card/85 shadow-sm backdrop-blur-md" aria-label="Holdings news">
+    <section className="ledger-news flex flex-col overflow-hidden rounded-xl border border-border bg-card" aria-label="Holdings news">
       <header className="flex flex-wrap items-center justify-between gap-3 border-b border-border/60 bg-muted/35 px-4 py-3 sm:px-5">
         <div className="flex min-w-0 items-center gap-3">
           <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground shadow-sm">
@@ -283,7 +283,7 @@ export default function StockNewsFeed({ stocks }: Props) {
               <div className="font-mono text-xl font-bold leading-6 tabular-nums">
                 {sentCounts[sentiment.key] ?? 0}
               </div>
-              <div className="mt-0.5 text-xs font-semibold r">
+              <div className="mt-0.5 text-xs font-semibold">
                 {sentiment.label}
               </div>
             </div>

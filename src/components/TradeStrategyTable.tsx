@@ -1,3 +1,4 @@
+import { ScreenFilter } from "./dashboard/ScreenFilter";
 import { useId, useState } from "react";
 import { TradeStrategy, calcPercentChange, getTargetStatus, getSLRiskIndicator, getProgressPercent } from "@/data/sampleData";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -6,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { AlertTriangle, CheckCircle2, MoreHorizontal, Pencil, Target, Trash2, XCircle } from "lucide-react";
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog";
@@ -18,6 +19,8 @@ interface TradeStrategyTableProps {
 }
 
 const TradeStrategyTable = ({ trades, onEdit, onDelete }: TradeStrategyTableProps) => {
+  const [filter, setFilter] = useState("");
+  const visibleRows = trades.filter(row => row.ticker.toLowerCase().includes(filter.trim().toLowerCase()));
   const [selected, setSelected] = useState<Set<string>>(new Set());
   const [bulkDeleteOpen, setBulkDeleteOpen] = useState(false);
   const [deleteTarget, setDeleteTarget] = useState<string | null>(null);
@@ -35,7 +38,7 @@ const TradeStrategyTable = ({ trades, onEdit, onDelete }: TradeStrategyTableProp
   };
 
   const toggleAll = () => {
-    setSelected(prev => prev.size === trades.length ? new Set() : new Set(trades.map(t => t.ticker)));
+    setSelected(prev => prev.size === visibleRows.length ? new Set() : new Set(visibleRows.map(t => t.ticker)));
   };
 
   const confirmBulkDelete = () => {
@@ -95,6 +98,10 @@ const TradeStrategyTable = ({ trades, onEdit, onDelete }: TradeStrategyTableProp
             </Button>
           )}
         </div>
+        {trades.length > 0 && (
+          <ScreenFilter label="Find a trade by ticker" value={filter} count={visibleRows.length}
+            onChange={value => { setFilter(value); setSelected(new Set()); }} />
+        )}
         {trades.length === 0 ? (
           <div className="zf-empty-state">
             <div className="zf-empty-icon" aria-hidden="true"><Target /></div>
@@ -109,9 +116,9 @@ const TradeStrategyTable = ({ trades, onEdit, onDelete }: TradeStrategyTableProp
             <TableHeader>
               <TableRow className="hover:bg-transparent border-border">
                 <TableHead className="table-header w-10">
-                  <Checkbox checked={trades.length > 0 && selected.size === trades.length} onCheckedChange={toggleAll} aria-label="Select all" />
+                  <Checkbox checked={visibleRows.length > 0 && selected.size === visibleRows.length} disabled={!visibleRows.length} onCheckedChange={toggleAll} aria-label="Select all" />
                 </TableHead>
-                <TableHead className="table-header w-8"></TableHead>
+                <TableHead className="table-header w-8"><span className="sr-only">Actions</span></TableHead>
                 <TableHead className="table-header zf-sticky-col">Ticker</TableHead>
                 <TableHead className="table-header text-right">Entry (₹)</TableHead>
                 <TableHead className="table-header text-right">Live (₹)</TableHead>
@@ -127,7 +134,7 @@ const TradeStrategyTable = ({ trades, onEdit, onDelete }: TradeStrategyTableProp
               </TableRow>
             </TableHeader>
             <TableBody>
-              {trades.map((trade) => {
+              {visibleRows.map((trade) => {
                 const pctChange = calcPercentChange(trade.entryPrice, trade.livePrice);
                 const targetStatus = getTargetStatus(trade);
                 const slRisk = getSLRiskIndicator(trade);
@@ -144,7 +151,7 @@ const TradeStrategyTable = ({ trades, onEdit, onDelete }: TradeStrategyTableProp
                             <MoreHorizontal className="h-3.5 w-3.5 text-muted-foreground" />
                           </Button>
                         </DropdownMenuTrigger>
-                        <DropdownMenuContent align="start">
+                        <DropdownMenuContent align="start" className="ledger-menu">
                           <DropdownMenuItem onClick={() => openEdit(trade)} className="gap-2 text-xs cursor-pointer">
                             <Pencil className="h-3 w-3" /> Edit Trade
                           </DropdownMenuItem>
@@ -160,6 +167,7 @@ const TradeStrategyTable = ({ trades, onEdit, onDelete }: TradeStrategyTableProp
                     <TableCell className="text-right">
                       <span className={`font-mono text-sm font-medium ${pctChange >= 0 ? "text-profit" : "text-loss"}`}>
                         {pctChange >= 0 ? "+" : "−"}{Math.abs(pctChange).toFixed(2)}%
+                        <span className="sr-only">{pctChange >= 0 ? " gain" : " loss"}</span>
                       </span>
                     </TableCell>
                     <TableCell className="text-right font-mono text-sm">₹{trade.target1}</TableCell>
@@ -169,7 +177,7 @@ const TradeStrategyTable = ({ trades, onEdit, onDelete }: TradeStrategyTableProp
                     <TableCell className="text-right font-mono text-sm text-warning">₹{trade.trailingStopLoss}</TableCell>
                     <TableCell className="min-w-[120px]">
                       <div className="flex items-center gap-2">
-                        <Progress value={progress} className="h-2 flex-1" />
+                        <Progress value={progress} aria-label={`${trade.ticker} target progress`} className="h-2 flex-1" />
                         <span className="font-mono text-xs text-muted-foreground w-8">{progress.toFixed(0)}%</span>
                       </div>
                     </TableCell>
@@ -204,9 +212,10 @@ const TradeStrategyTable = ({ trades, onEdit, onDelete }: TradeStrategyTableProp
 
       {/* Edit dialog */}
       <Dialog open={editOpen} onOpenChange={setEditOpen}>
-        <DialogContent className="sm:max-w-lg bg-card border-border" aria-describedby={undefined}>
+        <DialogContent className="ledger-feature ledger-strategy sm:max-w-lg bg-card border-border">
           <DialogHeader>
             <DialogTitle className="text-foreground">Edit Trade Strategy</DialogTitle>
+            <DialogDescription>Update entry, target, and stop-loss levels in ₹ INR.</DialogDescription>
           </DialogHeader>
           <form onSubmit={saveEdit} className="space-y-3">
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -219,6 +228,7 @@ const TradeStrategyTable = ({ trades, onEdit, onDelete }: TradeStrategyTableProp
                 <Input id={`${fid}-entry`} type="number" step="0.01" value={editForm.entryPrice} onChange={e => updateField("entryPrice", e.target.value)} className="bg-secondary border-border text-sm font-mono" />
               </div>
             </div>
+            <h3 className="ledger-divider">Targets and risk</h3>
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
               <div className="space-y-1.5">
                 <Label htmlFor={`${fid}-t1`} className="text-xs text-muted-foreground">Target 1 (₹)</Label>
@@ -250,7 +260,7 @@ const TradeStrategyTable = ({ trades, onEdit, onDelete }: TradeStrategyTableProp
 
       {/* Single delete */}
       <AlertDialog open={!!deleteTarget} onOpenChange={open => !open && setDeleteTarget(null)}>
-        <AlertDialogContent className="bg-card border-border">
+        <AlertDialogContent className="ledger-confirm bg-card border-border">
           <AlertDialogHeader>
             <AlertDialogTitle className="text-foreground">Delete Trade</AlertDialogTitle>
             <AlertDialogDescription>
@@ -266,7 +276,7 @@ const TradeStrategyTable = ({ trades, onEdit, onDelete }: TradeStrategyTableProp
 
       {/* Bulk delete */}
       <AlertDialog open={bulkDeleteOpen} onOpenChange={setBulkDeleteOpen}>
-        <AlertDialogContent className="bg-card border-border">
+        <AlertDialogContent className="ledger-confirm bg-card border-border">
           <AlertDialogHeader>
             <AlertDialogTitle className="text-foreground">Delete {selected.size} Trades</AlertDialogTitle>
             <AlertDialogDescription>

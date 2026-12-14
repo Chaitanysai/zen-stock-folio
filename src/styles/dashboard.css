@@ -12,32 +12,30 @@
    ════════════════════════════════════════════════════════════════════════════ */
 
 .zf {
-  --ff-num: 'Geist', -apple-system, system-ui, sans-serif;
+  --ff-num: var(--ff-body);
   /* Radius hierarchy: container > card > nested card > inset > control > micro.
      Pills are reserved for search, segmented controls and status chips. */
-  --zf-r-xs: 6px;
-  --zf-r-sm: 8px;
-  --zf-r-md: 10px;
-  --zf-r-lg: 12px;
-  --zf-r-xl: 14px;
-  --zf-r-2xl: 16px;
+  --zf-r-xs: var(--r-sm);
+  --zf-r-sm: var(--radius);
+  --zf-r-md: var(--r-lg);
+  --zf-r-lg: var(--radius-card);
+  --zf-r-xl: calc(var(--radius-card) + 2px);
+  --zf-r-2xl: var(--radius-panel);
   --zf-r-pill: 999px;
   --card-r: var(--zf-r-xl);
-  --radius: var(--zf-r-md);
-  --radius-card: var(--zf-r-xl);
-  --gap: 14px;
+  --gap: var(--grid-gap);
   --rail-w: 68px;
   --rail-inset: 12px;
 
   /* Layout: the top bar and the page share one side padding so their edges line up.
      The cap only matters on screens wider than ~2300px. */
-  --gutter: clamp(16px, 1.5vw, 28px);
-  --content-max: 2200px;
+  --gutter: var(--page-inset);
+  --content-max: var(--workspace-max);
   --pad-x: max(var(--gutter), calc((100% - var(--content-max)) / 2));
 
   /* Spacing tokens: cards, toolbars, controls */
-  --card-pad: 18px;
-  --tool-gap: 8px;
+  --card-pad: var(--panel-pad);
+  --tool-gap: var(--space-2);
   --ctl-h: 34px;
   --radius-ctl: var(--zf-r-sm); /* shared radius for every top-bar control + container */
   --ctl-pad: 12px;       /* shared horizontal padding inside controls */
@@ -251,19 +249,23 @@
 /* Price data as-of badge: proves auto-refresh without opening a menu. */
 .zf-price-clock {
   display: inline-flex; align-items: center; gap: 7px; align-self: flex-end;
-  padding: 0; border-radius: 0; white-space: nowrap;
-  border: 0; background: transparent;
+  padding: var(--space-1) var(--space-3); border-radius: var(--radius-ctl);
+  max-inline-size: 100%; flex-wrap: wrap; row-gap: 3px;
+  border: 1px solid hsl(var(--border)); background: hsl(var(--surface-2));
   font: 500 11px/1.4 var(--ff-mono); color: hsl(var(--muted-foreground));
 }
+.zf-page-head > * { min-width: 0; max-width: 100%; }
+.zf-price-clock span { overflow-wrap: anywhere; min-width: 0; }
+.zf-price-clock b { white-space: nowrap; }
 .zf-price-clock i { width: 6px; height: 6px; border-radius: 50%; background: hsl(var(--muted-foreground)); flex-shrink: 0; }
-.zf-price-clock i[data-live="1"] { background: hsl(var(--profit)); animation: zf-breathe 2.4s ease-in-out infinite; }
+.zf-price-clock i[data-live="1"] { background: hsl(var(--profit));  }
 .zf-price-clock b { font-weight: 700; color: hsl(var(--foreground)); font-variant-numeric: tabular-nums; }
 @keyframes zf-breathe { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
 
 /* Market pulse values flash once when a poll changes them. */
 .zf-index-tick { display: inline-flex; align-items: baseline; padding: 1px 4px; margin: -1px -4px; border-radius: 5px; }
-.zf-index-tick[data-tick="up"] { animation: zf-tick-up 1150ms ease-out both; }
-.zf-index-tick[data-tick="down"] { animation: zf-tick-down 1150ms ease-out both; }
+.zf-index-tick[data-tick="up"] { animation: zf-tick-up var(--dur-slow) ease-out both; }
+.zf-index-tick[data-tick="down"] { animation: zf-tick-down var(--dur-slow) ease-out both; }
 @keyframes zf-tick-up { from { background-color: hsl(var(--profit) / .24); } to { background-color: transparent; } }
 @keyframes zf-tick-down { from { background-color: hsl(var(--loss) / .24); } to { background-color: transparent; } }
 @media (prefers-reduced-motion: reduce) {
@@ -300,7 +302,7 @@
 .zf-page-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 2px 2px 0; }
 .zf-h1 {
   margin: 0; font-family: var(--ff-display); font-weight: 700; letter-spacing: -.04em; line-height: 1.08;
-  font-size: clamp(20px, 1.8vw, 24px); color: hsl(var(--foreground));
+  font-size: var(--type-page); color: hsl(var(--foreground));
 }
 .zf-h1 em { font-style: italic; color: hsl(var(--brand-ink)); }
 .zf-h1-plain { font-family: var(--ff-display); }
@@ -328,7 +330,7 @@
 .zf-lift:focus-within { border-color: hsl(var(--border-strong)); box-shadow: var(--shadow-2); }
 .zf-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 16px var(--card-pad) 0; }
 .zf-card-head > div { min-width: 0; }
-.zf-card-title { margin: 0; font-size: 14px; font-weight: 600; letter-spacing: -.01em; overflow-wrap: anywhere; }
+.zf-card-title { margin: 0; font-size: var(--type-card); font-weight: 600; letter-spacing: -.01em; overflow-wrap: anywhere; }
 .zf-card-sub { margin: 3px 0 0; font-size: 11.5px; color: hsl(var(--muted-foreground)); overflow-wrap: anywhere; }
 .zf-card-body { padding: 14px var(--card-pad) var(--card-pad); min-width: 0; }
 .zf-label { font-size: 12px; font-weight: 500; color: hsl(var(--muted-foreground)); }
@@ -501,11 +503,8 @@
 .zf-stat-movers {
   display: grid; gap: 6px; margin-top: 12px; padding-top: 10px;
   border-top: 1px solid hsl(var(--border) / .9);
-  /* On phones and tablets the highlight card spans the full width; the
-     two-column rows would otherwise stretch to the card's full length. */
   max-width: 26rem;
 }
-.zf-stat-hl .zf-stat-movers { border-top-color: hsl(var(--on-night) / .18); }
 /* Two rows per mover: label and amount, then instrument and percentage. The
    narrow stat tile leaves the ticker no room beside the figure on one line. */
 .zf-stat-mover {
@@ -521,7 +520,6 @@
 .zf-stat-mover b { grid-column: 2; text-align: right; font-weight: 650; white-space: nowrap; }
 .zf-stat-mover em { font-style: normal; opacity: .82; white-space: nowrap; margin-left: auto; }
 .zf-stat-mover-none { grid-column: 1 / -1; opacity: .8; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.zf-stat-hl .zf-stat-mover, .zf-stat-hl .zf-stat-mover-none { color: hsl(var(--on-night)); }
 
 /* Compact per-holding day change: ticker and percentage only. Bounded and
    scrollable: a book can hold more rows than any tile can show, and the tile
@@ -544,12 +542,6 @@
 /* The hero's surface lives with the other glass recipes further down, after the
    `.zf-card` base, so it can override the card fill it shares specificity with.
    This block keeps only what the hero says about its own contents. */
-.zf-stat-hl { color: hsl(var(--on-night)); }
-.zf-stat-hl > * { position: relative; }
-.zf-stat-hl .zf-label,
-.zf-stat-hl .zf-stat-cap { color: hsl(var(--on-night-dim)); }
-.zf-stat-hl .zf-chip-ico { background: hsl(var(--on-night) / .10); color: hsl(var(--on-night)); }
-.zf-stat-hl .zf-delta { background: hsl(var(--on-night) / .12); color: hsl(var(--on-night)); }
 
 /* P&L chart card */
 .zf-pnl { padding: var(--card-pad); gap: 14px; }
@@ -601,7 +593,7 @@
 .zf-searchpill:focus-within { border-color: hsl(var(--ring)); box-shadow: 0 0 0 3px hsl(var(--brand) / .18); }
 .zf-searchpill svg { width: 16px; height: 16px; color: hsl(var(--muted-foreground)); flex-shrink: 0; }
 .zf-searchpill input {
-  flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: inherit; font: 500 13.5px var(--ff-body);
+  flex: 1; min-width: 0; min-height: calc(var(--ctl-h) - 2px); border: 0; outline: 0; background: transparent; color: inherit; font: 500 13.5px var(--ff-body);
 }
 .zf-searchpill input::placeholder { color: hsl(var(--faint-foreground)); }
 .zf-searchpill input:focus-visible { box-shadow: none; }
@@ -764,7 +756,7 @@
 }
 .zf-empty-icon svg { width: 21px; height: 21px; }
 .zf-empty-title { margin: 0; font-size: 15px; font-weight: 650; letter-spacing: -.01em; }
-.zf-empty-body { margin: 0; font-size: 13px; line-height: 1.6; color: hsl(var(--muted-foreground)); max-width: 380px; }
+.zf-empty-body { margin: 0; font-size: var(--type-support); line-height: 1.6; color: hsl(var(--muted-foreground)); max-width: 380px; }
 .zf-empty-actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 12px; }
 .zf-empty { padding: 28px 20px; text-align: center; color: hsl(var(--muted-foreground)); font-size: 13px; line-height: 1.6; }
 
@@ -967,7 +959,7 @@
 .zf-subtab-count { display: inline-flex; align-items: center; justify-content: center; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 4px; font: 600 10.5px var(--ff-mono); background: hsl(var(--foreground) / .1); }
 
 .zf-panel-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding: 14px var(--card-pad); border-bottom: 1px solid hsl(var(--border)); }
-.zf-panel-title { font-size: 16px; font-weight: 650; letter-spacing: -.015em; margin: 0; }
+.zf-panel-title { font-size: var(--type-section); font-weight: 650; letter-spacing: -.015em; margin: 0; }
 .zf-panel-sub { font-size: 12px; color: hsl(var(--muted-foreground)); margin-top: 3px; font-variant-numeric: tabular-nums; }
 .zf-hbtn {
   width: 36px; height: 36px; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
@@ -1022,22 +1014,6 @@
   box-shadow: none;
 }
 
-/* The hero: Today's P&L. Deep night glass in both themes — the page's single
-   dominant figure, and the one surface where the atmosphere shows through. Not
-   a full-bleed orange slab: orange stays an accent while the surface belongs to
-   the cool ink family. Declared after `.zf-card` because it shares specificity
-   with it and must win. */
-.zf-card.zf-stat-hl {
-  border-color: hsl(var(--brand) / .30);
-  color: hsl(var(--on-night));
-  background: hsl(var(--night-deep));
-  box-shadow: none;
-}
-.zf-card.zf-stat-hl::before {
-  content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
-  background: none;
-}
-.zf-card.zf-stat-hl:hover { border-color: hsl(var(--on-night) / .2); }
 .zf-top .zf-glass,
 .zf-rail {
   background: hsl(var(--card));
@@ -1056,12 +1032,7 @@
    Today's P&L is the largest number on the page; portfolio value steps down so
    the two stop competing at the same weight. */
 .zf-balance-val { font-size: clamp(26px, 2.2vw, 32px); }
-.zf-stat-hl .zf-stat-val {
-  font-size: clamp(26px, 18cqi, 40px);
-  line-height: 1.04;
-  letter-spacing: -.04em;
-  font-weight: 650;
-}
+
 .zf-stat-val { letter-spacing: -.035em; }
 
 /* ── Overview hierarchy: emphasis comes from data scale and labels, not glow.
@@ -1093,16 +1064,11 @@
   border-color: hsl(var(--border));
   box-shadow: var(--shadow-1);
 }
-/* Supporting metrics are deliberately flatter, so the P&L remains the one
-   dark, luminous surface rather than competing with four identical cards. */
-.zf-home .zf-stat:not(.zf-stat-hl) {
+.zf-home .zf-stat {
   border-radius: var(--radius-card);
   background: hsl(var(--card));
   border-color: hsl(var(--border));
   box-shadow: var(--shadow-1);
-}
-.zf-home .zf-card.zf-stat-hl {
-  border-radius: var(--radius-card);
 }
 /* The chart is a calibrated analysis field, not another floating white card. */
 .zf-home .zf-pnl {
@@ -1125,14 +1091,14 @@
   border-color: hsl(var(--border));
   box-shadow: var(--shadow-1);
 }
-.zf-home .zf-price-clock { border-color: hsl(var(--brand) / .24); background: hsl(var(--accent)); }
+
 
 .dark .zf-home {
   --chart-ink: 210 18% 84%;
 }
 .dark .zf-home .zf-h1 em { color: hsl(var(--brand-ink)); }
 .dark .zf-home .zf-balance,
-.dark .zf-home .zf-stat:not(.zf-stat-hl),
+.dark .zf-home .zf-stat,
 .dark .zf-home .zf-holdings {
   background: hsl(var(--card));
   border-color: hsl(var(--border));
@@ -1148,32 +1114,19 @@
 }
 .dark .zf-home .zf-pnl-chart .recharts-text { fill: hsl(var(--muted-foreground)); }
 .dark .zf-home .zf-pnl-panel .recharts-cartesian-grid line { stroke: hsl(var(--border)); }
-.dark .zf-home .zf-price-clock { background: hsl(var(--accent)); border-color: hsl(var(--brand) / .28); color: hsl(var(--foreground)); }
+
 
 /* ════════ MOTION ════════ */
 @keyframes zf-spin { to { transform: rotate(360deg); } }
 @keyframes zf-fade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes zf-pulse { 50% { opacity: .55; } }
-/* Section swap: outgoing body drifts up while fading to a faint layer, then the
-   incoming body settles in from below. It never reaches full transparency, so the
-   content area is never empty between sections.
-   Timing is mirrored by SECTION_OUT_MS / SECTION_IN_MS in pages/Index.tsx. */
-@keyframes zf-section-out { to { opacity: .4; transform: translate3d(0, -6px, 0); } }
-@keyframes zf-section-in { from { opacity: .4; transform: translate3d(0, 10px, 0); } to { opacity: 1; transform: none; } }
-/* Entrance runs once, staggered in reading order (12 slots × 45ms; the first
-   screenful lands inside 240ms). Blur-up rather than a slide — the card resolves
-   into focus, which reads as depth instead of content arriving late. */
-@keyframes zf-card-in {
-  from { opacity: 0; transform: translate3d(0, 16px, 0) scale(.99); filter: blur(6px); }
-  to   { opacity: 1; transform: none; filter: blur(0); }
+/* Route content is interactive immediately. Only the incoming group moves. */
+@keyframes ledger-arrive {
+  from { opacity: .82; translate: 0 4px; }
+  to { opacity: 1; translate: none; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .zf-in {
-    animation: zf-card-in var(--dur-reveal) var(--ease-lucid) both;
-    animation-delay: calc(min(var(--i, 0), 11) * 18ms);
-  }
-  .zf-section-body[data-phase="leaving"] { animation: zf-section-out var(--dur-section-out) var(--ease-out) both; }
-  .zf-section-body[data-phase="entering"] { animation: zf-section-in var(--dur-section-in) var(--ease-section) both; }
+  .zf .zf-tab-panel { animation: ledger-arrive var(--dur-panel) var(--ease-out) backwards; }
   .zf-empty-state { animation: zf-fade var(--dur-slow) var(--ease-out) both; }
 }
 
@@ -1238,7 +1191,7 @@
   .zf-notice { order: 0; border-radius: 6px; }
   .zf-stats { gap: 10px; grid-auto-rows: auto; }
   .zf-stat { padding: 14px; min-height: 132px; }
-  .zf-stat-hl { grid-column: 1 / -1; min-height: 116px; }
+  .zf-home .zf-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .zf-searchpill { width: 100%; flex: 1 1 180px; }
   .zf-tab-panel { min-height: 60vh; }
 }
@@ -1259,18 +1212,12 @@
   .zf a[href*="tradingview.com"] { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; }
 }
 @media (max-width: 420px) {
-  .zf-market { position: relative; width: 44px; padding: 0; margin: 0; justify-content: center; }
-  .zf-market-text {
-    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden;
-    clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
-  }
   .zf-tiles { grid-template-columns: minmax(0, 1fr); }
   .zf-tile { flex-direction: row; align-items: center; flex-wrap: wrap; gap: 4px 10px; }
   .zf-tile-val { margin-left: auto; }
   .zf-tile-cap { flex-basis: 100%; order: 3; padding-left: 38px; margin-top: -4px; }
   .zf-balance-actions { grid-template-columns: 1fr 1fr; }
   .zf-stats { grid-template-columns: minmax(0, 1fr); grid-auto-rows: auto; }
-  .zf-stat-hl { grid-column: auto; }
   .zf-stat { min-height: 0; }
 }
 
@@ -1460,6 +1407,10 @@
 .zf-skel-holdings { gap: 14px; }
 .zf-skel-row { display: flex; align-items: center; gap: 12px; min-height: 56px; padding-top: 10px; border-top: 1px solid hsl(var(--border)); }
 .zf-skel-stack { display: flex; flex-direction: column; gap: 16px; }
+/* Loading state for a lazily fetched section: same card vocabulary as the
+   shell skeleton, sized for a panel rather than a whole page. */
+.zf-section-skel { display: flex; flex-direction: column; gap: 16px; animation: zf-fade var(--dur-fast) var(--ease-out) both; }
+.zf-section-skel .zf-skel-card { box-shadow: none; }
 @media (max-width: 1100px) {
   .zf-skel-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .zf-skel-columns { grid-template-columns: 1fr; }
@@ -1515,15 +1466,16 @@
 .zf-closecard-symbol { margin: 0; font: 700 13px var(--ff-body); }
 .zf-closecard-name {
   margin: 2px 0 0; font-size: 11px; color: hsl(var(--muted-foreground));
-  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 18ch;
+  overflow-wrap: anywhere; line-height: 1.45;
 }
-.zf-closecard-price { text-align: right; font: 600 14px var(--ff-mono); }
+.zf-closecard-price { flex-shrink: 0; text-align: right; font: 600 14px var(--ff-mono); }
 .zf-closecard-move { display: block; font-size: 11px; }
 .zf-closecard-move.up { color: hsl(var(--profit)); }
 .zf-closecard-move.down { color: hsl(var(--loss)); }
 .zf-closecard-ranges { display: inline-flex; gap: 4px; }
 .zf-closecard-ranges button {
-  border: 0; background: transparent; border-radius: 4px; padding: 4px 8px;
+  min-width: 28px; min-height: 24px; border: 0; background: transparent; border-radius: 4px; padding: 4px 8px;
+  display: inline-flex; align-items: center; justify-content: center;
   font: 600 11px var(--ff-body); color: hsl(var(--muted-foreground)); cursor: pointer;
 }
 .zf-closecard-ranges button[aria-pressed="true"] { background: hsl(var(--surface-3)); color: hsl(var(--foreground)); }
@@ -1664,14 +1616,25 @@
   .zf-tab-panel select, .zf-tab-panel textarea { font-size: 16px !important; }
 }
 .zf-table-status { padding: 34px 20px; text-align: center; font-size: 13px; color: hsl(var(--muted-foreground)); }
-.zf-link { border: 0; background: transparent; padding: 0; color: hsl(var(--brand-ink)); font: inherit; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+.zf-link {
+  border: 0; background: transparent; min-height: 24px; padding: 2px 4px;
+  display: inline-flex; align-items: center;
+  color: hsl(var(--brand-ink)); font: inherit; text-decoration: underline; text-underline-offset: 2px; cursor: pointer;
+}
+.zf-chartgrid-attrib { display: inline-flex; align-items: center; min-height: 24px; }
+@media (max-width: 768px), (pointer: coarse) {
+  .zf-link { min-height: 44px; padding: 0 8px; }
+  .zf-th-sort { min-height: 44px; }
+  .zf-hbtn { min-width: 44px; min-height: 44px; }
+  .zf-closecard-ranges button { min-width: 44px; min-height: 44px; }
+}
 .zf-table-foot {
   display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
   padding: 12px 16px; border-top: 1px solid hsl(var(--border)); font-size: 12px; color: hsl(var(--muted-foreground));
 }
 .zf-pager { display: inline-flex; align-items: center; gap: 10px; font: 500 12px var(--ff-mono); }
 .zf-th-sort {
-  display: inline-flex; align-items: center; gap: 4px; padding: 0; border: 0; background: transparent;
+  display: inline-flex; align-items: center; gap: 4px; min-height: 24px; padding: 2px 0; border: 0; background: transparent;
   font: inherit; color: inherit; text-transform: inherit; letter-spacing: inherit; cursor: pointer; white-space: nowrap;
 }
 .zf-th-sort.is-active { color: hsl(var(--foreground)); }
@@ -1805,7 +1768,7 @@
 .zf-top .zf-assistant-trigger { width:auto; height:var(--ctl-h); gap:7px; padding-inline:var(--ctl-pad); border:0; background:transparent; }
 .zf-header-actions .zf-assistant-trigger span { font-size:12px; font-weight:600; }
 .zf-top .zf-user { min-height:calc(var(--ctl-h) + 6px); padding:3px 6px 3px 3px; border:0; background:transparent; }
-.zf-price-clock { min-height:28px; padding-block:0; }
+.zf-price-clock { min-height: 28px; }
 .zf-card, .zf-pstat, .zf-pchart, .zf-kpi, .glass-card { border-radius:var(--radius-card); box-shadow:none; }
 .zf-card:hover, .zf-tile:hover, .zf-wl-tile:hover { transform:none; box-shadow:none; }
 .zf-main { padding-top:12px; }
@@ -1862,7 +1825,7 @@
   .zf-position-mobile-list button { min-height:44px; }
 }
 @media (max-width:420px) {
-  .zf-market-text, .zf-market-time, .zf-header-actions .zf-theme-control[aria-label="Light theme"] { display:none; }
+  .zf-market-time, .zf-header-actions .zf-theme-control[aria-label="Light theme"] { display:none; }
   .zf-top { gap:6px; }
   .zf-top-left { gap:6px; }
   .zf-brand-mark, .zf-brand-mark svg { width:30px; height:30px; }
@@ -2082,16 +2045,6 @@
   .zf-top .zf-assistant-trigger { width: 44px; height: 44px; min-width: 44px; min-height: 44px; padding: 0; justify-content: center; }
   .zf-top .zf-assistant-trigger span { display: none; }
 }
-@media (max-width: 430px) {
-  .zf-top .zf-market { position: relative; width: 24px; padding: 0; margin: 0; justify-content: center; }
-  /* Keep the status readable to assistive tech when the text is visually hidden. */
-  .zf-market-exch, .zf-market-text {
-    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden;
-    clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
-  }
-  .zf-top .zf-market i { width: 7px; height: 7px; }
-  .zf-top .zf-top-group { padding-left: 2px; }
-}
 
 /* ════════ PREMIUM ROUNDED REFINEMENT ════════
    Softer enterprise geometry with a deliberate hierarchy instead of one
@@ -2207,3 +2160,172 @@
 .zf-skel, .zf-skeleton-block { border-radius: var(--zf-r-sm); }
 .zf-empty-icon { border-radius: var(--zf-r-lg); }
 
+
+/* Stack session and exchange instead of reducing the session to a color dot. */
+@media (max-width: 460px) {
+  .zf .zf-top { padding-inline: 4px; gap: 2px; }
+  .zf .zf-top-left, .zf .zf-top-right { gap: 2px; }
+  .zf .zf-top .zf-top-group { gap: 0; padding-left: 2px; }
+  .zf .zf-top .zf-market {
+    display: grid; grid-template-columns: auto auto; gap: 0 4px;
+    padding: 2px 4px; border-radius: var(--radius); font-size: 10px;
+  }
+  .zf .zf-top .zf-market i { grid-row: span 2; }
+  .zf .zf-market-text { overflow: visible; }
+}
+@media (max-width: 369px) {
+  .zf .zf-top { flex-wrap: wrap; }
+  .zf .zf-top-right { flex-wrap: wrap; }
+}
+
+/* Workspace chrome shares one surface and one selected-state treatment. */
+.zf .zf-rail {
+  background: hsl(var(--card));
+  border-color: hsl(var(--border));
+  box-shadow: var(--shadow-card);
+}
+.zf-sidebar-brand { padding-bottom: 10px; border-bottom: 1px solid hsl(var(--border)); }
+.zf-sidebar-brand-name { font-size: 17px; letter-spacing: -.035em; }
+.zf-rail-group-label {
+  font: 600 10px/1.4 var(--ff-body); text-transform: uppercase; letter-spacing: .11em;
+}
+.zf-rail .zf-rbtn {
+  transition: background-color var(--dur), color var(--dur), box-shadow var(--dur);
+}
+.zf-rail .zf-rbtn[aria-current="page"] {
+  box-shadow: inset 3px 0 hsl(var(--ledger-gold-ink));
+}
+.zf-rail .zf-rbtn[aria-current="page"] svg { stroke-width: 2.2; }
+.zf .zf-top {
+  box-shadow: var(--shadow-card);
+  border-radius: var(--radius-card);
+}
+.zf-top .zf-theme-control[aria-pressed="true"] {
+  color: hsl(var(--brand-ink)); background: hsl(var(--accent));
+}
+@media (min-width: 1081px) {
+  .zf-top .zf-search-trigger {
+    min-width: 150px; padding-inline: 10px;
+    background: hsl(var(--surface-2)); border: 1px solid hsl(var(--border));
+  }
+  .zf-top .zf-search-kbd { margin-left: auto; }
+  .zf-top .zf-top-group { gap: 4px; padding-left: 12px; }
+  .zf-top .zf-assistant-trigger { color: hsl(var(--brand-ink)); }
+}
+
+/* Overview: put the visual emphasis on the account total. */
+.zf-home .zf-page-head { padding-block: 6px; align-items: center; gap: 10px 16px; }
+.zf-home .zf-page-head .zf-h1 { font-size: clamp(22px, 2vw, 30px); font-weight: 650; }
+.zf-home .zf-page-head .zf-sub { color: hsl(var(--muted-foreground)); }
+.zf-home .zf-page-head .zf-price-clock { align-self: center; }
+.zf-home .zf-stats {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border: 1px solid hsl(var(--border));
+  gap: 1px; background: hsl(var(--border));
+  border-radius: var(--radius-card); overflow: hidden;
+}
+.zf-home .zf-stats .zf-stat {
+  background: hsl(var(--card)); border: 0; box-shadow: none; border-radius: 0;
+  padding: clamp(12px, 1.2vw, 20px);
+  transition: background-color var(--dur);
+}
+.zf-home .zf-stats .zf-stat:hover { background: hsl(var(--surface-2)); }
+.zf-home .zf-stats .zf-chip-ico {
+  width: 24px; height: 24px; flex-shrink: 0;
+  border-radius: var(--radius); background: hsl(var(--secondary)); color: hsl(var(--muted-foreground));
+}
+.zf-home .zf-stats .zf-stat-hl .zf-chip-ico { color: hsl(var(--ledger-gold-ink)); background: hsl(var(--ledger-gold) / .13); }
+.zf-home .zf-stats .zf-stat-top { align-items: center; }
+.zf-home .zf-row1 .zf-balance-val { font-size: clamp(29px, 2.5vw, 38px); }
+.zf-home .zf-balance .zf-inset { padding: 0; background: transparent; margin-top: 16px; }
+.zf-home .zf-balance-actions { border-bottom: 1px solid hsl(var(--border)); padding-bottom: 16px; }
+.zf-home .zf-section-overview .zf-card-head { align-items: center; }
+.zf-home .zf-section-overview .zf-card-title { font-size: 16px; }
+.zf-home .zf-section-overview .zf-pnl-panel { background: transparent; padding-inline: 0; border-top: 1px solid hsl(var(--border)); border-radius: 0; }
+.zf-home .zf-section-overview .zf-empty-icon { background: hsl(var(--secondary)); border: 0; color: hsl(var(--secondary-foreground)); }
+.zf-home .zf-row2 .zf-holdings .zf-empty-state { flex-direction: row; flex-wrap: wrap; justify-content: center; column-gap: 14px; }
+.zf-home .zf-row2 .zf-holdings .zf-empty-body { flex-basis: 100%; max-width: none; }
+@media (min-width: 901px) {
+  .zf-home .zf-rail {
+    margin: 0; height: 100dvh; border: 0; border-right: 1px solid hsl(var(--border));
+    border-radius: 0; box-shadow: none;
+  }
+  .zf-home .zf-top {
+    --zf-top-gap: 0px; --zf-top-side: 0px;
+    border: 0; border-bottom: 1px solid hsl(var(--border)); border-radius: 0;
+    padding-inline: var(--gutter); box-shadow: none;
+  }
+  .zf-home .zf-rail .zf-rbtn[aria-current="page"] {
+    background: hsl(var(--secondary)); color: hsl(var(--foreground));
+    box-shadow: inset 3px 0 hsl(var(--ledger-gold));
+  }
+  .zf-home .zf-rail .zf-rbtn[aria-current="page"] svg { color: hsl(var(--brand-ink)); }
+}
+@media (max-width: 480px) {
+  .zf-home .zf-stats .zf-stat .zf-label { font-size: 11.5px; }
+  .zf-home .zf-stats .zf-stat-cap { font-size: 11px; }
+  .zf-home .zf-stats .zf-kpi-head { gap: 4px; }
+  .zf-home .zf-stats .zf-chip-ico { width: 20px; height: 20px; }
+  .zf-home .zf-stats .zf-chip-ico svg { width: 13px; height: 13px; }
+  .zf-home .zf-page-head .zf-sub { max-width: 28ch; }
+}
+@media (max-width: 359px) {
+  .zf-home .zf-stats { grid-template-columns: minmax(0, 1fr); }
+}
+.zf-home .zf-h1 span { color: hsl(var(--brand-ink)); }
+.zf-home .zf-row1 { gap: var(--grid-gap); }
+.zf-home .zf-row1 .zf-balance {
+  background: hsl(var(--surface-2)); box-shadow: inset 0 3px hsl(var(--ledger-gold)), var(--shadow-card);
+}
+.zf-home .zf-balance-val { font-variant-numeric: tabular-nums; }
+.zf-home .zf-stat .zf-label { font-weight: 600; color: hsl(var(--secondary-foreground)); }
+.zf-home .zf-stat .zf-stat-val {
+  font-size: clamp(19px, 15cqi, 28px);
+  overflow-wrap: anywhere; white-space: normal;
+  font-variant-numeric: tabular-nums; line-height: 1.15;
+}
+.zf-home .zf-stat .zf-kpi-head { align-items: center; }
+.zf-home .zf-stat .zf-kpi-foot { min-height: 0; }
+.zf-home .zf-stat-cap { line-height: 1.4; }
+.zf-home .zf-stat, .zf-home .zf-balance {
+  transition: border-color var(--dur), box-shadow var(--dur);
+}
+.zf-home .zf-card-head { padding-top: var(--space-4); }
+.zf-home .zf-card-title { letter-spacing: -.02em; }
+.zf-home .zf-card-sub { font-size: 12px; line-height: 1.45; }
+.zf-home .zf-section-overview .zf-empty-state {
+  padding: clamp(16px, 1.6vw, 24px) 16px; gap: 8px;
+}
+.zf-home .zf-empty-icon {
+  color: hsl(var(--ledger-gold-ink));
+  background: hsl(var(--ledger-gold) / .1);
+  border: 1px solid hsl(var(--ledger-gold) / .24);
+  border-radius: var(--radius-card);
+}
+.zf-home .zf-empty-body { max-width: 40ch; }
+.zf-home .zf-sector .zf-card-body:has(.zf-empty-state) {
+  display: grid; flex: 1; align-items: center; padding-top: 0;
+}
+.zf-home .zf-ai-text { margin-top: 0; line-height: 1.6; }
+.zf-home .zf-pricechart .zf-chartbar { gap: var(--space-2); }
+.zf-home .zf-row1 .zf-stat { display: flex; justify-content: center; }
+.zf-home .zf-row1 .zf-stat > div:only-child { flex: none; }
+.zf-home .zf-stat:has(.zf-stat-top) { justify-content: center; }
+.zf-home .zf-row1 .zf-stat:has(.zf-stat-top) > div:last-child { flex: none; }
+.zf-home .zf-stat .zf-kpi-value { min-width: 0; }
+.zf-home .zf-empty-actions { margin-top: 6px; }
+.zf-home .zf-pnl-panel:has(.zf-empty-state) { min-height: 0; }
+.zf-home .zf-pnl-panel .zf-empty-state { flex: 1; justify-content: center; }
+@media (hover: hover) {
+  .zf-home .zf-row1 .zf-balance:hover {
+    border-color: hsl(var(--ledger-gold-ink) / .55);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .zf-home .zf-row1 :is(.zf-stat, .zf-balance).zf-in {
+    animation: ledger-arrive var(--dur-panel) calc(min(var(--i, 0), 4) * var(--stagger-step)) var(--ease-out) backwards;
+  }
+  .zf-home .zf-section-overview :is(.zf-empty-state, .recharts-wrapper) {
+    animation: zf-fade var(--dur-panel) var(--ease-out) backwards;
+  }
+}

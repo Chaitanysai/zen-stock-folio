@@ -1,11 +1,12 @@
-import { useState } from "react";
+import { ScreenFilter } from "./dashboard/ScreenFilter";
+import { useRef, useState } from "react";
 import { WatchlistStock, getWatchlistStatus } from "@/data/sampleData";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { CircleCheck, Eye, MoreHorizontal, Pencil, Plus, Target, Trash2, TriangleAlert } from "lucide-react";
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog";
@@ -35,6 +36,8 @@ const EMPTY_ADD_FORM: WatchlistDraft = {
 };
 
 const WatchlistTable = ({ watchlist, onAdd, onEdit, onDelete }: WatchlistTableProps) => {
+  const [filter, setFilter] = useState("");
+  const visibleRows = watchlist.filter(row => row.stockName.toLowerCase().includes(filter.trim().toLowerCase()));
   const [selected, setSelected] = useState<Set<string>>(new Set());
   const [bulkDeleteOpen, setBulkDeleteOpen] = useState(false);
   const [deleteTarget, setDeleteTarget] = useState<string | null>(null);
@@ -44,12 +47,13 @@ const WatchlistTable = ({ watchlist, onAdd, onEdit, onDelete }: WatchlistTablePr
   const [addOpen, setAddOpen] = useState(false);
   const [addForm, setAddForm] = useState<WatchlistDraft>(EMPTY_ADD_FORM);
   const [addError, setAddError] = useState<string | null>(null);
+  const addTickerRef = useRef<HTMLInputElement>(null);
 
   const toggleSelect = (name: string) => {
     setSelected(prev => { const n = new Set(prev); if (n.has(name)) n.delete(name); else n.add(name); return n; });
   };
   const toggleAll = () => {
-    setSelected(prev => prev.size === watchlist.length ? new Set() : new Set(watchlist.map(w => w.stockName)));
+    setSelected(prev => prev.size === visibleRows.length ? new Set() : new Set(visibleRows.map(w => w.stockName)));
   };
   const confirmBulkDelete = () => { selected.forEach(n => onDelete(n)); setSelected(new Set()); setBulkDeleteOpen(false); };
   const confirmDelete = () => { if (deleteTarget) { onDelete(deleteTarget); setDeleteTarget(null); } };
@@ -111,6 +115,7 @@ const WatchlistTable = ({ watchlist, onAdd, onEdit, onDelete }: WatchlistTablePr
     const result = buildWatchlistStock(addForm, watchlist);
     if (result.status === "error") {
       setAddError(result.error);
+      addTickerRef.current?.focus();
       return;
     }
     onAdd(result.stock);
@@ -138,9 +143,13 @@ const WatchlistTable = ({ watchlist, onAdd, onEdit, onDelete }: WatchlistTablePr
             </Button>
           </div>
         </div>
+        {watchlist.length > 0 && (
+          <ScreenFilter label="Find a watchlist symbol" value={filter} count={visibleRows.length}
+            onChange={value => { setFilter(value); setSelected(new Set()); }} />
+        )}
         {watchlist.length === 0 ? (
-          <div className="px-6 py-12 text-center">
-            <div className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-secondary">
+          <div className="zf-empty-state">
+            <div className="zf-empty-icon">
               <Plus className="h-5 w-5 text-muted-foreground" />
             </div>
             <h3 className="text-sm font-semibold text-foreground">No watchlist stocks yet</h3>
@@ -158,9 +167,9 @@ const WatchlistTable = ({ watchlist, onAdd, onEdit, onDelete }: WatchlistTablePr
             <TableHeader>
               <TableRow className="hover:bg-transparent border-border">
                 <TableHead className="table-header w-10">
-                  <Checkbox checked={watchlist.length > 0 && selected.size === watchlist.length} onCheckedChange={toggleAll} aria-label="Select all" />
+                  <Checkbox checked={visibleRows.length > 0 && selected.size === visibleRows.length} disabled={!visibleRows.length} onCheckedChange={toggleAll} aria-label="Select all" />
                 </TableHead>
-                <TableHead className="table-header w-8"></TableHead>
+                <TableHead className="table-header w-8"><span className="sr-only">Actions</span></TableHead>
                 <TableHead className="table-header zf-sticky-col">Stock</TableHead>
                 <TableHead className="table-header text-right">CMP (₹)</TableHead>
                 <TableHead className="table-header text-right">Entry Zone</TableHead>
@@ -175,7 +184,7 @@ const WatchlistTable = ({ watchlist, onAdd, onEdit, onDelete }: WatchlistTablePr
               </TableRow>
             </TableHeader>
             <TableBody>
-              {watchlist.map((stock) => {
+              {visibleRows.map((stock) => {
                 const status = getWatchlistStatus(stock);
                 return (
                   <TableRow key={stock.stockName} className={`border-border hover:bg-accent/50 ${selected.has(stock.stockName) ? "bg-accent/30" : ""}`}>
@@ -189,7 +198,7 @@ const WatchlistTable = ({ watchlist, onAdd, onEdit, onDelete }: WatchlistTablePr
                             <MoreHorizontal className="h-3.5 w-3.5 text-muted-foreground" />
                           </Button>
                         </DropdownMenuTrigger>
-                        <DropdownMenuContent align="start">
+                        <DropdownMenuContent align="start" className="ledger-menu">
                           <DropdownMenuItem onClick={() => openEdit(stock)} className="gap-2 text-xs cursor-pointer">
                             <Pencil className="h-3 w-3" /> Edit
                           </DropdownMenuItem>
@@ -227,7 +236,7 @@ const WatchlistTable = ({ watchlist, onAdd, onEdit, onDelete }: WatchlistTablePr
           </Table>
         </div>
         <div className="zf-watch-mobile-list" role="group" aria-label="Watchlist cards">
-          {watchlist.map((stock) => {
+          {visibleRows.map((stock) => {
             const status = getWatchlistStatus(stock);
             return (
               <article className="zf-watch-mobile-card" key={"mobile-" + stock.stockName}>
@@ -257,15 +266,17 @@ const WatchlistTable = ({ watchlist, onAdd, onEdit, onDelete }: WatchlistTablePr
 
       {/* Edit dialog */}
       <Dialog open={editOpen} onOpenChange={setEditOpen}>
-        <DialogContent className="sm:max-w-lg bg-card border-border" aria-describedby={undefined}>
+        <DialogContent className="ledger-feature ledger-watch sm:max-w-lg bg-card border-border">
           <DialogHeader>
             <DialogTitle className="text-foreground">Edit Watchlist Entry</DialogTitle>
+            <DialogDescription>Update entry zone, stop-loss, targets, and technical levels.</DialogDescription>
           </DialogHeader>
           <form onSubmit={saveEdit} className="space-y-3">
             <div className="space-y-1.5">
               <Label htmlFor="watchlist-edit-name" className="text-xs text-muted-foreground">Stock Name</Label>
               <Input id="watchlist-edit-name" value={editForm.stockName} onChange={e => updateField("stockName", e.target.value)} className="bg-secondary border-border text-sm font-mono" />
             </div>
+            <h3 className="ledger-divider">Entry and targets</h3>
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div className="space-y-1.5">
                 <Label htmlFor="watchlist-edit-entry-low" className="text-xs text-muted-foreground">Entry Zone Low (₹)</Label>
@@ -321,18 +332,24 @@ const WatchlistTable = ({ watchlist, onAdd, onEdit, onDelete }: WatchlistTablePr
 
       {/* Add dialog */}
       <Dialog open={addOpen} onOpenChange={(open) => { setAddOpen(open); if (!open) setAddError(null); }}>
-        <DialogContent className="sm:max-w-lg bg-card border-border" aria-describedby={undefined}>
+        <DialogContent className="ledger-feature ledger-watch sm:max-w-lg bg-card border-border">
           <DialogHeader>
             <DialogTitle className="text-foreground">Add Watchlist Stock</DialogTitle>
+            <DialogDescription>Add a ticker and optional price targets or technical levels.</DialogDescription>
           </DialogHeader>
-          <form onSubmit={saveAdd} className="space-y-3">
+          <form onSubmit={saveAdd} className="space-y-3" noValidate>
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div className="space-y-1.5">
                 <Label htmlFor="watchlist-ticker" className="text-xs text-muted-foreground">Ticker Symbol *</Label>
                 <Input
+                  ref={addTickerRef}
                   id="watchlist-ticker"
                   placeholder="e.g. RELIANCE"
                   autoComplete="off"
+                  required
+                  aria-required="true"
+                  aria-invalid={addError ? true : undefined}
+                  aria-describedby={addError ? "watchlist-add-error" : undefined}
                   value={addForm.ticker}
                   onChange={e => updateAddField("ticker", e.target.value.toUpperCase())}
                   className="bg-secondary border-border text-sm font-mono uppercase"
@@ -375,6 +392,7 @@ const WatchlistTable = ({ watchlist, onAdd, onEdit, onDelete }: WatchlistTablePr
                 />
               </div>
             </div>
+            <h3 className="ledger-divider">Entry and targets</h3>
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div className="space-y-1.5">
                 <Label htmlFor="watchlist-entry-low" className="text-xs text-muted-foreground">Entry Zone Low (₹) *</Label>
@@ -439,6 +457,7 @@ const WatchlistTable = ({ watchlist, onAdd, onEdit, onDelete }: WatchlistTablePr
                 />
               </div>
             </div>
+            <h3 className="ledger-divider">Technical indicators</h3>
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div className="space-y-1.5">
                 <Label htmlFor="watchlist-rsi" className="text-xs text-muted-foreground">RSI</Label>
@@ -492,7 +511,7 @@ const WatchlistTable = ({ watchlist, onAdd, onEdit, onDelete }: WatchlistTablePr
               </div>
             </div>
             {addError && (
-              <p role="alert" className="text-xs text-loss">{addError}</p>
+              <p id="watchlist-add-error" role="alert" className="text-xs text-loss">{addError}</p>
             )}
             <Button type="submit" className="w-full mt-2">Add to Watchlist</Button>
           </form>
@@ -501,7 +520,7 @@ const WatchlistTable = ({ watchlist, onAdd, onEdit, onDelete }: WatchlistTablePr
 
       {/* Single delete */}
       <AlertDialog open={!!deleteTarget} onOpenChange={open => !open && setDeleteTarget(null)}>
-        <AlertDialogContent className="bg-card border-border">
+        <AlertDialogContent className="ledger-confirm bg-card border-border">
           <AlertDialogHeader>
             <AlertDialogTitle className="text-foreground">Delete Watchlist Entry</AlertDialogTitle>
             <AlertDialogDescription>
@@ -517,7 +536,7 @@ const WatchlistTable = ({ watchlist, onAdd, onEdit, onDelete }: WatchlistTablePr
 
       {/* Bulk delete */}
       <AlertDialog open={bulkDeleteOpen} onOpenChange={setBulkDeleteOpen}>
-        <AlertDialogContent className="bg-card border-border">
+        <AlertDialogContent className="ledger-confirm bg-card border-border">
           <AlertDialogHeader>
             <AlertDialogTitle className="text-foreground">Delete {selected.size} Entries</AlertDialogTitle>
             <AlertDialogDescription>

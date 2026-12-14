@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import { AlertTriangle, CheckCircle2, Link2, RefreshCw, Unlink } from "lucide-react";
 import { useBrokerSync } from "@/hooks/useBrokerSync";
 import { Badge } from "@/components/ui/badge";
@@ -68,7 +68,7 @@ const PreviewPanel = ({ preview, busy, locked, onApply }: PreviewPanelProps) => 
   const canApply = !busy && !limit && !locked && (!preview.requiresEmptyConfirmation || confirmEmpty);
 
   return (
-    <div className="space-y-3 rounded-lg border border-border bg-muted/30 p-3">
+    <div className="ledger-changes space-y-3 rounded-lg border border-border p-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h3 className="text-xs font-semibold text-foreground">Preview</h3>
         <span className="font-mono text-[11px] text-muted-foreground">
@@ -189,6 +189,7 @@ interface BrokerSyncCardProps {
 const BrokerSyncCard = ({ userId, onApplied }: BrokerSyncCardProps) => {
   const sync = useBrokerSync(userId);
   const [token, setToken] = useState("");
+  const unlinkOrigin = useRef<HTMLButtonElement>(null);
   const [unlinkOpen, setUnlinkOpen] = useState(false);
 
   useEffect(() => {
@@ -215,7 +216,7 @@ const BrokerSyncCard = ({ userId, onApplied }: BrokerSyncCardProps) => {
   };
 
   return (
-    <section className="glass-card overflow-hidden" aria-labelledby="broker-sync-title" aria-busy={busy || loading}>
+    <section className="ledger-sync glass-card overflow-hidden" aria-labelledby="broker-sync-title" aria-busy={busy || loading}>
       <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-4 border-b border-border sm:px-5">
         <div>
           <h2 id="broker-sync-title" className="text-base font-semibold text-foreground tracking-tight">
@@ -287,6 +288,7 @@ const BrokerSyncCard = ({ userId, onApplied }: BrokerSyncCardProps) => {
                 variant="outline"
                 className="h-8 gap-1.5 text-xs font-mono"
                 disabled={busy}
+                ref={unlinkOrigin}
                 onClick={() => setUnlinkOpen(true)}
               >
                 <Unlink className="h-3.5 w-3.5" />
@@ -350,7 +352,12 @@ const BrokerSyncCard = ({ userId, onApplied }: BrokerSyncCardProps) => {
       </div>
 
       <AlertDialog open={unlinkOpen} onOpenChange={setUnlinkOpen}>
-        <AlertDialogContent>
+        <AlertDialogContent className="ledger-confirm" onCloseAutoFocus={event => {
+          if (unlinkOrigin.current) {
+            event.preventDefault();
+            unlinkOrigin.current.focus();
+          }
+        }}>
           <AlertDialogHeader>
             <AlertDialogTitle>Unlink INDmoney?</AlertDialogTitle>
             <AlertDialogDescription>

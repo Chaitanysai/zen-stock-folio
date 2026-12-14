@@ -45,7 +45,7 @@ export function AssistantComposer({ onSend, disabled, sending }: Props) {
   const remaining = MAX_MESSAGE_CHARS - value.length;
 
   return (
-    <div className="border-t border-border/70 bg-card/60 px-3 pb-3 pt-2.5">
+    <div className="ledger-compose border-t border-border bg-card px-3 pb-3 pt-2.5">
       <form
         className="flex items-end gap-2"
         onSubmit={(event) => {
@@ -68,7 +68,7 @@ export function AssistantComposer({ onSend, disabled, sending }: Props) {
           rows={1}
           maxLength={MAX_MESSAGE_CHARS}
           placeholder="Ask about your portfolio…"
-          className="max-h-32 min-h-[40px] flex-1 resize-none rounded-xl border border-border bg-background px-3 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus-visible:border-ring focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
+          className="max-h-32 min-h-11 min-w-0 flex-1 resize-none rounded-xl border border-border bg-background px-3 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus-visible:border-ring focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
           aria-describedby="zf-assistant-hint"
         />
         <button
@@ -85,7 +85,7 @@ export function AssistantComposer({ onSend, disabled, sending }: Props) {
         </button>
       </form>
 
-      <p id="zf-assistant-hint" className="m-0 mt-2 text-[11px] leading-relaxed text-muted-foreground">
+      <p id="zf-assistant-hint" className="m-0 mt-2 text-xs leading-relaxed text-muted-foreground">
         {remaining < 200 ? `${remaining} characters left. ` : ""}
         {ASSISTANT_DISCLOSURE}
       </p>
