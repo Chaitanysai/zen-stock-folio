@@ -129,8 +129,8 @@ const WatchlistTable = ({ watchlist, onAdd, onEdit, onDelete }: WatchlistTablePr
       <div className="glass-card overflow-hidden">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border p-4 sm:px-5">
           <div>
-            <h2 className="text-lg font-semibold">Trade Setup Watchlist</h2>
-            <p className="text-xs text-muted-foreground mt-1">Stocks being monitored for entry · Live CMP in ₹</p>
+            <h2 className="zf-panel-title">Trade Setup Watchlist</h2>
+            <p className="zf-panel-sub">Stocks being monitored for entry · Live CMP in ₹</p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
             {selected.size > 0 && (

@@ -66,8 +66,8 @@ const PriceAlerts = ({ alerts, onAddAlert, onDeleteAlert, onDismissAlert }: Pric
         <div className="flex flex-wrap items-center gap-2">
           <Bell className="h-4 w-4 text-primary" aria-hidden="true" />
           <div>
-            <h2 className="text-lg font-semibold">Price Alerts</h2>
-            <p className="text-xs text-muted-foreground mt-1">{activeAlerts.length} active · {triggeredAlerts.length} triggered</p>
+            <h2 className="zf-panel-title">Price Alerts</h2>
+            <p className="zf-panel-sub">{activeAlerts.length} active · {triggeredAlerts.length} triggered</p>
           </div>
         </div>
         <Dialog open={addOpen} onOpenChange={(nextOpen) => {
@@ -126,7 +126,7 @@ const PriceAlerts = ({ alerts, onAddAlert, onDeleteAlert, onDismissAlert }: Pric
         </Dialog>
       </div>
 
-      <p className="border-b border-border bg-secondary/30 px-4 py-2 text-[11px] text-muted-foreground">
+      <p className="border-b border-border bg-secondary/30 px-4 py-2 text-xs text-muted-foreground">
         Evaluated while this app is open · no background or push notifications. Alerts fire only on quotes received after the alert was created. Symbols outside your portfolio are fetched with your price updates.
       </p>
 
@@ -160,7 +160,7 @@ const PriceAlerts = ({ alerts, onAddAlert, onDeleteAlert, onDismissAlert }: Pric
               <div key={a.id} className="ledger-alert-row flex items-center justify-between gap-2 rounded-lg border border-border bg-secondary/40 px-3 py-2.5">
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="font-mono text-sm font-semibold text-primary">{a.ticker}</span>
-                  <Badge variant="outline" className="text-[11px]">
+                  <Badge variant="outline" className="text-xs">
                     <AlertTypeLabel type={a.type} />
                   </Badge>
                   <span className="ledger-limit">

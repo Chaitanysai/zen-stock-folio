@@ -38,8 +38,8 @@ const TradeJournal = ({ stocks, onUpdateNotes }: TradeJournalProps) => {
       <div className="flex items-center gap-3 border-b border-border p-4 sm:px-5">
         <BookOpen className="h-4 w-4 text-primary" />
         <div>
-          <h2 className="text-lg font-semibold">Trading notes</h2>
-          <p className="text-xs text-muted-foreground mt-1">Record your reasoning, strategy, and lessons for each trade</p>
+          <h2 className="zf-panel-title">Trading notes</h2>
+          <p className="zf-panel-sub">Record your reasoning, strategy, and lessons for each trade</p>
         </div>
       </div>
 

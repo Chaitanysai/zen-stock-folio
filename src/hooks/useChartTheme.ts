@@ -100,7 +100,7 @@ export function useChartColors(): ChartColors {
 /** Chart-level options that depend on the theme. Background stays transparent. */
 export function chartThemeOptions(c: ChartColors): DeepPartial<ChartOptions> {
   return {
-    layout: { textColor: c.text },
+    layout: { textColor: c.text, fontSize: 12 },
     grid: { vertLines: { color: c.grid }, horzLines: { color: c.grid } },
     rightPriceScale: { borderColor: c.border },
     timeScale: { borderColor: c.border },

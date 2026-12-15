@@ -176,11 +176,11 @@ function MarketCandlestickBase({ symbol, market = "NSE", range, height = 260, sh
           }}
         >
           {state.kind === "loading" && (
-            <span style={{ fontSize: 11, color: "var(--tx-400)", fontFamily: "var(--ff-mono)" }}>Loading candles…</span>
+            <span style={{ fontSize: 12, color: "var(--tx-400)", fontFamily: "var(--ff-mono)" }}>Loading candles…</span>
           )}
           {(state.kind === "empty" || state.kind === "error") && (
             <>
-              <span style={{ fontSize: 11, color: "var(--tx-400)", fontFamily: "var(--ff-mono)", maxWidth: 300 }}>
+              <span style={{ fontSize: 12, color: "var(--tx-400)", fontFamily: "var(--ff-mono)", maxWidth: 320 }}>
                 {state.message}
               </span>
               {state.kind === "error" && state.retryable && (
@@ -188,7 +188,7 @@ function MarketCandlestickBase({ symbol, market = "NSE", range, height = 260, sh
                   type="button"
                   onClick={() => setAttempt((n) => n + 1)}
                   style={{
-                    fontSize: 11,
+                    fontSize: 12,
                     fontFamily: "var(--ff-mono)",
                     cursor: "pointer",
                     minHeight: 24,
@@ -228,7 +228,7 @@ function MarketCandlestickBase({ symbol, market = "NSE", range, height = 260, sh
         <div
           style={{
             marginTop: 6,
-            fontSize: 11,
+            fontSize: 12,
             fontFamily: "var(--ff-mono)",
             color: "var(--tx-400)",
             display: "flex",

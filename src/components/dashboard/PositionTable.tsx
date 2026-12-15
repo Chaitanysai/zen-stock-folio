@@ -479,7 +479,7 @@ export default function PositionTable({
           </AlertDialogHeader>
 
           <div role="note" className="rounded-lg border border-loss/40 bg-loss/10 p-3">
-            <p className="font-mono text-[11px] font-semibold text-loss">
+            <p className="font-mono text-xs font-semibold text-loss">
               This cannot be undone
             </p>
             <ul className="mt-2 list-disc space-y-1 pl-4 text-[13px] text-foreground">
@@ -491,7 +491,7 @@ export default function PositionTable({
               <li>Every watchlist entry and price alert</li>
               <li>Every imported broker fill</li>
             </ul>
-            <p className="mt-2 text-[12px] text-muted-foreground">
+            <p className="mt-2 text-[13px] text-muted-foreground">
               Your broker connection and downloaded Excel files are untouched, so you can re-import straight away.
             </p>
           </div>
@@ -563,7 +563,7 @@ function PositionMobileCard({
           </div>
           <p className="zf-position-mobile-name" title={position.name}>{position.name}</p>
         </div>
-        <span className={`inline-flex shrink-0 rounded border px-2 py-0.5 font-mono text-[11px] font-semibold ${statusTone[position.status]}`}>
+        <span className={`inline-flex shrink-0 rounded border px-2 py-0.5 font-mono text-xs font-semibold ${statusTone[position.status]}`}>
           {POSITION_STATUS_LABEL[position.status]}
         </span>
       </div>
@@ -602,7 +602,7 @@ function PositionMobileCard({
                   <div><dt>Entry</dt><dd>{stock.entryDate ?? "Unknown"}</dd></div>
                   <div><dt>Exit</dt><dd>{stock.exitDate ?? "—"}</dd></div>
                   <div><dt>Exit price</dt><dd>{formatNative(stock.exitPrice, currency, 2)}</dd></div>
-                  <div><dt>Result</dt><dd data-tone={tone(result)}>{signed(result)}{lot.realisedBasis === "reported" && <span className="ml-1 text-[11px] text-muted-foreground">reported</span>}</dd></div>
+                  <div><dt>Result</dt><dd data-tone={tone(result)}>{signed(result)}{lot.realisedBasis === "reported" && <span className="ml-1 text-xs text-muted-foreground">reported</span>}</dd></div>
                 </dl>
                 <div className="zf-position-mobile-actions">
                   <Button variant="outline" size="sm" aria-label={`Edit ${stock.ticker} transaction`} disabled={stockIndex < 0} onClick={() => onEdit(stockIndex, stock)}>
@@ -664,43 +664,43 @@ function PositionRow({
         <TableCell className="zf-position-key zf-sticky-col">
           <div className="flex items-center gap-1.5">
             <span className="font-medium text-foreground">{position.ticker}</span>
-            <span className="shrink-0 whitespace-nowrap rounded border border-border px-1 py-0.5 font-mono text-[11px] text-muted-foreground">
+            <span className="shrink-0 whitespace-nowrap rounded border border-border px-1 py-0.5 font-mono text-xs text-muted-foreground">
               {position.market} · {position.currency}
             </span>
           </div>
-          <span className="block max-w-[190px] truncate text-[12px] text-muted-foreground">{position.name}</span>
-          {position.isin && <span className="block font-mono text-[11px] text-muted-foreground/80">{position.isin}</span>}
+          <span className="block max-w-[190px] truncate text-[13px] text-muted-foreground">{position.name}</span>
+          {position.isin && <span className="block font-mono text-xs text-muted-foreground/80">{position.isin}</span>}
         </TableCell>
-        <TableCell className="zf-col-source text-[12px] text-muted-foreground">{position.sourceLabel}</TableCell>
+        <TableCell className="zf-col-source text-[13px] text-muted-foreground">{position.sourceLabel}</TableCell>
         <TableCell>
-          <span className={`inline-flex rounded border px-2 py-0.5 font-mono text-[11px] font-semibold ${statusTone[position.status]}`}>
+          <span className={`inline-flex rounded border px-2 py-0.5 font-mono text-xs font-semibold ${statusTone[position.status]}`}>
             {POSITION_STATUS_LABEL[position.status]}
           </span>
         </TableCell>
-        <TableCell className="text-right font-mono text-[12px]">{position.boughtQty}</TableCell>
-        <TableCell className="text-right font-mono text-[12px]">{position.soldQty || "—"}</TableCell>
-        <TableCell className="text-right font-mono text-[12px]">{position.remainingQty || "—"}</TableCell>
-        <TableCell className="text-right font-mono text-[12px]">{formatNative(position.avgBuy, currency, 2)}</TableCell>
-        <TableCell className="text-right font-mono text-[12px]">{formatNative(position.avgSell, currency, 2)}</TableCell>
-        <TableCell className="text-right font-mono text-[12px]">{formatNative(position.price, currency, 2)}</TableCell>
-        <TableCell className="text-right font-mono text-[12px]" title={position.investedUnknownLots > 0 ? `Excludes ${position.investedUnknownLots} lot(s) with no recorded cost` : undefined}>
+        <TableCell className="text-right font-mono text-[13px]">{position.boughtQty}</TableCell>
+        <TableCell className="text-right font-mono text-[13px]">{position.soldQty || "—"}</TableCell>
+        <TableCell className="text-right font-mono text-[13px]">{position.remainingQty || "—"}</TableCell>
+        <TableCell className="text-right font-mono text-[13px]">{formatNative(position.avgBuy, currency, 2)}</TableCell>
+        <TableCell className="text-right font-mono text-[13px]">{formatNative(position.avgSell, currency, 2)}</TableCell>
+        <TableCell className="text-right font-mono text-[13px]">{formatNative(position.price, currency, 2)}</TableCell>
+        <TableCell className="text-right font-mono text-[13px]" title={position.investedUnknownLots > 0 ? `Excludes ${position.investedUnknownLots} lot(s) with no recorded cost` : undefined}>
           {invested === null ? "—" : money(invested)}
           {position.investedUnknownLots > 0 && <sup aria-hidden="true">*</sup>}
         </TableCell>
-        <TableCell className="text-right font-mono text-[12px]">
+        <TableCell className="text-right font-mono text-[13px]">
           {position.remainingQty === 0 ? "—" : money(marketValue)}
         </TableCell>
-        <TableCell className={`text-right font-mono text-[12px] ${tone(realised)}`} title={position.realised === null && position.soldQty > 0 ? "Realised result unavailable" : undefined}>
+        <TableCell className={`text-right font-mono text-[13px] ${tone(realised)}`} title={position.realised === null && position.soldQty > 0 ? "Realised result unavailable" : undefined}>
           {signed(realised)}
         </TableCell>
-        <TableCell className={`text-right font-mono text-[12px] ${tone(unrealised)}`} title={position.remainingQty > 0 && position.unrealised === null ? "Unrealised result unavailable" : undefined}>
+        <TableCell className={`text-right font-mono text-[13px] ${tone(unrealised)}`} title={position.remainingQty > 0 && position.unrealised === null ? "Unrealised result unavailable" : undefined}>
           {position.remainingQty === 0 ? "—" : signed(unrealised)}
         </TableCell>
-        <TableCell className={`text-right font-mono text-[12px] font-semibold ${tone(totalInr)}`}>
+        <TableCell className={`text-right font-mono text-[13px] font-semibold ${tone(totalInr)}`}>
           {signed(totalInr)}
         </TableCell>
-        <TableCell className="zf-col-date font-mono text-[11px] text-muted-foreground">{position.firstEntryDate ?? "—"}</TableCell>
-        <TableCell className="zf-col-date font-mono text-[11px] text-muted-foreground">{position.lastExitDate ?? "—"}</TableCell>
+        <TableCell className="zf-col-date font-mono text-xs text-muted-foreground">{position.firstEntryDate ?? "—"}</TableCell>
+        <TableCell className="zf-col-date font-mono text-xs text-muted-foreground">{position.lastExitDate ?? "—"}</TableCell>
       </TableRow>
 
       {expanded && (
@@ -741,20 +741,20 @@ function PositionRow({
                       return (
                         <TableRow key={`${stock.statementFingerprint ?? "lot"}-${index}`} className="border-border">
                           <TableCell>
-                            <span className="rounded border border-border px-2 py-0.5 font-mono text-[11px]">
+                            <span className="rounded border border-border px-2 py-0.5 font-mono text-xs">
                               {lotStatusLabel(stock)}
                             </span>
                           </TableCell>
-                          <TableCell className="font-mono text-[11px]">{stock.entryDate ?? <span className="text-muted-foreground">Unknown</span>}</TableCell>
-                          <TableCell className="text-right font-mono text-[11px]">{formatNative(stock.entryPrice, currency, 2)}</TableCell>
-                          <TableCell className="text-right font-mono text-[11px]">{stock.quantity}</TableCell>
-                          <TableCell className="font-mono text-[11px]">{stock.exitDate ?? "—"}</TableCell>
-                          <TableCell className="text-right font-mono text-[11px]">{formatNative(stock.exitPrice, currency, 2)}</TableCell>
-                          <TableCell className={`text-right font-mono text-[11px] ${tone(result)}`}>
+                          <TableCell className="font-mono text-xs">{stock.entryDate ?? <span className="text-muted-foreground">Unknown</span>}</TableCell>
+                          <TableCell className="text-right font-mono text-xs">{formatNative(stock.entryPrice, currency, 2)}</TableCell>
+                          <TableCell className="text-right font-mono text-xs">{stock.quantity}</TableCell>
+                          <TableCell className="font-mono text-xs">{stock.exitDate ?? "—"}</TableCell>
+                          <TableCell className="text-right font-mono text-xs">{formatNative(stock.exitPrice, currency, 2)}</TableCell>
+                          <TableCell className={`text-right font-mono text-xs ${tone(result)}`}>
                             {result === null ? "—" : signedInr(result)}
-                            {lot.realisedBasis === "reported" && <span className="ml-1 text-[11px] text-muted-foreground">reported</span>}
+                            {lot.realisedBasis === "reported" && <span className="ml-1 text-xs text-muted-foreground">reported</span>}
                           </TableCell>
-                          <TableCell className="max-w-[150px] truncate font-mono text-[11px] text-muted-foreground" title={stock.statementFingerprint}>
+                          <TableCell className="max-w-[150px] truncate font-mono text-xs text-muted-foreground" title={stock.statementFingerprint}>
                             {stock.statementFingerprint ? stock.statementFingerprint.slice(0, 18) : "—"}
                           </TableCell>
                           <TableCell className="text-right">

@@ -61,7 +61,7 @@ export function AssistantPanel({ open, onOpenChange, assistant, suggestions }: P
                 : "Asks your portfolio, not the internet"}
             </SheetDescription>
           </div>
-          <span className="shrink-0 rounded-full border border-border px-2 py-0.5 text-[11px] font-semibold  text-muted-foreground">
+          <span className="shrink-0 rounded-full border border-border px-2 py-0.5 text-xs font-semibold  text-muted-foreground">
             {badge}
           </span>
           <button
@@ -79,7 +79,7 @@ export function AssistantPanel({ open, onOpenChange, assistant, suggestions }: P
         {error ? (
           <p
             role="alert"
-            className="m-0 border-b border-destructive/25 bg-destructive/10 px-4 py-2 text-[11px] leading-relaxed text-destructive"
+            className="m-0 border-b border-destructive/25 bg-destructive/10 px-4 py-2 text-xs leading-relaxed text-destructive"
           >
             {error}
           </p>

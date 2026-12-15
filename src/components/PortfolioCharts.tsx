@@ -30,7 +30,7 @@ const CustomTooltip = ({ active, payload, label }: { active?: boolean; payload?:
   return (
     <div className="zf-chart-tooltip">
       {label && (
-        <p className="text-[11px] text-muted-foreground mb-0.5 font-mono">{label}</p>
+        <p className="text-xs text-muted-foreground mb-0.5 font-mono">{label}</p>
       )}
       <p className="text-sm font-mono font-semibold text-foreground">
         {payload[0]?.value === null || payload[0]?.value === undefined
@@ -283,7 +283,7 @@ const PortfolioCharts = ({ stocks }: PortfolioChartsProps) => {
 
   const axisStyle = {
     fill: "hsl(var(--muted-foreground))",
-    fontSize: 11,
+    fontSize: 12,
     fontFamily: "'Geist Mono', monospace",
   };
 
@@ -304,10 +304,10 @@ const PortfolioCharts = ({ stocks }: PortfolioChartsProps) => {
         <div className="glass-card p-4 sm:p-5">
           <div className="flex flex-wrap items-start justify-between gap-3 mb-4">
             <div>
-              <h2 className="text-sm font-semibold text-foreground">
+              <h2 className="text-base font-semibold text-foreground">
                 Candlestick{selectedLabel ? ` — ${selectedLabel}` : ""}
               </h2>
-              <p className="text-[11px] text-muted-foreground font-mono mt-0.5">
+              <p className="text-xs text-muted-foreground font-mono mt-0.5">
                 Open, high, low and close · Yahoo Finance
               </p>
             </div>
@@ -336,7 +336,7 @@ const PortfolioCharts = ({ stocks }: PortfolioChartsProps) => {
                     type="button"
                     aria-pressed={candleRange === r}
                     onClick={() => setCandleRange(r)}
-                    className={`min-h-7 rounded-md px-2.5 py-1 text-[11px] font-mono transition-colors max-[768px]:min-h-11 max-[768px]:min-w-11 ${
+                    className={`min-h-7 rounded-md px-2.5 py-1 text-xs font-mono transition-colors max-[768px]:min-h-11 max-[768px]:min-w-11 ${
                       candleRange === r
                         ? "bg-primary text-primary-foreground font-semibold shadow-sm"
                         : "text-muted-foreground hover:bg-background/70 hover:text-foreground"
@@ -350,7 +350,7 @@ const PortfolioCharts = ({ stocks }: PortfolioChartsProps) => {
               {/* Market status badge — shared market-status service, not API state */}
               <span
                 title={market.description}
-                className={`text-[11px] font-mono font-semibold px-2 py-0.5 rounded border ${
+                className={`text-xs font-mono font-semibold px-2 py-0.5 rounded border ${
                   market.isOpen
                     ? "bg-profit/10 text-profit border-profit/20"
                     : "bg-muted text-muted-foreground border-border"
@@ -397,12 +397,12 @@ const PortfolioCharts = ({ stocks }: PortfolioChartsProps) => {
         <div className="glass-card p-4 sm:p-5">
           <div className="flex items-center justify-between mb-4">
             <div>
-              <h2 className="text-sm font-semibold text-foreground">P&L per Stock</h2>
-              <p className="text-[11px] text-muted-foreground font-mono mt-0.5">
+              <h2 className="text-base font-semibold text-foreground">P&L per Stock</h2>
+              <p className="text-xs text-muted-foreground font-mono mt-0.5">
                 Live unrealized
               </p>
               {unpricedCount > 0 && (
-                <p className="text-[11px] text-muted-foreground font-mono mt-0.5">
+                <p className="text-xs text-muted-foreground font-mono mt-0.5">
                   {unpricedCount} position{unpricedCount === 1 ? "" : "s"} without a market price or cost basis {unpricedCount === 1 ? "is" : "are"} excluded from this chart.
                 </p>
               )}
@@ -472,8 +472,8 @@ const PortfolioCharts = ({ stocks }: PortfolioChartsProps) => {
         <div className="glass-card p-4 sm:p-5">
           <div className="flex items-center justify-between mb-4">
             <div>
-              <h2 className="text-sm font-semibold text-foreground">Allocation</h2>
-              <p className="text-[11px] text-muted-foreground font-mono mt-0.5">
+              <h2 className="text-base font-semibold text-foreground">Allocation</h2>
+              <p className="text-xs text-muted-foreground font-mono mt-0.5">
                 By invested value
               </p>
             </div>

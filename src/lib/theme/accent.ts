@@ -18,6 +18,9 @@ export const ACCENT_TOKENS = [
   "--primary", "--primary-foreground",
   "--ring", "--accent", "--accent-foreground", "--shadow-brand", "--grad-brand",
   "--glass-sheen", "--atmosphere", "--chart-1",
+  // Palette-driven chrome: hero top rule, active rail / tab indicators, tinted
+  // icon wells and the soft depth shadow under the Overview value tile.
+  "--accent-line", "--accent-line-ink", "--shadow-accent",
 ] as const;
 
 const clamp = (n: number, min: number, max: number) => Math.min(max, Math.max(min, n));
@@ -108,6 +111,10 @@ export function accentTokens(a: Accent, theme: AccentTheme): Record<string, stri
   const primaryL = theme === "light" ? strongL : l;
   const primaryForeground = bestForeground(luminanceAccent({ h, s, l: primaryL }));
   const tintL = theme === "light" ? 95 : 16;
+  // The hero rule and active indicators read clearly against the page in both
+  // themes; the depth shadow stays low-opacity so it reads as lift, not glow.
+  const lineL = theme === "light" ? l : Math.min(72, l + 8);
+  const depthL = theme === "light" ? strongL : Math.min(64, l + 6);
   return {
     "--brand": `${h} ${s}% ${l}%`,
     "--brand-strong": `${h} ${s}% ${strongL}%`,
@@ -124,5 +131,8 @@ export function accentTokens(a: Accent, theme: AccentTheme): Record<string, stri
     "--glass-sheen": `radial-gradient(120% 90% at 0% 0%, hsl(${h} ${s}% ${l}% / .20), transparent 60%), linear-gradient(160deg, hsl(0 0% 100% / .65), hsl(${h} 80% 96% / 0) 55%)`,
     "--atmosphere": `radial-gradient(46rem 28rem at 88% -6%, hsl(${h} ${s}% ${l}% / .14), transparent 62%), radial-gradient(40rem 26rem at -4% 4%, hsl(${h} 80% ${theme === "light" ? 78 : 30}% / .16), transparent 60%), radial-gradient(36rem 24rem at 50% 112%, hsl(${h} ${s}% ${l}% / .06), transparent 62%)`,
     "--chart-1": `${h} ${s}% ${l}%`,
+    "--accent-line": `${h} ${s}% ${lineL}%`,
+    "--accent-line-ink": `${h} ${s}% ${inkL}%`,
+    "--shadow-accent": `0 18px 36px -26px hsl(${h} ${s}% ${depthL}% / ${theme === "light" ? ".42" : ".5"})`,
   };
 }

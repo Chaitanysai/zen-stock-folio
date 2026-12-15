@@ -96,14 +96,14 @@ const TradeAnalytics = ({ stocks }: TradeAnalyticsProps) => {
     <div className="ledger-report ledger-performance">
       <div className="flex items-center justify-between px-5 py-4 border-b border-border">
         <div>
-          <h2 className="text-base font-semibold text-foreground tracking-tight">
+          <h2 className="zf-panel-title">
             Trade Performance
           </h2>
-          <p className="text-[11px] text-muted-foreground font-mono mt-0.5">
+          <p className="zf-panel-sub">
             Based on {analytics.closedTrades} closed trades
           </p>
         </div>
-        <span className="text-[11px] font-mono font-semibold px-2.5 py-1 rounded border border-border bg-secondary text-muted-foreground">
+        <span className="text-xs font-mono font-semibold px-2.5 py-1 rounded border border-border bg-secondary text-muted-foreground">
           Analytics
         </span>
       </div>

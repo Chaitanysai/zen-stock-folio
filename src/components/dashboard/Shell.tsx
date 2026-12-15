@@ -280,51 +280,60 @@ export function MobileMenu(p: MobileMenuProps) {
   const act = (fn: () => void) => () => { p.onOpenChange(false); fn(); };
   return (
     <Sheet open={p.open} onOpenChange={p.onOpenChange}>
-      <SheetContent side="left" className="zf-sheet">
-        <SheetTitle className="zf-sheet-title">ZenFolio</SheetTitle>
-        <SheetDescription className="zf-sr-only">Navigate between sections, change theme or manage your account.</SheetDescription>
-
-        <div className="zf-seg zf-sheet-theme" role="group" aria-label="Theme">
-          <button type="button" aria-pressed={p.theme === "light"} onClick={(e) => p.onTheme("light", e)}>Light</button>
-          <button type="button" aria-pressed={p.theme === "dark"} onClick={(e) => p.onTheme("dark", e)}>Dark</button>
+      <SheetContent side="left" className="zf-sheet" overlayClassName="zf-sheet-scrim">
+        <div className="zf-sheet-head">
+          <SheetTitle className="zf-sheet-title">
+            <span className="zf-sheet-mark" aria-hidden="true"><LogoMark size={28} /></span>
+            ZenFolio
+          </SheetTitle>
+          <SheetDescription className="zf-sr-only">Navigate between sections, change theme or manage your account.</SheetDescription>
         </div>
 
-        <div className="zf-accent-row">
-          <span className="zf-accent-row-label">Accent colour</span>
-          <AccentPicker />
+        <div className="zf-sheet-prefs">
+          <div className="zf-seg zf-sheet-theme" role="group" aria-label="Theme">
+            <button type="button" aria-pressed={p.theme === "light"} onClick={(e) => p.onTheme("light", e)}>Light</button>
+            <button type="button" aria-pressed={p.theme === "dark"} onClick={(e) => p.onTheme("dark", e)}>Dark</button>
+          </div>
+
+          <div className="zf-accent-row">
+            <span className="zf-accent-row-label">Accent colour</span>
+            <AccentPicker />
+          </div>
         </div>
 
-        <nav aria-label="All sections">
-          {NAV_GROUPS.map((group) => {
-            const groupId = `zf-sheet-grp-${group.label.toLowerCase()}`;
-            return (
-              <div key={group.label} role="group" aria-labelledby={groupId}>
-                <p id={groupId} className="zf-sheet-group">{group.label}</p>
-                <ul className="zf-sheet-list">
-                  {group.items.map(({ id, label, icon: Icon }) => (
-                    <li key={id}>
-                      <button type="button" className="zf-sheet-item" aria-current={p.tab === id ? "page" : undefined} onClick={act(() => p.onSelect(id))}>
-                        <Icon aria-hidden="true" /> {label}
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            );
-          })}
-        </nav>
+        <div className="zf-sheet-body">
+          <nav aria-label="All sections">
+            {NAV_GROUPS.map((group) => {
+              const groupId = `zf-sheet-grp-${group.label.toLowerCase()}`;
+              return (
+                <div key={group.label} role="group" aria-labelledby={groupId}>
+                  <p id={groupId} className="zf-sheet-group">{group.label}</p>
+                  <ul className="zf-sheet-list">
+                    {group.items.map(({ id, label, icon: Icon }) => (
+                      <li key={id}>
+                        <button type="button" className="zf-sheet-item" aria-current={p.tab === id ? "page" : undefined} onClick={act(() => p.onSelect(id))}>
+                          <Icon aria-hidden="true" /> <span className="zf-sheet-label">{label}</span>
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              );
+            })}
+          </nav>
 
-        <p className="zf-sheet-group">Account</p>
-        <div className="zf-sheet-account">
-          <b className="zf-sheet-account-name">{p.userName}</b>
-          <span className="zf-sheet-account-email">{p.userEmail}</span>
+          <p className="zf-sheet-group">Account</p>
+          <div className="zf-sheet-account">
+            <b className="zf-sheet-account-name">{p.userName}</b>
+            <span className="zf-sheet-account-email">{p.userEmail}</span>
+          </div>
+          <ul className="zf-sheet-list">
+            <li><button type="button" className="zf-sheet-item" onClick={act(p.onDisplayName)}><Pencil aria-hidden="true" /> <span className="zf-sheet-label">Display name</span></button></li>
+            <li><button type="button" className="zf-sheet-item" onClick={act(p.onInfo)}><Info aria-hidden="true" /> <span className="zf-sheet-label">Data and integrations</span></button></li>
+            <li><button type="button" className="zf-sheet-item" onClick={act(p.onHelp)}><HelpCircle aria-hidden="true" /> <span className="zf-sheet-label">Help and guide</span></button></li>
+            <li><button type="button" className="zf-sheet-item" onClick={act(p.onSignOut)}><LogOut aria-hidden="true" /> <span className="zf-sheet-label">Sign out</span></button></li>
+          </ul>
         </div>
-        <ul className="zf-sheet-list">
-          <li><button type="button" className="zf-sheet-item" onClick={act(p.onDisplayName)}><Pencil aria-hidden="true" /> Display name</button></li>
-          <li><button type="button" className="zf-sheet-item" onClick={act(p.onInfo)}><Info aria-hidden="true" /> Data and integrations</button></li>
-          <li><button type="button" className="zf-sheet-item" onClick={act(p.onHelp)}><HelpCircle aria-hidden="true" /> Help and guide</button></li>
-          <li><button type="button" className="zf-sheet-item" onClick={act(p.onSignOut)}><LogOut aria-hidden="true" /> Sign out</button></li>
-        </ul>
       </SheetContent>
     </Sheet>
   );

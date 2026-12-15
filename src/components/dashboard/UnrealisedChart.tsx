@@ -93,7 +93,7 @@ export default function UnrealisedChart({ holdings }: { holdings: UnrealisedHold
             tickLine={false}
             axisLine={false}
             // Recharts wraps any tick wider than the axis; keep source labels on one line.
-            tick={{ fontSize: 11, width: undefined }}
+            tick={{ fontSize: 12, width: undefined }}
           />
           <ReferenceLine x={0} stroke="hsl(var(--border-strong))" />
           <Tooltip isAnimationActive={false} content={<HoldingTip />} cursor={{ fill: "hsl(var(--foreground) / .05)" }} />

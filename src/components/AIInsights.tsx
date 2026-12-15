@@ -340,7 +340,7 @@ export default function AIInsights({ stocks, trades = [] }: Props) {
             <div className="flex min-w-0 items-center gap-3">
               <PrimaryBadge icon={Brain} />
               <div className="min-w-0">
-                <h2 className="text-sm font-semibold text-card-foreground">Portfolio Analysis</h2>
+                <h2 className="text-base font-semibold text-card-foreground">Portfolio Analysis</h2>
                 <p className="mt-0.5 text-xs text-muted-foreground">Powered by {analysisBadge.full}</p>
               </div>
             </div>
@@ -433,7 +433,7 @@ export default function AIInsights({ stocks, trades = [] }: Props) {
           <div className="flex min-w-0 items-center gap-3">
             <PrimaryBadge icon={Bot} />
             <div className="min-w-0">
-              <h2 className="text-sm font-semibold text-card-foreground">Stock AI Chat</h2>
+              <h2 className="text-base font-semibold text-card-foreground">Stock AI Chat</h2>
               <div className="mt-1 flex items-center gap-1.5">
                 <span className="inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-profit" aria-hidden="true" />
                 <p className="text-xs leading-relaxed text-muted-foreground">Portfolio-aware · Ask anything about stocks</p>

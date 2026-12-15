@@ -399,7 +399,7 @@ const ImportTradesDialog = ({ onImport, existingStocks = [], trigger }: ImportTr
                 {openCount} open / {closedCount} closed lots
               </p>
               {parsed.sheets.flatMap((sheet) => sheet.blocks.map((block, index) => (
-                <p key={`${sheet.sheetName}-${block.headerRowNumber}`} className="text-[11px] text-muted-foreground">
+                <p key={`${sheet.sheetName}-${block.headerRowNumber}`} className="text-xs text-muted-foreground">
                   {sheet.sheetName} · block {index + 1} · rows {block.headerRowNumber}
                   {block.endRowNumber ? `–${block.endRowNumber - 1}` : "+"} · {block.section} ·{" "}
                   {block.lots.length} lot{block.lots.length === 1 ? "" : "s"}
@@ -413,7 +413,7 @@ const ImportTradesDialog = ({ onImport, existingStocks = [], trigger }: ImportTr
           {mode === "statement" && parsed && (
             <div className="border border-border rounded-lg p-3 space-y-2">
               <p className="text-xs text-foreground font-medium">Broker</p>
-              <p className="text-[11px] text-muted-foreground">
+              <p className="text-xs text-muted-foreground">
                 {parsed.broker === "unknown"
                   ? "The column layout did not identify the broker. Choose the broker this statement came from."
                   : `Detected ${BROKER_LABEL[parsed.broker]}. Change it if that is wrong.`}
@@ -434,7 +434,7 @@ const ImportTradesDialog = ({ onImport, existingStocks = [], trigger }: ImportTr
                 ))}
               </div>
               {source && existingSourceCount > 0 && (
-                <p className="text-[11px] text-warning">
+                <p className="text-xs text-warning">
                   {existingSourceCount} existing {BROKER_LABEL[source]} row{existingSourceCount === 1 ? "" : "s"} will be
                   compared against this statement. Rows absent from the new file are removed; other sources are untouched.
                 </p>
@@ -443,7 +443,7 @@ const ImportTradesDialog = ({ onImport, existingStocks = [], trigger }: ImportTr
           )}
 
           {mode === "template" && templateStocks.length > 0 && (
-            <p className="text-[11px] text-muted-foreground" role="status">
+            <p className="text-xs text-muted-foreground" role="status">
               Template CSV — rows are added to your portfolio. Nothing is deleted.
             </p>
           )}
@@ -479,12 +479,12 @@ const ImportTradesDialog = ({ onImport, existingStocks = [], trigger }: ImportTr
                 {parsed.exclusions.length} row{parsed.exclusions.length === 1 ? "" : "s"} in the statement cannot be imported
               </p>
               {parsed.exclusions.slice(0, 8).map((row) => (
-                <p key={`${row.rowNumber}-${row.reason}`} className="text-[11px] text-warning">
+                <p key={`${row.rowNumber}-${row.reason}`} className="text-xs text-warning">
                   Row {row.rowNumber} · {row.reason === "invalid-quantity" ? "invalid quantity" : "missing price"} — {row.detail}
                 </p>
               ))}
               {parsed.exclusions.length > 8 && (
-                <p className="text-[11px] text-warning">
+                <p className="text-xs text-warning">
                   …and {parsed.exclusions.length - 8} more.
                 </p>
               )}
@@ -518,32 +518,32 @@ const ImportTradesDialog = ({ onImport, existingStocks = [], trigger }: ImportTr
           {request && plan && !plan.error && previewRows.length > 0 && (
             <div className="border border-border rounded-lg p-3 space-y-1.5" role="status">
               <p className="text-xs text-foreground font-medium">Import summary</p>
-              <p className="text-[11px] text-muted-foreground">
+              <p className="text-xs text-muted-foreground">
                 {request.source ? `${SOURCE_LABEL[request.source]} statement` : "Template CSV"} ·{" "}
                 {plan.added} added · {plan.replaced} replaced · {plan.retained} retained · {plan.excluded} excluded
               </p>
               {lifecycle && (
-                <p className="text-[11px] text-muted-foreground">
+                <p className="text-xs text-muted-foreground">
                   Portfolio after import: {lifecycle.activePositions} active ·{" "}
                   {lifecycle.partialPositions} partially sold · {lifecycle.closedPositions} closed
                   {lifecycle.unvaluedPositions > 0 && ` · ${lifecycle.unvaluedPositions} historical-unvalued`}.
                 </p>
               )}
-              <p className="text-[11px] text-muted-foreground">
+              <p className="text-xs text-muted-foreground">
                 Home shows active holdings only.{" "}
                 {closedCount > 0
                   ? `The ${closedCount} fully closed row${closedCount === 1 ? "" : "s"} in this import go to Portfolio history and do not change Home's value, holding count or P&L.`
                   : "Every row in this import stays open, so Home's active holdings include them."}
               </p>
               {(unknownCostCount > 0 || missingDateCount > 0 || closedWithoutPnl > 0) && (
-                <p className="text-[11px] text-warning">
+                <p className="text-xs text-warning">
                   {unknownCostCount > 0 && `${unknownCostCount} row${unknownCostCount === 1 ? " has" : "s have"} no purchase price; invested value and P&L stay unavailable for them. `}
                   {missingDateCount > 0 && `${missingDateCount} row${missingDateCount === 1 ? " has" : "s have"} no transaction date; the date is shown as unknown. `}
                   {closedWithoutPnl > 0 && `${closedWithoutPnl} closed row${closedWithoutPnl === 1 ? "" : "s"} cannot derive a realised result.`}
                 </p>
               )}
               {discrepancies && discrepancies.differing.length > 0 && (
-                <p className="text-[11px] text-warning">
+                <p className="text-xs text-warning">
                   {discrepancies.differing.length} closed row
                   {discrepancies.differing.length === 1 ? " reports" : "s report"} a P&amp;L that differs from the
                   computed result:{" "}
@@ -621,7 +621,7 @@ const ImportTradesDialog = ({ onImport, existingStocks = [], trigger }: ImportTr
                           {s.exitPrice !== undefined ? formatNative(s.exitPrice, s.currency, 2) : "—"}
                         </TableCell>
                         <TableCell>
-                          <Badge variant="outline" className="text-[11px] whitespace-nowrap">
+                          <Badge variant="outline" className="text-xs whitespace-nowrap">
                             {statusLabel(s.status)}
                           </Badge>
                         </TableCell>

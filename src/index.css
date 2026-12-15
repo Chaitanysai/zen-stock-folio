@@ -43,13 +43,33 @@
     --public-inset: clamp(20px, 3.2vw, 56px);
     --workspace-max: 2200px;
     --public-max: 1680px;
-    --type-page: clamp(1.25rem, 1.8vw, 1.5rem);
-    --type-section: 1.125rem;
-    --type-card: .9375rem;
-    --type-body: .875rem;
-    --type-support: .8125rem;
-    --type-label: .6875rem;
-    --type-figure: clamp(1.25rem, 1.8vw, 1.5rem);
+    /* ── Typography scale ──
+       One ladder for the whole product. Components read these tokens instead
+       of hard-coding px sizes, so a single edit rebalances every screen.
+         11 micro   uppercase micro-labels, kbd hints, dense badges
+         12 label   table heads, chips, captions, status tags
+         13 support helper text, subtitles, secondary metadata
+         13.5 data  table cells and dense financial rows
+         14 body    paragraphs, controls, buttons, navigation
+         16 card    card titles, empty-state titles
+         20 section panel and section headings
+         24-30 page page titles (responsive)
+         22-28 figure KPI values (container-aware)
+         32-40 hero portfolio value */
+    --type-micro: 0.6875rem;
+    --type-label: 0.75rem;
+    --type-support: 0.8125rem;
+    --type-data: 0.84375rem;
+    --type-body: 0.875rem;
+    --type-card: 1rem;
+    --type-section: 1.25rem;
+    --type-page: clamp(1.5rem, 2vw, 1.875rem);
+    --type-figure: clamp(1.375rem, 1.8vw, 1.75rem);
+    --type-hero: clamp(2rem, 2.5vw, 2.5rem);
+    --lh-tight: 1.15;
+    --lh-snug: 1.35;
+    --lh-body: 1.5;
+    --lh-relaxed: 1.6;
     --ease-drawer: cubic-bezier(.22, 1, .36, 1);
     /* ── Surfaces & text ── */
     --background:           40 30% 96.1%;
@@ -76,6 +96,13 @@
     --brand-ink:            var(--ledger-gold-ink);
     --brand-foreground:     0 0% 100%;
     --on-brand:             0 0% 100%;
+    /* Accent chrome: the 3px rules, active indicators and tinted icon wells
+       that belong to the selected palette. They default to the Sovereign
+       Ledger gold here and are overwritten on :root by useAccent() whenever a
+       palette (including the default steel blue) is applied. */
+    --accent-line:          var(--ledger-gold);
+    --accent-line-ink:      var(--ledger-gold-ink);
+    --shadow-accent:        0 18px 36px -26px hsl(var(--ledger-gold-strong) / .42);
     --destructive:          356 70% 42%;
     --destructive-foreground: 0 0% 100%;
 
@@ -228,6 +255,15 @@
     --sh-2: var(--shadow-2);
     --sh-3: var(--shadow-3);
     --r-sm: 6px; --r-md: var(--radius); --r-lg: 10px; --r-xl: var(--radius-card);
+    /* Portal-safe radius scale: sheets, popovers and dialogs render outside `.zf`,
+       so the workspace radius tokens must also resolve from :root. */
+    --zf-r-xs: var(--r-sm);
+    --zf-r-sm: var(--radius);
+    --zf-r-md: var(--r-lg);
+    --zf-r-lg: var(--radius-card);
+    --zf-r-xl: calc(var(--radius-card) + 2px);
+    --zf-r-2xl: var(--radius-panel);
+    --zf-r-pill: 999px;
     --ff-body: 'Geist', -apple-system, system-ui, sans-serif;
     --ff-mono: 'Geist Mono', 'SF Mono', ui-monospace, monospace;
     --ff-display: 'Geist', -apple-system, system-ui, sans-serif;
@@ -259,6 +295,9 @@
     --brand:                var(--primary);
     --brand-strong:         218 38% 26%;
     --brand-ink:            var(--ledger-gold-ink);
+    --accent-line:          var(--ledger-gold);
+    --accent-line-ink:      var(--ledger-gold-ink);
+    --shadow-accent:        0 18px 36px -26px hsl(var(--ledger-gold) / .38);
     --destructive:          356 72% 63%;
     --destructive-foreground: 24 12% 9%;
 
@@ -540,10 +579,10 @@
   .wc-ctnr th {
     height: auto !important;
     padding: 10px 16px !important;
-    font-size: 9.5px !important;
-    font-weight: 700 !important;
+    font-size: var(--type-label) !important;
+    font-weight: 600 !important;
     text-transform: uppercase !important;
-    letter-spacing: 0.09em !important;
+    letter-spacing: 0.06em !important;
     color: hsl(var(--muted-foreground)) !important;
     background: hsl(var(--muted)) !important;
     border-bottom: 1px solid hsl(var(--border)) !important;
@@ -553,8 +592,8 @@
     font-family: 'Geist Mono', monospace !important;
   }
   .wc-ctnr td {
-    padding: 12px 16px !important;
-    font-size: 13px !important;
+    padding: 11px 16px !important;
+    font-size: var(--type-data) !important;
     border-bottom: 1px solid hsl(var(--border)) !important;
     vertical-align: middle !important;
     line-height: 1.4;
@@ -584,7 +623,10 @@
 
   /* ── Typography helpers ── */
   .table-header {
-    @apply text-[10px] font-semibold uppercase tracking-widest;
+    font-size: var(--type-label);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
     color: hsl(var(--muted-foreground));
   }
 
@@ -852,7 +894,7 @@
 .zf-kpi-label {
   font-size: var(--type-label);
   font-weight: 600;
-  letter-spacing: 0.09em;
+  letter-spacing: 0.07em;
   text-transform: uppercase;
   color: hsl(var(--muted-foreground));
 }
@@ -867,11 +909,11 @@
 .zf-kpi-foot { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
 .zf-kpi-delta {
   font-family: var(--ff-mono);
-  font-size: 12px;
+  font-size: var(--type-support);
   font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
-.zf-kpi-hint { font-size: 11px; color: hsl(var(--muted-foreground)); }
+.zf-kpi-hint { font-size: var(--type-label); color: hsl(var(--muted-foreground)); }
 
 /* ── Tilt card ─────────────────────────────────────────────────────────────────
    Pointer-responsive depth (see src/components/ui/tilt-card.tsx). The component

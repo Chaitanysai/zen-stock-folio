@@ -27,20 +27,17 @@ function readStored(): Accent | null {
   }
 }
 
-function applyTokens(tokens: Record<string, string>): void {
+function applyTokens(tokens: Record<string, string>, custom = true): void {
   const root = document.documentElement;
   for (const name of ACCENT_TOKENS) {
     const value = tokens[name];
     if (value) root.style.setProperty(name, value);
     else root.style.removeProperty(name);
   }
-  root.dataset.accent = "custom";
-}
-
-function clearTokens(): void {
-  const root = document.documentElement;
-  for (const name of ACCENT_TOKENS) root.style.removeProperty(name);
-  root.removeAttribute("data-accent");
+  // `data-accent` is the change signal canvas charts observe. Only a stored
+  // palette is "custom"; the default steel blue leaves the attribute off.
+  if (custom) root.dataset.accent = "custom";
+  else root.removeAttribute("data-accent");
 }
 
 export function useAccent() {
@@ -66,19 +63,22 @@ export function useAccent() {
     try {
       localStorage.removeItem(ACCENT_STORAGE_KEY);
     } catch {
-      // Ignore storage failures; tokens still reset below.
+      // Ignore storage failures; the tokens still reset below.
     }
-    clearTokens();
     setAccentState(DEFAULT_ACCENT);
+    applyTokens(accentTokens(DEFAULT_ACCENT, isDark() ? "dark" : "light"), false);
     window.dispatchEvent(new Event("zf-accent"));
   }, []);
 
   useEffect(() => {
     const sync = () => {
       const stored = readStored();
-      setAccentState(stored ?? DEFAULT_ACCENT);
-      if (stored) applyTokens(accentTokens(stored, isDark() ? "dark" : "light"));
-      else clearTokens();
+      // The picker always shows a selected palette (steel blue by default), so
+      // the tokens are applied even with nothing stored. Clearing them used to
+      // leave the CSS gold defaults active while the picker claimed blue.
+      const active = stored ?? DEFAULT_ACCENT;
+      setAccentState(active);
+      applyTokens(accentTokens(active, isDark() ? "dark" : "light"), Boolean(stored));
     };
 
     // The inline token map is theme-specific, so re-apply it when next-themes

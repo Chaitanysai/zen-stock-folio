@@ -89,8 +89,8 @@ const TradeStrategyTable = ({ trades, onEdit, onDelete }: TradeStrategyTableProp
       <div className="glass-card overflow-hidden">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border p-4 sm:px-5">
           <div>
-            <h2 className="text-lg font-semibold">Trade Strategy Tracker</h2>
-            <p className="text-xs text-muted-foreground mt-1">Active trade setups with targets & stop losses · Live prices in ₹</p>
+            <h2 className="zf-panel-title">Trade Strategy Tracker</h2>
+            <p className="zf-panel-sub">Active trade setups with targets &amp; stop losses · Live prices in ₹</p>
           </div>
           {selected.size > 0 && (
             <Button variant="destructive" size="sm" className="gap-1.5 text-xs" onClick={() => setBulkDeleteOpen(true)}>

@@ -89,7 +89,7 @@ export function AssistantThread({ messages, sending, onSuggestion, onRetry, sugg
               key={suggestion}
               type="button"
               onClick={() => onSuggestion(suggestion)}
-              className="rounded-full border border-border bg-card px-2.5 py-1.5 text-left text-[11px] font-medium text-foreground transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="rounded-full border border-border bg-card px-2.5 py-1.5 text-left text-xs font-medium text-foreground transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               {suggestion}
             </button>
@@ -135,7 +135,7 @@ export function AssistantThread({ messages, sending, onSuggestion, onRetry, sugg
               )}
               {message.cards && message.cards.length > 0 ? <AssistantCards cards={message.cards} /> : null}
               {message.degraded ? (
-                <p className="m-0 mt-1 text-[11px] text-muted-foreground">
+                <p className="m-0 mt-1 text-xs text-muted-foreground">
                   Answered without AI — the model service was unavailable.
                 </p>
               ) : null}
@@ -158,7 +158,7 @@ export function AssistantThread({ messages, sending, onSuggestion, onRetry, sugg
         <button
           type="button"
           onClick={onRetry}
-          className="inline-flex items-center gap-1.5 self-start rounded-lg border border-border px-2.5 py-1.5 text-[11px] font-semibold text-foreground transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="inline-flex items-center gap-1.5 self-start rounded-lg border border-border px-2.5 py-1.5 text-xs font-semibold text-foreground transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           <RotateCcw size={12} aria-hidden="true" />
           Try again

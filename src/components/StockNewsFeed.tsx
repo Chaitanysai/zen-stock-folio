@@ -217,7 +217,7 @@ export default function StockNewsFeed({ stocks }: Props) {
     return (
       <section className="rounded-xl border border-border/70 bg-card/85 px-6 py-12 text-center shadow-sm backdrop-blur-md">
         <Newspaper size={32} className="mx-auto mb-3 text-muted-foreground" aria-hidden="true" />
-        <h2 className="text-sm font-semibold text-card-foreground">No active holdings</h2>
+        <h2 className="text-base font-semibold text-card-foreground">No active holdings</h2>
         <p className="mt-1 text-sm text-muted-foreground">Add stocks to your portfolio to see news here.</p>
       </section>
     );
@@ -231,7 +231,7 @@ export default function StockNewsFeed({ stocks }: Props) {
             <Newspaper size={16} aria-hidden="true" />
           </div>
           <div className="min-w-0">
-            <h2 className="text-sm font-semibold text-card-foreground">Holdings News</h2>
+            <h2 className="text-base font-semibold text-card-foreground">Holdings News</h2>
             <div className="mt-1 flex items-center gap-1.5" role="status" aria-live="polite">
               {error ? (
                 <>
@@ -331,7 +331,7 @@ export default function StockNewsFeed({ stocks }: Props) {
         ) : error ? (
           <div className="px-6 py-10 text-center" role="alert">
             <WifiOff size={26} className="mx-auto mb-3 text-warning" aria-hidden="true" />
-            <h3 className="text-sm font-semibold text-card-foreground">News is unavailable</h3>
+            <h3 className="text-base font-semibold text-card-foreground">News is unavailable</h3>
             <p className="mx-auto mt-1 max-w-md text-sm leading-6 text-muted-foreground">{error}</p>
             <button
               type="button"
@@ -345,7 +345,7 @@ export default function StockNewsFeed({ stocks }: Props) {
         ) : filtered.length === 0 ? (
           <div className="px-6 py-12 text-center">
             <Newspaper size={28} className="mx-auto mb-2.5 text-muted-foreground" aria-hidden="true" />
-            <h3 className="text-sm font-semibold text-card-foreground">No news found</h3>
+            <h3 className="text-base font-semibold text-card-foreground">No news found</h3>
             <p className="mt-1 text-sm text-muted-foreground">Try selecting a different stock or refresh.</p>
           </div>
         ) : (

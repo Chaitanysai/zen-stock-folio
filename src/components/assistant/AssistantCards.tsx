@@ -20,7 +20,7 @@ const DATA_MODE_LABEL: Record<string, string> = {
   unknown: "Time unknown",
 };
 
-const chip = "inline-flex items-center rounded-full border border-border px-2 py-0.5 text-[11px] font-semibold  text-muted-foreground";
+const chip = "inline-flex items-center rounded-full border border-border px-2 py-0.5 text-xs font-semibold  text-muted-foreground";
 
 export function AssistantCards({ cards }: { cards: AssistantCard[] }) {
   if (cards.length === 0) return null;
@@ -42,7 +42,7 @@ function CardView({ card }: { card: AssistantCard }) {
           <div className="ledger-assistant-metrics grid gap-3 px-3.5 pb-3.5">
             {card.metrics.map((metric) => (
               <div key={metric.label} className="min-w-0">
-                <div className="text-[11px] font-semibold  text-muted-foreground">
+                <div className="text-xs font-semibold  text-muted-foreground">
                   {metric.label}
                 </div>
                 <div className={`font-mono text-sm font-semibold tabular-nums ${signedToneClass(metric.value)}`}>
@@ -51,7 +51,7 @@ function CardView({ card }: { card: AssistantCard }) {
                     <span className="sr-only">{metric.value > 0 ? " gain" : " loss"}</span>
                   )}
                 </div>
-                {metric.hint ? <div className="text-[11px] text-muted-foreground">{metric.hint}</div> : null}
+                {metric.hint ? <div className="text-xs text-muted-foreground">{metric.hint}</div> : null}
               </div>
             ))}
           </div>
@@ -78,7 +78,7 @@ function CardView({ card }: { card: AssistantCard }) {
                       <div className="font-mono text-xs font-semibold tabular-nums text-foreground">
                         {formatNative(row.price, row.currency)}
                       </div>
-                      <div className={`font-mono text-[11px] font-semibold tabular-nums ${signedToneClass(row.pnl)}`}>
+                      <div className={`font-mono text-xs font-semibold tabular-nums ${signedToneClass(row.pnl)}`}>
                         {row.pnl === null ? "P&L unknown" : formatNative(row.pnl, row.currency)}
                         {row.pnlPercent === null ? "" : ` · ${formatPercent(row.pnlPercent)}`}
                         {row.pnl !== null && row.pnl !== 0 && (
@@ -87,7 +87,7 @@ function CardView({ card }: { card: AssistantCard }) {
                       </div>
                     </div>
                   </div>
-                  <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-muted-foreground">
+                  <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
                     <span className="font-mono tabular-nums">{formatQuantity(row.quantity)} qty</span>
                     <span className="font-mono tabular-nums">avg {formatNative(row.averageCost, row.currency)}</span>
                     <span className="">{row.market}</span>
@@ -139,7 +139,7 @@ function CardView({ card }: { card: AssistantCard }) {
               {formatPercent(card.changePercent)} today
             </div>
           </div>
-          <div className="grid grid-cols-2 gap-x-4 px-3.5 pb-3.5 text-[11px] text-muted-foreground">
+          <div className="grid grid-cols-2 gap-x-4 px-3.5 pb-3.5 text-xs text-muted-foreground">
             <div>
               52W high <span className="font-mono tabular-nums text-foreground">{formatNative(card.weekHigh52, card.currency, 0)}</span>
             </div>
@@ -155,7 +155,7 @@ function CardView({ card }: { card: AssistantCard }) {
       return (
         <section className="overflow-hidden rounded-xl border border-border/70 bg-card/80">
           <CardHead title={card.title} right={<span className={chip}>{card.label}</span>} />
-          <div className="px-3.5 pb-2 text-[11px] text-muted-foreground">
+          <div className="px-3.5 pb-2 text-xs text-muted-foreground">
             <span className="font-mono tabular-nums text-foreground">{card.istTime} IST</span> · {card.description}
           </div>
           {card.indices.length > 0 ? (
@@ -167,7 +167,7 @@ function CardView({ card }: { card: AssistantCard }) {
                     <span className="font-mono text-xs font-semibold tabular-nums text-foreground">
                       {formatNative(index.price, "INR", 2)}
                     </span>
-                    <span className={`font-mono text-[11px] font-semibold tabular-nums ${signedToneClass(index.changePercent)}`}>
+                    <span className={`font-mono text-xs font-semibold tabular-nums ${signedToneClass(index.changePercent)}`}>
                       {formatPercent(index.changePercent)}
                     </span>
                   </span>
@@ -198,7 +198,7 @@ function CardView({ card }: { card: AssistantCard }) {
 function CardHead({ title, right }: { title: string; right?: React.ReactNode }) {
   return (
     <div className="flex items-center justify-between gap-2 px-3.5 pb-2 pt-3">
-      <h3 className="m-0 truncate text-[11px] font-semibold  text-muted-foreground">
+      <h3 className="m-0 truncate text-xs font-semibold  text-muted-foreground">
         {title}
       </h3>
       {right}
@@ -208,7 +208,7 @@ function CardHead({ title, right }: { title: string; right?: React.ReactNode }) 
 
 function CardNote({ text }: { text: string }) {
   return (
-    <p className="m-0 border-t border-border/60 bg-muted/30 px-3.5 py-2 text-[11px] leading-relaxed text-muted-foreground">
+    <p className="m-0 border-t border-border/60 bg-muted/30 px-3.5 py-2 text-xs leading-relaxed text-muted-foreground">
       {text}
     </p>
   );

@@ -37,8 +37,8 @@ const TradeHistory = ({ stocks }: TradeHistoryProps) => {
         <div className="flex items-center gap-2">
           <History className="h-4 w-4 text-primary" aria-hidden="true" />
           <div>
-            <h2 className="text-lg font-semibold">Trade History</h2>
-            <p className="text-xs text-muted-foreground mt-1">{filtered.length} completed trades</p>
+            <h2 className="zf-panel-title">Trade History</h2>
+            <p className="zf-panel-sub">{filtered.length} completed trades</p>
           </div>
         </div>
         <div className="ledger-period" role="group" aria-label="History period">

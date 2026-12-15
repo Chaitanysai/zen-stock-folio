@@ -2,7 +2,7 @@
 .zf:is([data-screen="holdings"], [data-screen="trades"], [data-screen="watchlist"],
        [data-screen="journal"], [data-screen="charts"], [data-screen="ai"]) {
   .zf-page-head { padding-block: 6px; }
-  .zf-h1 { font-size: clamp(23px, 2vw, 30px); letter-spacing: -.035em; }
+  .zf-h1 { font-size: var(--type-page); letter-spacing: -.03em; }
   .zf-sub { margin-top: 6px; font-size: var(--type-body); }
   .zf-tab-panel { min-width: 0; min-height: 0; border-radius: var(--radius-card); }
   .zf-tab-panel > * { min-width: 0; }
@@ -13,10 +13,10 @@
   .zf-tab-panel td.text-right { white-space: nowrap; }
   .zf-empty-icon, .fno-empty-icon {
     display: grid; place-items: center; width: 42px; height: 42px;
-    background: hsl(var(--accent)); color: hsl(var(--ledger-gold-ink));
+    background: hsl(var(--accent)); color: hsl(var(--accent-line-ink));
     border-radius: var(--radius-card); border: 0;
   }
-  .zf-empty-title, .fno-empty-title { font-size: 17px; letter-spacing: -.02em; }
+  .zf-empty-title, .fno-empty-title { font-size: var(--type-card); letter-spacing: -.015em; }
   .zf-empty-body { max-width: 42ch; font-size: var(--type-body); }
   .zf-empty-state { gap: 10px; }
   .zf-tab-panel :is(input, select, textarea, button):focus-visible {
@@ -44,7 +44,7 @@
 }
 .zf[data-screen="holdings"] .zf-pstat:nth-child(-n+2) { background: hsl(var(--surface-2)); }
 .zf[data-screen="holdings"] .zf-pstat-val {
-  font-size: clamp(18px, 12cqi, 28px); white-space: normal; overflow-wrap: anywhere;
+  font-size: clamp(1.375rem, 12cqi, 1.75rem); white-space: normal; overflow-wrap: anywhere;
 }
 .zf[data-screen="holdings"] .zf-pstat .zf-stat-foot { margin-top: 0; }
 .zf[data-screen="holdings"] .zf-portfolio > .zf-card,
@@ -56,11 +56,11 @@
 .zf[data-screen="trades"] .zf-subtabs { padding: 6px; gap: 6px; }
 .zf[data-screen="trades"] .zf-subtab { min-height: 40px; padding-inline: 14px; }
 .zf[data-screen="trades"] .zf-subtab[aria-selected="true"] {
-  background: hsl(var(--card)); box-shadow: inset 0 -2px hsl(var(--ledger-gold));
+  background: hsl(var(--card)); box-shadow: inset 0 -2px hsl(var(--accent-line));
 }
 .zf[data-screen="trades"] .fno-toolbar { background: hsl(var(--surface-2)); padding: var(--space-4); }
 .zf[data-screen="trades"] .fno-table-wrap { overflow-x: auto; }
-.ledger-filter { display: flex; align-items: center; gap: 12px; padding: 12px var(--space-4); color: hsl(var(--muted-foreground)); font-size: 12px; }
+.ledger-filter { display: flex; align-items: center; gap: 12px; padding: 12px var(--space-4); color: hsl(var(--muted-foreground)); font-size: var(--type-support); }
 .ledger-filter label { display: flex; align-items: center; gap: 10px; min-width: 0; }
 .ledger-filter input { width: min(320px, 56vw); padding: 9px 12px; border: 1px solid hsl(var(--input)); border-radius: var(--radius); }
 .ledger-filter [role="status"] { margin-left: auto; }
@@ -71,7 +71,7 @@
 }
 .ledger-note { box-shadow: var(--shadow-card); overflow-wrap: anywhere; }
 .ledger-note:focus-within { border-color: hsl(var(--ring)); }
-.ledger-date { margin-top: 6px; font: 500 11px var(--ff-mono); color: hsl(var(--muted-foreground)); }
+.ledger-date { margin-top: 6px; font: 500 var(--type-label) var(--ff-mono); color: hsl(var(--muted-foreground)); }
 
 /* Give the price plot and the listing selector a common baseline. */
 .ledger-markets, .ledger-insights { display: grid; gap: var(--grid-gap); grid-template-columns: minmax(0,1fr); align-content: start; }
@@ -81,7 +81,7 @@
   border-radius: var(--radius-card); box-shadow: none;
 }
 .ledger-indices, .ledger-listings { padding: var(--panel-pad); }
-.ledger-indices h2, .ledger-listings h3 { font-size: var(--type-card); font-weight: 600; margin-bottom: 10px; }
+.ledger-indices h2, .ledger-listings h2, .ledger-listings h3 { font-size: var(--type-card); font-weight: 600; margin-bottom: 10px; }
 .ledger-indices .zf-pulse-list { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,225px),1fr)); gap: 12px; }
 .ledger-indices .zf-pulse-row { padding: 0; border: 0; }
 .ledger-listings { overflow: auto; max-height: 440px; }
@@ -90,7 +90,7 @@
   display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 4px; text-align: left;
   width: 100%; padding: 12px; border-radius: var(--radius); font-size: var(--type-body);
 }
-.ledger-listings small { grid-column: 1/-1; overflow-wrap: anywhere; }
+.ledger-listings small { grid-column: 1/-1; overflow-wrap: anywhere; font-size: var(--type-support); color: hsl(var(--muted-foreground)); }
 .ledger-listings button:hover { background: hsl(var(--surface-2)); }
 .ledger-listings button[aria-pressed="true"] { background: hsl(var(--accent)); color: hsl(var(--accent-foreground)); }
 .ledger-chart-empty { min-height: 208px; justify-content: center; background: hsl(var(--surface-2)); border-radius: var(--radius); }
@@ -160,17 +160,17 @@
 }
 .zf-allocation li > span { width: 8px; height: 8px; border-radius: 2px; }
 .zf-allocation small, .zf-results small {
-  font: 400 12px/1.45 var(--ff-body);
+  font: 400 var(--type-label)/1.45 var(--ff-body);
   color: hsl(var(--muted-foreground));
 }
-.zf-allocation b, .zf-results td { font: 600 13px var(--ff-mono); font-variant-numeric: tabular-nums; }
+.zf-allocation b, .zf-results td { font: 600 var(--type-data) var(--ff-mono); font-variant-numeric: tabular-nums; }
 .zf-allocation button, .zf-results summary {
   min-height: 44px;
   width: 100%;
   cursor: pointer;
   padding: 12px;
   border-radius: var(--radius);
-  font-size: 13px;
+  font-size: var(--type-support);
   font-weight: 600;
   background: hsl(var(--surface-2));
   color: hsl(var(--foreground));
@@ -179,7 +179,7 @@
 .zf-allocation button::after { content: "+"; float: right; }
 .zf-allocation button[aria-expanded=true]::after { content: "−"; }
 .zf-allocation button:focus-visible, .zf-results summary:focus-visible { outline: 2px solid hsl(var(--ring)); }
-.zf-results table { width: 100%; font-size: 12px; }
+.zf-results table { width: 100%; font-size: var(--type-label); }
 .zf-results small { display: block; }
 .zf-results th, .zf-results td { padding: 9px 0; text-align: left; border-bottom: 1px solid hsl(var(--border)); overflow-wrap: anywhere; }
 .zf-results td, .zf-results th:last-child { text-align: right; padding-left: 8px; white-space: nowrap; }

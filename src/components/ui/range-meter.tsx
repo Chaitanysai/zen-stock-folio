@@ -66,9 +66,9 @@ const RangeMeter = React.forwardRef<HTMLDivElement, RangeMeterProps>(
     return (
       <div ref={ref} className={cn("w-full", className)} style={style} {...props}>
         <div className="mb-1 flex items-baseline justify-between gap-2">
-          <span className="text-[11px] font-medium text-muted-foreground">{label}</span>
+          <span className="text-xs font-medium text-muted-foreground">{label}</span>
           {valueLabel !== undefined && (
-            <span className="font-mono text-[11px] tabular-nums text-foreground">{valueLabel}</span>
+            <span className="font-mono text-xs tabular-nums text-foreground">{valueLabel}</span>
           )}
         </div>
         <div
@@ -93,7 +93,7 @@ const RangeMeter = React.forwardRef<HTMLDivElement, RangeMeterProps>(
           )}
         </div>
         {(minLabel !== undefined || maxLabel !== undefined) && (
-          <div className="mt-1 flex justify-between font-mono text-[11px] tabular-nums text-muted-foreground">
+          <div className="mt-1 flex justify-between font-mono text-xs tabular-nums text-muted-foreground">
             <span>{minLabel}</span>
             <span>{maxLabel}</span>
           </div>
