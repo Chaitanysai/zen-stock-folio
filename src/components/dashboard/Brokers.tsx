@@ -162,33 +162,38 @@ function ConnectionCard({
         )}
 
         <div className="zf-broker-actions">
-          {connection.status === "pending_authorization" && (
-            <button type="button" className="zf-btn zf-btn-primary zf-btn-sm" disabled={working} onClick={() => onAuthorize(connection)}>
-              {working ? <Loader2 className="zf-spin" aria-hidden="true" /> : <Link2 aria-hidden="true" />} Continue to broker
-            </button>
+          {(connection.status === "pending_authorization" || connection.status === "reauthorization_required" || connection.status === "permission_required" || connection.status === "error") && (
+            <div className="zf-broker-action-group zf-broker-action-primary">
+              {connection.status === "pending_authorization" ? (
+                <button type="button" className="zf-btn zf-btn-primary" disabled={working} onClick={() => onAuthorize(connection)}>
+                  {working ? <Loader2 className="zf-spin" aria-hidden="true" /> : <Link2 aria-hidden="true" />} Continue to broker
+                </button>
+              ) : (
+                <button type="button" className="zf-btn zf-btn-primary" disabled={working} onClick={() => onAuthorize(connection)}>
+                  {working ? <Loader2 className="zf-spin" aria-hidden="true" /> : <ShieldCheck aria-hidden="true" />} Reauthorize
+                </button>
+              )}
+            </div>
           )}
-          {(connection.status === "reauthorization_required" || connection.status === "permission_required" || connection.status === "error") && (
-            <button type="button" className="zf-btn zf-btn-primary zf-btn-sm" disabled={working} onClick={() => onAuthorize(connection)}>
-              {working ? <Loader2 className="zf-spin" aria-hidden="true" /> : <ShieldCheck aria-hidden="true" />} Reauthorize
+          <div className="zf-broker-action-group zf-broker-action-secondary">
+            {connection.status !== "disconnected" && (
+              <button type="button" className="zf-btn zf-btn-outline" disabled={working} onClick={() => onTest(connection)}>
+                {working ? <Loader2 className="zf-spin" aria-hidden="true" /> : <CheckCircle2 aria-hidden="true" />} Test connection
+              </button>
+            )}
+            <button type="button" className="zf-btn zf-btn-outline" disabled={working || !canSync} onClick={() => onSync(connection)}>
+              {working ? <Loader2 className="zf-spin" aria-hidden="true" /> : <RefreshCw aria-hidden="true" />} Sync now
             </button>
-          )}
+          </div>
           {connection.status !== "disconnected" && (
-            <button type="button" className="zf-btn zf-btn-outline zf-btn-sm" disabled={working} onClick={() => onTest(connection)}>
-              {working ? <Loader2 className="zf-spin" aria-hidden="true" /> : <CheckCircle2 aria-hidden="true" />} Test connection
-            </button>
-          )}
-          <button type="button" className="zf-btn zf-btn-outline zf-btn-sm" disabled={working || !canSync} onClick={() => onSync(connection)}>
-            {working ? <Loader2 className="zf-spin" aria-hidden="true" /> : <RefreshCw aria-hidden="true" />} Sync now
-          </button>
-          {connection.status !== "disconnected" && (
-            <button type="button" className="zf-btn zf-btn-outline zf-btn-sm" disabled={working} onClick={() => onEdit(connection, connection.method)}>
-              <KeyRound aria-hidden="true" /> Update credentials
-            </button>
-          )}
-          {connection.status !== "disconnected" && (
-            <button type="button" className="zf-btn zf-btn-outline zf-btn-sm zf-danger" disabled={working} onClick={() => onDisconnect(connection)}>
-              <Unplug aria-hidden="true" /> Disconnect
-            </button>
+            <div className="zf-broker-action-group zf-broker-action-footer">
+              <button type="button" className="zf-btn zf-btn-outline" disabled={working} onClick={() => onEdit(connection, connection.method)}>
+                <KeyRound aria-hidden="true" /> Update credentials
+              </button>
+              <button type="button" className="zf-btn zf-btn-outline zf-danger" disabled={working} onClick={() => onDisconnect(connection)}>
+                <Unplug aria-hidden="true" /> Disconnect
+              </button>
+            </div>
           )}
         </div>
       </div>
@@ -401,7 +406,7 @@ export default function Brokers({ stocks, onImportStocks, onConnectionsChanged }
         </div>
 
         {connections.length === 0 ? (
-          <div className="zf-card zf-empty-state" style={{ padding: 28 }}>
+          <div className="zf-card zf-empty-state">
             <span className="zf-empty-icon" aria-hidden="true"><Link2 /></span>
             <p className="zf-empty-title">No broker connected</p>
             <p className="zf-empty-body">
@@ -476,19 +481,19 @@ export default function Brokers({ stocks, onImportStocks, onConnectionsChanged }
       )}
 
       <Dialog open={disconnectTarget !== null} onOpenChange={(open) => { if (!open) setDisconnectTarget(null); }}>
-        <DialogContent className="ledger-feature ledger-disconnect sm:max-w-md">
-          <DialogHeader>
+        <DialogContent className="ledger-feature ledger-disconnect zf-dialog zf-dialog-compact">
+          <DialogHeader className="zf-dialog-header">
             <DialogTitle>Disconnect {disconnectTarget?.displayName}?</DialogTitle>
             <DialogDescription>
               The encrypted credentials are deleted and its holdings are hidden from the dashboard and every
               calculation. Nothing is deleted: your data is kept and returns if you reconnect this broker.
             </DialogDescription>
           </DialogHeader>
-          <div className="zf-broker-dialog-actions">
+          <div className="zf-broker-dialog-actions zf-dialog-footer">
             <button type="button" className="zf-btn zf-btn-outline" onClick={() => setDisconnectTarget(null)}>Cancel</button>
             <button
               type="button"
-              className="zf-btn zf-btn-primary zf-danger"
+              className="zf-btn zf-btn-destructive zf-danger"
               disabled={busy !== null}
               onClick={() => disconnectTarget && void disconnect(disconnectTarget)}
             >

@@ -37,7 +37,13 @@ vi.mock("@/hooks/usePortfolioSync", () => ({
 }));
 vi.mock("@/hooks/useLivePrices", () => ({ useLivePrices: () => livePrices }));
 vi.mock("@/hooks/useFxRate", () => ({ useFxRate: () => fxRate }));
-vi.mock("@/hooks/useMarketStatus", () => ({ useMarketStatus: () => market }));
+vi.mock("@/hooks/useMarketStatus", async () => {
+  const actual = await vi.importActual<typeof import("@/hooks/useMarketStatus")>("@/hooks/useMarketStatus");
+  return {
+    ...actual,
+    useMarketStatus: () => market,
+  };
+});
 // Chart library and its OHLC fetch are not under test here.
 vi.mock("lightweight-charts", () => ({
   ColorType: { Solid: "solid" },

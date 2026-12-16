@@ -135,8 +135,8 @@
 .ledger-sync > :first-child, .ledger-alerts > :first-child, .ledger-news > :first-child { background: hsl(var(--surface-2)); }
 .ledger-sync .ledger-changes { background: hsl(var(--background)); padding: 16px; }
 .ledger-sync .ledger-changes :is(span,h4) { font-size: 13px; line-height: 1.55; }
-.zf[data-screen="brokers"] .zf-broker-tile { background: hsl(var(--card)); border-radius: var(--radius-card); padding: 18px; }
-.zf[data-screen="brokers"] :is(.zf-broker-status,.zf-broker-hint) { line-height: 1.5; overflow-wrap: anywhere; font-size: 13px; }
+.zf[data-screen="brokers"] .zf-broker-tile { background: hsl(var(--card)); border-radius: var(--zf-r-xl); padding: var(--card-pad); }
+.zf[data-screen="brokers"] :is(.zf-broker-status,.zf-broker-hint) { line-height: 1.5; overflow-wrap: anywhere; font-size: var(--type-support); }
 .zf[data-screen="brokers"] .zf-broker-tile button { min-height: 44px; }
 
 /* Status, news, assistant and lookup */

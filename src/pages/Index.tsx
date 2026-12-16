@@ -733,7 +733,6 @@ export default function Index() {
             onTheme={switchTheme}
             onAssistant={() => setAssistantOpen((open) => !open)}
             assistantOpen={assistantOpen}
-            market={{ isOpen: market.isOpen, label: market.label, description: market.description, istTime: market.istTime }}
             onRefresh={refresh}
             refreshing={Boolean(pricesLoading)}
             refreshStatus={refreshStatus}

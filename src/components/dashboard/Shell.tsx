@@ -15,6 +15,7 @@ import type { ThemeName } from "@/hooks/useThemeReveal";
 import { inr } from "@/lib/dashboard/format";
 import { NAV_GROUPS, navItem, type ActiveTab } from "./nav";
 import { RefreshControl, type RefreshOutcome } from "./RefreshControl";
+import { MarketStatusIndicator } from "./MarketStatusIndicator";
 
 export type { ThemeName };
 
@@ -99,7 +100,6 @@ interface TopBarProps {
   onAssistant: () => void;
   /** Whether the AssistZF drawer is open, so the trigger can report its own state. */
   assistantOpen: boolean;
-  market: { isOpen: boolean; label: string; description: string; istTime: string };
   onRefresh: () => Promise<RefreshOutcome>;
   refreshing: boolean;
   /** Spoken to assistive tech through a polite live region. */
@@ -116,7 +116,7 @@ interface TopBarProps {
 }
 
 export function TopBar(props: TopBarProps) {
-  const { tab, onSelect, market, triggeredAlerts, onSearch } = props;
+  const { tab, onSelect, triggeredAlerts, onSearch } = props;
   const [bellOpen, setBellOpen] = useState(false);
   const count = triggeredAlerts.length;
 
@@ -149,17 +149,7 @@ export function TopBar(props: TopBarProps) {
       </div>
 
       <div className="zf-top-right">
-        <div
-          className="zf-market"
-          data-open={market.isOpen}
-          title={market.description}
-          aria-label={`NSE ${market.label}, ${market.istTime} IST. ${market.description}`}
-        >
-          <i aria-hidden="true" />
-          <span className="zf-market-exch">NSE</span>
-          <span className="zf-market-text">{market.label}</span>
-          <span className="zf-mono zf-market-time">{market.istTime} IST</span>
-        </div>
+        <MarketStatusIndicator />
 
         <div className="zf-top-group zf-top-data" role="group" aria-label="Market data and search">
           <RefreshControl busy={props.refreshing} onRefresh={props.onRefresh} />

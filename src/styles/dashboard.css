@@ -1296,21 +1296,34 @@
 }
 
 /* ════════ BROKER CONNECTIONS ════════ */
-.zf-brokers { display: flex; flex-direction: column; gap: 26px; }
-.zf-broker-section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
-.zf-broker-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); gap: var(--gap); align-items: stretch; }
-.zf-broker-card { height: 100%; }
-.zf-broker-body { display: flex; flex-direction: column; gap: 14px; }
+/* Brokers sits directly on the workspace canvas like Overview: each connection
+   and supported broker is its own card, so container padding never shrinks the
+   grid. The section is a query container: 3 columns when a card has room for
+   its metadata and actions, 2 on laptop/tablet, 1 on phones. */
+.zf[data-screen="brokers"] .zf-tab-panel { background: transparent; border: 0; border-radius: 0; box-shadow: none; }
+.zf-brokers { display: flex; flex-direction: column; gap: var(--space-5); container-type: inline-size; container-name: brokers; }
+.zf-broker-section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: var(--space-3); flex-wrap: wrap; }
+.zf-broker-section-head h2 { margin: 0; font-size: var(--type-section); font-weight: 600; line-height: var(--lh-snug); letter-spacing: -.02em; }
+.zf-broker-section-head .zf-card-sub { margin-top: 4px; font-size: var(--type-support); line-height: var(--lh-body); }
+.zf-broker-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); align-items: stretch; }
+@container brokers (min-width: 1120px) { .zf-broker-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@container brokers (max-width: 700px) { .zf-broker-grid { grid-template-columns: minmax(0, 1fr); } }
+.zf-broker-card { height: 100%; container-type: inline-size; container-name: broker-card; }
+@container broker-card (max-width: 300px) { .zf-broker-meta { grid-template-columns: minmax(0, 1fr); } }
+.zf-broker-body { display: flex; flex: 1; flex-direction: column; gap: 14px; }
 .zf-broker-chip {
-  display: inline-flex; align-items: center; gap: 6px; padding: 3px 8px; border-radius: 4px;
-  background: hsl(var(--surface-3)); font: 600 var(--type-micro) var(--ff-mono); letter-spacing: .06em;
-  text-transform: uppercase; flex-shrink: 0; max-width: 100%; overflow-wrap: anywhere;
+  display: inline-flex; align-items: center; gap: 6px; min-height: 26px; padding: 2px 10px; border-radius: var(--zf-r-pill);
+  background: hsl(var(--surface-3)); font: 600 var(--type-label)/1.2 var(--ff-body); letter-spacing: 0;
+  text-transform: none; white-space: normal; flex-shrink: 0; max-width: 100%; overflow-wrap: anywhere;
 }
 .zf-broker-chip i { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
-.zf-broker-meta { display: flex; flex-direction: column; gap: 6px; margin: 0; }
-.zf-broker-meta > div { display: grid; grid-template-columns: 136px minmax(0, 1fr); gap: 10px; font-size: var(--type-label); line-height: 1.55; }
-.zf-broker-meta dt { color: var(--tx-500); font-weight: 600; }
-.zf-broker-meta dd { margin: 0; color: var(--tx-700); overflow-wrap: anywhere; }
+.zf-broker-meta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px var(--space-4); margin: 0; }
+.zf-broker-meta > div { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.zf-broker-meta dt { color: hsl(var(--muted-foreground)); font: 500 var(--type-label)/1.35 var(--ff-body); }
+.zf-broker-meta dd {
+  margin: 0; color: var(--tx-700); font: 500 var(--type-support)/1.45 var(--ff-body);
+  font-variant-numeric: tabular-nums; overflow-wrap: anywhere;
+}
 .zf-broker-hint { display: flex; gap: 6px; align-items: flex-start; margin: 0; font-size: var(--type-support); line-height: 1.55; color: var(--tx-500); }
 .zf-broker-hint svg { width: 14px; height: 14px; flex-shrink: 0; margin-top: 1px; }
 .zf-broker-error, .zf-broker-notice {
@@ -1326,35 +1339,70 @@
   background: hsl(var(--surface-2)); border: 0;
 }
 .zf-broker-sync-head {
-  display: flex; align-items: center; gap: 8px; flex-wrap: wrap; row-gap: 4px; margin: 0; font-size: var(--type-micro); font-weight: 600;
-  text-transform: uppercase; letter-spacing: .07em; color: var(--tx-500);
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap; row-gap: 6px; margin: 0;
+  font: 600 var(--type-support)/1.3 var(--ff-body); letter-spacing: 0; text-transform: none; color: var(--tx-700);
 }
-.zf-broker-sync-head .zf-mono { margin-left: auto; text-transform: none; letter-spacing: 0; color: var(--tx-300); font-size: var(--type-micro); }
-.zf-broker-sync-status { font: 700 var(--type-micro) var(--ff-mono); letter-spacing: .05em; padding: 2px 6px; border-radius: 4px; background: hsl(var(--surface-3)); }
-.zf-broker-sync-status.zf-success { color: var(--green); }
-.zf-broker-sync-status.zf-partial { color: var(--amber); }
-.zf-broker-sync-status.zf-failed { color: var(--red); }
-.zf-broker-cats { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 16px; }
+.zf-broker-sync-head .zf-mono {
+  margin-left: auto; color: var(--tx-500); font: 500 var(--type-label)/1.3 var(--ff-mono);
+  font-variant-numeric: tabular-nums; letter-spacing: 0;
+}
+.zf-broker-sync-status {
+  display: inline-flex; align-items: center; min-height: 22px; padding: 2px 8px; border-radius: var(--zf-r-pill);
+  font: 600 var(--type-label)/1.2 var(--ff-body); letter-spacing: 0; text-transform: capitalize;
+  background: hsl(var(--surface-3));
+}
+.zf-broker-sync-status.zf-success { color: var(--green); background: hsl(var(--profit) / .12); }
+.zf-broker-sync-status.zf-partial { color: var(--amber); background: hsl(var(--warning) / .14); }
+.zf-broker-sync-status.zf-failed { color: var(--red); background: hsl(var(--loss) / .11); }
+.zf-broker-cats { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 14px; }
 .zf-broker-cats li {
-  display: flex; align-items: center; justify-content: space-between; gap: 10px; min-width: 0;
-  font-size: var(--type-label); color: var(--tx-700); padding: 3px 0; border-bottom: 1px dashed var(--bd-100);
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0;
+  font-size: var(--type-support); line-height: 1.45; color: var(--tx-700); padding: 4px 0; border-bottom: 1px dashed var(--bd-100);
 }
 .zf-broker-cats li > span:first-child { min-width: 0; overflow-wrap: anywhere; }
+.zf-broker-cats li > span:last-child { font: 500 var(--type-label)/1.4 var(--ff-mono); font-variant-numeric: tabular-nums; }
 .zf-broker-cats li:last-child, .zf-broker-cats li:nth-last-child(2) { border-bottom: 0; }
 .zf-broker-cats li[data-state="failed"] { color: var(--red); }
 .zf-broker-cats li[data-state="partial"] { color: var(--amber); }
 .zf-broker-cats li[data-state="unsupported"] { color: var(--tx-300); }
 .zf-broker-methods { display: flex; flex-wrap: wrap; gap: 8px; }
-.zf-broker-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 4px; }
-.zf-broker-actions .zf-btn, .zf-broker-methods .zf-btn { gap: 6px; }
+/* Actions are grouped by intent, not just wrapped: one primary authorization
+   action on its own row, routine controls sharing a row, and Disconnect kept
+   apart on a quiet footer so it never lands as an orphan. */
+.zf-broker-actions { display: flex; flex-direction: column; gap: 8px; margin-top: auto; padding-top: 4px; }
+.zf-broker-action-group { display: flex; flex-wrap: wrap; gap: 8px; }
+.zf-broker-action-group:empty { display: none; }
+.zf-broker-action-group .zf-btn {
+  flex: 1 1 auto; min-width: 0; gap: 6px; min-height: 44px; padding-inline: 12px;
+  font-size: var(--type-body); line-height: 1.2; white-space: nowrap;
+}
+/* A state that needs authorization gets one full-width primary action, the
+   routine controls share the next row, and the footer pairs the credential
+   action with a right-aligned Disconnect on a hairline. Buttons wrap to their
+   own row instead of squeezing or overflowing on narrow cards. */
+.zf-broker-action-primary .zf-btn,
+.zf-broker-action-group .zf-btn:only-child { flex: 1 1 100%; }
+.zf-broker-action-footer { padding-top: 10px; border-top: 1px solid hsl(var(--border) / .8); }
+.zf-broker-action-footer .zf-btn { flex: 1 1 auto; }
+.zf-broker-action-footer .zf-btn:only-child { flex: 1 1 100%; }
+.zf-broker-action-footer .zf-danger { flex: 0 1 auto; margin-left: auto; }
+.zf-broker-methods .zf-btn {
+  gap: 6px; min-height: 44px; padding-inline: 12px; font-size: var(--type-body); line-height: 1.2;
+}
+.zf-broker-actions .zf-btn:disabled, .zf-broker-tile .zf-btn:disabled, .zf-dialog .zf-btn:disabled { opacity: .56; cursor: not-allowed; }
+.zf-broker-actions .zf-btn:disabled:active, .zf-broker-tile .zf-btn:disabled:active, .zf-dialog .zf-btn:disabled:active { transform: none; }
+.zf-btn-destructive { background: hsl(var(--destructive)); color: hsl(var(--destructive-foreground)); box-shadow: var(--shadow-1); }
+.zf-btn-destructive:hover { background: hsl(var(--destructive) / .88); }
+.zf-broker-action-group .zf-danger { color: hsl(var(--loss)); }
+.zf-broker-action-group .zf-danger:hover { background: hsl(var(--loss) / .08); border-color: hsl(var(--loss) / .4); }
 .zf-broker-callback-row { display: flex; align-items: center; gap: 8px; }
 .zf-broker-callback-row code {
   flex: 1; min-width: 0; overflow-wrap: anywhere; font: 500 var(--type-label) var(--ff-mono);
   background: hsl(var(--surface-3)); padding: 8px 10px; border-radius: 8px; color: var(--tx-700);
 }
 .zf-broker-limits { margin: 0; padding-left: 17px; display: flex; flex-direction: column; gap: 4px; font-size: var(--type-label); line-height: 1.55; color: var(--tx-500); }
-.zf-broker-footnote { display: flex; gap: 8px; align-items: center; margin: 0; font-size: var(--type-label); color: var(--tx-500); }
-.zf-broker-footnote svg { width: 15px; height: 15px; flex-shrink: 0; }
+.zf-broker-footnote { display: flex; gap: 8px; align-items: flex-start; margin: 0; font-size: var(--type-support); line-height: 1.55; color: var(--tx-500); }
+.zf-broker-footnote svg { width: 16px; height: 16px; flex-shrink: 0; margin-top: 1px; }
 .zf-broker-form { display: flex; flex-direction: column; gap: 6px; }
 .zf-dialog-form.zf-broker-form { gap: 0; }
 .zf-broker-form-body { display: flex; flex-direction: column; gap: 6px; }
@@ -1362,12 +1410,13 @@
 .zf-broker-field-error { min-height: 17px; font-size: var(--type-label); line-height: 1.4; color: var(--red); }
 .zf-broker-dialog-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
 .zf-dialog .zf-broker-dialog-actions { margin-top: 0; }
-@media (max-width: 720px) {
-  .zf-broker-grid { grid-template-columns: 1fr; }
-  .zf-broker-meta > div { grid-template-columns: 1fr; gap: 2px; }
-  .zf-broker-cats { grid-template-columns: 1fr; }
-  .zf-broker-cats li:nth-last-child(2) { border-bottom: 1px dashed var(--bd-100); }
+@media (max-width: 700px) {
+  .zf-brokers { gap: var(--space-4); }
 }
+.zf-brokers .zf-empty-state { padding: 32px var(--space-5); }
+.zf-brokers > .zf-notice .zf-btn { min-height: 40px; padding-inline: 14px; font-size: var(--type-body); }
+@media (max-width: 768px), (pointer: coarse) { .zf-brokers > .zf-notice .zf-btn { min-height: 44px; } }
+.zf-dialog .zf-broker-dialog-actions .zf-btn { min-height: 44px; padding-inline: 16px; font-size: var(--type-body); }
 @media (max-width: 560px) {
   .zf-dialog .zf-broker-dialog-actions .zf-btn { flex: 1 1 180px; }
 }
@@ -1433,26 +1482,29 @@
    pre-dashboard routes (Login, Suspense fallback) render them immediately. */
 
 /* ── Broker connection tiles ────────────────────────────────────────────────── */
-.zf-broker-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: var(--gap); }
+.zf-broker-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); align-items: stretch; }
+@container brokers (min-width: 701px) and (max-width: 980px) { .zf-broker-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@container brokers (max-width: 700px) { .zf-broker-tiles { grid-template-columns: minmax(0, 1fr); } }
 .zf-broker-tile {
-  display: flex; flex-direction: column; gap: 12px; padding: 18px; min-width: 0;
-  border-radius: var(--radius-card); border: 1px solid hsl(var(--border)); background: hsl(var(--card));
+  display: flex; flex-direction: column; gap: 12px; padding: var(--card-pad); min-width: 0; height: 100%;
+  border-radius: var(--zf-r-xl); border: 1px solid hsl(var(--border)); background: hsl(var(--card));
+  box-shadow: var(--zf-shadow-card);
 }
 .zf-broker-id { display: flex; align-items: center; gap: 12px; min-width: 0; }
 .zf-broker-id > div { min-width: 0; }
 .zf-broker-name, .zf-broker-sub, .zf-broker-hint { overflow-wrap: anywhere; }
 .zf-broker-logo {
-  width: 44px; height: 44px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center;
-  font: 700 var(--type-label) var(--ff-body); overflow: hidden; flex-shrink: 0;
+  width: 44px; height: 44px; border-radius: var(--zf-r-sm); display: inline-flex; align-items: center; justify-content: center;
+  font: 650 var(--type-body) var(--ff-body); overflow: hidden; flex-shrink: 0;
 }
 .zf-broker-logo img { width: 28px; height: 28px; object-fit: contain; }
-.zf-broker-name { margin: 0; font: 650 var(--type-body) var(--ff-body); }
-.zf-broker-sub { margin: 2px 0 0; font-size: var(--type-label); color: hsl(var(--muted-foreground)); }
-.zf-broker-status { margin: 0; font: 600 var(--type-label) var(--ff-body); color: hsl(var(--muted-foreground)); }
+.zf-broker-name { margin: 0; font: 600 var(--type-card)/1.25 var(--ff-body); letter-spacing: -.01em; }
+.zf-broker-sub { margin: 3px 0 0; font-size: var(--type-support); line-height: 1.45; color: hsl(var(--muted-foreground)); }
+.zf-broker-status { margin: 0; font: 600 var(--type-support)/1.4 var(--ff-body); color: hsl(var(--muted-foreground)); }
 .zf-broker-status[data-state="connected"] { color: hsl(var(--profit)); }
 .zf-broker-status[data-state="attention"], .zf-broker-status[data-state="setup"] { color: hsl(var(--warning)); }
-.zf-broker-tile .zf-btn { align-self: flex-start; }
-@media (max-width: 640px) { .zf-broker-tile { padding: 14px; } }
+.zf-broker-tile .zf-broker-hint { font-size: var(--type-support); line-height: 1.5; color: var(--tx-500); }
+.zf-broker-tile .zf-btn { align-self: stretch; width: 100%; margin-top: auto; min-height: 44px; font-size: var(--type-body); }
 
 /* ── Per-holding daily close charts ────────────────────────────────────────── */
 .zf-chartgrid-wrap { display: flex; flex-direction: column; gap: 12px; }
@@ -2070,13 +2122,14 @@
   border-radius: var(--zf-r-xl);
   box-shadow: var(--zf-shadow-card);
 }
-.zf-pstat, .zf-pchart, .zf-broker-tile, .zf-closecard, .zf-wl-tile,
+.zf-pstat, .zf-pchart, .zf-closecard, .zf-wl-tile,
 .zf-position-mobile-card, .zf-broker-sync, .zf-broker-history, .zf-broker-callback,
-.zf-watch-mobile-card, .zf-history-mobile-card, .zf-broker-skel-tile {
+.zf-watch-mobile-card, .zf-history-mobile-card {
   border-radius: var(--zf-r-lg);
 }
 .zf-pnl-panel, .zf-inset, .zf-mini > div, .zf-sheet-account { border-radius: var(--zf-r-md); }
 .zf-notice { border-radius: var(--zf-r-md); }
+.zf-broker-skel-tile { border-radius: var(--zf-r-xl); }
 .zf-data-panel { border-radius: var(--zf-r-xl); }
 
 /* ── Navigation ────────────────────────────────────────────────────────── */
@@ -2333,4 +2386,141 @@
   .zf-home .zf-section-overview :is(.zf-empty-state, .recharts-wrapper) {
     animation: zf-fade var(--dur-panel) var(--ease-out) backwards;
   }
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   MULTI-MARKET STATUS INDICATOR (NSE · NYSE · NASDAQ)
+   Scoped to the toolbar trigger (.zf-mkt-trigger) and its detail panel
+   (.zf-mkt-panel). Token colors only so light/dark and every accent palette
+   stay coherent. Rules are appended last and win the cascade over the legacy
+   .zf-market blocks above.
+   ───────────────────────────────────────────────────────────────────────────── */
+.zf-top .zf-mkt-trigger {
+  display: inline-flex; align-items: center; gap: 9px;
+  min-height: var(--ctl-h); margin: 0; padding: 0 6px;
+  background: transparent; border: 1px solid transparent; border-radius: var(--radius-ctl);
+  font-family: var(--ff-body); font-size: var(--type-label); font-weight: 500;
+  color: hsl(var(--muted-foreground));
+  cursor: pointer; flex: 0 0 auto; white-space: nowrap;
+  transition: background-color var(--dur) var(--ease-lucid), color var(--dur) var(--ease-lucid);
+}
+.zf-top .zf-mkt-trigger:hover { background: hsl(var(--surface-3)); }
+.zf-top .zf-mkt-trigger:focus-visible { outline: 2px solid hsl(var(--brand)); outline-offset: 2px; }
+.zf-top .zf-mkt-trigger[data-state="open"] { background: hsl(var(--surface-3)); }
+.zf-mkt-seg { display: inline-flex; align-items: center; gap: 5px; min-width: 0; line-height: 1.2; }
+.zf-mkt-dot { width: 6px; height: 6px; border-radius: 50%; background: hsl(var(--muted-foreground)); flex-shrink: 0; }
+.zf-mkt-seg[data-tone="open"] .zf-mkt-dot { background: hsl(var(--profit)); }
+.zf-mkt-seg[data-tone="extended"] .zf-mkt-dot { background: hsl(var(--warning)); }
+.zf-mkt-seg[data-tone="closed"] .zf-mkt-dot { background: hsl(var(--muted-foreground) / .55); }
+.zf-mkt-seg[data-tone="unavailable"] .zf-mkt-dot { background: hsl(var(--destructive)); }
+.zf-mkt-sep { width: 1px; height: 14px; background: hsl(var(--border)); flex-shrink: 0; }
+.zf-mkt-exch { font-weight: 700; color: hsl(var(--foreground)); letter-spacing: .01em; }
+.zf-mkt-status { color: hsl(var(--muted-foreground)); }
+.zf-mkt-seg[data-tone="open"] .zf-mkt-status { color: hsl(var(--profit)); font-weight: 600; }
+.zf-mkt-seg[data-tone="extended"] .zf-mkt-status { color: hsl(var(--warning)); font-weight: 600; }
+.zf-mkt-seg[data-tone="unavailable"] .zf-mkt-status { color: hsl(var(--destructive)); font-weight: 600; }
+.zf-mkt-time { font-family: var(--ff-mono); font-variant-numeric: tabular-nums; font-size: var(--type-label); font-weight: 500; color: hsl(var(--muted-foreground)); }
+.zf-mkt-status-short, .zf-mkt-exch-compact { display: none; }
+
+/* ── Detail panel ─────────────────────────────────────────────────────────── */
+.zf-mkt-panel {
+  display: flex; flex-direction: column; min-width: 0;
+  background: hsl(var(--popover)); color: hsl(var(--foreground));
+  border: 1px solid hsl(var(--border)); border-radius: var(--zf-r-lg);
+  font-family: var(--ff-body); font-size: var(--type-label);
+}
+.zf-mkt-panel-head {
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
+  padding: 12px 12px 10px 14px; background: hsl(var(--surface-2));
+  border-bottom: 1px solid hsl(var(--border)); flex: 0 0 auto;
+}
+.zf-mkt-panel-heading { min-width: 0; }
+.zf-mkt-panel-title { margin: 0; font-size: var(--type-body); font-weight: 650; letter-spacing: -.01em; color: hsl(var(--foreground)); }
+.zf-mkt-panel-sub { margin: 2px 0 0; font-size: var(--type-micro); line-height: 1.4; color: hsl(var(--muted-foreground)); }
+.zf-mkt-close {
+  flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;
+  width: 28px; height: 28px; margin: -2px -2px 0 0; padding: 0;
+  background: transparent; border: 0; border-radius: var(--zf-r-sm);
+  color: hsl(var(--muted-foreground)); cursor: pointer;
+}
+.zf-mkt-close:hover { background: hsl(var(--surface-3)); color: hsl(var(--foreground)); }
+.zf-mkt-close:focus-visible { outline: 2px solid hsl(var(--brand)); outline-offset: 2px; }
+.zf-mkt-close svg { width: 14px; height: 14px; }
+.zf-mkt-panel-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.zf-mkt-row { display: flex; flex-direction: column; gap: 5px; padding: 11px 14px; border-bottom: 1px solid hsl(var(--border)); }
+.zf-mkt-row:last-child { border-bottom: 0; }
+.zf-mkt-row-head { display: flex; align-items: center; gap: 7px; min-width: 0; }
+.zf-mkt-row .zf-mkt-exch { font-size: var(--type-body); font-weight: 650; letter-spacing: .01em; line-height: 1.2; }
+.zf-mkt-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--type-micro); color: hsl(var(--muted-foreground)); }
+.zf-mkt-status-pill {
+  margin-left: auto; flex: 0 0 auto; display: inline-flex; align-items: center; height: 20px; padding: 0 7px;
+  border-radius: var(--zf-r-pill); border: 1px solid hsl(var(--border));
+  font-size: var(--type-micro); font-weight: 600; letter-spacing: .03em; line-height: 1;
+  color: hsl(var(--muted-foreground)); background: hsl(var(--surface-2)); white-space: nowrap;
+}
+.zf-mkt-status-pill[data-tone="open"] { color: hsl(var(--profit)); border-color: hsl(var(--profit) / .35); background: hsl(var(--profit) / .08); }
+.zf-mkt-status-pill[data-tone="extended"] { color: hsl(var(--warning)); border-color: hsl(var(--warning) / .35); background: hsl(var(--warning) / .08); }
+.zf-mkt-status-pill[data-tone="unavailable"] { color: hsl(var(--destructive)); border-color: hsl(var(--destructive) / .35); background: hsl(var(--destructive) / .07); }
+.zf-mkt-hours { margin: 0; font-size: var(--type-label); line-height: 1.4; color: hsl(var(--foreground)); }
+.zf-mkt-hours-regular { font-weight: 500; }
+.zf-mkt-ext { display: block; margin-top: 1px; font-size: var(--type-micro); color: hsl(var(--muted-foreground)); }
+.zf-mkt-meta { margin: 0; display: flex; flex-direction: column; gap: 2px; }
+.zf-mkt-meta > div { display: flex; gap: 8px; align-items: baseline; }
+.zf-mkt-meta dt { flex: 0 0 96px; margin: 0; font-size: var(--type-micro); font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: hsl(var(--muted-foreground)); }
+.zf-mkt-meta dd { margin: 0; min-width: 0; font-family: var(--ff-mono); font-variant-numeric: tabular-nums; font-size: var(--type-micro); line-height: 1.5; color: hsl(var(--foreground)); overflow-wrap: anywhere; }
+.zf-mkt-tz { font-family: var(--ff-body); color: hsl(var(--muted-foreground)); white-space: nowrap; }
+.zf-mkt-next { margin: 0; font-size: var(--type-label); font-weight: 500; line-height: 1.4; color: hsl(var(--foreground)); }
+.zf-mkt-count { margin: 0; display: flex; gap: 5px; align-items: baseline; font-size: var(--type-label); line-height: 1.4; color: hsl(var(--muted-foreground)); }
+.zf-mkt-count-value { font-family: var(--ff-mono); font-variant-numeric: tabular-nums; font-weight: 600; color: hsl(var(--foreground)); }
+.zf-mkt-notes { margin: 1px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 3px; }
+.zf-mkt-note {
+  padding: 4px 8px; border-radius: var(--radius); border-left: 2px solid hsl(var(--border-strong));
+  background: hsl(var(--surface-2)); color: hsl(var(--muted-foreground));
+  font-size: var(--type-micro); font-weight: 500; line-height: 1.45;
+}
+.zf-mkt-note[data-note="warn"] { color: hsl(var(--warning)); background: hsl(var(--warning) / .08); border-left-color: hsl(var(--warning) / .6); }
+.zf-mkt-row[data-tone="unavailable"] .zf-mkt-note { color: hsl(var(--destructive)); background: hsl(var(--destructive) / .07); border-left-color: hsl(var(--destructive) / .6); }
+.zf-mkt-panel-foot {
+  flex: 0 0 auto; margin: 0; padding: 9px 14px 10px; border-top: 1px solid hsl(var(--border));
+  background: hsl(var(--surface-2)); font-size: var(--type-micro); line-height: 1.45; color: hsl(var(--muted-foreground));
+}
+
+/* ≤1200px: the search drops its label; tighten the trigger a little. */
+@media (max-width: 1200px) {
+  .zf-top .zf-mkt-trigger { gap: 7px; padding: 0 4px; }
+}
+
+/* ≤900px: short exchange and status labels inside the trigger. */
+@media (max-width: 900px) {
+  .zf-top .zf-mkt-status-full { display: none; }
+  .zf-top .zf-mkt-status-short { display: inline; }
+  .zf-top .zf-mkt-exch-full { display: none; }
+  .zf-top .zf-mkt-exch-compact { display: inline; }
+}
+
+/* ≤768px: 44px touch target; drop the IST clock from the trigger. */
+@media (max-width: 768px) {
+  .zf-top .zf-mkt-trigger { min-height: 44px; padding: 0 7px; gap: 7px; }
+  .zf-top .zf-mkt-time { display: none; }
+  .zf-top .zf-mkt-seg { gap: 5px; }
+  .zf-top .zf-mkt-sep { height: 16px; }
+  .zf-mkt-close { width: 44px; height: 44px; margin: -10px -8px -6px 0; }
+}
+
+/* ≤480px: two stacked segments inside a 44px target, so the menu button,
+   refresh, search, notifications and AssistZF keep their 44px hit areas. */
+@media (max-width: 480px) {
+  .zf-top .zf-mkt-trigger {
+    flex-direction: column; align-items: flex-start; justify-content: center;
+    gap: 1px; min-height: 44px; padding: 3px 6px;
+    font-size: var(--type-micro);
+  }
+  .zf-top .zf-mkt-sep { display: none; }
+  .zf-top .zf-mkt-seg { gap: 4px; line-height: 1.15; }
+  .zf-top .zf-mkt-seg .zf-mkt-dot { width: 5px; height: 5px; }
+  .zf-top .zf-mkt-exch { font-size: var(--type-micro); }
+  .zf-mkt-panel-head { padding: 10px 10px 8px 12px; }
+  .zf-mkt-row { padding: 10px 12px; }
+  .zf-mkt-panel-foot { padding: 8px 12px 9px; }
+  .zf-mkt-meta dt { flex-basis: 88px; }
 }
