@@ -33,6 +33,7 @@ function HoldingChartsGrid({ holdings }: HoldingChartsProps) {
             symbol={holding.symbol}
             name={holding.name}
             market={holding.market}
+            lazy={index >= VISIBLE}
           />
         ))}
       </div>
