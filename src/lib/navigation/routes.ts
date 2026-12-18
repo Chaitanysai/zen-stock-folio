@@ -23,6 +23,7 @@ export const DASHBOARD_SECTION_IDS = [
   "charts",
   "sector",
   "analytics",
+  "calendar",
   "watchlist",
   "news",
   "ai",
@@ -38,9 +39,10 @@ export const DEFAULT_DASHBOARD_SECTION: DashboardSectionId = "overview";
 
 /**
  * URL slugs. Kept stable and human-readable; where a slug differs from the id
- * (e.g. `holdings` -> `portfolio`, `analytics` -> `performance`, `ai` ->
- * `insights`, `sector` -> `sectors`) the slug is the friendlier public name.
- * Each slug is unique, so the reverse lookup is unambiguous.
+ * (e.g. `holdings` -> `portfolio`, `analytics` -> `performance`, `calendar` ->
+ * `market-calendar`, `ai` -> `insights`, `sector` -> `sectors`) the slug is the
+ * friendlier public name. Each slug is unique, so the reverse lookup is
+ * unambiguous.
  */
 const SLUG_BY_SECTION: Record<DashboardSectionId, string> = {
   overview: "overview",
@@ -51,6 +53,7 @@ const SLUG_BY_SECTION: Record<DashboardSectionId, string> = {
   charts: "charts",
   sector: "sectors",
   analytics: "performance",
+  calendar: "market-calendar",
   watchlist: "watchlist",
   news: "news",
   ai: "insights",
@@ -76,6 +79,7 @@ export const DASHBOARD_SECTION_LABELS: Record<DashboardSectionId, string> = {
   charts: "Charts",
   sector: "Sectors",
   analytics: "Performance",
+  calendar: "Market Calendar",
   watchlist: "Watchlist",
   news: "News Feed",
   ai: "AI Insights",

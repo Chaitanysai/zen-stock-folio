@@ -4,7 +4,7 @@ import { ASSISTANT_TOOL_NAMES, SECTION_SUGGESTIONS, suggestionsForSection } from
 
 describe("assistant section suggestions (B1.2)", () => {
   it("has a non-empty suggestion set for every canonical section", () => {
-    expect(DASHBOARD_SECTION_IDS).toHaveLength(14);
+    expect(DASHBOARD_SECTION_IDS).toHaveLength(15);
     for (const section of DASHBOARD_SECTION_IDS) {
       const suggestions = suggestionsForSection(section);
       expect(suggestions.length).toBeGreaterThan(0);

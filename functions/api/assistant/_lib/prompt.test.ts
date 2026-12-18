@@ -10,8 +10,8 @@ import { buildSystemPrompt } from "./prompt";
 const NOW = Date.UTC(2026, 10, 19, 4, 0, 0);
 
 describe("assistant system prompt — page context (B1)", () => {
-  it("injects the label and guidance for all 14 sections (X1-X4)", () => {
-    expect(DASHBOARD_SECTION_IDS).toHaveLength(14);
+  it("injects the label and guidance for all 15 sections (X1-X4)", () => {
+    expect(DASHBOARD_SECTION_IDS).toHaveLength(15);
     for (const section of DASHBOARD_SECTION_IDS) {
       const prompt = buildSystemPrompt({ now: NOW, page: { section } });
       expect(prompt).toContain(`User is currently viewing: ${DASHBOARD_SECTION_LABELS[section]}`);

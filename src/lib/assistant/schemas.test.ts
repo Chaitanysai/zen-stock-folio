@@ -99,7 +99,7 @@ describe("assistant page context (B1)", () => {
   const withPage = (page: Record<string, unknown>) => envelope({ context: { page } });
 
   it("accepts every canonical section (X4)", () => {
-    expect(DASHBOARD_SECTION_IDS).toHaveLength(14);
+    expect(DASHBOARD_SECTION_IDS).toHaveLength(15);
     for (const section of DASHBOARD_SECTION_IDS) {
       expect(chatRequestSchema.safeParse(withPage({ section })).success).toBe(true);
     }

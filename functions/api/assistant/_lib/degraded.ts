@@ -52,7 +52,7 @@ const ROUTES: Array<{ pattern: RegExp; route: Route }> = [
 /**
  * Navigation aliases, keyed by the canonical section ids from routes.ts.
  * Using a Record keyed by DashboardSectionId makes the compiler reject any
- * missing section, so all 14 dashboard destinations must be covered.
+ * missing section, so every dashboard destination must be covered.
  *
  * Aliases are whole words only. The four requested singular/plural pairs are
  * listed explicitly; the shared "es" misspellings (brokeres, alertes, chartes,
@@ -67,6 +67,7 @@ const NAV_ALIASES: Record<DashboardSectionId, readonly string[]> = {
   charts: ["charts", "chart", "graph"],
   sector: ["sector allocation", "sectors", "sector"],
   analytics: ["trade analytics", "analytics", "performance", "analysis"],
+  calendar: ["market calendar", "calendar"],
   watchlist: ["watchlist"],
   news: ["news feed", "news"],
   ai: ["ai insights", "insights", "ai"],

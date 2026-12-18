@@ -1,11 +1,11 @@
 import {
-  Activity, BarChart3, Bell, BookOpen, Brain, Eye, History, LayoutDashboard, Link2, Newspaper,
+  Activity, BarChart3, Bell, BookOpen, Brain, CalendarRange, Eye, History, LayoutDashboard, Link2, Newspaper,
   PieChart, ScrollText, Wallet, Zap, type LucideIcon,
 } from "lucide-react";
 
 export type ActiveTab =
   | "overview" | "holdings" | "trades" | "watchlist" | "ai"
-  | "charts" | "analytics" | "history" | "journal"
+  | "charts" | "analytics" | "calendar" | "history" | "journal"
   | "sector" | "alerts" | "export" | "news" | "brokers";
 
 export interface NavItem {
@@ -34,6 +34,7 @@ export const NAV_GROUPS: { label: string; items: NavItem[] }[] = [
       { id: "charts", label: "Charts", icon: BarChart3, hint: "Candles, P&L by holding and allocation." },
       { id: "sector", label: "Sectors", icon: PieChart, hint: "How your invested value is spread across sectors." },
       { id: "analytics", label: "Analytics", icon: Activity, hint: "Win rate, average win and loss, holding period." },
+      { id: "calendar", label: "Market Calendar", icon: CalendarRange, hint: "How NIFTY 50, SENSEX, the S&P 500 and the NASDAQ Composite moved, day by day." },
     ],
   },
   {
@@ -54,6 +55,7 @@ export const NAV_ITEMS: NavItem[] = NAV_GROUPS.flatMap((g) => g.items);
 export const PAGE_TITLES: Record<ActiveTab, string> = {
   overview: "Overview", holdings: "Portfolio holdings", trades: "Trades & F&O",
   watchlist: "Watchlist", ai: "AI insights", charts: "Charts", analytics: "Trade analytics",
+  calendar: "Market calendar",
   history: "Trade history", journal: "Trade journal", sector: "Sector allocation",
   alerts: "Price alerts", export: "Export data", news: "Holdings news", brokers: "Broker connections",
 };

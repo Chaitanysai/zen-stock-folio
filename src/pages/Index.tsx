@@ -81,6 +81,7 @@ const TradeStrategyTable    = lazy(() => import("@/components/TradeStrategyTable
 const FnOTable              = lazy(() => import("@/components/FnOTable"));
 const WatchlistTable        = lazy(() => import("@/components/WatchlistTable"));
 const TradeAnalytics        = lazy(() => import("@/components/TradeAnalytics"));
+const MarketCalendarView    = lazy(() => import("@/components/market-calendar/MarketCalendarView"));
 const TradeHistory          = lazy(() => import("@/components/TradeHistory"));
 const TradeJournal          = lazy(() => import("@/components/TradeJournal"));
 const SectorDiversification = lazy(() => import("@/components/SectorDiversification"));
@@ -920,6 +921,7 @@ export default function Index() {
                 {renderedTab === "news"      && <StockNewsFeed stocks={visibleLive} />}
                 {renderedTab === "charts"    && <PortfolioCharts stocks={visibleLive} />}
                 {renderedTab === "analytics" && <>{inrNotice}<TradeAnalytics stocks={inrView} /></>}
+                {renderedTab === "calendar"  && <MarketCalendarView />}
                 {renderedTab === "history"   && <>{inrNotice}<TradeHistory stocks={inrView} /></>}
                 {renderedTab === "journal"   && <TradeJournal stocks={visibleStocks} onUpdateNotes={handleJournalNotesUpdate} />}
                 {renderedTab === "sector"    && <>{inrNotice}<SectorDiversification stocks={inrView} /></>}
