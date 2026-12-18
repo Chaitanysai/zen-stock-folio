@@ -90,3 +90,45 @@ export type PagesHandler = (context: {
   env: Env;
   params: Record<string, string | string[] | undefined>;
 }) => Promise<Response>;
+
+/* ------------------------------------------------------------------ *
+ * GET /api/index-history
+ *
+ * Dates are calendar dates in the exchange's own timezone (`YYYY-MM-DD`),
+ * never instants — an Indian session must not shift a day for a US viewer.
+ * ------------------------------------------------------------------ */
+
+/** Inclusive request range. */
+export interface IndexHistoryQuery {
+  index: string;
+  /** Inclusive start date, `YYYY-MM-DD`. */
+  from: string;
+  /** Inclusive end date, `YYYY-MM-DD`. */
+  to: string;
+}
+
+/** One trading session's official daily close. */
+export interface IndexHistorySession {
+  /** Calendar date the session traded on, in the exchange's timezone. */
+  date: string;
+  /** Daily closing value. */
+  close: number;
+}
+
+export interface IndexHistoryResponse {
+  index: string;
+  name: string;
+  currency: string;
+  from: string;
+  to: string;
+  sessions: IndexHistorySession[];
+  /** True when the sessions were served from the KV cache. */
+  cached: boolean;
+  /**
+   * True when cached sessions were served after an upstream failure. Such a
+   * payload is never presented as freshly fetched.
+   */
+  stale: boolean;
+  /** When the served data was actually obtained upstream. */
+  fetchedAt: string;
+}

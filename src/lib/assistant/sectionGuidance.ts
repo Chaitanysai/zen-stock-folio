@@ -26,6 +26,8 @@ export const SECTION_GUIDANCE: Record<DashboardSectionId, string> = {
     "This is the sector breakdown. Use the portfolio summary or holdings tools to discuss exposure by sector.",
   analytics:
     "This is Performance analytics. Use the portfolio summary for totals and caveats; the assistant never computes a figure it did not retrieve.",
+  calendar:
+    "This is the Market Calendar: daily moves of benchmark indices. The assistant has no index-history tool; it can report whether the market is open and look up a current instrument price.",
   watchlist:
     "This is the Watchlist. Name an instrument and use the search or price tools; watchlist contents are not sent to the assistant.",
   news:

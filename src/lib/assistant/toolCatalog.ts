@@ -102,6 +102,7 @@ export const SECTION_SUGGESTIONS: Record<DashboardSectionId, readonly string[]> 
   charts: ["Find Reliance on NSE", "What is the price of TCS?"],
   sector: ["Show my holdings and P&L", "What's my biggest position?"],
   analytics: ["How is my portfolio doing today?", "What are my closed trades worth?"],
+  calendar: ["Is the market open right now?", "How is my portfolio doing today?"],
   watchlist: ["Find Reliance on NSE", "What is the price of TCS?"],
   news: ["Is the market open right now?", "How is my portfolio doing today?"],
   ai: ["How is my portfolio doing today?", "Show my holdings and P&L"],

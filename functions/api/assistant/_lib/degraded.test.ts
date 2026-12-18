@@ -118,8 +118,8 @@ describe("deterministic fallback", () => {
 });
 
 describe("A2 — canonical navigation reconstruction", () => {
-  it("derives all 14 destinations from the canonical routes.ts list", () => {
-    expect(DASHBOARD_SECTION_IDS).toHaveLength(14);
+  it("derives all 15 destinations from the canonical routes.ts list", () => {
+    expect(DASHBOARD_SECTION_IDS).toHaveLength(15);
     for (const section of DASHBOARD_SECTION_IDS) {
       expect(resolveNavigationSection(`open the ${section}`)).toBe(section);
     }

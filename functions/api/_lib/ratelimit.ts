@@ -108,4 +108,11 @@ export const RATE_LIMITS = {
    * this is deliberately tighter than /api/ai: a turn can cost several provider
    * calls, and a stuck client must not be able to spend them in a loop. */
   assistant: { limit: 20, windowMs: 60_000 },
+  /**
+   * /api/index-history — one request per month view, plus a neighbour month
+   * when a month's first session needs its previous-session baseline. Cached
+   * per (index, month) server-side and per (index, month) client-side, so
+   * steady state is far below this even while navigating months quickly.
+   */
+  indexHistory: { limit: 60, windowMs: 60_000 },
 } as const;

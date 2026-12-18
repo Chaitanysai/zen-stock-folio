@@ -58,6 +58,12 @@ vi.mock("lightweight-charts", () => ({
 vi.stubGlobal("fetch", vi.fn(() => Promise.resolve({ json: () => Promise.resolve({}) })));
 // jsdom has no layout engine; the price chart observes its container size.
 vi.stubGlobal("ResizeObserver", class { observe() {} unobserve() {} disconnect() {} });
+// The calendar is a lazily-loaded tab with its own QueryClient use; stand in a
+// marker so navigation is tested here without mounting the calendar's data
+// layer (the view itself is covered by MarketCalendarView.test.tsx).
+vi.mock("@/components/market-calendar/MarketCalendarView", () => ({
+  default: () => <div role="group" aria-label="Index calendar" />,
+}));
 
 import Index from "./Index";
 
@@ -145,9 +151,38 @@ describe("Index dashboard", () => {
   it("keeps every destination reachable from the rail", async () => {
     await renderIndex();
     const rail = screen.getByRole("navigation", { name: "Sections" });
-    for (const name of ["Overview", "Portfolio", "Trades", "History", "Journal", "Charts", "Sectors", "Analytics", "Watchlist", "News", "AI Insights", "Alerts", "Export"]) {
+    for (const name of ["Overview", "Portfolio", "Trades", "History", "Journal", "Charts", "Sectors", "Analytics", "Market Calendar", "Watchlist", "News", "AI Insights", "Alerts", "Export"]) {
       expect(within(rail).getByRole("button", { name })).toBeInTheDocument();
     }
+  });
+
+  it("offers the Market Calendar beside Analytics, keeping Trade Analytics reachable", async () => {
+    await renderIndex();
+    const rail = screen.getByRole("navigation", { name: "Sections" });
+    expect(within(rail).getByRole("button", { name: "Analytics" })).toBeInTheDocument();
+    expect(within(rail).getByRole("button", { name: "Market Calendar" })).toBeInTheDocument();
+    // Both live in the Insight group, in order: Charts, Sectors, Analytics, Market Calendar.
+    const buttons = within(rail).getAllByRole("button").map((b) => b.getAttribute("aria-label") ?? b.textContent?.trim());
+    const analyticsAt = buttons.findIndex((name) => name?.includes("Analytics"));
+    const calendarAt = buttons.findIndex((name) => name?.includes("Market Calendar"));
+    expect(analyticsAt).toBeGreaterThan(-1);
+    expect(calendarAt).toBe(analyticsAt + 1);
+  });
+
+  it("opens the Market Calendar from its direct URL", async () => {
+    await renderIndex("/dashboard/market-calendar");
+    expect(await screen.findByRole("heading", { level: 1, name: "Market calendar" })).toBeInTheDocument();
+    expect(await screen.findByRole("group", { name: "Index calendar" })).toBeInTheDocument();
+    const rail = screen.getByRole("navigation", { name: "Sections" });
+    expect(within(rail).getByRole("button", { name: "Market Calendar" })).toHaveAttribute("aria-current", "page");
+  });
+
+  it("switches to the Market Calendar from the rail", async () => {
+    await renderIndex();
+    const rail = screen.getByRole("navigation", { name: "Sections" });
+    fireEvent.click(within(rail).getByRole("button", { name: "Market Calendar" }));
+    expect(await screen.findByRole("heading", { level: 1, name: "Market calendar" })).toBeInTheDocument();
+    expect(await screen.findByRole("group", { name: "Index calendar" })).toBeInTheDocument();
   });
 
   it("sorts the holdings table and shows real per-holding figures", async () => {

@@ -35,3 +35,21 @@ if (typeof AbortSignal !== "undefined" && typeof AbortSignal.timeout !== "functi
     return controller.signal;
   };
 }
+
+// jsdom also omits AbortSignal.any(), which the index-history transport uses to
+// combine the caller's cancel signal with its own request timeout. Shim it with
+// the same standard semantics so transport tests run the real code path.
+if (typeof AbortSignal !== "undefined" && typeof AbortSignal.any !== "function") {
+  AbortSignal.any = (signals: AbortSignal[]) => {
+    const controller = new AbortController();
+    const abort = (reason: unknown) => controller.abort(reason);
+    for (const signal of signals) {
+      if (signal.aborted) {
+        abort(signal.reason);
+        break;
+      }
+      signal.addEventListener("abort", () => abort(signal.reason), { once: true });
+    }
+    return controller.signal;
+  };
+}
