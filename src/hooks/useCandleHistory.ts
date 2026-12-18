@@ -24,17 +24,23 @@ type CandleHistoryState = {
   error: string | null;
 };
 
+function initialHistoryState(symbol: string | null, key: string): CandleHistoryState {
+  if (!symbol) return { status: "idle", envelope: null, error: null };
+  const cached = cache.get(key);
+  if (cached) return { status: "ready", envelope: cached, error: null };
+  return { status: "loading", envelope: null, error: null };
+}
+
 export function useCandleHistory(symbol: string | null, range: CandleRange, market: Market = "NSE") {
-  const [state, setState] = useState<CandleHistoryState>({
-    status: symbol ? "loading" : "idle",
-    envelope: null,
-    error: null,
-  });
-  const [nonce, setNonce] = useState(0);
   const key = symbol ? `${market}:${symbol}:${range}` : "";
+  const [state, setState] = useState<CandleHistoryState>(() => initialHistoryState(symbol, key));
+  const [nonce, setNonce] = useState(0);
 
   useEffect(() => {
-    if (!symbol) return;
+    if (!symbol) {
+      setState({ status: "idle", envelope: null, error: null });
+      return;
+    }
     const cached = cache.get(key);
     if (cached) {
       setState({ status: "ready", envelope: cached, error: null });
@@ -45,7 +51,12 @@ export function useCandleHistory(symbol: string | null, range: CandleRange, mark
     const controller = new AbortController();
     setState({ status: "loading", envelope: null, error: null });
 
-    withSlot(() => fetchCandles({ market, ticker: symbol }, range, { signal: controller.signal }))
+    withSlot(() => {
+      if (controller.signal.aborted) {
+        return Promise.reject(new DOMException("Aborted", "AbortError"));
+      }
+      return fetchCandles({ market, ticker: symbol }, range, { signal: controller.signal });
+    })
       .then((envelope) => {
         if (cancelled) return;
         cache.set(key, envelope);

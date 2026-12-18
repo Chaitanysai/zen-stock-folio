@@ -114,3 +114,20 @@ export function candleThemeOptions(c: ChartColors) {
     wickUpColor: c.up, wickDownColor: c.down,
   };
 }
+
+/** Return an `rgba(...)` string from a resolved `rgb(...)` / hex chart token color. */
+export function chartColorWithAlpha(color: string, alpha: number): string {
+  const clamped = Math.max(0, Math.min(1, alpha));
+  const rgbMatch = color.match(/^rgba?\(\s*([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)/i);
+  if (rgbMatch) {
+    return `rgba(${rgbMatch[1]}, ${rgbMatch[2]}, ${rgbMatch[3]}, ${clamped})`;
+  }
+  const hex = color.replace(/^#/, "");
+  if (/^[0-9a-f]{6}$/i.test(hex)) {
+    const r = parseInt(hex.slice(0, 2), 16);
+    const g = parseInt(hex.slice(2, 4), 16);
+    const b = parseInt(hex.slice(4, 6), 16);
+    return `rgba(${r}, ${g}, ${b}, ${clamped})`;
+  }
+  return color;
+}

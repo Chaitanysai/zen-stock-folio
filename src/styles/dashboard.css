@@ -1532,17 +1532,23 @@
   font: 600 var(--type-label) var(--ff-body); color: hsl(var(--muted-foreground)); cursor: pointer;
 }
 .zf-closecard-ranges button[aria-pressed="true"] { background: hsl(var(--surface-3)); color: hsl(var(--foreground)); }
-.zf-closecard-canvas { position: relative; height: 132px; }
+.zf-closecard-canvas { position: relative; height: 144px; }
 .zf-closecard-plot, .zf-closecard-skel, .zf-closecard-error, .zf-closecard-empty {
   position: absolute; inset: 0;
 }
 .zf-closecard-plot { overflow: hidden; }
+.zf-closecard-plot[data-ready="false"] { visibility: hidden; pointer-events: none; }
 .zf-closecard-skel { padding: 0; }
 .zf-closecard-empty {
   display: flex; align-items: center; justify-content: center; margin: 0;
   font-size: var(--type-support); color: hsl(var(--muted-foreground)); text-align: center;
+  padding: 12px; border-radius: 10px; border: 1px dashed hsl(var(--border)); background: hsl(var(--surface-2) / .45);
 }
-.zf-closecard-error { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; }
+.zf-closecard-error {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 12px;
+  border-radius: 10px; border: 1px solid hsl(var(--loss) / .28); background: hsl(var(--loss) / .06);
+}
+.zf-closecard-error .zf-link { min-height: 36px; }
 .zf-closecard-error p { margin: 0; font-size: var(--type-support); color: hsl(var(--muted-foreground)); }
 .zf-closecard-tip {
   position: absolute; z-index: 2; pointer-events: none;
