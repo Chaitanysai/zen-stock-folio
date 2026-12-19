@@ -28,3 +28,7 @@ Minimum 44x44 touch area. Visible 2px focus outline with 2px contrasting separat
 ## Migration
 
 Snapshot both themes first. Map global HSL in src/index.css and scoped src/styles/dashboard.css to shared semantic primitives while preserving existing variable formats. Bridge Tailwind utilities and portalled content at the root. Replace inline colors and component CSS one family at a time after parity checks. Audit landing.css separately. Keep old sheets until computed-style, keyboard and screenshot checks pass. Revert aliases per family on drift.
+
+## Mandatory Anti-AI-Slop Design Standard | 19 December 2026
+
+Professional craftsmanship, original brand expression, intentional composition and financial usability are independent acceptance gates. Preserve the approved composition while refining details. Every element must serve information, function, hierarchy or the existing brand. Reject gratuitous gradients, badges, repetitive cards, unnecessary icons, artificial charts, generic type treatments, empty space without purpose, decorative motion and superficial polish. Use the prior Unslop critique and Emil interaction principles without installing or executing skills. Record evidence, exceptions and disposition under "Anti-AI-Slop Quality Assessment" in every subsequent visual implementation report. A high score cannot override this gate. This adds no implementation scope.

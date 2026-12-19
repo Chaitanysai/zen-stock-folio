@@ -10,3 +10,9 @@ ZF-001 prepares a separate copy of the stock portfolio tracker for a future rede
 ChatGPT handles engineering and verification. Hydrogen researches design and independently reviews visuals. The Product Owner coordinates both manually and approves progression. No automated delegation, production writes, remote pushes, deployment, dependency upgrades or new UI libraries.
 
 The client uses React, TypeScript and Vite. Firebase and Cloudflare supply the backend. See ARCHITECTURE.md and DATA_SAFETY.md before running anything.
+
+## Mandatory Anti-AI-Slop Design Standard | 19 December 2026
+
+Professional craftsmanship, original brand expression, intentional composition and financial usability are independent acceptance gates. Preserve the approved composition while refining details. Every element must serve information, function, hierarchy or the existing brand. Reject gratuitous gradients, badges, repetitive cards, unnecessary icons, artificial charts, generic type treatments, empty space without purpose, decorative motion and superficial polish. Use the prior Unslop critique and Emil interaction principles without installing or executing skills. Record evidence, exceptions and disposition under "Anti-AI-Slop Quality Assessment" in every subsequent visual implementation report. A high score cannot override this gate. This adds no implementation scope.
+
+Manual two-model workflow: Hydrogen independently reviews visual work. ChatGPT implements only authorized slices. The coordinator carries self-contained prompts with absolute paths, current evidence, scope and decisions between models. No automatic external transfer.

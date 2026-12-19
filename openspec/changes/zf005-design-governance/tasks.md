@@ -1,7 +1,10 @@
-# Pending tasks
+# Approved ZF-007A only | 19 December 2026
 
-- [ ] Recover reference inputs and review the ZF-006 blueprint.
-- [ ] Resolve docs/DECISIONS.md and obtain explicit implementation approval.
-- [ ] Execute docs/REDESIGN_PLAN.md A through E with evidence per phase.
-- [ ] Complete independent review and corrections F and G before expanding scope.
-- [ ] Obtain separate approval for H and I. Archive only after review.
+- [x] Review ZF-006 and record reference waiver and owner decisions.
+- [x] Owner authorized Phase A shared foundations only.
+- [ ] A: unify theme aliases, local type, surfaces, controls, focus and motion. Verify preferences, synthetic regression and rollback evidence.
+- [ ] B: navigation and validated section parameters, pending implementation authorization.
+- [ ] C: verified financial presentation, pending implementation authorization and methodology.
+- [ ] D/E: dashboard cards, charts and integration, pending.
+- [ ] F/G: independent review and corrections, pending.
+- [ ] H/I: wider rollout and final acceptance, pending. Archive only after review.

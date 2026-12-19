@@ -46,3 +46,7 @@ Obtain the original Mintora image and Hydrogen ZF-003, 004A, optional 004A.1 and
 ## 19 Dec 2026 | superseding ZF-005.1 instructions
 
 Use ZF006_HANDOFF.md for the current 16-image selection and document list. Older all-image instructions and ZF005_REPORT.md describe the prior milestone. Resolve ZF-005/ZF-UX-018 through ZF-005/ZF-UX-022 via UX_ISSUE_ID_CROSSWALK.md. No implementation approval.
+
+## Mandatory Anti-AI-Slop Design Standard | 19 December 2026
+
+Professional craftsmanship, original brand expression, intentional composition and financial usability are independent acceptance gates. Preserve the approved composition while refining details. Every element must serve information, function, hierarchy or the existing brand. Reject gratuitous gradients, badges, repetitive cards, unnecessary icons, artificial charts, generic type treatments, empty space without purpose, decorative motion and superficial polish. Use the prior Unslop critique and Emil interaction principles without installing or executing skills. Record evidence, exceptions and disposition under "Anti-AI-Slop Quality Assessment" in every subsequent visual implementation report. A high score cannot override this gate. This adds no implementation scope.
