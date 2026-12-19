@@ -11,8 +11,10 @@ import {
   currentMonthForExchange,
   indexHistoryKey,
   isSettledMonth,
+  shouldRetryIndexHistory,
   useIndexHistory,
 } from "./useIndexHistory";
+import { IndexHistoryError } from "@/lib/market/indexHistoryApi";
 
 /** Sessions for a month, generated so any month the tests navigate to is non-empty. */
 const sessionsFor = (month: string): Array<{ date: string; close: number }> => {
@@ -44,15 +46,16 @@ const okPayload = (index: string, from: string, to: string, stale = false) => ({
   from,
   to,
   sessions: sessionsFor(from.slice(0, 7)),
-  cached: 0,
+  cached: false,
   stale,
   fetchedAt: "2026-11-15T10:00:00.000Z",
 });
 
-const jsonResponse = (body: unknown, status = 200) => ({
+const jsonResponse = (body: unknown, status = 200, headers: Record<string, string> = {}) => ({
   ok: status >= 200 && status < 300,
   status,
   statusText: status === 200 ? "OK" : "Error",
+  headers: new Headers(headers),
   json: async () => body,
   clone() {
     return this;
@@ -68,7 +71,7 @@ const createWrapper = (client: QueryClient) =>
 
 const newClient = () =>
   new QueryClient({
-    defaultOptions: { queries: { retry: false, gcTime: Infinity } },
+    defaultOptions: { queries: { retry: false, retryDelay: 0, gcTime: Infinity } },
   });
 
 /** The exchange's live month for the frozen clock the tests run under. */
@@ -345,7 +348,7 @@ describe("useIndexHistory states", () => {
     unmount();
   });
 
-  it("surfaces a 401 as signed-out rather than as an empty month", async () => {
+  it("surfaces a 401 as unauthenticated rather than as an empty month or generic error", async () => {
     fetchMock.mockResolvedValue(jsonResponse({ error: "Authentication required" }, 401));
 
     const client = newClient();
@@ -353,9 +356,62 @@ describe("useIndexHistory states", () => {
       wrapper: createWrapper(client),
     });
 
-    await waitFor(() => expect(result.current.status).toBe("signed-out"));
+    await waitFor(() => expect(result.current.status).toBe("unauthenticated"));
     expect(result.current.error).toMatch(/sign in/i);
     unmount();
+  });
+
+  it("surfaces a 403 as email-unverified with an accurate verification message", async () => {
+    fetchMock.mockResolvedValue(jsonResponse({ error: "Email verification required" }, 403));
+
+    const client = newClient();
+    const { result, unmount } = renderHook(() => useIndexHistory("NIFTY50", settledMonth), {
+      wrapper: createWrapper(client),
+    });
+
+    await waitFor(() => expect(result.current.status).toBe("email-unverified"));
+    expect(result.current.error).toMatch(/verify your email/i);
+    unmount();
+  });
+
+  it("surfaces a 429 as rate-limited and includes Retry-After when present", async () => {
+    fetchMock.mockResolvedValue(
+      jsonResponse({ error: "Rate limit exceeded" }, 429, { "Retry-After": "12" }),
+    );
+
+    const client = newClient();
+    const { result, unmount } = renderHook(() => useIndexHistory("NIFTY50", settledMonth), {
+      wrapper: createWrapper(client),
+    });
+
+    await waitFor(() => expect(result.current.status).toBe("rate-limited"));
+    expect(result.current.error).toMatch(/12 seconds/i);
+    unmount();
+  });
+
+  it("does not retry 401, 403 or 429 even under React Query's default retry policy", async () => {
+    expect(shouldRetryIndexHistory(0, new IndexHistoryError("Auth", 401))).toBe(false);
+    expect(shouldRetryIndexHistory(0, new IndexHistoryError("Verify", 403))).toBe(false);
+    expect(shouldRetryIndexHistory(0, new IndexHistoryError("Limit", 429))).toBe(false);
+    expect(shouldRetryIndexHistory(0, new IndexHistoryError("Down", 503))).toBe(true);
+    expect(shouldRetryIndexHistory(1, new IndexHistoryError("Down", 503))).toBe(false);
+
+    for (const status of [401, 403, 429]) {
+      fetchMock.mockReset();
+      fetchMock.mockResolvedValue(jsonResponse({ error: `HTTP ${status}` }, status));
+      // Default QueryClient (matching App.tsx, where React Query defaults to retry: 3).
+      const defaultClient = new QueryClient();
+      const { result, unmount } = renderHook(() => useIndexHistory("NIFTY50", settledMonth), {
+        wrapper: createWrapper(defaultClient),
+      });
+
+      await waitFor(() => expect(result.current.status).not.toBe("loading"));
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(2000);
+      });
+      expect(fetchMock).toHaveBeenCalledTimes(1);
+      unmount();
+    }
   });
 
   it("marks server-served cached data stale instead of calling it live", async () => {

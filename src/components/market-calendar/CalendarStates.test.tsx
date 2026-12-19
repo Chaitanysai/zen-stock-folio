@@ -102,6 +102,36 @@ describe("CalendarNotice (9.4)", () => {
     expect(screen.queryByRole("button")).toBeNull();
   });
 
+  it("distinguishes unauthenticated, email-unverified and rate-limited notices", () => {
+    const onRetry = vi.fn();
+
+    const unauth = render(<CalendarNotice kind="unauthenticated" display={NIFTY} onRetry={onRetry} />);
+    expect(screen.getByRole("status")).toHaveTextContent(/sign in required/i);
+    expect(screen.getByRole("status")).not.toHaveTextContent(/index history unavailable/i);
+    expect(screen.queryByRole("button")).toBeNull();
+    unauth.unmount();
+
+    const unverified = render(<CalendarNotice kind="email-unverified" display={NIFTY} onRetry={onRetry} />);
+    expect(screen.getByRole("status")).toHaveTextContent(/email verification required/i);
+    expect(screen.getByRole("status")).not.toHaveTextContent(/index history unavailable/i);
+    expect(screen.queryByRole("button")).toBeNull();
+    unverified.unmount();
+
+    const limited = render(
+      <CalendarNotice
+        kind="rate-limited"
+        display={NIFTY}
+        message="Too many requests. Please wait 12 seconds and try again."
+        onRetry={onRetry}
+      />,
+    );
+    expect(screen.getByRole("alert")).toHaveTextContent(/too many requests/i);
+    expect(screen.getByRole("alert")).toHaveTextContent(/12 seconds/i);
+    fireEvent.click(screen.getByRole("button", { name: /try again/i }));
+    expect(onRetry).toHaveBeenCalledTimes(1);
+    limited.unmount();
+  });
+
   it("states staleness as a caveat, not as an error", () => {
     render(<CalendarNotice kind="stale" display={NIFTY} />);
     // `status`, not `alert`: stale data is usable, so it must not interrupt.
@@ -113,7 +143,14 @@ describe("CalendarNotice (9.4)", () => {
   it("formats nothing that could read as a real figure", () => {
     // No zeros, no dashes-as-data, no percentages: a notice states a condition
     // and never a number that could be mistaken for a result.
-    for (const kind of ["empty", "error", "stale"] as const) {
+    for (const kind of [
+      "empty",
+      "error",
+      "stale",
+      "unauthenticated",
+      "email-unverified",
+      "rate-limited",
+    ] as const) {
       const { container, unmount } = render(<CalendarNotice kind={kind} display={NIFTY} />);
       expect(container.textContent ?? "").not.toMatch(/\d+\.\d{2}%/);
       expect(container.textContent ?? "").not.toMatch(/₹|S\$/);
@@ -122,7 +159,14 @@ describe("CalendarNotice (9.4)", () => {
   });
 
   it("styles each kind with a token-backed rule the stylesheet defines", () => {
-    for (const kind of ["empty", "error", "stale"] as const) {
+    for (const kind of [
+      "empty",
+      "error",
+      "stale",
+      "unauthenticated",
+      "email-unverified",
+      "rate-limited",
+    ] as const) {
       const selector = `.zf-mc-notice--${kind}`;
       expect(STYLESHEET.includes(selector), `${selector} missing from dashboard.css`).toBe(true);
     }

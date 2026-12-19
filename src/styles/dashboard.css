@@ -2540,8 +2540,11 @@
 
 .zf-mc {
   --mc-cell: 40px;
+  --mc-cell-max: 60px;
   --mc-gap: 4px;
-  --mc-radius: var(--r-sm);  display: flex;
+  --mc-grid-max: calc(7 * var(--mc-cell-max) + 6 * var(--mc-gap));
+  --mc-radius: var(--r-sm);
+  display: flex;
   flex-direction: column;
   gap: 16px;
   min-height: 0;
@@ -2713,12 +2716,16 @@
 /* ── Grid layout ─────────────────────────────────────────────────────────── */
 .zf-mc-main {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 268px;
-  gap: 16px;
+  grid-template-columns: minmax(0, var(--mc-grid-max)) minmax(268px, 340px);
+  gap: 20px;
   align-items: start;
   min-height: 0;
 }
-.zf-mc-grid-wrap { min-width: 0; }
+.zf-mc-grid-wrap {
+  width: 100%;
+  max-width: var(--mc-grid-max);
+  min-width: 0;
+}
 
 .zf-mc-weekdays {
   display: grid;
@@ -3138,17 +3145,26 @@
   border-radius: var(--r-md);
 }
 
-/* ── Month states: loading / empty / unavailable / stale ─────────────────── */
+/* ── Month states: loading / empty / unavailable / stale / auth / rate-limit */
 .zf-mc-notice {
   display: flex;
-  align-items: flex-start;
-  gap: 9px;
-  padding: 10px 12px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 10px 14px;
   border-radius: var(--r-md);
   border: 1px solid var(--bd-100);
   background: var(--bg-surface);
   font: 500 12.5px/1.45 var(--ff-body);
   color: var(--tx-500);
+}
+.zf-mc-notice-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1 1 220px;
 }
 .zf-mc-notice--stale {
   border-color: var(--amber-bd);
@@ -3161,12 +3177,39 @@
   background: var(--bg-surface);
   color: var(--tx-700);
 }
+.zf-mc-notice--unauthenticated,
+.zf-mc-notice--email-unverified {
+  border-color: var(--bd-200);
+  background: var(--bg-surface);
+  color: var(--tx-700);
+}
+.zf-mc-notice--rate-limited {
+  border-color: var(--amber-bd);
+  background: var(--amber-bg);
+  color: var(--tx-700);
+}
 .zf-mc-notice--error {
   border-color: var(--red-bd);
   background: var(--red-bg);
   color: var(--tx-700);
 }
-.zf-mc-notice-title { font-weight: 650; color: var(--tx-900); }
+.zf-mc-notice-title { font-weight: 650; color: var(--tx-900); margin: 0; }
+.zf-mc-retry-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 30px;
+  padding: 0 12px;
+  font: 600 12px/1 var(--ff-body);
+  color: var(--tx-900);
+  background: var(--bg-card);
+  border: 1px solid var(--bd-200);
+  border-radius: var(--r-sm);
+  cursor: pointer;
+  flex: none;
+}
+.zf-mc-retry-btn:hover { background: var(--bg-hover); border-color: var(--bd-input); }
+.zf-mc-retry-btn:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 
 /* A month still loading shows placeholder cells shaped like the real ones, so
    the grid does not jump when the data lands. */
@@ -3265,7 +3308,13 @@
 }
 
 @media (max-width: 1024px) {
-  .zf-mc-main { grid-template-columns: minmax(0, 1fr); }
+  .zf-mc-main {
+    grid-template-columns: minmax(0, var(--mc-grid-max));
+    justify-content: center;
+  }
+  .zf-mc-body-state .zf-mc-grid-wrap {
+    margin-inline: auto;
+  }
   .zf-mc-detail { position: static; }
 }
 
@@ -3275,6 +3324,11 @@
    opens a panel that states the figure in words. */
 @media (max-width: 640px) {
   .zf-mc { --mc-cell: 42px; --mc-gap: 3px; }
+  .zf-mc-main {
+    grid-template-columns: minmax(0, 1fr);
+    justify-content: stretch;
+  }
+  .zf-mc-grid-wrap { max-width: 100%; }
   .zf-mc-change { display: none; }
   .zf-mc-cell--pending .zf-mc-change { display: block; }
   .zf-mc-weekday { font-size: 9.5px; letter-spacing: .04em; }

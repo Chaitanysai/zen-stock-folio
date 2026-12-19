@@ -76,8 +76,10 @@ export type IndexHistoryStatus =
   | "ready"
   | "empty"
   | "stale"
-  | "error"
-  | "signed-out";
+  | "unauthenticated"
+  | "email-unverified"
+  | "rate-limited"
+  | "error";
 
 export interface IndexMonthResult {
   /** Sessions for the displayed month only, ascending. */
@@ -109,19 +111,45 @@ const sortByDate = (
 ): IndexHistorySession[] =>
   [...sessions].sort((a, b) => a.date.localeCompare(b.date));
 
+/**
+ * Retry policy scoped to `/api/index-history` queries.
+ *
+ * Overrides React Query's app-wide default (`retry: 3`) so deterministic client
+ * or quota rejections (400, 401, 403, 404, 405, 429) and cancelled requests do
+ * not generate repeated requests. Transient server/network failures retry once.
+ */
+const NON_RETRYABLE_STATUSES = new Set([400, 401, 403, 404, 405, 429]);
+
+export const shouldRetryIndexHistory = (failureCount: number, error: unknown): boolean => {
+  if (error instanceof IndexHistoryError) {
+    if (error.cancelled) return false;
+    if (NON_RETRYABLE_STATUSES.has(error.status)) return false;
+  }
+  return failureCount < 1;
+};
+
 /** Maps a transport failure onto a status the UI can act on. */
-const statusForError = (error: unknown): IndexHistoryStatus =>
-  error instanceof IndexHistoryError && (error.status === 401 || error.status === 403)
-    ? "signed-out"
-    : "error";
+const statusForError = (error: unknown): IndexHistoryStatus => {
+  if (error instanceof IndexHistoryError) {
+    if (error.status === 401) return "unauthenticated";
+    if (error.status === 403) return "email-unverified";
+    if (error.status === 429) return "rate-limited";
+  }
+  return "error";
+};
 
 const messageForError = (error: unknown): string => {
   if (error instanceof IndexHistoryError) {
-    if (error.status === 401 || error.status === 403) {
+    if (error.status === 401) {
       return "Sign in to view index history.";
     }
+    if (error.status === 403) {
+      return "Verify your email address to view index history.";
+    }
     if (error.status === 429) {
-      return "Too many requests. Please wait a moment and try again.";
+      return error.retryAfterSeconds !== null
+        ? `Too many requests. Please wait ${error.retryAfterSeconds} seconds and try again.`
+        : "Too many requests. Please wait a moment and try again.";
     }
     return error.message;
   }
@@ -163,6 +191,7 @@ export const useIndexHistory = (
     queryKey: indexHistoryKey(indexId, month),
     queryFn: ({ signal }) => fetchIndexMonth(indexId, month, signal),
     enabled: enabled && known,
+    retry: shouldRetryIndexHistory,
     // A settled month never changes once fetched; the live month is worth
     // re-checking on focus because sessions accumulate through the day.
     staleTime: settled ? Infinity : 60_000,
@@ -177,6 +206,7 @@ export const useIndexHistory = (
     queryKey: indexHistoryKey(indexId, neighbourMonth),
     queryFn: ({ signal }) => fetchIndexMonth(indexId, neighbourMonth, signal),
     enabled: enabled && known && requiresNeighbour,
+    retry: shouldRetryIndexHistory,
     staleTime: Infinity,
     refetchOnWindowFocus: false,
     refetchOnMount: false,
@@ -220,7 +250,10 @@ export const useIndexHistory = (
     stale: primary.data?.stale === true,
     fetchedAt: primary.data?.fetchedAt || null,
     error:
-      status === "error" || status === "signed-out"
+      status === "error" ||
+      status === "unauthenticated" ||
+      status === "email-unverified" ||
+      status === "rate-limited"
         ? known
           ? messageForError(primary.error)
           : `Unknown index: ${indexId}`

@@ -26,10 +26,11 @@ import { MarketCalendarView } from "./MarketCalendarView";
  * the endpoint would leak the request without the data being shown.
  */
 
-const jsonResponse = (body: unknown, status = 200) => ({
+const jsonResponse = (body: unknown, status = 200, headers: Record<string, string> = {}) => ({
   ok: status >= 200 && status < 300,
   status,
   statusText: status === 200 ? "OK" : "Error",
+  headers: new Headers(headers),
   json: async () => body,
   clone() {
     return this;
@@ -98,7 +99,7 @@ const payloadFor = (index: string, from: string, to: string) => {
       // carries the value under test.
       { date: `${month}-03`, close: CLOSES[index] ?? 2000 },
     ],
-    cached: 0,
+    cached: false,
     stale: false,
     fetchedAt: "2026-11-15T10:00:00.000Z",
   };
@@ -117,7 +118,9 @@ const cellFor = (date: string) =>
   screen.getByRole("gridcell", { name: new RegExp(`^${date}`) });
 
 const newClient = () =>
-  new QueryClient({ defaultOptions: { queries: { retry: false, gcTime: Infinity } } });
+  new QueryClient({
+    defaultOptions: { queries: { retry: false, retryDelay: 0, gcTime: Infinity } },
+  });
 
 /** jsdom's default, restored after a test that needed another width. */
 const DEFAULT_VIEWPORT = 1024;
@@ -350,19 +353,70 @@ describe("MarketCalendarView failure surfaces (11.4)", () => {
     expect(document.querySelectorAll("[role='gridcell']")).toHaveLength(0);
   });
 
-  it("issues no history request when the session is signed out", async () => {
-    fetchMock.mockResolvedValue(jsonResponse({ error: "Sign in required" }, 401));
+  it("shows a sign-in notice (never 'Index history unavailable') on 401 without retrying", async () => {
+    fetchMock.mockResolvedValue(jsonResponse({ error: "Authentication required" }, 401));
+
+    // Use a default QueryClient (matching App.tsx) to verify no retry storm.
+    renderView(new QueryClient());
+
+    await waitFor(() => {
+      expect(document.body.textContent).toMatch(/Sign in required/i);
+    });
+    expect(document.body.textContent).toMatch(/Sign in to view index history/i);
+    expect(document.body.textContent).not.toMatch(/Index history unavailable/i);
+    expect(document.body.textContent).not.toMatch(/Try again/i);
+    // Two attempts, and exactly two: the month and the neighbour month its first
+    // trading day needs a baseline from — zero React Query retries.
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+  });
+
+  it("shows an email-verification notice (never 'Index history unavailable') on 403 without retrying", async () => {
+    fetchMock.mockResolvedValue(jsonResponse({ error: "Email verification required" }, 403));
+
+    renderView(new QueryClient());
+
+    await waitFor(() => {
+      expect(document.body.textContent).toMatch(/Email verification required/i);
+    });
+    expect(document.body.textContent).toMatch(/Verify your email address/i);
+    expect(document.body.textContent).not.toMatch(/Index history unavailable/i);
+    expect(document.body.textContent).not.toMatch(/Try again/i);
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+  });
+
+  it("shows a rate-limit notice with retry on 429 without auto-retrying", async () => {
+    fetchMock.mockResolvedValue(
+      jsonResponse({ error: "Rate limit exceeded" }, 429, { "Retry-After": "12" }),
+    );
+
+    renderView(new QueryClient());
+
+    await waitFor(() => {
+      expect(document.body.textContent).toMatch(/Too many requests/i);
+    });
+    expect(document.body.textContent).toMatch(/12 seconds/i);
+    expect(document.body.textContent).not.toMatch(/Index history unavailable/i);
+    expect(screen.getByRole("button", { name: /try again/i })).toBeTruthy();
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+  });
+
+  it("shows a stale banner alongside the calendar grid when stale cached data is returned", async () => {
+    fetchMock.mockImplementation(async (url: unknown) => {
+      const parsed = new URL(String(url), "http://localhost");
+      return jsonResponse({
+        ...payloadFor(parsed.searchParams.get("index")!, parsed.searchParams.get("from")!, parsed.searchParams.get("to")!),
+        cached: true,
+        stale: true,
+      });
+    });
 
     renderView();
 
     await waitFor(() => {
-      expect(document.body.textContent).toMatch(/sign in/i);
+      expect(document.body.textContent).toMatch(/Showing cached data/i);
     });
-    // Two attempts, and exactly two: the month and the neighbour month its first
-    // trading day needs a baseline from. What matters is that it stops there — a
-    // fail-closed endpoint behind a retrying client would take a request storm
-    // from every signed-out visitor for a resource they cannot have.
-    expect(fetchMock).toHaveBeenCalledTimes(2);
+    expect(document.querySelectorAll("[role='gridcell']").length).toBeGreaterThan(0);
+    expect(screen.getByRole("button", { name: /try again/i })).toBeTruthy();
   });
 
   it("says a month is empty without offering a retry that could not help", async () => {

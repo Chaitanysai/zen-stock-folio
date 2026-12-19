@@ -1,10 +1,11 @@
-import { requireIdentity } from "./_lib/auth";
+import { requireVerifiedIdentity } from "./_lib/auth";
 import { checkRateLimit, RATE_LIMITS } from "./_lib/ratelimit";
 import { errorResponse, handleOptions, jsonResponse, retryAfterHeader } from "./_lib/http";
 import { resolveIndex } from "./_lib/indexRegistry";
 import { clampTo, exchangeToday, fetchIndexHistory } from "./_lib/indexHistory";
 import { indexHistoryQuerySchema, monthOf } from "./_lib/historySchema";
 import {
+  isCacheEntryFresh,
   readHistoryCache,
   stripFutureSessions,
   writeHistoryCache,
@@ -79,7 +80,7 @@ const monthWindows = (from: string, to: string): Array<{ month: string; start: s
 };
 
 export const onRequestGet: PagesHandler = async ({ request, env }) => {
-  const auth = await requireIdentity(env, request);
+  const auth = await requireVerifiedIdentity(env, request);
   if (!auth.ok) return auth.response;
 
   const rl = checkRateLimit(
@@ -137,18 +138,24 @@ export const onRequestGet: PagesHandler = async ({ request, env }) => {
     return errorResponse(env, request, 503, "Index history is temporarily unavailable");
   }
 
+  const now = new Date();
   const sessions: IndexHistorySession[] = [];
   let cachedCount = 0;
   let fetchedAt = "";
   let stale = false;
-  let anyFailure = false;
+  let unrecoveredFailure = false;
+
+  const recordFetchedAt = (iso: string): void => {
+    if (!iso) return;
+    if (!fetchedAt || iso < fetchedAt) fetchedAt = iso;
+  };
 
   if (effectiveTo >= from) {
     for (const window of monthWindows(from, effectiveTo)) {
       const cached = await readHistoryCache(env, definition.id, window.month);
-      if (cached && cached.sessions.length > 0) {
+      if (cached && isCacheEntryFresh(cached, timeZone, now)) {
         cachedCount += 1;
-        if (cached.fetchedAt < fetchedAt || !fetchedAt) fetchedAt = cached.fetchedAt;
+        recordFetchedAt(cached.fetchedAt);
         // Filtered against the exchange's today as well as the window, so a
         // stale entry holding a future-dated row is healed on read.
         sessions.push(
@@ -162,29 +169,31 @@ export const onRequestGet: PagesHandler = async ({ request, env }) => {
       const result = await fetchIndexHistory(definition, window.start, window.end);
       if (result.ok) {
         sessions.push(...result.sessions);
-        if (!fetchedAt) fetchedAt = new Date().toISOString();
+        recordFetchedAt(now.toISOString());
         // Only a successful, validated fetch is ever cached, and only its
         // in-range rows — a settled month is written once and read for months.
-        await writeHistoryCache(env, definition.id, window.month, result.sessions, timeZone);
+        await writeHistoryCache(env, definition.id, window.month, result.sessions, timeZone, now);
         continue;
       }
 
-      anyFailure = true;
       // A provider failure with a warm cache still serves what we have, labelled
       // stale. With no cache there is nothing honest to return for this month.
       if (cached) {
+        cachedCount += 1;
         stale = true;
-        if (!fetchedAt) fetchedAt = cached.fetchedAt;
+        recordFetchedAt(cached.fetchedAt);
         sessions.push(
           ...stripFutureSessions(cached.sessions, today).filter(
             (s) => s.date >= window.start && s.date <= window.end,
           ),
         );
+      } else {
+        unrecoveredFailure = true;
       }
     }
   }
 
-  if (sessions.length === 0 && anyFailure) {
+  if (sessions.length === 0 && unrecoveredFailure) {
     return errorResponse(env, request, 503, "Index history is temporarily unavailable");
   }
 
@@ -205,7 +214,7 @@ export const onRequestGet: PagesHandler = async ({ request, env }) => {
     sessions: unique,
     cached: cachedCount > 0,
     stale,
-    fetchedAt: fetchedAt || new Date().toISOString(),
+    fetchedAt: fetchedAt || now.toISOString(),
   };
 
   return jsonResponse(env, request, body);
@@ -213,3 +222,11 @@ export const onRequestGet: PagesHandler = async ({ request, env }) => {
 
 export const onRequestOptions: PagesHandler = async ({ request, env }) =>
   handleOptions(env, request) ?? new Response(null, { status: 204 });
+
+export const onRequest: PagesHandler = async (context) => {
+  if (context.request.method === "GET") return onRequestGet(context);
+  if (context.request.method === "OPTIONS") return onRequestOptions(context);
+  return errorResponse(context.env, context.request, 405, "Method not allowed", {
+    Allow: "GET, OPTIONS",
+  });
+};
