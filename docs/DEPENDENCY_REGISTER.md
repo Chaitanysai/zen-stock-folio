@@ -1,0 +1,89 @@
+# Dependency evidence • dbeba1a
+
+Direct declarations against npm lock and on-disk metadata. First literal reference under src, functions, local or selected root configs. Test and wrapper references alone do not imply mounted UI. A dash is a review candidate only, including CLI, compiler types and CSS build tools. No removals.
+
+Package | Declared | Locked | Installed | Example reference
+---|---|---|---|---
+@cloudflare/workers-types | ^5.20261026.1 | 5.20261026.1 | 5.20261026.1 | —
+@eslint/js | ^9.32.0 | 9.32.0 | 9.32.0 | eslint.config.js
+@firebase/rules-unit-testing | ^6.0.0 | 6.0.0 | 6.0.0 | src/lib/firestore.rules.test.ts
+@google/generative-ai | ^0.15.0 | 0.15.0 | 0.15.0 | —
+@hookform/resolvers | ^3.10.0 | 3.10.0 | 3.10.0 | —
+@radix-ui/react-accordion | ^1.2.11 | 1.2.11 | 1.2.11 | src/components/ui/accordion.tsx
+@radix-ui/react-alert-dialog | ^1.1.14 | 1.1.14 | 1.1.14 | src/components/ui/alert-dialog.tsx
+@radix-ui/react-aspect-ratio | ^1.1.7 | 1.1.7 | 1.1.7 | src/components/ui/aspect-ratio.tsx
+@radix-ui/react-avatar | ^1.1.10 | 1.1.10 | 1.1.10 | src/components/ui/avatar.tsx
+@radix-ui/react-checkbox | ^1.3.2 | 1.3.2 | 1.3.2 | src/components/ui/checkbox.tsx
+@radix-ui/react-collapsible | ^1.1.11 | 1.1.11 | 1.1.11 | src/components/ui/collapsible.tsx
+@radix-ui/react-context-menu | ^2.2.15 | 2.2.15 | 2.2.15 | src/components/ui/context-menu.tsx
+@radix-ui/react-dialog | ^1.1.14 | 1.1.14 | 1.1.14 | src/components/ui/command.tsx
+@radix-ui/react-dropdown-menu | ^2.1.15 | 2.1.15 | 2.1.15 | src/components/ui/dropdown-menu.tsx
+@radix-ui/react-hover-card | ^1.1.14 | 1.1.14 | 1.1.14 | src/components/ui/hover-card.tsx
+@radix-ui/react-label | ^2.1.7 | 2.1.7 | 2.1.7 | src/components/ui/form.tsx
+@radix-ui/react-menubar | ^1.1.15 | 1.1.15 | 1.1.15 | src/components/ui/menubar.tsx
+@radix-ui/react-navigation-menu | ^1.2.13 | 1.2.13 | 1.2.13 | src/components/ui/navigation-menu.tsx
+@radix-ui/react-popover | ^1.1.14 | 1.1.14 | 1.1.14 | src/components/ui/popover.tsx
+@radix-ui/react-progress | ^1.1.7 | 1.1.7 | 1.1.7 | src/components/ui/progress.tsx
+@radix-ui/react-radio-group | ^1.3.7 | 1.3.7 | 1.3.7 | src/components/ui/radio-group.tsx
+@radix-ui/react-scroll-area | ^1.2.9 | 1.2.9 | 1.2.9 | src/components/ui/scroll-area.tsx
+@radix-ui/react-select | ^2.2.5 | 2.2.5 | 2.2.5 | src/components/ui/select.tsx
+@radix-ui/react-separator | ^1.1.7 | 1.1.7 | 1.1.7 | src/components/ui/separator.tsx
+@radix-ui/react-slider | ^1.3.5 | 1.3.5 | 1.3.5 | src/components/ui/slider.tsx
+@radix-ui/react-slot | ^1.2.3 | 1.2.3 | 1.2.3 | src/components/ui/breadcrumb.tsx
+@radix-ui/react-switch | ^1.2.5 | 1.2.5 | 1.2.5 | src/components/ui/switch.tsx
+@radix-ui/react-tabs | ^1.1.12 | 1.1.12 | 1.1.12 | src/components/ui/tabs.tsx
+@radix-ui/react-toast | ^1.2.14 | 1.2.14 | 1.2.14 | src/components/ui/toast.tsx
+@radix-ui/react-toggle | ^1.1.9 | 1.1.9 | 1.1.9 | src/components/ui/toggle.tsx
+@radix-ui/react-toggle-group | ^1.1.10 | 1.1.10 | 1.1.10 | src/components/ui/toggle-group.tsx
+@radix-ui/react-tooltip | ^1.2.7 | 1.2.7 | 1.2.7 | src/components/ui/tooltip.tsx
+@tailwindcss/typography | ^0.5.16 | 0.5.16 | 0.5.16 | —
+@tanstack/react-query | ^5.83.0 | 5.83.0 | 5.83.0 | src/App.tsx
+@testing-library/jest-dom | ^6.6.0 | 6.9.1 | 6.9.1 | src/test/setup.ts
+@testing-library/react | ^16.0.0 | 16.3.2 | 16.3.2 | src/components/AIInsights.test.tsx
+@types/node | ^22.16.5 | 22.16.5 | 22.16.5 | —
+@types/react | ^18.3.23 | 18.3.23 | 18.3.23 | —
+@types/react-dom | ^18.3.7 | 18.3.7 | 18.3.7 | —
+@vitejs/plugin-react-swc | ^3.11.0 | 3.11.0 | 3.11.0 | vite.config.ts
+autoprefixer | ^10.4.21 | 10.4.21 | 10.4.21 | —
+bcryptjs | ^3.0.3 | 3.0.3 | 3.0.3 | src/lib/migration/authImport.emulator.test.ts
+class-variance-authority | ^0.7.1 | 0.7.1 | 0.7.1 | src/components/ui/alert.tsx
+clsx | ^2.1.1 | 2.1.1 | 2.1.1 | src/lib/utils.ts
+cmdk | ^1.1.1 | 1.1.1 | 1.1.1 | src/components/ui/command.tsx
+date-fns | ^3.6.0 | 3.6.0 | 3.6.0 | —
+embla-carousel-react | ^8.6.0 | 8.6.0 | 8.6.0 | src/components/ui/carousel.tsx
+eslint | ^9.32.0 | 9.32.0 | 9.32.0 | —
+eslint-plugin-react-hooks | ^5.2.0 | 5.2.0 | 5.2.0 | eslint.config.js
+eslint-plugin-react-refresh | ^0.4.20 | 0.4.20 | 0.4.20 | eslint.config.js
+firebase | ^13.1.0 | 13.1.0 | 13.1.0 | src/lib/auth/firebaseAuthProvider.ts
+firebase-admin | ^14.5.0 | 14.5.0 | 14.5.0 | src/lib/migration/firestoreImport.ts
+globals | ^15.15.0 | 15.15.0 | 15.15.0 | eslint.config.js
+input-otp | ^1.4.2 | 1.4.2 | 1.4.2 | src/components/ui/input-otp.tsx
+jsdom | ^20.0.3 | 20.0.3 | 20.0.3 | vitest.config.ts
+lightweight-charts | ^5.1.0 | 5.1.0 | 5.1.0 | src/components/MarketCandlestick.tsx
+lucide-react | ^0.462.0 | 0.462.0 | 0.462.0 | src/components/AddTransactionDialog.tsx
+next-themes | ^0.3.0 | 0.3.0 | 0.3.0 | src/App.tsx
+playwright | ^1.64.0 | 1.64.0 | 1.64.0 | —
+postcss | ^8.5.6 | 8.5.6 | 8.5.6 | —
+react | ^18.3.1 | 18.3.1 | 18.3.1 | src/App.tsx
+react-day-picker | ^8.10.1 | 8.10.1 | 8.10.1 | src/components/ui/calendar.tsx
+react-dom | ^18.3.1 | 18.3.1 | 18.3.1 | src/main.tsx
+react-hook-form | ^7.61.1 | 7.61.1 | 7.61.1 | src/components/ui/form.tsx
+react-markdown | ^10.1.0 | 10.1.0 | 10.1.0 | src/components/AIInsights.tsx
+react-resizable-panels | ^2.1.9 | 2.1.9 | 2.1.9 | src/components/ui/resizable.tsx
+react-router-dom | ^6.30.1 | 6.30.3 | 6.30.3 | src/App.tsx
+recharts | ^2.15.4 | 2.15.4 | 2.15.4 | src/components/PortfolioCharts.tsx
+sonner | ^1.7.4 | 1.7.4 | 1.7.4 | src/components/ui/sonner.tsx
+tailwind-merge | ^2.6.0 | 2.6.0 | 2.6.0 | src/lib/utils.ts
+tailwindcss | ^3.4.17 | 3.4.17 | 3.4.17 | tailwind.config.ts
+tailwindcss-animate | ^1.0.7 | 1.0.7 | 1.0.7 | tailwind.config.ts
+typescript | ^5.8.3 | 5.8.3 | 5.8.3 | —
+typescript-eslint | ^8.38.0 | 8.38.0 | 8.38.0 | eslint.config.js
+vaul | ^0.9.9 | 0.9.9 | 0.9.9 | src/components/ui/drawer.tsx
+vite | ^5.4.19 | 5.4.21 | 5.4.21 | src/vite-env.d.ts
+vitest | ^3.2.4 | 3.2.4 | 3.2.4 | src/components/AddTransactionDialog.test.ts
+xlsx | ^0.18.5 | 0.18.5 | 0.18.5 | src/components/ExportPortfolio.tsx
+zod | ^3.25.76 | 3.25.76 | 3.25.76 | functions/api/ai.ts
+motion | — | — | — | —
+framer-motion | — | — | — | —
+
+Keep React 18, Tailwind 3, Vite and Firebase locked. Pages Functions are repository code under functions/api. Use Radix wrappers for overlays, Recharts for summaries and lightweight-charts for candles. Audit cmdk, Vaul and form wrappers for actual consumers before expanding use. Sonner and the local toast stack overlap. Prefer one announcement channel. No new dependency or external source approved.

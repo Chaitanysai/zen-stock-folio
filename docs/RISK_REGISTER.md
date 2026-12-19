@@ -13,3 +13,11 @@ Local checks now pass for Auth, Firestore cross-account rejection, browser refre
 | High | Deployment from copied repository | No remote, workflows or live bindings copied. |
 | Medium | Local dependency drift | Installed package metadata compared to lock. File provenance not independently authenticated. |
 | Medium | Original process conflicts | No listener seen on checked ports during discovery. Process attribution unavailable. |
+
+## ZF-005 | additional risks
+
+- High - 007 and 022 mislabel or combine currencies. Engineering must reconcile native rows and aggregate units before integration.
+- High - 015 and 018 can imply false prices, signals or flat returns. QA must prove availability semantics and tick boundaries. Stale provider replay outstanding.
+- High - 008, 012 and 019 can misstate activity and allocation. Owner must define scope and QA must validate denominators.
+- Medium - missing original research and reference limit fidelity. Require input recovery or written waiver before final blueprint acceptance.
+- Medium - inherited lint, blocked build, restricted assets and emulator overlay limit release inference. Keep release gate closed.

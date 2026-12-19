@@ -18,3 +18,7 @@ Independent source copy and safety lock established. Runtime verification is pen
 - npm run lint exited 1 with 12 errors and 14 warnings including explicit any, empty interface and require imports. No fixes attempted.
 - npm run test -- src/lib/portfolio src/lib/config/firebaseConfig.test.ts src/lib/market/ src/lib/alerts/evaluator.test.ts src/lib/dashboard/presentation.test.ts passed 219 tests in 16 files. No emulator, migration or live E2E tests.
 - Pending Product Owner approval of isolated runtime work. See HANDOFF.md.
+
+## ZF-005 | partial | 19 Dec 2026
+
+Consolidated 22 issues and 27 component boundaries. See ZF005_REPORT.md and BASELINE_SCREENSHOTS_ZF005.md. Both TypeScript projects and 219 scoped tests passed. No implementation started. Pending source references, owner rulings and stale-state evidence. ZF-003/004 context comes from the supplied brief only.
