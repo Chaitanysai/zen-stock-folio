@@ -3,8 +3,11 @@ import { describe, expect, it, vi } from "vitest";
 import {
   currentMonthIn,
   historyCacheKey,
+  isCacheEntryFresh,
   isSettledMonth,
   isValidCachedHistory,
+  kvRetentionTtlForMonth,
+  LIVE_MONTH_STALE_TTL_SECONDS,
   LIVE_MONTH_TTL_SECONDS,
   monthOf,
   readHistoryCache,
@@ -127,12 +130,25 @@ describe("read / write round trip", () => {
     expect((opts as { expirationTtl: number }).expirationTtl).toBe(SETTLED_MONTH_TTL_SECONDS);
   });
 
-  it("writes with the short ttl for the current month", async () => {
+  it("writes with the live retention ttl for the current month so stale fallback remains available", async () => {
     const binding = kvBinding();
     const env = makeEnv({ PRICE_CACHE: binding as unknown as KVNamespace });
-    await writeHistoryCache(env, "NIFTY50", "2026-11", SESSIONS, "Asia/Kolkata", new Date("2026-11-15T12:00:00Z"));
+    const now = new Date("2026-11-15T12:00:00Z");
+    await writeHistoryCache(env, "NIFTY50", "2026-11", SESSIONS, "Asia/Kolkata", now);
     const [, , opts] = binding.put.mock.calls[0];
-    expect((opts as { expirationTtl: number }).expirationTtl).toBe(LIVE_MONTH_TTL_SECONDS);
+    expect((opts as { expirationTtl: number }).expirationTtl).toBe(LIVE_MONTH_STALE_TTL_SECONDS);
+    expect(kvRetentionTtlForMonth("2026-11", "Asia/Kolkata", now)).toBe(LIVE_MONTH_STALE_TTL_SECONDS);
+  });
+
+  it("evaluates freshness against LIVE_MONTH_TTL_SECONDS for live months and forever for settled months", () => {
+    const now = new Date("2026-11-15T12:00:00Z");
+    const settled = { sessions: [], fetchedAt: "2026-10-31T00:00:00Z", month: "2026-10" };
+    const freshLive = { sessions: SESSIONS, fetchedAt: "2026-11-15T11:50:00Z", month: "2026-11" };
+    const staleLive = { sessions: SESSIONS, fetchedAt: "2026-11-15T11:30:00Z", month: "2026-11" };
+
+    expect(isCacheEntryFresh(settled, "Asia/Kolkata", now)).toBe(true);
+    expect(isCacheEntryFresh(freshLive, "Asia/Kolkata", now)).toBe(true);
+    expect(isCacheEntryFresh(staleLive, "Asia/Kolkata", now)).toBe(false);
   });
 
   it("refuses to write a structurally invalid entry", async () => {

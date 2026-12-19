@@ -85,20 +85,27 @@ const mediaBlock = (condition: string): string => {
 };
 
 describe("Market calendar responsive layout (4)", () => {
-  it("stacks the summary under the grid below the two-column breakpoint", () => {
-    // 1440 keeps two columns: the grid, then the summary beside it.
-    expect(rulesMatching(".zf-mc-main")).toMatch(
-      /grid-template-columns:\s*minmax\(0,\s*1fr\)\s+268px/,
+  it("caps desktop cells at 60px (444px grid) and aligns the summary beside it without a gap", () => {
+    expect(CALENDAR_CSS).toMatch(/\.zf-mc\s*\{[^}]*--mc-cell-max:\s*60px/);
+    expect(CALENDAR_CSS).toMatch(
+      /\.zf-mc\s*\{[^}]*--mc-grid-max:\s*calc\(7 \* var\(--mc-cell-max\) \+ 6 \* var\(--mc-gap\)\)/,
     );
 
-    // At 1024 and below it collapses to a single column. The brief allows two
-    // columns here *only* if the cells stay comfortably readable, and they do
-    // not: a 268px summary plus a 16px gap leaves 692px for seven cells, or
-    // 93.7px each — narrower than the 99.4px the one-column layout already
-    // yields at 768. Forcing two columns would therefore squeeze the calendar
-    // to satisfy a breakpoint, which is exactly what the brief forbids.
+    // 1440 keeps two columns: the capped calendar grid, then the summary beside it.
+    expect(rulesMatching(".zf-mc-main")).toMatch(
+      /grid-template-columns:\s*minmax\(0,\s*var\(--mc-grid-max\)\)\s+minmax\(268px,\s*340px\)/,
+    );
+    expect(rulesMatching(".zf-mc-grid-wrap")).toMatch(/max-width:\s*var\(--mc-grid-max\)/);
+
+    // At 1024 and below it collapses to a centered, compact single column matching
+    // the capped grid width, and loading skeletons center to match so the page
+    // does not jump when data loads.
     const collapse = mediaBlocks("@media (max-width: 1024px)");
-    expect(collapse).toMatch(/\.zf-mc-main\s*\{[^}]*grid-template-columns:\s*minmax\(0,\s*1fr\)/);
+    expect(collapse).toMatch(
+      /\.zf-mc-main\s*\{[^}]*grid-template-columns:\s*minmax\(0,\s*var\(--mc-grid-max\)\)/,
+    );
+    expect(collapse).toMatch(/\.zf-mc-main\s*\{[^}]*justify-content:\s*center/);
+    expect(collapse).toMatch(/\.zf-mc-body-state\s+\.zf-mc-grid-wrap\s*\{[^}]*margin-inline:\s*auto/);
   });
 
   it("moves the detail out of the panel and into the sheet below the breakpoint", () => {
@@ -120,8 +127,10 @@ describe("Market calendar responsive layout (4)", () => {
     // A pending session keeps its marker visible — it is the one state whose
     // whole message is "no figure yet", so hiding its text would erase it.
     expect(narrow).toMatch(/\.zf-mc-cell--pending\s+\.zf-mc-change\s*\{\s*display:\s*block/);
-    // And the cell shrinks rather than the row overflowing.
+    // Mobile retains the 42px sizing intent and lets the grid fit available width.
     expect(narrow).toMatch(/--mc-cell:\s*42px/);
+    expect(narrow).toMatch(/\.zf-mc-main\s*\{[^}]*grid-template-columns:\s*minmax\(0,\s*1fr\)/);
+    expect(narrow).toMatch(/\.zf-mc-grid-wrap\s*\{[^}]*max-width:\s*100%/);
   });
 
   it("lets the index selector wrap instead of overflowing the bar", () => {

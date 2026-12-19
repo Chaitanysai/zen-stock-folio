@@ -4,6 +4,7 @@ import {
   buildHistoryUrl,
   DEFAULT_TIMEZONES,
   fetchIndexHistory,
+  HISTORY_PROVIDER_HEADERS,
   parseHistoryPayload,
   resolveSessionDate,
 } from "./indexHistory";
@@ -11,7 +12,9 @@ import { resolveIndex } from "./indexRegistry";
 import { upstreamJson } from "./testHelpers";
 
 const NIFTY = resolveIndex("NIFTY50")!;
+const SENSEX = resolveIndex("SENSEX")!;
 const SP500 = resolveIndex("SP500")!;
+const NASDAQ = resolveIndex("NASDAQ")!;
 
 /** Epoch seconds at 00:00 UTC for a calendar date. */
 const epoch = (date: string): number => {
@@ -245,9 +248,105 @@ describe("fetchIndexHistory", () => {
     if (!down.ok) expect(down.reason).toBe("unavailable");
   });
 
-  it("requests the resolved symbol for each index", async () => {
-    const mock = stubFetch(chartBody([{ date: "2026-11-02", close: 6800 }]));
-    await fetchIndexHistory(SP500, "2026-11-01", "2026-11-30");
-    expect(decodeURIComponent(String(mock.mock.calls[0][0]))).toContain("/chart/^GSPC");
+  it("requests the resolved symbol for each of the four supported indices", async () => {
+    const cases = [
+      [NIFTY, "/chart/^NSEI"],
+      [SENSEX, "/chart/^BSESN"],
+      [SP500, "/chart/^GSPC"],
+      [NASDAQ, "/chart/^IXIC"],
+    ] as const;
+
+    for (const [index, expectedPath] of cases) {
+      const mock = stubFetch(chartBody([{ date: "2026-11-02", close: 6800 }]));
+      const result = await fetchIndexHistory(index, "2026-11-01", "2026-11-30");
+      expect(result.ok).toBe(true);
+      expect(decodeURIComponent(String(mock.mock.calls[0][0]))).toContain(expectedPath);
+    }
+  });
+
+  it("sends browser-like User-Agent, Accept and Accept-Language headers to Yahoo", async () => {
+    const mock = stubFetch(chartBody([{ date: "2026-11-02", close: 25767.7 }]));
+    await fetchIndexHistory(NIFTY, "2026-11-01", "2026-11-30");
+
+    const init = mock.mock.calls[0][1] as RequestInit | undefined;
+    const headers = new Headers(init?.headers);
+    expect(headers.get("User-Agent")).toBe(HISTORY_PROVIDER_HEADERS["User-Agent"]);
+    expect(headers.get("User-Agent")).toContain("Mozilla/5.0");
+    expect(headers.get("Accept")).toBe(HISTORY_PROVIDER_HEADERS.Accept);
+    expect(headers.get("Accept-Language")).toBe(HISTORY_PROVIDER_HEADERS["Accept-Language"]);
+  });
+
+  it("maps an upstream 429 HTML response to unavailable without leaking HTML", async () => {
+    const html = "<!DOCTYPE html><html><body><h1>Too Many Requests</h1><p>Edge blocked</p></body></html>";
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => new Response(html, { status: 429, headers: { "Content-Type": "text/html" } })),
+    );
+
+    const result = await fetchIndexHistory(NIFTY, "2026-11-01", "2026-11-30");
+    expect(result.ok).toBe(false);
+    if (result.ok) return;
+    expect(result.reason).toBe("unavailable");
+    expect(result.message).not.toContain("<html");
+    expect(result.message).not.toContain("Edge blocked");
+  });
+
+  it("maps 5xx responses (500, 502, 503) to unavailable", async () => {
+    for (const status of [500, 502, 503]) {
+      stubFetch({ error: "upstream boom" }, status);
+      const result = await fetchIndexHistory(NIFTY, "2026-11-01", "2026-11-30");
+      expect(result.ok).toBe(false);
+      if (!result.ok) expect(result.reason).toBe("unavailable");
+    }
+  });
+
+  it("maps timeout and network failures to unavailable", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => {
+        const err = new Error("The operation was aborted");
+        err.name = "AbortError";
+        throw err;
+      }),
+    );
+    const timedOut = await fetchIndexHistory(NIFTY, "2026-11-01", "2026-11-30");
+    expect(timedOut.ok).toBe(false);
+    if (!timedOut.ok) expect(timedOut.reason).toBe("unavailable");
+
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => {
+        throw new TypeError("fetch failed");
+      }),
+    );
+    const network = await fetchIndexHistory(SP500, "2026-11-01", "2026-11-30");
+    expect(network.ok).toBe(false);
+    if (!network.ok) expect(network.reason).toBe("unavailable");
+  });
+
+  it("maps malformed JSON responses to unavailable without leaking raw body", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => new Response("<html>not json</html>", { status: 200, headers: { "Content-Type": "text/html" } })),
+    );
+    const result = await fetchIndexHistory(NIFTY, "2026-11-01", "2026-11-30");
+    expect(result.ok).toBe(false);
+    if (result.ok) return;
+    expect(result.reason).toBe("unavailable");
+    expect(result.message).not.toContain("<html");
+  });
+
+  it("maps payloads containing only unusable closes (null, 0, negative) to unavailable", async () => {
+    stubFetch(
+      chartBody([
+        { date: "2026-11-02", close: null },
+        { date: "2026-11-03", close: 0 },
+        { date: "2026-11-04", close: -120 },
+      ]),
+    );
+    const result = await fetchIndexHistory(NIFTY, "2026-11-01", "2026-11-30");
+    expect(result.ok).toBe(false);
+    if (result.ok) return;
+    expect(result.reason).toBe("unavailable");
   });
 });

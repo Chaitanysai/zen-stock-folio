@@ -303,54 +303,44 @@ describe("unavailable rather than invented", () => {
 /* ── 6.4 pending while a session is genuinely running ──────────────────── */
 
 describe("pending while the exchange is trading", () => {
-  const today = (): string => {
-    const parts = new Intl.DateTimeFormat("en-CA", {
-      timeZone: "Asia/Kolkata",
-      year: "numeric",
-      month: "2-digit",
-      day: "2-digit",
-    }).formatToParts(new Date());
-    const at = (t: string) => parts.find((p) => p.type === t)?.value ?? "";
-    return `${at("year")}-${at("month")}-${at("day")}`;
-  };
-
-  const istMinutes = (): number => {
-    const parts = new Intl.DateTimeFormat("en-CA", {
-      timeZone: "Asia/Kolkata",
-      hour: "2-digit",
-      minute: "2-digit",
-      hour12: false,
-    }).formatToParts(new Date());
-    const at = (t: string) => Number(parts.find((p) => p.type === t)?.value ?? NaN);
-    return at("hour") * 60 + at("minute");
-  };
-
-  const istWeekday = (): number => weekdayOf(today());
+  afterEach(() => {
+    vi.useRealTimers();
+  });
 
   it("withholds a direction for an in-progress Indian session", () => {
-    const date = today();
-    const trading = istWeekday() >= 1 && istWeekday() <= 5;
-    const open = istMinutes() >= 9 * 60 + 15 && istMinutes() < 15 * 60 + 30;
+    // Freeze to Wednesday 2026-11-18 11:30 IST (06:00 UTC), squarely inside NSE's
+    // 09:15–15:30 IST trading window, so the in-progress behaviour is asserted
+    // unconditionally regardless of the host system clock or day of week.
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    vi.setSystemTime(new Date("2026-11-18T06:00:00.000Z"));
 
-    // A baseline from the session before today always exists in this series.
-    const prior = previousTradingDay("NSE", date) ?? "2026-11-30";
-    const sessions: SessionClose[] = [{ date: prior, close: 23000 }];
+    const date = "2026-11-18";
+    const prior = previousTradingDay("NSE", date);
+    expect(prior).toBe("2026-11-17");
+    const sessions: SessionClose[] = [{ date: prior!, close: 23000 }];
 
     const [day] = classifyMonth("NSE", [date], sessions);
-    if (trading && open) {
-      expect(day.state).toBe("pending");
-      expect(day.percent).toBeNull();
-      expect(day.direction).toBeNull();
-    } else {
-      // Outside a live session there is no close for today, so the honest
-      // answer is unavailable — still never positive or negative.
-      expect(["unavailable", "pending"]).toContain(day.state);
-    }
-    // Whatever the phase, today must never be given a direction it has not earned.
-    if (day.state !== "positive" && day.state !== "negative") {
-      expect(day.direction).toBeNull();
-    }
+    expect(day.state).toBe("pending");
+    expect(day.percent).toBeNull();
+    expect(day.direction).toBeNull();
     expect(day.baselineDate).toBe(prior);
+  });
+
+  it("classifies a weekend system date as weekend rather than pending or directional", () => {
+    // Freeze to Saturday 2026-11-21 11:30 IST (06:00 UTC) so weekend host clocks
+    // are explicitly covered without weakening the weekday in-progress assertion.
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    vi.setSystemTime(new Date("2026-11-21T06:00:00.000Z"));
+
+    const date = "2026-11-21";
+    const prior = previousTradingDay("NSE", date);
+    expect(prior).toBe("2026-11-20");
+    const sessions: SessionClose[] = [{ date: prior!, close: 23000 }];
+
+    const [day] = classifyMonth("NSE", [date], sessions);
+    expect(day.state).toBe("weekend");
+    expect(day.percent).toBeNull();
+    expect(day.direction).toBeNull();
   });
 
   it("still classifies a past date while an unrelated session runs", () => {
@@ -369,7 +359,6 @@ describe("pending while the exchange is trading", () => {
     const days = classifyMonth("NSE", ["2030-06-10"], [{ date: "2030-06-07", close: 100 }]);
     expect(days[0].state).toBe("unavailable");
     expect(days[0].direction).toBeNull();
-    vi.useRealTimers();
   });
 });
 

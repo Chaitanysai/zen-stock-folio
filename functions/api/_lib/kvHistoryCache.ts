@@ -28,6 +28,11 @@ import type { IndexHistorySession } from "./types";
 export const SETTLED_MONTH_TTL_SECONDS = 180 * 24 * 60 * 60;
 /** The month containing the current date is refreshed within 15 min. */
 export const LIVE_MONTH_TTL_SECONDS = 15 * 60;
+/**
+ * How long a live-month entry is retained in KV so an upstream outage after
+ * `LIVE_MONTH_TTL_SECONDS` can still serve the last known month marked `stale`.
+ */
+export const LIVE_MONTH_STALE_TTL_SECONDS = 24 * 60 * 60;
 
 export interface CachedHistory {
   /** Sessions in the month, ascending by date. */
@@ -93,6 +98,35 @@ export const stripFutureSessions = (
 export const ttlForMonth = (month: string, timeZone: string, now = new Date()): number =>
   isSettledMonth(month, timeZone, now) ? SETTLED_MONTH_TTL_SECONDS : LIVE_MONTH_TTL_SECONDS;
 
+/**
+ * KV retention TTL for a month. Settled months are immutable and kept for
+ * `SETTLED_MONTH_TTL_SECONDS`; live months are retained for
+ * `LIVE_MONTH_STALE_TTL_SECONDS` so stale-cache fallback remains possible after
+ * the 15-minute freshness window (`LIVE_MONTH_TTL_SECONDS`) elapses.
+ */
+export const kvRetentionTtlForMonth = (
+  month: string,
+  timeZone: string,
+  now = new Date(),
+): number =>
+  isSettledMonth(month, timeZone, now) ? SETTLED_MONTH_TTL_SECONDS : LIVE_MONTH_STALE_TTL_SECONDS;
+
+/**
+ * Whether a cached month entry is fresh enough to serve without contacting the
+ * upstream provider. Settled months are immutable once cached; live months stay
+ * fresh for `LIVE_MONTH_TTL_SECONDS` from `fetchedAt`.
+ */
+export const isCacheEntryFresh = (
+  entry: CachedHistory,
+  timeZone: string,
+  now = new Date(),
+): boolean => {
+  if (isSettledMonth(entry.month, timeZone, now)) return true;
+  const fetchedMs = Date.parse(entry.fetchedAt);
+  if (Number.isNaN(fetchedMs)) return false;
+  return now.getTime() - fetchedMs < LIVE_MONTH_TTL_SECONDS * 1000;
+};
+
 export const isValidCachedHistory = (value: unknown): value is CachedHistory => {
   if (typeof value !== "object" || value === null) return false;
   const entry = value as Partial<CachedHistory>;
@@ -143,7 +177,7 @@ export const writeHistoryCache = async (
   if (!isValidCachedHistory({ ...entry })) return false;
   try {
     await binding.put(historyCacheKey(indexId, month), JSON.stringify(entry), {
-      expirationTtl: ttlForMonth(month, timeZone, now),
+      expirationTtl: kvRetentionTtlForMonth(month, timeZone, now),
     });
     return true;
   } catch {

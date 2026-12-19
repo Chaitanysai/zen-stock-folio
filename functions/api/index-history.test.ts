@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { onRequestGet, onRequestOptions } from "./index-history";
+import { onRequest, onRequestGet, onRequestOptions } from "./index-history";
 import { authedRequest, kvBinding, makeEnv, restoreIdentity, stubIdentity, upstreamJson } from "./_lib/testHelpers";
 import { INDEX_HISTORY_MAX_SPAN_DAYS } from "./_lib/historySchema";
 
@@ -81,6 +81,16 @@ describe("GET /api/index-history — authentication", () => {
       params: {},
     });
     expect(res.status).toBe(401);
+    expect(((await res.json()) as { error: string }).error).toMatch(/Authentication required/i);
+    expect(mock).not.toHaveBeenCalled();
+  });
+
+  it("returns 403 for an unverified email and never contacts a provider", async () => {
+    stubIdentity("user-unverified", false);
+    const mock = stubUpstreams([{ body: chartBody(NOV_2026) }]);
+    const res = await get("index=NIFTY50&from=2026-11-01&to=2026-11-30");
+    expect(res.status).toBe(403);
+    expect(((await res.json()) as { error: string }).error).toMatch(/Email verification required/i);
     expect(mock).not.toHaveBeenCalled();
   });
 
@@ -131,13 +141,34 @@ describe("GET /api/index-history — request validation", () => {
     expect(body.error).toContain(String(INDEX_HISTORY_MAX_SPAN_DAYS));
   });
 
-  it("answers preflight and non-GET methods distinctlty", async () => {
+  it("answers preflight and rejects non-GET methods with JSON 405", async () => {
     const options = await onRequestOptions({
       request: new Request(URL, { method: "OPTIONS" }),
       env: makeEnv(),
       params: {},
     });
     expect(options.status).toBe(204);
+
+    const corsOptions = await onRequest({
+      request: new Request(URL, {
+        method: "OPTIONS",
+        headers: { Origin: "https://zenfolio.pages.dev" },
+      }),
+      env: makeEnv({ ALLOWED_ORIGINS: "https://zenfolio.pages.dev" }),
+      params: {},
+    });
+    expect(corsOptions.status).toBe(204);
+    expect(corsOptions.headers.get("Access-Control-Allow-Origin")).toBe("https://zenfolio.pages.dev");
+
+    const post = await onRequest({
+      request: new Request(URL, { method: "POST" }),
+      env: makeEnv(),
+      params: {},
+    });
+    expect(post.status).toBe(405);
+    expect(post.headers.get("Content-Type")).toContain("application/json");
+    expect(post.headers.get("Allow")).toContain("GET");
+    expect(((await post.json()) as { error: string }).error).toMatch(/method not allowed/i);
   });
 });
 
@@ -239,21 +270,123 @@ describe("GET /api/index-history — caching", () => {
     expect(binding.put).not.toHaveBeenCalled();
   });
 
-  it("serves cached sessions marked stale, keeping the original fetch time", async () => {
+  it("serves warm cached sessions marked stale when a live-month refresh fails upstream", async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    vi.setSystemTime(new Date("2026-11-20T12:00:00Z"));
+    try {
+      const binding = kvBinding({
+        "hist:NIFTY50:2026-11": {
+          sessions: NOV_2026,
+          // 30 minutes old — past the 15-minute live-month freshness window.
+          fetchedAt: "2026-11-20T11:30:00Z",
+          month: "2026-11",
+        },
+      });
+      const env = makeEnv({ PRICE_CACHE: binding as unknown as KVNamespace });
+      const mock = stubUpstreams([{ status: 503, body: {} }]);
+      const res = await get("index=NIFTY50&from=2026-11-01&to=2026-11-30", env);
+      const body = (await res.json()) as {
+        stale: boolean;
+        fetchedAt: string;
+        cached: boolean;
+        sessions: Array<{ date: string }>;
+      };
+      expect(mock).toHaveBeenCalledTimes(1);
+      expect(res.status).toBe(200);
+      expect(body.cached).toBe(true);
+      expect(body.stale).toBe(true);
+      expect(body.fetchedAt).toBe("2026-11-20T11:30:00Z");
+      expect(body.sessions).toHaveLength(NOV_2026.length);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("serves a valid empty cached settled month from cache without contacting the provider", async () => {
     const binding = kvBinding({
-      "hist:NIFTY50:2026-11": { sessions: NOV_2026, fetchedAt: "2026-11-30T10:00:00Z", month: "2026-11" },
+      "hist:NIFTY50:2026-11": {
+        sessions: [],
+        fetchedAt: "2026-11-30T10:00:00Z",
+        month: "2026-11",
+      },
     });
-    // A cached entry whose key exists but whose ttl expired is a miss; to model
-    // a provider failing *with* a warm entry we make the read succeed while the
-    // upstream is down and assert on the stale contract.
-    const env = makeEnv({ PRICE_CACHE: binding as unknown as KVNamespace });
-    stubUpstreams([{ status: 500, body: {} }]);
-    const res = await get("index=NIFTY50&from=2026-11-01&to=2026-11-30", env);
-    const body = (await res.json()) as { stale: boolean; fetchedAt: string; cached: boolean };
+    const mock = stubUpstreams([{ status: 500, body: {} }]);
+    const res = await get(
+      "index=NIFTY50&from=2026-11-01&to=2026-11-30",
+      makeEnv({ PRICE_CACHE: binding as unknown as KVNamespace }),
+    );
+    const body = (await res.json()) as { sessions: unknown[]; cached: boolean; stale: boolean; fetchedAt: string };
+
     expect(res.status).toBe(200);
+    expect(body.sessions).toEqual([]);
     expect(body.cached).toBe(true);
-    expect(body.stale).toBe(false); // warm cache short-circuits before any provider call
+    expect(body.stale).toBe(false);
     expect(body.fetchedAt).toBe("2026-11-30T10:00:00Z");
+    expect(mock).not.toHaveBeenCalled();
+  });
+
+  it("serves a valid empty stale live-month cache as 200 stale when upstream fails", async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    vi.setSystemTime(new Date("2026-11-01T12:00:00Z"));
+    try {
+      const binding = kvBinding({
+        "hist:NIFTY50:2026-11": {
+          sessions: [],
+          fetchedAt: "2026-11-01T11:00:00Z",
+          month: "2026-11",
+        },
+      });
+      const mock = stubUpstreams([{ status: 503, body: {} }]);
+      const res = await get(
+        "index=NIFTY50&from=2026-11-01&to=2026-11-30",
+        makeEnv({ PRICE_CACHE: binding as unknown as KVNamespace }),
+      );
+      const body = (await res.json()) as { sessions: unknown[]; cached: boolean; stale: boolean; fetchedAt: string };
+
+      expect(mock).toHaveBeenCalledTimes(1);
+      expect(res.status).toBe(200);
+      expect(body.sessions).toEqual([]);
+      expect(body.cached).toBe(true);
+      expect(body.stale).toBe(true);
+      expect(body.fetchedAt).toBe("2026-11-01T11:00:00Z");
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("returns 503 without leaking HTML when upstream responds 429 HTML", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => new Response("<html><body>Too Many Requests</body></html>", { status: 429 })),
+    );
+    const res = await get(
+      "index=NIFTY50&from=2026-11-01&to=2026-11-30",
+      makeEnv({ PRICE_CACHE: kvBinding() as unknown as KVNamespace }),
+    );
+    const text = await res.text();
+    expect(res.status).toBe(503);
+    expect(text).not.toContain("<html");
+    expect(JSON.parse(text)).toEqual({ error: "Index history is temporarily unavailable" });
+  });
+
+  it("serves all four supported indices with their expected metadata", async () => {
+    const expected = [
+      { id: "NIFTY50", name: "NIFTY 50", currency: "INR", tz: "Asia/Kolkata" },
+      { id: "SENSEX", name: "BSE SENSEX", currency: "INR", tz: "Asia/Kolkata" },
+      { id: "SP500", name: "S&P 500", currency: "USD", tz: "America/New_York" },
+      { id: "NASDAQ", name: "NASDAQ Composite", currency: "USD", tz: "America/New_York" },
+    ] as const;
+
+    for (const item of expected) {
+      stubUpstreams([{ body: chartBody([{ date: "2026-11-02", close: 1000 }], item.tz) }]);
+      const res = await get(`index=${item.id}&from=2026-11-01&to=2026-11-30`);
+      const body = (await res.json()) as { index: string; name: string; currency: string; cached: boolean };
+      expect(res.status).toBe(200);
+      expect(body.index).toBe(item.id);
+      expect(body.name).toBe(item.name);
+      expect(body.currency).toBe(item.currency);
+      expect(typeof body.cached).toBe("boolean");
+    }
   });
 
   it("reports 503 with no invented values when the provider fails and nothing is cached", async () => {

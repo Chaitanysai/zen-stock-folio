@@ -64,8 +64,16 @@ export const CalendarSkeleton = ({ rows = 6 }: CalendarSkeletonProps) => (
   </div>
 );
 
+export type CalendarNoticeKind =
+  | "empty"
+  | "error"
+  | "stale"
+  | "unauthenticated"
+  | "email-unverified"
+  | "rate-limited";
+
 export interface CalendarNoticeProps {
-  kind: "empty" | "error" | "stale";
+  kind: CalendarNoticeKind;
   display: IndexDisplay;
   /** The server's message, when there is one. */
   message?: string | null;
@@ -73,32 +81,50 @@ export interface CalendarNoticeProps {
   onRetry?: (() => void) | null;
 }
 
-const TITLES: Record<CalendarNoticeProps["kind"], string> = {
+const TITLES: Record<CalendarNoticeKind, string> = {
   empty: "No sessions in this month",
   error: "Index history unavailable",
   stale: "Showing cached data",
+  unauthenticated: "Sign in required",
+  "email-unverified": "Email verification required",
+  "rate-limited": "Too many requests",
+};
+
+const RETRYABLE_KINDS = new Set<CalendarNoticeKind>(["error", "rate-limited", "stale"]);
+
+const defaultDetailFor = (kind: CalendarNoticeKind, display: IndexDisplay): string | null => {
+  switch (kind) {
+    case "empty":
+      return `The ${display.name} has no recorded sessions in this month.`;
+    case "stale":
+      return `Live data for the ${display.name} could not be reached, so the last stored month is shown.`;
+    case "unauthenticated":
+      return `Sign in to view index history for ${display.name}.`;
+    case "email-unverified":
+      return `Verify your email address to view index history for ${display.name}.`;
+    case "rate-limited":
+      return `Too many requests for ${display.name}. Please wait a moment and try again.`;
+    default:
+      return null;
+  }
 };
 
 export const CalendarNotice = ({ kind, display, message, onRetry = null }: CalendarNoticeProps) => {
-  const detail =
-    message ??
-    (kind === "empty"
-      ? `The ${display.name} has no recorded sessions in this month.`
-      : kind === "stale"
-        ? `Live data for the ${display.name} could not be reached, so the last stored month is shown.`
-        : null);
+  const detail = message ?? defaultDetailFor(kind, display);
 
-  // An empty month is not a failure: the data is simply not there, and asking
-  // again would return the same nothing. So no retry is offered for it, however
-  // willing the caller is to supply one.
-  const canRetry = kind !== "empty" && onRetry !== null;
+  // Only offer retry when retrying could plausibly help: empty, unauthenticated
+  // and email-unverified states cannot be resolved by re-issuing the request.
+  const canRetry = RETRYABLE_KINDS.has(kind) && onRetry !== null;
+  const role = kind === "error" || kind === "rate-limited" ? "alert" : "status";
 
   return (
-    <div className={`zf-mc-notice zf-mc-notice--${kind}`} role={kind === "error" ? "alert" : "status"}>
-      <p className="zf-mc-notice-title">{TITLES[kind]}</p>
-      {detail && <p className="zf-mc-notice-body">{detail}</p>}
+    <div className={`zf-mc-notice zf-mc-notice--${kind}`} role={role}>
+      <div className="zf-mc-notice-copy">
+        <p className="zf-mc-notice-title">{TITLES[kind]}</p>
+        {detail && <p className="zf-mc-notice-body">{detail}</p>}
+      </div>
       {canRetry && (
-        <button type="button" className="zf-mc-nav-btn" onClick={onRetry}>
+        <button type="button" className="zf-mc-retry-btn" onClick={onRetry}>
           Try again
         </button>
       )}

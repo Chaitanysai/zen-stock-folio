@@ -369,10 +369,17 @@ describe("GET /api/index-history — cache correctness", () => {
   });
 
   it("strips future-dated rows from the stale fallback too", async () => {
-    // A provider failure with a warm entry holding poison: the fallback path
-    // must filter as well, or the stale branch becomes the way past the clamp.
-    const binding = warmCache([...DEC_SETTLED, ...DEC_FUTURE]);
-    stubUpstreams([{ status: 500, body: {} }]);
+    // A provider failure with a warm entry past the 15-minute live freshness
+    // window holding poison: the stale fallback path must filter as well, or
+    // the stale branch becomes the way past the clamp.
+    const binding = kvBinding({
+      "hist:NIFTY50:2026-12": {
+        sessions: [...DEC_SETTLED, ...DEC_FUTURE],
+        fetchedAt: "2026-12-15T08:00:00Z",
+        month: "2026-12",
+      },
+    });
+    const mock = stubUpstreams([{ status: 500, body: {} }]);
 
     const res = await get(
       "index=NIFTY50&from=2026-12-01&to=2026-12-31",
@@ -380,7 +387,9 @@ describe("GET /api/index-history — cache correctness", () => {
     );
     const body = (await res.json()) as { stale: boolean; sessions: Array<{ date: string }> };
 
+    expect(mock).toHaveBeenCalledTimes(1);
     expect(res.status).toBe(200);
+    expect(body.stale).toBe(true);
     expect(body.sessions.every((s) => s.date <= "2026-12-15")).toBe(true);
   });
 
@@ -448,17 +457,17 @@ describe("GET /api/index-history — cache correctness", () => {
 
     const put = binding.put.mock.calls.find((c) => String(c[0]) === "hist:NIFTY50:2026-12");
     expect(put).toBeDefined();
-    // Fifteen days of a thirty-one-day month must not earn the settled TTL.
-    expect((put![2] as { expirationTtl: number }).expirationTtl).toBe(15 * 60);
+    // Fifteen days of a thirty-one-day month must not earn the settled 180-day TTL.
+    expect((put![2] as { expirationTtl: number }).expirationTtl).toBe(24 * 60 * 60);
   });
 
   it("lets the rest of the month arrive once the exchange reaches it", async () => {
-    // Reading the same month key later in the month is served from cache and
-    // still bounded by the *then*-current date, not by the date it was written.
+    // Reading a fresh live-month entry later in the month is served from cache
+    // and still bounded by the *then*-current date, not by the date it was written.
     const binding = kvBinding({
       "hist:NIFTY50:2026-12": {
         sessions: DEC_SETTLED,
-        fetchedAt: "2026-12-15T09:00:00Z",
+        fetchedAt: "2026-12-31T08:55:00Z",
         month: "2026-12",
       },
     });
@@ -478,11 +487,11 @@ describe("GET /api/index-history — cache correctness", () => {
       "2026-12-14",
       "2026-12-15",
     ]);
-    // Served from cache, and the short TTL still applies to the live month.
+    // Served from cache within the 15-minute live freshness window.
     expect(mock).not.toHaveBeenCalled();
   });
 
-  it("keeps the long TTL for a settled month and the short one for the live month", async () => {
+  it("keeps the long TTL for a settled month and the live retention TTL for the live month", async () => {
     // The TTL choice is unchanged by the clamp; this asserts the caching
     // contract the brief requires to be preserved.
     const binding = kvBinding({
@@ -500,8 +509,8 @@ describe("GET /api/index-history — cache correctness", () => {
 
     const put = binding.put.mock.calls.find((c) => String(c[0]) === "hist:NIFTY50:2026-12");
     expect(put).toBeDefined();
-    // The live month gets the 15-minute TTL, not the six-month one.
-    expect((put![2] as { expirationTtl: number }).expirationTtl).toBe(15 * 60);
+    // The live month gets the 24-hour retention TTL (with 15-minute freshness), not the six-month settled TTL.
+    expect((put![2] as { expirationTtl: number }).expirationTtl).toBe(24 * 60 * 60);
   });
 });
 

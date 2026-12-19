@@ -90,6 +90,20 @@ export const clampTo = (
 
 export const HISTORY_PROVIDER_TIMEOUT_MS = 8000;
 
+/**
+ * Browser-like request headers matching `src/lib/market-data/yahoo.ts`.
+ * Yahoo Finance rate-limits (HTTP 429 with an HTML body) some non-browser
+ * requests that send only an `Accept` header.
+ */
+const HISTORY_PROVIDER_USER_AGENT =
+  "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
+
+export const HISTORY_PROVIDER_HEADERS: Record<string, string> = {
+  "User-Agent": HISTORY_PROVIDER_USER_AGENT,
+  Accept: "application/json,text/plain,*/*",
+  "Accept-Language": "en-US,en;q=0.9",
+};
+
 interface YahooChartPayload {
   chart?: {
     result?: Array<{
@@ -243,7 +257,7 @@ export const fetchIndexHistory = async (
   const url = buildHistoryUrl(index.symbol, from, boundedTo);
   const result: UpstreamResult<YahooChartPayload> = await fetchJson<YahooChartPayload>(
     url,
-    { headers: { Accept: "application/json" } },
+    { headers: HISTORY_PROVIDER_HEADERS },
     HISTORY_PROVIDER_TIMEOUT_MS,
   );
 

@@ -194,13 +194,24 @@ export const MarketCalendarView = ({
         />
       </div>
 
-      {status === "signed-out" ? (
-        // Signed out is not a failure of the calendar: there is simply no session
-        // to read history with, and no request was ever made.
+      {status === "unauthenticated" ? (
         <CalendarNotice
-          kind="error"
+          kind="unauthenticated"
           display={display}
           message={history.error ?? "Sign in to view index history."}
+        />
+      ) : status === "email-unverified" ? (
+        <CalendarNotice
+          kind="email-unverified"
+          display={display}
+          message={history.error ?? "Verify your email address to view index history."}
+        />
+      ) : status === "rate-limited" ? (
+        <CalendarNotice
+          kind="rate-limited"
+          display={display}
+          message={history.error}
+          onRetry={history.retry}
         />
       ) : status === "error" ? (
         <CalendarNotice
@@ -218,7 +229,12 @@ export const MarketCalendarView = ({
       ) : (
         <>
           {status === "stale" && (
-            <CalendarNotice kind="stale" display={display} message={history.error} />
+            <CalendarNotice
+              kind="stale"
+              display={display}
+              message={history.error}
+              onRetry={history.retry}
+            />
           )}
           <div className="zf-mc-main">
             <div className="zf-mc-grid-col">

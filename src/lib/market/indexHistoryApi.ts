@@ -8,10 +8,11 @@
  * Three things this module is responsible for getting right:
  *
  *  1. **The auth header.** `functions/api/index-history.ts` calls
- *     `requireIdentity`, which fails closed with 401 without a
- *     `Authorization: Bearer <idToken>`. Requests go through `apiFetch`
- *     (`@/lib/api`), which attaches the active Firebase ID token to the
- *     Authorization header and sends nothing else.
+ *     `requireVerifiedIdentity`, which fails closed with 401 without a
+ *     `Authorization: Bearer <idToken>` and 403 when the account's email is
+ *     unverified. Requests go through `apiFetch` (`@/lib/api`), which attaches
+ *     the active Firebase ID token to the Authorization header and sends
+ *     nothing else.
  *  2. **One request per (index, month).** The range sent is exactly the
  *     displayed month's inclusive bounds. The server caches per calendar month
  *     and keys off that, so a request for anything wider would waste upstream
@@ -39,22 +40,31 @@ export interface IndexHistoryPayload {
   from: string;
   to: string;
   sessions: IndexHistorySession[];
-  /** How many of the requested months were served from the server cache. */
-  cached: number;
+  /** True when one or more requested months were served from the server cache. */
+  cached: boolean;
   /** True when any month was served from cache after an upstream failure. */
   stale: boolean;
   /** When the oldest served session set was obtained upstream (ISO). */
   fetchedAt: string;
 }
 
+export interface IndexHistoryErrorOptions {
+  retryAfterSeconds?: number | null;
+  cancelled?: boolean;
+}
+
 /** Raised when the endpoint answered with an error the UI must show. */
 export class IndexHistoryError extends Error {
   readonly status: number;
+  readonly retryAfterSeconds: number | null;
+  readonly cancelled: boolean;
 
-  constructor(message: string, status: number) {
+  constructor(message: string, status: number, options: IndexHistoryErrorOptions = {}) {
     super(message);
     this.name = "IndexHistoryError";
     this.status = status;
+    this.retryAfterSeconds = options.retryAfterSeconds ?? null;
+    this.cancelled = options.cancelled === true;
   }
 }
 
@@ -78,8 +88,14 @@ const isUsableSession = (value: unknown): value is IndexHistorySession => {
 
 /** Normalises a response body, discarding any session that is not usable. */
 export const parseIndexHistoryPayload = (value: unknown): IndexHistoryPayload => {
-  const body = (value ?? {}) as Partial<IndexHistoryPayload>;
+  const body = (value ?? {}) as Record<string, unknown>;
   const sessions = Array.isArray(body.sessions) ? body.sessions.filter(isUsableSession) : [];
+  const cached =
+    typeof body.cached === "boolean"
+      ? body.cached
+      : typeof body.cached === "number"
+        ? body.cached > 0
+        : false;
   return {
     index: typeof body.index === "string" ? body.index : "",
     name: typeof body.name === "string" ? body.name : "",
@@ -87,10 +103,17 @@ export const parseIndexHistoryPayload = (value: unknown): IndexHistoryPayload =>
     from: typeof body.from === "string" ? body.from : "",
     to: typeof body.to === "string" ? body.to : "",
     sessions,
-    cached: typeof body.cached === "number" ? body.cached : 0,
+    cached,
     stale: body.stale === true,
     fetchedAt: typeof body.fetchedAt === "string" ? body.fetchedAt : "",
   };
+};
+
+const parseRetryAfterSeconds = (response: Response): number | null => {
+  const raw = response.headers?.get?.("Retry-After");
+  if (!raw) return null;
+  const seconds = Number(raw.trim());
+  return Number.isFinite(seconds) && seconds > 0 ? Math.ceil(seconds) : null;
 };
 
 /**
@@ -131,7 +154,7 @@ export const fetchIndexMonth = async (
       throw new IndexHistoryError("The history request timed out", 0);
     }
     if (error instanceof Error && error.name === "AbortError") {
-      throw new IndexHistoryError("The history request was cancelled", 0);
+      throw new IndexHistoryError("The history request was cancelled", 0, { cancelled: true });
     }
     console.error(`[indexHistory] network error for "${label}":`, error);
     throw new IndexHistoryError("Could not reach the history service", 0);
@@ -145,11 +168,12 @@ export const fetchIndexMonth = async (
     } catch {
       // Body was not JSON — keep the status line.
     }
+    const retryAfterSeconds = response.status === 429 ? parseRetryAfterSeconds(response) : null;
     console.error(`[indexHistory] "${label}" failed — ${serverMessage}`, {
       url,
       status: response.status,
     });
-    throw new IndexHistoryError(serverMessage, response.status);
+    throw new IndexHistoryError(serverMessage, response.status, { retryAfterSeconds });
   }
 
   let body: unknown;
