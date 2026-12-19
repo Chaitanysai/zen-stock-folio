@@ -1,0 +1,28 @@
+ D api/ai.ts
+ D api/auth/callback.ts
+ D api/fno-prices.ts
+ D api/news.ts
+ D api/prices.ts
+ D api/refresh-token.ts
+ D api/sync.ts
+ M docs/migration/cutover-checklist.md
+ M functions/api/_lib/http.ts
+ M functions/api/_lib/quotes.ts
+ M functions/api/fno-prices.ts
+ M functions/api/health.test.ts
+ M functions/api/health.ts
+ M functions/api/ops/upstox-callback.ts
+ M src/lib/auth/firebaseAuthProvider.ts
+ M src/main.tsx
+ D supabase/migration.sql
+ D supabase/migrations/20261011000000_eod_price_cache.sql
+ D supabase/migrations/20261013120000_user_isolation_rls.sql
+ M tsconfig.node.json
+ D vercel.json
+ M vitest.config.ts
+?? AGENTS.md
+?? functions/api/_lib/log.ts
+?? functions/api/client-error.ts
+?? public/_headers
+?? src/components/ErrorBoundary.tsx
+?? src/lib/telemetry.ts

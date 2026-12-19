@@ -1,0 +1,45 @@
+# Cloudflare Pages response headers.
+# Applied to every static asset served by the Pages project. Files in
+# functions/ set their own headers and are not affected by this file.
+#
+# The CSP must be smoke-tested on a preview deployment before it is trusted in
+# production: `wrangler pages deploy` a branch, then sign in with Google, open
+# the dashboard charts, and confirm no policy violations appear in the console.
+# If a violation appears, add the narrowest origin that fixes it — never widen
+# to `*`.
+
+/*
+  # Block MIME sniffing: the browser must trust our Content-Type.
+  X-Content-Type-Options: nosniff
+  # Do not leak full URLs (which can contain ids) to third parties.
+  Referrer-Policy: strict-origin-when-cross-origin
+  # The app is never legitimately framed.
+  X-Frame-Options: DENY
+  # OAuth popups need the opener relationship; nothing else may have it.
+  Cross-Origin-Opener-Policy: same-origin-allow-popups
+  # No feature this app does not use is allowed to prompt the user.
+  Permissions-Policy: geolocation=(), microphone=(), camera=(), payment=(), usb=(), interest-cohort=()
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  # Content-Security-Policy:
+  #   script-src 'self' 'unsafe-eval'
+  #       'self' alone would be ideal, but the dashboard chunk contains a
+  #       `Function("return this")` global-getter (verified in
+  #       dist/assets/Index-*.js). Without 'unsafe-eval' that throws at module
+  #       load and white-screens the app. Inline <script> and third-party
+  #       script origins are still refused, which is the XSS execution path
+  #       that matters. TODO: identify the dependency, drop it or patch it,
+  #       then remove 'unsafe-eval'.
+  #   style-src  'unsafe-inline'   — React inline styles + Tailwind runtime
+  #   fonts      googleapis/gstatic — the two stylesheets in src/index.css
+  #   img-src    https:             — news thumbnails come from third-party hosts
+  #   connect-src 'self' + Google   — /api/*, Firestore, Identity Toolkit
+  #   frame-src  firebaseapp/google  — Firebase auth iframe, reCAPTCHA
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com https://securetoken.googleapis.com; frame-src 'self' https://*.firebaseapp.com https://accounts.google.com https://www.google.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+
+# Vite emits content-hashed filenames, so assets are safe to cache forever.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# The HTML shell must revalidate so a deploy is picked up immediately.
+/index.html
+  Cache-Control: no-cache

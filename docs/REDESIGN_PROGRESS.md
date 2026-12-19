@@ -1,0 +1,14 @@
+# ZF-001 | Partial | 19 Dec 2026
+
+Independent source copy and safety lock established. Runtime verification is pending. No product behavior or UI edits.
+
+## Evidence and command log
+
+- Git rev-parse, branch, status --short -uall and SHA-256 traversal before and after showed unchanged HEAD, status and 1,266 file digests. Excluded Git internals, dependencies, runtime state, logs and large files. Remote state not independently queried.
+- Directory inventory found no links in the selected source. Windows E drive had about 307 GB free. Inspected project files including docs and tooling totaled about 53 MB excluding large generated directories. netstat showed no listeners on 3000, 8080, 8788 or 5197. CIM denied process inspection.
+- Node copy with exclusive destination and byte comparison, followed by checklist hash comparison. See original.sha256. Git init -b v2-baseline, empty remote list, push.default nothing.
+- npm ci --offline --ignore-scripts failed ENOTCACHED. Installed dependency metadata matched 766 lock entries. Robocopy /E /XJ with state exclusions copied 40,687 files, zero failed. Early checks during copy encountered missing modules. Subsequent runs reached the application checks.
+- npm run dev and npm run build exited 1 at missing Firebase configuration. Vite build with a nonsecret VITE_ sentinel exited 1 at the V2 guard. No application served, no screenshots, no auth, database, navigation, dashboard or service verification.
+- npm run lint exited 1 with 12 errors and 14 warnings including explicit any, empty interface and require imports. No fixes attempted.
+- npm run test -- src/lib/portfolio src/lib/config/firebaseConfig.test.ts src/lib/market/ src/lib/alerts/evaluator.test.ts src/lib/dashboard/presentation.test.ts passed 219 tests in 16 files. No emulator, migration or live E2E tests.
+- Pending Product Owner approval of isolated runtime work. See HANDOFF.md.
