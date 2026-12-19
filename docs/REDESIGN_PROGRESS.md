@@ -1,3 +1,9 @@
+# ZF-002 update
+
+ZF-002 local functional baseline captured. All 219 baseline tests passed, 39 section visits succeeded and 49 screenshots were checked. Production build is intentionally blocked. Read BASELINE_TEST_REPORT.md for test scope. Next decision is whether to authorize independent visual review.
+
+## Historical ZF-001 record
+
 # ZF-001 | Partial | 19 Dec 2026
 
 Independent source copy and safety lock established. Runtime verification is pending. No product behavior or UI edits.

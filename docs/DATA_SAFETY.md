@@ -1,3 +1,9 @@
+# ZF-002 update
+
+The original ZF-001 lock remains on build and ordinary dev. Only serve mode v2 injects fixed demo settings. VITE_ overrides are rejected. Fresh Chromium, CSP, isolated temp directories and worker outbound denial were tested within the limits in BASELINE_TEST_REPORT.md. Do not use real credentials. Auth and Firestore are ephemeral.
+
+## Historical ZF-001 record
+
 # Data boundaries
 The original app was read only. No Git mutations, live queries, backups or browser sessions there. The local legacy database archive was excluded. Its contents and recovery value are unknown. Verify an owner-approved backup and restore procedure before any future data work.
 

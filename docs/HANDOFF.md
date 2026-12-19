@@ -1,3 +1,9 @@
+# ZF-002 update
+
+Start with LOCAL_DEVELOPMENT.md for the current procedure. Review BASELINE_TEST_REPORT.md and BASELINE_SCREENSHOTS.md. Services stopped after verification. No deployment, external handoff or redesign was performed. The following ZF-001 notes are historical.
+
+## Historical ZF-001 record
+
 # Handoff for the Product Owner
 
 Work only in E:\Projects\Zen-Stock-Folio\ZenFolio-V2. Original sibling app was on feat/indmoney-sync at 16cd88ea3e268bf002891566ca4b1b517b293bb8. Git status -uall showed 11 modified, 11 deleted and 337 untracked entries including tooling. No recovery of deleted paths was attempted.

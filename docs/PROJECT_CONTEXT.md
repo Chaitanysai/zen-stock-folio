@@ -1,3 +1,9 @@
+# ZF-002 update
+
+ZF-002 is authorized for local-only engineering and synthetic testing. The current local baseline is verified. No visual redesign, live service access or release is approved.
+
+## Historical ZF-001 record
+
 # ZenFolio V2
 ZF-001 prepares a separate copy of the stock portfolio tracker for a future redesign. Preserve financial accuracy, features and existing account data. No changes to visuals or calculations in this phase.
 

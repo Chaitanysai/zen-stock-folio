@@ -1,3 +1,9 @@
+# ZF-002 update
+
+The local-only Vite v2 mode uses a demo identity. SDK adapters connect to Auth 9099 and Firestore 8188. Vite 5197 forwards /api to the restricted bridge on 8789 and a local Miniflare Worker with PRICE_CACHE. See LOCAL_DEVELOPMENT.md.
+
+## Historical ZF-001 record
+
 # Existing application
 Windows, Node 24.22.3, npm 11.19.1. package-lock.json resolves React 18.3.1, Router 6.30.3, TypeScript 5.8.3, Vite 5.4.21 and Firebase 13.1.0. A Bun lockfile is also present.
 

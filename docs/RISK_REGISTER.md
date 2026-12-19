@@ -1,3 +1,9 @@
+# ZF-002 update
+
+Local checks now pass for Auth, Firestore cross-account rejection, browser refresh and KV. Remaining high risks include direct operational scripts outside the harness and unverified production recovery. Medium limitations include version-sensitive tooling, CSP asset differences, an emulator banner obscuring mobile navigation and inherited lint failures.
+
+## Historical ZF-001 record
+
 # Risks
 | Severity | Risk | Control and verification |
 |---|---|---|

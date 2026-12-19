@@ -91,6 +91,7 @@ export const firebaseAuthProvider: AuthProvider = {
   },
 
   async signInWithGoogle() {
+    if (import.meta.env.MODE === "v2") throw new Error("Google sign-in disabled locally");
     try {
       const provider = new GoogleAuthProvider();
       provider.setCustomParameters({ prompt: "select_account" });
