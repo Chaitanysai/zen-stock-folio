@@ -2,7 +2,7 @@
 
 Code and isolated synthetic observations only. No provider, ledger or calculation changes. Paths below start at src. See UX_ISSUE_REGISTER for screenshots and gates.
 
-## 007 and 022 | Carry the unit through every view
+## 007 and 031 | Carry the unit through every view
 
 data/sampleData.ts:18-20 and lib/portfolio/valuation.ts:189-206 support NSE/INR and US/USD. No third currency path verified. Index (pages/Index.tsx):476-479 overlays live quotes on native positions. Index:570,588 passes active rows to portfolioTotals (valuation:268-321). The latter tracks missing rates and marks, with separate FX attribution dependent on cost FX. toInrStocks at 354 omits USD without a rate. Index:655-668 warns about incomplete INR views. The dense hero and sectors show exclusion warnings.
 
@@ -24,7 +24,7 @@ Stale | Last known value with as-of and stale text per lib/market-data/freshness
 Valid | Native value with source and timestamp | Preserve true flat return, RSI zero and signed movement
 Partial | Label priced count, denominator and excluded currency | One missing row, all unavailable and FX recovery
 
-## 012 and 019 | Denominators
+## 012 and 028 | Denominators
 
 Sample active costs INR 1,000 each and sold cost INR 160. Dashboard groups active INR cost only. Both active rows fall into Other. Index:118-145 rounds full-circle SVG endpoints together. Draw a full ring for one positive sector, show an explicit empty state at zero cost instead of the fallback denominator 1, and group the tail beyond five. Empty fixture bypasses widget at 1065. Dense four-sector ring is visible. Test percentage sum, zero basis, one, four and six sectors with accessible equivalents.
 
@@ -34,7 +34,7 @@ Charts maps all stocks despite its separate activeStocks variable. Sold ZFGAMMA 
 
 Index:1386 counts live.length, 1409 renders trades. Sample 3 vs 0 is reproducible. Bind badge to the table selector after confirming strategies versus executions, scope and filters. Test independent changes to holdings, strategies, search and F&O.
 
-## 018 and 020 | Magnitude and precision
+## 021 and 029 | Magnitude and precision
 
 Executed the line 397 tick expression in Node. Inputs -499, -1, 0, 1, 499, 500, 999 yield INR -0k, -0k, 0k, 0k, 0k, 1k, 1k. A fixed divisor and integer rounding erase magnitude. Use one scale per axis chosen from range and step. Keep distinct ticks, promote suffix only at thresholds and increase precision when labels collide.
 
@@ -44,3 +44,23 @@ Executed the line 397 tick expression in Node. Inputs -499, -1, 0, 1, 499, 500, 
 ## Test boundary
 
 Reviewed lib/portfolio/valuation.test.ts:381-429 (unknown prices, FX and aggregate conversion), lib/portfolio/watchlist.test.ts and lib/dashboard/presentation.test.ts in the baseline scope. components/PortfolioCharts.test.tsx:89-149 covers selector, market and deletion behavior and was outside the filtered run. Passing domain tests cannot certify the UI contracts above. Add selector unit tests, rendered assertions and isolated visual comparisons before merging any fix.
+
+## ZF-005.1 | 19 Dec 2026 | proposed release gates
+
+Canonical 020 and 031 block release under the proposed policy. Unknown CMP must never generate a trading instruction. No combined currency metric without a verified conversion or separate currency partitions. 007 must also pass native-unit visual and speech tests. No policy approval or change to valuation implied.
+
+Source verification at 74385fa: src/data/sampleData.ts:176-180 compares CMP directly to stop before testing entry and target. src/components/WatchlistTable.tsx:178,218 renders the result. Synthetic zero < 80 explains the false status. This is a badge finding only. No evidence of provider execution or notification delivery. Test a stored sentinel independently of new-draft validation. 021 also covers the Live unrealized label at PortfolioCharts:369-371 versus all rows at 258. Keep this separate from 028's allocation denominator.
+
+Input state | Required presentation and invariant
+---|---
+Valid | Use verified instrument, unit, source and available timestamp. Apply the metric's domain before deriving signals.
+Genuine zero | Preserve valid RSI 0 and flat P&L. A zero sentinel is unavailable. Confirm zero premium rules per instrument.
+Missing | Show unavailable, suppress dependent targets, stops, entry signals and returns. No substitute entry mark.
+Stale | Show last verified value with actual as-of and stale label only when supported. Otherwise show freshness unknown. Withhold actionable signals pending policy.
+Loading | Preserve layout and busy text without flashing zeros or reclassifying a prior quote as live.
+Partial valuation | Identify included count, excluded positions and reasons. Show a scoped subtotal only with a meaningful denominator.
+Missing FX | Keep native rows. Separate totals by currency or exclude with explicit coverage. No assumed parity or fabricated timestamp.
+Recorded fills | Label execution amount, date, quantity and currency. Never use fills as current LTP.
+Estimate | Identify method, inputs and uncertainty. Keep apart from observed values and suppress trading triggers.
+
+For 025 distinguish empty holdings from a priced unchanged account. A zero cost denominator has no return percentage. Preserve history for closed-only accounts. Validate 008 against strategies independently of equity positions. Verify 012 at one sector and 029 at small values in both themes. The earlier ZF-005 mapping is preserved in UX_ISSUE_ID_CROSSWALK.md.

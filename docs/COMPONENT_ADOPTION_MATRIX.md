@@ -31,3 +31,13 @@ ID|Surface|Decision and dependency|Accessibility and responsive behavior|Financi
 25|Skeletons|reuse Tailwind|hidden shapes, reserve width|no dummy price|slow load, reduced motion|L
 26|Empty states|adapt Lucide|heading, centered CTA|distinguish no rows from no marks|empty and filtered|L
 27|Error states|adapt React and ui/alert|alert, wrap recovery|retain last timestamp|retry and offline|M
+
+## ZF-005.1 supplements | pending
+
+Matrix IDs below identify components. Issue numbers use canonical ZF-UX suffixes.
+
+- 3, 4 and 5: retain textual market state on mobile (027) and neutral empty metrics (025).
+- 6, 8 and 9: gate series by scope and units (021, 028, 031), provide recovery retaining selection (022), test 100% allocation (012).
+- 12 and 13: keep actions reachable across scroll positions (018), make broker setup secondary (023) and expose only supported setup paths (024).
+- 14, 15, 17 and 18: gate unknown signals (020), distinguish fills from LTP (015) and replace corrupt labels (019) separately from decorative symbols (030).
+- 23 and authentication surfaces: preserve credential flows and use accurate provider identification (026).

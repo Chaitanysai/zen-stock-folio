@@ -7,3 +7,10 @@
 - [ ] Compare empty, sample and dense screenshots with emulator artifacts marked separately. Record defects by ID and retest.
 - [ ] Run scoped tests, both type checks, lint and guarded build. Record inherited failures separately. Verify local origin allowlist, no credentials, package drift or deployment.
 - [ ] Obtain independent visual review and owner sign-off. Record exceptions and rollback path before expansion.
+
+## ZF-005.1 review additions
+
+- [ ] Compare with Hydrogen's provisional 51/100 across 17 screenshots. Target at least 90/100. Financial accuracy, accessible interaction and functional parity each veto acceptance independently.
+- [ ] Exercise zero CMP, RSI zero versus absent, no FX, no LTP, closed-only and no positions. Check speech labels and displayed units together.
+- [ ] Scroll tables to both limits and operate edit/delete without committing destructive changes. Verify chart recovery, broker visibility, setup action availability and market status with keyboard, touch and screen reader.
+- [ ] Check source encoding independently from font substitution and emulator banners. Record all results by canonical ID.

@@ -16,8 +16,12 @@ Local checks now pass for Auth, Firestore cross-account rejection, browser refre
 
 ## ZF-005 | additional risks
 
-- High - 007 and 022 mislabel or combine currencies. Engineering must reconcile native rows and aggregate units before integration.
-- High - 015 and 018 can imply false prices, signals or flat returns. QA must prove availability semantics and tick boundaries. Stale provider replay outstanding.
-- High - 008, 012 and 019 can misstate activity and allocation. Owner must define scope and QA must validate denominators.
+- High - 007 and 031 mislabel or combine currencies. Engineering must reconcile native rows and aggregate units before integration.
+- High - 015, 020 and 021 can imply false prices, signals or flat returns. QA must prove availability semantics and tick boundaries. Stale provider replay outstanding.
+- High - 008, 012 and 028 can misstate activity and allocation. Owner must define scope and QA must validate denominators.
 - Medium - missing original research and reference limit fidelity. Require input recovery or written waiver before final blueprint acceptance.
 - Medium - inherited lint, blocked build, restricted assets and emulator overlay limit release inference. Keep release gate closed.
+
+## ZF-005.1 | current assessment
+
+Proposed release stops: 020 false stop-loss and 031 mixed-unit aggregation. Require regression evidence for stored unknowns, valid breaches, FX absence and converted totals before release. 007 affects speech as well as visible currency. 018 remains a functional risk pending scrolled hit testing. 022 recovery and 027 screen-reader output need isolated interaction checks. 019 is source corruption independent of font loading. Historical ID references follow the crosswalk.

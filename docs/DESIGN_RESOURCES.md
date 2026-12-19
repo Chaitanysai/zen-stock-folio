@@ -17,3 +17,7 @@ Resource | Proposed treatment | Boundary
 [Glisse](https://github.com/0kzh/glisse) | Reject for core | Refraction conflicts with legibility goals
 
 Mintora is the proposed visual reference. Use original ZenFolio tokens and domain-specific content. No fidelity claim until the image is supplied.
+
+## ZF-005.1 | research provenance
+
+The coordinator's summary confirms the order Mintora, Emil Kowalski Skills, Unslop, BoardUI, UI Motion Prompts, PanelUI and Ruixen UI. Retain the table above for the eleven external resources, including the five deferred or rejected choices. The original Mintora asset and full ZF-004B report were not recovered. For every entry, license evidence remains unavailable here. A public preview provides no reuse authorization. No external skills run, assets copied or notices newly owed by this documentation. Require rightsholder terms, version, permitted use and any copyright, attribution, change or redistribution notices before reuse. Otherwise keep to independently authored implementations.

@@ -42,3 +42,7 @@ Provide these local attachments through an owner-approved channel. No transfer p
 - `E:\Projects\Zen-Stock-Folio\ZenFolio-V2\docs\BASELINE_TEST_REPORT.md`, `E:\Projects\Zen-Stock-Folio\ZenFolio-V2\docs\ARCHITECTURE.md` and `E:\Projects\Zen-Stock-Folio\ZenFolio-V2\docs\DATA_SAFETY.md`.
 
 Obtain the original Mintora image and Hydrogen ZF-003, 004A, optional 004A.1 and 004B from the coordinator. No verified local paths for those inputs. Do not distribute emulator logs, .zf, environment files, original exports, tokens or profiles.
+
+## 19 Dec 2026 | superseding ZF-005.1 instructions
+
+Use ZF006_HANDOFF.md for the current 16-image selection and document list. Older all-image instructions and ZF005_REPORT.md describe the prior milestone. Resolve ZF-005/ZF-UX-018 through ZF-005/ZF-UX-022 via UX_ISSUE_ID_CROSSWALK.md. No implementation approval.

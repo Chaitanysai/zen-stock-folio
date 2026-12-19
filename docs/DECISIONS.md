@@ -20,3 +20,14 @@ ZF-002 authorization covers isolated emulators and synthetic data only. Root AGE
 - Decide active cost vs market exposure vs historical investment, treatment of exits and residual sectors, strategy vs execution counts, deep links, global Add Trade and account menu scope.
 
 No listed design or financial decision approved by this audit.
+
+## 19 Dec 2026 | ZF-005.1 conditional directions
+
+No new owner approvals were supplied. The following recommendations remain pending. Block affected implementation until explicit decisions and OpenSpec approval.
+
+- Prefer active market exposure with historical capital and active cost separately named. Alternative: retain active cost clearly labelled with scope. Do not switch denominators or choose an exit rule silently.
+- Preserve native row currency. Combined values require verified FX with as-of and coverage. Alternative: separate native totals. Confirm source, staleness and partial valuation policy.
+- Mark unknown prices unavailable and suppress dependent signals. Display stale values only with genuine provenance and as-of, otherwise omit the mark. Decide legacy RSI zeros and derivative price validity separately.
+- Prefer light-first layouts with dark parity, preserving saved preferences. Retain the current default pending decision. Use local type with tabular numerals and no unapproved font requests.
+- Retain the existing stack and Phase 1 exclusions above. Prefer CSS-first restrained movement with reduced-motion support. Static interaction states are the fallback. Defer new libraries, paid components, refraction, rolling figures and interaction audio.
+- Confirm whether Equity represents setups or executions, where a setup can be created, precision by metric and how unlinked broker setup should appear.

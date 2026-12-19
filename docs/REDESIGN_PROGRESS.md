@@ -22,3 +22,13 @@ Independent source copy and safety lock established. Runtime verification is pen
 ## ZF-005 | partial | 19 Dec 2026
 
 Consolidated 22 issues and 27 component boundaries. See ZF005_REPORT.md and BASELINE_SCREENSHOTS_ZF005.md. Both TypeScript projects and 219 scoped tests passed. No implementation started. Pending source references, owner rulings and stale-state evidence. ZF-003/004 context comes from the supplied brief only.
+
+## ZF-005.1 | 19 Dec 2026
+
+Hydrogen's provisional visual assessment moved from 62/100 for ten images to 51/100 after seven more. The coordinator supplied this breakdown. No independent certification.
+
+Hierarchy | Layout | Type and spacing | Financial readability | Consistency | Navigation | Responsive | Visible accessibility
+---|---|---|---|---|---|---|---
+9/15 | 8/15 | 8/15 | 6/15 | 5/10 | 6/10 | 4/10 | 5/10
+
+Target >=90/100 with independent financial, functional and accessibility gates. 31 canonical issues replace the historical 22-item snapshot for active planning. No source changes. ZF006_HANDOFF.md supersedes prior attachment instructions.
