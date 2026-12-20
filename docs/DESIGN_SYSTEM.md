@@ -1,6 +1,6 @@
-# Proposed semantic system | approval pending
+# Approved foundation system | Phase A accepted with documented temporary exceptions
 
-Light-first design target with equal dark coverage. Existing App.tsx:34 defaults dark via next-themes class. Preserve saved choice and system preference. Use semantic aliases shared by portals, Tailwind and .zf.
+Light for new users. Retain valid saved light, dark and system preferences. src/index.css and src/styles/dashboard.css implement semantic surfaces, ink, action, status, focus and local tabular typography. Shared input and select defaults and dialog close target 44px. Caller overrides, navigation and chart controls remain exceptions. The matrix is the design contract. Dashboard type scale, responsive composition and future financial primitives below remain targets.
 
 Role | Light | Dark
 ---|---|---
@@ -12,7 +12,9 @@ divider / control border | #E2E8F0 / #64748B | #393752 / #94A3B8
 focus / selected fill | #5341E8 / #EEEDFF | #A5B4FC / #302B57
 gain ink / fill | #047857 / #ECFDF5 | #6EE7B7 / #123635
 loss ink / fill | #BE123C / #FFF1F2 | #FDA4AF / #411C36
-warning ink / fill | #92400E / #FFFBEB | #FCD34D / #392E20
+Existing chart categories | #5341E8 #047857 #92400E #BE123C | #A5B4FC #6EE7B7 #FCD34D
+
+Dedicated categorical direction approved. Exact HEX values are provisional until D/E contrast, adjacency and color-vision testing. Preserve signed gain, loss and warning semantics.
 chart categories | #5341E8 #047857 #92400E #BE123C | #A5B4FC #6EE7B7 #FCD34D #FDA4AF
 
 Calculated sRGB contrast against white for initial gain #10B981, loss #EF476F and warning #FBB522 was 2.54, 3.62 and 1.79 to one. Keep those accents decorative. Replacement inks score 5.48, 6.29 and 7.09. Action scores 6.38. Dark gain, loss, warning and focus on #191638 score 11.36, 9.15, 12.00 and 8.68. Validate every actual composite, hover, tinted fill and chart adjacency before release. Target 4.5 for normal text and 3 for large text and meaningful graphics. Use signs, labels, patterns and separators.

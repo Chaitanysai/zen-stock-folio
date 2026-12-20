@@ -31,7 +31,7 @@ const shellStyle: CSSProperties = {
   background: "#0b0d17",
   color: "#e8eaf2",
   fontFamily:
-    "Geist, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
+    "'Segoe UI', system-ui, sans-serif",
 };
 
 const cardStyle: CSSProperties = {

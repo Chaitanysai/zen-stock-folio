@@ -1,3 +1,35 @@
+# Current authority | ZF-007A.5C.1
+
+1. Overall visual design approved with refinements.
+2. Light default for new users; preserve valid saved theme preferences.
+3. Sector allocation based on current priced market exposure.
+4. Separate incompatible currencies unless verified FX exists.
+5. Incomplete valuation uses priced subtotal with coverage disclosure.
+6. Suppress actionable signals from stale or unavailable quotes until verified.
+7. Separate equity and F&O financial breakdowns.
+8. Approved proposed navigation architecture.
+9. Approved section URL parameters and browser history behavior.
+10. Preserve the existing ZenFolio LogoMark.
+11. Direct Mintora fidelity verification waived.
+12. Phase A implementation only.
+13. Targeted Phase A corrections approved.
+14. Verified inherited accessibility defects may be temporarily deferred to their assigned phases.
+15. Dedicated categorical chart palette direction approved. Exact HEX values remain provisional pending contrast, adjacent-category distinction and color-vision testing during Phase D/E.
+16. ZF-AQA-003: Temporary deferral to Phase D/E approved, with mandatory genuine browser zoom verification before Phase D/E acceptance.
+17. ZF-AQA-006: Minimal targeted holdings clipping correction approved.
+18. Governance-document reconciliation approved.
+19. Owner accepted Phase A with documented temporary exceptions.
+20. Read-only checkpoint inventory and preparation authorized.
+21. No further Hydrogen audit required for Phase A.
+22. Staging, commit, later implementation and release require separate authorization.
+23. Owner authorized the 11 governance amendments, byte-identical portable manifest, staging and verification of the 114 existing selections plus that manifest. Preserve all 164 exclusions. No commit authorized.
+
+Phase A accepted with documented temporary exceptions. ZF-007A.5P inventory complete. ZF-007A.5C.1 authorizes governance amendments, portable metadata, staging and verification of exactly 115 paths. Verification pending at amendment time. Local commit requires separate ZF-007A.5C.2 authorization. Phase B and later implementation, push, deployment and release remain unauthorized. ZF-UX-020 and ZF-UX-031 remain open release blockers.
+
+No further Hydrogen audit is required for Phase A. Every visual implementation report must include an Anti-AI-Slop Quality Assessment. The final dashboard requires an independent 90+ assessment and a separate Anti-AI-Slop pass.
+
+## Historical record (superseded where inconsistent with DECISIONS.md)
+
 # ZF-002 update
 
 Owner approved local emulators and synthetic data. Use existing installed components directly, no network downloads. A fixed Miniflare port timed out, so a dynamically assigned loopback port and 8789 bridge are used. Keep live integrations disabled and production builds locked. No implementation of redesign approved.
@@ -9,7 +41,7 @@ Authorized by the task: create a sibling copy from disk so uncommitted edits and
 
 Keep the frontend locked until safe services exist. The owner has not approved a new database, data transfer, fixtures, remote changes or redesign. Obtain approval before the next phase.
 
-## ZF-005 | pending owner decisions
+## ZF-005 | superseded proposals
 
 ZF-002 authorization covers isolated emulators and synthetic data only. Root AGENTS.md governs future implementation. Proposed direction follows.
 
@@ -23,7 +55,7 @@ No listed design or financial decision approved by this audit.
 
 ## 19 Dec 2026 | ZF-005.1 conditional directions
 
-No new owner approvals were supplied. The following recommendations remain pending. Block affected implementation until explicit decisions and OpenSpec approval.
+No new owner approvals were supplied. The following recommendations were pending at that time. Block affected implementation until explicit decisions and OpenSpec approval.
 
 - Prefer active market exposure with historical capital and active cost separately named. Alternative: retain active cost clearly labelled with scope. Do not switch denominators or choose an exit rule silently.
 - Preserve native row currency. Combined values require verified FX with as-of and coverage. Alternative: separate native totals. Confirm source, staleness and partial valuation policy.

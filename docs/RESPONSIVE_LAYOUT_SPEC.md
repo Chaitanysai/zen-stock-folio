@@ -1,12 +1,12 @@
 # ZF-006 | annotated responsive plates
 
-Proposed design previews, synthetic sample only. These are static design artifacts. No live data, working controls or implementation acceptance implied. [Review all annotated frames](ZF006_REVIEW.html). [Financial rules](DASHBOARD_BLUEPRINT.md). Rectangles use CSS px in x, y, width, height order, measured from the viewport origin. Heights are sample minima. Grow rows for text, warnings and additional data. Never clip to preserve this geometry.
+Approved responsive direction includes mobile navigation drawer and labelled rail. Phase B implementation remains unauthorized. Design previews, synthetic sample only. These are static design artifacts. No live data, working controls or implementation acceptance implied. [Review all annotated frames](ZF006_REVIEW.html). [Financial rules](DASHBOARD_BLUEPRINT.md). Rectangles use CSS px in x, y, width, height order, measured from the viewport origin. Heights are sample minima. Grow rows for text, warnings and additional data. Never clip to preserve this geometry.
 
 ## 01 / Desktop light
 
 ![Proposed desktop light dashboard](zf006/desktop-light.png)
 
-A. White 240px navigation, white 64px utility bar, cool canvas. Indigo hero is first fixation. One status, refresh and Add trade (002,003). B. Two cost/result cards link to positions and history. Show only matched coverage (007,015). C. Compare open amounts left and inspect active cost right (012,021,028). D. Read holdings and the disabled watchlist signal in parallel (020). Exact sample bounds below.
+A. White 240px navigation, white 64px utility bar, cool canvas. Indigo hero is first fixation. One status, refresh and Add trade (002,003). B. Two cost/result cards link to positions and history. Show only matched coverage (007,015). C. Compare open amounts left and inspect current priced market exposure right (static active-cost example superseded) (012,021,028). D. Read holdings and the disabled watchlist signal in parallel (020). Exact sample bounds below.
 
 ## 02 / Desktop dark
 
@@ -87,9 +87,9 @@ Use locally available Segoe UI, system-ui, sans-serif, tabular lining numbers. N
 
 ## Navigation, actions and overlays
 
-Portfolio group: Dashboard, Holdings (existing Portfolio), Trades, History, Journal. Analysis: Charts, Sectors, Performance. Tools: Watchlist, Alerts, News Feed, AI Insights, Export. Desktop collapse toggles the 72px rail with Home, Holdings, Trades, Charts, Watch and Alerts plus Menu. Side labels map Home to Dashboard and Watch to Watchlist. Arrow at account opens identity, theme where needed, and sign out. Keep one visible theme entry per viewport. Retain all destinations through Menu. Mobile consolidates the bottom shortcuts into the labelled drawer to avoid two competing nav bars. Owner approval needed for that change.
+Portfolio group: Dashboard, Holdings (existing Portfolio), Trades, History, Journal. Analysis: Charts, Sectors, Performance. Tools: Watchlist, Alerts, News Feed, AI Insights, Export. Desktop collapse toggles the 72px rail with Home, Holdings, Trades, Charts, Watch and Alerts plus Menu. Side labels map Home to Dashboard and Watch to Watchlist. Arrow at account opens identity, theme where needed, and sign out. Keep one visible theme entry per viewport. Retain all destinations through Menu. Mobile consolidates the bottom shortcuts into the labelled drawer to avoid two competing nav bars. Direction approved under decision 8. Phase B still requires implementation authorization.
 
-- Keep /, /login, /signup and fallback behavior. Preserve local tab navigation until approved. Proposed search parameter on / for section and subtab requires owner review. Validate against existing IDs, never include portfolio values or credentials, restore selection on Back/Forward, fall back safely and honor auth. Do not create new routes. Warn before abandoning unsaved edits.
+- Keep /, /login, /signup and fallback behavior. Keep current local tabs until B. Section and subtab URL parameters on / with browser history are approved for B. Validate against existing IDs, never include portfolio values or credentials, restore selection on Back/Forward, fall back safely and honor auth. Do not create new routes. Warn before abandoning unsaved edits.
 - Skip to main, semantic navigation with current-page state, named controls, visible focus and logical Tab order. Section change focuses its heading. Refresh disables only while pending and announces completion. NSE status includes market and text. Do not use it to imply US quote freshness. Add trade opens the existing portfolio form from dashboard. Do not duplicate the action on Portfolio or conflate it with strategy creation.
 - Mobile drawer width min(320px, viewport minus 32px), opaque, full dynamic viewport height, 16px insets plus safe areas. Focus close first, contain Tab, inert background, dismiss via close, Escape, outside tap or cancellable drag. Restore opener on cancel. Account popover 256px capped at viewport minus 24px, 8px offset, collision flip, opaque and keyboard navigable.
 - Trade form max 560px, compact sheet below 768, max-height 100dvh minus safe areas. One scrolling body and visible footer clear of keyboard. Below 480 stack named fields, full-width date with min-width zero, attached required marker, native picker and format hint. Link errors to fields and focus first error. Preserve drafts on validation. AI view uses page scroll and only one bounded transcript when needed, composer above safe area and keyboard. No inner scroll for summary text.
@@ -105,3 +105,7 @@ Below 560px panel width place ticker and market left, native value and signed re
 ## Motion
 
 Focus outline appears immediately. Color feedback 120-150ms, press 80-120ms, segment indicator 150-180ms. Popover opacity and 4px shift 150ms in and 100ms out. Dialog or drawer 200-240ms in, 160ms out. Reverse from current position on interruption. Transform and opacity only for movement. Never delay dismissal, selection, focus or financial updates. Reduced motion removes transforms and transitions. No ambient loops, digit motion, decoration staggers, static-card hover, glass refraction or audio.
+
+## D/E acceptance requirement
+
+ZF-AQA-003 remains open under a temporary Phase A exception only. CSS zoom 2 compresses cards, truncates Dashboard and may detach the plus sign. A2 to A3R showed no worsening. No matching pre-A capture or verified provenance. Genuine 200% browser-menu zoom remains untested. Before D/E acceptance verify both themes with real browser zoom and separately with equivalent narrow CSS viewports. Record reflow, readable headings, intact financial signs, currencies and amounts, no lost content or inaccessible controls. Neither CSS zoom nor resizing proves browser zoom or accessibility compliance.

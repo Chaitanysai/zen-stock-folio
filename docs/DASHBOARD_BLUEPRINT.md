@@ -1,6 +1,6 @@
 # ZenFolio V2 | ZF-006 dashboard blueprint
 
-**Conditional design proposal for owner review.** 19 December 2026. Base v2-baseline at 7b0cf2b. No product implementation or owner approval. [Six annotated proposals](ZF006_REVIEW.html) | [Exact layout](RESPONSIVE_LAYOUT_SPEC.md) | [Engineering handoff](ZF007_HANDOFF.md)
+**Approved with refinements.** The [six original compositions](ZF006_REVIEW.html) illustrate future work. Retain the existing LogoMark. Financial policy belongs to C, composition to D/E. Keep equity and F&O breakdowns separate. Incompatible currencies remain separate unless verified FX is available. Report priced subtotals with coverage and exclusions, never actionable signals from stale or unavailable marks.
 
 ## Design decision
 
@@ -10,7 +10,7 @@ The two supporting cards answer different questions. Invested cost gives the bas
 
 ### Evidence used
 
-Read the 14 manifest files in docs: ZF006_HANDOFF.md, UX_ISSUE_REGISTER.md, UX_ISSUE_ID_CROSSWALK.md, FINANCIAL_PRESENTATION_AUDIT.md, EXISTING_FEATURES.md, DESIGN_SYSTEM.md, COMPONENT_INVENTORY.md, COMPONENT_ADOPTION_MATRIX.md, MOTION_GUIDELINES.md, DESIGN_QUALITY_CHECKLIST.md, DESIGN_RESOURCES.md, DECISIONS.md, REDESIGN_PLAN.md and BASELINE_SCREENSHOTS_ZF005.md. Also checked ZF005_1_REPORT.md, AGENTS.md, local/fixtures.mjs and the existing pending proposal and tasks.
+Read the 14 manifest files in docs: ZF006_HANDOFF.md, UX_ISSUE_REGISTER.md, UX_ISSUE_ID_CROSSWALK.md, FINANCIAL_PRESENTATION_AUDIT.md, EXISTING_FEATURES.md, DESIGN_SYSTEM.md, COMPONENT_INVENTORY.md, COMPONENT_ADOPTION_MATRIX.md, MOTION_GUIDELINES.md, DESIGN_QUALITY_CHECKLIST.md, DESIGN_RESOURCES.md, DECISIONS.md, REDESIGN_PLAN.md and BASELINE_SCREENSHOTS_ZF005.md. Also checked ZF005_1_REPORT.md, AGENTS.md, local/fixtures.mjs and the then-pending proposal and tasks (now approved for A).
 
 Inspected these existing PNGs, listed by filename stem. Emulator warnings are environmental.
 
@@ -29,7 +29,7 @@ All six previews are proposed static compositions of the same synthetic sample. 
 
 ### Hero and KPI contracts
 
-Bindings below refer to src/pages/Index.tsx:570-632 and src/lib/portfolio/valuation.ts:189-321 at the incoming revision. They identify existing inputs. Proposed eligibility, breakdowns and suppressions require engineering confirmation and owner approval. Never change ledger arithmetic in a view.
+Bindings below refer to src/pages/Index.tsx:570-632 and src/lib/portfolio/valuation.ts:189-321 at the incoming revision. They identify existing inputs. Decisions 3–7 govern eligibility, breakdowns and suppression. Phase C implementation requires separate authorization. Never change ledger arithmetic in a view.
 
 Metric and source | Meaning and normal format | Missing, partial and zero | Interaction
 ---|---|---|---
@@ -49,7 +49,7 @@ Use the existing Recharts stack for summaries and lightweight-charts for real in
 - **Open P&L** compares active, priced equity rows only. Header puts title left and Amount / Return at right. Default amount in a single unit. Return is percentage on valid positive basis. Same population and consistent order while switching, with exclusions announced. Use a linear diverging axis with a distinct zero rule, 1px muted grid lines at labelled ticks, 16-22px bars, security at left and exact signed value at right. Example domain -100 to +200 has a one-third zero crossing. Use up to five rows on wide screens and three on phones, ranked by absolute amount within currency then stable listing key. Label Top N of M and provide all rows. Use alphabetical order if incomparable. No stacking gains onto losses.
 - **Ticks** choose a common divisor from range and tick step. Below 1,000 use unscaled numbers. INR uses en-IN grouping, K from 1,000, L from 1,00,000 and Cr from 1,00,00,000. USD uses en-US and K/M/B. Label the unit once per axis. Test -499, -1, 0, 1, 499, 999 and thresholds on both sides. Increase precision or reduce tick count to keep unique labels. Never round a nonzero amount to signed zero. Show very small values with significant digits or a signed bound plus exact detail. Currency and minus sign precede magnitude consistently.
 - **Sector allocation** uses a circle at exactly 100%, with text in the centre and a matching legend. Multiple sectors use separated arcs starting at twelve, sorted by contribution. Show up to four named groups and disclose the remainder separately from unclassified holdings. Legend includes name, absolute amount and percentage. In dense mode use the total in the centre and expand the card vertically. Provide a list equivalent, patterns or labelled keys as well as color. No ring at nonpositive denominator. Negative exposures require an approved alternative such as a signed list.
-- **Denominator A, shown:** active equity cost using the existing INR view, only where FX policy permits. Exclude sold rows. Explicitly label Active cost. **B, proposed for owner choice:** active market exposure by eligible marked value, with exclusions and an explicit Priced exposure label. No substitution of cost for a missing mark. Historical deployed capital belongs in a separately defined report. No silent denominator switch.
+- **Approved sector denominator** is current priced market exposure for eligible open positions. Disclose missing marks and coverage. Never substitute cost or silently switch denominators. Historical preview A shows active cost and is superseded. Historical capital is a separate report.
 - **Instrument detail** opens from a security and preserves market plus ticker, range and focus. Existing ranges only. Allocate 280px plot height wide, 240px compact, plus title and controls. Distinguish a missing interval from a zero price. Break gaps, label delayed sources and offer Retry retaining selection. Disabled endpoints show an unavailable explanation instead of repeated automatic attempts.
 - **Input parity** hover, tap or focus opens an opaque bounded tooltip with listing, amount, currency, scope, basis, as-of and availability. Keep inside viewport, flip at edges, dismiss on Escape, tap outside or focus departure. No hover-only information. Data table opens the same selection and full values with column headers, focus return and correct reading order. Arrow keys change segment, Tab leaves group. One polite announcement per completed refresh.
 
@@ -69,7 +69,7 @@ Stale / unknown freshness | Stale plus real as-of if verified. Otherwise Quote t
 Known zero | Preserve valid zero RSI, zero movement and true flat return. RSI 0 cannot be recovered from ambiguous legacy records without provenance. Do not assume an instrument allows a zero price
 Estimate | Explicit Estimate with method and source. Keep out of verified totals and triggers unless separate rules are approved
 Missing FX / mixed | Keep native INR and USD labels in text, speech and tooltips. Separate currency groups without an approved timestamped rate. Do not rank or add unlike units. Disclose any approved converted subtotal and excluded holdings
-Single / multiple sectors | Full circle or segmented ring with labelled list. Empty denominator uses explanation. See denominator variants above
+Single / multiple sectors | Full circle or segmented ring with labelled list. Explain empty priced exposure.
 Dense / long names / large values | Bounded preview, full list link and expandable names. Use listing key, market and currency to disambiguate. Preserve precision on drill-down
 Gain / loss / flat | Signed amounts and text, optional directional icon only for movement. Neutral flat state and missing state remain distinct
 Broker disabled | Holdings remain primary. Compact integration status below or secondary action. Explain unavailable sync and disable connection in isolated mode
@@ -86,9 +86,9 @@ Criterion | Target | Reason and residual risk
 Hierarchy | 14/15 | One value anchor and two distinct comparison cards. Test partial copy length
 Composition | 14/15 | Paired wide panels and single reading path on phone. Dense expansion remains to test
 Type and spacing | 14/15 | Tabular numbers and matched rows. Verify fallback glyphs
-Financial readability | 13/15 | Units and availability explicit. FX and scope require approval
+Financial readability | 13/15 | Historical review before owner decisions 3 to 7
 Consistency | 9/10 | Shared cards, overlays and states. Other screens remain unmigrated
-Navigation | 9/10 | Single action and labelled rail. History policy pending
+Navigation | 9/10 | Historical review before decisions 8 and 9
 Responsive | 9/10 | Six compositions. Keyboard and zoom still unmeasured in app
 Visible accessibility | 8/10 | Text and keyboard alternatives specified. Screen reader and motion tests pending
 

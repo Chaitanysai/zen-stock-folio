@@ -272,7 +272,7 @@ const PortfolioCharts = ({ stocks }: PortfolioChartsProps) => {
   const axisStyle = {
     fill: "hsl(var(--muted-foreground))",
     fontSize: 10,
-    fontFamily: "'Geist Mono', monospace",
+    fontFamily: '"Segoe UI", system-ui, sans-serif',
   };
 
   const RANGES: CandleRange[] = ["1d", "5d", "1mo"];

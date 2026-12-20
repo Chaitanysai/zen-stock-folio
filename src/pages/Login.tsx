@@ -271,16 +271,10 @@ const Login = () => {
               <div className="glass-elevated rounded-2xl p-6 shadow-[var(--glass-highlight),var(--shadow-3)] sm:p-8">
                 {mode !== "reset" && (
                   <div className="relative mb-6 grid grid-cols-2 rounded-full border border-[hsl(var(--glass-border))] bg-muted/70 p-1 text-sm">
-                    <span
-                      aria-hidden="true"
-                      className={`pointer-events-none absolute inset-y-1 left-1 w-[calc(50%-0.25rem)] rounded-full bg-[image:var(--grad-primary)] shadow-[0_4px_14px_-6px_hsl(var(--primary)/.7)] transition-transform duration-300 [transition-timing-function:var(--ease-out)] ${
-                        mode === "signup" ? "translate-x-full" : "translate-x-0"
-                      }`}
-                    />
                     <button
                       type="button"
-                      className={`relative z-10 rounded-full px-3 py-2 font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background ${
-                        mode === "signin" ? "text-primary-foreground" : "text-muted-foreground hover:text-foreground"
+                      className={`relative min-h-11 rounded-full px-1 py-2 font-medium sm:px-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background ${
+                        mode === "signin" ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"
                       }`}
                       onClick={() => switchMode("signin")}
                       aria-pressed={mode === "signin"}
@@ -289,8 +283,8 @@ const Login = () => {
                     </button>
                     <button
                       type="button"
-                      className={`relative z-10 rounded-full px-3 py-2 font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background ${
-                        mode === "signup" ? "text-primary-foreground" : "text-muted-foreground hover:text-foreground"
+                      className={`relative min-h-11 rounded-full px-1 py-2 font-medium sm:px-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background ${
+                        mode === "signup" ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"
                       }`}
                       onClick={() => switchMode("signup")}
                       aria-pressed={mode === "signup"}

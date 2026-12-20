@@ -1,3 +1,14 @@
+# Phase A verification record
+
+No further Hydrogen audit is required for Phase A. Every visual implementation report must include an Anti-AI-Slop Quality Assessment. The final dashboard requires an independent 90+ assessment and a separate Anti-AI-Slop pass.
+
+ZF-007A.3 on 19 Dec 2026 reported 84/100. The owner-supplied ZF-007A.4C brief received 20 Dec 2026 records Hydrogen ZF-007A.3V CONDITIONAL PASS, 88/100 and craftsmanship 5/5 after 44 images plus eight comparisons. Exact 3V issue date and standalone report unavailable. These historical assessments do not certify engineering tests or Git state. See ZF007A3R_SCREENSHOT_MANIFEST.md. The final dashboard separately requires 90+ and the Anti-AI-Slop gate.
+
+- [x] A3R authentication, inline validation, dialog focus, settled 44px controls and chart foreground evidence.
+- [ ] Inherited account focus, remaining hit areas, assistive technology and final application acceptance.
+
+ZF-AQA-003 remains open under a temporary Phase A exception only. CSS zoom 2 compresses cards, truncates Dashboard and may detach the plus sign. A2 to A3R showed no worsening. No matching pre-A capture or verified provenance. Genuine 200% browser-menu zoom remains untested. Before D/E acceptance verify both themes with real browser zoom and separately with equivalent narrow CSS viewports. Record reflow, readable headings, intact financial signs, currencies and amounts, no lost content or inaccessible controls. Neither CSS zoom nor resizing proves browser zoom or accessibility compliance.
+
 # Review gate for each proposed change
 
 - [ ] Reconcile the same fixture across dashboard, table, chart, labels and spoken values. Check closed, stale, missing, true zero, negative, huge and fractional cases.

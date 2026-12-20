@@ -1,3 +1,9 @@
+# Current status | 20 Dec 2026
+
+Phase A accepted with documented temporary exceptions. ZF-007A.5P inventory complete. ZF-007A.5C.1 authorizes governance amendments, portable metadata, staging and verification of exactly 115 paths. Verification pending at amendment time. Local commit requires separate ZF-007A.5C.2 authorization. Phase B and later implementation, push, deployment and release remain unauthorized. ZF-UX-020 and ZF-UX-031 remain open release blockers. See HANDOFF.md and DECISIONS.md.
+
+## Historical record (superseded where inconsistent with DECISIONS.md)
+
 # ZF-002 update
 
 ZF-002 is authorized for local-only engineering and synthetic testing. The current local baseline is verified. No visual redesign, live service access or release is approved.

@@ -191,7 +191,7 @@ export function MarketCandlestick({ symbol, market = "NSE", range, height = 260,
                     padding: "3px 10px",
                     borderRadius: 999,
                     background: "transparent",
-                    color: "var(--accent)",
+                    color: "hsl(var(--primary))",
                     border: "1px solid var(--accent-bd)",
                   }}
                 >

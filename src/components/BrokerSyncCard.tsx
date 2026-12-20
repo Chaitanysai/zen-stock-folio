@@ -215,7 +215,7 @@ const BrokerSyncCard = ({ userId, onApplied }: BrokerSyncCardProps) => {
   };
 
   return (
-    <section className="glass-card overflow-hidden" aria-labelledby="broker-sync-title" aria-busy={busy || loading}>
+    <section className="glass-card shrink-0 overflow-hidden [&+.glass-card]:shrink-0" aria-labelledby="broker-sync-title" aria-busy={busy || loading}>
       <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-4 border-b border-border sm:px-5">
         <div>
           <h2 id="broker-sync-title" className="text-base font-semibold text-foreground tracking-tight">

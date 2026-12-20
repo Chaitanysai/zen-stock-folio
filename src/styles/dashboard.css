@@ -1,86 +1,54 @@
-/* ════════════════════════════════════════════════════════════════════════════
-   ZenFolio dashboard shell — design tokens + surface system
-   Scoped to `.zf` so it never leaks into Login or portalled shadcn surfaces
-   (those read the global tokens in src/index.css, which share this palette).
-
-   Surface hierarchy
-     0  canvas      --bg-app + atmospheric gradient (no blur)
-     1  panel       --bg-card      (glass, light blur; tables sit on --bg-solid)
-     2  glass       --bg-glass     (chrome: header, sidebar, bottom nav)
-     3  hero        --grad-hero    (one per screen: portfolio value)
-     4  overlay     --bg-overlay   (menus / popovers)
-   ════════════════════════════════════════════════════════════════════════════ */
-
+/* Dashboard compatibility aliases. Colors inherit the root theme channels.
+   Keep Tailwind's --ring and --accent as channel lists even below .zf. */
 .zf {
-  /* ── Canvas & surfaces (light: soft tinted canvas) ── */
-  --bg-app:       hsl(230 33% 96%);
-  --bg-sidebar:   hsl(0 0% 100% / .72);
-  --bg-glass:     hsl(0 0% 100% / .70);
-  --bg-card:      hsl(0 0% 100% / .82);
-  --bg-solid:     hsl(0 0% 100%);
-  --bg-surface:   hsl(230 30% 97%);
-  --bg-hover:     hsl(240 60% 97%);
-  --bg-input:     hsl(230 30% 97%);
-  --bg-overlay:   hsl(0 0% 100% / .94);
-
-  /* ── Accent: indigo → blue (one gradient family) ── */
-  --accent:       hsl(246 66% 52%);   /* text-safe on white: ~6.1:1 */
-  --accent-fill:  hsl(246 70% 56%);   /* fills carrying white text */
-  --accent-2:     hsl(214 88% 48%);
-  --accent-dim:   hsl(246 66% 52% / .08);
-  --accent-bd:    hsl(246 66% 52% / .22);
-  --grad-hero:    linear-gradient(135deg, hsl(252 68% 50%) 0%, hsl(232 74% 50%) 48%, hsl(214 86% 46%) 100%);
-  --grad-accent:  linear-gradient(135deg, hsl(250 70% 56%) 0%, hsl(222 84% 52%) 100%);
-
-  /* ── Text (all ≥4.5:1 on --bg-solid / --bg-app) ── */
-  --tx-900:       hsl(230 32% 12%);
-  --tx-700:       hsl(230 20% 26%);
-  --tx-500:       hsl(230 13% 38%);
-  --tx-400:       hsl(230 11% 43%);
-  --tx-300:       hsl(230 10% 46%);
-
-  /* ── Borders ── */
-  --bd-200:       hsl(230 22% 84%);
-  --bd-100:       hsl(230 24% 89%);
-  --bd-50:        hsl(230 24% 93%);
-  --bd-input:     hsl(230 12% 55%);   /* form-control boundary: ≥3.3:1 on solid/input/app */
-
-  /* ── Financial semantics (text-safe on white) ── */
-  --green:        hsl(156 72% 27%);
-  --green-bg:     hsl(156 72% 27% / .08);
-  --green-bd:     hsl(156 72% 27% / .22);
-  --red:          hsl(356 70% 44%);
-  --red-bg:       hsl(356 70% 44% / .07);
-  --red-bd:       hsl(356 70% 44% / .22);
-  --amber:        hsl(32 92% 34%);
-  --amber-bg:     hsl(32 92% 40% / .09);
-  --amber-bd:     hsl(32 92% 40% / .24);
-
-  /* ── Elevation ── */
-  --sh-1: 0 1px 2px hsl(232 40% 20% / .04), 0 1px 1px hsl(232 40% 20% / .03);
-  --sh-2: 0 6px 18px -6px hsl(232 40% 20% / .12);
-  --sh-3: 0 18px 40px -16px hsl(232 40% 20% / .18);
-  --sh-hero: 0 22px 48px -20px hsl(246 70% 45% / .55);
-  --hl-top: inset 0 1px 0 hsl(0 0% 100% / .7);
-  --hero-tx-2: hsl(0 0% 100% / .92); /* secondary hero text: ≥4.6:1 on every gradient stop */
-
-  /* ── Shape, blur, motion ── */
-  --r-sm: 8px; --r-md: 12px; --r-lg: 16px; --r-xl: 20px;
-  --blur-sm: 8px; --blur: 14px; --blur-lg: 22px;
-  --dur-fast: 120ms; --dur: 200ms; --dur-slow: 320ms;
-  --ease-out: cubic-bezier(.16, 1, .3, 1);
-  --ease-std: cubic-bezier(.4, 0, .2, 1);
-  --ring: 0 0 0 2px var(--bg-solid), 0 0 0 4px hsl(246 66% 52% / .8);  /* 5.0:1 on --bg-solid */
-
-  --ff-body: 'Geist', -apple-system, system-ui, sans-serif;
-  --ff-mono: 'Geist Mono', 'SF Mono', ui-monospace, monospace;
-
+  --bg-app: hsl(var(--background));
+  --bg-sidebar: hsl(var(--navigation));
+  --bg-glass: hsl(var(--header));
+  --bg-card: hsl(var(--card));
+  --bg-solid: var(--bg-card);
+  --bg-surface: hsl(var(--muted));
+  --bg-hover: hsl(var(--selected));
+  --bg-input: var(--bg-card);
+  --bg-overlay: hsl(var(--popover));
+  --action-ink: hsl(var(--primary));
+  --accent-fill: var(--action-ink);
+  --accent-2: hsl(var(--chart-5));
+  --accent-dim: hsl(var(--selected));
+  --accent-bd: hsl(var(--primary) / .4);
+  --grad-hero: hsl(var(--hero));
+  --grad-accent: var(--action-ink);
+  --tx-900: hsl(var(--foreground));
+  --tx-700: var(--tx-900);
+  --tx-500: hsl(var(--muted-foreground));
+  --tx-400: var(--tx-500);
+  --tx-300: var(--tx-500);
+  --bd-200: hsl(var(--input));
+  --bd-100: hsl(var(--border));
+  --bd-50: var(--bd-100);
+  --bd-input: hsl(var(--input));
+  --green: hsl(var(--profit));
+  --green-bg: hsl(var(--profit-surface));
+  --green-bd: hsl(var(--profit) / .3);
+  --red: hsl(var(--loss));
+  --red-bg: hsl(var(--loss-surface));
+  --red-bd: hsl(var(--loss) / .3);
+  --amber: hsl(var(--warning));
+  --amber-bg: hsl(var(--warning-surface));
+  --amber-bd: hsl(var(--warning) / .3);
+  --sh-1: var(--shadow-1);
+  --sh-2: var(--shadow-2);
+  --sh-3: var(--shadow-3);
+  --sh-hero: var(--shadow-1);
+  --hl-top: var(--glass-highlight);
+  --hero-tx-2: hsl(var(--hero-secondary));
+  --r-sm: var(--radius-control);
+  --r-md: 12px;
+  --r-lg: var(--radius-card);
+  --r-xl: var(--radius-hero);
+  --ff-body: var(--font-ui);
+  --ff-mono: var(--font-ui);
   font-family: var(--ff-body);
   background-color: var(--bg-app);
-  background-image:
-    radial-gradient(60rem 32rem at 8% -10%, hsl(248 90% 70% / .16), transparent 60%),
-    radial-gradient(48rem 28rem at 100% 0%,  hsl(196 90% 60% / .10), transparent 60%);
-  background-attachment: fixed;
   color: var(--tx-900);
   display: flex;
   height: 100vh; height: 100dvh;
@@ -88,105 +56,19 @@
   -webkit-font-smoothing: antialiased;
 }
 
-/* ── Dark: midnight canvas with restrained indigo/teal light ── */
-.dark .zf {
-  --bg-app:       hsl(230 30% 5%);
-  --bg-sidebar:   hsl(230 32% 6% / .70);
-  --bg-glass:     hsl(230 28% 7% / .66);
-  --bg-card:      hsl(230 26% 10% / .62);
-  --bg-solid:     hsl(230 25% 9%);
-  --bg-surface:   hsl(230 24% 12% / .80);
-  --bg-hover:     hsl(240 30% 16% / .70);
-  --bg-input:     hsl(230 24% 11%);
-  --bg-overlay:   hsl(230 26% 11% / .96);
-
-  --accent:       hsl(244 92% 76%);   /* ~7:1 on --bg-solid */
-  --accent-fill:  hsl(246 72% 58%);
-  --accent-2:     hsl(208 92% 66%);
-  --accent-dim:   hsl(244 92% 76% / .10);
-  --accent-bd:    hsl(244 92% 76% / .24);
-  --grad-hero:    linear-gradient(135deg, hsl(254 62% 46%) 0%, hsl(234 66% 44%) 50%, hsl(212 78% 40%) 100%);
-  --grad-accent:  linear-gradient(135deg, hsl(250 72% 58%) 0%, hsl(222 84% 54%) 100%);
-
-  --tx-900:       hsl(228 40% 96%);
-  --tx-700:       hsl(228 22% 82%);
-  --tx-500:       hsl(228 15% 68%);
-  --tx-400:       hsl(228 12% 60%);
-  --tx-300:       hsl(228 10% 54%);
-
-  --bd-200:       hsl(230 22% 100% / .12);
-  --bd-100:       hsl(230 22% 100% / .08);
-  --bd-50:        hsl(230 22% 100% / .05);
-  --bd-input:     hsl(230 14% 46%);   /* ≥3.3:1 on solid/input/card */
-
-  --green:        hsl(152 62% 56%);
-  --green-bg:     hsl(152 62% 56% / .10);
-  --green-bd:     hsl(152 62% 56% / .24);
-  --red:          hsl(356 86% 68%);
-  --red-bg:       hsl(356 86% 68% / .10);
-  --red-bd:       hsl(356 86% 68% / .24);
-  --amber:        hsl(38 92% 62%);
-  --amber-bg:     hsl(38 92% 62% / .10);
-  --amber-bd:     hsl(38 92% 62% / .24);
-
-  --sh-1: 0 1px 2px hsl(0 0% 0% / .30);
-  --sh-2: 0 10px 24px -10px hsl(0 0% 0% / .55);
-  --sh-3: 0 24px 48px -20px hsl(0 0% 0% / .65);
-  --sh-hero: 0 26px 60px -24px hsl(248 80% 40% / .70);
-  --hl-top: inset 0 1px 0 hsl(0 0% 100% / .05);
-  --ring: 0 0 0 2px var(--bg-solid), 0 0 0 4px hsl(244 92% 76% / .65);
-
-  background-image:
-    radial-gradient(56rem 30rem at 6% -12%, hsl(250 85% 55% / .20), transparent 60%),
-    radial-gradient(44rem 26rem at 104% -4%, hsl(190 85% 45% / .10), transparent 60%),
-    radial-gradient(40rem 30rem at 50% 120%, hsl(232 70% 40% / .10), transparent 60%);
-}
-
-/* Readability fallback: no backdrop-filter → solid surfaces */
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .zf { --bg-card: var(--bg-solid); --bg-glass: var(--bg-solid); --bg-sidebar: var(--bg-solid); }
-}
-@media (prefers-reduced-transparency: reduce) {
-  .zf { --bg-card: var(--bg-solid); --bg-glass: var(--bg-solid); --bg-sidebar: var(--bg-solid); }
-}
-
-/* ── Motion ── */
-@keyframes zf-pulse   { 0%,100%{opacity:1} 50%{opacity:.4} }
 @keyframes zf-spin    { to { transform: rotate(360deg); } }
-@keyframes zf-fade    { from { opacity:0; transform: translateY(6px); } to { opacity:1; transform: none; } }
 @keyframes zf-scalein { from { opacity:0; transform: scale(.98); } to { opacity:1; transform: none; } }
-@keyframes zf-grow    { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-@keyframes zf-shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
-
-/* Entrances run once, in reading order; delays stay under 200ms total. */
-.zf-a1 { animation: zf-fade var(--dur-slow) var(--ease-out) backwards; }
-.zf-a2 { animation: zf-fade var(--dur-slow) 40ms var(--ease-out) backwards; }
-.zf-a3 { animation: zf-fade var(--dur-slow) 80ms var(--ease-out) backwards; }
-.zf-a4 { animation: zf-fade var(--dur-slow) 120ms var(--ease-out) backwards; }
-.zf-a5 { animation: zf-fade var(--dur-slow) 150ms var(--ease-out) backwards; }
-.zf-a6 { animation: zf-fade var(--dur-slow) 180ms var(--ease-out) backwards; }
-.zf-spin { animation: zf-spin .9s linear infinite; }
+.zf-spin { animation: zf-spin .9s linear 1; }
 
 .zf-skeleton {
   border-radius: var(--r-sm);
-  background: linear-gradient(90deg, var(--bd-50) 25%, var(--bd-100) 37%, var(--bd-50) 63%);
-  background-size: 400% 100%;
-  animation: zf-shimmer 1.4s ease infinite;
-}
-
-/* ── Shared glass recipe ── */
-.zf-glass,
-.zf-card, .zf-kpi, .zf-tab-panel {
-  backdrop-filter: blur(var(--blur)) saturate(140%);
-  -webkit-backdrop-filter: blur(var(--blur)) saturate(140%);
+  background: var(--bd-100);
 }
 
 /* ════════ SIDEBAR ════════ */
 .zf-sidebar {
   width: 248px; min-width: 248px; flex-shrink: 0;
   background: var(--bg-sidebar);
-  backdrop-filter: blur(var(--blur-lg)) saturate(150%);
-  -webkit-backdrop-filter: blur(var(--blur-lg)) saturate(150%);
   border-right: 1px solid var(--bd-100);
   height: 100%;
   display: flex; flex-direction: column;
@@ -207,7 +89,7 @@
   flex-shrink: 0;
   box-shadow: 0 6px 16px -6px hsl(246 80% 50% / .7), inset 0 1px 0 hsl(0 0% 100% / .25);
 }
-.zf-logo svg { color: white; }
+.zf-logo svg { color: hsl(var(--primary-foreground)); }
 .zf-brand-text { overflow: hidden; white-space: nowrap; }
 .zf-brand-name { font-size: 15px; font-weight: 700; color: var(--tx-900); letter-spacing: -.02em; line-height: 1.2; }
 .zf-brand-sub  { font-size: 10px; font-weight: 600; color: var(--tx-400); letter-spacing: .12em; text-transform: uppercase; margin-top: 2px; }
@@ -248,12 +130,12 @@
   color: var(--tx-900); font-weight: 600;
   background: var(--accent-dim); border-color: var(--accent-bd);
 }
-.zf-nav-item.active svg { color: var(--accent); }
+.zf-nav-item.active svg { color: var(--action-ink); }
 .zf-nav-item.active::before {
   content: ''; position: absolute; left: -12px; top: 9px; bottom: 9px; width: 3px;
   border-radius: 0 3px 3px 0; background: var(--grad-accent);
 }
-.zf-nav-item:focus-visible { outline: none; box-shadow: var(--ring); }
+.zf-nav-item:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 .zf-sidebar.collapsed .zf-nav-item { justify-content: center; padding: 9px; gap: 0; }
 .zf-sidebar.collapsed .zf-nav-label { display: none; }
 .zf-nav-label { overflow: hidden; text-overflow: ellipsis; }
@@ -269,7 +151,7 @@
   width: 30px; height: 30px; border-radius: 50%;
   background: var(--grad-accent);
   display: flex; align-items: center; justify-content: center;
-  font-size: 11px; font-weight: 700; color: white; flex-shrink: 0;
+  font-size: 11px; font-weight: 700; color: hsl(var(--primary-foreground)); flex-shrink: 0;
 }
 .zf-user-info { overflow: hidden; flex: 1; }
 .zf-user-name { font-size: 12.5px; font-weight: 600; color: var(--tx-900); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -281,7 +163,6 @@
 .zf-scrim {
   position: fixed; inset: 0; z-index: 55;
   background: hsl(230 40% 4% / .55);
-  backdrop-filter: blur(var(--blur-sm)); -webkit-backdrop-filter: blur(var(--blur-sm));
   opacity: 0; pointer-events: none;
   transition: opacity var(--dur) var(--ease-std);
 }
@@ -293,8 +174,6 @@
 .zf-header {
   position: relative; z-index: 20;
   background: var(--bg-glass);
-  backdrop-filter: blur(var(--blur-lg)) saturate(150%);
-  -webkit-backdrop-filter: blur(var(--blur-lg)) saturate(150%);
   border-bottom: 1px solid var(--bd-100);
   height: 60px; min-height: 60px;
   display: flex; align-items: center; padding: 0 24px; gap: 10px; flex-shrink: 0;
@@ -314,7 +193,6 @@
 }
 .zf-live.cached { background: var(--amber-bg); border-color: var(--amber-bd); color: var(--amber); }
 .zf-ldot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
-.zf-live:not(.cached) .zf-ldot { animation: zf-pulse 2s ease-in-out infinite; }
 
 .zf-hbtn {
   width: 36px; height: 36px; border-radius: 10px;
@@ -326,17 +204,16 @@
 }
 .zf-hbtn:hover { background: var(--bg-hover); border-color: var(--accent-bd); color: var(--tx-900); }
 .zf-hbtn:active { transform: scale(.96); }
-.zf-hbtn:focus-visible { outline: none; box-shadow: var(--ring); }
+.zf-hbtn:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 .zf-menu-btn { display: none; }
 
 .zf-umenu {
   position: absolute; right: 0; top: calc(100% + 8px);
   background: var(--bg-overlay);
-  backdrop-filter: blur(var(--blur-lg)); -webkit-backdrop-filter: blur(var(--blur-lg));
   border: 1px solid var(--bd-100);
   border-radius: var(--r-md); box-shadow: var(--sh-3); min-width: 220px; z-index: 100;
   overflow: hidden; transform-origin: top right;
-  animation: zf-scalein var(--dur) var(--ease-out) both;
+  animation: zf-scalein var(--motion-pop-in) var(--ease-out) both;
 }
 .zf-umenu-head { padding: 12px 14px; border-bottom: 1px solid var(--bd-50); }
 .zf-umenu-lbl { font-size: 10px; color: var(--tx-400); font-weight: 600; text-transform: uppercase; letter-spacing: .1em; margin-bottom: 3px; }
@@ -349,7 +226,7 @@
 }
 .zf-umenu-btn:hover, .zf-umenu-btn:focus-visible { background: var(--bg-hover); outline: none; }
 .zf-umenu-btn.danger { color: var(--red); }
-.zf-umenu-btn.primary { color: var(--accent); }
+.zf-umenu-btn.primary { color: var(--action-ink); }
 
 /* ════════ CONTENT ════════ */
 .zf-content {
@@ -360,7 +237,7 @@
 .zf-content > * { width: 100%; max-width: 1480px; margin-inline: auto; flex-shrink: 0; }
 
 /* Greeting */
-.zf-greet-wrap { padding: 20px 24px 0; animation: zf-fade var(--dur-slow) var(--ease-out) both; }
+.zf-greet-wrap { padding: 20px 24px 0;  }
 .zf-greeting {
   max-width: 1480px; margin-inline: auto;
   display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap;
@@ -377,7 +254,7 @@
 }
 button.zf-greeting-pill { cursor: pointer; transition: background var(--dur-fast) ease, color var(--dur-fast) ease, border-color var(--dur-fast) ease; }
 button.zf-greeting-pill:hover { background: var(--bg-hover); border-color: var(--accent-bd); color: var(--tx-900); }
-button.zf-greeting-pill:focus-visible { outline: none; box-shadow: var(--ring); }
+button.zf-greeting-pill:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 
 /* ════════ KPI ROW (hero + metrics) ════════ */
 .zf-kpi-row { display: grid; grid-template-columns: minmax(0,1.55fr) repeat(3, minmax(0,1fr)); gap: 14px; }
@@ -389,7 +266,6 @@ button.zf-greeting-pill:focus-visible { outline: none; box-shadow: var(--ring); 
   box-shadow: var(--sh-1), var(--hl-top);
   transition: border-color var(--dur) ease, box-shadow var(--dur) ease, transform var(--dur) var(--ease-out);
 }
-.zf-kpi:hover { border-color: var(--bd-200); box-shadow: var(--sh-2), var(--hl-top); transform: translateY(-1px); }
 
 .zf-kpi-lbl {
   display: flex; align-items: center; gap: 7px;
@@ -412,24 +288,19 @@ button.zf-greeting-pill:focus-visible { outline: none; box-shadow: var(--ring); 
 }
 .zf-chip-green { background: var(--green-bg); color: var(--green); border: 1px solid var(--green-bd); }
 .zf-chip-red   { background: var(--red-bg);   color: var(--red);   border: 1px solid var(--red-bd); }
-.zf-chip-blue  { background: var(--accent-dim); color: var(--accent); border: 1px solid var(--accent-bd); }
+.zf-chip-blue  { background: var(--accent-dim); color: var(--action-ink); border: 1px solid var(--accent-bd); }
 
-/* Hero: the only gradient surface on the screen */
+/* Preserve financial text contrast against the fixed indigo surface. */
 .zf-hero {
-  background: var(--grad-hero); border-color: hsl(0 0% 100% / .12);
+  --amber: hsl(var(--hero-secondary));
+  border-radius: var(--radius-hero);
+  background: var(--grad-hero); border: 1px solid hsl(var(--hero-contour));
   color: #fff; padding: 20px 22px; box-shadow: var(--sh-hero), inset 0 1px 0 hsl(0 0% 100% / .18);
   isolation: isolate;
 }
-.zf-hero::after {
-  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  background:
-    radial-gradient(24rem 12rem at 100% 0%, hsl(190 100% 70% / .28), transparent 60%),
-    radial-gradient(18rem 10rem at 0% 100%, hsl(270 100% 75% / .22), transparent 60%);
-}
-.zf-hero:hover { border-color: hsl(0 0% 100% / .2); box-shadow: var(--sh-hero), inset 0 1px 0 hsl(0 0% 100% / .22); }
 .zf-hero .zf-kpi-lbl { color: var(--hero-tx-2); }
 .zf-hero .zf-kpi-lbl svg { color: var(--hero-tx-2); }
-.zf-hero .zf-kpi-val { color: #fff; font-size: 34px; }
+.zf-hero .zf-kpi-val { color: hsl(var(--hero-foreground)); font-size: 34px; }
 .zf-hero .zf-kpi-sub { color: var(--hero-tx-2); }
 .zf-hero-chip {
   display: inline-flex; align-items: center; gap: 4px;
@@ -442,7 +313,7 @@ button.zf-greeting-pill:focus-visible { outline: none; box-shadow: var(--ring); 
   display: flex; height: 6px; border-radius: 99px; overflow: hidden;
   background: hsl(0 0% 100% / .18);
 }
-.zf-hero-split-bar > span { display: block; height: 100%; transform-origin: left; animation: zf-grow 700ms 120ms var(--ease-out) both; }
+.zf-hero-split-bar > span { display: block; height: 100%; transform-origin: left; }
 .zf-hero-split-legend { display: flex; gap: 14px; margin-top: 8px; font-size: 11px; color: var(--hero-tx-2); font-variant-numeric: tabular-nums; }
 .zf-hero-split-legend i { display: inline-block; width: 7px; height: 7px; border-radius: 2px; margin-right: 6px; vertical-align: 1px; }
 
@@ -457,7 +328,6 @@ button.zf-greeting-pill:focus-visible { outline: none; box-shadow: var(--ring); 
   box-shadow: var(--sh-1), var(--hl-top);
   transition: border-color var(--dur) ease, box-shadow var(--dur) ease;
 }
-.zf-card:hover { border-color: var(--bd-200); }
 .zf-card-head {
   display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
   padding: 14px 18px; border-bottom: 1px solid var(--bd-50);
@@ -466,34 +336,34 @@ button.zf-greeting-pill:focus-visible { outline: none; box-shadow: var(--ring); 
 .zf-card-title { font-size: 13.5px; font-weight: 650; color: var(--tx-900); letter-spacing: -.01em; margin: 0; }
 .zf-card-meta { display: flex; align-items: center; gap: 8px; }
 .zf-card-badge {
-  font: 600 10.5px var(--ff-mono); color: var(--accent);
+  font: 600 10.5px var(--ff-mono); color: var(--action-ink);
   background: var(--accent-dim); border: 1px solid var(--accent-bd);
   border-radius: 99px; padding: 2px 9px; font-variant-numeric: tabular-nums;
 }
 .zf-card-link {
-  font: 600 11.5px var(--ff-body); color: var(--accent);
+  font: 600 11.5px var(--ff-body); color: var(--action-ink);
   cursor: pointer; padding: 6px 12px; min-height: 30px; border-radius: 9px;
   background: transparent; border: 1px solid var(--accent-bd);
   transition: background var(--dur-fast) ease, color var(--dur-fast) ease, border-color var(--dur-fast) ease;
   white-space: nowrap;
 }
-.zf-card-link:hover { background: var(--accent-dim); border-color: var(--accent); }
-.zf-card-link:focus-visible { outline: none; box-shadow: var(--ring); }
+.zf-card-link:hover { background: var(--accent-dim); border-color: var(--action-ink); }
+.zf-card-link:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 .zf-card-body { padding: 0; overflow-y: auto; flex: 1; }
 
 .zf-btn-primary {
   display: inline-flex; align-items: center; gap: 6px;
-  background: var(--grad-accent); color: #fff; border: 1px solid transparent;
+  background: var(--grad-accent); color: hsl(var(--primary-foreground)); border: 1px solid transparent;
   padding: 8px 16px; min-height: 36px; border-radius: 10px;
   font: 600 12.5px var(--ff-body); cursor: pointer; flex-shrink: 0;
   box-shadow: 0 8px 18px -10px hsl(246 80% 50% / .8), inset 0 1px 0 hsl(0 0% 100% / .2);
   transition: filter var(--dur-fast) ease, transform var(--dur-fast) ease;
 }
-.zf-btn-primary:hover { filter: brightness(1.08); }
+.zf-btn-primary:hover { filter: brightness(.95); }
 .zf-btn-primary:active { transform: scale(.98); }
-.zf-btn-primary:focus-visible { outline: none; box-shadow: var(--ring); }
+.zf-btn-primary:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 
-.zf-link-btn { background: none; border: none; padding: 0; color: var(--accent); font: inherit; font-weight: 650; cursor: pointer; border-radius: 4px; }
+.zf-link-btn { background: none; border: none; padding: 0; color: var(--action-ink); font: inherit; font-weight: 650; cursor: pointer; border-radius: 4px; }
 .zf-link-btn:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 /* Segmented control (charts) */
@@ -501,12 +371,12 @@ button.zf-greeting-pill:focus-visible { outline: none; box-shadow: var(--ring); 
 .zf-seg button {
   font: 600 11px var(--ff-body); color: var(--tx-500);
   padding: 5px 10px; min-height: 26px; border-radius: 7px; border: none; background: transparent; cursor: pointer;
-  transition: background var(--dur-fast) ease, color var(--dur-fast) ease, box-shadow var(--dur-fast) ease;
+  transition: background-color var(--motion-segment), color var(--motion-segment);
 }
 .zf-seg button:hover { color: var(--tx-900); }
-.zf-seg button[aria-pressed="true"] { background: var(--bg-solid); color: var(--tx-900); box-shadow: var(--sh-1); }
+.zf-seg button[aria-pressed="true"] { background: var(--accent-dim); color: var(--action-ink); box-shadow: inset 0 0 0 1px var(--action-ink); }
 .zf-seg.mono button { font-family: var(--ff-mono); }
-.zf-seg button:focus-visible { outline: none; box-shadow: var(--ring); }
+.zf-seg button:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 
 .zf-chip-btn {
   font: 600 11px var(--ff-mono); color: var(--tx-500);
@@ -515,8 +385,8 @@ button.zf-greeting-pill:focus-visible { outline: none; box-shadow: var(--ring); 
   transition: background var(--dur-fast) ease, color var(--dur-fast) ease, border-color var(--dur-fast) ease;
 }
 .zf-chip-btn:hover { color: var(--tx-900); border-color: var(--bd-200); }
-.zf-chip-btn[aria-pressed="true"] { color: var(--accent); background: var(--accent-dim); border-color: var(--accent-bd); }
-.zf-chip-btn:focus-visible { outline: none; box-shadow: var(--ring); }
+.zf-chip-btn[aria-pressed="true"] { color: var(--action-ink); background: var(--accent-dim); border-color: var(--accent-bd); }
+.zf-chip-btn:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 
 /* Holdings breakdown bars */
 .zf-hbar-list { display: flex; flex-direction: column; gap: 12px; padding: 16px 18px 18px; }
@@ -525,7 +395,7 @@ button.zf-greeting-pill:focus-visible { outline: none; box-shadow: var(--ring); 
 .zf-hbar-track { position: relative; height: 10px; border-radius: 99px; background: var(--bd-50); overflow: hidden; }
 .zf-hbar-fill {
   position: absolute; inset: 0 auto 0 0; border-radius: 99px;
-  transform-origin: left; animation: zf-grow 600ms var(--ease-out) both;
+  transform-origin: left;
   transition: width var(--dur-slow) var(--ease-out);
 }
 .zf-hbar-val { font: 600 12px var(--ff-mono); color: var(--tx-900); text-align: right; font-variant-numeric: tabular-nums; }
@@ -538,7 +408,7 @@ button.zf-greeting-pill:focus-visible { outline: none; box-shadow: var(--ring); 
 .zf-sector-name { font-size: 12px; font-weight: 600; color: var(--tx-700); }
 .zf-sector-pct  { font: 600 11.5px var(--ff-mono); color: var(--tx-900); font-variant-numeric: tabular-nums; }
 .zf-sector-bar  { height: 4px; border-radius: 4px; background: var(--bd-50); overflow: hidden; }
-.zf-sector-fill { height: 100%; border-radius: 4px; transform-origin: left; animation: zf-grow 600ms var(--ease-out) both; }
+.zf-sector-fill { height: 100%; border-radius: 4px; transform-origin: left; }
 
 /* Compact holdings table (solid surface for density) */
 .zf-tbl-head {
@@ -555,15 +425,15 @@ button.zf-greeting-pill:focus-visible { outline: none; box-shadow: var(--ring); 
   transition: background var(--dur-fast) ease;
 }
 .zf-trow:hover, .zf-trow.selected { background: var(--bg-hover); }
-.zf-trow.selected { box-shadow: inset 2px 0 0 var(--accent); }
-.zf-trow:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--accent); }
+.zf-trow.selected { box-shadow: inset 2px 0 0 var(--action-ink); }
+.zf-trow:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--action-ink); }
 .zf-trow:last-child { border-bottom: none; }
 .zf-stock-cell { display: flex; align-items: center; gap: 10px; min-width: 0; }
 .zf-logo-wrap {
   width: 32px; height: 32px; border-radius: 9px;
   background: var(--accent-dim); border: 1px solid var(--accent-bd);
   display: flex; align-items: center; justify-content: center;
-  font: 700 9.5px var(--ff-mono); color: var(--accent);
+  font: 700 9.5px var(--ff-mono); color: var(--action-ink);
   overflow: hidden; flex-shrink: 0;
 }
 .zf-logo-wrap img { width: 100%; height: 100%; object-fit: cover; }
@@ -582,7 +452,7 @@ button.zf-greeting-pill:focus-visible { outline: none; box-shadow: var(--ring); 
   gap: 10px; cursor: pointer; transition: background var(--dur-fast) ease;
 }
 .zf-wl-row:hover { background: var(--bg-hover); }
-.zf-wl-row:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--accent); }
+.zf-wl-row:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--action-ink); }
 .zf-wl-name  { font-size: 12.5px; font-weight: 600; color: var(--tx-900); }
 .zf-wl-sub   { font-size: 11px; color: var(--tx-400); margin-top: 1px; font-weight: 500; }
 .zf-wl-zone  { font: 500 11px var(--ff-mono); color: var(--tx-500); text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
@@ -593,13 +463,13 @@ button.zf-greeting-pill:focus-visible { outline: none; box-shadow: var(--ring); 
 .zf-ai-teaser {
   display: block; width: calc(100% - 28px); text-align: left; font: inherit; color: inherit;
   margin: 14px; padding: 14px 16px;
-  background: linear-gradient(135deg, var(--accent-dim) 0%, transparent 100%);
+  background: var(--bg-card);
   border: 1px solid var(--accent-bd);
   border-radius: var(--r-md); cursor: pointer;
   transition: border-color var(--dur) ease, background var(--dur) ease;
 }
-.zf-ai-teaser:hover { border-color: var(--accent); }
-.zf-ai-teaser:focus-visible { outline: none; box-shadow: var(--ring); }
+.zf-ai-teaser:hover { border-color: var(--action-ink); }
+.zf-ai-teaser:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 
 /* Empty states keep their frame */
 .zf-empty { padding: 32px 20px; text-align: center; color: var(--tx-400); font-size: 12.5px; line-height: 1.6; }
@@ -616,7 +486,7 @@ button.zf-greeting-pill:focus-visible { outline: none; box-shadow: var(--ring); 
 .zf-fno-tbl td { padding: 11px 13px; border-bottom: 1px solid var(--bd-50); }
 .zf-fno-tbl tbody tr { cursor: pointer; transition: background var(--dur-fast) ease; }
 .zf-fno-tbl tbody tr:hover { background: var(--bg-hover); }
-.zf-fno-tbl tbody tr:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--accent); }
+.zf-fno-tbl tbody tr:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--action-ink); }
 .zf-fno-tbl tbody tr:last-child td { border-bottom: none; }
 
 /* ════════ TAB PANEL (secondary screens) ════════
@@ -644,29 +514,22 @@ button.zf-greeting-pill:focus-visible { outline: none; box-shadow: var(--ring); 
 }
 .zf-tab-panel tr:hover td { background: var(--bg-hover) !important; }
 .zf-tab-panel tbody tr:last-child td { border-bottom: none !important; }
-.zf-tab-panel .font-semibold, .zf-tab-panel .font-bold { color: var(--tx-900); }
+.zf-tab-panel :is(.font-semibold, .font-bold):not(:where(.text-primary-foreground)) { color: var(--tx-900); }
 .zf-tab-panel .text-profit { color: var(--green) !important; }
 .zf-tab-panel .text-loss   { color: var(--red) !important; }
 .zf-tab-panel .text-warning { color: var(--amber) !important; }
 .zf-tab-panel h2, .zf-tab-panel h3 { color: var(--tx-900) !important; letter-spacing: -.01em; }
 .zf-tab-panel p.text-muted-foreground, .zf-tab-panel [class*="text-muted"] { color: var(--tx-400) !important; }
-.zf-tab-panel button.bg-primary:not([role="checkbox"]),
-.zf-tab-panel [class*="bg-primary"]:not([class*="bg-primary/"]):not([role="checkbox"]):not([data-state="unchecked"]) {
-  background: var(--grad-accent) !important; color: #fff !important; border-color: transparent !important;
-}
 /* Checkboxes keep their own checked/unchecked states */
 .zf-tab-panel [role="checkbox"] { border-color: var(--bd-input) !important; border-radius: 5px; background: transparent !important; }
-.zf-tab-panel [role="checkbox"][data-state="checked"] { background: var(--accent-fill) !important; border-color: var(--accent-fill) !important; color: #fff !important; }
-.zf-tab-panel button[class*="outline"] { background: var(--bg-solid) !important; border-color: var(--bd-100) !important; color: var(--tx-700) !important; }
-.zf-tab-panel button[class*="outline"]:hover { border-color: var(--accent-bd) !important; color: var(--accent) !important; }
-.zf-tab-panel button[class*="ghost"]:hover { background: var(--bg-hover) !important; color: var(--tx-900) !important; }
+.zf-tab-panel [role="checkbox"][data-state="checked"] { background: var(--accent-fill) !important; border-color: var(--accent-fill) !important; color: hsl(var(--primary-foreground)) !important; }
 .zf-tab-panel input:not([type="checkbox"]):not([type="radio"]), .zf-tab-panel select, .zf-tab-panel textarea {
   background: var(--bg-input) !important; border-color: var(--bd-input) !important;
   color: var(--tx-900) !important; font-size: 13px !important; border-radius: 10px;
 }
 .zf-tab-panel input::placeholder, .zf-tab-panel textarea::placeholder { color: var(--tx-300) !important; }
 .zf-tab-panel input:focus-visible, .zf-tab-panel select:focus-visible, .zf-tab-panel textarea:focus-visible {
-  border-color: var(--accent) !important; box-shadow: 0 0 0 3px var(--accent-dim) !important; outline: none !important;
+  border-color: var(--action-ink) !important; box-shadow: var(--focus-ring) !important;
 }
 .zf-tab-panel input[aria-invalid="true"], .zf-tab-panel textarea[aria-invalid="true"] { border-color: var(--red) !important; }
 .zf-tab-panel label { color: var(--tx-500) !important; font-size: 12px !important; font-weight: 600 !important; }
@@ -689,9 +552,9 @@ button.zf-greeting-pill:focus-visible { outline: none; box-shadow: var(--ring); 
 }
 .zf-subtab:hover { color: var(--tx-900); background: var(--bg-hover); }
 .zf-subtab[aria-selected="true"] { color: var(--tx-900); font-weight: 650; background: var(--accent-dim); border-color: var(--accent-bd); }
-.zf-subtab:focus-visible { outline: none; box-shadow: var(--ring); }
+.zf-subtab:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 .zf-subtab-count { display: inline-flex; align-items: center; justify-content: center; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 99px; font: 600 10px var(--ff-mono); background: var(--bd-50); color: var(--tx-500); }
-.zf-subtab[aria-selected="true"] .zf-subtab-count { background: var(--accent-dim); color: var(--accent); }
+.zf-subtab[aria-selected="true"] .zf-subtab-count { background: var(--accent-dim); color: var(--action-ink); }
 
 /* ── Tab panel surfaces ──
    The tab panel is the single glass frame; a component's own root card
@@ -707,14 +570,6 @@ button.zf-greeting-pill:focus-visible { outline: none; box-shadow: var(--ring); 
 .zf-tab-panel .overflow-x-auto:has(table) { background: var(--bg-solid); }
 /* Several root cards inside one framed panel stack at the dashboard gap. */
 .zf-tab-stack { display: flex; flex-direction: column; gap: 14px; }
-
-/* Tab-change reveal: each tab mounts a fresh component inside the panel, so its
-   top-level blocks fade up in reading order (≤120ms stagger). The global
-   reduced-motion block at the end of this file collapses it to an instant swap. */
-.zf-tab-panel > * > :nth-child(-n+4) { animation: zf-fade var(--dur-slow) var(--ease-out) backwards; }
-.zf-tab-panel > * > :nth-child(2) { animation-delay: 40ms; }
-.zf-tab-panel > * > :nth-child(3) { animation-delay: 80ms; }
-.zf-tab-panel > * > :nth-child(4) { animation-delay: 120ms; }
 
 /* Wide tables: identity column stays pinned while the row scrolls (≤768px). */
 @media (max-width: 768px) {
@@ -745,7 +600,7 @@ button.zf-greeting-pill:focus-visible { outline: none; box-shadow: var(--ring); 
 .zf-empty-icon {
   width: 44px; height: 44px; border-radius: var(--r-md); margin-bottom: 6px;
   display: flex; align-items: center; justify-content: center;
-  background: var(--accent-dim); border: 1px solid var(--accent-bd); color: var(--accent);
+  background: var(--accent-dim); border: 1px solid var(--accent-bd); color: var(--action-ink);
 }
 .zf-empty-icon svg { width: 20px; height: 20px; }
 .zf-empty-title { font-size: 14px; font-weight: 650; color: var(--tx-900); letter-spacing: -.01em; margin: 0; }
@@ -789,7 +644,6 @@ button.zf-greeting-pill:focus-visible { outline: none; box-shadow: var(--ring); 
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
   padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
   background: var(--bg-glass);
-  backdrop-filter: blur(var(--blur-lg)) saturate(150%); -webkit-backdrop-filter: blur(var(--blur-lg)) saturate(150%);
   border-top: 1px solid var(--bd-100);
 }
 .zf-bnav ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px; }
@@ -803,12 +657,12 @@ button.zf-greeting-pill:focus-visible { outline: none; box-shadow: var(--ring); 
   transition: background var(--dur-fast) ease, color var(--dur-fast) ease;
 }
 .zf-bnav button:hover { color: var(--tx-900); background: var(--bg-hover); }
-.zf-bnav button[aria-current="page"] { color: var(--accent); background: var(--accent-dim); }
+.zf-bnav button[aria-current="page"] { color: var(--action-ink); background: var(--accent-dim); }
 .zf-bnav button[aria-current="page"]::before {
   content: ''; position: absolute; top: -6px; left: 30%; right: 30%; height: 2px;
   border-radius: 0 0 2px 2px; background: var(--grad-accent);
 }
-.zf-bnav button:focus-visible { outline: none; box-shadow: var(--ring); }
+.zf-bnav button:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 
 /* ════════ RESPONSIVE ════════ */
 @media (max-width: 1280px) {
@@ -877,7 +731,7 @@ button.zf-greeting-pill:focus-visible { outline: none; box-shadow: var(--ring); 
 .zf-tab-panel > *::-webkit-scrollbar-thumb { background: var(--bd-200); border-radius: 8px; border: 2px solid transparent; background-clip: padding-box; }
 
 .zf ::selection { background: hsl(246 80% 60% / .28); color: var(--tx-900); }
-.zf :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.zf :where(:focus-visible) { outline: var(--focus-width) solid var(--action-ink); outline-offset: var(--focus-offset); }
 
 .zf-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
 
@@ -889,9 +743,5 @@ button.zf-greeting-pill:focus-visible { outline: none; box-shadow: var(--ring); 
     animation-iteration-count: 1 !important;
     transition-duration: 1ms !important;
   }
-  .zf-kpi:hover { transform: none; }
   .zf-skeleton { animation: none; }
-  /* Entrance/tab reveals: no first frame at opacity 0, content is simply there. */
-  .zf-a1, .zf-a2, .zf-a3, .zf-a4, .zf-a5, .zf-a6, .zf-greet-wrap,
-  .zf-tab-panel, .zf-tab-panel > * > * { animation: none !important; }
 }

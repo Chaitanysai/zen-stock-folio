@@ -107,12 +107,8 @@ function getGreeting(): string {
 
 // Styles live in src/styles/dashboard.css (imported above).
 
-// Categorical palette for sector slices: indigo-led, distinct from the
-// green/red reserved for gains and losses.
-const SECTOR_PALETTE = [
-  "hsl(246 72% 62%)", "hsl(206 84% 54%)", "hsl(186 70% 42%)",
-  "hsl(276 56% 60%)", "hsl(36 86% 54%)", "hsl(226 16% 56%)",
-];
+// Match the chart tokens without changing slice order or weights.
+const SECTOR_PALETTE = [1, 2, 3, 4, 5, 6].map(i => "hsl(var(--chart-" + i + "))");
 
 // ─── Donut Chart Widget ───────────────────────────────────────────────────────
 function DonutWidget({ stocks }: { stocks: PortfolioStock[] }) {
@@ -687,7 +683,7 @@ export default function Index() {
   if (authLoading) return (
     <div className="zf" style={{ alignItems:"center", justifyContent:"center" }} role="status" aria-live="polite">
       <div style={{ textAlign:"center" }}>
-        <div className="zf-spin" style={{ width:32, height:32, border:"2.5px solid var(--bd-100)", borderTopColor:"var(--accent)", borderRadius:"50%", margin:"0 auto 12px" }} />
+        <div className="zf-spin" style={{ width:32, height:32, border:"2.5px solid var(--bd-100)", borderTopColor:"var(--action-ink)", borderRadius:"50%", margin:"0 auto 12px" }} />
         <div style={{ fontSize:12, color:"var(--tx-400)", fontFamily:"var(--ff-mono)" }}>Loading your portfolio…</div>
       </div>
     </div>
@@ -696,7 +692,7 @@ export default function Index() {
   if (!user) return (
     <>
       <style>{`
-        .lp { min-height:100vh; background:hsl(220 16% 97%); font-family:'Geist',-apple-system,sans-serif; display:flex; flex-direction:column; }
+        .lp { min-height:100vh; background:hsl(220 16% 97%); font-family:var(--font-ui); display:flex; flex-direction:column; }
         .lp-nav { background:#fff; border-bottom:1px solid hsl(220 14% 89%); padding:0 40px; height:60px; display:flex; align-items:center; justify-content:space-between; }
         .lp-brand { display:flex; align-items:center; gap:10px; }
         .lp-logo { width:30px; height:30px; background:hsl(220 85% 48%); border-radius:8px; display:flex; align-items:center; justify-content:center; }
@@ -1201,7 +1197,7 @@ export default function Index() {
 
                     <button type="button" className="zf-ai-teaser" onClick={() => goTo("ai")}>
                       <span style={{ display:"flex", alignItems:"center", gap:6, marginBottom:6 }}>
-                        <Sparkles size={13} color="var(--accent)" aria-hidden="true" />
+                        <Sparkles size={13} color="var(--action-ink)" aria-hidden="true" />
                         <span style={{ fontSize:11.5, fontWeight:650, color:"var(--tx-900)" }}>AI insights</span>
                       </span>
                       <span style={{ display:"block", fontSize:12, lineHeight:1.55, color:"var(--tx-500)" }}>
@@ -1210,7 +1206,7 @@ export default function Index() {
                           : <>Add holdings to get an AI review of risk and allocation.</>
                         }
                       </span>
-                      <span style={{ display:"inline-block", marginTop:8, fontSize:11.5, fontWeight:650, color:"var(--accent)" }}>Open AI insights →</span>
+                      <span style={{ display:"inline-block", marginTop:8, fontSize:11.5, fontWeight:650, color:"var(--action-ink)" }}>Open AI insights →</span>
                     </button>
                   </div>
                 </section>
@@ -1531,7 +1527,7 @@ function DashboardCandlestick({ ticker, market = "NSE", range }: { ticker: strin
           layout: {
             background: { type: ColorType.Solid, color: "transparent" },
             textColor: c.text,
-            fontFamily: "'Geist Mono', ui-monospace, monospace",
+            fontFamily: '"Segoe UI", system-ui, sans-serif',
           },
           grid: {
             vertLines: { visible: false },

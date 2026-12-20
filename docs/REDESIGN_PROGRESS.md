@@ -1,3 +1,11 @@
+# Current status | 20 Dec 2026
+
+Phase A accepted with documented temporary exceptions. ZF-007A.5P inventory complete. ZF-007A.5C.1 authorizes governance amendments, portable metadata, staging and verification of exactly 115 paths. Verification pending at amendment time. Local commit requires separate ZF-007A.5C.2 authorization. Phase B and later implementation, push, deployment and release remain unauthorized. ZF-UX-020 and ZF-UX-031 remain open release blockers.
+
+ZF-007A.5P follows A4C. No further Hydrogen audit is required for Phase A. Every visual implementation report must include an Anti-AI-Slop Quality Assessment. The final dashboard requires an independent 90+ assessment and a separate Anti-AI-Slop pass.
+
+## Historical record (superseded where inconsistent with DECISIONS.md)
+
 # ZF-002 update
 
 ZF-002 local functional baseline captured. All 219 baseline tests passed, 39 section visits succeeded and 49 screenshots were checked. Production build is intentionally blocked. Read BASELINE_TEST_REPORT.md for test scope. Next decision is whether to authorize independent visual review.

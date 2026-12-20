@@ -113,3 +113,7 @@ ZF-UX-031|C STOP|Separate native groups until verified FX. Test missing and stal
 5. **Functional parity.** Navigate every existing section, toggle and reload theme, open and dismiss account, drawer, chart table and dialogs by keyboard. Verify draft retention, supported trade add/edit, selected instrument, holding actions, watchlist, error recovery and exposure of existing imports/exports. Do not exercise external services in V2.
 6. **Accessibility and performance.** Inspect focus order, return and contrast, 44px target boundaries, no color-only meaning, text alternatives, semantic status, screen reader flow and reduced motion. Check repeated opening, cancellation, resizing and refresh without shifting amounts. Record failures and actual measurements. No speculative performance or compliance claims.
 7. **Release control.** Require functional parity, financial reconciliation and accessible review independently of visual score. Attach before/after evidence by issue and obtain owner sign-off. Report inherited failures separately. No release authority is conveyed by a design review.
+
+## ZF-007A.3R | PARTIAL
+
+See ZF007A3R_CORRECTION_REPORT.md, ZF007A3R_VERIFICATION_REPORT.md, ZF007A3R_SCREENSHOT_MANIFEST.md and ZF007A3R_HYDROGEN_HANDOFF.md. Local validation and selection fixes passed. Actual zoom and clipping provenance remain open. ZF-UX-017 stays B, 020 and 031 remain C release blockers. No owner acceptance.

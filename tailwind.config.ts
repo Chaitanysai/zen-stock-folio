@@ -17,9 +17,9 @@ export default {
     },
     extend: {
       fontFamily: {
-        sans: ["Geist", "system-ui", "sans-serif"],
-        mono: ["Geist Mono", "monospace"],
-        serif: ["Instrument Serif", "Georgia", "serif"],
+        sans: ["var(--font-ui)"],
+        mono: ["var(--font-ui)"],
+        serif: ["var(--font-ui)"],
       },
       colors: {
         border: "hsl(var(--border))",
@@ -71,8 +71,8 @@ export default {
       },
       borderRadius: {
         lg: "var(--radius)",
-        md: "calc(var(--radius) - 2px)",
-        sm: "calc(var(--radius) - 4px)",
+        md: "var(--radius-control)",
+        sm: "var(--radius-small)",
       },
       keyframes: {
         "accordion-down": {

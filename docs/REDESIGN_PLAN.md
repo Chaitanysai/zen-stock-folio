@@ -1,6 +1,8 @@
-# Proposed roadmap | no implementation authorized
+# Approved roadmap | Phase A only
 
-ZF-006 is a blueprint. Before implementation require owner direction, an approved OpenSpec proposal and explicit scope. Roll back by reverting the affected phase in V2. Keep snapshots, selectors and backend contracts stable.
+Phase A accepted with documented temporary exceptions. ZF-007A.5P inventory complete. ZF-007A.5C.1 authorizes governance amendments, portable metadata, staging and verification of exactly 115 paths. Verification pending at amendment time. Local commit requires separate ZF-007A.5C.2 authorization. Phase B and later implementation, push, deployment and release remain unauthorized. ZF-UX-020 and ZF-UX-031 remain open release blockers.
+
+No further Hydrogen audit is required for Phase A. Every visual implementation report must include an Anti-AI-Slop Quality Assessment. The final dashboard requires an independent 90+ assessment and a separate Anti-AI-Slop pass.
 
 Phase | Dependency | Work | Exit evidence
 ---|---|---|---
@@ -16,8 +18,9 @@ I | H and release review authorization | Visual, functional, accessibility and s
 
 ## OpenSpec readiness | 19 Dec 2026
 
-Root AGENTS.md section 6 requires a proposal for design decisions, new features, dependencies, schema changes or roughly three or more files. The overlapping openspec/changes/zf005-design-governance/ already contains proposal.md and tasks.md. Both remain pending. No nested instructions, spec tree, delta template, local validation script or naming rule beyond changes/<name>/ found. Lowercase hyphenated name and proposal.md follow the existing example. tasks.md is explicitly referenced by the root rules. No repository-mandated CLI command or delta format established.
+Root AGENTS.md section 6 requires a proposal for design decisions, new features, dependencies, schema changes or roughly three or more files. The overlapping openspec/changes/zf005-design-governance/ already contains proposal.md and tasks.md. Active and approved for A only. No nested instructions, spec tree, delta template, local validation script or naming rule beyond changes/<name>/ found. Lowercase hyphenated name and proposal.md follow the existing example. tasks.md is explicitly referenced by the root rules. No repository-mandated CLI command or delta format established.
 
-- [ ] ZF-006: reference the existing proposal, preserve features, flag uncertain contracts and document blueprint variants. No implementation.
-- [ ] Before ZF-007 implementation: reconcile overlap, update proposal scope and tasks, document affected behavior, acceptance tests and rollback. Confirm any additional delta or validation requirements with the maintainer. Record explicit owner approval.
-- [ ] Implement only from approved tasks, verify tests and diffs, obtain review and archive only after completion. No permission to deploy.
+- [x] ZF-006 blueprint and variants recorded.
+- [x] Active OpenSpec and owner scope reconciled for A only.
+- [x] Phase A engineering checks recorded in ZF007A4C_VERIFICATION_REPORT.md.
+- [ ] Archive only after all approved work and review. No permission to deploy.

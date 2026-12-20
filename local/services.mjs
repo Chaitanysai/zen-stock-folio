@@ -62,11 +62,11 @@ for (const path of ['9099/emulator/v1/projects/demo-zenfolio-v2/oobCodes','8188/
     } catch(e){if(i===39)throw e;await new Promise(r=>setTimeout(r,500))}
   }
 }
-console.log('Local V2 on http://127.0.0.1:5197. Commands: seed, browser, trade, stop')
+console.log('Local V2 on http://127.0.0.1:5197. Commands: seed, browser, trade, theme-check, stop')
 for await(const line of createInterface({input:process.stdin})){
  const cmd=line.trim()
  if(cmd==='stop'){await vite.close();await stop()}
- if(['seed','browser','trade'].includes(cmd)){
+ if(['seed','browser','trade','theme-check'].includes(cmd)){
  const child=spawn(process.execPath,cmd==='trade'?['local/browser.mjs','--trade']:['local/'+cmd+'.mjs'],{env:{...process.env,ZF_LOCAL_PASSWORD:password},stdio:['ignore','inherit','inherit'],windowsHide:true})
  await new Promise(done=>child.once('exit',code=>{console.log(cmd,code);done()}))
  }

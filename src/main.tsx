@@ -3,6 +3,22 @@ import App from "./App.tsx";
 import { ErrorBoundary } from "./components/ErrorBoundary.tsx";
 import "./index.css";
 
+// Resolve a returning user before first paint. Index retires the legacy key.
+try {
+  const saved = localStorage.getItem("theme");
+  const legacy = localStorage.getItem("zf-dark");
+  let choice = saved;
+  if (saved !== "light" && saved !== "dark" && saved !== "system") {
+    choice = legacy === "1" ? "dark" : legacy === "0" ? "light" : null;
+    if (choice) localStorage.setItem("theme", choice);
+    else if (saved !== null) localStorage.removeItem("theme");
+  }
+  const dark = choice === "dark" || (choice === "system" && matchMedia("(prefers-color-scheme: dark)").matches);
+  document.documentElement.classList.add(dark ? "dark" : "light");
+} catch {
+  document.documentElement.classList.add("light");
+}
+
 // The boundary sits OUTSIDE the app on purpose: a failure in any provider
 // (theme, query, auth) must still produce a readable screen and a report,
 // instead of a blank page.

@@ -102,6 +102,8 @@ export function buildDialogPosition(
 }
 
 const AddTransactionDialog = ({ onAdd }: AddTransactionDialogProps) => {
+  const [validation, setValidation] = useState<"missing" | "invalid" | null>(null);
+  const summary = useRef<HTMLDivElement>(null);
   const [open, setOpen]     = useState(false);
   const [form, setForm]     = useState(EMPTY_FORM);
   const [fetchedCmp, setFetchedCmp]         = useState<number | null>(null);
@@ -189,10 +191,19 @@ const AddTransactionDialog = ({ onAdd }: AddTransactionDialogProps) => {
     }, 800);
   };
 
+  // Focus the in-flow summary once. A second live region or toast would repeat it.
+  const showValidation = (reason: "missing" | "invalid") => {
+    setValidation(reason);
+    requestAnimationFrame(() => {
+      summary.current?.focus({ preventScroll: true });
+      summary.current?.closest('[role="dialog"]')?.scrollTo(0, 0);
+    });
+  };
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!form.ticker || !form.stockName || !form.entryPrice || !form.quantity) {
-      toast({ title: "Missing fields", description: "Ticker, stock name, entry price and quantity are required.", variant: "destructive" });
+      showValidation("missing");
       return;
     }
 
@@ -203,14 +214,11 @@ const AddTransactionDialog = ({ onAdd }: AddTransactionDialogProps) => {
     );
 
     if (!stock) {
-      toast({
-        title: "Invalid trade",
-        description: "Check the ticker symbol, entry price, and whole-number quantity.",
-        variant: "destructive",
-      });
+      showValidation("invalid");
       return;
     }
 
+    setValidation(null);
     onAdd(stock);
     toast({ title: "Trade added", description: `${stock.ticker} added to your portfolio.` });
     cancelQuoteRequest();
@@ -230,14 +238,14 @@ const AddTransactionDialog = ({ onAdd }: AddTransactionDialogProps) => {
   const fxUnavailable = form.market === "US" && !fxLoading && usdInr === null && fxError !== null;
 
   return (
-    <Dialog open={open} onOpenChange={setOpen}>
+    <Dialog open={open} onOpenChange={next => { setValidation(null); setOpen(next); }}>
       <DialogTrigger asChild>
         <Button size="sm" className="gap-1.5 text-xs gradient-primary border-0 text-white font-semibold">
           <Plus className="h-3.5 w-3.5" /> Add Trade
         </Button>
       </DialogTrigger>
 
-      <DialogContent className="sm:max-w-lg bg-card border-border">
+      <DialogContent className="sm:max-w-lg bg-popover border-border p-4 sm:p-6 max-sm:top-[46%] max-sm:max-h-[82dvh] max-sm:[&_input]:text-base max-sm:[&_button]:min-h-11 max-sm:[&>button]:w-11 max-sm:[&>button]:top-1 max-sm:[&>button]:right-1 max-sm:[&_input]:h-11 max-sm:[&_[role=combobox]]:text-base max-sm:[&_label]:block max-sm:[&_label]:tracking-normal">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2 text-foreground">
             <TrendingUp className="h-5 w-5" style={{ color: "hsl(var(--primary))" }} />
@@ -245,7 +253,25 @@ const AddTransactionDialog = ({ onAdd }: AddTransactionDialogProps) => {
           </DialogTitle>
         </DialogHeader>
 
-        <form onSubmit={handleSubmit} className="space-y-4 pt-1">
+        <form onSubmit={handleSubmit} onInput={() => setValidation(null)} className="min-w-0 space-y-3 pt-1 sm:space-y-4">
+
+          {validation && (
+            <div
+              ref={summary}
+              role="group"
+              tabIndex={-1}
+              aria-labelledby="trade-error-title"
+              aria-describedby="trade-error-detail"
+              className="rounded-md border border-loss/40 bg-loss/5 px-3 py-2 text-sm text-loss focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring"
+            >
+              <strong id="trade-error-title">{validation === "missing" ? "Missing fields" : "Invalid trade"}</strong>
+              <p id="trade-error-detail">
+                {validation === "missing"
+                  ? "Ticker, stock name, entry price and quantity are required."
+                  : "Check the ticker symbol, entry price, and whole-number quantity."}
+              </p>
+            </div>
+          )}
 
           {/* Market */}
           <div className="space-y-1.5">
@@ -266,7 +292,7 @@ const AddTransactionDialog = ({ onAdd }: AddTransactionDialogProps) => {
                 setPriceStatus("idle");
               }}
             >
-              <SelectTrigger className="bg-secondary border-border text-sm">
+              <SelectTrigger className="bg-card border-input text-sm">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent className="bg-popover border-border">
@@ -284,7 +310,7 @@ const AddTransactionDialog = ({ onAdd }: AddTransactionDialogProps) => {
           </div>
 
           {/* Ticker + live price fetch */}
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <div className="space-y-1.5">
               <Label className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">
                 Ticker Symbol *
@@ -294,7 +320,7 @@ const AddTransactionDialog = ({ onAdd }: AddTransactionDialogProps) => {
                   placeholder="e.g. RELIANCE"
                   value={form.ticker}
                   onChange={e => handleTickerChange(e.target.value)}
-                  className="bg-secondary border-border text-sm font-mono pr-8 uppercase"
+                  className="bg-card border-input text-sm font-mono pr-8 uppercase"
                 />
                 <div className="absolute right-2.5 top-1/2 -translate-y-1/2">
                   {priceStatus === "loading" && <Loader2 className="h-3.5 w-3.5 animate-spin text-muted-foreground" />}
@@ -311,7 +337,7 @@ const AddTransactionDialog = ({ onAdd }: AddTransactionDialogProps) => {
                 placeholder="e.g. Reliance Industries"
                 value={form.stockName}
                 onChange={e => f("stockName", e.target.value)}
-                className="bg-secondary border-border text-sm"
+                className="bg-card border-input text-sm"
               />
             </div>
           </div>
@@ -356,7 +382,7 @@ const AddTransactionDialog = ({ onAdd }: AddTransactionDialogProps) => {
           )}
 
           {/* Entry Price + Qty + Date */}
-          <div className="grid grid-cols-3 gap-3">
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3">
             <div className="space-y-1.5">
               <Label className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">
                 Entry Price ({symbol}) *
@@ -365,7 +391,7 @@ const AddTransactionDialog = ({ onAdd }: AddTransactionDialogProps) => {
                 type="number" step="0.01" placeholder={`${symbol}0.00`}
                 value={form.entryPrice}
                 onChange={e => f("entryPrice", e.target.value)}
-                className="bg-secondary border-border text-sm font-mono"
+                className="bg-card border-input text-sm font-mono"
               />
             </div>
             <div className="space-y-1.5">
@@ -376,18 +402,18 @@ const AddTransactionDialog = ({ onAdd }: AddTransactionDialogProps) => {
                 type="number" placeholder="0"
                 value={form.quantity}
                 onChange={e => f("quantity", e.target.value)}
-                className="bg-secondary border-border text-sm font-mono"
+                className="bg-card border-input text-sm font-mono"
               />
             </div>
-            <div className="space-y-1.5">
+            <div className="col-span-2 min-w-0 space-y-1.5 sm:col-span-1">
               <Label className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">
                 Entry Date
               </Label>
               <Input
-                type="date"
+                type="date" aria-label="Entry Date"
                 value={form.entryDate}
                 onChange={e => f("entryDate", e.target.value)}
-                className="bg-secondary border-border text-sm"
+                className="bg-card border-input text-sm"
               />
             </div>
           </div>
@@ -398,7 +424,7 @@ const AddTransactionDialog = ({ onAdd }: AddTransactionDialogProps) => {
               Trade Status
             </Label>
             <Select value={form.status} onValueChange={v => f("status", v)}>
-              <SelectTrigger className="bg-secondary border-border text-sm">
+              <SelectTrigger className="bg-card border-input text-sm">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent className="bg-popover border-border">
@@ -420,7 +446,7 @@ const AddTransactionDialog = ({ onAdd }: AddTransactionDialogProps) => {
                   type="number" step="0.01" placeholder={`${symbol}0.00`}
                   value={form.exitPrice}
                   onChange={e => f("exitPrice", e.target.value)}
-                  className="bg-secondary border-border text-sm font-mono"
+                  className="bg-card border-input text-sm font-mono"
                 />
               </div>
               <div className="space-y-1.5">
@@ -431,7 +457,7 @@ const AddTransactionDialog = ({ onAdd }: AddTransactionDialogProps) => {
                   type="date"
                   value={form.exitDate}
                   onChange={e => f("exitDate", e.target.value)}
-                  className="bg-secondary border-border text-sm"
+                  className="bg-card border-input text-sm"
                 />
               </div>
             </div>

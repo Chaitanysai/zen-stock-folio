@@ -1,4 +1,8 @@
-# Canonical issue register | ZF-005.1 | 19 Dec 2026
+# Current dispositions | 20 Dec 2026
+
+Phase A accepted with documented temporary exceptions. ZF-007A.5P inventory complete. ZF-007A.5C.1 authorizes governance amendments, portable metadata, staging and verification of exactly 115 paths. Verification pending at amendment time. Local commit requires separate ZF-007A.5C.2 authorization. Phase B and later implementation, push, deployment and release remain unauthorized. ZF-UX-020 and ZF-UX-031 remain open release blockers. Baseline rows retain original evidence. See the QA dispositions below.
+
+## Canonical issue register | ZF-005.1 | 19 Dec 2026
 
 31 findings. Use UX_ISSUE_ID_CROSSWALK.md for prior aliases. Sources checked against 74385fa. Explicit paths relative to src. Dark images in baseline-screenshots. I = pages/Index.tsx, G = index.css, D = styles/dashboard.css, other names = components/Name.tsx. Images under baseline-screenshots-zf005 use sample-STATE-1440.png unless width or dense prefix shown. Images establish context only for code findings and hypotheses. Critical = proposed stop gate. H/M/L = high/medium/low severity followed by phase. Direct monetary consequences are stated, otherwise impact is navigation, readability or trust. Emulator banner, restricted fonts and disabled API errors are environmental.
 
@@ -35,3 +39,23 @@ ZF-UX-028|Allocation scope|PortfolioCharts 238,267–270,420, I 1416|Charts|Sold
 ZF-UX-029|Precision|I 1136–1143,1295, WatchlistTable 202|portfolio|Compare whole P&L, raw quotes and fixed decimals. Small changes hidden|confirmed M C|Define per-metric precision. Test fractional and negative values
 ZF-UX-030|Status symbols|AddTransactionDialog 405–407, ImportTradesDialog 183|date-390|Open trade status. Color emoji in status choices. Badge coverage unverified|design L H|Use labelled vector icons. Test speech and monochrome
 ZF-UX-031|Charts currency|I 1416, PortfolioCharts 258–270,397|dense-charts|Mix native USD and INR in invested weights and rupee P&L. Incompatible units|confirmed H C|Separate currencies or use approved FX with coverage. Test FX missing and known
+
+## ZF-007A.4C | QA dispositions
+
+Local QA references supplement the canonical IDs above. A3R evidence is in ZF007A3R_VERIFICATION_REPORT.md. A4C evidence is in ZF007A4C_VERIFICATION_REPORT.md.
+
+QA | Canonical relationship | Evidence and provenance | Status and assignment
+---|---|---|---
+ZF-AQA-001 | ZF-UX-013 trade form | A2 mobile toast covered heading, origin uncertain. A3R six invalid cases | Resolved A
+ZF-AQA-002 | ZF-UX-001 tokens | Panel foreground conflict. A3R 6.38 and 8.68 after shared correction | Resolved A
+ZF-AQA-003 | Dashboard reflow | A2 and A3R simulated zoom compression, origin unknown | Open, temporary exception 16, real browser zoom mandatory D/E
+ZF-AQA-004 | ZF-UX-017 related keyboard behavior | Inherited account Escape to BODY in A3R | Open B
+ZF-AQA-005 | Navigation and ZF-UX-013 related | A3R settled 44px shared controls. Smaller legacy shell, chart and custom controls | Shared fix passed, inherited exceptions B, D/E and H
+ZF-AQA-006 | ZF-UX-023 and 005 related | A3R guidance cut at 320, introduction unknown | Corrected A4C, both themes, 12 viewport cases and four wheel captures
+ZF-AQA-007 | Chart hover | Bright overlay in A2 dark tooltip, onset unknown | Open D/E
+ZF-AQA-008 | Categories | Existing semantic reuse in dense chart, provisional overflow | Direction approved, HEX and accessibility tests open D/E
+ZF-AQA-009 | Inline error | Existing ticker wrap in A3R dark error | Open H
+ZF-AQA-010 | Tooling | 17 duplicate preserved-file lint identities separated in A3R | Reconciled, retain application diagnostics
+ZF-AQA-011 | ZF-UX-020 | Legacy unavailable marks may signal stops | Open critical C release blocker
+ZF-AQA-012 | ZF-UX-031 | Existing chart aggregation mixes currencies | Open C release blocker
+ZF-AQA-013 | ZF-UX-021 | Repeated signed zero-like axis labels in A2, onset unknown | Open C and D/E

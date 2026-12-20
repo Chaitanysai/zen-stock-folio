@@ -42,7 +42,7 @@
   isolation: isolate;
   color: hsl(var(--foreground));
   background-color: hsl(var(--background));
-  font-family: 'Geist', system-ui, sans-serif;
+  font-family: var(--font-ui);
 }
 
 .dark .zl {
@@ -110,7 +110,7 @@
 .zl-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   min-height: 44px; padding: 0 20px; border-radius: 999px;
-  font: 600 14px/1 'Geist', system-ui, sans-serif; letter-spacing: -.005em;
+  font: 600 14px/1 var(--font-ui); letter-spacing: -.005em;
   text-decoration: none; white-space: nowrap; cursor: pointer;
   border: 1px solid transparent;
   transition: transform 200ms var(--zl-ease), box-shadow 200ms var(--zl-ease), background-color 160ms ease, border-color 160ms ease, color 160ms ease, filter 160ms ease !important;
@@ -193,7 +193,7 @@
 .zl-eyebrow {
   display: inline-flex; align-items: center; gap: 8px;
   padding: 6px 12px 6px 8px; border-radius: 999px;
-  font: 600 12px/1 'Geist Mono', monospace; letter-spacing: .02em;
+  font: 600 12px/1 var(--font-ui); letter-spacing: .02em;
   color: hsl(var(--accent-foreground));
   background: var(--zl-glass); border: 1px solid var(--zl-bd-hi);
 }
@@ -208,7 +208,7 @@
   text-wrap: balance;
 }
 .zl-h1 em {
-  font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-weight: 400; letter-spacing: -.01em;
+  font-family: var(--font-ui); font-style: italic; font-weight: 400; letter-spacing: -.01em;
   background: var(--zl-grad-text); -webkit-background-clip: text; background-clip: text; color: transparent;
   padding-right: .06em;
 }
@@ -218,16 +218,7 @@
 .zl-hero-meta li { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; color: hsl(var(--muted-foreground)); }
 .zl-hero-meta svg { width: 15px; height: 15px; color: hsl(var(--primary)); }
 
-/* Entrance: runs once on load, ≤ 400ms of stagger */
-@keyframes zl-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-@keyframes zl-float-in { from { opacity: 0; transform: translateY(24px) scale(.98); } to { opacity: 1; transform: none; } }
 @keyframes zl-drop { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
-.zl-in   { animation: zl-rise 640ms var(--zl-ease) backwards; }
-.zl-in-1 { animation-delay: 60ms; }
-.zl-in-2 { animation-delay: 120ms; }
-.zl-in-3 { animation-delay: 180ms; }
-.zl-in-4 { animation-delay: 240ms; }
-.zl-in-preview { animation: zl-float-in 900ms 200ms var(--zl-ease) backwards; }
 
 /* ════════ Dashboard preview (sample data) ════════ */
 .zl-stage { position: relative; min-width: 0; }
@@ -254,7 +245,7 @@
 .zl-pv-tag {
   margin-left: auto; display: inline-flex; align-items: center; gap: 6px;
   padding: 4px 10px; border-radius: 999px;
-  font: 600 10.5px/1 'Geist Mono', monospace; letter-spacing: .06em; text-transform: uppercase;
+  font: 600 10.5px/1 var(--font-ui); letter-spacing: .06em; text-transform: uppercase;
   color: var(--zl-warn-tx); background: hsl(var(--warning) / .10); border: 1px solid hsl(var(--warning) / .28);
 }
 .zl-pv-body { display: grid; gap: 12px; padding: 14px; }
@@ -273,11 +264,11 @@
     radial-gradient(14rem 8rem at 0% 100%, hsl(270 100% 75% / .18), transparent 60%);
 }
 .zl-pv-lbl { font-size: 11px; font-weight: 600; color: #fff; letter-spacing: .01em; }
-.zl-pv-val { margin-top: 8px; font: 600 clamp(22px, 2.6vw, 30px)/1 'Geist Mono', monospace; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.zl-pv-val { margin-top: 8px; font: 600 clamp(22px, 2.6vw, 30px)/1 var(--font-ui); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
 .zl-pv-chip {
   display: inline-flex; align-items: center; gap: 4px; margin-top: 12px;
   padding: 4px 9px; border-radius: 999px;
-  font: 600 11px/1 'Geist Mono', monospace; font-variant-numeric: tabular-nums;
+  font: 600 11px/1 var(--font-ui); font-variant-numeric: tabular-nums;
   background: hsl(0 0% 100% / .16); border: 1px solid hsl(0 0% 100% / .24);
 }
 .zl-pv-chip svg { width: 12px; height: 12px; }
@@ -290,8 +281,8 @@
 }
 .dark .zl-pv-card { background: hsl(230 26% 12% / .6); }
 .zl-pv-card-lbl { font-size: 11px; font-weight: 600; color: hsl(var(--muted-foreground)); }
-.zl-pv-pnl { margin-top: 8px; font: 600 clamp(18px, 2vw, 22px)/1 'Geist Mono', monospace; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
-.zl-pv-sub { margin-top: 8px; font: 500 11px/1.3 'Geist Mono', monospace; color: hsl(var(--muted-foreground)); font-variant-numeric: tabular-nums; }
+.zl-pv-pnl { margin-top: 8px; font: 600 clamp(18px, 2vw, 22px)/1 var(--font-ui); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.zl-pv-sub { margin-top: 8px; font: 500 11px/1.3 var(--font-ui); color: hsl(var(--muted-foreground)); font-variant-numeric: tabular-nums; }
 
 .zl-up   { color: hsl(var(--profit)); }
 .zl-down { color: hsl(var(--loss)); }
@@ -299,7 +290,7 @@
 .zl-pv-chart { padding: 12px 14px 8px; }
 .zl-pv-chart-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
 .zl-pv-seg { display: inline-flex; gap: 2px; padding: 2px; border-radius: 8px; background: hsl(var(--foreground) / .05); }
-.zl-pv-seg span { padding: 3px 7px; border-radius: 6px; font: 600 10px/1 'Geist Mono', monospace; color: hsl(var(--muted-foreground)); }
+.zl-pv-seg span { padding: 3px 7px; border-radius: 6px; font: 600 10px/1 var(--font-ui); color: hsl(var(--muted-foreground)); }
 .zl-pv-seg span[data-on] { background: hsl(var(--card)); color: hsl(var(--foreground)); box-shadow: var(--zl-sh-1); }
 .zl-pv-chart svg { display: block; width: 100%; height: clamp(88px, 12vw, 150px); }
 
@@ -315,11 +306,11 @@
 .zl-pv-logo {
   display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
   width: 24px; height: 24px; border-radius: 7px;
-  font: 700 8.5px/1 'Geist Mono', monospace; color: hsl(var(--accent-foreground));
+  font: 700 8.5px/1 var(--font-ui); color: hsl(var(--accent-foreground));
   background: hsl(var(--primary) / .10); border: 1px solid hsl(var(--primary) / .22);
 }
 .zl-pv-name { font-size: 11.5px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.zl-pv-num { font: 500 11px/1 'Geist Mono', monospace; text-align: right; font-variant-numeric: tabular-nums; color: hsl(var(--foreground) / .85); }
+.zl-pv-num { font: 500 11px/1 var(--font-ui); text-align: right; font-variant-numeric: tabular-nums; color: hsl(var(--foreground) / .85); }
 .zl-pv-num.zl-up, .zl-pv-num.zl-down { font-weight: 600; }
 .zl-pv-r { text-align: right; }
 
@@ -330,16 +321,16 @@
   background: hsl(var(--primary) / .07); border: 1px solid hsl(var(--primary) / .22);
 }
 .zl-pv-wl-name { font-size: 12px; font-weight: 650; }
-.zl-pv-wl-zone { margin-top: 3px; font: 500 10.5px/1.2 'Geist Mono', monospace; color: hsl(var(--muted-foreground)); }
+.zl-pv-wl-zone { margin-top: 3px; font: 500 10.5px/1.2 var(--font-ui); color: hsl(var(--muted-foreground)); }
 .zl-pv-badge {
   display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0;
   padding: 3px 8px; border-radius: 999px;
-  font: 600 10px/1 'Geist Mono', monospace;
+  font: 600 10px/1 var(--font-ui);
   color: var(--zl-up-tx); background: hsl(var(--profit) / .10); border: 1px solid hsl(var(--profit) / .26);
 }
 .zl-pv-alert {
   display: flex; align-items: center; gap: 8px; padding: 9px 12px; border-radius: 12px;
-  font: 500 10.5px/1.3 'Geist Mono', monospace; color: hsl(var(--muted-foreground));
+  font: 500 10.5px/1.3 var(--font-ui); color: hsl(var(--muted-foreground));
   border: 1px dashed var(--zl-bd-hi);
 }
 .zl-pv-alert svg { width: 13px; height: 13px; color: hsl(var(--warning)); flex-shrink: 0; }
@@ -350,7 +341,7 @@
 .zl-section { padding: clamp(64px, 9vw, 120px) 0; position: relative; }
 .zl-section + .zl-section { border-top: 1px solid var(--zl-bd); }
 .zl-kicker {
-  font: 600 12px/1 'Geist Mono', monospace; letter-spacing: .14em; text-transform: uppercase;
+  font: 600 12px/1 var(--font-ui); letter-spacing: .14em; text-transform: uppercase;
   color: hsl(var(--primary));
 }
 .zl-h2 {
@@ -358,7 +349,7 @@
   font-size: clamp(30px, 3.6vw, 46px); line-height: 1.06; font-weight: 650; letter-spacing: -.035em;
   text-wrap: balance;
 }
-.zl-h2 em { font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-weight: 400; letter-spacing: -.01em; }
+.zl-h2 em { font-family: var(--font-ui); font-style: italic; font-weight: 400; letter-spacing: -.01em; }
 .zl-sub { margin: 16px 0 0; max-width: 38rem; font-size: 16.5px; line-height: 1.6; color: var(--zl-tx-2); }
 .zl-head { margin-bottom: clamp(36px, 5vw, 56px); }
 .zl-head-split { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
@@ -387,7 +378,7 @@
 .zl-card-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: auto 0 0; padding: 18px 0 0; list-style: none; }
 .zl-card-tags li {
   padding: 4px 9px; border-radius: 999px;
-  font: 500 11px/1.2 'Geist Mono', monospace; color: hsl(var(--muted-foreground));
+  font: 500 11px/1.2 var(--font-ui); color: hsl(var(--muted-foreground));
   border: 1px solid var(--zl-bd); background: hsl(var(--foreground) / .03);
 }
 .zl-card-wide-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: center; height: 100%; }
@@ -397,10 +388,10 @@
 }
 .dark .zl-mini { background: hsl(230 26% 12% / .55); }
 .zl-mini-row { display: grid; grid-template-columns: 80px minmax(0, 1fr) 64px; gap: 10px; align-items: center; padding: 6px 0; }
-.zl-mini-row span:first-child { font: 600 11px/1 'Geist Mono', monospace; color: hsl(var(--foreground) / .8); }
+.zl-mini-row span:first-child { font: 600 11px/1 var(--font-ui); color: hsl(var(--foreground) / .8); }
 .zl-mini-track { height: 7px; border-radius: 99px; background: hsl(var(--foreground) / .07); overflow: hidden; }
 .zl-mini-track i { display: block; height: 100%; border-radius: 99px; }
-.zl-mini-row span:last-child { font: 600 11px/1 'Geist Mono', monospace; text-align: right; font-variant-numeric: tabular-nums; }
+.zl-mini-row span:last-child { font: 600 11px/1 var(--font-ui); text-align: right; font-variant-numeric: tabular-nums; }
 .zl-mini-cap { margin-top: 10px; font-size: 11px; color: hsl(var(--muted-foreground)); }
 
 .zl-also {
@@ -427,7 +418,7 @@
 .zl-step-num {
   display: inline-flex; align-items: center; justify-content: center;
   width: 56px; height: 56px; border-radius: 18px;
-  font: 600 15px/1 'Geist Mono', monospace; color: hsl(var(--primary));
+  font: 600 15px/1 var(--font-ui); color: hsl(var(--primary));
   background: hsl(var(--background)); border: 1px solid var(--zl-bd-hi);
   box-shadow: 0 0 0 6px hsl(var(--background)), var(--zl-sh-1);
 }
@@ -461,7 +452,7 @@
     radial-gradient(28rem 16rem at 0% 100%, hsl(270 100% 75% / .20), transparent 60%);
 }
 .zl-final h2 { margin: 0; font-size: clamp(28px, 3.4vw, 42px); line-height: 1.08; font-weight: 650; letter-spacing: -.035em; max-width: 20ch; text-wrap: balance; }
-.zl-final h2 em { font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-weight: 400; }
+.zl-final h2 em { font-family: var(--font-ui); font-style: italic; font-weight: 400; }
 .zl-final p { margin: 12px 0 0; font-size: 16px; line-height: 1.6; color: hsl(0 0% 100% / .86); max-width: 36rem; }
 .zl-final .zl-cta-row { margin-top: 0; }
 .zl-btn-light { color: hsl(246 60% 30%); background: #fff; box-shadow: 0 12px 28px -12px hsl(230 60% 10% / .6); }

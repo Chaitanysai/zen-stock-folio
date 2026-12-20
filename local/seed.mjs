@@ -15,8 +15,23 @@ function value(v){
 }
 const password=process.env.ZF_LOCAL_PASSWORD
 assert.ok(password,'Use the seed command in dev:v2')
+// Opt in only for isolated recovery runs. Same synthetic inputs as ZF-005.
+const fixtures = {sample, empty}
+if (process.env.ZF_RECOVERY === '1') {
+  fixtures.dense = {
+    ...sample,
+    stocks: Array.from({length:14}, (_,i) => ({
+      ...sample.stocks[0], ticker:'ZFSYN'+String.fromCharCode(65+i),
+      stockName:'Synthetic Long Company Name Industries International Limited '+i,
+      sector:['Banks','IT','Energy','Retail'][i%4], quantity:1000+i, entryPrice:12345+i,
+      cmp:i===1 ? 0 : 12500-i, ...(i%5===0 ? {currency:'USD',market:'US'} : {})
+    })),
+    fnoTrades:[{id:'synthetic-fut',instrumentType:'FUT',symbol:'ZFSYN',expiry:'28-Jan-2027',
+      lotSize:10,lots:2,entryPrice:100,entryDate:'2026-12-01',status:'Open'}]
+  }
+}
 let first
-for(const [name,snapshot] of Object.entries({sample,empty})){
+for(const [name,snapshot] of Object.entries(fixtures)){
  const email=name+'@example.invalid'
  const account=await post('signUp',{email,password,returnSecureToken:true})
  await post('sendOobCode',{requestType:'VERIFY_EMAIL',idToken:account.idToken})
