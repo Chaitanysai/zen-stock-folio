@@ -8,6 +8,7 @@ import { AuthProvider } from "@/contexts/AuthProvider";
 import { useAuth } from "@/contexts/AuthContext";
 import { lazy, Suspense } from "react";
 import { SessionLoading } from "@/components/ProtectedRoute";
+import InvitationRequired from "@/components/InvitationRequired";
 import Landing from "./pages/Landing";
 import Login from "./pages/Login";
 import NotFound from "./pages/NotFound";
@@ -20,10 +21,12 @@ const queryClient = new QueryClient();
 
 /** `/`: dashboard for signed-in users, public landing page for everyone else. */
 const Home = () => {
-  const { isAuthenticated, isLoading } = useAuth();
+  const { isAuthenticated, isLoading, accessDenied, accessChecking } = useAuth();
 
   if (isLoading) return <SessionLoading />;
   if (!isAuthenticated) return <Landing />;
+  if (accessDenied) return <InvitationRequired />;
+  if (accessChecking) return <SessionLoading />;
   return (
     <Suspense fallback={<SessionLoading />}>
       <Index />

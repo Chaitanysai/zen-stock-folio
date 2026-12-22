@@ -1,5 +1,5 @@
 import { act, render, waitFor } from "@testing-library/react";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { ReactNode } from "react";
 import type { AuthUser } from "@/lib/auth/types";
 
@@ -74,12 +74,21 @@ const makeProvider = () => {
   });
 };
 
+const accessFetch = vi.fn();
+
 beforeEach(() => {
   vi.clearAllMocks();
   changeCallbacks.length = 0;
   currentUser = null;
   makeProvider();
   window.localStorage.clear();
+  accessFetch.mockReset();
+  accessFetch.mockResolvedValue(new Response(JSON.stringify({ ok: true }), { status: 200 }));
+  vi.stubGlobal("fetch", accessFetch);
+});
+
+afterEach(() => {
+  vi.unstubAllGlobals();
 });
 
 describe("AuthContext auth-state handling", () => {
@@ -181,5 +190,37 @@ describe("AuthContext auth-state handling", () => {
     await waitFor(() => expect(captured?.loading).toBe(false));
     unmount();
     expect(unsubscribe).toHaveBeenCalled();
+  });
+
+  it("asks /api/access for a verified session and exposes the approved state", async () => {
+    currentUser = user("user-a");
+    renderAuth();
+    await waitFor(() => expect(captured?.user?.id).toBe("user-a"));
+    await waitFor(() => expect(captured?.accessChecking).toBe(false));
+    expect(captured?.accessDenied).toBe(false);
+    expect(accessFetch).toHaveBeenCalledWith("/api/access", expect.anything());
+  });
+
+  it("marks a 403 from /api/access as access denied and clears it on sign-out", async () => {
+    accessFetch.mockResolvedValue(
+      new Response(JSON.stringify({ error: "Invitation required", code: "invitation_required" }), { status: 403 }),
+    );
+    currentUser = user("user-a");
+    renderAuth();
+    await waitFor(() => expect(captured?.accessDenied).toBe(true));
+    expect(captured?.accessChecking).toBe(false);
+    expect(captured?.isAuthenticated).toBe(true);
+
+    await emit(null);
+    await waitFor(() => expect(captured?.accessDenied).toBe(false));
+  });
+
+  it("does not deny when the access check cannot reach the network", async () => {
+    accessFetch.mockRejectedValue(new Error("offline"));
+    currentUser = user("user-a");
+    renderAuth();
+    await waitFor(() => expect(captured?.user?.id).toBe("user-a"));
+    await waitFor(() => expect(captured?.accessChecking).toBe(false));
+    expect(captured?.accessDenied).toBe(false);
   });
 });

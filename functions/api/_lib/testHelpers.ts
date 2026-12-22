@@ -15,14 +15,37 @@ export const makeEnv = (over: Record<string, unknown> = {}): Env =>
     ...over,
   }) as Env;
 
-/** Points the auth boundary's fetch at a deterministic Identity Toolkit stub. */
-export const stubIdentity = (uid = "user-1", emailVerified = true): void => {
+export interface StubIdentityOptions {
+  email?: string;
+  invited?: boolean | "inactive" | "unavailable";
+}
+
+const jsonResponse = (data: unknown, status = 200): Response =>
+  new Response(JSON.stringify(data), { status, headers: { "Content-Type": "application/json" } });
+
+/**
+ * Points the auth boundary's fetch at deterministic Identity Toolkit and
+ * Firestore invitation stubs. `invited` controls the caller's invite document:
+ * true → active invite, false / "inactive" → no or inactive document,
+ * "unavailable" → Firestore outage.
+ */
+export const stubIdentity = (
+  uid = "user-1",
+  emailVerified = true,
+  options: StubIdentityOptions = {},
+): void => {
+  const email = options.email ?? `${uid}@example.test`;
+  const invited = options.invited ?? true;
   setVerifyFetch(
-    (async () =>
-      new Response(JSON.stringify({ users: [{ localId: uid, emailVerified }] }), {
-        status: 200,
-        headers: { "Content-Type": "application/json" },
-      })) as unknown as typeof fetch,
+    (async (input: RequestInfo | URL) => {
+      const url = String(input);
+      if (url.includes("/documents/invites/")) {
+        if (invited === "unavailable") return jsonResponse({}, 503);
+        if (invited === false || invited === "inactive") return jsonResponse({}, 404);
+        return jsonResponse({ fields: { active: { booleanValue: true } } });
+      }
+      return jsonResponse({ users: [{ localId: uid, email, emailVerified }] });
+    }) as unknown as typeof fetch,
   );
   clearIdentityCache();
   clearRateLimits();

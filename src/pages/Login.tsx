@@ -302,7 +302,7 @@ const Login = () => {
                     {mode === "reset"
                       ? "We'll email a link to choose a new password."
                       : mode === "signup"
-                      ? "Create your ZenFolio account to get started."
+                      ? "ZenFolio is invitation-only. Create your account with the email you were invited with."
                       : "Sign in to access your portfolio and market data."}
                   </p>
                 </div>

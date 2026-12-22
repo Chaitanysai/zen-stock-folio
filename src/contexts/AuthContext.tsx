@@ -7,6 +7,10 @@ interface AuthContextType {
   isLoading: boolean;
   isAuthenticated: boolean;
   isConfigured: boolean;
+  /** True when the verified account is not on the invitation allowlist. */
+  accessDenied: boolean;
+  /** True while the invitation check for the current session is in flight. */
+  accessChecking: boolean;
   signIn: (email: string, password: string) => Promise<void>;
   signInWithGoogle: () => Promise<void>;
   signInWithEmail: (email: string, password: string) => Promise<string | null>;

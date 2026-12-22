@@ -5,14 +5,47 @@ import {
 } from "@/lib/auth";
 import type { AuthSession, AuthUser } from "@/lib/auth/types";
 import { clearLocalPortfolioCache } from "@/hooks/usePortfolioSync";
+import { getApiUrl, withAuthHeaders } from "@/lib/api";
 
 import { AuthContext } from "./AuthContext";
 export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const [user, setUser] = useState<AuthUser | null>(null);
   const [session, setSession] = useState<AuthSession | null>(null);
   const [loading, setLoading] = useState(true);
+  const [accessDenied, setAccessDenied] = useState(false);
+  const [accessChecking, setAccessChecking] = useState(false);
   const isConfigured = isAuthProviderConfigured();
   const lastUserIdRef = useRef<string | null>(null);
+  const accessSeqRef = useRef(0);
+
+  /**
+   * Server-side invitation gate mirror: asks /api/access whether the verified
+   * account is invited before any dashboard data is loaded. A 403 means the
+   * account is not on the allowlist; any other outcome is left to the server-
+   * enforced gates on every API and Firestore rule (a network failure must not
+   * fabricate a denial).
+   */
+  const checkAccess = (candidate: AuthUser | null) => {
+    const seq = ++accessSeqRef.current;
+    if (!candidate) {
+      setAccessDenied(false);
+      setAccessChecking(false);
+      return;
+    }
+    setAccessChecking(true);
+    void (async () => {
+      let denied = false;
+      try {
+        const res = await fetch(getApiUrl("/api/access"), { headers: await withAuthHeaders() });
+        denied = res.status === 403;
+      } catch {
+        denied = false;
+      }
+      if (seq !== accessSeqRef.current) return;
+      setAccessDenied(denied);
+      setAccessChecking(false);
+    })();
+  };
 
   useEffect(() => {
     let cancelled = false;
@@ -32,6 +65,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       const next = visibleUser(candidate);
       setUser(next);
       setSession(next ? { userId: next.id, provider: providerName } : null);
+      checkAccess(next);
     };
 
     getAuthProvider().then((provider) => {
@@ -113,6 +147,8 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         isLoading: loading,
         isAuthenticated: !!user,
         isConfigured,
+        accessDenied,
+        accessChecking,
          signIn,
          signInWithGoogle,
          signInWithEmail,

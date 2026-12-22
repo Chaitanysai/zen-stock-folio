@@ -14,9 +14,13 @@ import type { Env } from "./types";
  */
 
 const LOOKUP_URL = "https://identitytoolkit.googleapis.com/v1/accounts:lookup";
+const FIRESTORE_ORIGIN = "https://firestore.googleapis.com/v1";
+const INVITE_TIMEOUT_MS = 8_000;
 
 export interface RequestIdentity {
   uid: string;
+  /** The account's email address, used for the invitation allowlist check. */
+  email: string | null;
   /**
    * Firebase's own verification flag. Supabase never issued a session to an
    * unconfirmed account, so the Firebase path must refuse the equivalent
@@ -42,26 +46,26 @@ export interface RequestIdentity {
  * revocation is NOT observable until the entry expires. The cache therefore
  * extends how long a stolen token keeps working, and that extension is the
  * security cost of the optimisation — keep it small. */
-const lookupCache = new Map<string, { uid: string; emailVerified: boolean; expiresAt: number }>();
+const lookupCache = new Map<string, { uid: string; email: string | null; emailVerified: boolean; expiresAt: number }>();
 const LOOKUP_CACHE_TTL_MS = 60 * 1000;
 const LOOKUP_CACHE_MAX = 1000;
 
-const cacheGet = (token: string): { uid: string; emailVerified: boolean } | null => {
+const cacheGet = (token: string): { uid: string; email: string | null; emailVerified: boolean } | null => {
   const hit = lookupCache.get(token);
   if (!hit) return null;
   if (Date.now() > hit.expiresAt) {
     lookupCache.delete(token);
     return null;
   }
-  return { uid: hit.uid, emailVerified: hit.emailVerified };
+  return { uid: hit.uid, email: hit.email, emailVerified: hit.emailVerified };
 };
 
-const cacheSet = (token: string, uid: string, emailVerified: boolean): void => {
+const cacheSet = (token: string, uid: string, email: string | null, emailVerified: boolean): void => {
   if (lookupCache.size >= LOOKUP_CACHE_MAX) {
     const oldest = lookupCache.keys().next().value;
     if (oldest) lookupCache.delete(oldest);
   }
-  lookupCache.set(token, { uid, emailVerified, expiresAt: Date.now() + LOOKUP_CACHE_TTL_MS });
+  lookupCache.set(token, { uid, email, emailVerified, expiresAt: Date.now() + LOOKUP_CACHE_TTL_MS });
 };
 
 const extractBearerToken = (request: Request): string | null => {
@@ -120,7 +124,7 @@ export const requireIdentity = async (env: Env, request: Request): Promise<Ident
     }
 
     const body = (await res.json()) as {
-      users?: Array<{ localId?: string; emailVerified?: boolean }>;
+      users?: Array<{ localId?: string; email?: string; emailVerified?: boolean }>;
     };
     const user = body.users?.[0];
     const uid = user?.localId;
@@ -131,8 +135,13 @@ export const requireIdentity = async (env: Env, request: Request): Promise<Ident
       };
     }
 
-    const identity: RequestIdentity = { uid, emailVerified: user?.emailVerified === true, token };
-    cacheSet(token, identity.uid, identity.emailVerified);
+    const identity: RequestIdentity = {
+      uid,
+      email: typeof user?.email === "string" ? user.email : null,
+      emailVerified: user?.emailVerified === true,
+      token,
+    };
+    cacheSet(token, identity.uid, identity.email, identity.emailVerified);
     return { ok: true, identity };
   } catch {
     // Verification upstream unreachable — fail closed, but as an outage.
@@ -144,11 +153,54 @@ export const requireIdentity = async (env: Env, request: Request): Promise<Ident
 };
 
 /**
- * Identity + the app's email-verification gate.
+ * Invitation allowlist check: the caller's own ID token reads
+ * `invites/{lowercased email}` from Firestore, where the rules permit exactly
+ * that read. The check runs on every request (not cached) so revoking an
+ * invitation takes effect on the next call. Any failure to reach Firestore is
+ * an outage, never an allow.
+ */
+const INVITE_DOC_SEGMENT = /^[a-z0-9._%+-]+@[a-z0-9.-]+$/;
+
+const checkInvitation = async (
+  env: Env,
+  token: string,
+  email: string | null,
+): Promise<"active" | "inactive" | "unavailable"> => {
+  if (!env.FIREBASE_PROJECT_ID) return "unavailable";
+  if (!email) return "inactive";
+  const normalized = email.trim().toLowerCase();
+  if (!INVITE_DOC_SEGMENT.test(normalized)) return "inactive";
+  try {
+    const res = await verifyFetch(
+      `${FIRESTORE_ORIGIN}/projects/${encodeURIComponent(env.FIREBASE_PROJECT_ID)}/databases/(default)/documents/invites/${encodeURIComponent(normalized)}`,
+      {
+        method: "GET",
+        headers: { Authorization: `Bearer ${token}` },
+        signal: AbortSignal.timeout(INVITE_TIMEOUT_MS),
+      },
+    );
+    if (res.status === 404) return "inactive";
+    if (!res.ok) return "unavailable";
+    const body = (await res.json()) as {
+      fields?: { active?: { booleanValue?: boolean }; email?: { stringValue?: string } };
+    };
+    const active = body.fields?.active?.booleanValue === true;
+    const storedEmail = body.fields?.email?.stringValue;
+    if (storedEmail && storedEmail.trim().toLowerCase() !== normalized) return "inactive";
+    return active ? "active" : "inactive";
+  } catch {
+    return "unavailable";
+  }
+};
+
+/**
+ * Identity + the app's email-verification and invitation gates.
  *
  * Google sign-in accounts are always verified; email/password accounts are
  * not until the confirmation link is opened. Refusing unverified identities
  * here restores the guarantee Supabase enforced by never issuing a session.
+ * Access is then restricted to emails with an active owner-managed invitation
+ * document in Firestore — the server-side counterpart of firestore.rules.
  */
 export const requireVerifiedIdentity = async (env: Env, request: Request): Promise<IdentityResult> => {
   const result = await requireIdentity(env, request);
@@ -157,6 +209,19 @@ export const requireVerifiedIdentity = async (env: Env, request: Request): Promi
     return {
       ok: false,
       response: errorResponse(env, request, 403, "Email verification required"),
+    };
+  }
+  const invite = await checkInvitation(env, result.identity.token, result.identity.email);
+  if (invite === "unavailable") {
+    return {
+      ok: false,
+      response: errorResponse(env, request, 503, "Access verification temporarily unavailable"),
+    };
+  }
+  if (invite !== "active") {
+    return {
+      ok: false,
+      response: errorResponse(env, request, 403, "Invitation required", {}, "invitation_required"),
     };
   }
   return result;
