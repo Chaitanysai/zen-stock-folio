@@ -1,4 +1,4 @@
-﻿import {
+import {
   GoogleAuthProvider,
   createUserWithEmailAndPassword,
   onAuthStateChanged as firebaseOnAuthStateChanged,
@@ -67,6 +67,11 @@ export const messageForFirebaseError = (error: unknown): string => {
     case "auth/operation-not-allowed":
       return "Sign-in is temporarily unavailable. Please try again later.";
     default:
+      // An unmapped Firebase code must not surface the raw SDK string
+      // ("Firebase: Error (auth/...).") — it leaks the backend's identity and
+      // is meaningless to a user. Non-Firebase errors keep their message so
+      // callers still get a useful, already-curated string.
+      if (code.startsWith("auth/")) return "Something went wrong. Please try again.";
       return error instanceof Error ? error.message : "Something went wrong. Please try again.";
   }
 };
@@ -86,6 +91,7 @@ export const firebaseAuthProvider: AuthProvider = {
   },
 
   async signInWithGoogle() {
+    if (import.meta.env.MODE === "v2") throw new Error("Google sign-in disabled locally");
     try {
       const provider = new GoogleAuthProvider();
       provider.setCustomParameters({ prompt: "select_account" });

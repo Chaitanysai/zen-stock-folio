@@ -1,20 +1,15 @@
 import { FormEvent, useEffect, useRef, useState, useCallback } from "react";
-import { Navigate, useLocation, useNavigate } from "react-router-dom";
-import { ArrowLeft, Eye, EyeOff, Loader2, Check, X, Chrome } from "lucide-react";
+import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
+import { ArrowLeft, Eye, EyeOff, Loader2, Check, X } from "lucide-react";
 import LogoMark from "@/components/LogoMark";
-import { RouteLink } from "@/components/RouteTransition";
 import ThemeToggle from "@/components/ThemeToggle";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useAuth } from "@/contexts/AuthContext";
 import LoginHeroVisuals from "@/components/LoginHeroVisuals";
-import { DashboardSkeleton } from "@/components/dashboard/DashboardSkeleton";
-import { FestivalCanvas } from "@/components/events/FestivalCanvas";
-import { FestivalGreeting } from "@/components/events/FestivalGreeting";
 
 type Mode = "signin" | "signup" | "reset";
-type AuthPhase = "idle" | "submitting" | "google";
 
 function friendlyError(message: string) {
   const text = message.toLowerCase();
@@ -52,11 +47,9 @@ const Login = () => {
   const [confirm, setConfirm] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [errorField, setErrorField] = useState<"email" | "password" | "confirm" | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [googleLoading, setGoogleLoading] = useState(false);
-  const [authPhase, setAuthPhase] = useState<AuthPhase>("idle");
   const [transitioning, setTransitioning] = useState(false);
   const [resendLoading, setResendLoading] = useState(false);
   const [resendSuccess, setResendSuccess] = useState<string | null>(null);
@@ -65,16 +58,12 @@ const Login = () => {
   // Forgot/Back buttons unmount when the mode flips, so focus moves to the new heading.
   const headingRef = useRef<HTMLHeadingElement>(null);
   const focusHeadingOnSwitch = useRef(false);
-  const emailRef = useRef<HTMLInputElement>(null);
-  const passwordRef = useRef<HTMLInputElement>(null);
-  const confirmRef = useRef<HTMLInputElement>(null);
 
   const from = (location.state as { from?: { pathname?: string } } | null)?.from?.pathname || "/";
 
   useEffect(() => {
     setMode(location.pathname === "/signup" ? "signup" : "signin");
     setError(null);
-    setErrorField(null);
     setNotice(null);
   }, [location.pathname]);
 
@@ -90,7 +79,6 @@ const Login = () => {
     focusHeadingOnSwitch.current = next === "reset" || mode === "reset";
     setTransitioning(true);
     setError(null);
-    setErrorField(null);
     setNotice(null);
     
     // Clear password when switching away from signup
@@ -138,45 +126,27 @@ const Login = () => {
   if (isLoading) {
     return (
       <div className="atmosphere-bg flex min-h-screen items-center justify-center px-4">
-        <div className="ledger-restoring flex items-center gap-3 rounded-2xl px-5 py-4 text-sm text-muted-foreground" role="status">
-          <Loader2 className="h-4 w-4 motion-safe:animate-spin text-brand-ink" aria-hidden="true" />
+        <div className="glass-elevated flex items-center gap-3 rounded-2xl px-5 py-4 text-sm text-muted-foreground" role="status">
+          <Loader2 className="h-4 w-4 animate-spin text-primary" aria-hidden="true" />
           Restoring your session
         </div>
       </div>
     );
   }
 
-  // The dashboard shell appears the moment credentials are submitted, so the
-  // wait reads as the app opening rather than a form sitting idle.
-  if (authPhase !== "idle" && !error) {
-    return (
-      <div className="atmosphere-bg min-h-screen">
-        <DashboardSkeleton label="Signing you in" />
-      </div>
-    );
-  }
-
-  function validate(): { message: string; field: "email" | "password" | "confirm" } | null {
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
-      return { message: "Enter a valid email address.", field: "email" };
-    }
+  function validate(): string | null {
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) return "Enter a valid email address.";
     if (mode === "reset") return null;
-    if (password.length < 8) {
-      return { message: "Use a password of at least 8 characters.", field: "password" };
-    }
-    if (mode === "signup" && password !== confirm) {
-      return { message: "Passwords do not match.", field: "confirm" };
-    }
+    if (password.length < 8) return "Use a password of at least 8 characters.";
+    if (mode === "signup" && password !== confirm) return "Passwords do not match.";
     return null;
   }
 
   async function handleGoogleSignIn() {
     if (googleLoading || submitting || transitioning) return;
 
-    setAuthPhase("google");
     setGoogleLoading(true);
     setError(null);
-    setErrorField(null);
     setNotice(null);
 
     try {
@@ -187,7 +157,6 @@ const Login = () => {
       setError(friendlyError(authError instanceof Error ? authError.message : "Unable to continue"));
     } finally {
       setGoogleLoading(false);
-      setAuthPhase("idle");
     }
   }
 
@@ -196,19 +165,13 @@ const Login = () => {
     if (submitting || transitioning) return;
     const validation = validate();
     if (validation) {
-      setError(validation.message);
-      setErrorField(validation.field);
+      setError(validation);
       setNotice(null);
-      if (validation.field === "email") emailRef.current?.focus();
-      else if (validation.field === "password") passwordRef.current?.focus();
-      else confirmRef.current?.focus();
       return;
     }
 
     setSubmitting(true);
-    setAuthPhase("submitting");
     setError(null);
-    setErrorField(null);
     setNotice(null);
     setResendError(null);
     setResendSuccess(null);
@@ -217,7 +180,6 @@ const Login = () => {
       if (mode === "reset") {
         await resetPassword(email.trim());
         setNotice("If an account exists for that email, a reset link is on its way.");
-        setAuthPhase("idle");
       } else if (mode === "signup") {
         const result = await signUpWithEmail(email.trim(), password);
         if (result === "CONFIRM_EMAIL") {
@@ -226,10 +188,8 @@ const Login = () => {
           setMode("signin");
           setPassword("");
           setConfirm("");
-          setAuthPhase("idle");
         } else if (result) {
           setError(friendlyError(result));
-          setAuthPhase("idle");
         } else {
           navigate(from, { replace: true });
         }
@@ -238,7 +198,6 @@ const Login = () => {
         navigate(from, { replace: true });
       }
     } catch (authError) {
-      setAuthPhase("idle");
       setError(friendlyError(authError instanceof Error ? authError.message : "Unable to continue"));
     } finally {
       setSubmitting(false);
@@ -251,80 +210,71 @@ const Login = () => {
   const showResend = mode === "signin" && lastSignupEmail && !notice?.includes("Account created");
 
   const brand = (size: number, text: string) => (
-    <RouteLink
+    <Link
       to="/"
       aria-label="ZenFolio home"
-      className="inline-flex items-center gap-3 rounded-lg max-[768px]:min-h-11 [@media(pointer:coarse)]:min-h-11 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+      className="inline-flex items-center gap-3 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
     >
       <LogoMark size={size} />
       <span className={`${text} font-bold tracking-tight`}>ZenFolio</span>
-    </RouteLink>
+    </Link>
   );
 
   return (
-    <div className="ledger-access atmosphere-bg min-h-dvh text-foreground" data-festival-scope>
-      {/* Sign-in and sign-up get the minimal variant: the garland and the chip,
-          drawn once. Nothing loops while someone is typing a password. */}
-      <FestivalCanvas variant="minimal" />
-      <div className="mx-auto grid min-h-dvh max-w-[1360px] lg:grid-cols-2">
+    <div className="atmosphere-bg min-h-screen text-foreground">
+      <div className="mx-auto grid min-h-screen max-w-7xl lg:grid-cols-[1.05fr_0.95fr]">
         {/* Desktop hero */}
-        <section className="hidden flex-col justify-between border-r border-border/70 px-10 py-7 lg:flex">
+        <section className="hidden flex-col justify-between px-10 py-8 lg:flex">
           {brand(40, "text-xl")}
 
-          <div className="max-w-lg space-y-8">
-            <div className="space-y-4">
-              <p className="font-sans text-[clamp(32px,3.2vw,50px)] font-semibold leading-[1.06] tracking-[-0.04em]">
-                Your market. Your strategy. <span className="text-brand-ink">Your next move.</span>
+          <div className="max-w-lg space-y-10 py-10">
+            <div className="space-y-5">
+              <p className="font-serif text-5xl leading-[1.05] tracking-tight xl:text-6xl">
+                Your market. Your strategy. <span className="italic text-primary">Your next move.</span>
               </p>
-              <p className="max-w-md text-[15px] leading-6 text-muted-foreground">
+              <p className="max-w-md text-base leading-7 text-muted-foreground">
                 A clearer view of your investments, watchlists, and market opportunities, all in one focused workspace.
               </p>
             </div>
-            <LoginHeroVisuals className="relative max-w-lg" />
+            <LoginHeroVisuals className="relative max-w-md" />
           </div>
 
           <p className="text-xs tracking-wide text-muted-foreground">Portfolio &middot; Watchlist &middot; Market context</p>
         </section>
 
         {/* Authentication */}
-        <section className="flex flex-col px-4 py-5 sm:px-6 lg:px-8 lg:py-6">
+        <section className="flex flex-col px-4 py-5 sm:px-6 lg:px-10 lg:py-8">
           <header className="flex items-center justify-between gap-3 lg:justify-end lg:gap-2">
-            <RouteLink
+            <Link
               to="/"
-              className="inline-flex h-9 items-center gap-1.5 rounded-md px-3 text-sm font-medium max-[768px]:min-h-11 [@media(pointer:coarse)]:min-h-11 text-muted-foreground transition-colors hover:bg-accent/70 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background -ml-3"
+              className="inline-flex h-9 items-center gap-1.5 rounded-full px-3 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent/70 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background -ml-3"
             >
               <ArrowLeft className="h-4 w-4" aria-hidden="true" />
               Back to home
-            </RouteLink>
-            <FestivalGreeting surface="minimal" className="fest-auth-chip" />
+            </Link>
             <ThemeToggle />
           </header>
 
-          <main className="flex flex-1 items-center justify-center py-4 sm:py-6">
-            <div className="w-full max-w-[440px]">
+          <main className="flex flex-1 items-center justify-center py-6 sm:py-8">
+            <div className="w-full max-w-[420px]">
               {/* Brand + compact hero below desktop */}
               <div className="mb-6 lg:hidden">
                 {brand(36, "text-lg")}
-                <div className="mt-6 hidden md:block">
-                  <p className="font-sans text-[clamp(24px,3vw,30px)] font-semibold leading-[1.1] tracking-[-0.04em]">
-                    Your market. Your strategy. <span className="text-brand-ink">Your next move.</span>
+                <div className="mt-6 hidden space-y-4 md:block">
+                  <p className="font-serif text-4xl leading-[1.05] tracking-tight">
+                    Your market. Your strategy. <span className="italic text-primary">Your next move.</span>
                   </p>
+                  <LoginHeroVisuals compact />
                 </div>
               </div>
 
-              <div className="ledger-access-card">
+              <div className="glass-elevated rounded-2xl p-6 shadow-[var(--glass-highlight),var(--shadow-3)] sm:p-8">
                 {mode !== "reset" && (
-                  <div className="ledger-mode relative mb-5 grid grid-cols-2 rounded-md border border-border p-1 text-sm">
-                    <span
-                      aria-hidden="true"
-                      className={`pointer-events-none absolute inset-y-1 left-1 w-[calc(50%-0.25rem)] rounded bg-secondary transition-transform duration-300 [transition-timing-function:var(--ease-out)] ${
-                        mode === "signup" ? "translate-x-full" : "translate-x-0"
-                      }`}
-                    />
+                  <div className="relative mb-6 grid grid-cols-2 rounded-full border border-[hsl(var(--glass-border))] bg-muted/70 p-1 text-sm">
                     <button
                       type="button"
-                      className={`relative z-10 rounded px-3 py-2 font-medium transition-colors duration-200 max-[768px]:min-h-11 [@media(pointer:coarse)]:min-h-11 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background ${
-                        mode === "signin" ? "text-foreground" : "text-muted-foreground hover:text-foreground"
+                      className={`relative min-h-11 rounded-full px-1 py-2 font-medium sm:px-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background ${
+                        mode === "signin" ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"
                       }`}
                       onClick={() => switchMode("signin")}
                       aria-pressed={mode === "signin"}
@@ -333,8 +283,8 @@ const Login = () => {
                     </button>
                     <button
                       type="button"
-                      className={`relative z-10 rounded px-3 py-2 font-medium transition-colors duration-200 max-[768px]:min-h-11 [@media(pointer:coarse)]:min-h-11 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background ${
-                        mode === "signup" ? "text-foreground" : "text-muted-foreground hover:text-foreground"
+                      className={`relative min-h-11 rounded-full px-1 py-2 font-medium sm:px-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background ${
+                        mode === "signup" ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"
                       }`}
                       onClick={() => switchMode("signup")}
                       aria-pressed={mode === "signup"}
@@ -345,10 +295,10 @@ const Login = () => {
                 )}
 
                 <div key={mode} className="animate-fade-up">
-                  <h1 ref={headingRef} tabIndex={-1} className="text-[26px] font-bold leading-tight tracking-[-0.03em] focus:outline-none">
+                  <h1 ref={headingRef} tabIndex={-1} className="text-2xl font-bold tracking-tight focus:outline-none">
                     {title}
                   </h1>
-                  <p className="mb-5 mt-1.5 text-sm text-muted-foreground">
+                  <p className="mb-6 mt-1.5 text-sm text-muted-foreground">
                     {mode === "reset"
                       ? "We'll email a link to choose a new password."
                       : mode === "signup"
@@ -358,22 +308,22 @@ const Login = () => {
                 </div>
 
                 {mode !== "reset" && (
-                  <div className="mb-4 space-y-3.5">
+                  <div className="mb-5 space-y-4">
                     <Button
                       type="button"
                       variant="outline"
-                      className="h-10 w-full gap-2 rounded-md"
+                      className="h-11 w-full gap-2 rounded-full"
                       onClick={handleGoogleSignIn}
                       disabled={googleLoading || submitting || transitioning || !isConfigured}
                     >
                       {googleLoading ? (
                         <>
-                          <Loader2 className="h-4 w-4 motion-safe:animate-spin" aria-hidden="true" />
+                          <Loader2 className="h-4 w-4 animate-spin" />
                           Please wait...
                         </>
                       ) : (
                         <>
-                          <Chrome className="h-4 w-4" aria-hidden="true" />
+                          <img src="/google-signin.svg" width="20" height="20" alt="" />
                           Continue with Google
                         </>
                       )}
@@ -388,41 +338,35 @@ const Login = () => {
                   </div>
                 )}
 
-                <form className="space-y-4" onSubmit={handleSubmit} noValidate>
+                <form className="space-y-5" onSubmit={handleSubmit} noValidate>
                   <div className="space-y-1.5">
-                    <Label htmlFor="email" className="text-sm font-medium text-foreground">
+                    <Label htmlFor="email" className="text-sm font-medium">
                       Email
                     </Label>
                     <Input
-                      ref={emailRef}
                       id="email"
                       name="email"
                       type="email"
                       autoComplete="email"
                       inputMode="email"
                       value={email}
-                      onChange={(event) => {
-                        setEmail(event.target.value);
-                        if (errorField === "email") { setErrorField(null); setError(null); }
-                      }}
-                      className="h-10"
+                      onChange={(event) => setEmail(event.target.value)}
+                      className="h-11"
                       disabled={submitting || transitioning}
                       required
-                      aria-invalid={errorField === "email" ? true : undefined}
-                      aria-describedby={errorField === "email" && error ? "auth-form-error" : undefined}
                     />
                   </div>
 
                   {mode !== "reset" && (
                     <div className="space-y-1.5">
                       <div className="flex items-center justify-between">
-                        <Label htmlFor="password" className="text-sm font-medium text-foreground">
+                        <Label htmlFor="password" className="text-sm font-medium">
                           Password
                         </Label>
                         {mode === "signin" && (
                           <button
                             type="button"
-                            className="inline-flex min-h-6 items-center rounded-sm text-xs font-medium text-brand-ink underline-offset-4 hover:underline max-[768px]:min-h-11 [@media(pointer:coarse)]:min-h-11"
+                            className="rounded-sm text-xs font-medium text-primary underline-offset-4 hover:underline"
                             onClick={() => switchMode("reset")}
                           >
                             Forgot password?
@@ -431,32 +375,25 @@ const Login = () => {
                       </div>
                       <div className="relative">
                         <Input
-                          ref={passwordRef}
                           id="password"
                           name="password"
                           type={showPassword ? "text" : "password"}
                           autoComplete={mode === "signup" ? "new-password" : "current-password"}
                           value={password}
-                          onChange={(event) => {
-                            setPassword(event.target.value);
-                            if (errorField === "password") { setErrorField(null); setError(null); }
-                          }}
-                          className="h-10 pr-11"
+                          onChange={(event) => setPassword(event.target.value)}
+                          className="h-11 pr-11"
                           disabled={submitting || transitioning}
                           required
                           minLength={8}
-                          aria-invalid={errorField === "password" ? true : undefined}
-                          aria-describedby={errorField === "password" && error ? "auth-form-error" : undefined}
                         />
                         <button
                           type="button"
-                          className="absolute right-1.5 top-1/2 inline-flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-md max-[768px]:min-h-11 [@media(pointer:coarse)]:min-h-11 max-[768px]:min-w-11 [@media(pointer:coarse)]:min-w-11 text-muted-foreground transition-colors hover:bg-accent/70 hover:text-foreground"
+                          className="absolute right-1.5 top-1/2 inline-flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent/70 hover:text-foreground"
                           onClick={() => setShowPassword((value) => !value)}
                           aria-label={showPassword ? "Hide password" : "Show password"}
-                          aria-pressed={showPassword}
                           disabled={submitting || transitioning}
                         >
-                          {showPassword ? <EyeOff className="h-4 w-4" aria-hidden="true" /> : <Eye className="h-4 w-4" aria-hidden="true" />}
+                          {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                         </button>
                       </div>
                     </div>
@@ -464,26 +401,20 @@ const Login = () => {
 
                   {mode === "signup" && (
                     <div className="space-y-1.5">
-                      <Label htmlFor="confirm" className="text-sm font-medium text-foreground">
+                      <Label htmlFor="confirm" className="text-sm font-medium">
                         Confirm password
                       </Label>
                       <Input
-                        ref={confirmRef}
                         id="confirm"
                         name="confirm"
                         type={showPassword ? "text" : "password"}
                         autoComplete="new-password"
                         value={confirm}
-                        onChange={(event) => {
-                          setConfirm(event.target.value);
-                          if (errorField === "confirm") { setErrorField(null); setError(null); }
-                        }}
-                        className="h-10"
+                        onChange={(event) => setConfirm(event.target.value)}
+                        className="h-11"
                         disabled={submitting || transitioning}
                         required
                         minLength={8}
-                        aria-invalid={errorField === "confirm" ? true : undefined}
-                        aria-describedby={errorField === "confirm" && error ? "auth-form-error" : undefined}
                       />
                     </div>
                   )}
@@ -496,31 +427,31 @@ const Login = () => {
                       </p>
                     )}
                     {error && (
-                      <p id="auth-form-error" className="flex items-center gap-2 rounded-lg border border-destructive/30 bg-destructive/10 px-3 py-2 text-sm text-destructive" role="alert">
-                        <X className="h-4 w-4 flex-shrink-0" aria-hidden="true" />
+                      <p className="flex items-center gap-2 rounded-lg border border-destructive/30 bg-destructive/10 px-3 py-2 text-sm text-destructive" role="alert">
+                        <X className="h-4 w-4 flex-shrink-0" />
                         {error}
                       </p>
                     )}
                     {notice && (
                       <p className="flex items-center gap-2 rounded-lg border border-profit/25 bg-profit/10 px-3 py-2 text-sm text-profit" role="status">
-                        <Check className="h-4 w-4 flex-shrink-0" aria-hidden="true" />
+                        <Check className="h-4 w-4 flex-shrink-0" />
                         {notice}
                       </p>
                     )}
 
                     {showResend && (
-                      <div className="rounded-lg border border-brand/30 bg-brand/5 px-3 py-2 text-sm">
+                      <div className="rounded-lg border border-primary/25 bg-primary/5 px-3 py-2 text-sm">
                         <div className="flex items-center justify-between gap-3">
                           <span className="text-foreground/80">Didn't receive the email?</span>
                           <button
                             type="button"
                             onClick={handleResendConfirmation}
                             disabled={resendLoading}
-                            className="flex items-center gap-1 rounded-sm text-xs font-semibold text-brand-ink underline-offset-4 hover:underline disabled:opacity-60"
+                            className="flex items-center gap-1 rounded-sm text-xs font-semibold text-primary underline-offset-4 hover:underline disabled:opacity-60"
                           >
                             {resendLoading ? (
                               <>
-                                <Loader2 className="h-3 w-3 motion-safe:animate-spin" aria-hidden="true" />
+                                <Loader2 className="h-3 w-3 animate-spin" />
                                 Sending...
                               </>
                             ) : (
@@ -529,14 +460,14 @@ const Login = () => {
                           </button>
                         </div>
                         {resendSuccess && (
-                          <p role="status" className="mt-1 flex items-center gap-1 text-xs text-profit">
-                            <Check className="h-3 w-3" aria-hidden="true" />
+                          <p className="mt-1 flex items-center gap-1 text-xs text-profit">
+                            <Check className="h-3 w-3" />
                             {resendSuccess}
                           </p>
                         )}
                         {resendError && (
-                          <p role="alert" className="mt-1 flex items-center gap-1 text-xs text-destructive">
-                            <X className="h-3 w-3" aria-hidden="true" />
+                          <p className="mt-1 flex items-center gap-1 text-xs text-destructive">
+                            <X className="h-3 w-3" />
                             {resendError}
                           </p>
                         )}
@@ -546,12 +477,12 @@ const Login = () => {
 
                   <Button
                     type="submit"
-                    className="h-10 w-full rounded-md text-sm font-semibold"
+                    className="h-11 w-full rounded-full text-[15px] font-semibold"
                     disabled={submitting || transitioning || !isConfigured}
                   >
                     {submitting ? (
                       <>
-                        <Loader2 className="h-4 w-4 motion-safe:animate-spin" aria-hidden="true" />
+                        <Loader2 className="h-4 w-4 animate-spin" />
                         Please wait...
                       </>
                     ) : (
@@ -563,7 +494,7 @@ const Login = () => {
                 {mode === "reset" && (
                   <button
                     type="button"
-                    className="mt-4 inline-flex items-center gap-1.5 rounded-sm text-sm font-medium text-brand-ink underline-offset-4 hover:underline"
+                    className="mt-4 inline-flex items-center gap-1.5 rounded-sm text-sm font-medium text-primary underline-offset-4 hover:underline"
                     onClick={() => switchMode("signin")}
                   >
                     <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />

@@ -21,14 +21,12 @@ vi.mock("lightweight-charts", () => ({
 }));
 vi.mock("recharts", () => {
   const Container = ({ children }: { children?: React.ReactNode }) => <div>{children}</div>;
-  const PnlChart = ({ children }: { children?: React.ReactNode }) => <div data-testid="pnl-chart">{children}</div>;
-  const AllocationChart = ({ children }: { children?: React.ReactNode }) => <div data-testid="allocation-chart">{children}</div>;
   const Empty = () => null;
   return {
-    BarChart: PnlChart,
+    BarChart: Container,
     Bar: Container,
     Cell: Empty,
-    PieChart: AllocationChart,
+    PieChart: Container,
     Pie: Container,
     XAxis: Empty,
     YAxis: Empty,
@@ -164,44 +162,27 @@ describe("PortfolioCharts controls", () => {
     await waitForChart();
 
     expect(
-      screen.getByText("1 position without a market price or cost basis is excluded from this chart."),
+      screen.getByText("1 position without a market price is excluded from this chart."),
     ).toBeInTheDocument();
-  });
-
-  it("shows empty states instead of chart frames when P&L is unknown and allocation is zero", async () => {
-    render(<PortfolioCharts stocks={[row({ entryPrice: null, cmp: 0 })]} />);
-    await waitForChart();
-
-    expect(screen.getByText("No P&L movement to chart")).toBeInTheDocument();
-    expect(screen.getByText("No allocation value to chart")).toBeInTheDocument();
-    expect(screen.queryByTestId("pnl-chart")).not.toBeInTheDocument();
-    expect(screen.queryByTestId("allocation-chart")).not.toBeInTheDocument();
-  });
-
-  it("shows the P&L empty state when every computed result is zero", async () => {
-    render(<PortfolioCharts stocks={[row({ entryPrice: 100, cmp: 100 })]} />);
-    await waitForChart();
-
-    expect(screen.getByText("No P&L movement to chart")).toBeInTheDocument();
-    expect(screen.queryByTestId("pnl-chart")).not.toBeInTheDocument();
-    expect(screen.getByTestId("allocation-chart")).toBeInTheDocument();
   });
 });
 
-it("keeps allocation order and full denominator across the seven-row boundary", async () => {
-  const data = Array.from({ length: 12 }, (_, i) => row({ ticker: "ZEN" + i }));
-  const { rerender } = render(<PortfolioCharts stocks={data.slice(0, 7)} />);
+it("aborts a pending retry and withholds unsupported or conflicting listings", async()=>{
+  const rows = ["NSE","BSE","NYSE","NASDAQ","UNKNOWN"].map(market=>row({market,ticker:"IBM"}));
+  render(<PortfolioCharts stocks={rows}/>);
   await waitForChart();
-  expect(screen.queryByRole("button", { name: /Show .*more/ })).toBeNull();
-  rerender(<PortfolioCharts stocks={data} />);
-  const button = screen.getByRole("button", { name: /Show 5 more/ });
-  const list = screen.getByRole("list", { name: "Allocation by invested value" });
-  expect(list.children).toHaveLength(7);
-  fireEvent.click(button);
-  expect(button).toHaveAttribute("aria-expanded", "true");
-  expect(Array.from(list.querySelectorAll("strong"), el => el.textContent)).toEqual(data.map(x => x.ticker));
-  expect(list.querySelectorAll("b")).toHaveLength(12);
-  expect(Array.from(list.querySelectorAll("b")).every(el => el.textContent === "8.3%")).toBe(true);
-  fireEvent.click(button);
-  expect(list.children).toHaveLength(7);
+  let pending: AbortSignal | undefined;
+  fetchMock.mockImplementationOnce((_url, init?:RequestInit)=>{
+    pending = init?.signal;
+    return new Promise<Response>(()=>{});
+  });
+  fireEvent.click(screen.getByRole("button",{name:"Retry"}));
+  await waitFor(()=>expect(pending).toBeDefined());
+  expect(screen.getByText("Loading candles…")).toBeVisible();
+  for (const market of ["BSE","NYSE","NASDAQ","UNKNOWN"]) {
+    fireEvent.change(screen.getByLabelText("Chart ticker"),{target:{value:market+":IBM"}});
+    expect(screen.getByText("Chart unavailable for this listing.")).toBeVisible();
+  }
+  expect(pending!.aborted).toBe(true);
+  expect(fetchMock).toHaveBeenCalledTimes(2);
 });

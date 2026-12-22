@@ -4,7 +4,6 @@ import type { PortfolioStock } from "@/data/sampleData";
 import PortfolioTable from "./PortfolioTable";
 
 vi.mock("@/hooks/useLivePrices", () => ({ useLivePrices: () => ({ prices: {} }) }));
-vi.mock("./AddTransactionDialog", () => ({ default: () => <button>Add transaction</button> }));
 vi.mock("./ImportTradesDialog", () => ({ default: () => <button>Import trades</button> }));
 
 const stock = {
@@ -29,7 +28,6 @@ const usStock = {
 
 const setup = (stocks: PortfolioStock[] = [stock], usdInr: number | null = 85) => {
   const props = {
-    onAdd: vi.fn(),
     onImport: vi.fn(),
     onEdit: vi.fn(),
     onDelete: vi.fn(),
@@ -74,7 +72,7 @@ describe("PortfolioTable position identity", () => {
     const dialog = await screen.findByRole("dialog");
     // Labels follow the row's currency: a U.S. row must not read in rupees.
     expect(within(dialog).getByText("Edit Transaction — AAPL ($ USD)")).toBeInTheDocument();
-    expect(within(dialog).getByText("Entry Price ($)")).toBeInTheDocument();
+    expect(within(dialog).getByText("Entry Price ($) *")).toBeInTheDocument();
     expect(within(dialog).getByText("CMP ($) *")).toBeInTheDocument();
     expect(within(dialog).getByText("52W High ($)")).toBeInTheDocument();
     fireEvent.click(within(dialog).getByRole("button", { name: "Save Changes" }));
@@ -94,7 +92,7 @@ describe("PortfolioTable position identity", () => {
     const dialog = await screen.findByRole("dialog");
 
     expect(within(dialog).getByText("Edit Transaction — RELIANCE (₹ INR)")).toBeInTheDocument();
-    expect(within(dialog).getByText("Entry Price (₹)")).toBeInTheDocument();
+    expect(within(dialog).getByText("Entry Price (₹) *")).toBeInTheDocument();
     expect(within(dialog).getByText("CMP (₹) *")).toBeInTheDocument();
   });
 

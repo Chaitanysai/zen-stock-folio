@@ -1,3 +1,4 @@
+import { equityKeys } from "./_lib/nseMaster";
 import { z } from "zod";
 import { requireVerifiedIdentity } from "./_lib/auth";
 import { checkRateLimit, RATE_LIMITS } from "./_lib/ratelimit";
@@ -71,11 +72,14 @@ const fetchUpstox = async (
 ): Promise<Record<string, StockPrice> | null> => {
   const nse = instruments.filter((instrument) => instrument.market === "NSE");
   if (!accessToken || nse.length === 0) return null;
-  const keys = nse.map((instrument) => `NSE_EQ|${instrument.ticker}`).join(",");
+  const mapping=await equityKeys(nse.map(i=>i.ticker)).catch(()=>null);
+  if(!mapping?.size) return null;
+  const keys=[...mapping.values()].join(",");
   const result = await fetchJson<{
     data?: Record<
       string,
       {
+        instrument_token?: string;
         last_price?: number;
         prev_close?: number;
         week_52_high?: number;
@@ -92,7 +96,10 @@ const fetchUpstox = async (
   const now = new Date().toISOString();
   const out: Record<string, StockPrice> = {};
   for (const instrument of nse) {
-    const q = result.data.data?.[`NSE_EQ:${instrument.ticker}`];
+    const key=mapping.get(instrument.ticker);
+    if(!key) continue;
+    const q=Object.values(result.data.data??{}).find(row=>row.instrument_token===key);
+    if(!q || !Number.isFinite(q.last_price) || Number(q.last_price)<=0) continue;
     if (!q || typeof q.last_price !== "number" || typeof q.prev_close !== "number") continue;
     const change = q.last_price - q.prev_close;
     const price: StockPrice = {

@@ -15,13 +15,6 @@ const HOLDINGS: Row[] = [
   { tick: "INFY", abbr: "INF", sector: "IT", value: "₹74,900", pnl: "−₹2,480", up: false },
 ];
 
-// Two entries so the rail spans the same height as the holdings table; the
-// values match the app's own sample watchlist.
-const WATCHLIST = [
-  { tick: "TATAMOTORS", zone: "Entry ₹910–940", status: "In zone", muted: false },
-  { tick: "IRCTC", zone: "Entry ₹830–850", status: "Watching", muted: true },
-];
-
 // Hand-shaped sample series (viewBox 0 0 320 96)
 const LINE =
   "M0 74 C 18 70, 30 76, 46 66 S 76 58, 92 62 S 120 50, 138 52 S 168 40, 186 46 S 214 30, 232 34 S 262 22, 280 26 S 306 14, 320 12";
@@ -38,13 +31,9 @@ function Pnl({ up, children }: { up: boolean; children: string }) {
   );
 }
 
-export default function DashboardPreview({ className }: { className?: string }) {
+export default function DashboardPreview() {
   return (
-    <figure
-      className={["zl-stage", className].filter(Boolean).join(" ")}
-      aria-labelledby="zl-preview-cap"
-      style={{ margin: 0 }}
-    >
+    <figure className="zl-stage zl-in-preview" aria-labelledby="zl-preview-cap" style={{ margin: 0 }}>
       <div className="zl-preview">
         <div className="zl-pv-bar">
           <span className="zl-pv-dots" aria-hidden="true"><i /><i /><i /></span>
@@ -62,9 +51,9 @@ export default function DashboardPreview({ className }: { className?: string }) 
                 +₹1,62,340 (+14.9%)
               </span>
               <div className="zl-pv-split" aria-hidden="true">
-                <span style={{ width: "62%", background: "hsl(0 0% 100% / .92)" }} />
-                <span style={{ width: "26%", background: "hsl(211 80% 82% / .9)" }} />
-                <span style={{ width: "12%", background: "hsl(0 0% 0% / .35)" }} />
+                <span style={{ width: "62%", background: "hsl(0 0% 100% / .9)" }} />
+                <span style={{ width: "26%", background: "hsl(190 90% 75% / .85)" }} />
+                <span style={{ width: "12%", background: "hsl(270 90% 85% / .7)" }} />
               </div>
             </div>
 
@@ -128,16 +117,14 @@ export default function DashboardPreview({ className }: { className?: string }) 
             </div>
 
             <div className="zl-pv-wl">
-              {WATCHLIST.map((w) => (
-                <div key={w.tick} className="zl-pv-wl-chip">
-                  <div style={{ minWidth: 0 }}>
-                    <div className="zl-pv-card-lbl">Watchlist</div>
-                    <div className="zl-pv-wl-name" style={{ marginTop: 4 }}>{w.tick}</div>
-                    <div className="zl-pv-wl-zone">{w.zone}</div>
-                  </div>
-                  <span className="zl-pv-badge" data-tone={w.muted ? "muted" : undefined}>● {w.status}</span>
+              <div className="zl-pv-wl-chip">
+                <div style={{ minWidth: 0 }}>
+                  <div className="zl-pv-card-lbl">Watchlist</div>
+                  <div className="zl-pv-wl-name" style={{ marginTop: 4 }}>TATAMOTORS</div>
+                  <div className="zl-pv-wl-zone">Entry ₹910–940</div>
                 </div>
-              ))}
+                <span className="zl-pv-badge">● In zone</span>
+              </div>
               <div className="zl-pv-alert">
                 <BellRing aria-hidden="true" />
                 <span>Alert: INFY ≤ ₹1,480</span>

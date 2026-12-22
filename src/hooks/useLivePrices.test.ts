@@ -90,6 +90,13 @@ describe("useLivePrices", () => {
     vi.useRealTimers();
   });
 
+  it("rejects negative and non-finite provider marks",async()=>{
+    fetchQuotes.mockResolvedValue(reply({"NSE:A":envelope("A",{quote:quote("A",-1)}),"NSE:B":envelope("B",{quote:quote("B",Infinity)})}));
+    const {result}=renderHook(()=>useLivePrices([nse("A"),nse("B")]));
+    await waitFor(()=>expect(result.current.lastUpdated).toBeTruthy());
+    expect(result.current.prices).toEqual({});
+  });
+
   it("reports the weakest mode across the symbols that returned a quote", async () => {
     fetchQuotes.mockResolvedValue(
       reply({
@@ -184,4 +191,16 @@ describe("useLivePrices", () => {
     await waitFor(() => expect(result.current.loading).toBe(false));
     expect(fetchQuotes).not.toHaveBeenCalled();
   });
+});
+
+it("routes shared feeds only to the matching exchange and preserves duplicate tickers",async()=>{
+  fetchQuotes.mockResolvedValue(reply({
+    "US:IBM":envelope("IBM",{quote:{...quote("IBM",225),market:"US",exchange:"NYQ",currency:"USD"}}),
+    "NSE:IBM":envelope("IBM"),
+  }));
+  const {result}=renderHook(()=>useLivePrices(["NSE","NYSE","NASDAQ","BSE","OTHER"].map(market=>({market,ticker:"IBM"}))));
+  await waitFor(()=>expect(result.current.lastUpdated).toBeTruthy());
+  expect(result.current.prices["NYSE:IBM"].price).toBe(225);
+  expect(result.current.prices["NSE:IBM"].price).toBe(100);
+  expect(Object.keys(result.current.prices).sort()).toEqual(["NSE:IBM","NYSE:IBM"]);
 });

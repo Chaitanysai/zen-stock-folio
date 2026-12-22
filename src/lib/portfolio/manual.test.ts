@@ -65,3 +65,8 @@ describe("buildManualPosition", () => {
     expect(buildManualPosition({ ...base, market: "NSE", dailyChange: 2.5 })?.dailyChange).toBe(2.5);
   });
 });
+
+it("rejects empty ticker segments on entry and preserves valid classes",()=>{
+  for (const ticker of ["BRK..B","BRK.",".B"]) expect(buildManualPosition({...base,market:"US",ticker})).toBeNull();
+  for (const ticker of ["BRK.A","BRK.B"]) expect(buildManualPosition({...base,market:"US",ticker})?.ticker).toBe(ticker);
+});

@@ -1,4 +1,4 @@
-﻿# Cutover checklist
+# Cutover checklist
 
 > **Status (2026-10-28): historical.** Supabase has been removed from the
 > application (adapters, SDK, `api/`, `supabase/`). This document is retained
@@ -96,13 +96,16 @@ Supabase is untouched, so nothing is lost.
 - [ ] **[approval]** Move traffic: point the production domain at the Pages
       project, or flip the hosting target
 - [ ] Watch errors, 401/403 rates, and Firestore read/write counts for 24â€“48 h
-- [ ] Keep `vercel.json` and `api/` deployed and idle as the rollback path
+- [x] ~~Keep `vercel.json` and `api/` deployed and idle as the rollback path~~ —
+      **obsolete.** Both were deleted with the migration; the current rollback
+      procedure is `docs/operations/rollback.md` (re-promote a previous
+      Cloudflare Pages deployment).
 
 Exit gate: a full session on production (sign in, edit, reload, prices, news,
 AI) with no unexpected errors and no split between identity and data.
-Rollback: re-point the domain to Vercel (Supabase build). Because Supabase was
-never written to during this phase, rollback loses only sessions created on
-Firebase after the switch.
+Rollback: **see `docs/operations/rollback.md`.** The Vercel/Supabase path
+described here originally no longer exists, so the only viable rollback is
+re-promoting the previous Cloudflare Pages deployment.
 
 ## Phase 5 â€” Observe (no changes)
 

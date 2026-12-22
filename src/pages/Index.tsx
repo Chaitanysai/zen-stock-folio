@@ -1,121 +1,159 @@
-import { lazy, Suspense, useState, useEffect, useRef, useCallback, useMemo } from "react";
-import { useParams, useNavigate } from "react-router-dom";
+import { openGross, type ContractEvidence } from "@/lib/contractEvidence";
+import CompanyArtwork from "@/components/CompanyArtwork";
+import { currentQuote, eligibleFx } from "@/lib/financialIntegrity";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { useState, useEffect, useRef, useCallback, useMemo } from "react";
 import { useTheme } from "next-themes";
-import { Activity, AlertTriangle, Loader2 } from "lucide-react";
+import { TrendingUp, BarChart3, Zap, Sparkles, Wallet, Award, ArrowUpRight, ArrowDownRight } from "lucide-react";
+import { useSearchParams } from "react-router-dom";
+import { readSection, sectionParams, type Section, type TradeTab } from "@/lib/sections";
+import ApplicationShell from "@/components/ApplicationShell";
 import "@/styles/dashboard.css";
-import "@/styles/screens.css";
+import "@/styles/c2.css";
 import {
-  portfolioData as initialData,
-  tradeStrategies as initialTrades,
-  watchlistData as initialWatchlist,
-  PortfolioStock, TradeStrategy, WatchlistStock, PriceAlert, TradeJournalEntry,
-  FnOTrade, fnOTradesData, getSectorAllocation,
+  PortfolioStock,
+  TradeStrategy,
+  WatchlistStock,
+  PriceAlert, TradeJournalEntry,
+  calcInvestedValue, calcFinalValue, calcProfitLoss, getSectorAllocation,
+  FnOTrade, getWatchlistStatus, serializeFnO, fnoResult, fnoSummary, fnoMoney, calcFnOPnL, fmtExpiry,
 } from "@/data/sampleData";
-import MarketIndexStrip      from "@/components/MarketIndexStrip";
-import HealthPanel           from "@/components/HealthPanel";
-import SymbolSearch          from "@/components/SymbolSearch";
+import PortfolioTable        from "@/components/PortfolioTable";
+import TradeStrategyTable    from "@/components/TradeStrategyTable";
+import FnOTable             from "@/components/FnOTable";
+import WatchlistTable        from "@/components/WatchlistTable";
+import PortfolioCharts       from "@/components/PortfolioCharts";
+import RiskAnalysis          from "@/components/RiskAnalysis";
+import TradeAnalytics        from "@/components/TradeAnalytics";
+import TradeHistory          from "@/components/TradeHistory";
+import TradeJournal          from "@/components/TradeJournal";
+import SectorDiversification from "@/components/SectorDiversification";
+import PriceAlerts           from "@/components/PriceAlerts";
+import AIInsights            from "@/components/AIInsights";
+import StockNewsFeed         from "@/components/StockNewsFeed";
+import ExportPortfolio       from "@/components/ExportPortfolio";
+import BrokerSyncCard        from "@/components/BrokerSyncCard";
 import AuthModal             from "@/components/AuthModal";
-import LogoMark              from "@/components/LogoMark";
-import NotFound              from "@/pages/NotFound";
-import { TooltipProvider } from "@/components/ui/tooltip";
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { useToast }          from "@/hooks/use-toast";
 import { useLivePrices }     from "@/hooks/useLivePrices";
 import { useMarketStatus }   from "@/hooks/useMarketStatus";
 import { useFxRate }         from "@/hooks/useFxRate";
-import {
-  usePortfolioSync, displayNameKeyFor, loadDisplayNameFromServer, saveDisplayNameToServer, PortfolioSnapshot,
-} from "@/hooks/usePortfolioSync";
-import { useBrokerConnections } from "@/hooks/useBrokerConnections";
-import { visibleStockIndices } from "@/lib/brokers/visibility";
+import { usePortfolioSync, displayNameKeyFor, loadDisplayNameFromServer, saveDisplayNameToServer, PortfolioSnapshot } from "@/hooks/usePortfolioSync";
+import { fetchCandles } from "@/lib/market-data/client";
 import type { Execution } from "@/lib/data/snapshotTypes";
+import type { UTCTimestamp } from "lightweight-charts";
 import { useAuth }           from "@/contexts/AuthContext";
-import { accountResetPatch, journalNotesPatch } from "@/lib/portfolio/snapshotUpdates";
-import {
-  planBrokerImport, type BrokerImportOutcome, type BrokerImportRequest,
-} from "@/lib/portfolio/brokerImport";
+import { buildTrendSeries, isSameTradingDay } from "@/lib/trading";
+import { journalNotesPatch } from "@/lib/portfolio/snapshotUpdates";
 import { evaluateAlerts } from "@/lib/portfolio/priceAlerts";
-import {
-  currencyOf, isValidPrice, marketOf, portfolioTotals, positionKey, quoteFor, toInrStocks,
-} from "@/lib/portfolio/valuation";
-import { instrumentKey } from "@/lib/market-data/symbols";
-import type { Instrument, Market } from "@/lib/market-data/types";
-import { bestPerformer, describeAiTeaser } from "@/lib/dashboard/presentation";
-import { dataModeLabel } from "@/lib/market-data/freshness.ts";
-import { computeMetrics, dailyMovers, toHoldingRow } from "@/lib/dashboard/overview";
-import { buildPositions, unrealisedByHolding } from "@/lib/portfolio/positions";
-import { greeting, signedPct, stagger } from "@/lib/dashboard/format";
-import { MobileMenu, Rail, TopBar } from "@/components/dashboard/Shell";
-import PortfolioDashboard from "@/components/dashboard/PortfolioDashboard";
-import PortfolioCharts from "@/components/PortfolioCharts";
-import { SectionSkeleton } from "@/components/dashboard/SectionSkeleton";
-import { readBrokerCallback } from "@/lib/brokers/client";
-import { useThemeReveal } from "@/hooks/useThemeReveal";
-import { BalanceCard, StatGrid, UnrealisedCard } from "@/components/dashboard/Summary";
-import { HoldingsCard } from "@/components/dashboard/Holdings";
-import { HoldingCharts } from "@/components/dashboard/HoldingCharts";
-import { FnoCard, InsightCard, PriceChartCard, SectorCard, WatchlistCard } from "@/components/dashboard/Sections";
-import { NAV_ITEMS, PAGE_TITLES, navItem, type ActiveTab } from "@/components/dashboard/nav";
-import { sectionFromSlug, sectionPath } from "@/lib/navigation/routes";
+import { currencyOf, dayPnlInr, isValidPrice, portfolioTotals, positionKey, quoteFor, realisedPnlInr, toInrStocks } from "@/lib/portfolio/valuation";
+import { formatNative } from "@/lib/portfolio/display";
+import { candleMarket } from "@/lib/portfolio/valuation";
+import type { ListingInstrument } from "@/hooks/useLivePrices";
+import type { Market } from "@/lib/market-data/types";
 
-/**
- * Section code splitting.
- *
- * Overview is the landing section and stays in the dashboard chunk; every
- * other surface is fetched the first time it is opened. That keeps the
- * dashboard's initial download to the overview's own dependencies instead of
- * the whole app: the trade tables, analytics, journal, import/export, brokers
- * screen and the markdown renderer (AI insights, assistant) are only needed
- * after a navigation. The URL already selects the section, so the chunk a deep
- * link needs is requested on that first render, behind the same skeleton.
- *
- * The Portfolio section is deliberately NOT split: it renders recharts, which
- * the overview's own P&L chart already loads, so splitting it would add a
- * round-trip to the most-used destination to save a few kilobytes.
- *
- * The Charts section is not split either, for the same reason: its charts are
- * the section's whole content, and it shares the recharts chunk the Portfolio
- * section already needs.
- */
-const TradeStrategyTable    = lazy(() => import("@/components/TradeStrategyTable"));
-const FnOTable              = lazy(() => import("@/components/FnOTable"));
-const WatchlistTable        = lazy(() => import("@/components/WatchlistTable"));
-const TradeAnalytics        = lazy(() => import("@/components/TradeAnalytics"));
-const MarketCalendarView    = lazy(() => import("@/components/market-calendar/MarketCalendarView"));
-const TradeHistory          = lazy(() => import("@/components/TradeHistory"));
-const TradeJournal          = lazy(() => import("@/components/TradeJournal"));
-const SectorDiversification = lazy(() => import("@/components/SectorDiversification"));
-const PriceAlerts           = lazy(() => import("@/components/PriceAlerts"));
-const AIInsights            = lazy(() => import("@/components/AIInsights"));
-const StockNewsFeed         = lazy(() => import("@/components/StockNewsFeed"));
-const ExportPortfolio       = lazy(() => import("@/components/ExportPortfolio"));
-const BrokerSyncCard        = lazy(() => import("@/components/BrokerSyncCard"));
-const Brokers               = lazy(() => import("@/components/dashboard/Brokers"));
-const AssistantRoot         = lazy(() => import("@/components/assistant/AssistantRoot"));
+// ─── Types ────────────────────────────────────────────────────────────────────
+// ─── Helpers ──────────────────────────────────────────────────────────────────
+function fmt(n: number) {
+  if (Math.abs(n) >= 100000) return `₹${(n / 100000).toFixed(2)}L`;
+  if (Math.abs(n) >= 1000)   return `₹${(n / 1000).toFixed(1)}K`;
+  return `₹${Math.abs(n).toFixed(0)}`;
+}
 
+function sign(n: number) { return !n ? "" : n > 0 ? "+" : "−"; }
+
+// Styles live in src/styles/dashboard.css (imported above).
+
+// Match the chart tokens without changing slice order or weights.
+const SECTOR_PALETTE = [1, 2, 3, 4, 5, 6].map(i => "hsl(var(--chart-" + i + "))");
+
+
+
+// ─── Holdings Breakdown ───────────────────────────────────────────────────────
+// Real per-holding figures only (current value, invested, unrealised P&L).
+// Replaces an earlier month-by-month line that was synthesised from sine waves.
+type BreakdownMetric = "compare" | "value" | "invested" | "pnl";
+
+function HoldingsBreakdown({ stocks, metric }: { stocks: PortfolioStock[]; metric: BreakdownMetric }) {
+  const items = stocks
+    .filter(s => s.status === "Active" && isValidPrice(s.cmp))
+    .map(s => {
+      const inv = calcInvestedValue(s);
+      const cur = calcFinalValue(s);
+      return { key: positionKey(s), ticker: s.ticker, inv, cur, pnl: cur - inv, pct: inv > 0 ? (cur - inv) / inv * 100 : 0 };
+    })
+    .map(i => ({ ...i, v: metric === "compare" || metric === "value" ? i.cur : metric === "invested" ? i.inv : i.pnl }))
+    .sort((a, b) => Math.abs(b.v) - Math.abs(a.v))
+    .slice(0, 6);
+
+  if (items.length === 0) {
+    return <div className="zf-empty">No priced active holdings for this breakdown.</div>;
+  }
+
+  if(metric==="compare"){
+    const scale=Math.max(...items.flatMap(i=>[i.inv,i.cur]))
+    return <ul className="c2-columns" aria-label="Holdings breakdown">{items.map(i=>
+      <li key={i.key}>
+        <strong style={{color:!i.pnl?undefined:i.pnl<0?"var(--red)":"var(--green)"}}>{sign(i.pct)}{Math.abs(i.pct).toFixed(1)}%</strong>
+        <span className="c2-column" data-result={i.pnl<0?"loss":i.pnl>0?"gain":"flat"} aria-hidden="true">
+          <i style={{height:100*i.cur/scale+"%"}}/>
+          <b style={{height:100*i.inv/scale+"%"}}/>
+        </span>
+        <strong>{i.ticker}</strong><span>{fmt(i.inv)} → {fmt(i.cur)}</span>
+      </li>)}</ul>
+  }
+  const maxV = Math.max(...items.map(i => Math.abs(i.v))) || 1;
+
+  return (
+    <ul className="zf-hbar-list" aria-label="Holdings breakdown" style={{ listStyle: "none", margin: 0 }}>
+      {items.map(i => {
+        const pos = metric !== "pnl" || i.v >= 0;
+        const fill = metric === "pnl"
+          ? (!i.v ? "var(--tx-500)" : pos ? "var(--green)" : "var(--red)")
+          : metric === "invested" ? "var(--accent-2)" : "var(--grad-accent)";
+        return (
+          <li key={i.key} className="zf-hbar">
+            <span className="zf-hbar-name" title={i.ticker}>{i.ticker}</span>
+            <span className="zf-hbar-track" aria-hidden="true">
+              <span className="zf-hbar-fill" style={{ width: `${Math.abs(i.v) / maxV * (metric==="pnl"?50:100)}%`, marginLeft:metric==="pnl"?`${50 + Math.min(0,i.v)/maxV*50}%`:0, background: fill }} />
+            </span>
+            <span className="zf-hbar-val">
+              {metric === "pnl" ? `${sign(i.v)}${fmt(Math.abs(i.v))}` : fmt(i.v)}
+              <small style={{ color: !i.pct ? undefined : i.pct > 0 ? "var(--green)" : "var(--red)" }}>
+                {sign(i.pct)}{Math.abs(i.pct).toFixed(1)}%
+              </small>
+            </span>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
 
 // ════════════════════════════════════════════════════════════════════════════
 export default function Index() {
-  const params = useParams();
-  const navigate = useNavigate();
+  const [params, setParams] = useSearchParams();
+  const { section: { id: tab }, subtab: tradesSubTab } = readSection(params);
+  const [tradeSlot, setTradeSlot] = useState<HTMLDivElement | null>(null);
+  const goTo = (id: Section, subtab?: TradeTab) => {
+    const next = sectionParams(params, id, subtab);
+    if (next.toString() !== params.toString()) setParams(next);
+  };
+  const setTradesSubTab = (subtab: TradeTab) => goTo("trades", subtab);
+  const [lookup,setLookup]=useState({section:tab,symbol:""})
+  const [chartCurrency,setChartCurrency]=useState<"INR"|"USD">("INR")
+  const [loadedScope,setLoadedScope] = useState<string | null>(null);
+  const content=useRef<HTMLElement>(null)
+  useEffect(()=>{
+    if(content.current)content.current.scrollTop=0
+    document.getElementById("section-title")?.focus({preventScroll:true})
+  },[tab,tradesSubTab])
+  const [breakdownMetric, setBreakdownMetric] = useState<BreakdownMetric>("compare");
 
-  // The URL selects the section. `undefined` (bare /dashboard) -> default
-  // section; an unknown segment -> null, which renders Not Found below.
-  const sectionId = sectionFromSlug(params.section);
-  // A safe value for hooks that must run unconditionally; the body gates the
-  // actual render on `sectionId`, so this fallback is never displayed.
-  const tab: ActiveTab = sectionId ?? "overview";
-
-  const renderedTab = tab;
-  const [chartScrollSignal, setChartScrollSignal] = useState(0);
-  const [mobileNav, setMobileNav] = useState(false);
-
-  // One theme source: next-themes (App.tsx), persisted under localStorage "theme".
-  // The old dashboard-only "zf-dark" flag is migrated once so a previous
-  // light/dark choice is preserved.
+  // One theme source: next-themes (App.tsx). The old dashboard-only "zf-dark"
+  // flag is migrated once so an existing light/dark choice is preserved.
   const { resolvedTheme, setTheme } = useTheme();
-  const switchTheme = useThemeReveal();
-  const theme = resolvedTheme === "light" ? "light" : "dark";
+  const darkMode = resolvedTheme !== "light";
   useEffect(() => {
     try {
       const legacy = localStorage.getItem("zf-dark");
@@ -125,44 +163,23 @@ export default function Index() {
     } catch { /* storage unavailable: keep the provider default */ }
   }, [setTheme]);
 
-  // Render directly from the URL. CSS handles entrance without queuing stale tabs.
-  const goTo = useCallback((id: ActiveTab) => {
-    setMobileNav(false);
-    navigate(sectionPath(id));
-  }, [navigate]);
-
-
-
-  // A broker callback lands on the callback route with a short status query
-  // string; open the Brokers section so the result is visible, then the section
-  // clears the URL.
-  useEffect(() => {
-    if (readBrokerCallback()) goTo("brokers");
-  }, [goTo]);
-
   const { user, signOut, loading: authLoading } = useAuth();
-  // Mobile utilities replace the navigation sheet, so its original item unmounts.
-  const restoreUtilityFocus = (selector: string) => (event: Event) => {
-    const target = [selector, ".zf-menu-btn"]
-      .map(query => document.querySelector<HTMLElement>(query))
-      .find(element => element?.getClientRects().length);
-    if (target) {
-      event.preventDefault();
-      target.focus({ preventScroll: true });
-    }
-  };
-  const [showAuth,   setShowAuth]   = useState(false);
-  const [helpOpen,   setHelpOpen]   = useState(false);
-  const [infoOpen,   setInfoOpen]   = useState(false);
-  const searchOrigin = useRef<HTMLElement | null>(null);
-  const [searchOpen, setSearchOpen] = useState(false);
-  const [assistantOpen, setAssistantOpen] = useState(false);
-  const [nameOpen,   setNameOpen]   = useState(false);
-  const [displayName,  setDisplayName]  = useState("");
-  const [nameInput,    setNameInput]    = useState("");
-  const [nameSaving,   setNameSaving]   = useState(false);
 
-  const { toast } = useToast();
+  useEffect(()=>{
+    const node=content.current
+    if(!node)return
+    const warning=document.querySelector(".firebase-emulator-warning")
+    const measure=()=>{
+      node.style.setProperty("--gutter",(node.offsetWidth-node.clientWidth)+"px")
+      document.body.style.setProperty("--local-warning",(warning?.getBoundingClientRect().height??0)+"px")
+    }
+    measure()
+    if(typeof ResizeObserver==="undefined")return
+    const observer=new ResizeObserver(measure)
+    observer.observe(node)
+    if(warning)observer.observe(warning)
+    return ()=>{observer.disconnect();document.body.style.removeProperty("--local-warning")}
+  },[user,authLoading,loadedScope])
 
   const handleSaveDisplayName = async () => {
     const name = nameInput.trim();
@@ -173,7 +190,8 @@ export default function Index() {
       // the change survives a failed cloud write.
       localStorage.setItem(displayNameKeyFor(user?.id), name);
       setDisplayName(name);
-      // Persist through the neutral data-store abstraction (users/{uid}).
+      // Persist through the neutral data-store abstraction, which writes
+      // users/{uid} in Firestore.
       if (user?.id) {
         const error = await saveDisplayNameToServer(user.id, name);
         if (error) {
@@ -184,7 +202,7 @@ export default function Index() {
           });
         }
       }
-      setNameOpen(false);
+      setSettingsOpen(false);
       setNameInput("");
     } finally {
       setNameSaving(false);
@@ -222,59 +240,82 @@ export default function Index() {
     return () => { cancelled = true; };
   }, [user?.id]);
 
+  const [showAuth,  setShowAuth]  = useState(false);
+  const [settingsOpen, setSettingsOpen] = useState(false);
+  const [displayName,  setDisplayName]  = useState("");
+  const [nameInput,    setNameInput]    = useState("");
+  const [nameSaving,   setNameSaving]   = useState(false);
+
+
   // Per-account data is never seeded from a shared/global cache. State starts
-  // empty and is filled by the scoped loader effect below once the session is
-  // known, so one account can never render another's rows.
+  // empty and is filled by the scoped loader effect below once the Firebase
+  // session is known, so one account can never render another's rows.
   const [stocks,    setStocks]    = useState<PortfolioStock[]>([]);
   const [trades,    setTrades]    = useState<TradeStrategy[]>([]);
   const [watchlist, setWatchlist] = useState<WatchlistStock[]>([]);
   const [alerts,    setAlerts]    = useState<PriceAlert[]>([]);
+  const [evidence,setEvidence] = useState<ContractEvidence>({});
   const [fnoTrades, setFnoTrades] = useState<FnOTrade[]>([]);
   const [executions, setExecutions] = useState<Execution[]>([]);
   const [selectedChartKey, setSelectedChartKey] = useState<string | null>(null);
-  const [searchedSymbol, setSearchedSymbol] = useState<string | null>(null);
+  const [dashboardCandleRange, setDashboardCandleRange] = useState<"1d"|"5d"|"1mo">("1d");
 
-  // A disconnected broker's rows stay in the snapshot but stop being presented
-  // as live portfolio data; this list decides which rows those are.
-  const { connections: brokerConnections, refresh: refreshBrokerConnections } =
-    useBrokerConnections(user?.id, authLoading);
-  const [tradesSubTab, setTradesSubTab] = useState<"equity"|"fno">("equity");
-  const [chartRange, setChartRange] = useState<"1d"|"5d"|"1mo">("1d");
-  const [ready, setReady] = useState(false);
-  const [syncNotice, setSyncNotice] = useState<string | null>(null);
-
+  const { toast }         = useToast();
   const { load, save }    = usePortfolioSync(user?.id);
-  // Instruments, not bare symbols: `INFY` on NSE and `INFY` on the NYSE are
-  // different listings. Prices must also cover alert-only tickers, because a
-  // price alert on a symbol that is not held has no row in `stocks`.
-  const instruments: Instrument[] = useMemo(() => {
+  // Prices must cover alert-only tickers too: a price alert on a symbol that is
+  // not held has no row in `stocks`, so a stocks-only list would silently never
+  // evaluate it. Alerts are NSE-only by construction.
+  const instruments: ListingInstrument[] = useMemo(() => {
     const seen = new Set<string>();
-    const list: Instrument[] = [];
-    const add = (instrument: Instrument) => {
-      const key = instrumentKey(instrument);
+    const list: ListingInstrument[] = [];
+    const add = (instrument: ListingInstrument) => {
+      const key = positionKey(instrument);
       if (seen.has(key)) return;
       seen.add(key);
       list.push(instrument);
     };
+    for (const row of watchlist) add({market:"NSE",ticker:row.stockName});
+    for (const row of trades) add({market:"NSE",ticker:row.ticker});
     for (const stock of stocks) add({ market: stock.market ?? "NSE", ticker: stock.ticker });
     for (const alert of alerts) {
       if (!alert.triggered && !alert.dismissedAt) add({ market: "NSE", ticker: alert.ticker });
     }
     return list;
-  }, [stocks, alerts]);
-  // Alerts are NSE-only by construction; the set must cover holdings and
-  // pending alert tickers so a watch-only alert is still evaluated.
-  const alertEligibleTickers = useMemo(() => {
-    const set = new Set<string>();
-    for (const stock of stocks) if ((stock.market ?? "NSE") === "NSE") set.add(stock.ticker);
-    for (const alert of alerts) if (!alert.triggered && !alert.dismissedAt) set.add(alert.ticker);
-    return set;
-  }, [stocks, alerts]);
-  const { prices, dataMode, sourceLabel, refresh, error: priceError, loading: pricesLoading, lastUpdated } = useLivePrices(instruments);
-  // Exchange status: clock + NSE calendar only (Asia/Kolkata). Data/API
-  // availability is a separate signal: a successful price response must never
-  // make the exchange look live after 15:30 IST.
+  }, [stocks, alerts, watchlist, trades]);
+  const nseTickers = useMemo(
+    () => stocks.filter((s) => (s.market ?? "NSE") === "NSE").map((s) => s.ticker),
+    [stocks],
+  );
+  const alertTickers = useMemo(
+    () => alerts.filter((a) => !a.triggered && !a.dismissedAt).map((a) => a.ticker),
+    [alerts],
+  );
+  // Must cover both NSE holdings and pending alert tickers: `evaluateAlerts`
+  // ignores quotes for tickers outside this set, and a watch-only alert on an
+  // unheld symbol must still be evaluated.
+  const activeTickers = useMemo(
+    () => new Set([...nseTickers, ...alertTickers]),
+    [nseTickers, alertTickers],
+  );
+  const { prices, envelopes, dataMode, refresh, error: priceError } = useLivePrices(instruments);
+  // Exchange status: clock + NSE calendar only (Asia/Kolkata). Shared by every
+  // market indicator in the app.
   const market = useMarketStatus();
+  const [clock,setClock] = useState(Date.now);
+  useEffect(()=>{
+    const timer = setInterval(()=>setClock(Date.now()),5000);
+    return ()=>clearInterval(timer);
+  },[]);
+  const signals = useMemo(()=>{
+    const now = Math.max(clock,Date.now());
+    return Object.fromEntries(Object.entries(envelopes ?? {}).flatMap(([key,e]) =>
+      !priceError && market.isOpen && key.startsWith("NSE:") && currentQuote(e,"NSE",now)
+        ? [[key,{price:e.quote!.price!,asOf:e.exchangeTimestamp!}] as const] : []));
+  },[clock,envelopes,market.isOpen,priceError]);
+  // Data/API availability is deliberately a SEPARATE signal — a successful
+  // price response must never make the exchange look live after 15:30 IST.
+  const quoteLabel = Object.values(envelopes ?? {}).some(e=>e.stale || e.cached) ? "Stale reference quotes" :
+    dataMode==="realtime" && !Object.keys(signals).length ? "Unverified reference quotes" : { unknown: "Awaiting quotes", realtime: "Real-time quotes", delayed: "Delayed quotes", eod: "End-of-day quotes" }[dataMode];
   const snapshotRef = useRef<PortfolioSnapshot>({ stocks, trades, watchlist, alerts, fnoTrades, executions });
   const loadSeqRef = useRef(0);
 
@@ -288,245 +329,202 @@ export default function Index() {
       setTrades(snapshot.trades);
       setWatchlist(snapshot.watchlist);
       setAlerts(snapshot.alerts);
+      setEvidence({});
       setFnoTrades(snapshot.fnoTrades);
       setExecutions(snapshot.executions ?? []);
       snapshotRef.current = snapshot;
       return;
     }
 
-    // Signed-out demo view only. Sample data is never seeded into an account.
     if (user?.id) return;
-
-    const demo: PortfolioSnapshot = {
-      stocks: initialData,
-      trades: initialTrades,
-      watchlist: initialWatchlist,
-      alerts: [],
-      fnoTrades: fnOTradesData,
-      executions: [],
-    };
-    setStocks(demo.stocks);
-    setTrades(demo.trades);
-    setWatchlist(demo.watchlist);
-    setAlerts(demo.alerts);
-    setFnoTrades(demo.fnoTrades);
+    setStocks([]);
+    setTrades([]);
+    setWatchlist([]);
+    setAlerts([]);
+    setEvidence({});
+    setFnoTrades([]);
     setExecutions([]);
-    snapshotRef.current = demo;
-    const firstActive = initialData.find((stock) => stock.status === "Active");
-    setSelectedChartKey(firstActive ? positionKey(firstActive) : null);
+    snapshotRef.current = { stocks: [], trades: [], watchlist: [], alerts: [], fnoTrades: [], executions: [] };
+    setSelectedChartKey(null);
   }, [user?.id]);
 
   /**
    * Re-reads the caller's snapshot. Each load carries a sequence number, so a
    * slow reply from an earlier scope can never overwrite the current account.
    */
+  const [loadFailed,setLoadFailed] = useState(false);
   const reloadPortfolio = useCallback(async (): Promise<void> => {
     const seq = ++loadSeqRef.current;
-    const result = await load();
+    const result = await load().catch(() => ({snapshot:null,status:"degraded"}));
     if (seq !== loadSeqRef.current) return;
-    if (result.status === "degraded") {
-      setSyncNotice(result.error ?? "Cloud sync is unavailable right now. Showing and saving on this device only.");
-    }
     applyLoadedSnapshot(result.snapshot);
-  }, [applyLoadedSnapshot, load]);
+    setLoadFailed(result.status === "degraded");
+    setLoadedScope(user?.id ?? "guest");
+  }, [applyLoadedSnapshot, load, user?.id]);
 
   useEffect(() => {
-    // Wait until the session is resolved so we never load the wrong scope.
+    // Wait until the Firebase session is resolved so we never load the wrong scope.
     if (authLoading) return;
-
-    let cancelled = false;
-    const empty: PortfolioSnapshot = {
-      stocks: [], trades: [], watchlist: [], alerts: [], fnoTrades: [], executions: [],
-    };
 
     // Hard reset first: on sign-out or account switch the previous account's
     // rows must disappear even when the new scope has nothing to load.
-    setReady(false);
-    setSyncNotice(null);
+    const empty: PortfolioSnapshot = {
+      stocks: [], trades: [], watchlist: [], alerts: [], fnoTrades: [], executions: [],
+    };
     setStocks([]);
     setTrades([]);
     setWatchlist([]);
     setAlerts([]);
+    setEvidence({});
     setFnoTrades([]);
     setExecutions([]);
     setSelectedChartKey(null);
-    setSearchedSymbol(null);
     snapshotRef.current = empty;
 
-    void reloadPortfolio()
-      .then(() => { if (!cancelled) setReady(true); })
-      .catch(() => {
-        if (cancelled) return;
-        setSyncNotice("Your saved portfolio could not be loaded. Check your connection and reload.");
-        setReady(true);
-      });
+    setLoadedScope(null);
+    void reloadPortfolio();
 
     return () => {
-      cancelled = true;
       // Invalidate any read started for this scope.
       loadSeqRef.current += 1;
     };
   }, [reloadPortfolio, authLoading, user?.id]);
 
-  const persistSnapshot = useCallback(async (nextSnapshot: PortfolioSnapshot, actionLabel?: string) => {
-    const error = await save(nextSnapshot);
-    if (error) {
-      toast({ title: `${actionLabel ?? "Changes"} saved locally`, description: "Cloud sync could not be completed.", variant: "destructive" });
-    }
+  // Serialize whole-document writes. Build each patch against the last accepted
+  // snapshot so an alert arriving during an edit cannot overwrite that edit.
+  const writes = useRef<Promise<boolean> | null>(null);
+  const applySnapshot = useCallback((
+    change: (current: PortfolioSnapshot) => Partial<PortfolioSnapshot> | null,
+    localAction?: string,
+  ) => {
+    const scope = loadSeqRef.current;
+    const run = async () => {
+      if (scope !== loadSeqRef.current) return false;
+      const current = snapshotRef.current;
+      const partial = change(current);
+      if (!partial) return false;
+      const next = { ...current, ...partial };
+      const publish = () => {
+        snapshotRef.current = next;
+        if (partial.stocks) setStocks(partial.stocks);
+        if (partial.trades) setTrades(partial.trades);
+        if (partial.watchlist) setWatchlist(partial.watchlist);
+        if (partial.alerts) setAlerts(partial.alerts);
+        if (partial.fnoTrades) setFnoTrades(partial.fnoTrades);
+        if (partial.executions) setExecutions(partial.executions);
+      };
+      // Only existing local-first operations (alerts and deletions) opt in.
+      if (localAction) publish();
+      try {
+        const error = await save({...next, fnoTrades:serializeFnO(next.fnoTrades)}, !localAction);
+        if (scope !== loadSeqRef.current) return false;
+        if (!error) {
+          if (!localAction) publish();
+          return true;
+        }
+      } catch {
+        // A rejected transport is also an unacknowledged write.
+      }
+      if (localAction && scope === loadSeqRef.current) {
+        toast({title: localAction + " pending cloud sync", description: "Cloud sync could not be completed.", variant:"destructive"});
+      }
+      return false;
+    };
+    const result = writes.current ? writes.current.then(run, run) : run();
+    writes.current = result;
+    const clear = () => { if (writes.current === result) writes.current = null; };
+    void result.then(clear, clear);
+    return result;
   }, [save, toast]);
-
-  const applySnapshot = useCallback(async (partial: Partial<PortfolioSnapshot>, actionLabel?: string) => {
-    const nextSnapshot: PortfolioSnapshot = { ...snapshotRef.current, ...partial };
-    snapshotRef.current = nextSnapshot;
-    if (partial.stocks)    setStocks(partial.stocks);
-    if (partial.trades)    setTrades(partial.trades);
-    if (partial.watchlist) setWatchlist(partial.watchlist);
-    if (partial.alerts)    setAlerts(partial.alerts);
-    if (partial.fnoTrades) setFnoTrades(partial.fnoTrades);
-    if (partial.executions) setExecutions(partial.executions);
-    await persistSnapshot(nextSnapshot, actionLabel);
-  }, [persistSnapshot]);
 
   const live = useMemo(() => stocks.map((stock) => {
     const livePrice = quoteFor(prices, stock);
-    return livePrice?.price
-      ? {
-          ...stock,
-          cmp: livePrice.price,
-          weekHigh52: isValidPrice(livePrice.weekHigh52) ? livePrice.weekHigh52 : stock.weekHigh52,
-          weekLow52: isValidPrice(livePrice.weekLow52) ? livePrice.weekLow52 : stock.weekLow52,
-          dailyChange: livePrice.change,
-        }
-      : stock;
+    return livePrice && isValidPrice(livePrice.price) ? { ...stock, cmp: livePrice.price, weekHigh52: isValidPrice(livePrice.weekHigh52) ? livePrice.weekHigh52 : stock.weekHigh52, weekLow52: isValidPrice(livePrice.weekLow52) ? livePrice.weekLow52 : stock.weekLow52, dailyChange: livePrice.change } : stock;
   }), [prices, stocks]);
 
-  // Disconnecting a broker hides its rows rather than deleting them, so the
-  // stored snapshot keeps every historical row. `visibleIndices` is the map back
-  // to the stored rows: `live` stays index-aligned with `stocks` because the lot
-  // editor addresses a saved row by position, and only the display copies below
-  // drop the disconnected account's rows.
-  const visibleIndices = useMemo(
-    () => visibleStockIndices(stocks, brokerConnections),
-    [stocks, brokerConnections],
-  );
-  const visibleLive = useMemo(
-    () => visibleIndices.map((index) => live[index]),
-    [visibleIndices, live],
-  );
-  const visibleStocks = useMemo(
-    () => visibleIndices.map((index) => stocks[index]),
-    [visibleIndices, stocks],
-  );
-
-  const handlePortfolioAdd    = useCallback((stock: PortfolioStock) => { void applySnapshot({ stocks: [...snapshotRef.current.stocks, stock] }, "Portfolio update"); }, [applySnapshot]);
-  /**
-   * Broker statements are authoritative for their own rows only. The plan
-   * removes/replaces previous rows of the same broker and keeps every manual,
-   * INDmoney and other-broker row untouched. The whole snapshot is persisted
-   * with one write; a cloud failure leaves the complete local copy intact and
-   * is reported back to the dialog instead of losing the replacement.
-   */
-  const handlePortfolioImport = useCallback(async (request: BrokerImportRequest): Promise<BrokerImportOutcome> => {
-    const plan = planBrokerImport(snapshotRef.current.stocks, request);
-    if (plan.error) {
-      return {
-        ok: false, added: 0, replaced: 0, retained: 0, excluded: plan.excluded, message: plan.error,
-      };
-    }
-
-    const nextSnapshot: PortfolioSnapshot = { ...snapshotRef.current, stocks: plan.nextStocks };
-    // Persist before committing the UI so the screen never claims a replacement
-    // the store did not accept. `save` writes the local cache first.
-    const persistenceError = await save(nextSnapshot);
-    snapshotRef.current = nextSnapshot;
-    setStocks(plan.nextStocks);
-
-    return {
-      ok: true,
-      source: request.source ?? "manual",
-      added: plan.added,
-      replaced: plan.replaced,
-      retained: plan.retained,
-      excluded: plan.excluded,
-      persistenceError,
-    };
-  }, [save]);
-  // `live` is a map of `stocks`, so an index into `live` names the same stored
-  // row in the snapshot. Lot-level edit/delete must use that index: two lots of
-  // one ticker share a `positionKey`, so a key would hit both.
-  const handleLotEdit = useCallback((index: number, updatedStock: PortfolioStock) => {
-    const previous = snapshotRef.current.stocks[index];
-    if (!previous) return;
-    const nextStocks = [...snapshotRef.current.stocks];
-    nextStocks[index] = updatedStock;
-    // Trades and alerts are NSE-only, so renaming a U.S. row must not touch
+  const handlePortfolioAdd = (stock: PortfolioStock) =>
+    applySnapshot(current => ({ stocks: [...current.stocks, stock] }));
+  const handlePortfolioImport = (rows: PortfolioStock[]) =>
+    applySnapshot(current => ({ stocks: [...current.stocks, ...rows] }));
+  const handlePortfolioEdit   = useCallback((key: string, updatedStock: PortfolioStock) => applySnapshot(current => {
+    const previous = current.stocks.find((s) => positionKey(s) === key);
+    if (!previous) return null;
+    const nextStocks = current.stocks.map((s) => positionKey(s) === key ? updatedStock : s);
+    // Trades and alerts are NSE-only, so a rename of a U.S. row must not touch
     // them even when the ticker happens to match an Indian symbol.
-    const isNse = (previous.market ?? "NSE") === "NSE";
+    const isNse = (previous?.market ?? "NSE") === "NSE";
     const nextTrades = isNse
-      ? snapshotRef.current.trades.map((t) => t.ticker === previous.ticker ? { ...t, ticker: updatedStock.ticker, livePrice: updatedStock.cmp } : t)
-      : snapshotRef.current.trades;
+      ? current.trades.map((t) => t.ticker === previous?.ticker ? { ...t, ticker: updatedStock.ticker, livePrice: updatedStock.cmp } : t)
+      : current.trades;
     const nextAlerts = isNse
-      ? snapshotRef.current.alerts.map((a) => a.ticker === previous.ticker ? { ...a, ticker: updatedStock.ticker } : a)
-      : snapshotRef.current.alerts;
-    void applySnapshot({ stocks: nextStocks, trades: nextTrades, alerts: nextAlerts }, "Transaction update");
-  }, [applySnapshot]);
-  const handleLotDelete = useCallback((index: number) => {
-    const previous = snapshotRef.current.stocks[index];
-    if (!previous) return;
-    const nextStocks = snapshotRef.current.stocks.filter((_, i) => i !== index);
-    const isNse = (previous.market ?? "NSE") === "NSE";
+      ? current.alerts.map((a) => a.ticker === previous?.ticker ? { ...a, ticker: updatedStock.ticker } : a)
+      : current.alerts;
+    return { stocks: nextStocks, trades: nextTrades, alerts: nextAlerts };
+  }), [applySnapshot]);
+  const handlePortfolioDelete = useCallback((key: string) => applySnapshot(current => {
+    const previous = current.stocks.find((s) => positionKey(s) === key);
+    if (!previous) return null;
+    const nextStocks = current.stocks.filter((s) => positionKey(s) !== key);
+    const isNse = (previous?.market ?? "NSE") === "NSE";
     const nextTrades = isNse
-      ? snapshotRef.current.trades.filter((t) => t.ticker !== previous.ticker)
-      : snapshotRef.current.trades;
+      ? current.trades.filter((t) => t.ticker !== previous?.ticker)
+      : current.trades;
     const nextAlerts = isNse
-      ? snapshotRef.current.alerts.filter((a) => a.ticker !== previous.ticker)
-      : snapshotRef.current.alerts;
-    if (selectedChartKey === positionKey(previous)) {
+      ? current.alerts.filter((a) => a.ticker !== previous?.ticker)
+      : current.alerts;
+    if (selectedChartKey === key) {
       const nextActive = nextStocks.find((s) => s.status === "Active");
       setSelectedChartKey(nextActive ? positionKey(nextActive) : null);
     }
-    void applySnapshot({ stocks: nextStocks, trades: nextTrades, alerts: nextAlerts }, "Transaction deletion");
-  }, [applySnapshot, selectedChartKey]);
-  // The table sees the filtered rows, so its lot index is a position in that
-  // view. Translate it back to the stored row before editing or deleting.
-  const handleVisibleLotEdit = useCallback((visibleIndex: number, updated: PortfolioStock) => {
-    const storedIndex = visibleIndices[visibleIndex];
-    if (storedIndex === undefined) return;
-    handleLotEdit(storedIndex, updated);
-  }, [visibleIndices, handleLotEdit]);
-  const handleVisibleLotDelete = useCallback((visibleIndex: number) => {
-    const storedIndex = visibleIndices[visibleIndex];
-    if (storedIndex === undefined) return;
-    handleLotDelete(storedIndex);
-  }, [visibleIndices, handleLotDelete]);
-  const handleAccountReset   = useCallback(() => {
-    setSelectedChartKey(null);
-    void applySnapshot(accountResetPatch(), "Account reset");
-  }, [applySnapshot]);
-  const handleTradeEdit       = useCallback((originalTicker: string, updatedTrade: TradeStrategy) => { void applySnapshot({ trades: snapshotRef.current.trades.map((t) => t.ticker === originalTicker ? updatedTrade : t) }, "Trade update"); }, [applySnapshot]);
-  const handleTradeDelete     = useCallback((ticker: string) => { void applySnapshot({ trades: snapshotRef.current.trades.filter((t) => t.ticker !== ticker) }, "Trade deletion"); }, [applySnapshot]);
-  const handleWatchlistAdd    = useCallback((stock: WatchlistStock) => { void applySnapshot({ watchlist: [...snapshotRef.current.watchlist, stock] }, "Watchlist update"); }, [applySnapshot]);
-  const handleWatchlistEdit   = useCallback((originalName: string, updatedStock: WatchlistStock) => { void applySnapshot({ watchlist: snapshotRef.current.watchlist.map((s) => s.stockName === originalName ? updatedStock : s) }, "Watchlist update"); }, [applySnapshot]);
-  const handleWatchlistDelete = useCallback((stockName: string) => { void applySnapshot({ watchlist: snapshotRef.current.watchlist.filter((s) => s.stockName !== stockName) }, "Watchlist deletion"); }, [applySnapshot]);
-  const handleBrokerImport = useCallback((nextStocks: PortfolioStock[], label: string) => {
-    void applySnapshot({ stocks: nextStocks }, label);
-  }, [applySnapshot]);
-  const handleJournalNotesUpdate = useCallback((ticker: string, notes: TradeJournalEntry) => {
-    void applySnapshot(journalNotesPatch(snapshotRef.current, ticker, notes), "Journal update");
-  }, [applySnapshot]);
-  const handleAlertAdd        = useCallback((alert: PriceAlert) => { void applySnapshot({ alerts: [...snapshotRef.current.alerts, alert] }, "Alert update"); }, [applySnapshot]);
-  const handleAlertDelete     = useCallback((id: string) => { void applySnapshot({ alerts: snapshotRef.current.alerts.filter((a) => a.id !== id) }, "Alert update"); }, [applySnapshot]);
-  const handleAlertDismiss    = useCallback((id: string) => {
+    return { stocks: nextStocks, trades: nextTrades, alerts: nextAlerts };
+  }, "Transaction deletion"), [applySnapshot, selectedChartKey]);
+  const handleCreateSetup = (setup: TradeStrategy) => applySnapshot(current =>
+    current.trades.some(t => t.ticker.toUpperCase() === setup.ticker) ? null : {trades:[...current.trades, setup]});
+  const handleTradeEdit = (ticker: string, updated: TradeStrategy) => applySnapshot(current =>
+    current.trades.some(t => t.ticker === ticker) ? {trades:current.trades.map(t => t.ticker === ticker ? updated : t)} : null);
+  const handleTradeDelete = (ticker: string) => applySnapshot(current =>
+    ({trades:current.trades.filter(t => t.ticker !== ticker)}), "Trade deletion");
+  const handleWatchlistAdd = (stock: WatchlistStock) => applySnapshot(current =>
+    ({watchlist:[...current.watchlist, stock]}));
+  const handleWatchlistEdit = (name: string, updated: WatchlistStock) => applySnapshot(current =>
+    ({watchlist:current.watchlist.map(s => s.stockName === name ? updated : s)}));
+  const handleWatchlistDelete = (name: string) => applySnapshot(current =>
+    ({watchlist:current.watchlist.filter(s => s.stockName !== name)}), "Watchlist deletion");
+  const handleJournalNotesUpdate = (ticker: string, notes: TradeJournalEntry) => {
+    const key = ticker.includes(":") ? ticker : "NSE:" + ticker;
+    return applySnapshot(current => current.stocks.some(s => positionKey(s) === key)
+      ? journalNotesPatch(current, key, notes) : null);
+  };
+  const handleAlertAdd = (alert: PriceAlert) => applySnapshot(current =>
+    ({alerts:[...current.alerts, alert]}));
+  const handleAlertEdit = (alert: PriceAlert) => applySnapshot(current =>
+    ({alerts:current.alerts.map(a => a.id === alert.id ? alert : a)}));
+  const handleAlertDelete = (id: string) => applySnapshot(current =>
+    ({alerts:current.alerts.filter(a => a.id !== id)}), "Alert update");
+  const handleAlertDismiss = (id: string) => {
     const dismissedAt = new Date().toISOString();
-    void applySnapshot({ alerts: snapshotRef.current.alerts.map((a) => a.id === id ? { ...a, dismissedAt } : a) }, "Alert update");
-  }, [applySnapshot]);
-  const handleFnoTradesUpdate = useCallback((nextTrades: FnOTrade[]) => {
-    const sanitize = (t: FnOTrade) => { const { ltp, dayChange, iv, delta, ...rest } = t; return rest; };
-    const prev = JSON.stringify(snapshotRef.current.fnoTrades.map(sanitize));
-    const next = JSON.stringify(nextTrades.map(sanitize));
-    if (prev === next) { snapshotRef.current = { ...snapshotRef.current, fnoTrades: nextTrades }; setFnoTrades(nextTrades); return; }
-    void applySnapshot({ fnoTrades: nextTrades }, "F&O update");
-  }, [applySnapshot]);
+    void applySnapshot(current => ({alerts:current.alerts.map(a => a.id === id ? {...a, dismissedAt} : a)}), "Alert update");
+  };
+  const fnoSaving = useRef(false);
+  const handleFnoTradesUpdate = useCallback(async (nextTrades: FnOTrade[]) => {
+    if (fnoSaving.current) return false;
+    const previous = snapshotRef.current;
+    const clean = serializeFnO(nextTrades);
+    if (JSON.stringify(serializeFnO(previous.fnoTrades)) === JSON.stringify(clean)) {
+      if (JSON.stringify(previous.fnoTrades) !== JSON.stringify(nextTrades)) setFnoTrades(nextTrades);
+      return true;
+    }
+    fnoSaving.current = true;
+    try {
+      if (!await applySnapshot(() => ({fnoTrades:nextTrades}))) throw new Error("Write not acknowledged");
+      return true;
+    } catch {
+      toast({title:"F&O changes not confirmed",description:"Check your connection and retry.",variant:"destructive"});
+      return false;
+    } finally {
+      fnoSaving.current = false;
+    }
+  }, [applySnapshot,toast]);
 
   // Alerts are evaluated only while this app is open, against quotes the
   // dashboard already polls. A quote must be a recent, timestamped observation
@@ -534,363 +532,715 @@ export default function Index() {
   // invalidates the whole pass. Triggered and dismissed alerts are terminal,
   // so a repeated price refresh cannot notify twice.
   useEffect(() => {
+    if (loadFailed || loadedScope !== user?.id) return;
     const { alerts: nextAlerts, newlyTriggered } = evaluateAlerts(
       snapshotRef.current.alerts,
-      prices,
+      signals,
       {
         refreshFailed: priceError !== null,
-        activeTickers: alertEligibleTickers,
+        activeTickers,
       },
     );
     if (newlyTriggered.length === 0) return;
 
-    void applySnapshot({ alerts: nextAlerts }, "Alert trigger");
+    void applySnapshot(current => ({alerts:current.alerts.map(alert => {
+      const triggered = nextAlerts.find(a => a.id === alert.id && a.triggered);
+      return triggered && !alert.dismissedAt ? {...triggered, ticker:alert.ticker} : alert;
+    })}), "Alert trigger");
     toast({
       title: newlyTriggered.length === 1 ? "Price alert triggered" : `${newlyTriggered.length} price alerts triggered`,
       description: newlyTriggered
         .map((a) => `${a.ticker} ${a.direction === "above" ? "≥" : "≤"} ₹${a.targetPrice}`)
         .join(" · "),
     });
-  }, [prices, alerts, applySnapshot, toast, priceError, alertEligibleTickers]);
+  }, [signals, alerts, applySnapshot, toast, priceError, activeTickers,loadFailed,loadedScope,user?.id]);
 
-  // ── Derived, display-only values ──────────────────────────────────────────
+
+  const activePos   = live.filter(s => s.status === "Active");
+  const closedPos   = live.filter(s => s.status !== "Active");
+  const closedStocks = closedPos.filter(s=>isValidPrice(s.exitPrice));
+
   // One USD→INR rate for every U.S. row, fetched only when one exists. The hook
-  // sits above the early returns so hook order never changes.
-  const hasUsd = visibleLive.some((stock) => currencyOf(stock) === "USD");
-  const { rate: usdInr, stale: fxStale, asOf: fxAsOf, loading: fxLoading } = useFxRate({ enabled: hasUsd });
-  const fxCached = hasUsd && usdInr !== null && fxStale;
+  // sits above the early returns so hook order never changes. A cached rate is
+  // flagged so converted totals are never mistaken for live ones.
+  const unknownCurrency = live.filter(s => currencyOf(s) === "Unknown").length;
+  const hasUsd = live.some((s) => currencyOf(s) === "USD");
+  const { rate: rawRate, stale: fxStale, asOf: fxAsOf, loading: fxLoading } = useFxRate({ enabled: hasUsd });
+  const usdInr = eligibleFx(rawRate,fxStale,fxAsOf,Date.now());
+  const fxCached = hasUsd && rawRate !== null && fxStale;
   // Only the observation date the server supplied; never invent a timestamp.
   const fxAsOfDate = fxAsOf && /^\d{4}-\d{2}-\d{2}/.test(fxAsOf) ? fxAsOf.slice(0, 10) : null;
-  // `stale` is also true for a rate returned with no observation time, so a
-  // missing date reads as unverified rather than cached.
+  // `stale` is also true for a rate the server returned with no observation
+  // time, so a missing date is "unverified", not "cached".
   const fxUntimed = fxCached && fxAsOfDate === null;
-  const fxNote = fxCached ? (fxUntimed ? "unverified FX" : "cached FX") : null;
 
-  const m = useMemo(
-    () => computeMetrics(visibleLive, fnoTrades, prices, new Date(), usdInr),
-    [visibleLive, fnoTrades, prices, usdInr],
-  );
-  const movers = useMemo(() => dailyMovers(visibleLive, prices, usdInr), [visibleLive, prices, usdInr]);
-  const dayLabel = market.isOpen ? "Today" : "Last session";
-  const totals = useMemo(
-    () => portfolioTotals(m.active.map((stock) => ({ stock, cmp: stock.cmp })), usdInr),
-    [m.active, usdInr],
-  );
-  // Every aggregate widget below reads INR rows. `toInrStocks` drops USD rows
-  // when no rate exists, so each widget that consumes it is given the note.
-  const inrView = useMemo(() => toInrStocks(visibleLive, usdInr), [visibleLive, usdInr]);
+  // USD rows without a rate are excluded and disclosed; they are never summed
+  // in as zero (see `totals.incomplete` below).
+  const totals = portfolioTotals(activePos.map((stock) => ({ stock, cmp: stock.cmp })), usdInr);
+
+  const equityInvested   = totals.investedInr;
+  const activeCurr       = totals.valueInr;
+  const unrealisedPnl    = totals.pricePnlInr;
+  const realisedRows = closedStocks.filter(s=>realisedPnlInr(s,usdInr)!==null);
+  const realisedPnl = realisedRows.reduce((sum, stock) => {
+    const pnl = realisedPnlInr(stock, usdInr);
+    return pnl === null ? sum : sum + pnl;
+  }, 0);
+
+  const fnoOpen        = fnoTrades.filter(t => t.status === "Open");
+  const fnoClosed      = fnoTrades.filter(t => t.status !== "Open");
+  const summary = fnoSummary(fnoTrades);
+  // The endpoint can return underlying spot without exchange time.
+  const pricedContracts = fnoOpen.map(t=>openGross(t,evidence)).filter(Number.isFinite);
+  const fnoUnrealised = pricedContracts.length ? pricedContracts.reduce((sum,v)=>sum+v,0) : NaN;
+  const fnoRealised = summary.gross;
+  const invested = equityInvested;
+  const current = activeCurr;
+  const pnl = unrealisedPnl;
+  const pnlPct         = invested > 0 ? pnl / invested * 100 : 0;
+
+  const totalRealised = realisedRows.length ? realisedPnl : null;
+
+
+  const winners  = closedStocks.filter(s => calcProfitLoss(s) > 0);
+  const winRate  = closedStocks.length > 0 ? winners.length / closedStocks.length * 100 : 0;
+  const today    = new Date();
+  // Only exchange-timed moves and recorded same-day exits contribute.
+  // Keep a partial sum when another asset class or currency is unavailable.
+  const moves = activePos.flatMap(stock=>{
+    const envelope = envelopes?.[positionKey(stock)];
+    if (priceError || !currentQuote(envelope,stock.market ?? "NSE",today.getTime())) return [];
+    const day = dayPnlInr(stock,envelope.quote?.change ?? null,usdInr);
+    return day !== null && Number.isFinite(day) ? [day] : [];
+  });
+  const exitsToday = closedPos.filter(s=>isSameTradingDay(s.exitDate,today));
+  const equityToday = exitsToday.flatMap(stock=>{
+    const pnl = realisedPnlInr(stock,usdInr);
+    return pnl !== null && Number.isFinite(pnl) ? [pnl] : [];
+  });
+  const todayRealisedExcluded = exitsToday.some(s=>currencyOf(s)==="USD" && usdInr===null);
+  const contractsToday = fnoClosed.filter(t=>isSameTradingDay(t.exitDate,today));
+  const components = [...moves,...equityToday,...contractsToday.map(t=>calcFnOPnL(t)).filter(Number.isFinite)];
+  const dayAvailable = components.length > 0;
+  const partialDay = components.length < activePos.length+exitsToday.length+contractsToday.length+fnoOpen.length;
+  const todayPnl = components.reduce((sum,value)=>sum+value,0);
+
+  const performers = activePos.filter(s => s.entryPrice > 0 && isValidPrice(s.cmp)).map(s => ({ ticker: s.ticker, pct: (s.cmp - s.entryPrice) / s.entryPrice * 100 })).sort((a, b) => b.pct - a.pct);
+  const best  = performers[0];
+  const worst = performers[performers.length - 1];
+
+  useEffect(() => {
+    const nextKey = selectedChartKey && activePos.some((s) => positionKey(s) === selectedChartKey)
+      ? selectedChartKey
+      : activePos[0]
+        ? positionKey(activePos[0])
+        : null;
+    if (nextKey !== selectedChartKey) setSelectedChartKey(nextKey);
+  }, [activePos, selectedChartKey]);
+
+  const selectedChartStock     = activePos.find((s) => positionKey(s) === selectedChartKey) ?? activePos[0] ?? null;
+  const dashboardMarket = selectedChartStock && candleMarket(selectedChartStock, activePos);
+  const selectedChartPrice     = selectedChartStock ? quoteFor(prices, selectedChartStock) : undefined;
+  const selectedChartDayPct = selectedChartStock && !priceError &&
+    currentQuote(envelopes?.[positionKey(selectedChartStock)],selectedChartStock.market ?? "NSE",Date.now())
+    ? selectedChartPrice?.changePercent ?? null : null;
+  const fnoMarked=fnoOpen.length>0 && Number.isFinite(fnoUnrealised)
+  const hasMarkedValue=totals.pricedCount>0
+  const partialValue = totals.pricedCount < activePos.length || fnoOpen.length>0;
+  const inrView = toInrStocks(live, usdInr);
+  // `toInrStocks` drops USD rows when no rate exists, so every view built on it
+  // must disclose the exclusion instead of presenting a partial INR picture.
+  // Loading is not a failure: wait for the rate to settle null before warning.
   const inrViewIncomplete = hasUsd && !fxLoading && usdInr === null;
-  const inrViewNote = inrViewIncomplete
-    ? "U.S. holdings are excluded from this INR view until the USD→INR rate is available."
-    : null;
-  const homePositions = useMemo(() => buildPositions(inrView).positions, [inrView]);
-  const homeUnrealised = useMemo(
-    () => unrealisedByHolding(homePositions, usdInr),
-    [homePositions, usdInr],
-  );
-  const holdingRows = useMemo(
-    () => inrView.filter((stock) => stock.status === "Active").map(toHoldingRow),
-    [inrView],
-  );
-  // The chart grid only needs three fields per holding. Deriving it once keeps
-  // a new array from being handed to the memoised grid on every unrelated
-  // render (a dialog opening, the assistant toggling, a quote arriving).
-  const holdingChartSpecs = useMemo(
-    () => holdingRows.map((row) => ({ symbol: row.ticker, name: row.name, market: row.market })),
-    [holdingRows],
-  );
-  const sectors = useMemo(() => getSectorAllocation(inrView), [inrView]);
-  const chartInstruments = useMemo(
-    () => m.active.map((stock) => ({ key: positionKey(stock), ticker: stock.ticker })),
-    [m.active],
-  );
+  const pricedUsd = activePos.filter(s=>currencyOf(s)==="USD" && isValidPrice(s.cmp));
+  const nativeUsd = pricedUsd.reduce((sum,s)=>sum+s.cmp*s.quantity,0);
+  const inrViewNote = inrViewIncomplete ? (
+    <p className="zf-kpi-sub" role="status" style={{ color: "var(--amber)", marginTop: 6 }}>
+      {fxLoading?"Loading FX. ":""}U.S. holdings are excluded from this INR view until the USD→INR rate is available.
+    </p>
+  ) : hasUsd && usdInr!==null ? <p className="c2-coverage">USD values including closed results translated at reporting FX, not transaction-date FX.</p> : null;
+  const derivativeSummary = fnoClosed.length ? <p className="c2-coverage">
+    F&amp;O realised (INR) / Gross {fnoMoney(summary.gross)} ({summary.grossCount}/{summary.closed})
+    / Net {fnoMoney(summary.net)} ({summary.netCount}/{summary.closed}) / Net wins {summary.wins} of {summary.netCount} including {summary.flat} flat
+  </p> : null;
+  const sectors = getSectorAllocation(inrView).map(s=>({name:s.sector,val:s.value,pct:s.percentage})).sort((a,b)=>b.val-a.val)
+  const SECTOR_COLORS = SECTOR_PALETTE;
 
-  // Keep the chart on a held position when the held set changes.
-  useEffect(() => {
-    const keys = m.active.map(positionKey);
-    const next = selectedChartKey && keys.includes(selectedChartKey) ? selectedChartKey : keys[0] ?? null;
-    if (next !== selectedChartKey) setSelectedChartKey(next);
-  }, [m.active, selectedChartKey]);
-
-  const chartHeld = !searchedSymbol
-    ? m.active.find((stock) => positionKey(stock) === selectedChartKey) ?? m.active[0] ?? null
-    : null;
-  const chartSymbol = searchedSymbol ?? chartHeld?.ticker ?? null;
-  const chartMarket: Market = chartHeld ? marketOf(chartHeld) : "NSE";
-  const chartSelectedKey = searchedSymbol ? null : chartHeld ? positionKey(chartHeld) : null;
-  const chartQuote = useMemo(
-    () => (chartHeld && isValidPrice(chartHeld.cmp)
-      ? {
-          price: chartHeld.cmp,
-          pct: quoteFor(prices, chartHeld)?.changePercent ?? null,
-          currency: currencyOf(chartHeld),
-        }
-      : null),
-    [chartHeld, prices],
-  );
-  const inrNotice = inrViewNote ? (
-    <div className="zf-notice" role="status" style={{ marginBottom: 12 }}>
-      <AlertTriangle aria-hidden="true" />
-      <span>{inrViewNote}</span>
-    </div>
-  ) : null;
-  const userEmail = user?.email ?? "";
-  const userName = displayName || userEmail.split("@")[0] || "Trader";
-  const openFno = useCallback(() => { setTradesSubTab("fno"); goTo("trades"); }, [goTo]);
-  const triggeredAlerts = useMemo(() => alerts.filter((a) => a.triggered && !a.dismissedAt), [alerts]);
-  // One handler for both chart pickers: selecting a held row clears any
-  // searched symbol, so the two controls must agree on that.
-  const selectChartPosition = useCallback((key: string) => {
-    setSearchedSymbol(null);
-    setSelectedChartKey(key);
-  }, []);
-
-  const handleSearchSelect = useCallback((hit: { symbol: string }) => {
-    setSearchedSymbol(hit.symbol.replace(/\.(NS|BO)$/i, "").toUpperCase());
-    setSearchOpen(false);
-    setChartScrollSignal((n) => n + 1);
-    goTo("overview");
-  }, [goTo]);
-
-  // Scroll after the selected chart has mounted.
-  useEffect(() => {
-    if (chartScrollSignal === 0 || renderedTab !== "overview") return;
-    const raf = requestAnimationFrame(() =>
-      document.getElementById("zf-chart-title")?.scrollIntoView?.({ block: "center" }),
-    );
-    return () => cancelAnimationFrame(raf);
-  }, [chartScrollSignal, renderedTab]);
-
-  const refreshStatus = priceError ? "Price refresh failed" : pricesLoading ? "Refreshing prices" : lastUpdated ? "Prices updated" : "";
-  const istClock = useMemo(
-    () => new Intl.DateTimeFormat("en-GB", {
-      timeZone: "Asia/Kolkata",
-      hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23",
-    }),
-    [],
-  );
-  const priceBadge = priceError
-    ? "Prices unavailable"
-    : pricesLoading
-      ? "Refreshing prices"
-      : sourceLabel
-        ? `${sourceLabel} prices`
-        : "Prices";
-
-  if (authLoading) return (
-    <div className="zf" style={{ alignItems: "center", justifyContent: "center" }} role="status" aria-live="polite">
-      <div className="zf-empty-state">
-        <Loader2 className="zf-spin" size={26} aria-hidden="true" />
-        <p className="zf-empty-body">Loading your portfolio…</p>
+  if (authLoading || (user && loadedScope !== user.id)) return (
+    <div className="zf" style={{ alignItems:"center", justifyContent:"center" }} role="status" aria-live="polite">
+      <div style={{ textAlign:"center" }}>
+        <div className="zf-spin" style={{ width:32, height:32, border:"2.5px solid var(--bd-100)", borderTopColor:"var(--action-ink)", borderRadius:"50%", margin:"0 auto 12px" }} />
+        <div style={{ fontSize:12, color:"var(--tx-400)", fontFamily:"var(--ff-mono)" }}>Loading your portfolio…</div>
       </div>
     </div>
   );
 
   if (!user) return (
     <>
-      <div className="zf" style={{ alignItems: "center", justifyContent: "center" }}>
-        <main className="zf-card" style={{ maxWidth: 440, padding: 12 }}>
-          <div className="zf-empty-state">
-            <LogoMark size={44} />
-            <h1 className="zf-card-title" style={{ fontSize: 22, marginTop: 8 }}>Sign in to ZenFolio</h1>
-            <p className="zf-empty-body">Your portfolio, trades and watchlist are private to your account.</p>
-            <div className="zf-empty-actions">
-              <button type="button" className="zf-btn zf-btn-primary" onClick={() => setShowAuth(true)}>Sign in</button>
+      <style>{`
+        .lp { min-height:100vh; background:hsl(220 16% 97%); font-family:var(--font-ui); display:flex; flex-direction:column; }
+        .lp-nav { background:#fff; border-bottom:1px solid hsl(220 14% 89%); padding:0 40px; height:60px; display:flex; align-items:center; justify-content:space-between; }
+        .lp-brand { display:flex; align-items:center; gap:10px; }
+        .lp-logo { width:30px; height:30px; background:hsl(220 85% 48%); border-radius:8px; display:flex; align-items:center; justify-content:center; }
+        .lp-name { font-size:16px; font-weight:700; color:hsl(220 25% 10%); letter-spacing:-.3px; }
+        .lp-signin-btn { background:hsl(220 85% 48%); color:white; border:none; padding:8px 20px; border-radius:8px; font-size:13px; font-weight:600; cursor:pointer; font-family:inherit; transition:background .15s; }
+        .lp-signin-btn:hover { background:hsl(220 85% 42%); }
+        .lp-hero { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:60px 24px; text-align:center; }
+        .lp-hero-badge { display:inline-flex; align-items:center; gap:6px; background:hsl(220 85% 48% / .08); color:hsl(220 85% 48%); border:1px solid hsl(220 85% 48% / .2); border-radius:20px; padding:5px 14px; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.08em; margin-bottom:24px; }
+        .lp-hero-dot { width:5px; height:5px; border-radius:50%; background:hsl(152 70% 38%); }
+        .lp-h1 { font-size:clamp(32px,5vw,52px); font-weight:800; color:hsl(220 25% 10%); line-height:1.1; letter-spacing:-1.5px; max-width:680px; margin-bottom:18px; }
+        .lp-h1 span { color:hsl(220 85% 48%); }
+        .lp-sub { font-size:16px; color:hsl(220 12% 52%); max-width:500px; line-height:1.6; margin-bottom:36px; }
+        .lp-cta-row { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; }
+        .lp-cta-primary { background:hsl(220 85% 48%); color:white; border:none; padding:12px 30px; border-radius:9px; font-size:14px; font-weight:700; cursor:pointer; font-family:inherit; transition:all .15s; }
+        .lp-cta-primary:hover { background:hsl(220 85% 42%); transform:translateY(-1px); }
+        .lp-cta-ghost { background:transparent; color:hsl(220 85% 48%); border:1.5px solid hsl(220 14% 89%); padding:12px 30px; border-radius:9px; font-size:14px; font-weight:600; cursor:pointer; font-family:inherit; transition:all .15s; }
+        .lp-cta-ghost:hover { background:hsl(220 85% 48% / .05); border-color:hsl(220 85% 48% / .3); }
+        .lp-features { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; max-width:840px; width:100%; margin-top:60px; }
+        .lp-feat { background:#fff; border:1px solid hsl(220 14% 89%); border-radius:12px; padding:24px 20px; text-align:left; }
+        .lp-feat-icon { width:38px; height:38px; border-radius:9px; background:hsl(220 85% 48% / .08); border:1px solid hsl(220 85% 48% / .18); display:flex; align-items:center; justify-content:center; margin-bottom:12px; font-size:18px; }
+        .lp-feat-title { font-size:13.5px; font-weight:700; color:hsl(220 25% 10%); margin-bottom:6px; }
+        .lp-feat-desc { font-size:12px; color:hsl(220 12% 52%); line-height:1.6; }
+        @media(max-width:640px){ .lp-features{grid-template-columns:1fr;} .lp-h1{font-size:30px;} }
+      `}</style>
+      <div className="lp">
+        <nav className="lp-nav">
+          <div className="lp-brand">
+            <div className="lp-logo">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M2 13L5.5 4.5L10 9L12 6.5L14 13H2Z" fill="white" /></svg>
             </div>
+            <span className="lp-name">ZenFolio</span>
           </div>
-        </main>
+          <button className="lp-signin-btn" onClick={() => setShowAuth(true)}>Sign in</button>
+        </nav>
+        <div className="lp-hero">
+          <div className="lp-hero-badge"><div className="lp-hero-dot" />NSE Live Prices · AI-Powered</div>
+          <h1 className="lp-h1">Track your <span>Indian stocks</span> like a pro trader</h1>
+          <p className="lp-sub">Real-time portfolio tracking, AI-powered insights, trade journal, and sector analysis — built for NSE/BSE investors.</p>
+          <div className="lp-cta-row">
+            <button className="lp-cta-primary" onClick={() => setShowAuth(true)}>Get started free →</button>
+            <button className="lp-cta-ghost" onClick={() => setShowAuth(true)}>Sign in to your account</button>
+          </div>
+          <div className="lp-features">
+            {[
+              { icon:"📊", title:"Live Portfolio Tracker", desc:"Real-time NSE prices via Upstox with 5-tier fallback. Watch your P&L update every 60 seconds during market hours." },
+              { icon:"🤖", title:"AI Portfolio Analyst", desc:"Powered by Groq's Llama 3.3 70B. Get instant analysis, risk assessment, and actionable trade recommendations." },
+              { icon:"📈", title:"Trade Journal & Analytics", desc:"Track every trade with entry/exit, win rate, sector allocation, and performance charts. Know what's working." },
+            ].map(f => (
+              <div key={f.title} className="lp-feat">
+                <div className="lp-feat-icon">{f.icon}</div>
+                <div className="lp-feat-title">{f.title}</div>
+                <div className="lp-feat-desc">{f.desc}</div>
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
       <AuthModal open={showAuth} onOpenChange={setShowAuth} />
     </>
   );
 
-  // An unknown section under /dashboard/… is a real 404, not a silent fallback
-  // to Overview, so a mistyped or stale bookmark says so.
-  if (sectionId === null) return <NotFound />;
-
-  const loading = !ready;
-  const pnlSentence = m.active.length > 0 || m.fnoOpen.length > 0
-    ? <>Open positions are <strong>{m.pnl >= 0 ? "up" : "down"} {signedPct(m.pnlPct)}</strong> against cost.</>
-    : "Add your first trade to start tracking performance.";
-
   return (
-    <TooltipProvider delayDuration={150}>
-      <div data-screen={renderedTab} className={`zf${renderedTab === "overview" ? " zf-home" : ""}`}>
-        <a className="zf-skip" href="#zf-main">Skip to content</a>
+    <>
+      <div className="zf shell" data-section={tab}>
+        <Dialog open={settingsOpen} onOpenChange={setSettingsOpen}>
+          <DialogContent>
+            <DialogHeader><DialogTitle>Account settings</DialogTitle></DialogHeader>
+            <form className="c2-fields" onSubmit={e=>{e.preventDefault();void handleSaveDisplayName()}}>
+              <label>Display name<input value={nameInput} maxLength={60} required onChange={e=>setNameInput(e.target.value)}/></label>
+              <button disabled={nameSaving||!nameInput.trim()}>{nameSaving?"Saving…":"Save name"}</button>
+            </form>
+            <button onClick={()=>{setSettingsOpen(false);goTo("holdings")}}>Manage broker connections</button>
+          </DialogContent>
+        </Dialog>
+        <div className="shell-trade-slot" ref={setTradeSlot} />
+        <ApplicationShell active={tab} navigate={goTo} market={market} refresh={refresh}
+          symbols={[
+            ...live.map(s=>({label:s.ticker+" · "+(s.market ?? "NSE")+" · "+(s.stockName||"Equity")+" · Holdings",section:"holdings" as const,market:s.market ?? "NSE",symbol:s.ticker})),
+            ...watchlist.map(w=>({label:w.stockName+" · Watchlist",section:"watchlist" as const,market:"NSE",symbol:w.stockName}))
+          ]}
+          find={(section,symbol)=>{setLookup({section,symbol});goTo(section)}}
+          profile={()=>{setNameInput(displayName);setSettingsOpen(true)}}
+          email={user.email ?? "Account"} signOut={signOut} onAdd={handlePortfolioAdd} triggerTarget={tradeSlot} />
+        <main className="zf-content" ref={content} id="portfolio-content" tabIndex={-1}>
+          <div className="c2-page" key={tab}>
+            {unknownCurrency > 0 && <p className="c2-coverage" role="status">Currency unknown on {unknownCurrency} {unknownCurrency===1?"record":"records"}. Excluded from currency totals and charts.</p>}
+            {tab === "overview" && (<>
 
-        <Rail
-          tab={tab}
-          onSelect={goTo}
-          onHelp={() => setHelpOpen(true)}
-          onSignOut={() => { void signOut(); }}
-        />
-
-        <div className="zf-stage" data-festival-scope>
-          <TopBar
-            tab={tab}
-            onSelect={goTo}
-            onMenu={() => setMobileNav(true)}
-            theme={theme}
-            onTheme={switchTheme}
-            onAssistant={() => setAssistantOpen((open) => !open)}
-            assistantOpen={assistantOpen}
-            onRefresh={refresh}
-            refreshing={Boolean(pricesLoading)}
-            refreshStatus={refreshStatus}
-            onSearch={() => {
-              searchOrigin.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-              setSearchOpen(true);
-            }}
-            triggeredAlerts={triggeredAlerts}
-            onDismissAlert={handleAlertDismiss}
-            onManageAlerts={() => goTo("alerts")}
-            onInfo={() => setInfoOpen(true)}
-            userName={userName}
-            userEmail={userEmail}
-            onDisplayName={() => { setNameInput(displayName); setNameOpen(true); }}
-            onSignOut={() => { void signOut(); }}
-          />
-
-          <main id="zf-main" className="zf-main" tabIndex={-1}>
-          <span className="zf-sr-only" role="status" aria-live="polite">
-            {renderedTab === "overview" ? "Viewing Overview" : `Viewing ${PAGE_TITLES[renderedTab]}`}
-          </span>
-          <div className="zf-section-body">
-            <div className="zf-page-head">
-              <div>
-                {renderedTab === "overview" ? (
-                  <h1 className="zf-h1">{greeting()}, <span>{userName}</span></h1>
-                ) : (
-                  <h1 className="zf-h1 zf-h1-plain">{PAGE_TITLES[renderedTab]}</h1>
-                )}
-                <p className="zf-sub">{renderedTab === "overview" ? pnlSentence : navItem(renderedTab).hint}</p>
-              </div>
-              <div className="zf-fest-cluster">
-                {renderedTab === "overview" && (
-                  <div
-                    className="zf-price-clock"
-                    title={priceError ?? (market.isOpen
-                      ? "Prices refresh automatically while the NSE session is running."
-                      : "Prices refresh at a slower cadence while the market is closed.")}
-                  >
-                    <i aria-hidden="true" data-live={market.isOpen ? "1" : "0"} />
-                    <span>{priceBadge}</span>
-                    {lastUpdated && <b>{istClock.format(new Date(lastUpdated))} IST</b>}
-                  </div>
-                )}
-              </div>
-            </div>
-
-            {syncNotice && (
-              <div className="zf-notice" role="status">
-                <AlertTriangle aria-hidden="true" />
-                <span>{syncNotice}</span>
-              </div>
-            )}
-            {priceError && (
-              <div className="zf-notice" role="alert">
-                <AlertTriangle aria-hidden="true" />
-                <span>Live prices could not be refreshed. Values may be out of date.</span>
-                <button type="button" className="zf-btn zf-btn-outline zf-btn-sm" onClick={refresh}>Try again</button>
-              </div>
-            )}
-
-            {renderedTab === "overview" && (
-              <div className="zf-section-overview">
-                <div className="zf-row1">
-                  <BalanceCard
-                    loading={loading} m={m} watchCount={watchlist.length}
-                    onAdd={handlePortfolioAdd} onImport={handlePortfolioImport} existingStocks={stocks}
-                    goTo={goTo} openFno={openFno}
-                    fxPnl={totals.fxPnlInr} fxEstimated={totals.fxEstimated} fxNote={fxNote}
-                  />
-                  <StatGrid
-                    loading={loading} m={m} movers={movers}
-                    dayLabel={dayLabel} priceMode={sourceLabel}
-                    quotesPending={Boolean(pricesLoading) && !priceError}
-                  />
-                  <UnrealisedCard
-                    loading={loading} holdings={homeUnrealised.holdings} excluded={homeUnrealised.excluded}
-                    onAdd={handlePortfolioAdd} onImport={handlePortfolioImport} existingStocks={stocks}
-                    note={inrViewNote}
-                  />
-                </div>
-
-                <div className="zf-row2">
-                  <SectorCard sectors={sectors} loading={loading} goTo={goTo} note={inrViewNote} />
-                  <HoldingsCard
-                    rows={holdingRows} loading={loading}
-                    selected={chartSelectedKey}
-                    onSelect={selectChartPosition}
-                    openPortfolio={() => goTo("holdings")}
-                    onAdd={handlePortfolioAdd} onImport={handlePortfolioImport} existingStocks={stocks}
-                    convertedToInr={hasUsd}
-                    note={inrViewNote}
-                  />
-                </div>
-
-                <HoldingCharts holdings={holdingChartSpecs} />
-
-                <div className="zf-row3">
-                  <PriceChartCard
-                    instruments={chartInstruments}
-                    selected={chartSelectedKey}
-                    symbol={chartSymbol}
-                    market={chartMarket}
-                    onSelect={selectChartPosition}
-                    range={chartRange}
-                    onRange={setChartRange}
-                    quote={chartQuote}
-                  />
-                  <WatchlistCard watchlist={watchlist} loading={loading} onRemove={handleWatchlistDelete} goTo={goTo} />
-                  <div className="zf-stack">
-                    <InsightCard text={describeAiTeaser(m.active.length, bestPerformer(visibleLive))} goTo={goTo} />
-                    <FnoCard m={m} loading={loading} openFno={openFno} />
-                  </div>
-                  <section className="zf-card zf-strip zf-pulse zf-in" style={stagger(10)} aria-labelledby="zf-pulse-title">
-                    <div className="zf-card-head">
-                      <h2 className="zf-card-title" id="zf-pulse-title">Market pulse</h2>
-                      <span className="zf-chip-ico" aria-hidden="true"><Activity /></span>
-                    </div>
-                    <div className="zf-card-body">
-                      <MarketIndexStrip />
-                    </div>
-                  </section>
-                </div>
-              </div>
-            )}
-
-            {renderedTab !== "overview" && (
-              <Suspense fallback={<SectionSkeleton label={PAGE_TITLES[renderedTab]} />}>
-              <div key={renderedTab} className="zf-tab-panel">
-                {renderedTab === "holdings" && (
-                  <div className="zf-tab-stack">
-                    <PortfolioDashboard
-                      stocks={visibleLive}
-                      usdInr={usdInr}
-                      loading={loading}
-                      onAdd={handlePortfolioAdd}
-                      onImport={handlePortfolioImport}
-                      existingStocks={stocks}
-                      onEditLot={handleVisibleLotEdit}
-                      onDeleteLot={handleVisibleLotDelete}
-                      onResetAll={handleAccountReset}
-                    />
-                    {/* Its own boundary: this card is a secondary panel, so its
-                        chunk must never hold the portfolio itself off screen. */}
-                    {user && (
-                      <Suspense fallback={null}>
-                        <BrokerSyncCard userId={user.id} onApplied={reloadPortfolio} />
-                      </Suspense>
+              <div className="c2-overview">
+              <p className="c2-coverage" role="status">{loadFailed?"Cloud load failed · local records only":priceError?"Refresh unavailable":quoteLabel} · Values may include stored prices.</p>
+              <section className="zf-kpi-row" aria-label="Portfolio summary">
+                <article className="zf-kpi zf-hero zf-a1" aria-labelledby="zf-kpi-value">
+                  <div className="zf-kpi-lbl" id="zf-kpi-value"><Wallet size={14} aria-hidden="true" /> Portfolio value{fnoOpen.length>0 && <small>Equity only</small>}</div>
+                  <div className="zf-kpi-sub">{hasMarkedValue && partialValue && "Partial · "}{totals.pricedCount} of {activePos.length} equities included · {priceError?"Stored prices":quoteLabel}</div>
+                  <div style={{ display:"flex", alignItems:"flex-end", justifyContent:"space-between", gap:12, flexWrap:"wrap" }}>
+                    <div className="zf-kpi-val">{hasMarkedValue?(current<0?"−":"")+formatNative(current,"INR"):"Unavailable"}</div>
+                    {hasMarkedValue&&invested>0&&<span className="zf-hero-chip" style={!pnl?{color:"inherit",background:"transparent"}:undefined}>
+                      {!pnl ? null : pnl > 0 ? <ArrowUpRight size={12} aria-hidden="true" /> : <ArrowDownRight size={12} aria-hidden="true" />}
+                      {sign(pnl)}{fmt(Math.abs(pnl))} ({sign(pnlPct)}{Math.abs(pnlPct).toFixed(1)}%)
+                    </span>}
+                    {totals.fxPnlInr !== null && (
+                      <span
+                        className="zf-hero-chip"
+                        title="Gain or loss from USD→INR moves, separate from price P&L"
+                        style={{ background: "hsl(0 0% 100% / .14)" }}
+                      >
+                        FX {sign(totals.fxPnlInr)}{fmt(Math.abs(totals.fxPnlInr))}
+                        {totals.fxEstimated ? " est." : ""}
+                      </span>
                     )}
                   </div>
+                  <div className="zf-kpi-sub">{hasMarkedValue?<>Unrealised on {fmt(invested)} invested</>:loadFailed?"Cloud data unavailable":activePos.length===0?"No open equity":unknownCurrency?"Incomplete currency coverage":totals.incomplete?"Awaiting FX":"Awaiting prices"} · {fnoOpen.length} open F&O excluded · {fnoOpen.length-pricedContracts.length} missing LTP</div>
+                  {hasMarkedValue && invested>0 && current>=0 && (
+                    <div className="zf-hero-split">
+                      <div>Priced positions · Cost vs current value</div>
+                      <div className="zf-hero-split-bar" aria-hidden="true">
+                        <span style={{width:100*Math.min(current,invested)/Math.max(current,invested)+"%"}} />
+                        <span style={{flex:1,background:current>=invested?"#56dfa6":"#ff9d99"}} />
+                      </div>
+                      <div className="zf-hero-split-legend">
+                        <span>Cost {formatNative(invested,"INR",0)}</span>
+                        <span>{current===invested?"Flat":current>invested?"Gain":"Loss"} {formatNative(current-invested,"INR",0)}</span>
+                      </div>
+                      <small>Full bar = {current>=invested?"current value":"cost before loss"}</small>
+                    </div>
+                  )}
+                  <div className="c2-assets">
+                    <span>Equity · INR<b>{totals.pricedCount?fmt(activeCurr):"—"}</b></span>
+                    <span>F&O gross · INR ({pricedContracts.length}/{fnoOpen.length})<b>{fnoMarked?fmt(fnoUnrealised):"—"}</b></span>
+                    <span>Today{dayAvailable&&partialDay?" (partial)":""}<b>{dayAvailable?sign(todayPnl)+fmt(Math.abs(todayPnl)):"Unavailable"}</b></span>
+                  </div>
+                  {inrViewIncomplete && (
+                    <p className="zf-kpi-sub" role="status" style={{ color: "var(--amber)", marginTop: 6 }}>
+                      USD holdings are excluded from INR totals until the USD→INR rate is available.
+                      {pricedUsd.length>0 && <span> Priced USD subtotal {formatNative(nativeUsd,"USD")}</span>}
+                    </p>
+                  )}
+                  {totals.unpricedCount > 0 && (
+                    <p className="zf-kpi-sub" role="status" style={{ color: "var(--amber)", marginTop: 6 }}>
+                      {totals.unpricedCount} open position{totals.unpricedCount === 1 ? "" : "s"}{" "}
+                      {totals.unpricedCount === 1 ? "has" : "have"} no market price and{" "}
+                      {totals.unpricedCount === 1 ? "is" : "are"} excluded from value, cost, and P&L totals.
+                    </p>
+                  )}
+                  {fxCached && (
+                    <p className="zf-kpi-sub" role="status" style={{ marginTop: 6 }}>
+                      {fxUntimed
+                        ? "Unverified FX excluded. No observation time."
+                        : `Excluded cached USD→INR rate (as of ${fxAsOfDate}).`}
+                    </p>
+                  )}
+                </article>
+
+                <article className="zf-kpi zf-a2">
+                  <div className="zf-kpi-lbl"><Zap size={14} aria-hidden="true" /> Today's P&amp;L</div>
+                  <div className="zf-kpi-val zf-kpi-val-row" style={{ color: !dayAvailable ? undefined : todayPnl > 0 ? "var(--green)" : todayPnl < 0 ? "var(--red)" : undefined }}>
+                    {dayAvailable && todayPnl > 0 && <ArrowUpRight size={18} aria-hidden="true" />}
+                    {dayAvailable && todayPnl < 0 && <ArrowDownRight size={18} aria-hidden="true" />}
+                    {dayAvailable ? sign(todayPnl)+fmt(Math.abs(todayPnl)) : "Unavailable"}
+                  </div>
+                  <div className="zf-kpi-sub">
+                    {priceError?"Refresh unavailable":quoteLabel}
+                  </div><div className="c2-facts">{dayAvailable&&partialDay&&"Partial · "}{moves.length} of {activePos.length} equities with daily changes{contractsToday.length>0 && " / F&O before charges"}</div>
+                  {todayRealisedExcluded && (
+                    <p className="zf-kpi-sub" role="status" style={{ color: "var(--amber)", marginTop: 6 }}>
+                      USD realised P&L excluded until the USD→INR rate is available.
+                    </p>
+                  )}
+                </article>
+
+                <article className="zf-kpi c2-return"><div className="zf-kpi-lbl"><TrendingUp size={14} aria-hidden="true"/> Unrealised P&amp;L</div>
+                  <div className="zf-kpi-val" style={{color:!hasMarkedValue||!pnl?undefined:pnl>0?"var(--green)":"var(--red)"}}>{hasMarkedValue?sign(pnl)+fmt(Math.abs(pnl)):"Unavailable"}</div>
+                  <div className="zf-kpi-sub">On priced positions</div>
+                  {best && <div className="c2-facts">Highest · {best.ticker} {best.pct.toFixed(1)}%
+                    {performers.length>1 && <div>Lowest · {worst.ticker} {worst.pct.toFixed(1)}%</div>}</div>}
+                </article>
+                <article className="zf-kpi zf-a3">
+                  <div className="zf-kpi-lbl"><TrendingUp size={14} aria-hidden="true" /> Priced capital</div>
+                  <div className="zf-kpi-val">{hasMarkedValue?fmt(invested):"Unavailable"}</div>
+                  <div className="zf-kpi-sub">{activePos.length} active · {closedPos.length} closed equity</div><div className="c2-facts">{totals.pricedCount} priced · {totals.unpricedCount} unpriced<br/>{fnoOpen.length} open F&O</div>
+                </article>
+
+                <article className="zf-kpi zf-a4">
+                  <div className="zf-kpi-lbl"><Award size={14} aria-hidden="true" /> Equity win rate</div>
+                  <div className="zf-kpi-val" style={{ color: closedStocks.length === 0 ? "var(--tx-400)" : undefined }}>
+                    {closedStocks.length > 0 ? `${winRate.toFixed(0)}%` : "—"}
+                  </div>
+                  <div className="zf-kpi-sub">
+                        Equity realised{realisedRows.length<closedPos.length && " (partial)"}{" "}
+                    {totalRealised === null ? (
+                      <span style={{ color: "var(--tx-400)", fontFamily: "var(--ff-mono)" }}>—</span>
+                    ) : (
+                      <span style={{ color: !totalRealised ? undefined : totalRealised > 0 ? "var(--green)" : "var(--red)", fontWeight:650, fontFamily:"var(--ff-mono)" }}>
+                        {sign(totalRealised)}{fmt(Math.abs(totalRealised))}
+                      </span>
+                    )}
+                    {usdInr!==null && realisedRows.some(s=>currencyOf(s)==="USD") && <small> · Reporting FX, not historical FX</small>}
+                    <div className="c2-facts">Equity wins {winners.length} · Losses {closedStocks.filter(s=>calcProfitLoss(s)<0).length}{closedStocks.length<closedPos.length && " · Partial · missing exits"}</div>
+                  </div>
+                </article>
+              </section>
+
+
+              {/* Mid Row: Holdings breakdown + Sector */}
+              <div className="zf-mid-row zf-a5">
+                <section className="zf-card" aria-labelledby="zf-breakdown-title">
+                  <div className="zf-card-head">
+                    <div>
+                      <h2 className="zf-card-title" id="zf-breakdown-title">Holdings breakdown</h2>
+                      <div style={{ fontSize:11.5, color:"var(--tx-400)", marginTop:3 }}>{breakdownMetric==="compare"?"Largest priced equities · Outline = cost · Fill = value":"Top positions by "+(breakdownMetric === "value" ? "current value" : breakdownMetric === "invested" ? "amount invested" : "unrealised P&L")}</div>
+                    </div>
+                    <div className="zf-seg" role="group" aria-label="Breakdown metric">
+                      {([["compare","Compare"],["value","Value"],["invested","Invested"],["pnl","P&L"]] as const).map(([id, label]) => (
+                        <button key={id} type="button" aria-pressed={breakdownMetric === id} onClick={() => setBreakdownMetric(id)}>{label}</button>
+                      ))}
+                    </div>
+                  </div>
+                  {inrViewNote}
+                  <HoldingsBreakdown stocks={inrView} metric={breakdownMetric} />
+                </section>
+
+                <section className="zf-card zf-sector-side" aria-labelledby="zf-sector-title">
+                  <div className="zf-card-head">
+                    <h2 className="zf-card-title" id="zf-sector-title">Sector weights</h2>
+                    <button type="button" className="zf-card-link" onClick={() => goTo("sector")}>Details</button>
+                  </div>
+                  {inrViewNote}
+                  {sectors.length === 0 ? (
+                    <div className="zf-empty">No sector exposure yet.</div>
+                  ) : (
+                    <>
+                      <p className="c2-caption">Active equity · Invested cost in INR · Includes holdings without quotes. F&O excluded.</p>
+                      <div className="zf-sector-list">
+                        {sectors.map((s, i) => (
+                          <div key={s.name} className="zf-sector-item">
+                            <div className="zf-sector-row">
+                              <span className="zf-sector-name">{s.name==="Other"?"Other / unclassified":s.name}</span>
+                              <span className="zf-sector-pct">{fmt(s.val)} · {s.pct.toFixed(1)}%</span>
+                            </div>
+                            <div className="zf-sector-bar" aria-hidden="true">
+                              <div className="zf-sector-fill" style={{ width:`${s.pct}%`, background:SECTOR_COLORS[i % SECTOR_COLORS.length] }} />
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </>
+                  )}
+                </section>
+              </div>
+
+              {/* Bot Row: Holdings + Watchlist */}
+              <div className="zf-bot-row zf-a6">
+                <section className="zf-card" aria-labelledby="zf-holdings-title">
+                  <div className="zf-card-head">
+                    <h2 className="zf-card-title" id="zf-holdings-title">Current holdings</h2>
+                    <button type="button" className="zf-card-link" onClick={() => goTo("holdings")}>View all</button>
+                  </div>
+                  <div className="zf-card-body">
+                    <div className="zf-tbl-head" aria-hidden="true">
+                      <span className="zf-th">Asset</span>
+                      <span className="zf-th r">Qty</span>
+                      <span className="zf-th r">Avg</span>
+                      <span className="zf-th r">Mark</span>
+                      <span className="zf-th r">P&amp;L</span>
+                    </div>
+                    {activePos.length === 0 ? (
+                      <div className="zf-empty">
+                        No active holdings.{" "}
+                        <button type="button" className="zf-link-btn" onClick={() => goTo("holdings")}>Add a position</button>
+                      </div>
+                    ) : activePos.slice(0, 7).map((s) => {
+                      const priced = isValidPrice(s.cmp);
+                      const pl    = priced && s.entryPrice > 0 ? (s.cmp - s.entryPrice) / s.entryPrice * 100 : null;
+                      const plAmt = priced ? (s.cmp - s.entryPrice) * s.quantity : null;
+                      const pos   = (plAmt ?? 0) >= 0;
+                      const initials = <CompanyArtwork market={s.market ?? "NSE"} ticker={s.ticker} />;
+                      const selected = selectedChartStock !== null && positionKey(selectedChartStock) === positionKey(s);
+                      const priceUnavailable = plAmt === null || pl === null;
+                      return (
+                        <button key={positionKey(s)} type="button" className={`zf-trow${selected ? " selected" : ""}`}
+                          aria-pressed={selected}
+                          aria-label={priceUnavailable
+                            ? `${s.stockName ?? s.ticker}: ${s.quantity} shares, average ${formatNative(s.entryPrice,currencyOf(s),2)}, last price unavailable, P&L unavailable. Show in price chart`
+                            : `${s.stockName ?? s.ticker}: ${s.quantity} shares, average ${formatNative(s.entryPrice,currencyOf(s),2)}, last ${formatNative(s.cmp,currencyOf(s),2)}, ${plAmt===0?"flat":pos ? "gain" : "loss"} ${Math.abs(pl ?? 0).toFixed(1)} percent. Show in price chart`}
+                          onClick={() => setSelectedChartKey(positionKey(s))}>
+                          <span className="zf-stock-cell">
+                            <span className="zf-logo-wrap" aria-hidden="true">
+                              {initials}
+                            </span>
+                            <span style={{ minWidth:0 }}>
+                              <span className="zf-ticker-name" style={{ display:"block" }}>{s.stockName ?? s.ticker}</span>
+                              <span className="zf-sector-tag">{s.sector}</span>
+                            </span>
+                          </span>
+                          <span className="zf-td r">{s.quantity}</span>
+                          <span className="zf-td r">{formatNative(s.entryPrice,currencyOf(s),2)}</span>
+                          <span className="zf-td r">{priced ? `${formatNative(s.cmp,currencyOf(s),2)}` : "—"}</span>
+                          <span style={{ textAlign:"right" }}>
+                            {plAmt === null ? (
+                              <span className="zf-pl" style={{ display:"block", color:"var(--muted-foreground)" }}>—</span>
+                            ) : (
+                              <span className="zf-pl" style={{ display:"block", color:!plAmt?undefined:pos?"var(--green)":"var(--red)" }}>
+                                {sign(plAmt)}{formatNative(Math.abs(plAmt),currencyOf(s),2)}
+                              </span>
+                            )}
+                            {pl === null ? (
+                              <span className="zf-pl-sub" style={{ display:"block", color:"var(--muted-foreground)" }}>—</span>
+                            ) : (
+                              <span className="zf-pl-sub" style={{ display:"block", color:!plAmt?undefined:pos?"var(--green)":"var(--red)" }}>
+                                {sign(pl)}{Math.abs(pl).toFixed(1)}%
+                              </span>
+                            )}
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </section>
+
+                <section className="zf-card" aria-labelledby="zf-wl-title">
+                  <div className="zf-card-head">
+                    <h2 className="zf-card-title" id="zf-wl-title">Watchlist</h2>
+                    <button type="button" className="zf-card-link" onClick={() => goTo("watchlist")}>
+                      {watchlist.length > 0 ? "Manage" : "+ Add"}
+                    </button>
+                  </div>
+                  <p className="c2-caption">Stored prices are historical · Only current quotes can trigger signals</p>
+                  <div className="zf-card-body" style={{ flex:1 }}>
+                    {watchlist.length === 0 ? (
+                      <div className="zf-empty">
+                        Nothing on your watchlist yet.{" "}
+                        <button type="button" className="zf-link-btn" onClick={() => goTo("watchlist")}>Add a symbol</button>
+                      </div>
+                    ) : watchlist.slice(0, 5).map((w) => {
+                      const {entryZoneLow:low,entryZoneHigh:high}=w
+                      const company=activePos.find(s=>s.ticker===w.stockName && (s.market ?? "NSE")==="NSE")?.stockName
+                      const currentPrice = signals["NSE:"+w.stockName]?.price;
+                      const mark = currentPrice ? formatNative(currentPrice,"INR",2)+" current" : isValidPrice(w.cmp) ? formatNative(w.cmp,"INR",2)+" stored" : "No quote"
+                      const distance=currentPrice ? getWatchlistStatus(w,currentPrice).label : !isValidPrice(w.cmp) ? "Awaiting quote"
+                        : !isValidPrice(low)||!isValidPrice(high)||high<low ? "Zone unavailable"
+                        : w.cmp<low ? formatNative(low-w.cmp,"INR")+" below"
+                        : w.cmp>high ? formatNative(w.cmp-high,"INR")+" above" : "Within zone"
+                      return (
+                        <button key={w.stockName} type="button" className="zf-wl-row"
+                          aria-label={w.stockName+", "+mark+". "+distance+". Open watchlist"}
+                          onClick={()=>goTo("watchlist")}>
+                          <span style={{ display:"flex", alignItems:"center", gap:10, minWidth:0 }}>
+                            <span aria-hidden="true" className="zf-logo-wrap" style={{ width:34, height:34 }}>
+                              <CompanyArtwork market="NSE" ticker={w.stockName} length={3} />
+                            </span>
+                            <span style={{ minWidth:0 }}>
+                              <strong className="zf-wl-name">{w.stockName}</strong>
+                              <span className="zf-wl-sub" style={{ display:"block" }}>{company || w.sector || "NSE"}</span>
+                            </span></span>
+                          <span className="zf-wl-zone" data-missing={!isValidPrice(w.cmp)}>
+                            Entry ₹{low.toLocaleString("en-IN")}–{high.toLocaleString("en-IN")}
+                            <small>{distance}</small>
+                          </span>
+
+                          <span style={{ textAlign:"right" }}>
+                            <span className="zf-wl-price" style={{ display:"block" }}>{mark}
+                            </span>
+                          </span>
+                        </button>
+                      );
+                    })}
+
+                    <button type="button" className="zf-ai-teaser" onClick={() => goTo("ai")}>
+                      <span style={{ display:"flex", alignItems:"center", gap:6, marginBottom:6 }}>
+                        <Sparkles size={13} color="var(--action-ink)" aria-hidden="true" />
+                        <span style={{ fontSize:11.5, fontWeight:650, color:"var(--tx-900)" }}>AI insights</span>
+                      </span>
+                      <span style={{ display:"block", fontSize:12, lineHeight:1.55, color:"var(--tx-500)" }}>
+                        {activePos.length > 0 && best
+                          ? <>Ask for a review of your positions. Highest recorded return: <strong style={{ color:"var(--tx-900)", fontFamily:"var(--ff-mono)" }}>{best.ticker} {sign(best.pct)}{Math.abs(best.pct).toFixed(1)}%</strong>.</>
+                          : <>Add holdings to get an AI review of risk and allocation.</>
+                        }
+                      </span>
+                      <span style={{ display:"inline-block", marginTop:8, fontSize:11.5, fontWeight:650, color:"var(--action-ink)" }}>Review observations</span>
+                    </button>
+                    <button className="c2-rule" onClick={()=>goTo("alerts")}>Price alerts · {alerts.length} saved
+                      {alerts.slice(0,2).map(a=><span key={a.id}>{a.ticker} · {a.direction} {formatNative(a.targetPrice,"INR")}</span>)}
+                    </button>
+                  </div>
+                </section>
+              </div>
+
+              </div>
+              {/* F&O Positions */}
+              <section className="zf-card zf-a6" aria-labelledby="zf-fno-title">
+                <div className="zf-card-head">
+                  <div style={{ display:"flex", alignItems:"center", gap:9 }}>
+                    <h2 className="zf-card-title" id="zf-fno-title">F&amp;O positions</h2>
+                    <span className="zf-card-badge">{fnoOpen.length} open</span>
+                    {fnoClosed.length > 0 && <span style={{ fontSize:11.5, color:"var(--tx-400)", fontFamily:"var(--ff-mono)" }}>· {fnoClosed.length} closed</span>}
+                  </div>
+                  <div className="zf-card-meta">
+                    <button type="button" className="zf-card-link" onClick={() => { goTo("trades", "fno"); }}>
+                      {fnoOpen.length > 0 ? "Manage F&O →" : "+ Add F&O trade"}
+                    </button>
+                  </div>
+                </div>
+                  {!summary.grossCount && summary.closed>0 && <p role="status" className="c2-caption">Closed F&amp;O results unavailable. Check direction and settlement.</p>}
+                  {summary.closed>0 && <p className="c2-caption">Net realised {fnoMoney(summary.net)} ({summary.netCount}/{summary.closed}). Net win rate includes flat trades and excludes unknown results.</p>}
+                <div className="zf-fno-metrics">
+                  {([
+                    { lbl:"Open positions", val:String(fnoOpen.length), sub:"Gross before charges", clr:"var(--tx-900)" },
+                    { lbl:"Unrealised P&L", val:fnoMarked?`${sign(fnoUnrealised)}${fmt(Math.abs(fnoUnrealised))}`:"Unavailable", sub:`${pricedContracts.length}/${fnoOpen.length} priced · gross`, clr:!fnoUnrealised?"var(--tx-500)":fnoUnrealised>0?"var(--green)":"var(--red)" },
+                    { lbl:"Gross realised P&L", val:fnoMoney(fnoRealised), sub:summary.grossCount+"/"+summary.closed+" closed", clr:!fnoRealised?"var(--tx-500)":fnoRealised>0?"var(--green)":"var(--red)" },
+                    { lbl:"Net win rate", val:summary.winRate, sub:summary.netCount?summary.wins+"/"+summary.netCount+" profitable":"No verified net", clr:"var(--tx-900)" },
+                  ] as const).map((m) => (
+                    <div key={m.lbl} className="zf-fno-metric">
+                      <div className="zf-fno-lbl">{m.lbl}</div>
+                      <div className="zf-fno-val" style={{ color:m.clr }}>{m.val}</div>
+                      <div className="zf-fno-sub">{m.sub}</div>
+                    </div>
+                  ))}
+                </div>
+                {fnoOpen.length === 0 ? (
+                  <div style={{ padding:"18px 20px", display:"flex", alignItems:"center", justifyContent:"space-between", gap:14, flexWrap:"wrap" }}>
+                    <div>
+                      <div style={{ fontSize:13, fontWeight:600, color:"var(--tx-700)", marginBottom:2 }}>No open F&amp;O positions</div>
+                      <div style={{ fontSize:12, color:"var(--tx-400)" }}>Futures and options you add under Trades → F&amp;O appear here.</div>
+                    </div>
+                    <button type="button" className="zf-btn-primary" onClick={() => { goTo("trades", "fno"); }}>
+                      + Add F&amp;O trade
+                    </button>
+                  </div>
+                ) : (
+                  <div style={{ overflowX:"auto" }}>
+                    <table className="zf-fno-tbl">
+                      <caption className="zf-sr-only">Open F&amp;O positions</caption>
+                      <thead>
+                        <tr>
+                          {(["Instrument","Type","Strike","Expiry","Lots×Size","Entry","LTP","P&L","Status"] as const).map(h => (
+                            <th key={h} scope="col" style={{
+                              textAlign: (["Entry","LTP","P&L"] as string[]).includes(h) ? "right" : (["Type","Status"] as string[]).includes(h) ? "center" : "left",
+                            }}>{h}</th>
+                          ))}
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {fnoOpen.map(t => {
+                          const marked = Number.isFinite(openGross(t,evidence));
+                          const fPnl = openGross(t,evidence);
+                          const pct  = t.entryPrice > 0 ? fPnl/(t.entryPrice*t.lots*t.lotSize)*100 : 0;
+                          const pos  = fPnl >= 0;
+                          const typeTone = t.instrumentType === "CE" ? "green" : t.instrumentType === "PE" ? "red" : "blue";
+                          const ed = fmtExpiry(t.expiry);
+                          return (
+                            <tr key={t.id} tabIndex={0}
+                              aria-label={`${t.symbol} ${t.instrumentType}, open. Manage in Trades`}
+                              onClick={() => { goTo("trades", "fno"); }}
+                              onKeyDown={e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); goTo("trades", "fno"); } }}>
+                              <td>
+                                <div style={{ fontSize:12.5, fontWeight:700, color:"var(--tx-900)" }}>{t.symbol} / {fnoResult(t).side}</div>
+                                {t.notes && <div style={{ fontSize:10.5, color:"var(--tx-400)", marginTop:1, maxWidth:150, overflow:"hidden", textOverflow:"ellipsis", whiteSpace:"nowrap" }}>{t.notes}</div>}
+                              </td>
+                              <td style={{ textAlign:"center" }}>
+                                <span className={`zf-tag zf-chip-${typeTone}`}>{t.instrumentType}</span>
+                              </td>
+                              <td style={{ fontFamily:"var(--ff-mono)", fontSize:12, color:"var(--tx-500)" }}>{t.strike ? `₹${t.strike.toLocaleString("en-IN")}` : "—"}</td>
+                              <td style={{ fontSize:12, fontWeight:600, color:"var(--tx-700)", whiteSpace:"nowrap" }}>{ed}</td>
+                              <td style={{ fontFamily:"var(--ff-mono)", fontSize:12, color:"var(--tx-500)" }}>{t.lots} × {t.lotSize.toLocaleString("en-IN")}</td>
+                              <td style={{ fontFamily:"var(--ff-mono)", fontSize:12, color:"var(--tx-500)", textAlign:"right" }}>₹{t.entryPrice.toFixed(2)}</td>
+                              <td style={{ textAlign:"right" }}>
+                                <div style={{ fontFamily:"var(--ff-mono)", fontSize:12, fontWeight:600, color:"var(--tx-900)", display:"flex", alignItems:"center", justifyContent:"flex-end", gap:4, fontVariantNumeric:"tabular-nums" }}>
+                                  {isValidPrice(t.ltp) ? formatNative(t.ltp, "INR", 2)+" ref." : "Unavailable"}
+                                </div>
+                              </td>
+                              <td style={{ textAlign:"right" }}>
+                                <div style={{ fontFamily:"var(--ff-mono)", fontSize:12.5, fontWeight:700, color:!marked||fPnl===0?undefined:pos?"var(--green)":"var(--red)" }}>{marked ? sign(fPnl)+fmt(Math.abs(fPnl)) : "—"}</div>
+                                <div style={{ fontFamily:"var(--ff-mono)", fontSize:10.5, color:!marked||fPnl===0?undefined:pos?"var(--green)":"var(--red)" }}>{marked && <>{sign(pct)}{Math.abs(pct).toFixed(1)}%</>}</div>
+                              </td>
+                              <td style={{ textAlign:"center" }}>
+                                <span className="zf-tag zf-tag-pill zf-chip-blue">Open</span>
+                              </td>
+                            </tr>
+                          );
+                        })}
+                      </tbody>
+                    </table>
+                  </div>
                 )}
-                {renderedTab === "trades" && (
-                  <div style={{ display: "flex", flexDirection: "column", height: "100%" }}>
+              </section>
+
+              {/* Price chart */}
+              <section className="zf-card zf-a6" aria-labelledby="zf-candle-title">
+                <div className="zf-card-head">
+                  <div style={{ minWidth:0 }}>
+                    <h2 className="zf-card-title" id="zf-candle-title">
+                      {selectedChartStock ? `${selectedChartStock.ticker} · Price` : "Price chart"}
+                    </h2>
+                    {activePos.length > 0 && (
+                      <div style={{ display:"flex", gap:6, marginTop:8, flexWrap:"wrap" }} role="group" aria-label="Chart symbol">
+                        {activePos.slice(0, 8).map((stock) => (
+                          <button key={positionKey(stock)} type="button" className="zf-chip-btn"
+                            aria-pressed={selectedChartKey !== null && positionKey(stock) === selectedChartKey}
+                            onClick={() => setSelectedChartKey(positionKey(stock))}>
+                            {stock.ticker}
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                  <div style={{ display:"flex", alignItems:"center", gap:12, flexWrap:"wrap" }}>
+                    {selectedChartStock && (
+                      <div style={{ textAlign:"right" }}>
+                        <div style={{ fontFamily:"var(--ff-mono)", fontSize:18, fontWeight:600, color:"var(--tx-900)", fontVariantNumeric:"tabular-nums" }}>{isValidPrice(selectedChartStock.cmp) ? formatNative(selectedChartStock.cmp, selectedChartStock.currency, 2) : "—"}</div>
+                        <div style={{ fontSize:11, fontWeight:600, fontFamily:"var(--ff-mono)", color:!selectedChartDayPct ? "var(--muted-foreground)" : selectedChartDayPct >= 0 ? "var(--green)" : "var(--red)" }}>
+                          {selectedChartDayPct === null
+                            ? "— today"
+                            : `${sign(selectedChartDayPct)}${Math.abs(selectedChartDayPct).toFixed(2)}% today`}
+                        </div>
+                      </div>
+                    )}
+                    <div className="zf-seg mono" role="group" aria-label="Chart range">
+                      {(["1d","5d","1mo"] as const).map((r) => (
+                        <button key={r} type="button" aria-pressed={dashboardCandleRange === r} onClick={() => setDashboardCandleRange(r)}>{r}</button>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+                <div style={{ padding:"10px 16px 14px" }}>
+                  {selectedChartStock && !dashboardMarket ? <p>Chart unavailable for this listing.</p> : selectedChartStock && dashboardMarket
+                    ? <DashboardCandlestick key={darkMode ? "dark" : "light"} ticker={selectedChartStock.ticker} market={dashboardMarket} range={dashboardCandleRange} />
+                    : <div className="zf-empty" style={{ height:220, display:"flex", alignItems:"center", justifyContent:"center" }}>Add an active position to view its price chart.</div>
+                  }
+                </div>
+              </section>
+            </>)}
+
+            {/* ══════════ OTHER TABS ══════════ */}
+            {tab !== "overview" && (
+              <div key={tab} className="zf-tab-panel" >
+                {tab === "holdings" && (
+                  <div className="zf-tab-stack">
+                    {inrViewNote}
+                    <section className="c2-balances" aria-label="Active equity in INR">
+                      {[
+                        ["Equity value",totals.valueInr],
+                        ["Priced capital",totals.investedInr],
+                        ["Unrealised P&L",totals.pricePnlInr],
+                      ].map(([label,n])=><article key={label}><span>{label}</span><strong>{totals.pricedCount?(Number(n)<0?"−":"")+formatNative(Number(n),"INR",2):"Unavailable"}</strong></article>)}
+                      <article><span>{priceError?"Refresh unavailable":quoteLabel}</span><strong>{totals.pricedCount} of {activePos.length} priced{totals.incomplete && (unknownCurrency ? " · Partial" : " · Partial · USD excluded")}</strong></article>
+                    </section>
+                    <PortfolioTable lookup={lookup.section==="holdings"?lookup:undefined}
+                      stocks={live}
+                      usdInr={usdInr}
+                      onImport={handlePortfolioImport}
+                      onEdit={handlePortfolioEdit}
+                      onDelete={handlePortfolioDelete}
+                    />
+                    {user && <BrokerSyncCard userId={user.id} onApplied={reloadPortfolio} />}
+                  </div>
+                )}
+                {tab === "trades" && (
+                  <div style={{ display:"flex", flexDirection:"column", height:"100%" }}>
                     <div className="zf-subtabs" role="tablist" aria-label="Trade type">
                       {([
-                        { id: "equity", label: "Equity trades", count: visibleLive.length },
-                        { id: "fno",    label: "F&O positions", count: fnoTrades.length },
+                        { id:"equity", label:"Equity trades", count: trades.length },
+                        { id:"fno",    label:"F&O positions", count: fnoTrades.length },
                       ] as const).map(st => (
                         <button key={st.id} type="button" role="tab" id={`zf-subtab-${st.id}`}
                           className="zf-subtab"
@@ -911,155 +1261,271 @@ export default function Index() {
                         </button>
                       ))}
                     </div>
-                    <div id="zf-trades-panel" role="tabpanel" aria-labelledby={`zf-subtab-${tradesSubTab}`} style={{ flex: 1, overflow: "auto", minHeight: 0 }}>
-                      {tradesSubTab === "equity" && <TradeStrategyTable trades={trades} onEdit={handleTradeEdit} onDelete={handleTradeDelete} />}
-                      {tradesSubTab === "fno"    && <FnOTable trades={fnoTrades} onUpdate={handleFnoTradesUpdate} />}
+                    <div id="zf-trades-panel" role="tabpanel" aria-labelledby={`zf-subtab-${tradesSubTab}`} style={{ flex:1, overflow:"auto", minHeight:0 }}>
+                      {tradesSubTab === "equity" && <TradeStrategyTable onCreate={handleCreateSetup} signals={signals} trades={trades} onEdit={handleTradeEdit} onDelete={handleTradeDelete} />}
+                      {tradesSubTab === "fno"    && <FnOTable evidence={evidence} onEvidence={setEvidence} trades={fnoTrades} onUpdate={handleFnoTradesUpdate} />}
                     </div>
                   </div>
                 )}
-                {renderedTab === "watchlist" && <WatchlistTable watchlist={watchlist} onAdd={handleWatchlistAdd} onEdit={handleWatchlistEdit} onDelete={handleWatchlistDelete} />}
-                {renderedTab === "news"      && <StockNewsFeed stocks={visibleLive} />}
-                {renderedTab === "charts"    && <PortfolioCharts stocks={visibleLive} />}
-                {renderedTab === "analytics" && <>{inrNotice}<TradeAnalytics stocks={inrView} /></>}
-                {renderedTab === "calendar"  && <MarketCalendarView />}
-                {renderedTab === "history"   && <>{inrNotice}<TradeHistory stocks={inrView} /></>}
-                {renderedTab === "journal"   && <TradeJournal stocks={visibleStocks} onUpdateNotes={handleJournalNotesUpdate} />}
-                {renderedTab === "sector"    && <>{inrNotice}<SectorDiversification stocks={inrView} /></>}
-                {renderedTab === "alerts"    && <PriceAlerts alerts={alerts} onAddAlert={handleAlertAdd} onDeleteAlert={handleAlertDelete} onDismissAlert={handleAlertDismiss} />}
-                {renderedTab === "ai"        && <AIInsights stocks={visibleLive} />}
-                {renderedTab === "export"    && <ExportPortfolio stocks={visibleLive} />}
-                {renderedTab === "brokers"   && (
-                  <Brokers
-                    stocks={stocks}
-                    onImportStocks={handleBrokerImport}
-                    onConnectionsChanged={refreshBrokerConnections}
-                  />
-                )}
+                {tab === "watchlist" && <WatchlistTable signals={signals} lookup={lookup.section==="watchlist"?lookup:undefined} watchlist={watchlist} onAdd={handleWatchlistAdd} onEdit={handleWatchlistEdit} onDelete={handleWatchlistDelete} />}
+                {tab === "news"      && <StockNewsFeed stocks={live} />}
+                {tab === "charts"    && <>{hasUsd&&<label className="c2-filter">Chart currency <select value={chartCurrency} onChange={e=>setChartCurrency(e.target.value==="USD"?"USD":"INR")}><option>INR</option><option>USD</option></select></label>}
+              <PortfolioCharts key={chartCurrency} stocks={live.filter(s=>currencyOf(s)===(hasUsd?chartCurrency:"INR"))} /></>}
+                {tab === "analytics" && <>{inrViewNote}{derivativeSummary}{fnoOpen.length>0 && <p className="c2-coverage">F&amp;O open gross {fnoMoney(fnoUnrealised)} ({pricedContracts.length}/{fnoOpen.length} priced). Equity risk metrics exclude derivatives.</p>}<TradeAnalytics stocks={inrView} /><RiskAnalysis stocks={inrView} trades={trades} onEditTrade={handleTradeEdit}/></>}
+                {tab === "history"   && <>{inrViewNote}<TradeHistory stocks={inrView} derivatives={fnoClosed} /></>}
+                {tab === "journal"   && <TradeJournal stocks={stocks} onUpdateNotes={handleJournalNotesUpdate} />}
+                {tab === "sector"    && <>{inrViewNote}<p className="c2-coverage">Active equity at invested cost · Other includes unclassified positions · {totals.unpricedCount} without a price</p><SectorDiversification stocks={inrView} /></>}
+                {tab === "alerts"    && <PriceAlerts onEditAlert={handleAlertEdit} alerts={alerts} onAddAlert={handleAlertAdd} onDeleteAlert={handleAlertDelete} onDismissAlert={handleAlertDismiss} />}
+                {tab === "ai" && <>
+                  <section className="c2-observations">
+                    <div><h2>Portfolio observations</h2>
+                    <p>INR reporting view · {totals.pricedCount} of {activePos.length} open equities valued after price and FX checks
+                    {sectors.length>0 && <> · {sectors[0].name} accounts for {sectors[0].pct.toFixed(1)}% of invested equity in this INR view</>}</p>
+                    {inrViewNote}</div>
+                    <button type="button" onClick={()=>goTo("sector")}>View exposure</button>
+                  </section>
+                  {hasUsd&&<p role="status">Analysis covers INR positions only. USD positions are excluded.</p>}<AIInsights stocks={live} reportingFx={usdInr} /></>}
+                {/* Export keeps native rows so a CSV never mixes currencies silently. */}
+                {tab === "export"    && <ExportPortfolio evidence={evidence} stocks={live} fnoTrades={fnoTrades} usdInr={usdInr} />}
               </div>
-              </Suspense>
             )}
-          </div>
-          </main>
-        </div>
+        </div></main>
       </div>
 
-      {/* Assistant: read-only in this phase. Mounted inside the authenticated
-          shell so it only exists for a signed-in user. */}
-      <Suspense fallback={null}>
-        <AssistantRoot
-          open={assistantOpen}
-          onOpenChange={setAssistantOpen}
-          chartEntity={
-            sectionId === "charts" && chartSymbol
-              ? { ticker: chartSymbol, market: chartMarket }
-              : null
-          }
-        />
-      </Suspense>
+      <AuthModal open={showAuth} onOpenChange={setShowAuth} />
+    </>
+  );
+}
 
-      <MobileMenu
-        open={mobileNav}
-        onOpenChange={setMobileNav}
-        tab={tab}
-        onSelect={goTo}
-        theme={theme}
-        onTheme={switchTheme}
-        userName={userName}
-        userEmail={userEmail}
-        onDisplayName={() => { setNameInput(displayName); setNameOpen(true); }}
-        onHelp={() => setHelpOpen(true)}
-        onInfo={() => setInfoOpen(true)}
-        onSignOut={() => { void signOut(); }}
-      />
+// ─── Chart colours ────────────────────────────────────────────────────────────
+// lightweight-charts draws on canvas and needs concrete colour strings, so the
+// .zf tokens are resolved at chart creation. Fallbacks mirror those tokens for
+// environments without the stylesheet (e.g. tests).
+const CHART_FALLBACK = {
+  light: { up: "hsl(156 72% 27%)", down: "hsl(356 70% 44%)", text: "hsl(230 11% 43%)", grid: "hsl(230 24% 93%)", border: "hsl(230 24% 89%)" },
+  dark:  { up: "hsl(152 62% 56%)", down: "hsl(356 86% 68%)", text: "hsl(228 12% 60%)", grid: "hsl(230 22% 100% / .05)", border: "hsl(230 22% 100% / .08)" },
+} as const;
 
-      {/* Symbol search */}
-      <Dialog open={searchOpen} onOpenChange={setSearchOpen}>
-        <DialogContent className="zf-pop ledger-search-dialog sm:max-w-lg"
-          onCloseAutoFocus={(event) => {
-            const origin = searchOrigin.current;
-            if (origin?.isConnected && origin !== document.body) {
-              event.preventDefault();
-              origin.focus();
+function readChartColors(el: HTMLElement) {
+  const scope = el.closest(".zf") ?? document.documentElement;
+  const css = getComputedStyle(scope);
+  const fb = document.documentElement.classList.contains("dark") ? CHART_FALLBACK.dark : CHART_FALLBACK.light;
+  const v = (name: string, fallback: string) => css.getPropertyValue(name).trim() || fallback;
+  return {
+    up: v("--green", fb.up),
+    down: v("--red", fb.down),
+    text: v("--tx-400", fb.text),
+    grid: v("--bd-50", fb.grid),
+    border: v("--bd-100", fb.border),
+  };
+}
+
+// ─── Dashboard Candlestick (lightweight-charts v5.1) ───────────────────────────────
+function DashboardCandlestick({ ticker, market = "NSE", range }: { ticker: string; market?: Market; range: "1d"|"5d"|"1mo" }) {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const chartRef = useRef<import("lightweight-charts").IChartApi>(null);
+  const seriesRef = useRef<import("lightweight-charts").ISeriesApi<"Candlestick">>(null);
+  const [status, setStatus] = useState<"loading"|"ok"|"error">("loading");
+  const [errMsg, setErrMsg] = useState("");
+  // The chart is created asynchronously; the data effect waits for it so the
+  // first ticker/range load is not skipped.
+  const [ready, setReady] = useState(false);
+
+  // Init chart once
+  useEffect(() => {
+    if (!containerRef.current) return;
+    let destroyed = false;
+    let isMounted = true;
+
+    (async () => {
+      try {
+        // Dynamic import with validation
+        const lwc = await import("lightweight-charts");
+
+        if (destroyed || !isMounted) return;
+
+        const createChart = lwc.createChart;
+        const ColorType = lwc.ColorType;
+        const CandlestickSeries = lwc.CandlestickSeries;
+
+        // Validate exports
+        if (!createChart || !ColorType) {
+          console.error("Missing exports from lightweight-charts:", { createChart, ColorType });
+          setStatus("error");
+          setErrMsg("lightweight-charts module missing exports. Check console.");
+          return;
+        }
+
+        if (typeof createChart !== 'function') {
+          console.error("createChart is not a function:", typeof createChart);
+          setStatus("error");
+          setErrMsg("createChart is not a function");
+          return;
+        }
+
+        // Colours come from the .zf tokens in src/styles/dashboard.css, so the
+        // chart always matches the active theme (it is re-created on theme
+        // change via its `key`). up = --green, down = --red.
+        const c = readChartColors(containerRef.current!);
+        const chart = createChart(containerRef.current!, {
+          width: containerRef.current!.clientWidth,
+          height: 220,
+          layout: {
+            background: { type: ColorType.Solid, color: "transparent" },
+            textColor: c.text,
+            fontFamily: '"Segoe UI", system-ui, sans-serif',
+          },
+          grid: {
+            vertLines: { visible: false },
+            horzLines: { color: c.grid },
+          },
+          crosshair: { mode: 1 },
+          rightPriceScale: { borderColor: c.border },
+          timeScale: {
+            borderColor: c.border,
+            timeVisible: range === "1d",
+            secondsVisible: false,
+          },
+          handleScroll: true,
+          handleScale: true,
+        });
+
+        // Use the v5.1 API: addSeries(CandlestickSeries, options)
+        const { up, down } = c;
+        const series = chart.addSeries(CandlestickSeries, {
+          upColor: up, downColor: down,
+          borderUpColor: up, borderDownColor: down,
+          wickUpColor: up, wickDownColor: down,
+        });
+
+        if (isMounted && !destroyed) {
+          chartRef.current = chart;
+          seriesRef.current = series;
+          setReady(true);
+
+          if(typeof ResizeObserver==="undefined")return
+          const ro = new ResizeObserver(() => {
+            if (containerRef.current && chartRef.current && !destroyed) {
+              chartRef.current.applyOptions({ width: containerRef.current.clientWidth });
             }
-          }}>
-          <DialogHeader>
-            <DialogTitle>Search symbols</DialogTitle>
-            <DialogDescription>Pick a symbol to see its price chart on the overview.</DialogDescription>
-          </DialogHeader>
-          <div>
-            <SymbolSearch onSelect={handleSearchSelect} placeholder="Search by name or ticker" />
-          </div>
-        </DialogContent>
-      </Dialog>
+          });
+          ro.observe(containerRef.current!);
 
-      {/* Display name */}
-      <Dialog open={nameOpen} onOpenChange={setNameOpen}>
-        <DialogContent className="zf-pop ledger-utility sm:max-w-sm" onCloseAutoFocus={restoreUtilityFocus(".zf-user")}>
-          <DialogHeader>
-            <DialogTitle>Display name</DialogTitle>
-            <DialogDescription>Shown in your greeting and account menu.</DialogDescription>
-          </DialogHeader>
-          <form
-            className="zf-form-row"
-            onSubmit={(e) => { e.preventDefault(); void handleSaveDisplayName(); }}
-          >
-            <label className="zf-label" htmlFor="zf-name-input">Name</label>
-            <input
-              id="zf-name-input" className="zf-input" value={nameInput} maxLength={40} autoFocus
-              onChange={(e) => setNameInput(e.target.value)} placeholder={userEmail.split("@")[0] || "Your name"}
-            />
-            <button type="submit" className="zf-btn zf-btn-primary" disabled={nameSaving || !nameInput.trim()}>
-              {nameSaving ? "Saving…" : "Save name"}
-            </button>
-          </form>
-        </DialogContent>
-      </Dialog>
+          return () => { destroyed = true; ro.disconnect(); };
+        }
+      } catch (e) {
+        console.error("Dashboard candlestick error:", e);
+        if (isMounted) {
+          setStatus("error");
+          setErrMsg(`Error: ${e instanceof Error ? e.message : 'Failed to load chart'}`);
+        }
+      }
+    })();
 
-      {/* Help */}
-      <Dialog open={helpOpen} onOpenChange={setHelpOpen}>
-        <DialogContent className="zf-pop ledger-utility sm:max-w-lg" onCloseAutoFocus={restoreUtilityFocus(".zf-rail-footer [aria-label=\"Help and guide\"]")}>
-          <DialogHeader>
-            <DialogTitle>Where things are</DialogTitle>
-            <DialogDescription>Choose a section from the sidebar or open the menu on smaller screens.</DialogDescription>
-          </DialogHeader>
-          <ul className="zf-guide">
-            {NAV_ITEMS.map(({ id, label, icon: Icon, hint }) => (
-              <li key={id}>
-                <Icon aria-hidden="true" />
-                <div><b>{label}</b><span>{hint}</span></div>
-              </li>
+    return () => {
+      destroyed = true;
+      isMounted = false;
+      if (chartRef.current) { chartRef.current.remove(); chartRef.current = null; seriesRef.current = null; }
+    };
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Fetch OHLC on ticker/range change.
+  // Routed through the authenticated /api/candles endpoint rather than calling
+  // Yahoo from the browser: the provider URL would otherwise carry the user's
+  // holdings symbol in a third-party request, and the ticker is user-supplied
+  // so it must not be interpolated into a URL unencoded.
+  useEffect(() => {
+    if (!ready || !seriesRef.current) return;
+    setStatus("loading");
+
+    let cancelled = false;
+    fetchCandles({ market, ticker }, range)
+      .then(envelope => {
+        if (cancelled) return;
+        const candles = envelope.candles
+          .map(c => ({ time: c.time as UTCTimestamp, open: c.open, high: c.high, low: c.low, close: c.close }))
+          .filter(c => c.open > 0 && c.close > 0)
+          .filter((c, i, a) => i === 0 || c.time > a[i-1].time);
+        if (!candles.length) { setStatus("error"); setErrMsg(envelope.warnings[0] ?? "Empty candle data for this range."); return; }
+        seriesRef.current?.setData(candles);
+        chartRef.current?.timeScale().fitContent();
+        setStatus("ok");
+      })
+      .catch(() => { if (!cancelled) { setStatus("error"); setErrMsg("Network error fetching chart data."); } });
+
+    return () => { cancelled = true; };
+  }, [ticker, market, range, ready]);
+
+  return (
+    <div style={{ position:"relative", minHeight:220 }} aria-busy={status === "loading"}>
+      {status === "loading" && (
+        <div style={{ position:"absolute", inset:0, display:"flex", flexDirection:"column", justifyContent:"flex-end", gap:8, padding:"12px 4px", zIndex:10 }} role="status">
+          <span className="zf-sr-only">Loading price chart</span>
+          <div style={{ display:"flex", alignItems:"flex-end", gap:6, height:150 }} aria-hidden="true">
+            {[52, 68, 44, 80, 62, 90, 74, 58, 84, 70, 96, 66].map((h, i) => (
+              <div key={i} className="zf-skeleton" style={{ flex:1, height:`${h}%` }} />
             ))}
-          </ul>
-        </DialogContent>
-      </Dialog>
+          </div>
+          <div className="zf-skeleton" style={{ height:8, width:"100%" }} aria-hidden="true" />
+        </div>
+      )}
+      {status === "error" && (
+        <div style={{ position:"absolute", inset:0, display:"flex", flexDirection:"column", alignItems:"center", justifyContent:"center", gap:6, zIndex:10 }} role="alert">
+          <BarChart3 size={20} color="var(--tx-400)" aria-hidden="true" />
+          <span style={{ fontSize:12, color:"var(--tx-400)", fontFamily:"var(--ff-mono)", textAlign:"center", maxWidth:300 }}>{errMsg}</span>
+        </div>
+      )}
+      <div ref={containerRef} style={{ width:"100%", height:220, opacity: status === "ok" ? 1 : 0, transition:"opacity .2s" }} />
+    </div>
+  );
+}
 
-      {/* Data + integrations */}
-      <Dialog open={infoOpen} onOpenChange={setInfoOpen}>
-        <DialogContent className="zf-pop ledger-utility sm:max-w-2xl max-h-[85vh] overflow-y-auto" onCloseAutoFocus={restoreUtilityFocus(".zf-top [aria-label=\"Data and integrations\"]")}>
-          <DialogHeader>
-            <DialogTitle>Data and integrations</DialogTitle>
-            <DialogDescription>How fresh your prices are and which providers are connected.</DialogDescription>
-          </DialogHeader>
-          <dl className="zf-status-list">
-            <div><dt>Exchange</dt><dd>NSE {market.label} · {market.istTime} IST</dd></div>
-            <div><dt>Price data</dt><dd>{dataMode === "unknown" ? "Not verified yet" : dataModeLabel(dataMode)}</dd></div>
-            <div><dt>Symbols tracked</dt><dd>{instruments.length}</dd></div>
-            {hasUsd && (
-              <div>
-                <dt>USD→INR</dt>
-                <dd>
-                  {usdInr === null
-                    ? (fxLoading ? "Loading" : "Unavailable")
-                    : fxCached
-                      ? (fxAsOfDate ? `Cached · as of ${fxAsOfDate}` : "Cached · no observation time")
-                      : `Live · ₹${usdInr.toFixed(2)}`}
-                </dd>
-              </div>
-            )}
-          </dl>
-          <HealthPanel />
-        </DialogContent>
-      </Dialog>
-    </TooltipProvider>
+
+function StockLineChartWidget({ stock, dayChangePercent }: { stock: PortfolioStock | null; dayChangePercent: number; }) {
+  const W = 500, H = 150;
+  const pad = { l: 16, r: 16, t: 10, b: 24 };
+
+  const series = useMemo(() => {
+    if (!stock) return [];
+    return buildTrendSeries(stock.cmp || stock.entryPrice, dayChangePercent, stock.ticker, 28);
+  }, [dayChangePercent, stock]);
+
+  if (!stock || series.length === 0) {
+    return (<div style={{ height:150, display:"flex", alignItems:"center", justifyContent:"center", color:"var(--tx-300)", fontSize:12 }}>Select a stock to view its chart</div>);
+  }
+
+  const values = series.map((p) => p.price);
+  const minV = Math.min(...values) * 0.995;
+  const maxV = Math.max(...values) * 1.005;
+  const range = maxV - minV || 1;
+  const xStep = (W - pad.l - pad.r) / Math.max(series.length - 1, 1);
+  const yOf = (v: number) => pad.t + (1 - (v - minV) / range) * (H - pad.t - pad.b);
+  const xOf = (i: number) => pad.l + i * xStep;
+  const line = series.map((p, i) => `${xOf(i).toFixed(1)},${yOf(p.price).toFixed(1)}`).join(" ");
+  const area = `M${xOf(0).toFixed(1)},${yOf(series[0].price).toFixed(1)} ` +
+    series.slice(1).map((p, i) => `L${xOf(i + 1).toFixed(1)},${yOf(p.price).toFixed(1)}`).join(" ") +
+    ` L${xOf(series.length - 1).toFixed(1)},${(H - pad.b).toFixed(1)} L${xOf(0).toFixed(1)},${(H - pad.b).toFixed(1)} Z`;
+  const positive = dayChangePercent >= 0;
+  const stroke   = positive ? "var(--green)" : "var(--red)";
+
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMid meet" style={{ width:"100%", height:150 }}>
+      <defs>
+        <linearGradient id="zfStockArea" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%"   stopColor={positive ? "hsl(152 70% 38%)" : "hsl(4 84% 52%)"} stopOpacity=".18" />
+          <stop offset="100%" stopColor={positive ? "hsl(152 70% 38%)" : "hsl(4 84% 52%)"} stopOpacity="0" />
+        </linearGradient>
+      </defs>
+      <path d={area} fill="url(#zfStockArea)" />
+      <polyline points={line} fill="none" stroke={stroke} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+      {["Open","Mid","Now"].map((label, index) => {
+        const pointIndex = index === 0 ? 0 : index === 1 ? Math.floor((series.length - 1) / 2) : series.length - 1;
+        return (
+          <text key={label} x={xOf(pointIndex).toFixed(1)} y={H - 7} textAnchor="middle" fontSize="9" fill="var(--tx-400)" fontFamily="var(--ff-mono)">{label}</text>
+        );
+      })}
+      <circle cx={xOf(series.length - 1).toFixed(1)} cy={yOf(series[series.length - 1].price).toFixed(1)} r="3.5" fill="var(--bg-card)" stroke={stroke} strokeWidth="2" />
+    </svg>
   );
 }

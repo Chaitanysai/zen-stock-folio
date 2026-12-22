@@ -95,8 +95,6 @@ rules cannot drift from the repository copy.
 
 ## Operations
 
-- `docs/operations/deploy.md` — how the Pages deployment builds, the 2026-11-08
-  build-step failure and its fix
 - `docs/operations/observability.md` — what is logged, where to read it, and the
   alerts that must exist in the Cloudflare dashboard
 - `docs/operations/rate-limiting.md` — the in-code budgets and the one WAF rule
@@ -111,12 +109,9 @@ rules cannot drift from the repository copy.
 ## Package manager
 
 `npm` is canonical: every script in `package.json` shells out to `npm`/`npx`, and
-CI installs with `npm ci` from `package-lock.json`. The template's stray
-`bun.lockb` was deleted on 2026-11-08: it was never regenerated after
-`lovable-tagger` left `package.json`, and Cloudflare's build system auto-runs
-`bun install --frozen-lockfile` whenever it finds one — the stale lockfile
-failed every deployment before `npm ci` could run. One lockfile, the tested
-one.
+CI installs with `npm ci` from `package-lock.json`. The stray `bun.lockb` is a
+leftover from an earlier experiment and should be deleted — two lockfiles resolve
+two different dependency trees, and only one of them is tested.
 
 ## Migration documentation
 
@@ -127,10 +122,3 @@ one.
 - `docs/migration/cutover-checklist.md` — controlled production cutover
 - `docs/migration/phase0-verification.md`, `phase4-regression.md` — audit history
 - `docs/migration/firebase-setup.md`, `cloudflare-api.md`, `upstox-reauth.md`
-
-## License
-
-This project is licensed under the MIT License — see [LICENSE](LICENSE).
-
-Third-party components, fonts, and assets retain their own licenses; see
-[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and [EXCLUSIONS.md](EXCLUSIONS.md).

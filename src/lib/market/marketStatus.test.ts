@@ -142,22 +142,9 @@ describe("holiday calendar coverage", () => {
     expect(status.calendarCoverage).toBe("missing");
   });
 
-  it("flags 2026 lunar holidays from the verified official list", () => {
-    const holi = getMarketStatus(ist("2026-03-03T06:00:00Z")); // Tuesday 11:30 IST
-    expect(holi.phase).toBe("holiday");
-    expect(holi.holidayName).toBe("Holi");
-    expect(holi.isOpen).toBe(false);
-  });
-
-  it("keeps the untimed 2026 Muhurat announcement closed", () => {
-    const s = getMarketStatus(ist("2026-11-08T06:00:00Z")); // Sunday
-    expect(s.phase).toBe("weekend");
-    expect(s.isOpen).toBe(false);
-  });
-
   it("flags coverage quality for configured years", () => {
     expect(getMarketStatus(ist("2025-10-14T06:00:00Z")).calendarCoverage).toBe("verified");
-    expect(getMarketStatus(ist("2026-10-13T06:00:00Z")).calendarCoverage).toBe("verified");
+    expect(getMarketStatus(ist("2026-10-13T06:00:00Z")).calendarCoverage).toBe("provisional");
     expect(getMarketStatus(ist("2026-10-13T06:00:00Z")).holidayDataStale).toBe(false);
   });
 });

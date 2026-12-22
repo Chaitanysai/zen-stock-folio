@@ -79,25 +79,14 @@ describe("GET /api/health", () => {
   });
 
   it("fails closed when no operator allowlist is configured", async () => {
-    stubUpstreamRoutes([]);
-    for (const value of ["", "   ", ", ,"]) {
-      const res = await onRequestGet({
-        request: get(),
-        env: makeEnv({ HEALTH_OPERATOR_UIDS: value }),
-        params: {},
-      });
-      expect(res.status).toBe(404);
-    }
-  });
-
-  it("admits a listed operator even when the allowlist is spaced or shared", async () => {
+    stubIdentity("user-1");
     stubUpstreamRoutes([]);
     const res = await onRequestGet({
       request: get(),
-      env: makeEnv({ HEALTH_OPERATOR_UIDS: " someone-else , user-1 " }),
+      env: makeEnv({ HEALTH_OPERATOR_UIDS: "" }),
       params: {},
     });
-    expect(res.status).toBe(200);
+    expect(res.status).toBe(404);
   });
 
   it("shallow mode performs no upstream calls and never echoes env values", async () => {

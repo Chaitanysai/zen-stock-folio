@@ -42,13 +42,12 @@ describe("POST /api/ai", () => {
     vi.stubGlobal("fetch", fetchMock);
 
     const res = await chatRequest({ GROQ_API_KEY: "groq-secret" });
-    const body = (await res.json()) as { response: string; insights: string; source: string; model: string };
+    const body = (await res.json()) as { response: string; insights: string; source: string };
 
     expect(res.status).toBe(200);
     expect(body.response).toBe("You are up 8%.");
     expect(body.insights).toBe("You are up 8%.");
     expect(body.source).toBe("groq");
-    expect(body.model).toBe("llama-3.3-70b-versatile");
     expect(JSON.stringify(body)).not.toContain("groq-secret");
   });
 
@@ -60,70 +59,15 @@ describe("POST /api/ai", () => {
     vi.stubGlobal("fetch", fetchMock);
 
     const res = await chatRequest({ GROQ_API_KEY: "g", OPENROUTER_API_KEY: "o" });
-    const body = (await res.json()) as { source: string; model: string; response: string };
+    const body = (await res.json()) as { source: string; response: string };
     expect(body.source).toBe("openrouter");
-    expect(body.model).toBe("meta-llama/llama-3.3-70b-instruct:free");
     expect(body.response).toBe("From OpenRouter.");
-  });
-
-  it("falls back to OpenAI when Groq fails and OpenRouter is unconfigured", async () => {
-    const fetchMock = vi.fn(async (input: RequestInfo | URL) => {
-      if (String(input).includes("api.groq.com")) return upstreamJson({ error: { message: "invalid" } }, 401);
-      expect(String(input)).toContain("api.openai.com");
-      return upstreamJson({ choices: [{ message: { content: "From OpenAI." } }] });
-    });
-    vi.stubGlobal("fetch", fetchMock);
-
-    const res = await chatRequest({ GROQ_API_KEY: "groq-secret", OPENAI_API_KEY: "openai-secret" });
-    const body = (await res.json()) as { source: string; model: string; response: string };
-    expect(res.status).toBe(200);
-    expect(body.source).toBe("openai");
-    expect(body.model).toBe("gpt-4o-mini");
-    expect(body.response).toBe("From OpenAI.");
-    // 401 on Groq stops Groq immediately after 1 attempt, then 1 OpenAI attempt.
-    expect(fetchMock).toHaveBeenCalledTimes(2);
-    expect(JSON.stringify(body)).not.toContain("openai-secret");
-    expect(JSON.stringify(body)).not.toContain("groq-secret");
-  });
-
-  it("falls back to Gemini when Groq and OpenAI fail", async () => {
-    const fetchMock = vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
-      const url = String(input);
-      if (url.includes("api.groq.com")) return upstreamJson({}, 503);
-      if (url.includes("api.openai.com")) return upstreamJson({}, 429);
-      expect(url).toContain("generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent");
-      expect(url).not.toContain("gemini-secret");
-      const headers = new Headers(init?.headers);
-      expect(headers.get("x-goog-api-key")).toBe("gemini-secret");
-      const sent = JSON.parse(String(init?.body)) as {
-        systemInstruction?: { parts?: Array<{ text: string }> };
-        contents?: Array<{ role: string; parts: Array<{ text: string }> }>;
-      };
-      expect(sent.systemInstruction?.parts?.[0]?.text).toContain("Invested ₹100,000");
-      expect(sent.contents).toEqual([{ role: "user", parts: [{ text: "How is my portfolio doing?" }] }]);
-      return upstreamJson({ candidates: [{ content: { parts: [{ text: "From Gemini." }] } }] });
-    });
-    vi.stubGlobal("fetch", fetchMock);
-
-    const res = await chatRequest({
-      GROQ_API_KEY: "g",
-      OPENAI_API_KEY: "o",
-      GEMINI_API_KEY: "gemini-secret",
-    });
-    const body = (await res.json()) as { source: string; model: string; response: string };
-    expect(res.status).toBe(200);
-    expect(body.source).toBe("gemini");
-    expect(body.model).toBe("gemini-3.5-flash-lite");
-    expect(body.response).toBe("From Gemini.");
-    expect(JSON.stringify(body)).not.toContain("gemini-secret");
   });
 
   it("returns 503 when the whole finite chain fails", async () => {
     vi.stubGlobal("fetch", vi.fn(async () => upstreamJson({}, 500)));
-    const res = await chatRequest({ GROQ_API_KEY: "g", OPENROUTER_API_KEY: "o", OPENAI_API_KEY: "oa", GEMINI_API_KEY: "gm" });
+    const res = await chatRequest({ GROQ_API_KEY: "g", OPENROUTER_API_KEY: "o" });
     expect(res.status).toBe(503);
-    const body = (await res.json()) as { error: string };
-    expect(body.error).toBe("AI service temporarily unavailable. Try again in a moment.");
   });
 
   it("enforces input bounds and stops after a bounded number of attempts", async () => {

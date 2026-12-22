@@ -1,5 +1,6 @@
+vi.mock("./_lib/nseMaster",()=>({equityKeys:async (symbols:string[])=>new Map(symbols.map(symbol=>[symbol,"NSE_EQ|fixture-"+symbol]))}));
 // @vitest-environment node
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { onRequestPost } from "./quotes";
 import {
   API_ORIGIN,
@@ -40,13 +41,13 @@ const yahooBody = (symbol: string, price: number, prevClose: number) => ({
 const upstoxBody = {
   status: "success",
   data: {
-    "NSE_EQ:RELIANCE": {
+    "NSE_EQ:RELIANCE": { instrument_token:"NSE_EQ|fixture-RELIANCE",
       last_price: 2500,
       ohlc: { open: 2450, high: 2520, low: 2440, close: 2451 },
       volume: 1000,
       last_trade_time: "2026-10-27T10:00:00+05:30",
     },
-    "NSE_EQ:TCS": {
+    "NSE_EQ:TCS": { instrument_token:"NSE_EQ|fixture-TCS",
       last_price: 4100,
       ohlc: { open: 4000, high: 4120, low: 3990, close: 4002 },
       volume: 500,
@@ -312,7 +313,7 @@ describe("POST /api/quotes", () => {
         body: {
           status: "success",
           data: {
-            "NSE_EQ:INFY": {
+            "NSE_EQ:INFY": { instrument_token:"NSE_EQ|fixture-INFY",
               last_price: 1500,
               ohlc: { open: 1490, high: 1510, low: 1485, close: 1495 },
               volume: 1000,

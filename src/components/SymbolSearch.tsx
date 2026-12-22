@@ -6,7 +6,7 @@
  * key we hold. Debounced, and every keystroke cancels the previous request.
  */
 
-import { useId, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Search as SearchIcon } from "lucide-react";
 import type { Market, SearchHit, SearchResponse } from "@/lib/market-data/types.ts";
 import { searchSymbols } from "@/lib/market-data/client.ts";
@@ -38,8 +38,6 @@ export function SymbolSearch({
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState(false);
   const [state, setState] = useState<SearchState>({ kind: "idle" });
-  const listId = useId();
-  const [active, setActive] = useState(-1);
   const rootRef = useRef<HTMLDivElement>(null);
 
   // Close when focus moves outside, so the popover never traps the cursor.
@@ -53,7 +51,6 @@ export function SymbolSearch({
   }, [open]);
 
   useEffect(() => {
-    setActive(-1);
     const trimmed = query.trim();
     if (trimmed.length < minChars) {
       setState({ kind: "idle" });
@@ -91,89 +88,92 @@ export function SymbolSearch({
 
   const hits = state.kind === "done" ? state.response.hits : [];
 
-  const expanded = open && query.trim().length >= minChars;
-  useEffect(() => {
-    if (expanded && active >= 0) document.getElementById(listId + active)?.scrollIntoView?.({ block: "nearest" });
-  }, [active, expanded, listId]);
-
   return (
-    <div className="ledger-symbols" ref={rootRef}>
-      <div className="ledger-symbol-field">
-        <SearchIcon size={17} aria-hidden="true" />
-        <input
-          aria-label={placeholder}
-          placeholder={placeholder}
-          value={query}
-          onChange={(event) => { setQuery(event.target.value); setActive(-1); setOpen(true); }}
-          onFocus={() => setOpen(true)}
-          onKeyDown={(event) => {
-            if (event.nativeEvent.isComposing) return;
-            if (event.key === "Escape") setOpen(false);
-            if (!hits.length) return;
-            if (event.key === "ArrowDown" || event.key === "ArrowUp") {
-              event.preventDefault();
-              setOpen(true);
-              const down = event.key === "ArrowDown";
-              setActive(i => i < 0 ? (down ? 0 : hits.length - 1) : (i + (down ? 1 : -1) + hits.length) % hits.length);
-            }
-            if (event.key === "Enter" && expanded) {
-              event.preventDefault();
-              pick(hits[active] ?? hits[0]);
-            }
+    <div className="zf-search" ref={rootRef} style={{ position: "relative" }}>
+      <SearchIcon size={12} color="var(--tx-300)" />
+      <input
+        placeholder={placeholder}
+        value={query}
+        onChange={(event) => { setQuery(event.target.value); setOpen(true); }}
+        onFocus={() => setOpen(true)}
+        onKeyDown={(event) => {
+          if (event.key === "Escape") setOpen(false);
+          if (event.key === "Enter" && hits.length > 0) pick(hits[0]);
+        }}
+        role="combobox"
+        aria-expanded={open}
+        aria-controls="zf-symbol-results"
+        aria-autocomplete="list"
+      />
+
+      {open && query.trim().length >= minChars && (
+        <div
+          id="zf-symbol-results"
+          role="listbox"
+          style={{
+            position: "absolute",
+            top: "calc(100% + 6px)",
+            left: 0,
+            width: 320,
+            maxHeight: 320,
+            overflowY: "auto",
+            background: "var(--bg-card)",
+            border: "1px solid var(--bd-100)",
+            borderRadius: 10,
+            boxShadow: "var(--sh-2, 0 8px 24px rgba(0,0,0,.12))",
+            zIndex: 60,
+            padding: 4,
           }}
-          role="combobox"
-          aria-expanded={expanded}
-          aria-controls={expanded ? listId : undefined}
-          aria-activedescendant={expanded && hits[active] ? listId + active : undefined}
-          aria-autocomplete="list"
-        />
-      </div>
-      {!expanded && <p className="ledger-search-hint">Enter at least {minChars} characters to search {market}.</p>}
-      <span className="sr-only" role="status" aria-live="polite">
-        {expanded && state.kind === "done" && hits.length > 0
-          ? `${hits.length} matching symbol${hits.length === 1 ? "" : "s"} available. Use arrow keys to choose.`
-          : ""}
-      </span>
-      {expanded && (
-        <div id={listId} role="listbox" aria-label="Matching symbols" className="ledger-results">
+        >
           {state.kind === "searching" && (
-            <div role="status" className="ledger-feedback">
+            <div style={{ padding: "10px 12px", fontSize: 11, color: "var(--tx-400)", fontFamily: "var(--ff-mono)" }}>
               Searching…
             </div>
           )}
 
           {state.kind === "error" && (
-            <div role="alert" className="ledger-feedback">
+            <div style={{ padding: "10px 12px", fontSize: 11, color: "var(--red)", fontFamily: "var(--ff-mono)" }}>
               {state.message}
             </div>
           )}
 
           {state.kind === "done" && hits.length === 0 && (
-            <div role="status" className="ledger-feedback">
+            <div style={{ padding: "10px 12px", fontSize: 11, color: "var(--tx-400)", fontFamily: "var(--ff-mono)" }}>
               No match for “{state.response.query}”.
               {state.response.notes.length > 0 && (
-                <div className="mt-1">{state.response.notes.join(" · ")}</div>
+                <div style={{ marginTop: 4, color: "var(--tx-300)" }}>{state.response.notes.join(" · ")}</div>
               )}
             </div>
           )}
 
-          {hits.map((hit, index) => (
+          {hits.map((hit) => (
             <button
               key={`${hit.provider}:${hit.symbol}`}
               role="option"
-              type="button" tabIndex={-1} id={listId + index}
-              aria-selected={active === index}
+              aria-selected={false}
               onClick={() => pick(hit)}
+              style={{
+                display: "block",
+                width: "100%",
+                textAlign: "left",
+                padding: "7px 10px",
+                borderRadius: 6,
+                border: "none",
+                background: "transparent",
+                cursor: "pointer",
+              }}
+              onMouseEnter={(event) => { event.currentTarget.style.background = "var(--bg-hover)"; }}
+              onMouseLeave={(event) => { event.currentTarget.style.background = "transparent"; }}
             >
-              <div className="ledger-hit">
-                <span className="font-mono font-semibold">
+              <div style={{ display: "flex", justifyContent: "space-between", gap: 8 }}>
+                <span style={{ fontSize: 12, fontWeight: 700, fontFamily: "var(--ff-mono)", color: "var(--tx-900)" }}>
                   {hit.symbol}
                 </span>
-                <span className="text-xs text-muted-foreground">
+                <span style={{ fontSize: 9.5, fontFamily: "var(--ff-mono)", color: "var(--tx-300)" }}>
                   {hit.exchange}{hit.instrumentType ? ` · ${hit.instrumentType}` : ""}
                 </span>
               </div>
-              <div className="mt-1 text-sm text-muted-foreground">
+              <div style={{ fontSize: 11, color: "var(--tx-500)", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
                 {hit.name}
               </div>
             </button>

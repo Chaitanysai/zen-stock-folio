@@ -72,22 +72,13 @@ export const stubUpstreamRoutes = (
   return fetchMock;
 };
 
-/**
- * In-memory KV stub. Models both real `KVNamespace.get` overloads: a batch
- * array read returns a `Map` of the requested keys that are present, and a
- * single-string read returns that entry's value or null. Handlers that read one
- * key at a time (e.g. the per-month index-history cache) rely on the latter.
- */
 export const kvBinding = (entries: Record<string, unknown> = {}) => ({
-  get: vi.fn(async (keys: string | string[], _opts?: unknown) => {
-    if (Array.isArray(keys)) {
-      const map = new Map<string, unknown>();
-      for (const key of keys) {
-        if (key in entries) map.set(key, entries[key]);
-      }
-      return map;
+  get: vi.fn(async (_keys: string[], _opts?: unknown) => {
+    const map = new Map<string, unknown>();
+    for (const [key, value] of Object.entries(entries)) {
+      map.set(key, value);
     }
-    return keys in entries ? entries[keys] : null;
+    return map;
   }),
   put: vi.fn(async (_key: string, _value: string, _opts?: unknown) => undefined),
 });

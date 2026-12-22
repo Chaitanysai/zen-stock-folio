@@ -320,7 +320,6 @@ export const onRequestGet: PagesHandler = async ({ request, env }) => {
     // 404, not 403: an unauthorised caller should not learn the route exists.
     return errorResponse(env, request, 404, "Not found");
   }
-
   const rl = checkRateLimit(
     `${auth.identity.uid}:health`,
     RATE_LIMITS.health.limit,

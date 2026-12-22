@@ -1,25 +1,29 @@
 import { createRoot } from "react-dom/client";
 import App from "./App.tsx";
+import { ErrorBoundary } from "./components/ErrorBoundary.tsx";
 import "./index.css";
-import "./styles/features.css";
-import "./styles/continuity.css";
-import "./styles/interactions.css";
 
-// Browser chrome follows the saved theme even when it differs from the OS.
-const root = document.documentElement;
-const themeColors = document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]');
-const syncChrome = () => {
-  const scheme = root.classList.contains("dark") ? "dark" : "light";
-  themeColors.forEach(meta => {
-    meta.media = meta.dataset.scheme === scheme ? "all" : "not all";
-  });
-};
-themeColors.forEach(meta => {
-  meta.dataset.scheme = meta.media.includes("dark") ? "dark" : "light";
-});
-syncChrome();
-const observer = new MutationObserver(syncChrome);
-observer.observe(root, { attributes: true, attributeFilter: ["class"] });
-import.meta.hot?.dispose(() => observer.disconnect());
+// Resolve a returning user before first paint. Index retires the legacy key.
+try {
+  const saved = localStorage.getItem("theme");
+  const legacy = localStorage.getItem("zf-dark");
+  let choice = saved;
+  if (saved !== "light" && saved !== "dark" && saved !== "system") {
+    choice = legacy === "1" ? "dark" : legacy === "0" ? "light" : null;
+    if (choice) localStorage.setItem("theme", choice);
+    else if (saved !== null) localStorage.removeItem("theme");
+  }
+  const dark = choice === "dark" || (choice === "system" && matchMedia("(prefers-color-scheme: dark)").matches);
+  document.documentElement.classList.add(dark ? "dark" : "light");
+} catch {
+  document.documentElement.classList.add("light");
+}
 
-createRoot(document.getElementById("root")!).render(<App />);
+// The boundary sits OUTSIDE the app on purpose: a failure in any provider
+// (theme, query, auth) must still produce a readable screen and a report,
+// instead of a blank page.
+createRoot(document.getElementById("root")!).render(
+  <ErrorBoundary>
+    <App />
+  </ErrorBoundary>,
+);

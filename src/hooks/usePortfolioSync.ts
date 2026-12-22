@@ -1,6 +1,5 @@
 import { useCallback, useRef } from "react";
 import { getPortfolioDataStore } from "@/lib/data";
-import { ASSISTANT_STORAGE_PREFIX } from "@/lib/assistant/types";
 import type { LoadSnapshotResult } from "@/lib/data/types";
 import type { PortfolioSnapshot } from "@/lib/data/snapshotTypes";
 
@@ -86,9 +85,6 @@ export const clearLocalPortfolioCache = (): void => {
       if (
         key.startsWith(`${STORAGE_PREFIX}:`) ||
         key.startsWith(`${DISPLAY_NAME_PREFIX}:`) ||
-        // Assistant conversations are per-uid, but a shared browser must not
-        // retain the thread after sign-out: it can contain portfolio figures.
-        key.startsWith(`${ASSISTANT_STORAGE_PREFIX}:`) ||
         CLEARABLE_EXACT_KEYS.includes(key)
       ) {
         doomed.push(key);
@@ -187,9 +183,9 @@ export const usePortfolioSync = (userId: string | undefined) => {
     return { snapshot: result.snapshot ?? loadFromLocal(storageKey), status: "ready" };
   }, [userId, scopeKey]);
 
-  const save = useCallback(async (snapshot: PortfolioSnapshot): Promise<string | null> => {
-    // Write to this session's own scope first so it is instant.
-    saveToLocal(snapshot, storageKeyFor(userId));
+  const save = useCallback(async (snapshot: PortfolioSnapshot, requireAck = false): Promise<string | null> => {
+    // F&O keeps its draft in the form until the cloud confirms replacement.
+    if (!requireAck || !userId) saveToLocal(snapshot, storageKeyFor(userId));
 
     if (!userId) return null; // saved only locally (anonymous)
 
@@ -198,7 +194,9 @@ export const usePortfolioSync = (userId: string | undefined) => {
       return CLOUD_UNAVAILABLE_MESSAGE;
     }
 
-    return saveToServer(userId, snapshot);
+    const error = await saveToServer(userId, snapshot);
+    if (requireAck && !error) saveToLocal(snapshot, storageKeyFor(userId));
+    return error;
   }, [userId, scopeKey]);
 
   return { load, save };

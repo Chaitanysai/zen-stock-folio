@@ -16,18 +16,18 @@ import { fetchHealth } from "@/lib/market-data/client.ts";
 import { formatExchangeTimestamp } from "@/lib/market-data/freshness.ts";
 
 const STATE_STYLE: Record<IntegrationState, { color: string; bg: string; stripe: string; label: string }> = {
-  connected:    { color: "var(--green)", bg: "hsl(var(--profit) / .10)",  stripe: "var(--green)",  label: "Connected" },
-  degraded:     { color: "var(--amber)", bg: "hsl(var(--warning) / .10)", stripe: "var(--amber)", label: "Degraded" },
+  connected:    { color: "var(--green)", bg: "var(--green-bg, rgba(22,163,74,.10))",  stripe: "var(--green)",  label: "Connected" },
+  degraded:     { color: "var(--amber)", bg: "var(--amber-bg, rgba(217,119,6,.12))", stripe: "var(--amber)", label: "Degraded" },
   unconfigured: { color: "var(--tx-400)", bg: "var(--bg-hover)",                       stripe: "var(--tx-300)", label: "Unconfigured" },
-  error:        { color: "var(--red)", bg: "hsl(var(--loss) / .09)",      stripe: "var(--red)",    label: "Error" },
+  error:        { color: "var(--red)", bg: "var(--red-bg, rgba(220,38,38,.10))",      stripe: "var(--red)",    label: "Error" },
 };
 
 function StateIcon({ state }: { state: IntegrationState }) {
   const size = 13;
-  if (state === "connected") return <CheckCircle2 size={size} color="var(--green)" aria-hidden="true" />;
-  if (state === "degraded") return <AlertTriangle size={size} color="var(--amber)" aria-hidden="true" />;
-  if (state === "error") return <XCircle size={size} color="var(--red)" aria-hidden="true" />;
-  return <HelpCircle size={size} color="var(--tx-400)" aria-hidden="true" />;
+  if (state === "connected") return <CheckCircle2 size={size} color="var(--green)" />;
+  if (state === "degraded") return <AlertTriangle size={size} color="var(--amber)" />;
+  if (state === "error") return <XCircle size={size} color="var(--red)" />;
+  return <HelpCircle size={size} color="var(--tx-400)" />;
 }
 
 function IntegrationRow({ integration }: { integration: IntegrationHealth }) {
@@ -41,32 +41,32 @@ function IntegrationRow({ integration }: { integration: IntegrationHealth }) {
         background: "var(--bg-card)",
         border: "1px solid var(--bd-100)",
         borderLeftWidth: 3,
-        borderRadius: 8,
+        borderRadius: 9,
         padding: "11px 14px",
         marginBottom: 8,
       }}
     >
       <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
         <StateIcon state={integration.state} />
-        <span style={{ fontSize: 13, fontWeight: 650, color: "var(--tx-900)" }}>{integration.label}</span>
+        <span style={{ fontSize: 12.5, fontWeight: 700, color: "var(--tx-900)" }}>{integration.label}</span>
         <span
           style={{
-            fontSize: 12, fontWeight: 600, letterSpacing: ".01em",
+            fontSize: 9, fontWeight: 700, textTransform: "uppercase", letterSpacing: ".08em",
             fontFamily: "var(--ff-mono)", color: style.color, background: style.bg,
-            padding: "2px 7px", borderRadius: 4,
+            padding: "2px 7px", borderRadius: 20,
           }}
         >
           {style.label}
         </span>
         {integration.latencyMs !== null && (
-          <span style={{ fontSize: 12, fontFamily: "var(--ff-mono)", color: "var(--tx-300)", marginLeft: "auto" }}>
+          <span style={{ fontSize: 10, fontFamily: "var(--ff-mono)", color: "var(--tx-300)", marginLeft: "auto" }}>
             {integration.latencyMs} ms
           </span>
         )}
       </div>
 
-      <div style={{ fontSize: 12, color: "var(--tx-500)", marginTop: 5 }}>{integration.purpose}</div>
-      <div style={{ fontSize: 12, color: "var(--tx-400)", marginTop: 3 }}>{integration.detail}</div>
+      <div style={{ fontSize: 11, color: "var(--tx-500)", marginTop: 5 }}>{integration.purpose}</div>
+      <div style={{ fontSize: 11, color: "var(--tx-400)", marginTop: 3 }}>{integration.detail}</div>
 
       {integration.requiredEnv.length > 0 && (
         <div style={{ marginTop: 7, display: "flex", flexWrap: "wrap", gap: 5 }}>
@@ -77,9 +77,9 @@ function IntegrationRow({ integration }: { integration: IntegrationHealth }) {
                 key={name}
                 title={present ? `${name} is set` : `${name} is not set`}
                 style={{
-                  fontSize: 12, fontFamily: "var(--ff-mono)",
+                  fontSize: 9.5, fontFamily: "var(--ff-mono)",
                   padding: "2px 6px", borderRadius: 4,
-                  border: `1px solid ${present ? "hsl(var(--profit) / .26)" : "var(--bd-100)"}`,
+                  border: `1px solid ${present ? "var(--green-bd, rgba(22,163,74,.35))" : "var(--bd-100)"}`,
                   color: present ? "var(--green)" : "var(--tx-300)",
                   textDecoration: present ? "none" : "line-through",
                 }}
@@ -94,7 +94,7 @@ function IntegrationRow({ integration }: { integration: IntegrationHealth }) {
       {facts.length > 0 && (
         <div style={{ marginTop: 7, display: "flex", flexWrap: "wrap", gap: 12 }}>
           {facts.map(([key, value]) => (
-            <span key={key} style={{ fontSize: 12, fontFamily: "var(--ff-mono)", color: "var(--tx-400)" }}>
+            <span key={key} style={{ fontSize: 10, fontFamily: "var(--ff-mono)", color: "var(--tx-400)" }}>
               {key}: <span style={{ color: "var(--tx-600, var(--tx-500))" }}>{String(value)}</span>
             </span>
           ))}
@@ -132,14 +132,14 @@ export function HealthPanel() {
     <div>
       <div className="zf-card" style={{ padding: "16px 18px", marginBottom: 12 }}>
         <div style={{ display: "flex", alignItems: "center", gap: 9, marginBottom: 10 }}>
-          <Activity size={15} color="hsl(var(--brand-ink))" aria-hidden="true" />
-          <div style={{ fontSize: 14, fontWeight: 650, color: "var(--tx-900)" }}>Integration Health</div>
+          <Activity size={15} color="hsl(var(--primary))" />
+          <div style={{ fontSize: 13, fontWeight: 700, color: "var(--tx-900)" }}>Integration Health</div>
           {data && (
             <span
               style={{
-                fontSize: 12, fontWeight: 600, letterSpacing: ".01em",
+                fontSize: 9, fontWeight: 700, textTransform: "uppercase", letterSpacing: ".08em",
                 fontFamily: "var(--ff-mono)", color: STATE_STYLE[data.summary].color,
-                background: STATE_STYLE[data.summary].bg, padding: "2px 7px", borderRadius: 4,
+                background: STATE_STYLE[data.summary].bg, padding: "2px 7px", borderRadius: 20,
               }}
             >
               {STATE_STYLE[data.summary].label}
@@ -148,29 +148,26 @@ export function HealthPanel() {
 
           <div style={{ marginLeft: "auto", display: "flex", gap: 6 }}>
             <button
-              type="button"
               className="zf-hbtn"
               onClick={() => void load(false)}
               disabled={loading}
-              aria-label="Re-check configuration and local state"
               title="Re-check configuration and local state"
             >
-              <RefreshCw size={12} className={loading ? "zf-spin" : ""} aria-hidden="true" />
+              <RefreshCw size={12} className={loading ? "zf-spin" : ""} />
             </button>
             <button
-              type="button"
               className="zf-hbtn"
               onClick={() => void load(true)}
               disabled={loading}
               title="Run live upstream probes. May be slow and may consume provider quota."
-              style={{ width: "auto", padding: "0 10px", fontSize: 12, fontFamily: "var(--ff-mono)" }}
+              style={{ width: "auto", padding: "0 10px", fontSize: 10.5, fontFamily: "var(--ff-mono)" }}
             >
               Deep probe
             </button>
           </div>
         </div>
 
-        <div style={{ fontSize: 12, color: "var(--tx-400)", fontFamily: "var(--ff-mono)" }}>
+        <div style={{ fontSize: 10.5, color: "var(--tx-400)", fontFamily: "var(--ff-mono)" }}>
           {deep
             ? "Live probes were run against upstream providers."
             : "Configuration only — no upstream requests were made."}
@@ -182,7 +179,7 @@ export function HealthPanel() {
       </div>
 
       {error && (
-        <div role="alert" className="zf-card" style={{ padding: "14px 18px", color: "var(--red)", fontSize: 13 }}>
+        <div className="zf-card" style={{ padding: "14px 18px", color: "var(--red)", fontSize: 11.5 }}>
           {error}
         </div>
       )}
@@ -192,7 +189,7 @@ export function HealthPanel() {
       ))}
 
       {loading && !data && (
-        <div role="status" style={{ fontSize: 12, color: "var(--tx-400)", fontFamily: "var(--ff-mono)", padding: 8 }}>
+        <div style={{ fontSize: 11, color: "var(--tx-400)", fontFamily: "var(--ff-mono)", padding: 8 }}>
           Checking integrations…
         </div>
       )}

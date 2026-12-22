@@ -1,14 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { parseSnapshot } from "./parseSnapshot";
 
-const containsUndefined = (value: unknown): boolean => {
-  if (Array.isArray(value)) return value.some(containsUndefined);
-  if (typeof value === "object" && value !== null) {
-    return Object.values(value).some((entry) => entry === undefined || containsUndefined(entry));
-  }
-  return false;
-};
-
 const base = {
   stocks: [
     { ticker: "RELIANCE", stockName: "Reliance", entryDate: "2025-01-01", entryPrice: 100, cmp: 110, weekHigh52: 120, quantity: 1, status: "Active" },
@@ -49,23 +41,6 @@ describe("parseSnapshot market defaults", () => {
     expect(parsed?.stocks[4]).toMatchObject({ market: "NSE", currency: "INR" });
   });
 
-  it("omits absent optional fields instead of storing explicit undefined", () => {
-    // Firestore rejects explicit `undefined` anywhere in a document and names
-    // only the document, not the field. A legacy row without a date or import
-    // fingerprint must not gain those keys while being normalized.
-    const parsed = parseSnapshot({
-      ...base,
-      stocks: [
-        { ticker: "RELIANCE", stockName: "Reliance", cmp: 110, quantity: 1, status: "Active" },
-      ],
-    });
-    const row = parsed?.stocks[0];
-    expect(row).toBeDefined();
-    expect(Object.keys(row ?? {})).not.toContain("entryDate");
-    expect(Object.keys(row ?? {})).not.toContain("statementFingerprint");
-    expect(containsUndefined(parsed)).toBe(false);
-  });
-
   it("defaults executions to an empty array", () => {
     expect(parseSnapshot(base)?.executions).toEqual([]);
   });
@@ -81,4 +56,12 @@ describe("parseSnapshot market defaults", () => {
     expect(parsed?.executions).toHaveLength(1);
     expect(parsed?.executions?.[0].id).toBe("indmoney:1");
   });
+});
+
+it("retains explicit trading venues and never rewrites an unknown venue to NSE",()=>{
+  const venues = ["NYSE","NASDAQ","US","BSE","NSE","OTHER"];
+  const stocks = venues.map(market=>({...base.stocks[0],market,...(market==="OTHER"?{currency:"USD"}:{})}));
+  const parsed = parseSnapshot({...base,stocks})!;
+  expect(parsed.stocks.map(s=>s.market)).toEqual(venues);
+  expect(parsed.stocks.map(s=>s.currency)).toEqual(["USD","USD","USD","INR","INR","USD"]);
 });

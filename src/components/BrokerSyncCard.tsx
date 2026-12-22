@@ -1,4 +1,4 @@
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useState } from "react";
 import { AlertTriangle, CheckCircle2, Link2, RefreshCw, Unlink } from "lucide-react";
 import { useBrokerSync } from "@/hooks/useBrokerSync";
 import { Badge } from "@/components/ui/badge";
@@ -41,10 +41,10 @@ const ChangeRow = ({ change, kind }: { change: HoldingChange; kind: "open" | "cl
   return (
     <li className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 border-b border-border/60 py-1.5 last:border-0">
       <span className="font-mono text-xs font-semibold text-foreground">{change.ticker}</span>
-      <span className="font-mono text-xs tabular-nums text-muted-foreground">
+      <span className="font-mono text-[11px] tabular-nums text-muted-foreground">
         {describeSide(change.before)} → {describeSide(change.after)}
       </span>
-      <span className="text-xs font-semibold  text-muted-foreground">{action}</span>
+      <span className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">{action}</span>
     </li>
   );
 };
@@ -68,15 +68,15 @@ const PreviewPanel = ({ preview, busy, locked, onApply }: PreviewPanelProps) => 
   const canApply = !busy && !limit && !locked && (!preview.requiresEmptyConfirmation || confirmEmpty);
 
   return (
-    <div className="ledger-changes space-y-3 rounded-lg border border-border p-3">
+    <div className="space-y-3 rounded-lg border border-border bg-muted/30 p-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h3 className="text-xs font-semibold text-foreground">Preview</h3>
-        <span className="font-mono text-xs text-muted-foreground">
+        <span className="font-mono text-[11px] text-muted-foreground">
           {timestamp(preview.generatedAt)}
         </span>
       </div>
 
-      <div className="flex flex-wrap gap-x-4 gap-y-1 font-mono text-xs tabular-nums text-muted-foreground">
+      <div className="flex flex-wrap gap-x-4 gap-y-1 font-mono text-[11px] tabular-nums text-muted-foreground">
         <span>{preview.holdingsSeen} holdings read</span>
         <span>{preview.executionsSeen} executions read</span>
         <span>{preview.executionsAdded} new</span>
@@ -85,7 +85,7 @@ const PreviewPanel = ({ preview, busy, locked, onApply }: PreviewPanelProps) => 
 
       {preview.openPositions.length > 0 && (
         <div>
-          <h4 className="mb-1 text-xs font-semibold  text-muted-foreground">
+          <h4 className="mb-1 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
             Open positions
           </h4>
           <ul aria-label="Open position changes">
@@ -98,7 +98,7 @@ const PreviewPanel = ({ preview, busy, locked, onApply }: PreviewPanelProps) => 
 
       {preview.closedPositions.length > 0 && (
         <div>
-          <h4 className="mb-1 text-xs font-semibold  text-muted-foreground">
+          <h4 className="mb-1 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
             Closed positions
           </h4>
           <ul aria-label="Closed position changes">
@@ -110,7 +110,7 @@ const PreviewPanel = ({ preview, busy, locked, onApply }: PreviewPanelProps) => 
       )}
 
       {preview.conflicts.length > 0 && (
-        <ul aria-label="Sync conflicts" className="space-y-1 text-xs text-muted-foreground">
+        <ul aria-label="Sync conflicts" className="space-y-1 text-[11px] text-muted-foreground">
           {preview.conflicts.map((conflict, index) => (
             <li key={`${conflict.code}-${conflict.ticker ?? index}`}>
               <span className="font-semibold text-foreground">{conflict.ticker ?? "Portfolio"}</span>
@@ -123,10 +123,10 @@ const PreviewPanel = ({ preview, busy, locked, onApply }: PreviewPanelProps) => 
 
       {preview.unmatched.length > 0 && (
         <div>
-          <h4 className="mb-1 text-xs font-semibold  text-muted-foreground">
+          <h4 className="mb-1 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
             Not imported from the broker
           </h4>
-          <ul aria-label="Unmatched broker rows" className="space-y-1 text-xs text-muted-foreground">
+          <ul aria-label="Unmatched broker rows" className="space-y-1 text-[11px] text-muted-foreground">
             {preview.unmatched.map((row) => (
               <li key={row.brokerRef}>
                 <span className="font-mono text-foreground">{row.ticker || row.brokerRef}</span>
@@ -139,7 +139,7 @@ const PreviewPanel = ({ preview, busy, locked, onApply }: PreviewPanelProps) => 
       )}
 
       {preview.warnings.length > 0 && (
-        <ul aria-label="Sync warnings" className="space-y-1 text-xs text-muted-foreground">
+        <ul aria-label="Sync warnings" className="space-y-1 text-[11px] text-muted-foreground">
           {preview.warnings.map((warning, index) => (
             <li key={`${index}-${warning}`}>{warning}</li>
           ))}
@@ -147,7 +147,7 @@ const PreviewPanel = ({ preview, busy, locked, onApply }: PreviewPanelProps) => 
       )}
 
       {limit && (
-        <p className="text-xs font-medium text-destructive">
+        <p className="text-[11px] font-medium text-destructive">
           This preview exceeds a storage limit and cannot be applied. Move or remove rows, then preview again.
         </p>
       )}
@@ -159,7 +159,7 @@ const PreviewPanel = ({ preview, busy, locked, onApply }: PreviewPanelProps) => 
             checked={confirmEmpty}
             onCheckedChange={(checked) => setConfirmEmpty(checked === true)}
           />
-          <label htmlFor="broker-confirm-empty" className="text-xs leading-relaxed text-muted-foreground">
+          <label htmlFor="broker-confirm-empty" className="text-[11px] leading-relaxed text-muted-foreground">
             The broker returned no holdings. I understand that applying will remove every synced open position.
           </label>
         </div>
@@ -189,7 +189,6 @@ interface BrokerSyncCardProps {
 const BrokerSyncCard = ({ userId, onApplied }: BrokerSyncCardProps) => {
   const sync = useBrokerSync(userId);
   const [token, setToken] = useState("");
-  const unlinkOrigin = useRef<HTMLButtonElement>(null);
   const [unlinkOpen, setUnlinkOpen] = useState(false);
 
   useEffect(() => {
@@ -216,19 +215,19 @@ const BrokerSyncCard = ({ userId, onApplied }: BrokerSyncCardProps) => {
   };
 
   return (
-    <section className="ledger-sync glass-card overflow-hidden" aria-labelledby="broker-sync-title" aria-busy={busy || loading}>
+    <section className="glass-card shrink-0 overflow-hidden [&+.glass-card]:shrink-0" aria-labelledby="broker-sync-title" aria-busy={busy || loading}>
       <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-4 border-b border-border sm:px-5">
         <div>
           <h2 id="broker-sync-title" className="text-base font-semibold text-foreground tracking-tight">
             INDmoney sync
           </h2>
-          <p className="text-xs text-muted-foreground font-mono mt-0.5">
+          <p className="text-[11px] text-muted-foreground font-mono mt-0.5">
             Read-only · NSE holdings and trade book · values in ₹
           </p>
         </div>
         <Badge
           variant="outline"
-          className="text-xs font-mono font-semibold px-2 py-0.5 rounded"
+          className="text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full"
         >
           {loading ? "Checking" : connection ? "Connected" : "Not linked"}
         </Badge>
@@ -261,7 +260,7 @@ const BrokerSyncCard = ({ userId, onApplied }: BrokerSyncCardProps) => {
 
         {!loading && connection && (
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex flex-wrap gap-x-4 gap-y-1 font-mono text-xs text-muted-foreground">
+            <div className="flex flex-wrap gap-x-4 gap-y-1 font-mono text-[11px] text-muted-foreground">
               <span>
                 Token valid until <span className="text-foreground">{timestamp(connection.expiresAt)}</span>
               </span>
@@ -288,7 +287,6 @@ const BrokerSyncCard = ({ userId, onApplied }: BrokerSyncCardProps) => {
                 variant="outline"
                 className="h-8 gap-1.5 text-xs font-mono"
                 disabled={busy}
-                ref={unlinkOrigin}
                 onClick={() => setUnlinkOpen(true)}
               >
                 <Unlink className="h-3.5 w-3.5" />
@@ -326,7 +324,7 @@ const BrokerSyncCard = ({ userId, onApplied }: BrokerSyncCardProps) => {
                 {busy ? "Checking token…" : "Link account"}
               </Button>
             </div>
-            <p id="broker-token-help" className="text-xs leading-relaxed text-muted-foreground">
+            <p id="broker-token-help" className="text-[11px] leading-relaxed text-muted-foreground">
               Generate a 24-hour API token in INDstocks. It is validated now, encrypted on the server, and never
               stored in this browser in plaintext. Sync is read-only: manual rows are never changed.
             </p>
@@ -352,12 +350,7 @@ const BrokerSyncCard = ({ userId, onApplied }: BrokerSyncCardProps) => {
       </div>
 
       <AlertDialog open={unlinkOpen} onOpenChange={setUnlinkOpen}>
-        <AlertDialogContent className="ledger-confirm" onCloseAutoFocus={event => {
-          if (unlinkOrigin.current) {
-            event.preventDefault();
-            unlinkOrigin.current.focus();
-          }
-        }}>
+        <AlertDialogContent>
           <AlertDialogHeader>
             <AlertDialogTitle>Unlink INDmoney?</AlertDialogTitle>
             <AlertDialogDescription>

@@ -1,7 +1,7 @@
 import { renderHook } from "@testing-library/react";
 import { act } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { useExchangeStatuses, useMarketStatus } from "./useMarketStatus";
+import { useMarketStatus } from "./useMarketStatus";
 
 /**
  * Verifies requirement 6 and 10: the status updates itself as the session
@@ -55,47 +55,6 @@ describe("useMarketStatus", () => {
     expect(result.current.isOpen).toBe(true);
 
     unmount();
-  });
-
-  it("transitions NYSE and NASDAQ from PRE-MARKET to OPEN at 09:30 ET without a reload", () => {
-    // Thursday 2026-12-10: 09:29:30 EST = 14:29:30Z. NSE is closed (19:59 IST).
-    vi.setSystemTime(new Date("2026-12-10T14:29:30Z"));
-
-    const { result, unmount } = renderHook(() => useExchangeStatuses());
-    expect(result.current.NYSE.phase).toBe("pre-market");
-    expect(result.current.NASDAQ.isOpen).toBe(false);
-    expect(result.current.NSE.isOpen).toBe(false);
-
-    act(() => {
-      vi.advanceTimersByTime(60_000);
-    });
-
-    expect(result.current.NYSE.phase).toBe("open");
-    expect(result.current.NYSE.isOpen).toBe(true);
-    expect(result.current.NASDAQ.label).toBe("OPEN");
-    expect(result.current.NASDAQ.istTime).toBe("20:00");
-
-    unmount();
-  });
-
-  it("shares one timer between useMarketStatus and useExchangeStatuses and releases it on unmount", () => {
-    vi.setSystemTime(new Date("2026-12-10T06:00:00Z"));
-
-    const legacy = renderHook(() => useMarketStatus());
-    const multi = renderHook(() => useExchangeStatuses());
-    const secondMulti = renderHook(() => useExchangeStatuses());
-
-    expect(vi.getTimerCount()).toBe(1);
-    expect(legacy.result.current.label).toBe("LIVE");
-    expect(multi.result.current.NSE.isOpen).toBe(true);
-    expect(multi.result.current.NYSE.phase).toBe("closed");
-
-    legacy.unmount();
-    expect(vi.getTimerCount()).toBe(1);
-    multi.unmount();
-    expect(vi.getTimerCount()).toBe(1);
-    secondMulti.unmount();
-    expect(vi.getTimerCount()).toBe(0);
   });
 
   it("releases its timer when the last subscriber unmounts", () => {

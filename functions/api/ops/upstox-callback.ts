@@ -28,7 +28,7 @@ const constantTimeEqual = (a: string, b: string): boolean => {
 };
 
 /** Escape a value for safe interpolation into HTML text or an attribute. */
-export const escapeHtml = (value: string): string =>
+const escapeHtml = (value: string): string =>
   value
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")

@@ -9,14 +9,12 @@
 import type { PortfolioStock } from "../../data/sampleData.ts";
 import { marketOf } from "./valuation.ts";
 
-export type Currency = "INR" | "USD";
+export type Currency = "INR" | "USD" | "Unknown";
 
 export const currencySymbol = (currency: Currency | undefined): string =>
-  currency === "USD" ? "$" : "₹";
+  currency === "Unknown" ? "" : currency === "USD" ? "$" : "₹";
 
-/** NSE unless the row is explicitly a U.S. listing; mirrors `marketOf`. */
-export const marketCode = (stock: Pick<PortfolioStock, "market">): "NSE" | "US" =>
-  marketOf(stock);
+export const marketCode = marketOf;
 
 export function formatNative(
   value: number | null | undefined,

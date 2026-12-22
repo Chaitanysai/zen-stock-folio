@@ -1,27 +1,21 @@
+import { STALE_AFTER_MS } from "../market-data/freshness.ts";
 import type { PriceAlert } from "@/data/sampleData";
 import { instrumentKey } from "../market-data/symbols.ts";
 
 /** Minimal price shape; StockPrice from useLivePrices is structurally compatible. */
 export type AlertQuote = {
   price?: number;
-  /** When the server obtained this quote (ISO). Absent means unknown age. */
+  /** Provider exchange observation time (ISO). */
   asOf?: string;
-  /** When this client received the quote (ISO); used only when asOf is absent. */
+  /** Receipt time is retained for compatibility and is never an observation. */
   receivedAt?: string;
 };
 
 /** Quotes keyed by `market:ticker`, exactly as `/api/quotes` returns them. */
 export type AlertPriceMap = Record<string, AlertQuote | undefined>;
 
-/**
- * Coarse upper bound on quote age for alert evaluation. It rejects obviously
- * stale or retained quotes; it is not a freshness guarantee, and the server's
- * mixed live/EOD sources mean an accepted quote can still be end-of-day data.
- */
-export const DEFAULT_MAX_QUOTE_AGE_MS = 24 * 60 * 60 * 1000;
-
-/** Tolerance for server/client clock skew on the quote timestamp. */
-const MAX_CLOCK_SKEW_MS = 5 * 60 * 1000;
+/** Index passes session-eligible, uncached realtime observations only. */
+export const DEFAULT_MAX_QUOTE_AGE_MS = STALE_AFTER_MS.realtime;
 
 export interface AlertEvaluationOptions {
   /** Evaluation instant; defaults to Date.now(). */
@@ -63,9 +57,7 @@ export interface AlertEvaluation {
  * symbol: it must carry a timestamp, that timestamp must be plausible and
  * recent, it must postdate the alert, and the ticker must still be tracked.
  *
- * The server's asOf (acquisition time) always wins. Legacy responses that omit
- * it fall back to the client receipt time, which only proves the quote arrived
- * recently -- not that the price itself is current.
+ * Receipt time cannot establish provider freshness.
  */
 const isQuoteEligible = (
   alert: PriceAlert,
@@ -78,9 +70,9 @@ const isQuoteEligible = (
   if (activeTickers && !activeTickers.has(alert.ticker)) return false;
 
   const observedAt =
-    parseTimestamp(quote?.asOf) ?? parseTimestamp(quote?.receivedAt);
+    parseTimestamp(quote?.asOf);
   if (observedAt === null) return false;
-  if (observedAt - now > MAX_CLOCK_SKEW_MS) return false;
+  if (observedAt > now) return false;
   if (now - observedAt > maxQuoteAgeMs) return false;
 
   const createdAt = parseTimestamp(alert.createdAt);
@@ -103,7 +95,7 @@ export function evaluateAlerts(
   }
 
   const now = options.now ?? Date.now();
-  const maxQuoteAgeMs = options.maxQuoteAgeMs ?? DEFAULT_MAX_QUOTE_AGE_MS;
+  const maxQuoteAgeMs = Math.min(options.maxQuoteAgeMs ?? DEFAULT_MAX_QUOTE_AGE_MS, DEFAULT_MAX_QUOTE_AGE_MS);
   const newlyTriggered: PriceAlert[] = [];
   let changed = false;
 

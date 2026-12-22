@@ -1,4 +1,5 @@
 import type { Env } from "./types";
+import { logRequestFailure } from "./log";
 
 /**
  * HTTP plumbing for the Pages Functions: restrictive CORS, strict method
@@ -19,9 +20,15 @@ const corsHeaders = (env: Env, origin: string | null): Record<string, string> =>
   if (!origin || !allowed.includes(origin)) return {};
   return {
     "Access-Control-Allow-Origin": origin,
-    "Access-Control-Allow-Methods": "POST, OPTIONS",
+    // Both verb families are served: POST (prices, quotes, ai, news, candles,
+    // fno-prices) and GET (search, market, health, client-error). Advertising
+    // only POST rejected the GET preflights if ALLOWED_ORIGINS was ever set.
+    "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
     "Access-Control-Allow-Headers": "Content-Type, Authorization",
-    "Access-Control-Allow-Max-Age": "600",
+    // Correct header name is `Access-Control-Max-Age`; the previous
+    // `Access-Control-Allow-Max-Age` was ignored by every browser, so each
+    // cross-origin call paid for a fresh preflight.
+    "Access-Control-Max-Age": "600",
     Vary: "Origin",
   };
 };
@@ -52,14 +59,18 @@ export const errorResponse = (
    * The market-data client (src/lib/market-data/client.ts) reads `body.code`
    * to distinguish "symbol not found" from "provider unavailable". */
   code?: string,
-): Response =>
-  jsonResponse(
+): Response => {
+  // Single choke point for every failure the API can return: log once here so
+  // no handler can silently swallow an outage, a 429 wave, or an auth failure.
+  logRequestFailure(request, status, message);
+  return jsonResponse(
     env,
     request,
     code === undefined ? { error: message } : { error: message, code },
     status,
     extraHeaders,
   );
+};
 
 /** Handles preflight; returns a Response to short-circuit, or null to continue. */
 export const handleOptions = (env: Env, request: Request): Response | null => {

@@ -1,0 +1,9 @@
+- [x] Carry forward the verified original ZF-007B application changes and check the local baseline.
+- [x] Apply C2 tokens and stationary shell with accessible routing, theme, search, refresh and trade entry.
+- [x] Integrate Dashboard, Holdings, Trades, Add Trade, History and Journal with existing data paths.
+- [x] Integrate Charts, Sectors, Performance, Watchlist, Alerts, News, AI Insights and Export. Guard unsafe presentations.
+- [x] Integrate authentication, account, broker, import, logos, errors, loading and recovery.
+- [x] Verify functional parity and visual fidelity in local Chromium at four widths, genuine zoom and both themes. Record test limitations and protected fixes. See docs/C2_INTEGRATION.md for tested paths and limits.
+- [x] Phase 5A dashboard corrections, dense emulator scenario, before/after captures and focused regression checks. See docs/C2_INTEGRATION.md.
+- [ ] Owner review of the corrected dashboard before independent Hydrogen review.
+- [ ] Independent integration review and owner acceptance.

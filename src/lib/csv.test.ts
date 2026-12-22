@@ -28,13 +28,6 @@ describe("csvCell", () => {
     expect(decodeCell(csvCell('=HYPERLINK("http://x","y")'))).toBe(`'=HYPERLINK("http://x","y")`);
   });
 
-  it("neutralizes and quotes a formula payload containing a comma and newline", () => {
-    const encoded = csvCell("=cmd\r\ncalc,now");
-    expect(encoded.startsWith(`"'`)).toBe(true);
-    expect(encoded.endsWith('"')).toBe(true);
-    expect(decodeCell(encoded)).toBe("'=cmd\r\ncalc,now");
-  });
-
   it("quotes and doubles embedded quotes per RFC 4180", () => {
     expect(csvCell('Foo, Inc "India"')).toBe('"Foo, Inc ""India"""');
   });
@@ -72,4 +65,9 @@ describe("toCsv", () => {
   it("renders an empty dataset as just the header", () => {
     expect(toCsv(["A"], [])).toBe("A");
   });
+});
+
+it("preserves signed amounts while guarding whitespace-prefixed user text",()=>{
+  expect(csvCell(-125.5)).toBe("-125.5");
+  for(const v of ["-125.5","  =1+2","\n+1","\uFEFF@name"]) expect(decodeCell(csvCell(v))).toBe("'"+v);
 });

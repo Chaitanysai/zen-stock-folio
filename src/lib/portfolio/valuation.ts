@@ -19,8 +19,9 @@
  * Freshness travels with the total so a stale figure cannot carry a live label.
  */
 
-import { hasKnownCost, type PortfolioStock } from "../../data/sampleData.ts";
-import type { DataMode, QuoteEnvelope } from "../market-data/types.ts";
+import { normalizeSymbol } from "../market-data/symbols.ts";
+import type { PortfolioStock } from "../../data/sampleData.ts";
+import type { DataMode, Market, QuoteEnvelope } from "../market-data/types.ts";
 
 export interface ValuationPosition {
   ticker: string;
@@ -176,29 +177,48 @@ export type PositionKeySource = Pick<PortfolioStock, "market" | "ticker">;
 export const positionKey = (stock: PositionKeySource): string =>
   `${stock.market ?? "NSE"}:${stock.ticker}`;
 
-export const marketOf = (stock: Pick<PortfolioStock, "market">): "NSE" | "US" =>
-  stock.market === "US" ? "US" : "NSE";
+export const marketOf = (stock: Pick<PortfolioStock, "market">): string => stock.market ?? "NSE";
+
+/** The provider exposes only two feeds. Never route BSE or unknown listings to NSE. */
+export function providerMarket(exchange: string): Market | null {
+  if (exchange === "NSE") return "NSE";
+  return ["US","NYSE","NASDAQ"].includes(exchange) ? "US" : null;
+}
+
+export function candleMarket(stock: PositionKeySource, rows: PositionKeySource[]) {
+  const market = providerMarket(marketOf(stock));
+  // The candles API has no venue evidence to disambiguate two US listings.
+  if (!market || !normalizeSymbol(stock.ticker, market)) return null;
+  if (market === "US" && rows.some(s => s.ticker === stock.ticker &&
+      marketOf(s) !== marketOf(stock) && providerMarket(marketOf(s)) === "US")) return null;
+  return market;
+}
 
 export type CurrencySource = Pick<PortfolioStock, "currency" | "market">;
 
 /**
- * An explicit currency always wins: `toInrStocks` converts a U.S. row's prices
- * and marks it INR, so re-deriving USD from the market would convert it twice.
- * Only an unlabelled row falls back to the market, so a U.S. listing can never
- * be priced as INR at an implied rate of 1.
+ * Default from the market when the row carries no currency, so a U.S. listing
+ * can never be priced as INR at an implied rate of 1. Task 12 normalizes the
+ * stored field, but parsing can pass a `{ market: "US" }` row through first.
  */
-export const currencyOf = (stock: CurrencySource): "INR" | "USD" =>
-  stock.currency === "USD" ? "USD"
-    : stock.currency === "INR" ? "INR"
-    : stock.market === "US" ? "USD" : "INR";
+export const currencyOf = (stock: CurrencySource): "INR" | "USD" | "Unknown" => {
+  const exchange = marketOf(stock);
+  if (providerMarket(exchange) === "US") return "USD";
+  if (stock.currency === "USD") return "USD";
+  if (exchange === "NSE" || exchange === "BSE") return "INR";
+  return stock.currency === "INR" ? "INR" : "Unknown";
+};
 
 /** Read a quote map that is keyed by `market:ticker`. */
 export function quoteFor<T>(prices: Record<string, T>, stock: PositionKeySource): T | undefined {
   return prices[positionKey(stock)];
 }
 
-const rateFor = (stock: CurrencySource, usdInr: number | null): number | null =>
-  currencyOf(stock) === "USD" ? usdInr : 1;
+export function rateFor(stock: CurrencySource, usdInr: number | null): number | null {
+  const currency = currencyOf(stock);
+  if (currency === "INR") return 1;
+  return currency === "USD" && isValidPrice(usdInr) ? usdInr : null;
+}
 
 export function valueInr(
   stock: PortfolioStock,
@@ -206,7 +226,7 @@ export function valueInr(
   usdInr: number | null,
 ): number | null {
   const fx = rateFor(stock, usdInr);
-  return fx === null ? null : price * stock.quantity * fx;
+  return fx === null || !isValidPrice(price) ? null : price * stock.quantity * fx;
 }
 
 export function pricePnlInr(
@@ -214,20 +234,18 @@ export function pricePnlInr(
   price: number,
   usdInr: number | null,
 ): number | null {
-  if (!hasKnownCost(stock)) return null;
   const fx = rateFor(stock, usdInr);
-  return fx === null ? null : (price - stock.entryPrice) * stock.quantity * fx;
+  return fx === null || !isValidPrice(price) ? null : (price - stock.entryPrice) * stock.quantity * fx;
 }
 
 export function fxPnlInr(stock: PortfolioStock, usdInr: number | null): number | null {
   // `null` can arrive from a document even though the field is typed optional,
   // and a non-finite rate would silently fabricate a full-notional FX result.
   if (
-    !hasKnownCost(stock) ||
     currencyOf(stock) !== "USD" ||
-    usdInr === null ||
+    !isValidPrice(usdInr) ||
     stock.fxAtCost == null ||
-    !Number.isFinite(stock.fxAtCost)
+    !isValidPrice(stock.fxAtCost)
   ) {
     return null;
   }
@@ -251,23 +269,17 @@ export interface PortfolioTotals {
   fxPnlInr: number | null;
   /** True when at least one USD lot lacks `fxAtCost`, so the total is partial. */
   fxEstimated: boolean;
-  /** Priced rows whose value is included in the totals. */
+  /** Rows that contributed to value, cost and P&L. */
   pricedCount: number;
   /** Rows skipped because `cmp` was not a finite positive price. */
   unpricedCount: number;
-  /**
-   * Priced rows with no recorded cost. Their market value is included, but
-   * they contribute to neither `investedInr` nor the P&L, which would
-   * otherwise treat an unknown cost as zero.
-   */
-  unknownCostCount: number;
   /**
    * USD market value converted at the current rate. `0` when the portfolio has
    * no USD rows; `null` when USD rows exist but `usdInr` is unknown **or** a
    * USD row has no price, because unknown exposure is unknown, never partial.
    */
   usdExposureInr: number | null;
-  /** True when a USD row had no current rate and was excluded from INR totals. */
+  /** True when a missing currency or FX rate limits INR totals. */
   incomplete: boolean;
 }
 
@@ -288,12 +300,12 @@ export function portfolioTotals(rows: TotalsRow[], usdInr: number | null): Portf
   let incomplete = false;
   let pricedCount = 0;
   let unpricedCount = 0;
-  let unknownCostCount = 0;
   let usdUnpriced = false;
 
   for (const { stock, cmp } of rows) {
     const isUsd = currencyOf(stock) === "USD";
     if (isUsd) usdRows += 1;
+    if (rateFor(stock, usdInr) === null) incomplete = true;
     if (!isValidPrice(cmp)) {
       unpricedCount += 1;
       if (isUsd) usdUnpriced = true;
@@ -305,15 +317,9 @@ export function portfolioTotals(rows: TotalsRow[], usdInr: number | null): Portf
       continue;
     }
     pricedCount += 1;
+    investedInr += stock.entryPrice * stock.quantity * fx;
     valueInrTotal += cmp * stock.quantity * fx;
-    // A missing cost is unknown, not zero: the position still has a market
-    // value, but it cannot contribute to invested or price P&L.
-    if (!hasKnownCost(stock)) {
-      unknownCostCount += 1;
-    } else {
-      investedInr += stock.entryPrice * stock.quantity * fx;
-      pricePnlTotal += (cmp - stock.entryPrice) * stock.quantity * fx;
-    }
+    pricePnlTotal += (cmp - stock.entryPrice) * stock.quantity * fx;
     if (isUsd) {
       usdExposure += cmp * stock.quantity;
       const fxPnl = fxPnlInr(stock, usdInr);
@@ -334,27 +340,18 @@ export function portfolioTotals(rows: TotalsRow[], usdInr: number | null): Portf
     fxEstimated,
     pricedCount,
     unpricedCount,
-    unknownCostCount,
     usdExposureInr:
-      usdRows === 0 ? 0 : usdInr === null || usdUnpriced ? null : usdExposure * usdInr,
+      usdRows === 0 ? 0 : !isValidPrice(usdInr) || usdUnpriced ? null : usdExposure * usdInr,
     incomplete,
   };
 }
 
-/**
- * Realised P&L in INR for a closed row.
- *
- * `null` when the rate, the cost, or (for a closed lot) the exit price is
- * unavailable. A closed lot is never valued at its stored mark: that would
- * report an unrealised move as a realised one.
- */
+/** Realised P&L in INR for a closed row. `null` when its rate is unavailable. */
 export function realisedPnlInr(stock: PortfolioStock, usdInr: number | null): number | null {
-  if (!hasKnownCost(stock)) return null;
   const fx = rateFor(stock, usdInr);
   if (fx === null) return null;
-  const exit = stock.status === "Active" ? stock.cmp : stock.exitPrice;
-  if (!isValidPrice(exit)) return null;
-  return (exit - stock.entryPrice) * stock.quantity * fx;
+  if (stock.status === "Active" || !isValidPrice(stock.exitPrice)) return null;
+  return (stock.exitPrice - stock.entryPrice) * stock.quantity * fx;
 }
 
 /** Today's P&L in INR from a per-share native move. `null` when either input is missing. */
@@ -381,23 +378,19 @@ export function toInrStocks(stocks: PortfolioStock[], usdInr: number | null): Po
   for (const stock of stocks) {
     const fx = rateFor(stock, usdInr);
     if (fx === null) continue;
-    if (fx === 1) {
+    if (currencyOf(stock) === "INR") {
       out.push(stock);
       continue;
     }
     const converted: PortfolioStock = { ...stock, currency: "INR" };
     // Only convert fields the row actually carries: an absent (or explicitly
     // null) value must stay unknown, never become a converted zero.
-    if (hasKnownCost(stock)) converted.entryPrice = stock.entryPrice * fx;
+    if (Number.isFinite(stock.entryPrice)) converted.entryPrice = stock.entryPrice * fx;
     if (Number.isFinite(stock.cmp)) converted.cmp = stock.cmp * fx;
-    // `typeof` narrows the optional fields for the strict Functions project;
-    // `Number.isFinite` alone does not, and the behaviour is identical.
-    const weekHigh = stock.weekHigh52;
-    if (typeof weekHigh === "number" && Number.isFinite(weekHigh)) converted.weekHigh52 = weekHigh * fx;
-    const weekLow = stock.weekLow52;
-    if (typeof weekLow === "number" && Number.isFinite(weekLow)) converted.weekLow52 = weekLow * fx;
-    const exitPrice = stock.exitPrice;
-    if (typeof exitPrice === "number" && Number.isFinite(exitPrice)) converted.exitPrice = exitPrice * fx;
+    if (Number.isFinite(stock.weekHigh52)) converted.weekHigh52 = stock.weekHigh52 * fx;
+    if (Number.isFinite(stock.weekLow52)) converted.weekLow52 = stock.weekLow52 * fx;
+    if (Number.isFinite(stock.dailyChange)) converted.dailyChange = stock.dailyChange! * fx;
+    if (Number.isFinite(stock.exitPrice)) converted.exitPrice = stock.exitPrice * fx;
     // A converted row is INR: its USD rate at cost no longer means anything.
     delete converted.fxAtCost;
     out.push(converted);

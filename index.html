@@ -3,44 +3,6 @@
   <head>
     <meta charset="UTF-8" />
 
-    <!-- Theme before first paint. Mirrors next-themes (attribute "class", storage key
-         "theme"): a saved choice wins, the system preference decides only on a first
-         visit. Without this the page would flash the wrong theme until React mounts. -->
-    <script>
-      (function () {
-        try {
-          var saved = localStorage.getItem("theme");
-          var dark = saved === "dark" || saved === "light"
-            ? saved === "dark"
-            : window.matchMedia("(prefers-color-scheme: dark)").matches;
-          var root = document.documentElement;
-          root.classList.remove("light", "dark");
-          root.classList.add(dark ? "dark" : "light");
-          root.style.colorScheme = dark ? "dark" : "light";
-        } catch (e) {
-          document.documentElement.classList.add("light");
-        }
-      })();
-    </script>
-
-    <!-- Accent before first paint. `useAccent` stores both theme maps so the
-         custom brand colour is painted with the correct light/dark derivation. -->
-    <script>
-      (function () {
-        try {
-          var raw = localStorage.getItem("zf-accent");
-          if (!raw) return;
-          var stored = JSON.parse(raw);
-          var map = document.documentElement.classList.contains("dark") ? stored.dark : stored.light;
-          if (!map) return;
-          for (var name in map) document.documentElement.style.setProperty(name, map[name]);
-          document.documentElement.setAttribute("data-accent", "custom");
-        } catch (e) {
-          /* A blocked or malformed accent falls back to the built-in tokens. */
-        }
-      })();
-    </script>
-
     <!-- Mobile viewport -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 
@@ -50,9 +12,8 @@
     <meta name="author" content="ZenFolio" />
     <meta name="application-name" content="ZenFolio" />
 
-    <!-- Theme color matching Sovereign Ledger Alabaster / Obsidian surfaces -->
-    <meta name="theme-color" content="#f8f6f2" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0b0d11" media="(prefers-color-scheme: dark)" />
+    <!-- Theme color matching navy brand -->
+    <meta name="theme-color" content="#0b0d17" />
 
     <!-- iOS PWA -->
     <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -78,18 +39,7 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/favicon.svg" />
 
-    <!--
-      Preconnect + the stylesheet itself, discovered while the HTML is parsed.
-      It used to be an `@import` at the top of src/index.css, which the browser
-      only finds after that stylesheet has arrived: one blocking round-trip
-      before first paint could start. Same families, weights and swap strategy.
-    -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600;700&family=Geist:wght@300;400;500;600;700;800;900&display=swap"
-    />
+    <!-- Preconnect for Google Fonts used in app -->
   </head>
 
   <body>

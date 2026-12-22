@@ -6,26 +6,21 @@ import { fetchJson } from "./_lib/upstream";
 import type { PagesHandler } from "./_lib/types";
 
 /**
- * POST /api/ai — portfolio analysis + chat (Groq primary; OpenRouter, OpenAI,
- * and Gemini fallbacks).
- * Contract preserved from api/ai.ts: { response, insights, source, model }.
+ * POST /api/ai — portfolio analysis + chat (Groq primary, OpenRouter fallback).
+ * Contract preserved from api/ai.ts: { response, insights, source }.
  *
- * Security & bounding: requires a Firebase ID token, 10/min per-user rate
- * limit, 32 KB body cap with schema validation, and a FINITE fallback chain:
- * Groq (2 models) → OpenRouter (2 models, if configured) → OpenAI (2 models) →
- * Gemini (1 model) → 503. No secrets and no upstream error bodies are ever
- * logged or echoed to the client.
+ * Changes from the Vercel version, all deliberate: requires a Firebase ID
+ * token (this endpoint spends LLM quota and must never be an open proxy),
+ * 10/min per-user rate limit, 32 KB body cap with schema validation and
+ * hard input-size limits, and a FINITE fallback chain: Groq (2 models) →
+ * OpenRouter (2 models) → 503. No secrets and no upstream error bodies are
+ * ever echoed to the client.
  */
 
 const GROQ_TIMEOUT_MS = 15_000;
 const OPENROUTER_TIMEOUT_MS = 20_000;
-const OPENAI_TIMEOUT_MS = 15_000;
-const GEMINI_TIMEOUT_MS = 15_000;
 const MAX_CONTEXT_CHARS = 16_000;
 const MAX_MESSAGE_CHARS = 8_000;
-
-const GEMINI_ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/models";
-const USER_AGENT = "ZenFolio/1.0";
 
 const messageSchema = z.object({
   role: z.enum(["user", "assistant"]),
@@ -49,8 +44,6 @@ const bodySchema = z.discriminatedUnion("type", [
 ]);
 
 type AiBody = z.infer<typeof bodySchema>;
-type AiSource = "groq" | "openrouter" | "openai" | "gemini";
-type AiReply = { text: string; source: AiSource; model: string };
 
 const buildSystemPrompt = (portfolioContext?: string): string => {
   const base = `You are an expert Indian stock market analyst and portfolio advisor.
@@ -69,24 +62,13 @@ Use this data when answering questions. If asked about specific stocks, refer to
 
 type ChatMessage = { role: string; content: string };
 
-const logProviderFailure = (source: AiSource, model: string, status?: number): void => {
-  console.warn(JSON.stringify({
-    scope: "ai",
-    event: "provider_failed",
-    provider: source,
-    model,
-    status: status ?? "network_or_empty",
-  }));
-};
-
-const callOpenAiCompatible = async (
-  source: Exclude<AiSource, "gemini">,
+const callProvider = async (
   url: string,
   apiKey: string | undefined,
   models: string[],
   messages: ChatMessage[],
   timeoutMs: number,
-): Promise<AiReply | null> => {
+): Promise<string | null> => {
   if (!apiKey) return null;
 
   for (const model of models) {
@@ -96,8 +78,6 @@ const callOpenAiCompatible = async (
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          Accept: "application/json",
-          "User-Agent": USER_AGENT,
           Authorization: `Bearer ${apiKey}`,
         },
         body: JSON.stringify({
@@ -112,75 +92,13 @@ const callOpenAiCompatible = async (
     );
 
     if (result.ok) {
-      const content = result.data.choices?.[0]?.message?.content?.trim();
-      if (content) return { text: content, source, model };
-      logProviderFailure(source, model);
+      const content = result.data.choices?.[0]?.message?.content;
+      if (content) return content;
       continue;
     }
-
-    logProviderFailure(source, model, result.status);
-    // Auth/billing rejections apply to the API key, not the specific model.
-    if (result.status === 401 || result.status === 402 || result.status === 403) break;
-  }
-  return null;
-};
-
-const callGemini = async (
-  apiKey: string | undefined,
-  models: string[],
-  messages: ChatMessage[],
-  timeoutMs: number,
-): Promise<AiReply | null> => {
-  if (!apiKey) return null;
-
-  const systemText = messages
-    .filter((m) => m.role === "system")
-    .map((m) => m.content)
-    .join("\n\n");
-  const contents = messages
-    .filter((m) => m.role !== "system")
-    .map((m) => ({
-      role: m.role === "assistant" ? "model" : "user",
-      parts: [{ text: m.content }],
-    }));
-
-  for (const model of models) {
-    const result = await fetchJson<{
-      candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }>;
-    }>(
-      `${GEMINI_ENDPOINT}/${encodeURIComponent(model)}:generateContent`,
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-          "User-Agent": USER_AGENT,
-          "x-goog-api-key": apiKey,
-        },
-        body: JSON.stringify({
-          ...(systemText ? { systemInstruction: { parts: [{ text: systemText }] } } : {}),
-          contents,
-          generationConfig: {
-            maxOutputTokens: 1200,
-            temperature: 0.7,
-          },
-        }),
-      },
-      timeoutMs,
-    );
-
-    if (result.ok) {
-      const parts = result.data.candidates?.[0]?.content?.parts;
-      const content = Array.isArray(parts)
-        ? parts.map((p) => (typeof p.text === "string" ? p.text : "")).join("").trim()
-        : "";
-      if (content) return { text: content, source: "gemini", model };
-      logProviderFailure("gemini", model);
-      continue;
-    }
-
-    logProviderFailure("gemini", model, result.status);
-    if (result.status === 401 || result.status === 402 || result.status === 403) break;
+    // 429 (rate limit) and transient errors: try the next model. Auth errors
+    // (401/403) will fail for every model — stop this provider entirely.
+    if (result.status === 401 || result.status === 403) break;
   }
   return null;
 };
@@ -231,49 +149,32 @@ export const onRequestPost: PagesHandler = async ({ request, env }) => {
     ];
   }
 
-  // Finite chain: Groq (primary) → OpenRouter (optional) → OpenAI → Gemini → 503.
-  const reply =
-    (await callOpenAiCompatible(
-      "groq",
-      "https://api.groq.com/openai/v1/chat/completions",
-      env.GROQ_API_KEY,
-      ["llama-3.3-70b-versatile", "llama-3.1-8b-instant"],
-      messages,
-      GROQ_TIMEOUT_MS,
-    )) ??
-    (await callOpenAiCompatible(
-      "openrouter",
+  // Finite chain: Groq (2 models) → OpenRouter (2 models) → 503.
+  let text = await callProvider(
+    "https://api.groq.com/openai/v1/chat/completions",
+    env.GROQ_API_KEY,
+    ["llama-3.3-70b-versatile", "llama-3.1-8b-instant"],
+    messages,
+    GROQ_TIMEOUT_MS,
+  );
+  let source = "groq";
+
+  if (!text) {
+    text = await callProvider(
       "https://openrouter.ai/api/v1/chat/completions",
       env.OPENROUTER_API_KEY,
       ["meta-llama/llama-3.3-70b-instruct:free", "meta-llama/llama-3.1-8b-instruct:free"],
       messages,
       OPENROUTER_TIMEOUT_MS,
-    )) ??
-    (await callOpenAiCompatible(
-      "openai",
-      "https://api.openai.com/v1/chat/completions",
-      env.OPENAI_API_KEY,
-      ["gpt-4o-mini", "gpt-4.1-mini"],
-      messages,
-      OPENAI_TIMEOUT_MS,
-    )) ??
-    (await callGemini(
-      env.GEMINI_API_KEY,
-      ["gemini-3.5-flash-lite"],
-      messages,
-      GEMINI_TIMEOUT_MS,
-    ));
+    );
+    source = "openrouter";
+  }
 
-  if (!reply) {
+  if (!text) {
     return errorResponse(env, request, 503, "AI service temporarily unavailable. Try again in a moment.");
   }
 
-  return jsonResponse(env, request, {
-    response: reply.text,
-    insights: reply.text,
-    source: reply.source,
-    model: reply.model,
-  });
+  return jsonResponse(env, request, { response: text, insights: text, source });
 };
 
 export const onRequestOptions: PagesHandler = async ({ request, env }) =>

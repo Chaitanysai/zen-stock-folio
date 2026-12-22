@@ -1,0 +1,12 @@
+- [x] 1. Reconcile AI displayed and outbound equity valuation
+- [x] 2. Validate watchlist and setup edits including zero
+- [x] 3. Name and validate transaction controls
+- [x] 4. Await journal writes
+- [x] 5. Await equity and setup writes, preserve drafts
+- [x] 6. Recover charts and isolate exchange and symbol identities
+- [x] 7. Scale original Infosys SVG
+- [x] 8. Pin emulator commands and verify test execution
+- [x] 9. Reconcile change inventory
+- [x] 10. Align gutters and fix grammar and comments
+- [x] 11. Verify locally and record handoff
+- [x] 12. Independent reacceptance — Hydrogen Phase 7B passed at 94.5/100. Owner accepted closure.

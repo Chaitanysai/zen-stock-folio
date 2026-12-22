@@ -79,20 +79,20 @@ binding = "BROKER_STORE"
 id = "1e6435f0a62f4ff6baee8141ddb5264f"
 
 [env.preview.vars]
-FIREBASE_API_KEY = "AIzaSyDcKFGeZv2ov8M7SYdv-Q4H3JPhpOhncXQ"
+FIREBASE_API_KEY = "AIzaSyD9aKLGBZiJ-2bNgxVpU0nmP7bOczqo5-s"
 # `vars` are not inherited by environments, so every non-secret value the
 # Functions read must be repeated here. Without FIREBASE_PROJECT_ID the preview
 # API fails closed with "Firestore project is not configured" (2026-11-08).
-FIREBASE_PROJECT_ID = "zen-stock-folio"
+FIREBASE_PROJECT_ID = "zenfolio-staging"
 # Origin used for provider callback URLs. The suffixed branch alias is the one
 # Cloudflare assigned to this branch after the plain alias stopped resolving to
 # the newest preview (it stayed pinned to the 2026-10-29 deployment), so the
 # callback and post-auth redirect URLs must use it.
-BROKER_PUBLIC_ORIGIN = "https://feat-obsidian-dashboard-k07d.zenfolio-7jd.pages.dev"
+BROKER_PUBLIC_ORIGIN = "https://release-zenfolio-c2.zenfolio-7jd.pages.dev"
 
 [[env.preview.kv_namespaces]]
 binding = "PRICE_CACHE"
-id = "27cfa83891f2434682e05d9684c69e47"
+id = "827736f0ab844fb8a88c30c9482b09fb"
 
 [[env.preview.kv_namespaces]]
 binding = "BROKER_STORE"
