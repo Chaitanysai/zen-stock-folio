@@ -4,7 +4,6 @@ import type { PortfolioStock } from "@/data/sampleData";
 import PortfolioTable from "./PortfolioTable";
 
 vi.mock("@/hooks/useLivePrices", () => ({ useLivePrices: () => ({ prices: {} }) }));
-vi.mock("./AddTransactionDialog", () => ({ default: () => <button>Add transaction</button> }));
 vi.mock("./ImportTradesDialog", () => ({ default: () => <button>Import trades</button> }));
 
 const stock = {
@@ -29,7 +28,6 @@ const usStock = {
 
 const setup = (stocks: PortfolioStock[] = [stock], usdInr: number | null = 85) => {
   const props = {
-    onAdd: vi.fn(),
     onImport: vi.fn(),
     onEdit: vi.fn(),
     onDelete: vi.fn(),

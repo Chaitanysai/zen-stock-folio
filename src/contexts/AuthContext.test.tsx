@@ -37,7 +37,8 @@ vi.mock("@/hooks/usePortfolioSync", () => ({
 }));
 
 import { clearLocalPortfolioCache } from "@/hooks/usePortfolioSync";
-import { AuthProvider, useAuth } from "./AuthContext";
+import { AuthProvider } from "./AuthProvider";
+import { useAuth } from "./AuthContext";
 
 const user = (id: string, emailVerified = true): AuthUser => ({
   id,

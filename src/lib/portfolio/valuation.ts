@@ -19,8 +19,9 @@
  * Freshness travels with the total so a stale figure cannot carry a live label.
  */
 
+import { normalizeSymbol } from "../market-data/symbols.ts";
 import type { PortfolioStock } from "../../data/sampleData.ts";
-import type { DataMode, QuoteEnvelope } from "../market-data/types.ts";
+import type { DataMode, Market, QuoteEnvelope } from "../market-data/types.ts";
 
 export interface ValuationPosition {
   ticker: string;
@@ -176,8 +177,22 @@ export type PositionKeySource = Pick<PortfolioStock, "market" | "ticker">;
 export const positionKey = (stock: PositionKeySource): string =>
   `${stock.market ?? "NSE"}:${stock.ticker}`;
 
-export const marketOf = (stock: Pick<PortfolioStock, "market">): "NSE" | "US" =>
-  stock.market === "US" ? "US" : "NSE";
+export const marketOf = (stock: Pick<PortfolioStock, "market">): string => stock.market ?? "NSE";
+
+/** The provider exposes only two feeds. Never route BSE or unknown listings to NSE. */
+export function providerMarket(exchange: string): Market | null {
+  if (exchange === "NSE") return "NSE";
+  return ["US","NYSE","NASDAQ"].includes(exchange) ? "US" : null;
+}
+
+export function candleMarket(stock: PositionKeySource, rows: PositionKeySource[]) {
+  const market = providerMarket(marketOf(stock));
+  // The candles API has no venue evidence to disambiguate two US listings.
+  if (!market || !normalizeSymbol(stock.ticker, market)) return null;
+  if (market === "US" && rows.some(s => s.ticker === stock.ticker &&
+      marketOf(s) !== marketOf(stock) && providerMarket(marketOf(s)) === "US")) return null;
+  return market;
+}
 
 export type CurrencySource = Pick<PortfolioStock, "currency" | "market">;
 
@@ -186,16 +201,24 @@ export type CurrencySource = Pick<PortfolioStock, "currency" | "market">;
  * can never be priced as INR at an implied rate of 1. Task 12 normalizes the
  * stored field, but parsing can pass a `{ market: "US" }` row through first.
  */
-export const currencyOf = (stock: CurrencySource): "INR" | "USD" =>
-  stock.currency === "USD" ? "USD" : stock.market === "US" ? "USD" : "INR";
+export const currencyOf = (stock: CurrencySource): "INR" | "USD" | "Unknown" => {
+  const exchange = marketOf(stock);
+  if (providerMarket(exchange) === "US") return "USD";
+  if (stock.currency === "USD") return "USD";
+  if (exchange === "NSE" || exchange === "BSE") return "INR";
+  return stock.currency === "INR" ? "INR" : "Unknown";
+};
 
 /** Read a quote map that is keyed by `market:ticker`. */
 export function quoteFor<T>(prices: Record<string, T>, stock: PositionKeySource): T | undefined {
   return prices[positionKey(stock)];
 }
 
-const rateFor = (stock: CurrencySource, usdInr: number | null): number | null =>
-  currencyOf(stock) === "USD" ? usdInr : 1;
+export function rateFor(stock: CurrencySource, usdInr: number | null): number | null {
+  const currency = currencyOf(stock);
+  if (currency === "INR") return 1;
+  return currency === "USD" && isValidPrice(usdInr) ? usdInr : null;
+}
 
 export function valueInr(
   stock: PortfolioStock,
@@ -203,7 +226,7 @@ export function valueInr(
   usdInr: number | null,
 ): number | null {
   const fx = rateFor(stock, usdInr);
-  return fx === null ? null : price * stock.quantity * fx;
+  return fx === null || !isValidPrice(price) ? null : price * stock.quantity * fx;
 }
 
 export function pricePnlInr(
@@ -212,7 +235,7 @@ export function pricePnlInr(
   usdInr: number | null,
 ): number | null {
   const fx = rateFor(stock, usdInr);
-  return fx === null ? null : (price - stock.entryPrice) * stock.quantity * fx;
+  return fx === null || !isValidPrice(price) ? null : (price - stock.entryPrice) * stock.quantity * fx;
 }
 
 export function fxPnlInr(stock: PortfolioStock, usdInr: number | null): number | null {
@@ -220,9 +243,9 @@ export function fxPnlInr(stock: PortfolioStock, usdInr: number | null): number |
   // and a non-finite rate would silently fabricate a full-notional FX result.
   if (
     currencyOf(stock) !== "USD" ||
-    usdInr === null ||
+    !isValidPrice(usdInr) ||
     stock.fxAtCost == null ||
-    !Number.isFinite(stock.fxAtCost)
+    !isValidPrice(stock.fxAtCost)
   ) {
     return null;
   }
@@ -256,7 +279,7 @@ export interface PortfolioTotals {
    * USD row has no price, because unknown exposure is unknown, never partial.
    */
   usdExposureInr: number | null;
-  /** True when a USD row had no current rate and was excluded from INR totals. */
+  /** True when a missing currency or FX rate limits INR totals. */
   incomplete: boolean;
 }
 
@@ -282,6 +305,7 @@ export function portfolioTotals(rows: TotalsRow[], usdInr: number | null): Portf
   for (const { stock, cmp } of rows) {
     const isUsd = currencyOf(stock) === "USD";
     if (isUsd) usdRows += 1;
+    if (rateFor(stock, usdInr) === null) incomplete = true;
     if (!isValidPrice(cmp)) {
       unpricedCount += 1;
       if (isUsd) usdUnpriced = true;
@@ -317,7 +341,7 @@ export function portfolioTotals(rows: TotalsRow[], usdInr: number | null): Portf
     pricedCount,
     unpricedCount,
     usdExposureInr:
-      usdRows === 0 ? 0 : usdInr === null || usdUnpriced ? null : usdExposure * usdInr,
+      usdRows === 0 ? 0 : !isValidPrice(usdInr) || usdUnpriced ? null : usdExposure * usdInr,
     incomplete,
   };
 }
@@ -326,10 +350,8 @@ export function portfolioTotals(rows: TotalsRow[], usdInr: number | null): Portf
 export function realisedPnlInr(stock: PortfolioStock, usdInr: number | null): number | null {
   const fx = rateFor(stock, usdInr);
   if (fx === null) return null;
-  // Documents can hold an explicit null even though the field is optional, so
-  // treat null like absent and fall back to the mark instead of doing maths on it.
-  const exit = stock.status !== "Active" && stock.exitPrice != null ? stock.exitPrice : stock.cmp;
-  return (exit - stock.entryPrice) * stock.quantity * fx;
+  if (stock.status === "Active" || !isValidPrice(stock.exitPrice)) return null;
+  return (stock.exitPrice - stock.entryPrice) * stock.quantity * fx;
 }
 
 /** Today's P&L in INR from a per-share native move. `null` when either input is missing. */
@@ -356,7 +378,7 @@ export function toInrStocks(stocks: PortfolioStock[], usdInr: number | null): Po
   for (const stock of stocks) {
     const fx = rateFor(stock, usdInr);
     if (fx === null) continue;
-    if (fx === 1) {
+    if (currencyOf(stock) === "INR") {
       out.push(stock);
       continue;
     }
@@ -367,6 +389,7 @@ export function toInrStocks(stocks: PortfolioStock[], usdInr: number | null): Po
     if (Number.isFinite(stock.cmp)) converted.cmp = stock.cmp * fx;
     if (Number.isFinite(stock.weekHigh52)) converted.weekHigh52 = stock.weekHigh52 * fx;
     if (Number.isFinite(stock.weekLow52)) converted.weekLow52 = stock.weekLow52 * fx;
+    if (Number.isFinite(stock.dailyChange)) converted.dailyChange = stock.dailyChange! * fx;
     if (Number.isFinite(stock.exitPrice)) converted.exitPrice = stock.exitPrice * fx;
     // A converted row is INR: its USD rate at cost no longer means anything.
     delete converted.fxAtCost;

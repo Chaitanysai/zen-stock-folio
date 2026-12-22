@@ -1,6 +1,6 @@
 import { FormEvent, useEffect, useRef, useState, useCallback } from "react";
 import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
-import { ArrowLeft, Eye, EyeOff, Loader2, Check, X, Chrome } from "lucide-react";
+import { ArrowLeft, Eye, EyeOff, Loader2, Check, X } from "lucide-react";
 import LogoMark from "@/components/LogoMark";
 import ThemeToggle from "@/components/ThemeToggle";
 import { Button } from "@/components/ui/button";
@@ -323,7 +323,7 @@ const Login = () => {
                         </>
                       ) : (
                         <>
-                          <Chrome className="h-4 w-4" />
+                          <img src="/google-signin.svg" width="20" height="20" alt="" />
                           Continue with Google
                         </>
                       )}

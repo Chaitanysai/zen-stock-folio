@@ -1,12 +1,12 @@
-﻿/**
+import { openGross, type ContractEvidence } from "@/lib/contractEvidence";
+/**
  * FnOTable.tsx
- * F&O Portfolio Journal â€” tracks stock futures and options positions.
+ * F&O Portfolio Journal — tracks stock futures and options positions.
  *
- * P&L = (ltp - entry) Ã— lots Ã— lotSize  (FUT/CE)
- *       (entry - ltp) Ã— lots Ã— lotSize  (PE)
+ * Gross results use paid premium or futures price, never option type.
  */
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import { useMarketStatus } from "@/hooks/useMarketStatus";
 import { apiFetch } from "@/lib/api";
 import {
@@ -15,7 +15,7 @@ import {
 } from "lucide-react";
 import {
   FnOTrade, FnOInstrumentType, FnOStatus,
-  calcFnOPnL, calcFnOInvested,
+  fnoResult, fnoMoney, fnoSummary, isFnOAmount, FnOSide, SettlementKind,
   fmtExpiry, getLotSize, LOT_SIZES,
 } from "@/data/sampleData";
 import {
@@ -28,8 +28,10 @@ import {
 } from "@/components/ui/alert-dialog";
 
 interface Props {
+  evidence?: ContractEvidence;
+  onEvidence?: (quotes:ContractEvidence)=>void;
   trades: FnOTrade[];
-  onUpdate: (trades: FnOTrade[]) => void;
+  onUpdate: (trades: FnOTrade[]) => Promise<boolean>;
 }
 
 interface LivePrice {
@@ -204,7 +206,7 @@ const CSS = `
   background:var(--bg-solid,hsl(var(--popover))); color:var(--tx-700,hsl(var(--popover-foreground)));
   border-color:var(--bd-100,hsl(var(--border))); box-shadow:var(--sh-3,0 24px 64px hsl(var(--foreground)/.16));
 }
-.fno-modal { max-width:560px; padding:0; gap:0; border-radius:var(--r-lg,16px); }
+.fno-modal { max-width:560px; max-height:calc(100dvh - 1rem); overflow-y:auto; padding:0; gap:0; border-radius:var(--r-lg,16px); }
 .fno-alert { max-width:440px; border-radius:var(--r-lg,16px); }
 .fno-modal-head { padding:20px 52px 16px 22px; border-bottom:1px solid var(--bd-50,hsl(var(--border))); background:var(--bg-surface,hsl(var(--secondary))); text-align:left; }
 .fno-modal-title { font-size:16px; font-weight:700; color:var(--tx-900,hsl(var(--popover-foreground))); letter-spacing:-.02em; }
@@ -299,18 +301,21 @@ const CSS = `
 
 function fmt(n: number) {
   const abs = Math.abs(n);
-  if (abs >= 100000) return `â‚¹${(n / 100000).toFixed(2)}L`;
-  if (abs >= 1000) return `â‚¹${(n / 1000).toFixed(1)}K`;
-  return `â‚¹${n.toFixed(0)}`;
+  if (abs >= 100000) return `₹${(n / 100000).toFixed(2)}L`;
+  if (abs >= 1000) return `₹${(n / 1000).toFixed(1)}K`;
+  return `₹${n.toFixed(0)}`;
 }
 function fmtP(n: number) { return n.toFixed(2); }
-function sign(n: number) { return n >= 0 ? "+" : "âˆ’"; }
 function uid() { return "fno-" + Date.now() + "-" + Math.random().toString(36).slice(2, 7); }
 
 interface ModalProps {
   initial?: FnOTrade | null;
-  onSave: (t: FnOTrade) => void;
+  onSave: (t: FnOTrade) => Promise<boolean>;
   onClose: () => void;
+}
+
+function calendarInput(value:string) {
+  return /^\d{2}-\d{2}-\d{4}$/.test(value) ? value.split("-").reverse().join("-") : value;
 }
 
 function FnOModal({ initial, onSave, onClose }: ModalProps) {
@@ -326,7 +331,9 @@ function FnOModal({ initial, onSave, onClose }: ModalProps) {
     exitPrice: initial?.exitPrice?.toString() ?? "",
     entryDate: initial?.entryDate ?? new Date().toLocaleDateString("en-IN", { day: "2-digit", month: "2-digit", year: "numeric" }).split("/").reverse().join("-"),
     exitDate: initial?.exitDate ?? "",
-    status: initial?.status ?? "Open" as FnOStatus,
+    side: initial?.side ?? "",
+    charges: initial?.chargesInr?.toString() ?? "",
+    settlement: initial && initial.status !== "Open" ? initial.settlementKind ?? "" : "open",
     notes: initial?.notes ?? "",
   });
 
@@ -337,38 +344,43 @@ function FnOModal({ initial, onSave, onClose }: ModalProps) {
   };
   const f = (k: string, v: string) => setForm(p => ({ ...p, [k]: v }));
 
-  const lots = parseFloat(form.lots) || 0;
-  const lotSize = parseFloat(form.lotSize) || 0;
-  const entryP = parseFloat(form.entryPrice) || 0;
-  const exitP = parseFloat(form.exitPrice) || 0;
-  const premium = entryP * lots * lotSize;
-  const estPnl = exitP > 0
-    ? (form.instrumentType === "PE"
-      ? (entryP - exitP) * lots * lotSize
-      : (exitP - entryP) * lots * lotSize)
-    : 0;
+  const lots = Number(form.lots);
+  const lotSize = Number(form.lotSize);
+  const entryP = Number(form.entryPrice);
+  const chargesInr = form.charges.trim() === "" ? undefined : Number(form.charges);
+  const validCharges = chargesInr === undefined || (/^\d+(?:\.\d{1,2})?$/.test(form.charges.trim()) && isFnOAmount(chargesInr));
+  const closed = form.settlement !== "open";
+  const draft: FnOTrade = {
+    ...initial, id:initial?.id ?? "", symbol:form.symbol, instrumentType:form.instrumentType,
+    strike:form.instrumentType !== "FUT" ? Number(form.strike) : initial?.instrumentType === "FUT" ? initial.strike : undefined,
+    expiry:form.expiry, lots, lotSize, entryPrice:entryP, entryDate:form.entryDate,
+    exitPrice:form.exitPrice === "" ? undefined : Number(form.exitPrice),
+    exitDate:form.exitDate || undefined, notes:form.notes === initial?.notes ? initial.notes : form.notes || undefined,
+    side:form.side ? form.side as FnOSide : undefined, chargesInr,
+    settlementKind:closed && form.settlement ? form.settlement as SettlementKind : undefined,
+    status:closed ? "Closed" : "Open"
+  };
+  const result = fnoResult(draft);
+  const conflict = initial && initial.status.startsWith("Closed ") && Number.isFinite(result.net) && initial.status !== result.status;
+  const valid = form.symbol.trim() && form.expiry && form.entryDate && form.side && validCharges &&
+    isFnOAmount(entryP) && entryP > 0 && Number.isSafeInteger(lots) && lots > 0 &&
+    Number.isSafeInteger(lotSize) && lotSize > 0 && Number.isSafeInteger(lots * lotSize) &&
+    (form.instrumentType === "FUT" || (isFnOAmount(draft.strike) && draft.strike > 0)) &&
+    (closed ? form.exitDate && Number.isFinite(result.gross) : !form.exitPrice && !form.exitDate);
 
-  const valid = form.symbol && form.expiry && form.lots && form.lotSize && form.entryPrice &&
-    (form.instrumentType === "FUT" || form.strike);
-
-  const handleSave = () => {
-    if (!valid) return;
-    const t: FnOTrade = {
-      id: initial?.id ?? uid(),
-      symbol: form.symbol,
-      instrumentType: form.instrumentType,
-      strike: form.strike ? parseFloat(form.strike) : undefined,
-      expiry: form.expiry,
-      lotSize: parseFloat(form.lotSize),
-      lots: parseFloat(form.lots),
-      entryPrice: parseFloat(form.entryPrice),
-      exitPrice: form.exitPrice ? parseFloat(form.exitPrice) : undefined,
-      entryDate: form.entryDate,
-      exitDate: form.exitDate || undefined,
-      status: form.status,
-      notes: form.notes || undefined,
-    };
-    onSave(t);
+  const [saving,setSaving] = useState(false);
+  const [failed,setFailed] = useState(false);
+  const handleSave = async () => {
+    if (!valid || saving) return;
+    const t = { ...draft, id:initial?.id ?? uid(), status:result.status };
+    setSaving(true);
+    try {
+      setFailed(!await onSave(t));
+    } catch {
+      setFailed(true);
+    } finally {
+      setSaving(false);
+    }
   };
 
   return (
@@ -377,10 +389,19 @@ function FnOModal({ initial, onSave, onClose }: ModalProps) {
         <DialogHeader className="fno-modal-head">
           <DialogTitle className="fno-modal-title">{isEdit ? "Edit F&O Trade" : "Add F&O Trade"}</DialogTitle>
           <DialogDescription className="fno-modal-description">
-            {isEdit ? "Update the details of this F&O position." : "Record a futures or options position and its trade details."}
+            {isEdit ? "Review the recorded position before confirming changes." : "Record a futures or options position. No broker order will be placed."}
           </DialogDescription>
         </DialogHeader>
         <div className="fno-modal-body">
+          {initial && <p className="fno-lot-hint">Recorded {initial.symbol} {initial.instrumentType} / {initial.status} / {initial.side || "direction unknown"} / {initial.chargesInr == null ? "charges unknown" : fnoMoney(initial.chargesInr)+" charges"}</p>}
+          <div className="fno-field">
+            <span className="fno-label">Opening direction *</span>
+            <div className="fno-seg" role="group" aria-label="Opening direction">
+              {(["long","short"] as const).map(side => <button key={side} type="button"
+                className={"fno-seg-btn "+(form.side===side?"on":"")} aria-pressed={form.side===side}
+                onClick={()=>f("side",side)}>{side==="long"?"Buy / Long":"Sell / Short"}</button>)}
+            </div>
+          </div>
           <div className="fno-field">
             <span className="fno-label" id="fno-instrument-label">Instrument Type<span>*</span></span>
             <div className="fno-seg" role="group" aria-labelledby="fno-instrument-label">
@@ -437,38 +458,46 @@ function FnOModal({ initial, onSave, onClose }: ModalProps) {
 
           <div className="fno-field-row">
             <div className="fno-field">
-              <label className="fno-label" htmlFor="fno-entry-price">{form.instrumentType === "FUT" ? "Entry Price (â‚¹)" : "Entry Premium (â‚¹)"}<span>*</span></label>
-              <input id="fno-entry-price" className="fno-input" placeholder="0.00" type="number" step="0.05" value={form.entryPrice}
+              <label className="fno-label" htmlFor="fno-entry-price">{form.instrumentType === "FUT" ? "Entry Price (₹)" : "Entry Premium (₹)"}<span>*</span></label>
+              <input id="fno-entry-price" className="fno-input" placeholder="0.00" type="number" step="0.01" value={form.entryPrice}
                 onChange={e => f("entryPrice", e.target.value)} />
             </div>
             <div className="fno-field">
               <label className="fno-label" htmlFor="fno-entry-date">Entry Date</label>
-              <input id="fno-entry-date" className="fno-input" type="date" value={form.entryDate?.split("-").reverse().join("-")}
-                onChange={e => f("entryDate", e.target.value.split("-").reverse().join("-"))} />
+              <input id="fno-entry-date" className="fno-input" type="date" value={calendarInput(form.entryDate)}
+                onChange={e => f("entryDate", e.target.value)} />
             </div>
           </div>
 
           <div className="fno-field-row">
             <div className="fno-field">
-              <label className="fno-label" htmlFor="fno-exit-price">{form.instrumentType === "FUT" ? "Exit Price (â‚¹)" : "Exit Premium (â‚¹)"}</label>
-              <input id="fno-exit-price" className="fno-input" placeholder="Leave blank if still open" type="number" step="0.05" value={form.exitPrice}
+              <label className="fno-label" htmlFor="fno-exit-price">{form.instrumentType === "FUT" ? "Exit Price (₹)" : "Exit Premium (₹)"}</label>
+              <input id="fno-exit-price" className="fno-input" placeholder="Leave blank if still open" type="number" step="0.01" value={form.exitPrice}
                 onChange={e => f("exitPrice", e.target.value)} />
             </div>
             <div className="fno-field">
               <label className="fno-label" htmlFor="fno-exit-date">Exit Date</label>
-              <input id="fno-exit-date" className="fno-input" type="date" value={form.exitDate?.split("-").reverse().join("-")}
-                onChange={e => f("exitDate", e.target.value ? e.target.value.split("-").reverse().join("-") : "")} />
+              <input id="fno-exit-date" className="fno-input" type="date" value={calendarInput(form.exitDate)}
+                onChange={e => f("exitDate", e.target.value ? e.target.value : "")} />
             </div>
           </div>
 
           <div className="fno-field">
             <label className="fno-label" htmlFor="fno-status">Status</label>
-            <select id="fno-status" className="fno-select" value={form.status} onChange={e => f("status", e.target.value)}>
-              <option value="Open">Open</option>
-              <option value="Closed Profit">Closed â€” Profit</option>
-              <option value="Closed Loss">Closed â€” Loss</option>
-              <option value="Expired">Expired (worthless)</option>
+            <select id="fno-status" className="fno-select" value={form.settlement} onChange={e => f("settlement",e.target.value)}>
+              <option value="" disabled>Confirm settlement</option>
+              <option value="open">Open</option>
+              <option value="trade">Closed by trade</option>
+              <option value="expiry">Expiry with confirmed cash settlement</option>
             </select>
+            {form.settlement==="expiry" && <small>Enter the actual cash settlement per unit and date above. No physical delivery.</small>}
+          </div>
+          <div className="fno-field">
+            <label className="fno-label" htmlFor="fno-charges">Total recorded charges (INR)</label>
+            <input id="fno-charges" className="fno-input" inputMode="decimal" placeholder="Unknown" value={form.charges}
+              onChange={e=>f("charges",e.target.value)} />
+            <small>Leave blank if unknown. Enter 0 only for confirmed zero. Include all costs once.</small>
+            {!validCharges && <span role="alert">Enter a nonnegative amount in rupees and paise.</span>}
           </div>
 
           <div className="fno-field">
@@ -484,23 +513,22 @@ function FnOModal({ initial, onSave, onClose }: ModalProps) {
                 <div className="fno-preview-val">{(lots * lotSize).toLocaleString("en-IN")}</div>
               </div>
               <div className="fno-preview-item">
-                <div className="fno-preview-lbl">{form.instrumentType === "FUT" ? "Margin ~15%" : "Premium Paid"}</div>
-                <div className="fno-preview-val">{fmt(premium * (form.instrumentType === "FUT" ? 0.15 : 1))}</div>
+                <div className="fno-preview-lbl">Gross P&amp;L</div>
+                <div className="fno-preview-val">{fnoMoney(result.gross)}</div>
               </div>
-              {exitP > 0 && (
-                <div className="fno-preview-item">
-                  <div className="fno-preview-lbl">Estimated P&L</div>
-                  <div className={`fno-preview-val ${estPnl >= 0 ? "pos" : "neg"}`}>
-                    {estPnl >= 0 ? "+" : "âˆ’"}{fmt(Math.abs(estPnl))}
-                  </div>
-                </div>
-              )}
+              <div className="fno-preview-item">
+                <div className="fno-preview-lbl">Net P&amp;L</div>
+                <div className="fno-preview-val">{fnoMoney(result.net)}</div>
+              </div>
             </div>
           )}
+          <p className="fno-sum-sub">{result.status} / {result.availability}</p>
+          {conflict && <p role="alert">The calculated net outcome differs from the recorded outcome. Saving will replace the recorded label.</p>}
         </div>
         <DialogFooter className="fno-modal-footer">
           <button type="button" className="fno-btn-ghost" onClick={onClose}>Cancel</button>
-          <button type="button" className="fno-btn-primary" onClick={handleSave} disabled={!valid}>
+          {failed && <span role="alert">Cloud save failed. Check your connection and retry.</span>}
+          <button type="button" className="fno-btn-primary" onClick={handleSave} disabled={!valid || saving}>
             {isEdit ? "Save Changes" : "Add Trade"}
           </button>
         </DialogFooter>
@@ -514,12 +542,14 @@ function StatusBadge({ status }: { status: FnOStatus }) {
     "Open": { cls: "fno-status-open", icon: <Clock size={11} />, label: "Open" },
     "Closed Profit": { cls: "fno-status-profit", icon: <CheckCircle2 size={11} />, label: "Profit" },
     "Closed Loss": { cls: "fno-status-loss", icon: <XCircle size={11} />, label: "Loss" },
-    "Expired": { cls: "fno-status-exp", icon: <AlertCircle size={11} />, label: "Expired" },
+    "Closed": { cls:"fno-status-exp", icon:<AlertCircle size={11} />, label:"Closed / net unknown" },
+    "Closed Flat": { cls:"fno-status-exp", icon:<CheckCircle2 size={11} />, label:"Flat" },
+    "Expired": { cls:"fno-status-exp", icon:<AlertCircle size={11} />, label:"Expired" },
   }[status];
   return <span className={`fno-status ${cfg.cls}`}>{cfg.icon}{cfg.label}</span>;
 }
 
-export default function FnOTable({ trades, onUpdate }: Props) {
+export default function FnOTable({ trades, onUpdate, evidence={}, onEvidence }: Props) {
   const market = useMarketStatus();
   const [filter, setFilter] = useState<"ALL" | FnOInstrumentType | "Open" | "Closed">("ALL");
   const [showModal, setShowModal] = useState(false);
@@ -529,9 +559,11 @@ export default function FnOTable({ trades, onUpdate }: Props) {
   const [ltpMap, setLtpMap] = useState<Record<string, number>>({});
   const [ltpSource, setLtpSource] = useState<string>("");
 
+  const latestTrades = useRef(trades);
+  latestTrades.current = trades;
   const fetchLivePrices = useCallback(async () => {
     const openTrades = trades.filter(t => t.status === "Open");
-    if (openTrades.length === 0) return;
+    if (openTrades.length === 0) { onEvidence?.({}); return; }
     setRefreshing(true);
     try {
       const payload = openTrades.map(t => ({
@@ -548,32 +580,30 @@ export default function FnOTable({ trades, onUpdate }: Props) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ trades: payload }),
       });
-      if (!res.ok) return;
+      if (!res.ok) { onEvidence?.({}); return; }
       const data = await res.json();
-      if (data.ltpMap) {
+      if (data.ltpMap && latestTrades.current === trades) {
         const newMap: Record<string, number> = {};
         for (const [id, priceObj] of Object.entries(data.ltpMap as Record<string, LivePrice>)) {
-          if (priceObj?.ltp > 0) newMap[id] = priceObj.ltp;
+          if (Number.isFinite(priceObj?.ltp) && priceObj.ltp > 0) newMap[id] = priceObj.ltp;
         }
+        onEvidence?.(data.ltpMap);
         setLtpMap(newMap);
         setLtpSource(data.source ?? "");
-        onUpdate(trades.map(t => {
-          const p = (data.ltpMap as Record<string, LivePrice>)[t.id];
-          if (t.status === "Open" && p?.ltp > 0) {
-            return {
-              ...t,
-              ltp: p.ltp,
-              dayChange: p.change ?? t.dayChange,
-              iv: p.iv ?? t.iv,
-              delta: p.delta ?? t.delta,
-            };
-          }
-          return t;
-        }));
+        const marked = trades.map(t=>{
+          const q: LivePrice = data.ltpMap[t.id];
+          if (t.status!=="Open" || !Number.isFinite(q?.ltp) || q.ltp<=0) return t;
+          return {...t,ltp:q.ltp,
+            ...(Number.isFinite(q.change)?{dayChange:q.change}:{}),
+            ...(Number.isFinite(q.iv)?{iv:q.iv}:{}),
+            ...(Number.isFinite(q.delta)?{delta:q.delta}:{})};
+        });
+        if (JSON.stringify(marked)!==JSON.stringify(trades)) void onUpdate(marked);
+
       }
-    } catch { /* silently fail */ }
+    } catch { onEvidence?.({}); }
     finally { setRefreshing(false); }
-  }, [onUpdate, trades]);
+  }, [trades,onUpdate,onEvidence]);
 
   useEffect(() => {
     fetchLivePrices();
@@ -581,13 +611,15 @@ export default function FnOTable({ trades, onUpdate }: Props) {
     return () => clearInterval(id);
   }, [fetchLivePrices, market.isOpen]);
 
-  const addTrade = (t: FnOTrade) => {
-    onUpdate([...trades, t]);
+  const addTrade = async (t: FnOTrade) => {
+    if (!await onUpdate([...trades, t])) return false;
     setShowModal(false);
+    return true;
   };
-  const saveTrade = (t: FnOTrade) => {
-    onUpdate(trades.map(x => x.id === t.id ? t : x));
+  const saveTrade = async (t: FnOTrade) => {
+    if (!await onUpdate(trades.map(x => x.id === t.id ? t : x))) return false;
     setEditTrade(null);
+    return true;
   };
   const deleteTrade = (id: string) => {
     onUpdate(trades.filter(t => t.id !== id));
@@ -602,11 +634,7 @@ export default function FnOTable({ trades, onUpdate }: Props) {
 
   const open = trades.filter(t => t.status === "Open");
   const closed = trades.filter(t => t.status !== "Open");
-  const openPnl = open.reduce((s, t) => s + calcFnOPnL(t), 0);
-  const closePnl = closed.reduce((s, t) => s + calcFnOPnL(t), 0);
-  const totalPremium = open.reduce((s, t) => s + calcFnOInvested(t), 0);
-  const winCount = closed.filter(t => calcFnOPnL(t) > 0).length;
-  const winRate = closed.length > 0 ? winCount / closed.length * 100 : 0;
+  const summary = fnoSummary(trades);
 
   return (
     <>
@@ -616,14 +644,14 @@ export default function FnOTable({ trades, onUpdate }: Props) {
           <div className="fno-toolbar-left">
             <div>
               <div className="fno-title">F&O Positions</div>
-              <div className="fno-sub-text">{open.length} open Â· {closed.length} closed Â· All values in â‚¹ INR</div>
+              <div className="fno-sub-text">{open.length} open · {closed.length} closed · All values in ₹ INR</div>
             </div>
           </div>
           <div className="fno-toolbar-right">
             <button type="button" className="fno-refresh-btn" onClick={fetchLivePrices} disabled={refreshing}
-              title={ltpSource ? "Last source: " + ltpSource + ". Fetches live option premiums via Upstox NFO keys, futures via Upstox/Yahoo." : "Fetches live option premiums (CE/PE) via Upstox and futures prices via Upstox/Yahoo."}>
+              title={(ltpSource ? "Last source: " + ltpSource + ". " : "") + "Untimed references may include underlying spot. Excluded from contract P&L."}>
               <RefreshCw size={13} className={refreshing ? "fno-spinning" : ""} />
-              {refreshing ? "Updatingâ€¦" : ltpSource ? "Live âœ“" : "Refresh LTP"}
+              {refreshing ? "Updating…" : "Refresh references"}
             </button>
             <button type="button" className="fno-add-btn" onClick={() => setShowModal(true)}>
               <Plus size={14} /> Add Trade
@@ -635,25 +663,24 @@ export default function FnOTable({ trades, onUpdate }: Props) {
           <div className="fno-sum-card">
             <div className="fno-sum-lbl">Open Positions</div>
             <div className="fno-sum-val">{open.length}</div>
-            <div className="fno-sum-sub">Premium deployed: {fmt(totalPremium)}</div>
+            <div className="fno-sum-sub">Gross priced: {open.filter(t=>Number.isFinite(openGross(t,evidence))).length}/{open.length}</div>
           </div>
-          <div className={`fno-sum-card ${openPnl >= 0 ? "green" : "red"}`}>
-            <div className="fno-sum-lbl">Unrealised P&L</div>
-            <div className="fno-sum-val">{sign(openPnl)}{fmt(Math.abs(openPnl))}</div>
-            <div className="fno-sum-sub">{open.length} open positions</div>
-          </div>
-          <div className={`fno-sum-card ${closePnl >= 0 ? "green" : "red"}`}>
-            <div className="fno-sum-lbl">Realised P&L</div>
-            <div className="fno-sum-val">{sign(closePnl)}{fmt(Math.abs(closePnl))}</div>
-            <div className="fno-sum-sub">{closed.length} closed trades</div>
-          </div>
-          <div className={`fno-sum-card ${winRate < 50 ? "amber" : ""}`}>
-            <div className="fno-sum-lbl">F&O Win Rate</div>
-            <div className="fno-sum-val">{winRate.toFixed(0)}%</div>
-            <div className="fno-sum-sub">{winCount}/{closed.length} profitable</div>
+          {(["gross","net"] as const).map(key => {
+            const value = summary[key];
+            return <div key={key} className={"fno-sum-card "+(!value?"":value>0?"green":"red")}>
+              <div className="fno-sum-lbl">{key} realised P&amp;L</div>
+              <div className="fno-sum-val">{fnoMoney(value)}</div>
+              <div className="fno-sum-sub">{summary[key==="gross"?"grossCount":"netCount"]}/{closed.length} closed trades</div>
+            </div>;
+          })}
+          <div className="fno-sum-card">
+            <div className="fno-sum-lbl">Net win rate</div>
+            <div className="fno-sum-val">{summary.winRate}</div>
+            <div className="fno-sum-sub">{summary.wins}/{summary.netCount} profitable, {summary.flat} flat</div>
           </div>
         </div>
 
+        <p className="fno-sum-sub">Edit to confirm direction and settlement. Net win rate includes flat trades and excludes unknown results. Open gross requires a current contract quote. Spot references are excluded. Physical delivery, exercise and assignment are unsupported.</p>
         <div className="fno-filter-row" role="group" aria-label="Filter F&O trades">
           {(["ALL", "Open", "Closed", "FUT", "CE", "PE"] as const).map(f => (
             <button key={f} type="button" aria-pressed={filter === f}
@@ -669,7 +696,7 @@ export default function FnOTable({ trades, onUpdate }: Props) {
         <div className="fno-table-wrap">
           {filtered.length === 0 ? (
             <div className="fno-empty">
-              <div className="fno-empty-icon">ðŸ“Š</div>
+              <div className="fno-empty-icon"></div>
               <div className="fno-empty-title">No F&O trades found</div>
               <div className="fno-empty-sub">
                 {filter === "ALL"
@@ -688,51 +715,50 @@ export default function FnOTable({ trades, onUpdate }: Props) {
                   <th className="c">Type</th>
                   <th className="r">Strike</th>
                   <th>Expiry</th>
-                  <th className="r">Lots Ã— Size</th>
-                  <th className="r">Entry (â‚¹)</th>
-                  <th className="r">LTP (â‚¹)</th>
-                  <th className="r">P&L (â‚¹)</th>
+                  <th className="r">Lots × Size</th>
+                  <th className="r">Entry (₹)</th>
+                  <th className="r">Reference / exit (₹)</th>
+                  <th className="r">P&L (₹)</th>
                   <th className="c">Status</th>
                   <th><span className="sr-only">Actions</span></th>
                 </tr>
               </thead>
               <tbody>
                 {filtered.map(t => {
-                  const ltp = t.ltp ?? t.exitPrice ?? t.entryPrice;
-                  const pnl = calcFnOPnL(t);
-                  const pnlPct = t.entryPrice > 0 ? pnl / (t.entryPrice * t.lots * t.lotSize) * 100 : 0;
-                  const pos = pnl >= 0;
-                  const hasLive = market.isOpen && t.status === "Open" && !!ltpMap[t.id];
-
+                  const ltp = t.status==="Open"?(ltpMap[t.id] ?? t.ltp):t.exitPrice;
+                  const result = fnoResult(t);
                   return (
                     <tr key={t.id}>
                       <td className="fno-pin">
                         <div className="fno-symbol">{t.symbol}</div>
+                        <div className="fno-cell-sub">{result.side} / {t.settlementKind || result.status}</div>
                         {t.notes && <div className="fno-expiry" style={{ maxWidth: 160, overflow: "hidden", textOverflow: "ellipsis" }}>{t.notes}</div>}
                       </td>
                       <td className="c"><span className={`fno-badge fno-badge-${t.instrumentType}`}>{t.instrumentType}</span></td>
-                      <td className="r"><span className="fno-price">{t.strike ? `â‚¹${t.strike.toLocaleString("en-IN")}` : "â€”"}</span></td>
+                      <td className="r"><span className="fno-price">{t.strike ? `₹${t.strike.toLocaleString("en-IN")}` : "—"}</span></td>
                       <td><span className="fno-expiry fno-expiry-date">{fmtExpiry(t.expiry)}</span></td>
                       <td className="r">
-                        <span className="fno-price">{t.lots} Ã— {t.lotSize.toLocaleString("en-IN")}</span>
+                        <span className="fno-price">{t.lots} × {t.lotSize.toLocaleString("en-IN")}</span>
                         <div className="fno-cell-sub">{(t.lots * t.lotSize).toLocaleString("en-IN")} units</div>
                       </td>
                       <td className="r">
-                        <span className="fno-price">â‚¹{fmtP(t.entryPrice)}</span>
-                        <div className="fno-cell-sub">{fmt(t.entryPrice * t.lots * t.lotSize)}</div>
+                        <span className="fno-price">₹{fmtP(t.entryPrice)}</span>
+                        <div className="fno-cell-sub">{(t.instrumentType==="FUT"?"Notional ":"Premium ")+fmt(t.entryPrice * t.lots * t.lotSize)}</div>
                       </td>
                       <td className="r">
-                        <span className={`fno-ltp ${hasLive ? "live" : ""}`}>
-                          {hasLive && <span className="fno-live-dot" />}
-                          â‚¹{fmtP(ltp)}
+                        <span className="fno-ltp">
+
+                          {ltp!=null && Number.isFinite(ltp) && (ltp>0 || (t.status!=="Open" && ltp===0))?`₹${fmtP(ltp!)}`:'Unavailable'}
                         </span>
-                        {t.iv && <div className="fno-cell-sub">IV {t.iv.toFixed(1)}% {t.delta ? `Â· Î” ${t.delta.toFixed(2)}` : ""}</div>}
+                        {t.iv && <div className="fno-cell-sub">IV {t.iv.toFixed(1)}% {t.delta ? `· Δ ${t.delta.toFixed(2)}` : ""}</div>}
                       </td>
                       <td className="r">
-                        <div className={`fno-pnl ${pos ? "pos" : "neg"}`}>{sign(pnl)}{fmt(Math.abs(pnl))}</div>
-                        <div className={`fno-pnl-sub ${pos ? "pos" : "neg"}`}>{sign(pnlPct)}{Math.abs(pnlPct).toFixed(1)}%</div>
+                        {[["Gross",t.status==="Open"?openGross(t,evidence):result.gross],["Net",result.net]].map(([label,value])=>
+                          <div key={label} className={"fno-pnl "+(!value?"":Number(value)>0?"pos":"neg")}>{label} {fnoMoney(Number(value))}</div>)}
                       </td>
-                      <td className="c"><StatusBadge status={t.status} /></td>
+                      <td className="c"><StatusBadge status={result.status} />
+                        {Number.isFinite(openGross(t,evidence)) ? <div className="fno-cell-sub">Unrealised gross</div> : result.availability!=="Complete" && <div className="fno-cell-sub">{result.availability}</div>}
+                      </td>
                       <td>
                         <div className="fno-actions">
                           <button type="button" className="fno-act-btn fno-edit-btn" aria-label={`Edit ${t.symbol} trade`} title={`Edit ${t.symbol} trade`} onClick={() => setEditTrade(t)}>

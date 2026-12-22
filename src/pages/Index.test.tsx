@@ -1,3 +1,4 @@
+import { MemoryRouter } from "react-router-dom";
 import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { ThemeProvider } from "next-themes";
@@ -15,6 +16,9 @@ const livePrices = { prices: {}, dataMode: "realtime", refresh: vi.fn(), error: 
 const market = { isOpen: true, label: "Open", description: "NSE open", istTime: "10:15" };
 const auth = { user: { id: "u1", email: "asha@example.com" }, signOut: vi.fn(), loading: false };
 
+vi.mock("@/lib/broker/connectionStore", () => ({
+  loadBrokerConnection: async () => null,
+}));
 vi.mock("@/contexts/AuthContext", () => ({ useAuth: () => auth }));
 vi.mock("@/hooks/usePortfolioSync", () => ({
   usePortfolioSync: () => sync,
@@ -82,7 +86,7 @@ const wl: WatchlistStock = {
 const renderIndex = async () => {
   const result = render(
     <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
-      <Index />
+      <MemoryRouter><Index /></MemoryRouter>
     </ThemeProvider>,
   );
   await act(async () => { await Promise.resolve(); });
@@ -90,9 +94,10 @@ const renderIndex = async () => {
 };
 
 beforeEach(() => {
+  vi.stubGlobal("scrollTo", vi.fn());
   localStorage.clear();
   save.mockClear();
-  Object.assign(fx, { rate: 85, asOf: "2026-11-01T00:00:00.000Z", stale: false, loading: false, error: null });
+  Object.assign(fx, { rate: 85, asOf: new Date().toISOString(), stale: false, loading: false, error: null });
   fxCalls.length = 0;
   snapshot = {
     stocks: [stock("RELIANCE", 100, 120, 10), stock("INFY", 200, 180, 5)],
@@ -101,12 +106,102 @@ beforeEach(() => {
 });
 
 describe("Index dashboard shell", () => {
+  it("keeps the empty state out of the initial read and avoids empty realised zero",async()=>{
+    snapshot={...snapshot,stocks:[],watchlist:[]};
+    let release!:()=>void;
+    const pending = new Promise<Awaited<ReturnType<typeof load>>>(resolve=>{
+      release=()=>resolve({status:"ready",snapshot});
+    });
+    const spy=vi.spyOn(sync,"load").mockReturnValue(pending);
+    try {
+      await renderIndex();
+      expect(screen.getByText(/Loading your portfolio/)).toBeInTheDocument();
+      expect(screen.queryByRole("article",{name:/portfolio value/i})).toBeNull();
+      await act(async()=>release());
+      expect(screen.getByRole("article",{name:/portfolio value/i})).toHaveTextContent("No open equity");
+      expect(screen.queryByText(/^[+−]₹0$/)).toBeNull();
+    } finally { spy.mockRestore(); }
+  });
+
+  it("labels partial equity and preserves realised gain when the derivative is ambiguous",async()=>{
+    snapshot={...snapshot,stocks:[stock("FLAT",100,100,3),{...stock("CLOSED",100,0,2),status:"Sold Profit",exitPrice:120}],
+      fnoTrades:[{id:"old",symbol:"XYZ",instrumentType:"PE",lots:1,lotSize:50,entryPrice:18,entryDate:"2026-01-01",expiry:"20-Feb-2026",status:"Expired"}]};
+    await renderIndex();
+    expect(screen.getByText("+₹40")).toHaveStyle({color:"var(--green)"});
+    expect(screen.queryByText(/^\+₹0 /)).toBeNull();
+    expect(screen.getByText(/Equity realised/)).toBeInTheDocument();
+  });
+
+  it("reconciles the recorded premium loss without counting a winning trade",async()=>{
+    snapshot={...snapshot,stocks:[],fnoTrades:[{
+      id:"review",side:"long",chargesInr:0,settlementKind:"trade",symbol:"DEMO",instrumentType:"PE",lots:2,lotSize:25,entryPrice:18,exitPrice:12,
+      entryDate:"2026-12-01",exitDate:"2026-12-15",expiry:"28-Jan-2027",status:"Closed Loss"
+    }]};
+    await renderIndex();
+    const region=screen.getByRole("region",{name:"F&O positions"});
+    expect(within(region).getByText("−₹300")).toBeInTheDocument();
+    expect(within(region).getByText("0/1 profitable")).toBeInTheDocument();
+    expect(within(region).getByText("0%")).toBeInTheDocument();
+    expect(screen.queryByText("+₹300")).toBeNull();
+  });
+
+  it("keeps native equity results when FX is invalid and F&O has no mark",async()=>{
+    Object.assign(fx,{rate:-85});
+    snapshot={...snapshot,stocks:[stock("NATIVE",900,1000,100),usStock({cmp:100,quantity:10})],
+      fnoTrades:[{id:"future",instrumentType:"FUT",symbol:"F",entryPrice:800,lots:1,lotSize:25,entryDate:"2026-12-01",expiry:"28-Jan-2027",status:"Open"}]};
+    await renderIndex();
+    const hero=screen.getByRole("article",{name:/portfolio value/i});
+    expect(hero).toHaveTextContent("₹1,00,000.00");
+    expect(hero).toHaveTextContent("Partial");
+    expect(hero).toHaveTextContent("1 missing LTP");
+    expect(hero).toHaveTextContent("$1,000.00");
+    expect(hero).toHaveTextContent("+₹10.0K (+11.1%)");
+  });
+
+  it.each(["stale","cached","missing time","future","valid"])("checks %s exchange time before saving a triggered alert",async(kind)=>{
+    const now=Date.parse("2026-06-15T05:30:00Z");
+    const date=vi.spyOn(Date,"now").mockReturnValue(now);
+    const tick=kind==="missing time"?null:new Date(now+(kind==="future"?1000:kind==="stale"?-60000:-1000)).toISOString();
+    const key="NSE:TCS";
+    const quote={price:3500,change:10};
+    Object.assign(livePrices,{prices:{[key]:quote},envelopes:{[key]:{quote,stale:false,cached:kind==="cached",exchangeTimestamp:tick,dataMode:"realtime"}}});
+    snapshot={...snapshot,alerts:[{id:"test",ticker:"TCS",type:"target_hit",direction:"above",targetPrice:3450,triggered:false,createdAt:"2026-01-06T05:00:00Z"}]};
+    try {
+      const view=await renderIndex();
+      const watch=screen.getByRole("region",{name:"Watchlist"});
+      if(kind==="valid"){
+        expect(watch).toHaveTextContent("Entry Opportunity");
+        expect(save).toHaveBeenCalledTimes(1);
+        expect(save.mock.calls[0][0].alerts[0].triggered).toBe(true);
+      }else{
+        expect(watch).not.toHaveTextContent("Entry Opportunity");
+        expect(save).not.toHaveBeenCalled();
+      }
+      view.unmount();
+    } finally {
+      date.mockRestore();
+      Object.assign(livePrices,{prices:{},envelopes:{}});
+    }
+  });
+
   it("renders the portfolio hero from real holdings", async () => {
     await renderIndex();
     const hero = screen.getByRole("article", { name: /portfolio value/i });
     // 10×120 + 5×180 = 2100 → ₹2.1K; P&L 2100 − 2000 = +100
-    expect(within(hero).getByText("₹2.1K")).toBeInTheDocument();
+    expect(within(hero).getByText("Full bar = current value")).toBeInTheDocument();
+    expect(within(hero).getByText("₹2,100.00")).toBeInTheDocument();
     expect(within(hero).getByText(/\+₹100 \(\+5\.0%\)/)).toBeInTheDocument();
+  });
+
+  it("keeps one trade trigger and one market refresh across sections", async () => {
+    await renderIndex();
+    const nav = screen.getByRole("navigation", { name: "Sections" });
+    expect(within(nav).getAllByRole("button")).toHaveLength(13);
+    for (const name of ["Dashboard", "Holdings", "History"]) {
+      fireEvent.click(within(nav).getByRole("button", { name }));
+      expect(screen.getByRole("button", { name: "Add Trade" })).toBeInTheDocument();
+      expect(screen.getByRole("button", { name: "Refresh prices" })).toBeInTheDocument();
+    }
   });
 
   it("exposes primary navigation as buttons with aria-current", async () => {
@@ -146,10 +241,22 @@ describe("Index dashboard shell", () => {
     expect(localStorage.getItem("theme")).toBe("light");
   });
 
+  it("withholds conflicting F&O results and renders named expiry months", async () => {
+    const trade = {id:"test",instrumentType:"PE" as const,symbol:"DEMO",strike:350,expiry:"28-Jan-2027",lotSize:25,lots:2,entryPrice:18,entryDate:"2026-12-01"};
+    snapshot = {...snapshot,fnoTrades:[
+      {...trade,status:"Closed Loss",exitPrice:24,exitDate:"2026-12-15"},
+      {...trade,id:"open",instrumentType:"CE",status:"Open",ltp:21}
+    ]};
+    await renderIndex();
+    expect(screen.getByText(/Closed F&O results unavailable/)).toBeInTheDocument();
+    expect(screen.getByText("28 Jan '27")).toBeInTheDocument();
+  });
+
   it("does not render a fabricated watchlist sparkline", async () => {
     await renderIndex();
     const card = screen.getByRole("region", { name: "Watchlist" });
     expect(within(card).getByText(/Entry ₹3,400–3,600/)).toBeInTheDocument();
+    expect(within(card).getByText("Within zone")).toBeInTheDocument();
     expect(card.querySelector("polyline")).toBeNull();
   });
 
@@ -168,7 +275,7 @@ describe("Index dashboard shell", () => {
 
     const hero = screen.getByRole("article", { name: /portfolio value/i });
     // 10 × 120 × 85 = 1,02,000 → ₹1.02L; P&L 10 × 20 × 85 = ₹17.0K (+20.0%)
-    expect(within(hero).getByText("₹1.02L")).toBeInTheDocument();
+    expect(within(hero).getByText("₹1,02,000.00")).toBeInTheDocument();
     expect(within(hero).getByText(/\+₹17\.0K \(\+20\.0%\)/)).toBeInTheDocument();
     // 10 × 100 × (85 − 80) = ₹5.0K, reported separately from price P&L.
     expect(within(hero).getByText(/FX \+₹5\.0K/)).toBeInTheDocument();
@@ -202,7 +309,7 @@ describe("Index dashboard shell", () => {
     expect(within(hero).getByText(/FX \+₹5\.0K est\./)).toBeInTheDocument();
   });
 
-  it("labels USD-derived INR totals when the FX rate is cached", async () => {
+  it("excludes unverified FX from INR totals", async () => {
     Object.assign(fx, { rate: 85, asOf: null, stale: true });
     snapshot = { ...snapshot, stocks: [usStock()] };
 
@@ -210,9 +317,9 @@ describe("Index dashboard shell", () => {
 
     const hero = screen.getByRole("article", { name: /portfolio value/i });
     // A rate with no observation time is unverified, not "cached".
-    expect(within(hero).getByText(/FX \+₹5\.0K.*unverified FX/)).toBeInTheDocument();
+    expect(within(hero).getByText(/USD holdings are excluded/)).toBeInTheDocument();
     expect(
-      within(hero).getByText(/USD figures use a USD→INR rate with no observation time\./),
+      within(hero).getByText(/Unverified FX excluded. No observation time\./),
     ).toBeInTheDocument();
     expect(within(hero).queryByText(/as of/i)).toBeNull();
   });
@@ -224,7 +331,7 @@ describe("Index dashboard shell", () => {
     await renderIndex();
 
     const hero = screen.getByRole("article", { name: /portfolio value/i });
-    expect(within(hero).getByText(/USD figures use a cached USD→INR rate \(as of 2026-11-01\)\./)).toBeInTheDocument();
+    expect(within(hero).getByText(/Excluded cached USD→INR rate \(as of 2026-11-01\)\./)).toBeInTheDocument();
   });
 
   it("never values a synced row whose cmp is still the 0 sentinel", async () => {
@@ -237,7 +344,7 @@ describe("Index dashboard shell", () => {
 
     const hero = screen.getByRole("article", { name: /portfolio value/i });
     // Only RELIANCE is priced: 10 × 120 = ₹1.2K against ₹1.0K cost, +₹200 (20%).
-    expect(within(hero).getByText("₹1.2K")).toBeInTheDocument();
+    expect(within(hero).getByText("₹1,200.00")).toBeInTheDocument();
     expect(within(hero).getByText(/Unrealised on ₹1\.0K invested/)).toBeInTheDocument();
     expect(within(hero).getByText(/\+₹200 \(\+20\.0%\)/)).toBeInTheDocument();
     expect(
@@ -267,7 +374,7 @@ describe("Index dashboard shell", () => {
 
     const hero = screen.getByRole("article", { name: /portfolio value/i });
     // Only the INR row counts: 10 × 120 = ₹1.2K. AAPL's ₹1.02L is excluded.
-    expect(within(hero).getByText("₹1.2K")).toBeInTheDocument();
+    expect(within(hero).getByText("₹1,200.00")).toBeInTheDocument();
     expect(within(hero).getByText(/USD holdings are excluded from INR totals/)).toBeInTheDocument();
     expect(within(hero).queryByText(/^FX /)).toBeNull();
   });

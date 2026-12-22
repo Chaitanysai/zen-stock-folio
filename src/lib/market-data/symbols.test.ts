@@ -163,3 +163,14 @@ describe("market-aware symbols", () => {
     expect(capped.truncated).toBe(true);
   });
 });
+
+it("rejects empty class segments before and after provider normalization",()=>{
+  for (const bad of ["BRK..B","BRK--B","BRK.-B","BRK."]) {
+    expect(normalizeSymbol(bad,"US")).toBeNull();
+    expect(fromYahooSymbol(bad,"US")).toBeNull();
+  }
+  expect(normalizeSymbol("BRK..B","NSE")).toBeNull();
+  expect(normalizeSymbol("BRK..NS","NSE")).toBeNull();
+  expect(normalizeSymbol("BRK.A","US")).toBe("BRK.A");
+  expect(normalizeSymbol("M&M.NS","NSE")).toBe("M&M");
+});

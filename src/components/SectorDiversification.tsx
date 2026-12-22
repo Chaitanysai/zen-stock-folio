@@ -6,10 +6,10 @@ import { PieChart as PieChartIcon } from "lucide-react";
 // theme-aware) so green/red stay reserved for gains and losses.
 const PALETTE = [
   "hsl(var(--chart-1))", "hsl(var(--chart-2))", "hsl(var(--chart-3))",
-  "hsl(var(--chart-4))", "hsl(var(--chart-5))", "hsl(var(--muted-foreground))",
+  "hsl(var(--chart-4))", "hsl(var(--chart-5))", "hsl(var(--chart-6))",
 ];
 
-const CustomTooltip = ({ active, payload }: any) => {
+const CustomTooltip = ({ active, payload }: {active?:boolean; payload?: {name?:string; value?:number; payload?:{percentage?:number}}[]}) => {
   if (!active || !payload?.length) return null;
   return (
     <div className="bg-popover border border-border rounded-lg px-3 py-2 shadow-lg">

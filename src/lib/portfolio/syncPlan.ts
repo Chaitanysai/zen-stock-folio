@@ -45,7 +45,7 @@ const EPSILON = 1e-6;
 const isSynced = (row: PortfolioStock): boolean => row.source === "indmoney";
 const isOpen = (row: PortfolioStock): boolean => row.status === "Active";
 const rowKey = (row: Pick<PortfolioStock, "market" | "ticker">): string =>
-  `${row.market === "US" ? "US" : "NSE"}:${row.ticker}`;
+  `${row.market ?? "NSE"}:${row.ticker}`;
 
 const sameNumber = (a: number, b: number): boolean => Math.abs(a - b) <= EPSILON;
 

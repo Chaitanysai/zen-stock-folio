@@ -50,3 +50,16 @@ describe("TradeStrategyTable edit dialog", () => {
     expect(screen.getByRole("heading", { name: "No trade setups yet" })).toBeInTheDocument();
   });
 });
+
+it("creates an NSE setup without inventing a price and retains failed input", async () => {
+  const create = vi.fn().mockResolvedValue(false);
+  render(<TradeStrategyTable trades={[]} onEdit={vi.fn()} onDelete={vi.fn()} onCreate={create} />);
+  fireEvent.click(screen.getByRole("button", { name: "Add setup" }));
+  const form = within(await screen.findByRole("dialog"));
+  fireEvent.change(form.getByLabelText("Ticker"), { target: { value: "infy" } });
+  form.getAllByRole("spinbutton").forEach((field,i) => fireEvent.change(field,{target:{value:[100,110,120,130,90,95][i]}}));
+  fireEvent.click(form.getByText("Create setup"));
+  expect(await form.findByRole("alert")).toHaveTextContent(/retry/i);
+  expect(create).toHaveBeenCalledWith(expect.objectContaining({ticker:"INFY",livePrice:0,entryPrice:100}));
+  expect(form.getByLabelText("Ticker")).toHaveValue("infy");
+});

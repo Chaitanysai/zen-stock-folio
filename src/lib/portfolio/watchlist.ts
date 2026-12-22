@@ -1,3 +1,4 @@
+import { normalizeSymbol } from "../market-data/symbols.ts";
 import type { WatchlistStock } from "@/data/sampleData";
 
 /** Raw add-dialog values; numbers stay strings until validated. */
@@ -48,16 +49,18 @@ const optionalNumber = (raw?: string): number | null => {
 export function buildWatchlistStock(
   draft: WatchlistDraft,
   watchlist: WatchlistStock[],
+  editing?: WatchlistStock,
 ): WatchlistBuildResult {
   const ticker = normalizeTicker(draft.ticker);
   if (!ticker) {
     return { status: "error", error: "Ticker symbol is required." };
   }
+  if (!normalizeSymbol(ticker)) return { status:"error", error:"Enter a valid NSE ticker." };
   if (isDuplicateWatchlistTicker(watchlist, ticker)) {
     return { status: "error", error: `${ticker} is already in your watchlist.` };
   }
 
-  const cmp = positiveNumber(draft.cmp);
+  const cmp = editing ? editing.cmp : positiveNumber(draft.cmp);
   const entryZoneLow = positiveNumber(draft.entryZoneLow);
   const entryZoneHigh = positiveNumber(draft.entryZoneHigh);
   const stopLoss = positiveNumber(draft.stopLoss);
@@ -85,6 +88,15 @@ export function buildWatchlistStock(
     return { status: "error", error: "Technical values must be valid numbers." };
   }
 
+  if (rsi !== null && (rsi < 0 || rsi > 100 || !/^\d+(?:\.\d)?$/.test(draft.rsi!))) {
+    return { status:"error", error:"Enter RSI from 0 to 100 with at most one decimal, or leave it blank." };
+  }
+  const prices = [draft.entryZoneLow, draft.entryZoneHigh, draft.stopLoss, draft.target1,
+    draft.target2, draft.target3, draft.sma50, draft.ema10, draft.ema21];
+  if (!editing) prices.push(draft.cmp);
+  if (prices.some(v => v?.trim() && (!/^(?:\d+\.?\d{0,2}|\.\d{1,2})$/.test(v) || +v <= 0))) {
+    return {status:"error",error:"Enter positive prices with up to two decimal places. Clear unused optional values."};
+  }
   const sector = draft.sector?.trim();
 
   return {
@@ -99,7 +111,7 @@ export function buildWatchlistStock(
       target1,
       target2: target2 ?? target1,
       target3: target3 ?? target1,
-      rsi: rsi ?? 0,
+      rsi: editing ? rsi : rsi ?? 0,
       sma50: sma50 ?? 0,
       ema10: ema10 ?? 0,
       ema21: ema21 ?? 0,

@@ -1,5 +1,8 @@
-import { useState } from "react";
-import { WatchlistStock, getWatchlistStatus } from "@/data/sampleData";
+import { useConfirmedSave } from "@/hooks/useConfirmedSave";
+import IssuerIcon from "./IssuerIcon";
+import { getWatchlistStatus } from "@/data/sampleData";
+import { useEffect, useState } from "react";
+import { WatchlistStock } from "@/data/sampleData";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -12,9 +15,11 @@ import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, 
 import { buildWatchlistStock, type WatchlistDraft } from "@/lib/portfolio/watchlist";
 
 interface WatchlistTableProps {
+  signals?: Record<string,{price:number}>;
+  lookup?: {symbol:string};
   watchlist: WatchlistStock[];
-  onAdd: (stock: WatchlistStock) => void;
-  onEdit: (originalName: string, updated: WatchlistStock) => void;
+  onAdd: (stock: WatchlistStock) => Promise<boolean>;
+  onEdit: (originalName: string, updated: WatchlistStock) => Promise<boolean>;
   onDelete: (stockName: string) => void;
 }
 
@@ -34,7 +39,13 @@ const EMPTY_ADD_FORM: WatchlistDraft = {
   ema21: "",
 };
 
-const WatchlistTable = ({ watchlist, onAdd, onEdit, onDelete }: WatchlistTableProps) => {
+const WatchlistTable = ({ signals, watchlist, lookup, onAdd, onEdit, onDelete }: WatchlistTableProps) => {
+  const [query,setQuery]=useState(lookup?.symbol??"")
+  const [filter,setFilter]=useState("All")
+  const [full,setFull]=useState(false)
+  useEffect(()=>{setQuery(lookup?.symbol??"");setFilter("All")},[lookup])
+  const visible=watchlist.filter(w=>w.stockName.toLowerCase().includes(query.trim().toLowerCase())&&
+    (filter==="All"||((Number.isFinite(w.cmp)&&w.cmp>0)===(filter==="Stored price"))))
   const [selected, setSelected] = useState<Set<string>>(new Set());
   const [bulkDeleteOpen, setBulkDeleteOpen] = useState(false);
   const [deleteTarget, setDeleteTarget] = useState<string | null>(null);
@@ -54,7 +65,11 @@ const WatchlistTable = ({ watchlist, onAdd, onEdit, onDelete }: WatchlistTablePr
   const confirmBulkDelete = () => { selected.forEach(n => onDelete(n)); setSelected(new Set()); setBulkDeleteOpen(false); };
   const confirmDelete = () => { if (deleteTarget) { onDelete(deleteTarget); setDeleteTarget(null); } };
 
+  const [editError,setEditError]=useState("")
+  const {saving,error,confirm,setError} = useConfirmedSave();
   const openEdit = (stock: WatchlistStock) => {
+    setEditError("");
+    setError("");
     setEditingStock(stock);
     setEditForm({
       stockName: stock.stockName,
@@ -64,38 +79,31 @@ const WatchlistTable = ({ watchlist, onAdd, onEdit, onDelete }: WatchlistTablePr
       target1: stock.target1.toString(),
       target2: stock.target2.toString(),
       target3: stock.target3.toString(),
-      rsi: stock.rsi.toString(),
-      sma50: stock.sma50.toString(),
-      ema10: stock.ema10.toString(),
-      ema21: stock.ema21.toString(),
+      rsi: stock.rsi?.toString() ?? "",
+      sma50: stock.sma50 ? stock.sma50.toString() : "",
+      ema10: stock.ema10 ? stock.ema10.toString() : "",
+      ema21: stock.ema21 ? stock.ema21.toString() : "",
     });
     setEditOpen(true);
   };
 
-  const saveEdit = (e: React.FormEvent) => {
+  const saveEdit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!editingStock) return;
-    const updated: WatchlistStock = {
-      stockName: editForm.stockName || editingStock.stockName,
-      cmp: editingStock.cmp,
-      entryZoneLow: parseFloat(editForm.entryZoneLow) || editingStock.entryZoneLow,
-      entryZoneHigh: parseFloat(editForm.entryZoneHigh) || editingStock.entryZoneHigh,
-      stopLoss: parseFloat(editForm.stopLoss) || editingStock.stopLoss,
-      target1: parseFloat(editForm.target1) || editingStock.target1,
-      target2: parseFloat(editForm.target2) || editingStock.target2,
-      target3: parseFloat(editForm.target3) || editingStock.target3,
-      rsi: parseFloat(editForm.rsi) || editingStock.rsi,
-      sma50: parseFloat(editForm.sma50) || editingStock.sma50,
-      ema10: parseFloat(editForm.ema10) || editingStock.ema10,
-      ema21: parseFloat(editForm.ema21) || editingStock.ema21,
-    };
-    onEdit(editingStock.stockName, updated);
-    setEditOpen(false);
+    const {stockName, entryZoneLow, entryZoneHigh, stopLoss, target1} = editForm;
+    const result = buildWatchlistStock({
+      ...editForm, ticker:stockName, entryZoneLow, entryZoneHigh, stopLoss, target1,
+      cmp:String(editingStock.cmp), sector:editingStock.sector,
+    }, watchlist.filter(s => s !== editingStock), editingStock);
+    if (result.status === "error") return setEditError(result.error);
+    setEditError("");
+    if (await confirm(() => onEdit(editingStock.stockName, {...editingStock, ...result.stock}))) setEditOpen(false);
   };
 
   const updateField = (field: string, value: string) => setEditForm(prev => ({ ...prev, [field]: value }));
 
   const openAdd = () => {
+    setError("");
     setAddForm(EMPTY_ADD_FORM);
     setAddError(null);
     setAddOpen(true);
@@ -106,14 +114,14 @@ const WatchlistTable = ({ watchlist, onAdd, onEdit, onDelete }: WatchlistTablePr
     if (addError) setAddError(null);
   };
 
-  const saveAdd = (e: React.FormEvent) => {
+  const saveAdd = async (e: React.FormEvent) => {
     e.preventDefault();
     const result = buildWatchlistStock(addForm, watchlist);
     if (result.status === "error") {
       setAddError(result.error);
       return;
     }
-    onAdd(result.stock);
+    if (!await confirm(() => onAdd(result.stock))) return;
     setAddOpen(false);
     setAddForm(EMPTY_ADD_FORM);
     setAddError(null);
@@ -121,11 +129,11 @@ const WatchlistTable = ({ watchlist, onAdd, onEdit, onDelete }: WatchlistTablePr
 
   return (
     <>
-      <div className="glass-card overflow-hidden">
+      <div className="glass-card overflow-hidden c2-watch" data-full={full}>
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border p-4 sm:px-5">
           <div>
             <h2 className="text-lg font-semibold">Trade Setup Watchlist</h2>
-            <p className="text-xs text-muted-foreground mt-1">Stocks being monitored for entry · Live CMP in ₹</p>
+            <p className="text-xs text-muted-foreground mt-1">Saved levels · Stored prices are not live signals</p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
             {selected.size > 0 && (
@@ -138,6 +146,13 @@ const WatchlistTable = ({ watchlist, onAdd, onEdit, onDelete }: WatchlistTablePr
             </Button>
           </div>
         </div>
+        <div className="c2-tools">
+          <input type="search" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search by symbol" aria-label="Search watchlist"/>
+          <select value={filter} onChange={e=>setFilter(e.target.value)} aria-label="Filter watchlist">{["All","Stored price","No quote"].map(f=><option key={f}>{f}</option>)}</select>
+          <button aria-pressed={full} onClick={()=>setFull(!full)}>{full?"Entry cards":"All indicators"}</button>
+          {selected.size>0&&<span>Selection spans all filters</span>}
+        </div>
+        {!visible.length&&watchlist.length>0&&<p className="p-4" role="status">No matching symbols</p>}
         {watchlist.length === 0 ? (
           <div className="px-6 py-12 text-center">
             <div className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-secondary">
@@ -174,8 +189,14 @@ const WatchlistTable = ({ watchlist, onAdd, onEdit, onDelete }: WatchlistTablePr
               </TableRow>
             </TableHeader>
             <TableBody>
-              {watchlist.map((stock) => {
-                const status = getWatchlistStatus(stock);
+              {visible.map((stock) => {
+                const signal = signals?.["NSE:"+stock.stockName];
+                const {cmp,entryZoneLow:lo,entryZoneHigh:hi}=stock
+                const priced=Number.isFinite(cmp)&&cmp>0
+                const valid=Number.isFinite(lo)&&Number.isFinite(hi)&&lo>0&&hi>=lo
+                const min=priced?Math.min(lo,cmp):lo
+                const max=priced?Math.max(hi,cmp):hi
+                const at=(n:number)=>max===min?50:5+90*(n-min)/(max-min)
                 return (
                   <TableRow key={stock.stockName} className={`border-border hover:bg-accent/50 ${selected.has(stock.stockName) ? "bg-accent/30" : ""}`}>
                     <TableCell className="w-10 p-2">
@@ -198,25 +219,24 @@ const WatchlistTable = ({ watchlist, onAdd, onEdit, onDelete }: WatchlistTablePr
                         </DropdownMenuContent>
                       </DropdownMenu>
                     </TableCell>
-                    <TableCell className="zf-sticky-col font-mono font-semibold text-primary text-sm">{stock.stockName}</TableCell>
-                    <TableCell className="text-right font-mono text-sm">₹{stock.cmp}</TableCell>
+                    <TableCell className="zf-sticky-col font-mono font-semibold text-primary text-sm"><IssuerIcon market="NSE" ticker={stock.stockName} />{stock.stockName}</TableCell>
+                    <TableCell className="text-right font-mono text-sm">{priced?"₹"+cmp+" stored":"No quote"}</TableCell>
                     <TableCell className="text-right font-mono text-sm text-muted-foreground">₹{stock.entryZoneLow}–{stock.entryZoneHigh}</TableCell>
                     <TableCell className="text-right font-mono text-sm text-loss">₹{stock.stopLoss}</TableCell>
                     <TableCell className="text-right font-mono text-sm">₹{stock.target1}</TableCell>
                     <TableCell className="text-right font-mono text-sm">₹{stock.target2}</TableCell>
                     <TableCell className="text-right font-mono text-sm">₹{stock.target3}</TableCell>
-                    <TableCell className="text-right font-mono text-sm">{stock.rsi.toFixed(1)}</TableCell>
+                    <TableCell className="text-right font-mono text-sm">{stock.rsi?.toFixed(1) ?? "—"}</TableCell>
                     <TableCell className="text-right font-mono text-sm text-muted-foreground">{stock.sma50.toFixed(2)}</TableCell>
                     <TableCell className="text-right font-mono text-xs text-muted-foreground">{stock.ema10} / {stock.ema21}</TableCell>
                     <TableCell>
-                      <span className={`text-xs font-medium ${
-                        status.level === "entry" ? "text-profit" :
-                        status.level === "target" ? "text-primary" :
-                        status.level === "sl" ? "text-loss" :
-                        "text-muted-foreground"
-                      }`}>
-                        {status.emoji} {status.label}
-                      </span>
+                      {signal && <span>₹{signal.price} · {getWatchlistStatus(stock,signal.price).label}</span>}
+                      {valid?<div className="c2-levels">
+                        <span>Entry ₹{lo} – ₹{hi}</span>
+                        <div className="c2-track" aria-hidden="true"><i style={{left:at(lo)+"%",width:hi===lo?"2px":at(hi)-at(lo)+"%"}}/>{priced&&<b style={{left:at(cmp)+"%"}}/>}</div>
+
+                      </div>:<span>Check saved bounds</span>}
+                      <button type="button" className="c2-ticker" onClick={()=>openEdit(stock)}>Edit levels</button>
                     </TableCell>
                   </TableRow>
                 );
@@ -228,71 +248,74 @@ const WatchlistTable = ({ watchlist, onAdd, onEdit, onDelete }: WatchlistTablePr
       </div>
 
       {/* Edit dialog */}
-      <Dialog open={editOpen} onOpenChange={setEditOpen}>
+      <Dialog open={editOpen} onOpenChange={open=>{if(!saving)setEditOpen(open)}}>
         <DialogContent className="sm:max-w-lg bg-card border-border" aria-describedby={undefined}>
           <DialogHeader>
             <DialogTitle className="text-foreground">Edit Watchlist Entry</DialogTitle>
           </DialogHeader>
           <form onSubmit={saveEdit} className="space-y-3">
+            <p className="text-xs text-muted-foreground">High may equal low. Clear RSI to remove it.</p>
+            {editError && <p role="alert" id="zone-error" className="text-sm text-loss">{editError}</p>}
             <div className="space-y-1.5">
               <Label htmlFor="watchlist-edit-name" className="text-xs text-muted-foreground">Stock Name</Label>
-              <Input id="watchlist-edit-name" value={editForm.stockName} onChange={e => updateField("stockName", e.target.value)} className="bg-secondary border-border text-sm font-mono" />
+              <Input disabled={saving} id="watchlist-edit-name" value={editForm.stockName} onChange={e => updateField("stockName", e.target.value)} className="bg-secondary border-border text-sm font-mono" />
             </div>
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div className="space-y-1.5">
                 <Label htmlFor="watchlist-edit-entry-low" className="text-xs text-muted-foreground">Entry Zone Low (₹)</Label>
-                <Input id="watchlist-edit-entry-low" type="number" step="0.01" value={editForm.entryZoneLow} onChange={e => updateField("entryZoneLow", e.target.value)} className="bg-secondary border-border text-sm font-mono" />
+                <Input disabled={saving} id="watchlist-edit-entry-low" aria-invalid={/entry|price/i.test(editError)} aria-describedby={/entry|price/i.test(editError)?"zone-error":undefined} type="number" step="any" value={editForm.entryZoneLow} onChange={e => updateField("entryZoneLow", e.target.value)} className="bg-secondary border-border text-sm font-mono" />
               </div>
               <div className="space-y-1.5">
                 <Label htmlFor="watchlist-edit-entry-high" className="text-xs text-muted-foreground">Entry Zone High (₹)</Label>
-                <Input id="watchlist-edit-entry-high" type="number" step="0.01" value={editForm.entryZoneHigh} onChange={e => updateField("entryZoneHigh", e.target.value)} className="bg-secondary border-border text-sm font-mono" />
+                <Input disabled={saving} id="watchlist-edit-entry-high" aria-invalid={/entry|price/i.test(editError)} aria-describedby={/entry|price/i.test(editError)?"zone-error":undefined} type="number" step="any" value={editForm.entryZoneHigh} onChange={e => updateField("entryZoneHigh", e.target.value)} className="bg-secondary border-border text-sm font-mono" />
               </div>
             </div>
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
               <div className="space-y-1.5">
                 <Label htmlFor="watchlist-edit-stop-loss" className="text-xs text-muted-foreground">Stop Loss (₹)</Label>
-                <Input id="watchlist-edit-stop-loss" type="number" step="0.01" value={editForm.stopLoss} onChange={e => updateField("stopLoss", e.target.value)} className="bg-secondary border-border text-sm font-mono" />
+                <Input disabled={saving} id="watchlist-edit-stop-loss" type="number" step="0.01" value={editForm.stopLoss} onChange={e => updateField("stopLoss", e.target.value)} className="bg-secondary border-border text-sm font-mono" />
               </div>
               <div className="space-y-1.5">
                 <Label htmlFor="watchlist-edit-target-1" className="text-xs text-muted-foreground">Target 1 (₹)</Label>
-                <Input id="watchlist-edit-target-1" type="number" step="0.01" value={editForm.target1} onChange={e => updateField("target1", e.target.value)} className="bg-secondary border-border text-sm font-mono" />
+                <Input disabled={saving} id="watchlist-edit-target-1" type="number" step="0.01" value={editForm.target1} onChange={e => updateField("target1", e.target.value)} className="bg-secondary border-border text-sm font-mono" />
               </div>
               <div className="space-y-1.5">
                 <Label htmlFor="watchlist-edit-target-2" className="text-xs text-muted-foreground">Target 2 (₹)</Label>
-                <Input id="watchlist-edit-target-2" type="number" step="0.01" value={editForm.target2} onChange={e => updateField("target2", e.target.value)} className="bg-secondary border-border text-sm font-mono" />
+                <Input disabled={saving} id="watchlist-edit-target-2" type="number" step="0.01" value={editForm.target2} onChange={e => updateField("target2", e.target.value)} className="bg-secondary border-border text-sm font-mono" />
               </div>
             </div>
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
               <div className="space-y-1.5">
                 <Label htmlFor="watchlist-edit-target-3" className="text-xs text-muted-foreground">Target 3 (₹)</Label>
-                <Input id="watchlist-edit-target-3" type="number" step="0.01" value={editForm.target3} onChange={e => updateField("target3", e.target.value)} className="bg-secondary border-border text-sm font-mono" />
+                <Input disabled={saving} id="watchlist-edit-target-3" type="number" step="0.01" value={editForm.target3} onChange={e => updateField("target3", e.target.value)} className="bg-secondary border-border text-sm font-mono" />
               </div>
               <div className="space-y-1.5">
                 <Label htmlFor="watchlist-edit-rsi" className="text-xs text-muted-foreground">RSI</Label>
-                <Input id="watchlist-edit-rsi" type="number" step="0.1" value={editForm.rsi} onChange={e => updateField("rsi", e.target.value)} className="bg-secondary border-border text-sm font-mono" />
+                <Input disabled={saving} id="watchlist-edit-rsi" aria-invalid={/RSI/.test(editError)} aria-describedby={/RSI/.test(editError)?"zone-error":undefined} type="number" step="0.1" value={editForm.rsi} onChange={e => updateField("rsi", e.target.value)} className="bg-secondary border-border text-sm font-mono" />
               </div>
               <div className="space-y-1.5">
                 <Label htmlFor="watchlist-edit-sma50" className="text-xs text-muted-foreground">SMA 50</Label>
-                <Input id="watchlist-edit-sma50" type="number" step="0.01" value={editForm.sma50} onChange={e => updateField("sma50", e.target.value)} className="bg-secondary border-border text-sm font-mono" />
+                <Input disabled={saving} id="watchlist-edit-sma50" type="number" step="0.01" value={editForm.sma50} onChange={e => updateField("sma50", e.target.value)} className="bg-secondary border-border text-sm font-mono" />
               </div>
             </div>
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div className="space-y-1.5">
                 <Label htmlFor="watchlist-edit-ema10" className="text-xs text-muted-foreground">EMA 10</Label>
-                <Input id="watchlist-edit-ema10" type="number" step="0.01" value={editForm.ema10} onChange={e => updateField("ema10", e.target.value)} className="bg-secondary border-border text-sm font-mono" />
+                <Input disabled={saving} id="watchlist-edit-ema10" type="number" step="0.01" value={editForm.ema10} onChange={e => updateField("ema10", e.target.value)} className="bg-secondary border-border text-sm font-mono" />
               </div>
               <div className="space-y-1.5">
                 <Label htmlFor="watchlist-edit-ema21" className="text-xs text-muted-foreground">EMA 21</Label>
-                <Input id="watchlist-edit-ema21" type="number" step="0.01" value={editForm.ema21} onChange={e => updateField("ema21", e.target.value)} className="bg-secondary border-border text-sm font-mono" />
+                <Input disabled={saving} id="watchlist-edit-ema21" type="number" step="0.01" value={editForm.ema21} onChange={e => updateField("ema21", e.target.value)} className="bg-secondary border-border text-sm font-mono" />
               </div>
             </div>
-            <Button type="submit" className="w-full mt-2">Save Changes</Button>
+            {error && <p role="alert">{error}</p>}
+            <Button disabled={saving} type="submit" className="w-full mt-2">{saving ? "Saving…" : "Save Changes"}</Button>
           </form>
         </DialogContent>
       </Dialog>
 
       {/* Add dialog */}
-      <Dialog open={addOpen} onOpenChange={(open) => { setAddOpen(open); if (!open) setAddError(null); }}>
+      <Dialog open={addOpen} onOpenChange={(open) => { if(saving)return; setAddOpen(open); if (!open) setAddError(null); }}>
         <DialogContent className="sm:max-w-lg bg-card border-border" aria-describedby={undefined}>
           <DialogHeader>
             <DialogTitle className="text-foreground">Add Watchlist Stock</DialogTitle>
@@ -301,7 +324,7 @@ const WatchlistTable = ({ watchlist, onAdd, onEdit, onDelete }: WatchlistTablePr
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div className="space-y-1.5">
                 <Label htmlFor="watchlist-ticker" className="text-xs text-muted-foreground">Ticker Symbol *</Label>
-                <Input
+                <Input disabled={saving}
                   id="watchlist-ticker"
                   placeholder="e.g. RELIANCE"
                   autoComplete="off"
@@ -312,7 +335,7 @@ const WatchlistTable = ({ watchlist, onAdd, onEdit, onDelete }: WatchlistTablePr
               </div>
               <div className="space-y-1.5">
                 <Label htmlFor="watchlist-sector" className="text-xs text-muted-foreground">Sector</Label>
-                <Input
+                <Input disabled={saving}
                   id="watchlist-sector"
                   placeholder="e.g. IT"
                   value={addForm.sector ?? ""}
@@ -324,10 +347,10 @@ const WatchlistTable = ({ watchlist, onAdd, onEdit, onDelete }: WatchlistTablePr
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div className="space-y-1.5">
                 <Label htmlFor="watchlist-cmp" className="text-xs text-muted-foreground">CMP (₹) *</Label>
-                <Input
+                <Input disabled={saving}
                   id="watchlist-cmp"
                   type="number"
-                  step="0.01"
+                  step="any"
                   placeholder="₹0.00"
                   value={addForm.cmp}
                   onChange={e => updateAddField("cmp", e.target.value)}
@@ -336,7 +359,7 @@ const WatchlistTable = ({ watchlist, onAdd, onEdit, onDelete }: WatchlistTablePr
               </div>
               <div className="space-y-1.5">
                 <Label htmlFor="watchlist-stop-loss" className="text-xs text-muted-foreground">Stop Loss (₹) *</Label>
-                <Input
+                <Input disabled={saving}
                   id="watchlist-stop-loss"
                   type="number"
                   step="0.01"
@@ -350,10 +373,10 @@ const WatchlistTable = ({ watchlist, onAdd, onEdit, onDelete }: WatchlistTablePr
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div className="space-y-1.5">
                 <Label htmlFor="watchlist-entry-low" className="text-xs text-muted-foreground">Entry Zone Low (₹) *</Label>
-                <Input
+                <Input disabled={saving}
                   id="watchlist-entry-low"
                   type="number"
-                  step="0.01"
+                  step="any"
                   placeholder="₹0.00"
                   value={addForm.entryZoneLow}
                   onChange={e => updateAddField("entryZoneLow", e.target.value)}
@@ -362,10 +385,10 @@ const WatchlistTable = ({ watchlist, onAdd, onEdit, onDelete }: WatchlistTablePr
               </div>
               <div className="space-y-1.5">
                 <Label htmlFor="watchlist-entry-high" className="text-xs text-muted-foreground">Entry Zone High (₹) *</Label>
-                <Input
+                <Input disabled={saving}
                   id="watchlist-entry-high"
                   type="number"
-                  step="0.01"
+                  step="any"
                   placeholder="₹0.00"
                   value={addForm.entryZoneHigh}
                   onChange={e => updateAddField("entryZoneHigh", e.target.value)}
@@ -376,7 +399,7 @@ const WatchlistTable = ({ watchlist, onAdd, onEdit, onDelete }: WatchlistTablePr
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
               <div className="space-y-1.5">
                 <Label htmlFor="watchlist-target-1" className="text-xs text-muted-foreground">Target 1 (₹) *</Label>
-                <Input
+                <Input disabled={saving}
                   id="watchlist-target-1"
                   type="number"
                   step="0.01"
@@ -388,7 +411,7 @@ const WatchlistTable = ({ watchlist, onAdd, onEdit, onDelete }: WatchlistTablePr
               </div>
               <div className="space-y-1.5">
                 <Label htmlFor="watchlist-target-2" className="text-xs text-muted-foreground">Target 2 (₹)</Label>
-                <Input
+                <Input disabled={saving}
                   id="watchlist-target-2"
                   type="number"
                   step="0.01"
@@ -400,7 +423,7 @@ const WatchlistTable = ({ watchlist, onAdd, onEdit, onDelete }: WatchlistTablePr
               </div>
               <div className="space-y-1.5">
                 <Label htmlFor="watchlist-target-3" className="text-xs text-muted-foreground">Target 3 (₹)</Label>
-                <Input
+                <Input disabled={saving}
                   id="watchlist-target-3"
                   type="number"
                   step="0.01"
@@ -414,7 +437,7 @@ const WatchlistTable = ({ watchlist, onAdd, onEdit, onDelete }: WatchlistTablePr
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div className="space-y-1.5">
                 <Label htmlFor="watchlist-rsi" className="text-xs text-muted-foreground">RSI</Label>
-                <Input
+                <Input disabled={saving}
                   id="watchlist-rsi"
                   type="number"
                   step="0.1"
@@ -426,7 +449,7 @@ const WatchlistTable = ({ watchlist, onAdd, onEdit, onDelete }: WatchlistTablePr
               </div>
               <div className="space-y-1.5">
                 <Label htmlFor="watchlist-sma50" className="text-xs text-muted-foreground">SMA 50</Label>
-                <Input
+                <Input disabled={saving}
                   id="watchlist-sma50"
                   type="number"
                   step="0.01"
@@ -440,7 +463,7 @@ const WatchlistTable = ({ watchlist, onAdd, onEdit, onDelete }: WatchlistTablePr
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div className="space-y-1.5">
                 <Label htmlFor="watchlist-ema10" className="text-xs text-muted-foreground">EMA 10</Label>
-                <Input
+                <Input disabled={saving}
                   id="watchlist-ema10"
                   type="number"
                   step="0.01"
@@ -452,7 +475,7 @@ const WatchlistTable = ({ watchlist, onAdd, onEdit, onDelete }: WatchlistTablePr
               </div>
               <div className="space-y-1.5">
                 <Label htmlFor="watchlist-ema21" className="text-xs text-muted-foreground">EMA 21</Label>
-                <Input
+                <Input disabled={saving}
                   id="watchlist-ema21"
                   type="number"
                   step="0.01"
@@ -463,10 +486,12 @@ const WatchlistTable = ({ watchlist, onAdd, onEdit, onDelete }: WatchlistTablePr
                 />
               </div>
             </div>
+            <p className="text-xs text-muted-foreground">High may equal low. Blank RSI defaults to 0. Blank targets use Target 1.</p>
             {addError && (
               <p role="alert" className="text-xs text-loss">{addError}</p>
             )}
-            <Button type="submit" className="w-full mt-2">Add to Watchlist</Button>
+            {error && <p role="alert">{error}</p>}
+            <Button disabled={saving} type="submit" className="w-full mt-2">{saving ? "Saving…" : "Add to Watchlist"}</Button>
           </form>
         </DialogContent>
       </Dialog>

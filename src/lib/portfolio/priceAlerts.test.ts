@@ -148,7 +148,7 @@ describe("evaluateAlerts freshness guards", () => {
   });
 
   it("accepts a quote exactly at the maximum age", () => {
-    const edge = { price: 101, asOf: at(-24 * 60 * 60 * 1000) };
+    const edge = { price: 101, asOf: at(-30_000) };
 
     const result = evaluateAlerts(crossing, { "NSE:AAA": edge }, { now: NOW });
 
@@ -162,10 +162,12 @@ describe("evaluateAlerts freshness guards", () => {
     expect(result.alerts).toBe(crossing);
   });
 
-  it("falls back to the receipt time when the server omits asOf", () => {
-    const result = evaluateAlerts(crossing, { "NSE:AAA": freshReceipt(101) }, { now: NOW });
-
-    expect(result.newlyTriggered.map((a) => a.id)).toEqual(["alert-1"]);
+  it("rejects receipt-only, invalid, expired and future ticks even on a fresh response", () => {
+    for (const asOf of [undefined, "invalid", at(-30_001), at(1)]) {
+      const result = evaluateAlerts(crossing, { "NSE:AAA": {...freshReceipt(101),asOf} }, { now: NOW });
+      expect(result.newlyTriggered).toEqual([]);
+      expect(result.alerts).toBe(crossing);
+    }
   });
 
   it("prefers the server asOf over receipt time so cached quotes stay rejected", () => {

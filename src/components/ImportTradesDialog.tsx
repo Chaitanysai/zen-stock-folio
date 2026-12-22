@@ -1,3 +1,4 @@
+import { useConfirmedSave } from "@/hooks/useConfirmedSave";
 import { useState, useRef } from "react";
 import { PortfolioStock } from "@/data/sampleData";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogDescription } from "@/components/ui/dialog";
@@ -10,7 +11,7 @@ import { formatBytes, MAX_IMPORT_BYTES, MAX_IMPORT_ROWS, parseRows, SAMPLE_CSV }
 import { formatNative } from "@/lib/portfolio/display";
 
 interface ImportTradesDialogProps {
-  onImport: (stocks: PortfolioStock[]) => void;
+  onImport: (stocks: PortfolioStock[]) => Promise<boolean>;
 }
 
 const ImportTradesDialog = ({ onImport }: ImportTradesDialogProps) => {
@@ -68,9 +69,10 @@ const ImportTradesDialog = ({ onImport }: ImportTradesDialogProps) => {
     }
   };
 
-  const handleImport = () => {
+  const {saving, error, confirm, setError} = useConfirmedSave();
+  const handleImport = async () => {
     if (preview.length === 0) return;
-    onImport(preview);
+    if (!await confirm(() => onImport(preview))) return;
     toast({
       title: "Import successful",
       description: `${preview.length} trade${preview.length > 1 ? "s" : ""} imported to portfolio`,
@@ -90,7 +92,7 @@ const ImportTradesDialog = ({ onImport }: ImportTradesDialogProps) => {
   };
 
   return (
-    <Dialog open={open} onOpenChange={(v) => { setOpen(v); if (!v) reset(); }}>
+    <Dialog open={open} onOpenChange={(v) => { if (saving) return; setError(""); setOpen(v); if (!v) reset(); }}>
       <DialogTrigger asChild>
         <Button variant="outline" size="sm" className="gap-1.5 text-xs border-border">
           <Upload className="h-3.5 w-3.5" /> Import CSV/XLSX
@@ -110,6 +112,8 @@ const ImportTradesDialog = ({ onImport }: ImportTradesDialogProps) => {
           {/* Upload area */}
           <div
             className="border-2 border-dashed border-border rounded-lg p-6 text-center cursor-pointer hover:border-primary/50 transition-colors"
+            role="button" tabIndex={0}
+            onKeyDown={e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();fileRef.current?.click()}}}
             onClick={() => fileRef.current?.click()}
           >
             <Upload className="h-8 w-8 mx-auto mb-2 text-muted-foreground" />
@@ -117,7 +121,7 @@ const ImportTradesDialog = ({ onImport }: ImportTradesDialogProps) => {
               {fileName ? (
                 <span className="text-foreground font-medium">{fileName}</span>
               ) : (
-                <>Click to upload or drag & drop</>
+                <>Choose a trade file</>
               )}
             </p>
             <p className="text-xs text-muted-foreground mt-1">Supports .csv and .xlsx files</p>
@@ -188,7 +192,9 @@ const ImportTradesDialog = ({ onImport }: ImportTradesDialogProps) => {
                   </TableBody>
                 </Table>
               </div>
-              <Button onClick={handleImport} className="w-full gap-2">
+              {error && <p role="alert">{error}</p>}
+              {saving && <p role="status">Saving…</p>}
+              <Button disabled={saving} onClick={handleImport} className="w-full gap-2">
                 <CheckCircle2 className="h-4 w-4" /> Import {preview.length} Trade{preview.length > 1 ? "s" : ""}
               </Button>
             </div>

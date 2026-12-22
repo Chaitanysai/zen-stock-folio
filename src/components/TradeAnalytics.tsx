@@ -13,6 +13,7 @@ interface TradeAnalyticsProps {
 
 const TradeAnalytics = ({ stocks }: TradeAnalyticsProps) => {
   const analytics = getTradeAnalytics(stocks);
+  const missing = stocks.filter(s=>s.status!=="Active").length - analytics.closedTrades;
 
   const metrics = [
     {
@@ -84,7 +85,19 @@ const TradeAnalytics = ({ stocks }: TradeAnalyticsProps) => {
       bg: "bg-secondary",
       note: "days per trade",
     },
-  ];
+  ].map(metric=>{
+    const available = {
+      "Win Rate": analytics.closedTrades > 0,
+      "Avg Profit / Trade": analytics.avgProfit > 0,
+      "Avg Loss / Trade": analytics.avgLoss > 0,
+      "Largest Win": analytics.largestWin > 0,
+      "Largest Loss": analytics.largestLoss < 0,
+      "Avg Holding": analytics.closedTrades > 0,
+      "Risk / Reward": analytics.riskRewardRatio > 0,
+      "Total Trades": true,
+    }[metric.label];
+    return available ? metric : {...metric,value:"—",color:"text-muted-foreground",bg:"bg-secondary"};
+  });
 
   return (
     <div className="glass-card overflow-hidden">
@@ -94,7 +107,7 @@ const TradeAnalytics = ({ stocks }: TradeAnalyticsProps) => {
             Trade Performance
           </h2>
           <p className="text-[11px] text-muted-foreground font-mono mt-0.5">
-            Based on {analytics.closedTrades} closed trades
+            Based on {analytics.closedTrades} priced equity exits{missing>0 && " · Partial · "+missing+" missing exits"}
           </p>
         </div>
         <span className="text-[10px] font-mono font-semibold px-2.5 py-1 rounded-full border border-border bg-secondary text-muted-foreground">

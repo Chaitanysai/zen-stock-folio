@@ -8,6 +8,7 @@ vi.mock("@/hooks/useMarketStatus", () => ({
 }));
 
 const openTrade: FnOTrade = {
+  side: "long",
   id: "fno-test-1",
   symbol: "RELIANCE",
   instrumentType: "FUT",
@@ -21,7 +22,7 @@ const openTrade: FnOTrade = {
 };
 
 function setup(trades: FnOTrade[] = [openTrade]) {
-  const onUpdate = vi.fn();
+  const onUpdate = vi.fn().mockResolvedValue(true);
   render(<FnOTable trades={trades} onUpdate={onUpdate} />);
   return { onUpdate };
 }
@@ -105,12 +106,15 @@ describe("FnOTable preserved data flows", () => {
     fireEvent.change(within(dialog).getByLabelText(/^Expiry Date/), { target: { value: "27-03-2025" } });
     fireEvent.change(within(dialog).getByLabelText(/^Lots/), { target: { value: "2" } });
     fireEvent.change(within(dialog).getByLabelText(/^Entry Price/), { target: { value: "2500" } });
+    expect(within(dialog).getByRole("button",{name:"Add Trade"})).toBeDisabled();
+    fireEvent.click(within(dialog).getByRole("button",{name:"Sell / Short"}));
     fireEvent.click(within(dialog).getByRole("button", { name: "Add Trade" }));
 
     expect(onUpdate).toHaveBeenCalledWith([
       expect.objectContaining({
         symbol: "RELIANCE",
         instrumentType: "FUT",
+        side:"short",
         expiry: "27-03-2025",
         lotSize: 250,
         lots: 2,
@@ -118,7 +122,21 @@ describe("FnOTable preserved data flows", () => {
         status: "Open",
       }),
     ]);
-    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    await waitFor(()=>expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+  });
+
+  it("keeps the edited draft after a failed acknowledgement",async()=>{
+    const {onUpdate}=setup();
+    onUpdate.mockResolvedValueOnce(false);
+    fireEvent.click(screen.getByRole("button",{name:"Edit RELIANCE trade"}));
+    const dialog=await screen.findByRole("dialog");
+    const entry=within(dialog).getByLabelText(/^Entry Price/);
+    fireEvent.change(entry,{target:{value:"2600"}});
+    fireEvent.click(within(dialog).getByRole("button",{name:"Save Changes"}));
+    expect(await within(dialog).findByRole("alert")).toHaveTextContent(/retry/);
+    expect(entry).toHaveValue(2600);
+    fireEvent.click(within(dialog).getByRole("button",{name:"Save Changes"}));
+    await waitFor(()=>expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
   });
 
   it("edits a trade without dropping its identity or position data", async () => {
@@ -132,6 +150,7 @@ describe("FnOTable preserved data flows", () => {
     expect(onUpdate).toHaveBeenCalledWith([
       expect.objectContaining({ id: "fno-test-1", symbol: "RELIANCE", entryPrice: 2600, lotSize: 250, lots: 2 }),
     ]);
+    await waitFor(()=>expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
   });
 
   it("keeps the live-price request and update contracts unchanged", async () => {
@@ -195,4 +214,27 @@ describe("FnOTable deletion", () => {
 
     expect(onUpdate).toHaveBeenCalledWith([]);
   });
+});
+
+it("keeps a legacy confirmation pending until acknowledged and preserves unrelated fields",async()=>{
+  const legacy:FnOTrade={...openTrade,side:undefined,notes:"original",entryPrice:18,exitPrice:12,lotSize:25,exitDate:"11-03-2025",status:"Closed Loss"};
+  const {onUpdate}=setup([legacy]);
+  onUpdate.mockResolvedValueOnce(false);
+  fireEvent.click(screen.getByRole("button",{name:"Edit RELIANCE trade"}));
+  const dialog=within(await screen.findByRole("dialog"));
+  const save=dialog.getByRole("button",{name:"Save Changes"});
+  expect(save).toBeDisabled();
+  fireEvent.click(dialog.getByRole("button",{name:"Sell / Short"}));
+  fireEvent.change(dialog.getByLabelText("Status"),{target:{value:"trade"}});
+  const fee=dialog.getByLabelText(/Total recorded charges/);
+  fireEvent.change(fee,{target:{value:"-1"}});
+  expect(save).toBeDisabled();
+  fireEvent.change(fee,{target:{value:"28"}});
+  expect(dialog.getByText(/differs from the recorded/)).toBeInTheDocument();
+  fireEvent.click(save);
+  expect(await dialog.findByText(/Cloud save failed/)).toBeInTheDocument();
+  expect(fee).toHaveValue("28");
+  fireEvent.click(save);
+  await waitFor(()=>expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+  expect(onUpdate).toHaveBeenLastCalledWith([expect.objectContaining({...legacy,side:"short",settlementKind:"trade",chargesInr:28,status:"Closed Profit"})]);
 });

@@ -1,15 +1,15 @@
 import { PortfolioStock, calcInvestedValue } from "@/data/sampleData";
 import { TrendingUp, TrendingDown, Wallet, BarChart3, Activity, Award } from "lucide-react";
 import { useLivePrices } from "@/hooks/useLivePrices";
-import { quoteFor } from "@/lib/portfolio/valuation";
-import type { Instrument } from "@/lib/market-data/types";
+import { portfolioTotals, quoteFor } from "@/lib/portfolio/valuation";
+import type { ListingInstrument } from "@/hooks/useLivePrices";
 
 interface DashboardStatsProps {
   stocks: PortfolioStock[];
 }
 
 const DashboardStats = ({ stocks }: DashboardStatsProps) => {
-  const instruments: Instrument[] = stocks.map((s) => ({
+  const instruments: ListingInstrument[] = stocks.map((s) => ({
     market: s.market ?? "NSE",
     ticker: s.ticker,
   }));
@@ -19,24 +19,12 @@ const DashboardStats = ({ stocks }: DashboardStatsProps) => {
   const activeStocks = stocks.filter((s) => s.status === "Active");
   const closedStocks = stocks.filter((s) => s.status !== "Active");
 
-  const totalInvested = activeStocks.reduce(
-    (sum, s) => sum + s.entryPrice * s.quantity,
-    0
-  );
-
-  const totalCurrentValue = activeStocks.reduce((sum, s) => {
-    const live = quoteFor(prices, s);
-    const cmp = live?.price ?? s.cmp;
-    return sum + cmp * s.quantity;
-  }, 0);
-
-  const totalPL = totalCurrentValue - totalInvested;
+  const totals = portfolioTotals(activeStocks.map(stock => ({
+    stock, cmp:quoteFor(prices,stock)?.price ?? stock.cmp,
+  })), null);
+  const {investedInr:totalInvested, valueInr:totalCurrentValue, pricePnlInr:totalPL} = totals;
+  const hasValue = totals.pricedCount > 0;
   const profitPct = totalInvested > 0 ? (totalPL / totalInvested) * 100 : 0;
-
-  const todayPL = activeStocks.reduce((sum, s) => {
-    const live = quoteFor(prices, s);
-    return sum + ((live?.change ?? 0) * s.quantity);
-  }, 0);
 
   // Win rate from closed trades
   const winners = closedStocks.filter((s) => {
@@ -49,7 +37,7 @@ const DashboardStats = ({ stocks }: DashboardStatsProps) => {
       : 0;
 
   const isProfit = totalPL >= 0;
-  const isTodayProfit = todayPL >= 0;
+
 
   const fmt = (n: number) => {
     const abs = Math.abs(n);
@@ -60,26 +48,26 @@ const DashboardStats = ({ stocks }: DashboardStatsProps) => {
 
   const stats = [
     {
-      label: "Invested",
-      value: fmt(totalInvested),
-      sub: `${activeStocks.length} active · ${closedStocks.length} closed`,
+      label: "Priced capital",
+      value: hasValue ? fmt(totalInvested) : "Unavailable",
+      sub: `${totals.pricedCount} of ${activeStocks.length} active priced in INR`,
       icon: Wallet,
       iconColor: "text-primary",
       iconBg: "bg-primary/10",
       accent: "",
     },
     {
-      label: "Portfolio Value",
-      value: fmt(totalCurrentValue),
-      sub: `${profitPct >= 0 ? "+" : ""}${profitPct.toFixed(2)}% overall`,
+      label: "Current priced value",
+      value: hasValue ? fmt(totalCurrentValue) : "Unavailable",
+      sub: hasValue ? `${profitPct >= 0 ? "+" : ""}${profitPct.toFixed(2)}% on priced capital` : "No priced capital",
       icon: BarChart3,
       iconColor: "text-primary",
       iconBg: "bg-primary/10",
       accent: "",
     },
     {
-      label: "Total P&L",
-      value: `${isProfit ? "+" : "−"}${fmt(Math.abs(totalPL))}`,
+      label: "Priced P&L",
+      value: hasValue ? `${isProfit ? "+" : "−"}${fmt(Math.abs(totalPL))}` : "Unavailable",
       sub: `${isProfit ? "+" : ""}${profitPct.toFixed(1)}% return`,
       icon: isProfit ? TrendingUp : TrendingDown,
       iconColor: isProfit ? "text-profit" : "text-loss",
@@ -90,7 +78,7 @@ const DashboardStats = ({ stocks }: DashboardStatsProps) => {
     {
       label: "Win Rate",
       value: `${winRate.toFixed(0)}%`,
-      sub: `Today: ${isTodayProfit ? "+" : "−"}${fmt(Math.abs(todayPL))}`,
+      sub: `${closedStocks.length} closed`,
       icon: Award,
       iconColor:
         winRate >= 50

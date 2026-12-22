@@ -127,6 +127,8 @@ describe("PriceAlerts row actions", () => {
     fireEvent.click(
       screen.getByRole("button", { name: "Delete alert for RELIANCE" }),
     );
+    expect(onDeleteAlert).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole("button", { name: "Delete alert" }));
     expect(onDeleteAlert).toHaveBeenCalledWith("active");
   });
 });

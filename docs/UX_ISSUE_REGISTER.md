@@ -49,8 +49,8 @@ QA | Canonical relationship | Evidence and provenance | Status and assignment
 ZF-AQA-001 | ZF-UX-013 trade form | A2 mobile toast covered heading, origin uncertain. A3R six invalid cases | Resolved A
 ZF-AQA-002 | ZF-UX-001 tokens | Panel foreground conflict. A3R 6.38 and 8.68 after shared correction | Resolved A
 ZF-AQA-003 | Dashboard reflow | A2 and A3R simulated zoom compression, origin unknown | Open, temporary exception 16, real browser zoom mandatory D/E
-ZF-AQA-004 | ZF-UX-017 related keyboard behavior | Inherited account Escape to BODY in A3R | Open B
-ZF-AQA-005 | Navigation and ZF-UX-013 related | A3R settled 44px shared controls. Smaller legacy shell, chart and custom controls | Shared fix passed, inherited exceptions B, D/E and H
+ZF-AQA-004 | ZF-UX-017 related keyboard behavior | Inherited account Escape to BODY in A3R | Corrected B. Keyboard open, arrow navigation and Escape return to Account menu verified in isolated Chromium across both themes and six viewport sizes
+ZF-AQA-005 | Navigation and ZF-UX-013 related | A3R settled 44px shared controls. Smaller legacy shell, chart and custom controls | Shared fix passed. B verified 44px shell controls. Chart and custom exceptions remain D/E and H
 ZF-AQA-006 | ZF-UX-023 and 005 related | A3R guidance cut at 320, introduction unknown | Corrected A4C, both themes, 12 viewport cases and four wheel captures
 ZF-AQA-007 | Chart hover | Bright overlay in A2 dark tooltip, onset unknown | Open D/E
 ZF-AQA-008 | Categories | Existing semantic reuse in dense chart, provisional overflow | Direction approved, HEX and accessibility tests open D/E

@@ -66,3 +66,8 @@ describe("toCsv", () => {
     expect(toCsv(["A"], [])).toBe("A");
   });
 });
+
+it("preserves signed amounts while guarding whitespace-prefixed user text",()=>{
+  expect(csvCell(-125.5)).toBe("-125.5");
+  for(const v of ["-125.5","  =1+2","\n+1","\uFEFF@name"]) expect(decodeCell(csvCell(v))).toBe("'"+v);
+});

@@ -17,6 +17,7 @@ import {
   formatMoney,
   fxPnlInr,
   headlineFor,
+  candleMarket,
   currencyOf,
   isValidPrice,
   portfolioTotals,
@@ -432,4 +433,29 @@ describe("realised, daily, and display conversions", () => {
     expect(row.cmp).toBeNull();
     expect(row.entryPrice).toBeNull();
   });
+});
+
+it("retains native denominations and omits ambiguous amounts even with fresh FX", () => {
+  const missing = usStock({market:"OTHER",currency:undefined});
+  const usd = {...missing,currency:"USD" as const};
+  const inr = {...missing,currency:"INR" as const};
+  expect(["NSE","BSE","US","NYSE","NASDAQ","OTHER"].map(market=>currencyOf({market})))
+    .toEqual(["INR","INR","USD","USD","USD","Unknown"]);
+  expect([missing,usd,inr].map(currencyOf)).toEqual(["Unknown","USD","INR"]);
+  for (const fx of [null,0,NaN,85]) {
+    expect(valueInr(missing,120,fx)).toBeNull();
+    expect(pricePnlInr(missing,120,fx)).toBeNull();
+    expect(dayPnlInr(missing,2,fx)).toBeNull();
+    expect(realisedPnlInr({...missing,status:"Sold Profit",exitPrice:120},fx)).toBeNull();
+    const rows = [missing,usd,inr];
+    const totals = portfolioTotals(rows.map(stock=>({stock,cmp:120})),fx);
+    expect(totals).toMatchObject({incomplete:true,pricedCount:fx===85?2:1,valueInr:fx===85?103200:1200});
+    expect(toInrStocks(rows,fx)).toHaveLength(fx===85?2:1);
+    expect(missing.currency).toBeUndefined();
+  }
+});
+
+it("does not route malformed dotted symbols to candles",()=>{
+  expect(candleMarket({market:"NYSE",ticker:"BRK..B"},[])).toBeNull();
+  expect(candleMarket({market:"NYSE",ticker:"BRK.B"},[])).toBe("US");
 });

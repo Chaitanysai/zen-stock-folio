@@ -6,7 +6,7 @@ import {
   isCurrentQuote,
   quoteRequestKey,
   type TransactionForm,
-} from "./AddTransactionDialog";
+} from "./transactionForm";
 
 // Radix Select does not respond to programme-driven pointer events in jsdom, so
 // the market-switch race is covered through the pure request-identity predicate

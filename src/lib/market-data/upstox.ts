@@ -65,6 +65,7 @@ async function getJson(url: string, headers: Record<string, string>, timeoutMs: 
 }
 
 interface UpstoxQuoteRow {
+  instrument_token?: string;
   last_price?: number;
   ohlc?: { open?: number; high?: number; low?: number; close?: number };
   volume?: number;
@@ -147,7 +148,7 @@ function quoteFromRow(row: UpstoxQuoteRow, price: number, symbol: string): Upsto
   unavailable.push("weekHigh52", "weekLow52", "name");
 
   const timestampRaw = row.last_trade_time ?? row.timestamp ?? null;
-  const exchangeTimestampMs = timestampRaw ? Date.parse(timestampRaw) : null;
+  const exchangeTimestampMs = timestampRaw ? (/^\d{13}$/.test(timestampRaw) ? Number(timestampRaw) : Date.parse(timestampRaw)) : null;
 
   return {
     quote: {
@@ -230,7 +231,7 @@ export async function fetchUpstoxQuotes(
   }
 
   for (const key of unique) {
-    const row = data[key.replace("|", ":")] ?? data[key];
+    const row = Object.values(data).find(candidate=>candidate.instrument_token===key);
     if (!row) {
       missing.push(key);
       continue;

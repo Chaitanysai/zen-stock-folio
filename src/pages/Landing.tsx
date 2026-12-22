@@ -295,6 +295,7 @@ const Landing = () => {
             </nav>
           </div>
           <div className="zl-legal">
+            <a href="https://logo.dev" className="underline underline-offset-2">Logos provided by Logo.dev</a>
             <span>© {new Date().getFullYear()} ZenFolio</span>
             <span>Not investment advice. Figures shown on this page are sample data.</span>
           </div>

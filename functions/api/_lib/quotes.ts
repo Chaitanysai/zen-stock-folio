@@ -1,3 +1,4 @@
+import { equityKeys } from "./nseMaster";
 import { buildProvenance, cacheTtlMs, RANGE_PRESETS } from "../../../src/lib/market-data/freshness.ts";
 import { fetchUpstoxQuotes } from "../../../src/lib/market-data/upstox.ts";
 import {
@@ -33,7 +34,7 @@ import { cacheGet, cacheSet, cached, type CachedResult } from "./marketCache";
  *     is set. On this runtime there is no instrument master (the 40 MB
  *     NSE.json.gz download is not compatible with Workers memory/CPU limits),
  *     so keys are composed the way `/api/prices` already composes them
- *     (`NSE_EQ|<SYMBOL>`, one batched call). If Upstox rejects or lacks a
+ *     (`NSE_EQ|<ISIN>`, one batched call). If Upstox rejects or lacks a
  *     symbol, that symbol degrades to Yahoo — the same graceful fallback the
  *     reference had when its instrument master was unavailable.
  *  2. Yahoo `v8/finance/chart` — always available, delayed during a session,
@@ -137,14 +138,17 @@ export async function upstoxObservations(
   if (!token || symbols.length === 0) return out;
 
   try {
-    const keys = symbols.map((symbol) => `NSE_EQ|${symbol}`);
+    const lookup=await equityKeys(symbols);
+    const labels=new Map([...lookup].map(([symbol,key])=>[key,symbol]));
+    const keys=[...labels.keys()];
+    if (!keys.length) return out;
     const result = await fetchUpstoxQuotes(
       keys,
       { accessToken: token },
-      { labelFor: (key) => key.slice("NSE_EQ|".length), timeoutMs },
+      { labelFor: (key) => labels.get(key)!, timeoutMs },
     );
     for (const [key, row] of result.rows) {
-      const symbol = key.slice("NSE_EQ|".length);
+      const symbol = labels.get(key)!;
       out.set(symbol, {
         quote: row.quote,
         market: "NSE",

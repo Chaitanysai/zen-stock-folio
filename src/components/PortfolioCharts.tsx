@@ -1,3 +1,4 @@
+import {currencyOf} from "@/lib/portfolio/valuation";
 import { PortfolioStock, calcInvestedValue } from "@/data/sampleData";
 import {
   BarChart, Bar, Cell,
@@ -9,8 +10,9 @@ import {
 import { useLivePrices } from "@/hooks/useLivePrices";
 import { useMarketStatus } from "@/hooks/useMarketStatus";
 import { fetchCandles } from "@/lib/market-data/client";
-import { isValidPrice, marketOf, positionKey, quoteFor } from "@/lib/portfolio/valuation";
-import type { Instrument, Market } from "@/lib/market-data/types";
+import { isValidPrice, candleMarket, marketOf, positionKey, quoteFor } from "@/lib/portfolio/valuation";
+import type { ListingInstrument } from "@/hooks/useLivePrices";
+import type { Market } from "@/lib/market-data/types";
 import { useEffect, useRef, useState } from "react";
 
 const PALETTE = [
@@ -19,7 +21,7 @@ const PALETTE = [
 ];
 
 // ── Custom Tooltip ────────────────────────────────────────────────────────────
-const CustomTooltip = ({ active, payload, label }: any) => {
+const CustomTooltip = ({ active, payload, label, unit }: {active?:boolean; payload?: {value?:number}[]; label?:string | number; unit:string}) => {
   if (!active || !payload?.length) return null;
   return (
     <div className="bg-popover border border-border rounded-lg px-3 py-2 shadow-lg">
@@ -29,7 +31,7 @@ const CustomTooltip = ({ active, payload, label }: any) => {
       <p className="text-sm font-mono font-semibold text-foreground">
         {payload[0]?.value === null || payload[0]?.value === undefined
           ? "—"
-          : `₹${Number(payload[0].value).toLocaleString("en-IN")}`}
+          : `${unit}${Number(payload[0].value).toLocaleString("en-IN")}`}
       </p>
     </div>
   );
@@ -47,10 +49,11 @@ interface CandlestickPanelProps {
 
 function CandlestickPanel({ ticker, market, range }: CandlestickPanelProps) {
   const containerRef = useRef<HTMLDivElement>(null);
-  const chartRef = useRef<any>(null);
-  const seriesRef = useRef<any>(null);
+  const chartRef = useRef<import("lightweight-charts").IChartApi>(null);
+  const seriesRef = useRef<import("lightweight-charts").ISeriesApi<"Candlestick">>(null);
   // The chart is created by an async import, so the data effect would otherwise
   // run before the series exists and never be retried.
+  const [attempt,retry] = useState(0);
   const [ready, setReady] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
@@ -59,14 +62,15 @@ function CandlestickPanel({ ticker, market, range }: CandlestickPanelProps) {
   useEffect(() => {
     if (!containerRef.current) return;
 
-    let chart: any;
+    let chart: import("lightweight-charts").IChartApi;
+    let observer: ResizeObserver | undefined;
     let isMounted = true;
 
     (async () => {
       try {
         // Dynamic import - using v5.1 API
         const { createChart, CandlestickSeries, ColorType } = await import("lightweight-charts");
-        
+
         if (!isMounted) return;
 
         const isDark = document.documentElement.classList.contains("dark");
@@ -113,21 +117,19 @@ function CandlestickPanel({ ticker, market, range }: CandlestickPanelProps) {
           setReady(true);
 
           // Resize observer
-          const ro = new ResizeObserver(() => {
+          observer = new ResizeObserver(() => {
             if (containerRef.current && chartRef.current) {
               chartRef.current.applyOptions({
                 width: containerRef.current.clientWidth,
               });
             }
           });
-          ro.observe(containerRef.current!);
-
-          return () => ro.disconnect();
+          observer.observe(containerRef.current!);
         }
-      } catch (err: any) {
+      } catch (err) {
         console.error("Chart initialization error:", err);
         if (isMounted) {
-          setError(`Failed to initialize chart: ${err?.message || 'Unknown error'}`);
+          setError(`Failed to initialize chart: ${err instanceof Error ? err.message : 'Unknown error'}`);
           setLoading(false);
         }
       }
@@ -135,6 +137,7 @@ function CandlestickPanel({ ticker, market, range }: CandlestickPanelProps) {
 
     return () => {
       isMounted = false;
+      observer?.disconnect();
       if (chartRef.current) {
         chartRef.current.remove();
         chartRef.current = null;
@@ -153,10 +156,12 @@ function CandlestickPanel({ ticker, market, range }: CandlestickPanelProps) {
     // Candles come from the API, never straight from a provider: a browser
     // request to the provider is CORS-blocked and would leak the symbol list.
     // The instrument carries the market, so a U.S. row charts its own listing.
-    fetchCandles({ market, ticker }, range)
+    const controller = new AbortController();
+    fetchCandles({ market, ticker }, range, {signal:controller.signal,refresh:attempt > 0})
       .then((envelope) => {
+        if (controller.signal.aborted) return;
         const candles = (envelope.candles ?? []).map(({ time, open, high, low, close }) => ({
-          time,
+          time: time as import("lightweight-charts").UTCTimestamp,
           open,
           high,
           low,
@@ -174,32 +179,23 @@ function CandlestickPanel({ ticker, market, range }: CandlestickPanelProps) {
         setLoading(false);
       })
       .catch(() => {
+        if (controller.signal.aborted) return;
         setError("Failed to fetch chart data. Check your network.");
         setLoading(false);
       });
-  }, [ready, ticker, market, range]);
-
-  if (error) {
-    return (
-      <div
-        style={{
-          height: 280,
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          flexDirection: "column",
-          gap: 8,
-        }}
-      >
-        <p className="text-xs text-muted-foreground text-center max-w-xs font-mono">
-          {error}
-        </p>
-      </div>
-    );
-  }
+    return () => controller.abort();
+  }, [ready, ticker, market, range, attempt]);
 
   return (
     <div style={{ position: "relative" }}>
+      {error && <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-2 bg-card">
+        <p role="alert" className="text-xs text-muted-foreground">{error}</p>
+        {ready && <button type="button" className="min-h-11 px-4 text-sm text-primary" onClick={() => {
+          setError(null);
+          setLoading(true);
+          retry(n=>n+1);
+        }}>Retry</button>}
+      </div>}
       {loading && (
         <div
           style={{
@@ -228,7 +224,8 @@ interface PortfolioChartsProps {
 }
 
 const PortfolioCharts = ({ stocks }: PortfolioChartsProps) => {
-  const instruments: Instrument[] = stocks.map((s) => ({
+  const unit=stocks.length && currencyOf(stocks[0])==="USD"?"$":"₹";
+  const instruments: ListingInstrument[] = stocks.map((s) => ({
     market: s.market ?? "NSE",
     ticker: s.ticker,
   }));
@@ -250,22 +247,26 @@ const PortfolioCharts = ({ stocks }: PortfolioChartsProps) => {
   const selectedStock =
     chartStocks.find((s) => positionKey(s) === selectedKey) ?? chartStocks[0] ?? null;
   const selectedKeyValue = selectedStock ? positionKey(selectedStock) : "";
+  const feed = selectedStock && candleMarket(selectedStock, stocks);
   const selectedLabel = selectedStock
     ? `${selectedStock.ticker} (${marketOf(selectedStock)})`
     : null;
 
   // P&L per stock
-  const plData = stocks.map((s) => {
+  const openStocks=stocks.filter(s=>s.status==="Active");
+  const label = (s: PortfolioStock) => openStocks.some(other =>
+    s.ticker === other.ticker && marketOf(other) !== marketOf(s)) ? positionKey(s) : s.ticker;
+  const plData = openStocks.map((s) => {
     const live = quoteFor(prices, s);
     const cmp = live?.price ?? s.cmp;
     const pl = isValidPrice(cmp) ? (cmp - s.entryPrice) * s.quantity : null;
-    return { name: s.ticker, pl };
+    return { name: label(s), pl };
   });
   const unpricedCount = plData.filter((entry) => entry.pl === null).length;
 
   // Allocation
-  const allocationData = stocks.map((s) => ({
-    name: s.ticker,
+  const allocationData = openStocks.map((s) => ({
+    name: label(s),
     value: calcInvestedValue(s),
   }));
 
@@ -293,7 +294,7 @@ const PortfolioCharts = ({ stocks }: PortfolioChartsProps) => {
               Candlestick{selectedLabel ? ` — ${selectedLabel}` : ""}
             </h3>
             <p className="text-[11px] text-muted-foreground font-mono mt-0.5">
-              Real-time OHLC · Yahoo Finance
+              Historical OHLC · Yahoo Finance
             </p>
           </div>
 
@@ -332,7 +333,7 @@ const PortfolioCharts = ({ stocks }: PortfolioChartsProps) => {
             </div>
 
             {/* Market status badge — shared market-status service, not API state */}
-            <span
+            {feed === "NSE" && <span
               title={market.description}
               className={`text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full border ${
                 market.isOpen
@@ -340,16 +341,16 @@ const PortfolioCharts = ({ stocks }: PortfolioChartsProps) => {
                   : "bg-muted text-muted-foreground border-border"
               }`}
             >
-              {market.label}
-            </span>
+              {market.isOpen?"Market open":market.label}
+            </span>}
           </div>
         </div>
 
-        {selectedStock ? (
+        {selectedStock && !feed ? <p role="status">Chart unavailable for this listing.</p> : selectedStock && feed ? (
           <CandlestickPanel
             key={`${selectedKeyValue}-${candleRange}`}
             ticker={selectedStock.ticker}
-            market={marketOf(selectedStock)}
+            market={feed}
             range={candleRange}
           />
         ) : (
@@ -368,7 +369,7 @@ const PortfolioCharts = ({ stocks }: PortfolioChartsProps) => {
             <div>
               <h3 className="text-sm font-semibold text-foreground">P&L per Stock</h3>
               <p className="text-[11px] text-muted-foreground font-mono mt-0.5">
-                Live unrealized
+                Open positions · marks may be stored
               </p>
               {unpricedCount > 0 && (
                 <p className="text-[11px] text-muted-foreground font-mono mt-0.5">
@@ -394,15 +395,15 @@ const PortfolioCharts = ({ stocks }: PortfolioChartsProps) => {
                 tick={axisStyle}
                 axisLine={false}
                 tickLine={false}
-                tickFormatter={(v) => `₹${(v / 1000).toFixed(0)}k`}
+                tickFormatter={(v) => `${unit}${Number(v).toLocaleString(unit === "₹" ? "en-IN" : "en-US", {maximumSignificantDigits: 15})}`}
                 width={52}
               />
-              <Tooltip content={<CustomTooltip />} />
+              <Tooltip content={<CustomTooltip unit={unit} />} />
               <Bar dataKey="pl" radius={[4, 4, 0, 0]}>
                 {plData.map((entry, i) => (
                   <Cell
                     key={i}
-                    fill={entry.pl === null ? "hsl(var(--muted-foreground) / 0.35)" : entry.pl >= 0 ? "hsl(var(--profit))" : "hsl(var(--loss))"}
+                    fill={!entry.pl ? "hsl(var(--muted-foreground) / 0.35)" : entry.pl >= 0 ? "hsl(var(--profit))" : "hsl(var(--loss))"}
                     fillOpacity={0.85}
                   />
                 ))}
@@ -417,7 +418,7 @@ const PortfolioCharts = ({ stocks }: PortfolioChartsProps) => {
             <div>
               <h3 className="text-sm font-semibold text-foreground">Allocation</h3>
               <p className="text-[11px] text-muted-foreground font-mono mt-0.5">
-                By invested value
+                Open positions by invested value
               </p>
             </div>
           </div>
@@ -438,7 +439,7 @@ const PortfolioCharts = ({ stocks }: PortfolioChartsProps) => {
                     <Cell key={i} fill={PALETTE[i % PALETTE.length]} />
                   ))}
                 </Pie>
-                <Tooltip content={<CustomTooltip />} />
+                <Tooltip content={<CustomTooltip unit={unit} />} />
               </PieChart>
             </ResponsiveContainer>
 

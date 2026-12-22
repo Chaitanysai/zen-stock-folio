@@ -1,3 +1,4 @@
+vi.mock("./_lib/nseMaster",()=>({equityKeys:async (symbols:string[])=>new Map(symbols.map(symbol=>[symbol,"NSE_EQ|fixture-"+symbol]))}));
 // @vitest-environment node
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { onRequestPost } from "./prices";
@@ -16,8 +17,8 @@ const URL = "https://zenfolio.pages.dev/api/prices";
 
 const upstoxBody = {
   data: {
-    "NSE_EQ:RELIANCE": { last_price: 2500, prev_close: 2450, week_52_high: 2600, week_52_low: 2000 },
-    "NSE_EQ:TCS": { last_price: 4100, prev_close: 4000, week_52_high: 4300, week_52_low: 3500 },
+    "NSE_EQ:RELIANCE": { instrument_token:"NSE_EQ|fixture-RELIANCE", last_price: 2500, prev_close: 2450, week_52_high: 2600, week_52_low: 2000 },
+    "NSE_EQ:TCS": { instrument_token:"NSE_EQ|fixture-TCS", last_price: 4100, prev_close: 4000, week_52_high: 4300, week_52_low: 3500 },
   },
 };
 
@@ -186,7 +187,7 @@ describe("POST /api/prices", () => {
     const fetchMock = stubUpstreamRoutes([
       {
         match: "api.upstox.com",
-        body: { data: { "NSE_EQ:INFY": { last_price: 1500, prev_close: 1490 } } },
+        body: { data: { "NSE_EQ:INFY": { instrument_token:"NSE_EQ|fixture-INFY", last_price: 1500, prev_close: 1490 } } },
       },
       { match: "/chart/INFY?", body: yahooBody(20, 19) },
     ]);

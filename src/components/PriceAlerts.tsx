@@ -1,3 +1,5 @@
+import { useConfirmedSave } from "@/hooks/useConfirmedSave";
+import IssuerIcon from "./IssuerIcon";
 import { useState } from "react";
 import { PriceAlert } from "@/data/sampleData";
 import { Bell, BellRing, Plus, Trash2, X } from "lucide-react";
@@ -7,21 +9,25 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Badge } from "@/components/ui/badge";
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog";
 import { useToast } from "@/hooks/use-toast";
 
 interface PriceAlertsProps {
   alerts: PriceAlert[];
-  onAddAlert: (alert: PriceAlert) => void;
+  onEditAlert?: (alert:PriceAlert)=> Promise<boolean>;
+  onAddAlert: (alert: PriceAlert) => Promise<boolean>;
   onDeleteAlert: (id: string) => void;
   onDismissAlert: (id: string) => void;
 }
 
-const PriceAlerts = ({ alerts, onAddAlert, onDeleteAlert, onDismissAlert }: PriceAlertsProps) => {
+const PriceAlerts = ({ alerts, onAddAlert, onEditAlert, onDeleteAlert, onDismissAlert }: PriceAlertsProps) => {
   const [addOpen, setAddOpen] = useState(false);
   const { toast } = useToast();
+  const [editing,edit]=useState<PriceAlert|null>(null)
   const [form, setForm] = useState({ ticker: "", type: "target_hit" as PriceAlert["type"], targetPrice: "", direction: "above" as PriceAlert["direction"] });
 
-  const handleAdd = () => {
+  const {saving,error,confirm,setError} = useConfirmedSave();
+  const handleAdd = async () => {
     const ticker = form.ticker.trim().toUpperCase();
     const targetPrice = Number(form.targetPrice);
     if (!ticker || !Number.isFinite(targetPrice) || targetPrice <= 0) {
@@ -29,7 +35,8 @@ const PriceAlerts = ({ alerts, onAddAlert, onDeleteAlert, onDismissAlert }: Pric
       return;
     }
     const alert: PriceAlert = {
-      id: crypto.randomUUID(),
+      ...editing,
+      id: editing?.id ?? crypto.randomUUID(),
       ticker,
       type: form.type,
       targetPrice,
@@ -37,10 +44,11 @@ const PriceAlerts = ({ alerts, onAddAlert, onDeleteAlert, onDismissAlert }: Pric
       triggered: false,
       createdAt: new Date().toISOString(),
     };
-    onAddAlert(alert);
+    if (!await confirm(() => editing && onEditAlert ? onEditAlert(alert) : onAddAlert(alert))) return;
+    edit(null)
     setForm({ ticker: "", type: "target_hit", targetPrice: "", direction: "above" });
     setAddOpen(false);
-    toast({ title: "Alert created", description: `Alert set for ${alert.ticker} at ₹${alert.targetPrice}` });
+    toast({ title: editing?"Alert updated":"Alert created", description: `Alert set for ${alert.ticker} at ₹${alert.targetPrice}` });
   };
 
   const visibleAlerts = alerts.filter(a => !a.dismissedAt);
@@ -57,13 +65,18 @@ const PriceAlerts = ({ alerts, onAddAlert, onDeleteAlert, onDismissAlert }: Pric
             <p className="text-xs text-muted-foreground mt-1">{activeAlerts.length} active · {triggeredAlerts.length} triggered</p>
           </div>
         </div>
-        <Dialog open={addOpen} onOpenChange={setAddOpen}>
+        <Dialog open={addOpen} onOpenChange={open=>{
+          if (saving) return;
+          setError("");
+          if(!open&&editing){edit(null);setForm({ticker:"",type:"target_hit",direction:"above",targetPrice:""})}
+          setAddOpen(open)
+        }}>
           <DialogTrigger asChild>
             <Button size="sm" className="gap-1.5 text-xs"><Plus className="h-3.5 w-3.5" /> New Alert</Button>
           </DialogTrigger>
           <DialogContent className="sm:max-w-md bg-card border-border" aria-describedby={undefined}>
             <DialogHeader>
-              <DialogTitle className="text-foreground">Create Price Alert</DialogTitle>
+              <DialogTitle className="text-foreground">{editing?"Edit Price Alert":"Create Price Alert"}</DialogTitle>
             </DialogHeader>
             <div className="space-y-3">
               <div>
@@ -97,14 +110,15 @@ const PriceAlerts = ({ alerts, onAddAlert, onDeleteAlert, onDismissAlert }: Pric
                 <Label htmlFor="alert-target-price" className="text-xs text-muted-foreground">Target Price (₹)</Label>
                 <Input id="alert-target-price" type="number" step="0.01" placeholder="₹0.00" value={form.targetPrice} onChange={e => setForm(p => ({ ...p, targetPrice: e.target.value }))} className="bg-secondary border-border text-sm font-mono" />
               </div>
-              <Button onClick={handleAdd} className="w-full">Create Alert</Button>
+              <span role="alert">{error}</span>
+              <Button disabled={saving} onClick={handleAdd} className="w-full">{saving?"Saving…":editing?"Save changes":"Create Alert"}</Button>
             </div>
           </DialogContent>
         </Dialog>
       </div>
 
       <p className="border-b border-border bg-secondary/30 px-4 py-2 text-[11px] text-muted-foreground">
-        Evaluated while this app is open · no background or push notifications. Alerts fire only on quotes received after the alert was created. Symbols outside your portfolio are fetched with your price updates.
+        Each alert tracks a single threshold, including entry alerts. Evaluated while this app is open · no background or push notifications. Alerts fire only on quotes received after the alert was created. Symbols outside your portfolio are fetched with your price updates.
       </p>
 
       <div className="p-4 space-y-3">
@@ -116,7 +130,7 @@ const PriceAlerts = ({ alerts, onAddAlert, onDeleteAlert, onDismissAlert }: Pric
               <div key={a.id} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-warning/30 bg-warning/10 px-3 py-2.5">
                 <div className="flex flex-wrap items-center gap-2">
                   <BellRing className="h-4 w-4 shrink-0 text-warning" />
-                  <span className="font-mono text-sm font-semibold text-primary">{a.ticker}</span>
+                  <span className="font-mono text-sm font-semibold text-primary"><IssuerIcon market="NSE" ticker={a.ticker} />{a.ticker}</span>
                   <span className="text-xs text-muted-foreground">
                     {a.type === "target_hit" ? "🎯 Target" : a.type === "sl_hit" ? "🛑 SL" : "🟢 Entry"} — ₹{a.targetPrice}
                   </span>
@@ -136,7 +150,7 @@ const PriceAlerts = ({ alerts, onAddAlert, onDeleteAlert, onDismissAlert }: Pric
             {activeAlerts.map(a => (
               <div key={a.id} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border bg-secondary/40 px-3 py-2.5">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="font-mono text-sm font-semibold text-primary">{a.ticker}</span>
+                  <span className="font-mono text-sm font-semibold text-primary"><IssuerIcon market="NSE" ticker={a.ticker} />{a.ticker}</span>
                   <Badge variant="outline" className="text-[10px]">
                     {a.type === "target_hit" ? "🎯 Target" : a.type === "sl_hit" ? "🛑 SL" : "🟢 Entry"}
                   </Badge>
@@ -144,9 +158,26 @@ const PriceAlerts = ({ alerts, onAddAlert, onDeleteAlert, onDismissAlert }: Pric
                     {a.direction === "above" ? "≥" : "≤"} ₹{a.targetPrice}
                   </span>
                 </div>
-                <Button variant="ghost" size="icon" className="h-8 w-8 text-loss hover:text-loss" aria-label={`Delete alert for ${a.ticker}`} onClick={() => onDeleteAlert(a.id)}>
-                  <Trash2 className="h-3 w-3" />
-                </Button>
+                {onEditAlert&&<Button className="ml-auto min-h-11 min-w-11" variant="secondary" onClick={()=>{
+                  edit(a)
+                  setForm({ticker:a.ticker,type:a.type,direction:a.direction,targetPrice:String(a.targetPrice)})
+                  setAddOpen(true)
+                }}>Edit</Button>}
+                <AlertDialog>
+                  <AlertDialogTrigger asChild>
+                    <Button variant="ghost" size="icon" className="h-8 w-8 text-loss" aria-label={`Delete alert for ${a.ticker}`}><Trash2 className="h-3 w-3" /></Button>
+                  </AlertDialogTrigger>
+                  <AlertDialogContent>
+                    <AlertDialogHeader>
+                      <AlertDialogTitle>Delete alert for {a.ticker}?</AlertDialogTitle>
+                      <AlertDialogDescription>This stops tracking the ₹{a.targetPrice} threshold.</AlertDialogDescription>
+                    </AlertDialogHeader>
+                    <AlertDialogFooter>
+                      <AlertDialogCancel>Cancel</AlertDialogCancel>
+                      <AlertDialogAction onClick={()=>onDeleteAlert(a.id)}>Delete alert</AlertDialogAction>
+                    </AlertDialogFooter>
+                  </AlertDialogContent>
+                </AlertDialog>
               </div>
             ))}
           </div>

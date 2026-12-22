@@ -116,4 +116,44 @@ describe("AIInsights chat", () => {
       "Unpriced: 1 position with no market price (excluded from Current and Unrealised P&L)",
     );
   });
+  it.each([
+    [[], "0 of 0", "Unavailable", "Unavailable"],
+    [[{...stock,cmp:0}], "0 of 1", "Unavailable", "Unavailable"],
+    [[{...stock,cmp:1000}], "1 of 1", "₹0", "0.00%"],
+    [[stock], "1 of 1", "₹200", "10.00%"],
+  ] as const)("reports coverage and distinguishes missing from zero %#", async (rows,coverage,pnl,pct) => {
+    const {container} = render(<AIInsights stocks={[...rows]} />);
+    if (rows.length) await screen.findByText("Analysis complete");
+    const text = container.querySelector("pre")!.textContent!;
+    expect(text).toContain("Valuation coverage: "+coverage);
+    expect(text).toContain("Unrealised P&L on priced positions: "+pnl);
+    expect(text).toContain("Return on priced capital: "+pct);
+  });
+
+  it.each([null,85])("reconciles the displayed amounts with the analysis and chat payload at FX %s", async fx => {
+    const rows = [
+      {...stock,entryPrice:158562,cmp:168393,quantity:1},
+      {...stock,ticker:"GAP",entryPrice:520,quantity:18,cmp:0},
+      {...stock,ticker:"BRK.B",market:"NYSE",currency:"USD" as const},
+    ];
+    const {container} = render(<AIInsights stocks={rows} reportingFx={fx}/>);
+    await screen.findByText("Analysis complete");
+    const text = container.querySelector("pre")!.textContent!;
+    const amounts = Array.from(text.matchAll(/: ₹([0-9]+)/g), m=>Number(m[1])).slice(0,5);
+    const [total,priced,missing,current,pnl] = amounts;
+    expect(amounts).toEqual([167922,158562,9360,168393,9831]);
+    expect(current-priced).toBe(pnl);
+    expect(total-priced).toBe(missing);
+    expect(text).toContain("6.20%");
+    expect(text).toContain("F&O excluded");
+    expect(text).toContain("USD records excluded: 1");
+    expect(text).toContain(fx ? "Reporting FX available" : "FX unavailable or stale");
+    expect(text).not.toContain("BRK.B");
+    const body = JSON.parse(fetchApiMock.mock.calls[0][1].body);
+    expect(body.portfolioContext).toBe(text);
+    expect(body.portfolioSummary).toBe(text);
+    fireEvent.change(screen.getByLabelText("Message Stock AI"),{target:{value:"Coverage?"}});
+    fireEvent.click(screen.getByRole("button",{name:"Send message"}));
+    expect(JSON.parse(fetchApiMock.mock.calls.at(-1)![1].body).portfolioContext).toBe(text);
+  });
 });

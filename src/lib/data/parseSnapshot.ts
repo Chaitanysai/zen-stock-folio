@@ -8,25 +8,19 @@ import type { Execution, PortfolioSnapshot } from "./snapshotTypes.ts";
  * `executions` array becomes `[]`.
  */
 
-const asMarket = (value: unknown): "NSE" | "US" => (value === "US" ? "US" : "NSE");
-
-/**
- * The market decides the currency, matching `currencyOf`: a US row is always
- * USD and every other row INR. A contradicting stored currency is corrected
- * here rather than preserved, because valuation ignores it and the preserved
- * value would be inert and misleading downstream.
- */
-const asCurrency = (market: "NSE" | "US"): "INR" | "USD" => (market === "US" ? "USD" : "INR");
-
 function normalizeStock(value: unknown): PortfolioStock | null {
   if (typeof value !== "object" || value === null) return null;
   const row = value as PortfolioStock;
   if (typeof row.ticker !== "string" || !row.ticker) return null;
-  const market = asMarket(row.market);
+  const market = row.market == null ? "NSE" : typeof row.market === "string" && row.market.trim() ? row.market : "UNKNOWN";
+  // Retain the established legacy currency rules. Other venues keep their
+  // declared denomination when the application has no native feed.
+  const currency = ["US","NYSE","NASDAQ"].includes(market) ? "USD"
+    : ["NSE","BSE"].includes(market) ? "INR" : row.currency;
   return {
     ...row,
     market,
-    currency: asCurrency(market),
+    ...(currency ? {currency} : {}),
     source: row.source === "indmoney" ? "indmoney" : "manual",
   };
 }

@@ -56,6 +56,17 @@ d("firestore.rules — portfolios/{uid}", () => {
     await testEnv.cleanup();
   });
 
+  it("round trips confirmed and legacy contracts only for their owner", async () => {
+    const legacy = {id:"old",symbol:"DEMO",instrumentType:"PE",entryPrice:18,exitPrice:12,lots:2,lotSize:25,status:"Closed Loss"};
+    const fnoTrades = [legacy,{...legacy,id:"new",side:"short",chargesInr:0,settlementKind:"trade",status:"Closed Profit"}];
+    const path = "portfolios/"+ALICE;
+    const ref = authed(ALICE).doc(path);
+    await assertSucceeds(ref.set({uid:ALICE,snapshot:{...portfolioShape.snapshot,fnoTrades}}));
+    expect((await ref.get()).data()?.snapshot.fnoTrades).toEqual(fnoTrades);
+    await assertFails(authed(BOB).doc(path).get());
+    await assertFails(authed(BOB).doc(path).update({"snapshot.fnoTrades":[]}));
+  });
+
   it("lets an owner create, read, update and delete their own snapshot", async () => {
     const alice = authed(ALICE);
 

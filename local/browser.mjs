@@ -31,11 +31,11 @@ const login=async name=>{
 const btn=name=>p.getByRole('button',{name,exact:true}).first()
 const click=async name=>btn(name).click({timeout:3000})
 const nav=async name=>{
- if(p.viewportSize().width===390)await click('Open navigation')
- const item=p.locator('.zf-nav-item').filter({hasText:name})
- await item.click({timeout:5000})
- if(await item.getAttribute('aria-current')!=='page')throw Error('tab not active')
- await p.waitForTimeout(350)
+  const label=name==='Portfolio'?'Holdings':name
+  if(await btn('Open navigation').isVisible())await btn('Open navigation').click()
+  await p.locator('.zf-nav-item:visible').filter({hasText:label}).first().click()
+  await p.getByRole('heading',{level:1,name:label,exact:true}).waitFor()
+  await p.waitForTimeout(350)
 }
 const results=[]
 const log=(label,x)=>{results.push([label,x]);console.log('CHECK',label,JSON.stringify(x))}

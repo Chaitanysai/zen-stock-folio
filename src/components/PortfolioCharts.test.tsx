@@ -166,3 +166,23 @@ describe("PortfolioCharts controls", () => {
     ).toBeInTheDocument();
   });
 });
+
+it("aborts a pending retry and withholds unsupported or conflicting listings", async()=>{
+  const rows = ["NSE","BSE","NYSE","NASDAQ","UNKNOWN"].map(market=>row({market,ticker:"IBM"}));
+  render(<PortfolioCharts stocks={rows}/>);
+  await waitForChart();
+  let pending: AbortSignal | undefined;
+  fetchMock.mockImplementationOnce((_url, init?:RequestInit)=>{
+    pending = init?.signal;
+    return new Promise<Response>(()=>{});
+  });
+  fireEvent.click(screen.getByRole("button",{name:"Retry"}));
+  await waitFor(()=>expect(pending).toBeDefined());
+  expect(screen.getByText("Loading candles…")).toBeVisible();
+  for (const market of ["BSE","NYSE","NASDAQ","UNKNOWN"]) {
+    fireEvent.change(screen.getByLabelText("Chart ticker"),{target:{value:market+":IBM"}});
+    expect(screen.getByText("Chart unavailable for this listing.")).toBeVisible();
+  }
+  expect(pending!.aborted).toBe(true);
+  expect(fetchMock).toHaveBeenCalledTimes(2);
+});

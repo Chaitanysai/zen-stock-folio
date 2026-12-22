@@ -1,3 +1,4 @@
+import { US_SYMBOL_RE as US_TICKER_PATTERN } from "../market-data/symbols.ts";
 import type { PortfolioStock } from "../../data/sampleData.ts";
 
 /**
@@ -5,7 +6,7 @@ import type { PortfolioStock } from "../../data/sampleData.ts";
  * class-share form (BRK.B); the market-data layer converts it to BRK-B at the
  * provider boundary.
  */
-export const US_TICKER_PATTERN = /^[A-Z][A-Z0-9.]{0,9}$/;
+export { US_TICKER_PATTERN };
 export const NSE_TICKER_PATTERN = /^[A-Z][A-Z0-9&-]{0,19}$/;
 
 export interface ManualPositionInput {

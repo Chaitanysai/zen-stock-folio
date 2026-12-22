@@ -15,7 +15,7 @@
   status: "Active" | "Sold Profit" | "Sold Loss";
   notes?: TradeJournalEntry;
   /** Listing market. Absent on legacy rows; `parseSnapshot` defaults it to NSE. */
-  market?: "NSE" | "US";
+  market?: string; // Original listing, including legacy US and unsupported venues.
   /** Native trading currency. Absent on legacy rows; defaults to INR. */
   currency?: "INR" | "USD";
   /** USD→INR rate when the lot was opened. Absent means FX P&L is unavailable. */
@@ -54,7 +54,7 @@ export interface WatchlistStock {
   target1: number;
   target2: number;
   target3: number;
-  rsi: number;
+  rsi: number | null;
   sma50: number;
   ema10: number;
   ema21: number;
@@ -162,9 +162,9 @@ export function getTargetStatus(strategy: TradeStrategy): string {
 
 export function getSLRiskIndicator(strategy: TradeStrategy): { label: string; emoji: string; level: "safe" | "risk" | "hit" } {
   const slDistance = ((strategy.livePrice - strategy.stopLoss) / strategy.stopLoss) * 100;
-  if (strategy.livePrice < strategy.stopLoss) return { label: "Stop Loss Hit", emoji: "âŒ", level: "hit" };
-  if (slDistance < 2) return { label: "Risk", emoji: "âš ï¸", level: "risk" };
-  return { label: "Safe (Above SL)", emoji: "âœ…", level: "safe" };
+  if (strategy.livePrice < strategy.stopLoss) return { label: "Stop Loss Hit", emoji: "❌", level: "hit" };
+  if (slDistance < 2) return { label: "Risk", emoji: "⚠️", level: "risk" };
+  return { label: "Safe (Above SL)", emoji: "✅", level: "safe" };
 }
 
 export function getProgressPercent(strategy: TradeStrategy): number {
@@ -173,11 +173,14 @@ export function getProgressPercent(strategy: TradeStrategy): number {
   return Math.max(0, Math.min(100, (current / range) * 100));
 }
 
-export function getWatchlistStatus(stock: WatchlistStock): { label: string; emoji: string; level: "entry" | "target" | "sl" | "neutral" } {
-  if (stock.cmp < stock.stopLoss) return { label: "SL Hit", emoji: "âŒ", level: "sl" };
-  if (stock.cmp >= stock.entryZoneLow && stock.cmp <= stock.entryZoneHigh) return { label: "Entry Opportunity", emoji: "ðŸŸ¢", level: "entry" };
-  if (stock.cmp > stock.target1) return { label: "Target Hit", emoji: "ðŸŽ¯", level: "target" };
-  return { label: "Watching", emoji: "ðŸ‘€", level: "neutral" };
+export function getWatchlistStatus(stock: WatchlistStock, current?: number): { label: string; emoji: string; level: "entry" | "target" | "sl" | "neutral" } {
+  const {entryZoneLow:low,entryZoneHigh:high,stopLoss,target1} = stock;
+  if (!current || ![current,low,high,stopLoss,target1].every(v=>Number.isFinite(v)&&v>0) || low>high)
+    return {label:"No verified signal",emoji:"",level:"neutral"};
+  if (current < stopLoss) return {label:"SL Hit",emoji:"❌",level:"sl"};
+  if (current >= low && current <= high) return {label:"Entry Opportunity",emoji:"🟢",level:"entry"};
+  if (current > target1) return {label:"Target Hit",emoji:"🎯",level:"target"};
+  return {label:"Watching",emoji:"👀",level:"neutral"};
 }
 
 export function calcHoldingDays(entryDate: string, exitDate?: string): number {
@@ -209,9 +212,9 @@ export function calcHoldingDays(entryDate: string, exitDate?: string): number {
 }
 
 export function getTradeAnalytics(stocks: PortfolioStock[]) {
-  const closedTrades = stocks.filter(s => s.status !== "Active");
+  const closedTrades = stocks.filter(s => s.status !== "Active" && Number.isFinite(s.exitPrice) && s.exitPrice! > 0);
   const winners = closedTrades.filter(s => calcProfitLoss(s) > 0);
-  const losers = closedTrades.filter(s => calcProfitLoss(s) <= 0);
+  const losers = closedTrades.filter(s => calcProfitLoss(s) < 0);
   
   const winRate = closedTrades.length > 0 ? (winners.length / closedTrades.length) * 100 : 0;
   const avgProfit = winners.length > 0 ? winners.reduce((s, w) => s + calcProfitLoss(w), 0) / winners.length : 0;
@@ -242,12 +245,14 @@ export function getSectorAllocation(stocks: PortfolioStock[]): { sector: string;
   })).sort((a, b) => b.value - a.value);
 }
 
-// â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+// ----------------------------------------
 // F&O DATA TYPES + SAMPLE DATA
-// â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+// ----------------------------------------
 
 export type FnOInstrumentType = "FUT" | "CE" | "PE";
-export type FnOStatus = "Open" | "Closed Profit" | "Closed Loss" | "Expired";
+export type FnOStatus = "Open" | "Closed" | "Closed Profit" | "Closed Loss" | "Closed Flat" | "Expired";
+export type FnOSide = "long" | "short";
+export type SettlementKind = "trade" | "expiry";
 
 export interface FnOTrade {
   id:              string;
@@ -262,6 +267,9 @@ export interface FnOTrade {
   entryDate:       string;
   exitDate?:       string;
   status:          FnOStatus;
+  side?:           FnOSide;
+  chargesInr?:     number; // Actual total, omitted when unknown
+  settlementKind?: SettlementKind;
   ltp?:            number;       // live last traded price (from API)
   dayChange?:      number;       // absolute day move per unit (ltp - previous close)
   iv?:             number;       // implied volatility % (options only)
@@ -271,7 +279,7 @@ export interface FnOTrade {
 
 // NSE standard lot sizes (as of 2025)
 export const LOT_SIZES: Record<string, number> = {
-  // â”€â”€ Nifty 50 & large-cap F&O stocks (NSE lot sizes as of 2025-26) â”€â”€
+  // Nifty 50 & large-cap F&O stocks (NSE lot sizes as of 2025-26)
   RELIANCE:      250,
   TCS:           150,
   INFY:          300,
@@ -292,14 +300,14 @@ export const LOT_SIZES: Record<string, number> = {
   ASIANPAINT:    200,
   ULTRACEMCO:    200,
   ONGC:          3850,
-  // â”€â”€ IT & Midcap tech â”€â”€
+  // IT & Midcap tech
   OFSS:          75,       // Oracle Financial Services
   MPHASIS:       275,
   LTTS:          150,
   PERSISTENT:    150,
   COFORGE:       150,
   TECHM:         600,
-  // â”€â”€ Banking & Finance â”€â”€
+  // Banking & Finance
   FEDERALBNK:    5000,
   INDUSINDBK:    500,
   BANDHANBNK:    2500,
@@ -312,13 +320,13 @@ export const LOT_SIZES: Record<string, number> = {
   HDFCLIFE:      1100,
   SBILIFE:       750,
   ICICIGI:       375,
-  // â”€â”€ Auto & EV â”€â”€
+  // Auto & EV
   HEROMOTOCO:    300,
   BAJAJAUTO:     250,
   EICHERMOT:     175,
   MM:            700,
   TVSMOTOR:      700,
-  // â”€â”€ Energy & Infra â”€â”€
+  // Energy & Infra
   POWERGRID:     3850,
   NTPC:          3000,
   COALINDIA:     4200,
@@ -329,13 +337,13 @@ export const LOT_SIZES: Record<string, number> = {
   ADANIGREEN:    500,
   ADANITRANS:    500,
   TORNTPOWER:    500,
-  // â”€â”€ Pharma & Healthcare â”€â”€
+  // Pharma & Healthcare
   DRREDDY:       125,
   CIPLA:         650,
   DIVISLAB:      300,
   BIOCON:        2500,
   APOLLOHOSP:    250,
-  // â”€â”€ FMCG & Consumer â”€â”€
+  // FMCG & Consumer
   HINDUNILVR:    300,
   NESTLEIND:     40,
   BRITANNIA:     200,
@@ -343,15 +351,15 @@ export const LOT_SIZES: Record<string, number> = {
   DABUR:         2750,
   MARICO:        2000,
   GODREJCP:      1000,
-  // â”€â”€ Metals & Materials â”€â”€
+  // Metals & Materials
   HINDALCO:      1700,
   JSWSTEEL:      1350,
   VEDL:          4000,
   NMDC:          7500,
   SAIL:          7500,
-  // â”€â”€ Telecom & Media â”€â”€
+  // Telecom & Media
   BHARTIARTL:    475,
-  // â”€â”€ Index derivatives (unit = 1 per lot) â”€â”€
+  // Index derivatives (unit = 1 per lot)
   NIFTY:         50,
   BANKNIFTY:     15,
   FINNIFTY:      40,
@@ -365,18 +373,82 @@ export function getLotSize(symbol: string): number {
 }
 
 // Helper: calc F&O P&L
+/** Whole-array replacement removes cleared fields. Quotes are session data. */
+// NSE contract amounts are in INR. Reject unrepresentable fractions of a paise.
+export function isFnOAmount(value: unknown): value is number {
+  return typeof value === "number" && value >= 0 &&
+    Number.isSafeInteger(Math.round(value * 100)) && Math.round(value * 100) / 100 === value;
+}
+
+export function serializeFnO(rows: FnOTrade[]): FnOTrade[] {
+  for (const {side, chargesInr, settlementKind} of rows) {
+    if ((side !== undefined && side !== "long" && side !== "short") ||
+        (chargesInr !== undefined && !isFnOAmount(chargesInr)) ||
+        (settlementKind !== undefined && settlementKind !== "trade" && settlementKind !== "expiry")) {
+      throw new Error("Invalid F&O direction, charges or settlement");
+    }
+  }
+  return rows.map(row => Object.fromEntries(Object.entries(row).filter(([key,value]) =>
+    value !== undefined && !["ltp","dayChange","iv","delta"].includes(key)
+  )) as unknown as FnOTrade);
+}
+
+export function grossPnL(entry:number, exit:number, lots:number, size:number, side:"long"|"short"): number {
+  if ((side !== "long" && side !== "short") || !isFnOAmount(entry) || entry === 0 || !isFnOAmount(exit) ||
+      !Number.isSafeInteger(lots) || !Number.isSafeInteger(size) || lots <= 0 || size <= 0 ||
+      !Number.isSafeInteger(lots * size)) return NaN;
+  const paise = (Math.round(exit * 100) - Math.round(entry * 100)) * (lots * size);
+  if (!Number.isSafeInteger(paise)) return NaN;
+  return (side === "short" && paise ? -paise : paise) / 100;
+}
+
+// Only a confirmed cash exit can realise a result. The LTP endpoint can
+// include underlying spot prices without an exchange timestamp.
+export function fnoResult(t: FnOTrade) {
+  const open = t.status === "Open";
+  const side = t.side === "long" ? "Long" : t.side === "short" ? "Short" : "Unknown";
+  const settled = t.settlementKind === "expiry" || (t.settlementKind === "trade" && t.status !== "Expired");
+  const gross = !open && side !== "Unknown" && settled && t.exitPrice != null &&
+    ["CE","PE","FUT"].includes(t.instrumentType)
+    ? grossPnL(t.entryPrice, t.exitPrice, t.lots, t.lotSize, t.side!) : NaN;
+  const paise = isFnOAmount(t.chargesInr) ? Math.round(gross * 100) - Math.round(t.chargesInr * 100) : NaN;
+  const net = Number.isSafeInteger(paise) ? paise / 100 : NaN;
+  const status: FnOStatus = open ? "Open" : !Number.isFinite(net) ? "Closed" :
+    net > 0 ? "Closed Profit" : net < 0 ? "Closed Loss" : "Closed Flat";
+  const discrepancy = Number.isFinite(net) && t.status.startsWith("Closed ") && t.status !== status;
+  const availability = side === "Unknown" ? "Confirm direction" : open ? "No verified contract quote" :
+    !settled ? "Confirm settlement" : !Number.isFinite(gross) ? "Check prices and units" :
+    !Number.isFinite(net) ? "Gross only - check charges" : discrepancy ? "Recorded outcome differs" : "Complete";
+  return { gross, net, side, status, discrepancy, availability };
+}
+
 export function calcFnOPnL(trade: FnOTrade): number {
-  const exitP = trade.exitPrice ?? trade.ltp ?? trade.entryPrice;
-  const direction = trade.instrumentType === "PE"
-    ? (trade.entryPrice - exitP)   // PE: profit when price falls
-    : (exitP - trade.entryPrice);  // CE / FUT: profit when price rises
-  return direction * trade.lots * trade.lotSize;
+  return fnoResult(trade).gross;
+}
+
+export function fnoMoney(value: number) {
+  return Number.isFinite(value) ? value.toLocaleString("en-IN", {
+    style:"currency", currency:"INR", minimumFractionDigits:0, maximumFractionDigits:2
+  }).replace("-", "\u2212") : "Unavailable";
+}
+
+export function fnoSummary(trades: FnOTrade[]) {
+  const results = trades.filter(t => t.status !== "Open").map(fnoResult);
+  const gross = results.map(r => r.gross).filter(Number.isFinite);
+  const net = results.map(r => r.net).filter(Number.isFinite);
+  const sum = (values: number[]) => {
+    const paise = values.reduce((total, v) => total + Math.round(v * 100), 0);
+    return values.length && Number.isSafeInteger(paise) ? paise / 100 : NaN;
+  };
+  const wins = net.filter(v => v > 0).length;
+  return { closed:results.length, gross:sum(gross), net:sum(net), grossCount:gross.length, netCount:net.length,
+    wins, flat:net.filter(v => v === 0).length, winRate:net.length ? Math.round(100 * wins / net.length)+"%" : "\u2014" };
 }
 
 // Helper: calc F&O invested (margin approximation)
 export function calcFnOInvested(trade: FnOTrade): number {
-  // Options: premium paid = entry Ã— lots Ã— lotSize
-  // Futures: margin â‰ˆ 15% of notional (approximate)
+  // Options: premium paid = entry × lots × lotSize
+  // Futures: margin ≈ 15% of notional (approximate)
   if (trade.instrumentType === "FUT") {
     return trade.entryPrice * trade.lots * trade.lotSize * 0.15;
   }
@@ -440,7 +512,7 @@ export const fnOTradesData: FnOTrade[] = [
     entryDate: "15-Mar-2025",
     exitDate: "25-Mar-2025",
     status: "Closed Loss",
-    notes: "Earnings play â€” went against",
+    notes: "Earnings play — went against",
   },
   {
     id: "fno-3",
@@ -469,7 +541,7 @@ export const fnOTradesData: FnOTrade[] = [
     entryDate: "05-Apr-2025",
     status: "Open",
     ltp: 2490.0,
-    notes: "Swing trade â€” Q4 results play",
+    notes: "Swing trade — Q4 results play",
   },
   {
     id: "fno-5",

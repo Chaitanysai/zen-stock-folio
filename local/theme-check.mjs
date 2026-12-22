@@ -195,11 +195,11 @@ async function login(name){
   if(name!=='empty')await p.getByText(name==='dense'?'ZFSYNA':'ZFALPHA',{exact:true}).first().waitFor()
 }
 const nav=async name=>{
-  if(p.viewportSize().width<=768) await btn('Open navigation').click()
-  const item=p.locator('.zf-nav-item').filter({hasText:name}).first()
-  await item.click()
-  assert.equal(await item.getAttribute('aria-current'),'page')
-  await wait(350)
+  const label=name==='Portfolio'?'Holdings':name
+  if(await btn('Open navigation').isVisible())await btn('Open navigation').click()
+  await p.locator('.zf-nav-item:visible').filter({hasText:label}).first().click()
+  await p.getByRole('heading',{level:1,name:label,exact:true}).waitFor()
+  await p.waitForTimeout(350)
 }
 const focus=()=>p.evaluate(()=>document.activeElement.getAttribute('aria-label')||document.activeElement.tagName)
 async function sampleCheck(label){

@@ -183,9 +183,9 @@ export const usePortfolioSync = (userId: string | undefined) => {
     return { snapshot: result.snapshot ?? loadFromLocal(storageKey), status: "ready" };
   }, [userId, scopeKey]);
 
-  const save = useCallback(async (snapshot: PortfolioSnapshot): Promise<string | null> => {
-    // Write to this session's own scope first so it is instant.
-    saveToLocal(snapshot, storageKeyFor(userId));
+  const save = useCallback(async (snapshot: PortfolioSnapshot, requireAck = false): Promise<string | null> => {
+    // F&O keeps its draft in the form until the cloud confirms replacement.
+    if (!requireAck || !userId) saveToLocal(snapshot, storageKeyFor(userId));
 
     if (!userId) return null; // saved only locally (anonymous)
 
@@ -194,7 +194,9 @@ export const usePortfolioSync = (userId: string | undefined) => {
       return CLOUD_UNAVAILABLE_MESSAGE;
     }
 
-    return saveToServer(userId, snapshot);
+    const error = await saveToServer(userId, snapshot);
+    if (requireAck && !error) saveToLocal(snapshot, storageKeyFor(userId));
+    return error;
   }, [userId, scopeKey]);
 
   return { load, save };

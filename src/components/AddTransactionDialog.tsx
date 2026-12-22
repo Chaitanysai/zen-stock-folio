@@ -1,4 +1,6 @@
-import { useState, useRef, useEffect } from "react";
+import { useConfirmedSave } from "@/hooks/useConfirmedSave";
+import { createPortal } from "react-dom";
+import { useId, useState, useRef, useEffect } from "react";
 import { PortfolioStock } from "@/data/sampleData";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
@@ -9,99 +11,16 @@ import { Plus, Loader2, CheckCircle2, AlertCircle, TrendingUp } from "lucide-rea
 import { useToast } from "@/hooks/use-toast";
 import { fetchQuotes } from "@/lib/market-data/client";
 import { instrumentKey } from "@/lib/market-data/symbols";
-import { buildManualPosition } from "@/lib/portfolio/manual";
+import { EMPTY_FORM, buildDialogPosition, quoteRequestKey, isCurrentQuote, isEntryTodayOrBlank } from "./transactionForm";
 import { useFxRate } from "@/hooks/useFxRate";
 import { currencySymbol, formatNative } from "@/lib/portfolio/display";
 
 interface AddTransactionDialogProps {
-  onAdd: (stock: PortfolioStock) => void;
+  triggerTarget?: HTMLElement | null;
+  onAdd: (stock: PortfolioStock) => Promise<boolean>;
 }
 
-export const EMPTY_FORM = {
-  market: "NSE" as "NSE" | "US",
-  ticker: "",
-  stockName: "",
-  entryDate: "",
-  entryPrice: "",
-  quantity: "",
-  exitPrice: "",
-  exitDate: "",
-  status: "Active" as PortfolioStock["status"],
-};
-
-export type TransactionForm = typeof EMPTY_FORM;
-
-export interface QuoteSnapshot {
-  cmp: number | null;
-  high: number | null;
-  low: number | null;
-  change: number | null;
-}
-
-/** Identity of the instrument a quote was requested for. */
-export const quoteRequestKey = (market: "NSE" | "US", ticker: string): string =>
-  `${market}:${ticker.trim().toUpperCase()}`;
-
-/**
- * True only when a quote response still belongs to the current form. A response
- * for the previous market or ticker must be dropped, not saved as the CMP.
- */
-export const isCurrentQuote = (
-  requestedKey: string,
-  form: Pick<TransactionForm, "market" | "ticker">,
-): boolean => requestedKey === quoteRequestKey(form.market, form.ticker);
-
-const localDateKey = (date: Date): string =>
-  `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
-
-/** A blank entry date means "today" to `buildManualPosition`. */
-export const isEntryTodayOrBlank = (entryDate: string, now: Date = new Date()): boolean => {
-  const value = entryDate.trim();
-  return value === "" || value === localDateKey(now);
-};
-
-/**
- * The FX rate at cost is only knowable for a lot opened today. A back-dated
- * entry gets no rate rather than today's rate mislabelled as the historical
- * one; the UI then says FX P&L is unavailable.
- */
-export const fxAtCostAt = (
-  market: "NSE" | "US",
-  entryDate: string,
-  rate: number | null,
-  now: Date = new Date(),
-): number | undefined =>
-  market === "US" && rate !== null && Number.isFinite(rate) && rate > 0 && isEntryTodayOrBlank(entryDate, now)
-    ? rate
-    : undefined;
-
-export function buildDialogPosition(
-  form: TransactionForm,
-  quote: QuoteSnapshot,
-  fxRate: number | null,
-  now: Date = new Date(),
-): PortfolioStock | null {
-  return buildManualPosition({
-    market: form.market,
-    ticker: form.ticker,
-    stockName: form.stockName,
-    entryDate: form.entryDate || undefined,
-    entryPrice: parseFloat(form.entryPrice),
-    // Number, not parseInt: "1.5" must reach buildManualPosition's integer guard
-    // instead of being silently truncated to 1.
-    quantity: Number(form.quantity),
-    cmp: quote.cmp ?? undefined,
-    weekHigh52: quote.high ?? undefined,
-    weekLow52: quote.low ?? undefined,
-    dailyChange: quote.change ?? undefined,
-    status: form.status,
-    fxAtCost: fxAtCostAt(form.market, form.entryDate, fxRate, now),
-    ...(form.exitPrice ? { exitPrice: parseFloat(form.exitPrice) } : {}),
-    ...(form.exitDate ? { exitDate: form.exitDate } : {}),
-  });
-}
-
-const AddTransactionDialog = ({ onAdd }: AddTransactionDialogProps) => {
+const AddTransactionDialog = ({ onAdd, triggerTarget }: AddTransactionDialogProps) => {
   const [validation, setValidation] = useState<"missing" | "invalid" | null>(null);
   const summary = useRef<HTMLDivElement>(null);
   const [open, setOpen]     = useState(false);
@@ -116,6 +35,15 @@ const AddTransactionDialog = ({ onAdd }: AddTransactionDialogProps) => {
   const quoteKeyRef = useRef<string | null>(null);
   const formRef = useRef(form);
   const { toast } = useToast();
+  const uid = useId();
+  const {saving, error, setError, confirm} = useConfirmedSave();
+  const [invalid, setInvalid] = useState<string[]>([]);
+  const field = (name: string) => ({
+    id: uid + name, name, disabled:saving,
+    required:["ticker","stockName","entryPrice","quantity","cmp","exitPrice"].includes(name),
+    "aria-invalid":invalid.includes(name),
+    "aria-describedby":invalid.includes(name) ? uid + "detail" : undefined,
+  });
 
   const { rate: usdInr, loading: fxLoading, error: fxError } = useFxRate({ enabled: form.market === "US" });
   const symbol = currencySymbol(form.market === "US" ? "USD" : "INR");
@@ -124,6 +52,8 @@ const AddTransactionDialog = ({ onAdd }: AddTransactionDialogProps) => {
     formRef.current = form;
   }, [form]);
 
+  const qty = Number(form.quantity)
+  const canStep = Number.isSafeInteger(qty) && qty >= 0
   const f = (field: string, value: string) => setForm(p => ({ ...p, [field]: value }));
 
   /** Drop the pending timer and any in-flight quote for the old instrument. */
@@ -200,13 +130,19 @@ const AddTransactionDialog = ({ onAdd }: AddTransactionDialogProps) => {
     });
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    const inputs = Array.from(e.currentTarget.querySelectorAll("input"));
+    const issues = inputs.filter(i => !i.validity.valid || (i.required && !i.value.trim())).map(i => i.name);
+    if (!Number.isSafeInteger(Number(form.quantity))) issues.push("quantity");
+    setInvalid(issues);
+    setError("");
     if (!form.ticker || !form.stockName || !form.entryPrice || !form.quantity) {
       showValidation("missing");
       return;
     }
 
+    if (issues.length) return showValidation("invalid");
     const stock = buildDialogPosition(
       form,
       { cmp: fetchedCmp, high: fetchedHigh, low: fetchedLow, change: fetchedChange },
@@ -214,12 +150,13 @@ const AddTransactionDialog = ({ onAdd }: AddTransactionDialogProps) => {
     );
 
     if (!stock) {
+      setInvalid(["ticker"]);
       showValidation("invalid");
       return;
     }
 
     setValidation(null);
-    onAdd(stock);
+    if (!await confirm(() => onAdd(stock))) return;
     toast({ title: "Trade added", description: `${stock.ticker} added to your portfolio.` });
     cancelQuoteRequest();
     setForm(EMPTY_FORM);
@@ -237,13 +174,18 @@ const AddTransactionDialog = ({ onAdd }: AddTransactionDialogProps) => {
   const entryBackDated = form.market === "US" && !isEntryTodayOrBlank(form.entryDate);
   const fxUnavailable = form.market === "US" && !fxLoading && usdInr === null && fxError !== null;
 
+  // Move only the trigger. Keep the dialog and its draft mounted on resize.
+  const trigger = (
+    <DialogTrigger asChild>
+      <Button className="h-11 gap-2 font-semibold">
+        <Plus size={18} aria-hidden /> Add Trade
+      </Button>
+    </DialogTrigger>
+  );
+
   return (
-    <Dialog open={open} onOpenChange={next => { setValidation(null); setOpen(next); }}>
-      <DialogTrigger asChild>
-        <Button size="sm" className="gap-1.5 text-xs gradient-primary border-0 text-white font-semibold">
-          <Plus className="h-3.5 w-3.5" /> Add Trade
-        </Button>
-      </DialogTrigger>
+    <Dialog open={open} onOpenChange={next => { if (saving) return; setError(""); setInvalid([]); setValidation(null); setOpen(next); }}>
+      {triggerTarget ? createPortal(trigger, triggerTarget) : trigger}
 
       <DialogContent className="sm:max-w-lg bg-popover border-border p-4 sm:p-6 max-sm:top-[46%] max-sm:max-h-[82dvh] max-sm:[&_input]:text-base max-sm:[&_button]:min-h-11 max-sm:[&>button]:w-11 max-sm:[&>button]:top-1 max-sm:[&>button]:right-1 max-sm:[&_input]:h-11 max-sm:[&_[role=combobox]]:text-base max-sm:[&_label]:block max-sm:[&_label]:tracking-normal">
         <DialogHeader>
@@ -253,32 +195,32 @@ const AddTransactionDialog = ({ onAdd }: AddTransactionDialogProps) => {
           </DialogTitle>
         </DialogHeader>
 
-        <form onSubmit={handleSubmit} onInput={() => setValidation(null)} className="min-w-0 space-y-3 pt-1 sm:space-y-4">
+        <form noValidate onSubmit={handleSubmit} onInput={() => {setValidation(null); setInvalid([]);}} className="min-w-0 space-y-3 pt-1 sm:space-y-4">
 
           {validation && (
             <div
               ref={summary}
               role="group"
               tabIndex={-1}
-              aria-labelledby="trade-error-title"
-              aria-describedby="trade-error-detail"
+              aria-labelledby={uid+"title"}
+              aria-describedby={uid+"detail"}
               className="rounded-md border border-loss/40 bg-loss/5 px-3 py-2 text-sm text-loss focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring"
             >
-              <strong id="trade-error-title">{validation === "missing" ? "Missing fields" : "Invalid trade"}</strong>
-              <p id="trade-error-detail">
+              <strong id={uid+"title"}>{validation === "missing" ? "Missing fields" : "Invalid trade"}</strong>
+              <p id={uid+"detail"}>
                 {validation === "missing"
                   ? "Ticker, stock name, entry price and quantity are required."
-                  : "Check the ticker symbol, entry price, and whole-number quantity."}
+                  : "Check the ticker and stock name. Enter positive prices with up to two decimals and a positive whole-number quantity. Closed trades require an exit price."}
               </p>
             </div>
           )}
 
           {/* Market */}
           <div className="space-y-1.5">
-            <Label className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">
+            <Label htmlFor={uid+"market"} className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">
               Market
             </Label>
-            <Select
+            <Select required
               value={form.market}
               onValueChange={(value) => {
                 // The old market's quote must not survive the switch: cancel
@@ -292,7 +234,7 @@ const AddTransactionDialog = ({ onAdd }: AddTransactionDialogProps) => {
                 setPriceStatus("idle");
               }}
             >
-              <SelectTrigger className="bg-card border-input text-sm">
+              <SelectTrigger id={uid+"market"} disabled={saving} aria-required="true" className="bg-card border-input text-sm">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent className="bg-popover border-border">
@@ -312,11 +254,11 @@ const AddTransactionDialog = ({ onAdd }: AddTransactionDialogProps) => {
           {/* Ticker + live price fetch */}
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <div className="space-y-1.5">
-              <Label className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">
+              <Label htmlFor={uid+"ticker"} className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">
                 Ticker Symbol *
               </Label>
               <div className="relative">
-                <Input
+                <Input {...field("ticker")}
                   placeholder="e.g. RELIANCE"
                   value={form.ticker}
                   onChange={e => handleTickerChange(e.target.value)}
@@ -330,10 +272,10 @@ const AddTransactionDialog = ({ onAdd }: AddTransactionDialogProps) => {
               </div>
             </div>
             <div className="space-y-1.5">
-              <Label className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">
+              <Label htmlFor={uid+"stockName"} className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">
                 Stock Name *
               </Label>
-              <Input
+              <Input {...field("stockName")}
                 placeholder="e.g. Reliance Industries"
                 value={form.stockName}
                 onChange={e => f("stockName", e.target.value)}
@@ -382,34 +324,32 @@ const AddTransactionDialog = ({ onAdd }: AddTransactionDialogProps) => {
           )}
 
           {/* Entry Price + Qty + Date */}
-          <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3">
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 sm:gap-3">
             <div className="space-y-1.5">
-              <Label className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">
+              <Label htmlFor={uid+"entryPrice"} className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">
                 Entry Price ({symbol}) *
               </Label>
-              <Input
-                type="number" step="0.01" placeholder={`${symbol}0.00`}
+              <Input {...field("entryPrice")} min="0.01"
+                aria-label="Entry price" type="number" step="0.01" placeholder={`${symbol}0.00`}
                 value={form.entryPrice}
                 onChange={e => f("entryPrice", e.target.value)}
                 className="bg-card border-input text-sm font-mono"
               />
             </div>
             <div className="space-y-1.5">
-              <Label className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">
-                Quantity *
-              </Label>
-              <Input
-                type="number" placeholder="0"
-                value={form.quantity}
-                onChange={e => f("quantity", e.target.value)}
-                className="bg-card border-input text-sm font-mono"
-              />
+              <Label htmlFor={uid+"quantity"} className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">Quantity *</Label>
+                <div className="c2-stepper">
+                  <Button type="button" variant="secondary" aria-label="Decrease quantity" disabled={!canStep||qty<=1} onClick={()=>f("quantity",String(qty-1))}>−</Button>
+                  <Input {...field("quantity")} min="1" type="number" placeholder="0" value={form.quantity}
+                    onChange={e=>f("quantity",e.target.value)} className="bg-card border-input text-sm font-mono" />
+                  <Button type="button" variant="secondary" aria-label="Increase quantity" disabled={!canStep||qty>=Number.MAX_SAFE_INTEGER} onClick={()=>f("quantity",String(qty+1))}>+</Button>
+                </div>
             </div>
-            <div className="col-span-2 min-w-0 space-y-1.5 sm:col-span-1">
-              <Label className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">
+            <div className="min-w-0 space-y-1.5">
+              <Label htmlFor={uid+"entryDate"} className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">
                 Entry Date
               </Label>
-              <Input
+              <Input {...field("entryDate")}
                 type="date" aria-label="Entry Date"
                 value={form.entryDate}
                 onChange={e => f("entryDate", e.target.value)}
@@ -420,17 +360,17 @@ const AddTransactionDialog = ({ onAdd }: AddTransactionDialogProps) => {
 
           {/* Status */}
           <div className="space-y-1.5">
-            <Label className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">
+            <Label htmlFor={uid+"status"} className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">
               Trade Status
             </Label>
-            <Select value={form.status} onValueChange={v => f("status", v)}>
-              <SelectTrigger className="bg-card border-input text-sm">
+            <Select required value={form.status} onValueChange={v => f("status", v)}>
+              <SelectTrigger id={uid+"status"} disabled={saving} aria-required="true" className="bg-card border-input text-sm">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent className="bg-popover border-border">
-                <SelectItem value="Active">🟢 Active — Position Open</SelectItem>
-                <SelectItem value="Sold Profit">✅ Closed — Profit</SelectItem>
-                <SelectItem value="Sold Loss">❌ Closed — Loss</SelectItem>
+                <SelectItem value="Active">Active — Position Open</SelectItem>
+                <SelectItem value="Sold Profit">Closed — Profit</SelectItem>
+                <SelectItem value="Sold Loss">Closed — Loss</SelectItem>
               </SelectContent>
             </Select>
           </div>
@@ -439,10 +379,10 @@ const AddTransactionDialog = ({ onAdd }: AddTransactionDialogProps) => {
           {form.status !== "Active" && (
             <div className="grid grid-cols-2 gap-3">
               <div className="space-y-1.5">
-                <Label className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">
+                <Label htmlFor={uid+"exitPrice"} className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">
                   Exit Price ({symbol})
                 </Label>
-                <Input
+                <Input {...field("exitPrice")} min="0.01"
                   type="number" step="0.01" placeholder={`${symbol}0.00`}
                   value={form.exitPrice}
                   onChange={e => f("exitPrice", e.target.value)}
@@ -450,10 +390,10 @@ const AddTransactionDialog = ({ onAdd }: AddTransactionDialogProps) => {
                 />
               </div>
               <div className="space-y-1.5">
-                <Label className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">
+                <Label htmlFor={uid+"exitDate"} className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">
                   Exit Date
                 </Label>
-                <Input
+                <Input {...field("exitDate")}
                   type="date"
                   value={form.exitDate}
                   onChange={e => f("exitDate", e.target.value)}
@@ -463,9 +403,10 @@ const AddTransactionDialog = ({ onAdd }: AddTransactionDialogProps) => {
             </div>
           )}
 
-          <Button type="submit" className="w-full mt-1 gradient-primary border-0 text-white font-semibold gap-2">
+          {error && <p role="alert" className="text-sm text-loss">{error}</p>}
+          <Button disabled={saving} type="submit" className="w-full mt-1 gradient-primary border-0 text-white font-semibold gap-2">
             <TrendingUp className="h-4 w-4" />
-            Add Trade to Portfolio
+            {saving ? "Saving…" : "Add Trade to Portfolio"}
           </Button>
         </form>
       </DialogContent>

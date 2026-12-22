@@ -1,5 +1,8 @@
+import { useConfirmedSave } from "@/hooks/useConfirmedSave";
+import { strategyDraft } from "@/lib/portfolio/strategyDraft";
+import { riskWeight } from "@/lib/financialIntegrity";
 import { useMemo, useState } from "react";
-import { TradeStrategy, PortfolioStock, calcInvestedValue } from "@/data/sampleData";
+import { TradeStrategy, PortfolioStock } from "@/data/sampleData";
 import { Shield, AlertTriangle, Pencil } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
@@ -9,7 +12,7 @@ import { Label } from "@/components/ui/label";
 interface RiskAnalysisProps {
   stocks: PortfolioStock[];
   trades: TradeStrategy[];
-  onEditTrade: (originalTicker: string, updated: TradeStrategy) => void;
+  onEditTrade: (originalTicker: string, updated: TradeStrategy) => Promise<boolean>;
 }
 
 const RiskAnalysis = ({ stocks, trades, onEditTrade }: RiskAnalysisProps) => {
@@ -17,13 +20,10 @@ const RiskAnalysis = ({ stocks, trades, onEditTrade }: RiskAnalysisProps) => {
   const [editingTrade, setEditingTrade] = useState<TradeStrategy | null>(null);
   const [editForm, setEditForm] = useState<Record<string, string>>({});
 
-  const totalPortfolioValue = stocks.reduce((sum, s) => sum + calcInvestedValue(s), 0);
 
   const riskData = useMemo(() => {
     return trades.map((t) => {
-      const stock = stocks.find((s) => s.ticker === t.ticker);
-      const positionValue = stock ? calcInvestedValue(stock) : t.entryPrice * 10;
-      const positionPct = totalPortfolioValue > 0 ? (positionValue / totalPortfolioValue) * 100 : 0;
+      const positionPct = riskWeight(stocks,t.ticker);
       const riskToSL = t.entryPrice - t.stopLoss;
       const rewardToT3 = t.target3 - t.entryPrice;
       const rrRatio = riskToSL > 0 ? rewardToT3 / riskToSL : 0;
@@ -36,9 +36,11 @@ const RiskAnalysis = ({ stocks, trades, onEditTrade }: RiskAnalysisProps) => {
         rrRatio,
       };
     });
-  }, [trades, stocks, totalPortfolioValue]);
+  }, [trades, stocks]);
 
+  const {saving,error,setError,confirm} = useConfirmedSave();
   const openEdit = (trade: TradeStrategy) => {
+    setError("");
     setEditingTrade(trade);
     setEditForm({
       ticker: trade.ticker,
@@ -56,23 +58,13 @@ const RiskAnalysis = ({ stocks, trades, onEditTrade }: RiskAnalysisProps) => {
     setEditForm((prev) => ({ ...prev, [field]: value }));
   };
 
-  const saveEdit = (e: React.FormEvent) => {
+  const saveEdit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!editingTrade) return;
-
-    const updated: TradeStrategy = {
-      ticker: editForm.ticker || editingTrade.ticker,
-      entryPrice: parseFloat(editForm.entryPrice) || editingTrade.entryPrice,
-      livePrice: editingTrade.livePrice,
-      target1: parseFloat(editForm.target1) || editingTrade.target1,
-      target2: parseFloat(editForm.target2) || editingTrade.target2,
-      target3: parseFloat(editForm.target3) || editingTrade.target3,
-      stopLoss: parseFloat(editForm.stopLoss) || editingTrade.stopLoss,
-      trailingStopLoss: parseFloat(editForm.trailingStopLoss) || editingTrade.trailingStopLoss,
-    };
-
-    onEditTrade(editingTrade.ticker, updated);
-    setEditOpen(false);
+    const result = strategyDraft(editForm, trades, editingTrade);
+    if (!result.trade) return setError(result.error);
+    if (editingTrade) {
+      if (await confirm(() => onEditTrade(editingTrade.ticker, result.trade))) setEditOpen(false);
+    }
   };
 
   return (
@@ -95,8 +87,8 @@ const RiskAnalysis = ({ stocks, trades, onEditTrade }: RiskAnalysisProps) => {
               </div>
               <div className="space-y-2 text-xs">
                 <div className="flex justify-between">
-                  <span className="text-muted-foreground">Position Size</span>
-                  <span className="font-mono">{r.positionPct.toFixed(1)}%</span>
+                  <span className="text-muted-foreground">Active cost weight</span>
+                  <span className="font-mono">{r.positionPct===null ? "Unavailable" : r.positionPct.toFixed(1)+"%"}</span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-muted-foreground">Risk to SL</span>
@@ -124,7 +116,7 @@ const RiskAnalysis = ({ stocks, trades, onEditTrade }: RiskAnalysisProps) => {
         </div>
       </div>
 
-      <Dialog open={editOpen} onOpenChange={setEditOpen}>
+      <Dialog open={editOpen} onOpenChange={open => { if (!saving) setEditOpen(open); }}>
         <DialogContent className="sm:max-w-lg bg-card border-border">
           <DialogHeader>
             <DialogTitle className="text-foreground">Edit Trade from Risk Analysis</DialogTitle>
@@ -133,38 +125,39 @@ const RiskAnalysis = ({ stocks, trades, onEditTrade }: RiskAnalysisProps) => {
             <div className="grid grid-cols-2 gap-3">
               <div>
                 <Label className="text-xs text-muted-foreground">Ticker</Label>
-                <Input value={editForm.ticker ?? ""} onChange={e => updateField("ticker", e.target.value)} className="bg-secondary border-border text-sm font-mono" />
+                <Input disabled={saving} value={editForm.ticker ?? ""} onChange={e => updateField("ticker", e.target.value)} className="bg-secondary border-border text-sm font-mono" />
               </div>
               <div>
                 <Label className="text-xs text-muted-foreground">Entry Price (₹)</Label>
-                <Input type="number" step="0.01" value={editForm.entryPrice ?? ""} onChange={e => updateField("entryPrice", e.target.value)} className="bg-secondary border-border text-sm font-mono" />
+                <Input disabled={saving} type="number" step="0.01" value={editForm.entryPrice ?? ""} onChange={e => updateField("entryPrice", e.target.value)} className="bg-secondary border-border text-sm font-mono" />
               </div>
             </div>
             <div className="grid grid-cols-3 gap-3">
               <div>
                 <Label className="text-xs text-muted-foreground">Target 1 (₹)</Label>
-                <Input type="number" step="0.01" value={editForm.target1 ?? ""} onChange={e => updateField("target1", e.target.value)} className="bg-secondary border-border text-sm font-mono" />
+                <Input disabled={saving} type="number" step="0.01" value={editForm.target1 ?? ""} onChange={e => updateField("target1", e.target.value)} className="bg-secondary border-border text-sm font-mono" />
               </div>
               <div>
                 <Label className="text-xs text-muted-foreground">Target 2 (₹)</Label>
-                <Input type="number" step="0.01" value={editForm.target2 ?? ""} onChange={e => updateField("target2", e.target.value)} className="bg-secondary border-border text-sm font-mono" />
+                <Input disabled={saving} type="number" step="0.01" value={editForm.target2 ?? ""} onChange={e => updateField("target2", e.target.value)} className="bg-secondary border-border text-sm font-mono" />
               </div>
               <div>
                 <Label className="text-xs text-muted-foreground">Target 3 (₹)</Label>
-                <Input type="number" step="0.01" value={editForm.target3 ?? ""} onChange={e => updateField("target3", e.target.value)} className="bg-secondary border-border text-sm font-mono" />
+                <Input disabled={saving} type="number" step="0.01" value={editForm.target3 ?? ""} onChange={e => updateField("target3", e.target.value)} className="bg-secondary border-border text-sm font-mono" />
               </div>
             </div>
             <div className="grid grid-cols-2 gap-3">
               <div>
                 <Label className="text-xs text-muted-foreground">Stop Loss (₹)</Label>
-                <Input type="number" step="0.01" value={editForm.stopLoss ?? ""} onChange={e => updateField("stopLoss", e.target.value)} className="bg-secondary border-border text-sm font-mono" />
+                <Input disabled={saving} type="number" step="0.01" value={editForm.stopLoss ?? ""} onChange={e => updateField("stopLoss", e.target.value)} className="bg-secondary border-border text-sm font-mono" />
               </div>
               <div>
                 <Label className="text-xs text-muted-foreground">Trailing SL (₹)</Label>
-                <Input type="number" step="0.01" value={editForm.trailingStopLoss ?? ""} onChange={e => updateField("trailingStopLoss", e.target.value)} className="bg-secondary border-border text-sm font-mono" />
+                <Input disabled={saving} type="number" step="0.01" value={editForm.trailingStopLoss ?? ""} onChange={e => updateField("trailingStopLoss", e.target.value)} className="bg-secondary border-border text-sm font-mono" />
               </div>
             </div>
-            <Button type="submit" className="w-full mt-2">Save Changes</Button>
+            {error && <p role="alert">{error}</p>}
+            <Button disabled={saving} type="submit" className="w-full mt-2">{saving ? "Saving…" : "Save Changes"}</Button>
           </form>
         </DialogContent>
       </Dialog>

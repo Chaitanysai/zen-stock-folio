@@ -15,7 +15,7 @@ import {
 } from "lucide-react";
 import ReactMarkdown from "react-markdown";
 import type { PortfolioStock, TradeStrategy } from "@/data/sampleData";
-import { isValidPrice } from "@/lib/portfolio/valuation";
+import { currencyOf, isValidPrice, portfolioTotals } from "@/lib/portfolio/valuation";
 import { fetchApi, getApiUnavailableMessage } from "@/lib/api";
 
 interface ChatMessage {
@@ -27,22 +27,24 @@ interface ChatMessage {
 interface Props {
   stocks: PortfolioStock[];
   trades?: TradeStrategy[];
+  reportingFx?: number | null;
 }
 
-function buildCtx(stocks: PortfolioStock[], trades: TradeStrategy[]): string {
+function buildCtx(rows: PortfolioStock[], trades: TradeStrategy[], reportingFx: number | null): string {
+  const stocks = rows.filter(s => currencyOf(s) === "INR");
+  const excluded = rows.filter(s => currencyOf(s) === "USD").length;
+  const unknown = rows.length - stocks.length - excluded;
   const active = stocks.filter((s) => s.status === "Active");
   const soldProfit = stocks.filter((s) => s.status === "Sold Profit");
   const soldLoss = stocks.filter((s) => s.status === "Sold Loss");
 
   const priced = (s: PortfolioStock) => isValidPrice(s.cmp);
-  const invested = active.reduce((s, x) => s + x.entryPrice * x.quantity, 0);
-  const pricedCost = active.reduce((s, x) => s + (priced(x) ? x.entryPrice * x.quantity : 0), 0);
-  const current = active.reduce((s, x) => s + (priced(x) ? x.cmp * x.quantity : 0), 0);
-  const unrealPnl = current - pricedCost;
-  const unrealPct = pricedCost > 0 ? ((unrealPnl / pricedCost) * 100).toFixed(2) : "0";
-  const unpriced = active.filter((s) => !priced(s)).length;
+  const totals = portfolioTotals(active.map(stock => ({stock,cmp:stock.cmp})), null);
+  const {investedInr:pricedCost, valueInr:current, pricePnlInr:unrealPnl, unpricedCount:unpriced} = totals;
+  const unpricedCost = active.reduce((sum,s) => priced(s) ? sum : sum + s.entryPrice*s.quantity, 0);
+  const money = (n:number) => "₹" + Number(n.toFixed(2));
   const realPnl = stocks
-    .filter((s) => s.exitPrice)
+    .filter((s) => s.status!=="Active" && isValidPrice(s.exitPrice))
     .reduce((s, x) => s + (x.exitPrice! - x.entryPrice) * x.quantity, 0);
 
   const positions = active
@@ -54,31 +56,40 @@ function buildCtx(stocks: PortfolioStock[], trades: TradeStrategy[]): string {
       const pnlPct = s.entryPrice > 0
         ? ((pnl / (s.entryPrice * s.quantity)) * 100).toFixed(1)
         : "0";
-      return `  ${pnl >= 0 ? "📈" : "📉"} ${s.ticker} (${s.sector ?? "—"}): ${s.quantity} qty @ ₹${s.entryPrice} | CMP ₹${s.cmp} | P&L ₹${pnl.toFixed(0)} (${pnlPct}%)`;
+      return `  ${pnl === 0 ? "•" : pnl > 0 ? "📈" : "📉"} ${s.ticker} (${s.sector ?? "—"}): ${s.quantity} qty @ ₹${s.entryPrice} | CMP ₹${s.cmp} | P&L ${money(pnl)} (${pnlPct}%)`;
     })
     .join("\n");
 
   const closed = [...soldProfit, ...soldLoss]
     .map((s) => {
-      const pnl = ((s.exitPrice ?? s.cmp) - s.entryPrice) * s.quantity;
-      return `  ${s.ticker}: ₹${pnl.toFixed(0)} (${s.status})`;
+      if (!isValidPrice(s.exitPrice)) return "";
+      const pnl = (s.exitPrice - s.entryPrice) * s.quantity;
+      return `  ${s.ticker}: ${money(pnl)} (${s.status})`;
     })
     .join("\n");
 
   const sectors = [...new Set(active.map((s) => s.sector).filter(Boolean))];
 
+  const hasMark = totals.pricedCount > 0;
+  const completeExits = soldProfit.length + soldLoss.length > 0 && [...soldProfit, ...soldLoss].every(s=>isValidPrice(s.exitPrice))
   let ctx = `=== PORTFOLIO SNAPSHOT ===
-Active: ${active.length} positions
-Invested:  ₹${invested.toFixed(0)}
-Current:   ₹${current.toFixed(0)}
-Unrealised P&L: ₹${unrealPnl.toFixed(0)} (${unrealPct}%)
-${unpriced > 0 ? `Unpriced: ${unpriced} position${unpriced === 1 ? "" : "s"} with no market price (excluded from Current and Unrealised P&L)\n` : ""}Realised P&L:   ₹${realPnl.toFixed(0)} (${soldProfit.length} wins, ${soldLoss.length} losses)
+Prices can be stored or delayed. Do not treat them as live. Provide historical analysis only. Do not issue entry, exit, stop or current trading instructions.
+INR equities only. F&O excluded, including unpriced contracts and unknown historical directions.
+${excluded ? "USD records excluded: "+excluded+". "+(isValidPrice(reportingFx) ? "Reporting FX available but not applied here." : "FX unavailable or stale.") : "No USD records."}
+${unknown ? "Unknown currency excluded: "+unknown+"\n" : ""}Valuation coverage: ${totals.pricedCount} of ${active.length} active INR positions priced
+Total invested capital: ${money(pricedCost+unpricedCost)}
+Priced invested capital: ${money(pricedCost)}
+Unpriced invested capital: ${money(unpricedCost)}
+Current priced value: ${hasMark ? money(current) : "Unavailable"}
+Unrealised P&L on priced positions: ${hasMark ? money(unrealPnl) : "Unavailable"}
+Return on priced capital: ${hasMark && pricedCost > 0 ? (100*unrealPnl/pricedCost).toFixed(2)+"%" : "Unavailable"}
+${unpriced > 0 ? `Unpriced: ${unpriced} position${unpriced === 1 ? "" : "s"} with no market price (excluded from Current and Unrealised P&L)\n` : ""}Realised P&L:   ${completeExits ? money(realPnl) : "Unavailable"} (${soldProfit.length} ${soldProfit.length===1?"win":"wins"}, ${soldLoss.length} ${soldLoss.length===1?"loss":"losses"})
 Sectors: ${sectors.join(", ") || "N/A"}
 
 Active Positions:
 ${positions || "  (none)"}`;
 
-  if (closed) ctx += `\n\nClosed Trades:\n${closed}`;
+  if (closed && completeExits) ctx += `\n\nClosed Trades:\n${closed}`;
   if (trades.length > 0) {
     ctx += `\n\nTrade Strategies:\n` + trades.slice(0, 5).map((t) =>
       `  ${t.ticker}: entry ₹${t.entryPrice}, SL ₹${t.stopLoss}, T1 ₹${t.target1}, T2 ₹${t.target2}`,
@@ -101,7 +112,7 @@ const QUICK = [
   {
     label: "What to do next?",
     icon: Lightbulb,
-    prompt: "Based on my positions and P&L, give me your top 3 actionable recommendations right now.",
+    prompt: "Identify three portfolio risks to review from recorded holdings, without current trade signals.",
   },
   {
     label: "Diversification",
@@ -111,7 +122,7 @@ const QUICK = [
 ];
 
 const focusRing = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card";
-const panelClass = "overflow-hidden rounded-xl border border-border/70 bg-card/85 shadow-sm backdrop-blur-md";
+const panelClass = "overflow-hidden rounded-[20px] bg-card shadow-sm";
 
 function TypingDots() {
   return (
@@ -170,7 +181,7 @@ function PrimaryBadge({ icon: Icon }: { icon: React.ElementType }) {
   );
 }
 
-export default function AIInsights({ stocks, trades = [] }: Props) {
+export default function AIInsights({ stocks, trades = [], reportingFx = null }: Props) {
   const [chatHistory, setChatHistory] = useState<ChatMessage[]>([]);
   const [input, setInput] = useState("");
   const [chatLoading, setChatLoading] = useState(false);
@@ -184,7 +195,7 @@ export default function AIInsights({ stocks, trades = [] }: Props) {
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const analysisId = useId();
   const inputId = useId();
-  const ctx = useMemo(() => buildCtx(stocks, trades), [stocks, trades]);
+  const ctx = useMemo(() => buildCtx(stocks, trades, reportingFx), [stocks, trades, reportingFx]);
 
   useEffect(() => {
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -212,7 +223,7 @@ export default function AIInsights({ stocks, trades = [] }: Props) {
   }, [ctx]);
 
   useEffect(() => {
-    if (stocks.length > 0) fetchAnalysis();
+    if (stocks.some(s => currencyOf(s) === "INR")) fetchAnalysis();
     // Analysis is requested once on mount; refreshes remain user-initiated.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -412,7 +423,7 @@ export default function AIInsights({ stocks, trades = [] }: Props) {
                   I know your portfolio. Ask about specific stocks,<br className="hidden sm:block" /> market trends, or trading strategies.
                 </p>
               </div>
-              <p className="text-xs text-muted-foreground">Try: &quot;Should I hold SARDAEN?&quot; or &quot;What&apos;s my biggest risk?&quot;</p>
+              <p className="text-xs text-muted-foreground">Try: &quot;Which holdings have the largest weights?&quot; or &quot;What&apos;s my biggest risk?&quot;</p>
             </div>
           )}
 

@@ -1,4 +1,7 @@
-import { useId, useState } from "react";
+import { useConfirmedSave } from "@/hooks/useConfirmedSave";
+import { strategyDraft } from "@/lib/portfolio/strategyDraft";
+import IssuerIcon from "./IssuerIcon";
+import { useId, useRef, useState } from "react";
 import { TradeStrategy, calcPercentChange, getTargetStatus, getSLRiskIndicator, getProgressPercent } from "@/data/sampleData";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Progress } from "@/components/ui/progress";
@@ -12,12 +15,14 @@ import { Label } from "@/components/ui/label";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog";
 
 interface TradeStrategyTableProps {
+  signals?: Record<string,{price:number}>;
+  onCreate?: (trade: TradeStrategy) => Promise<boolean>;
   trades: TradeStrategy[];
-  onEdit: (originalTicker: string, updated: TradeStrategy) => void;
+  onEdit: (originalTicker: string, updated: TradeStrategy) => Promise<boolean>;
   onDelete: (ticker: string) => void;
 }
 
-const TradeStrategyTable = ({ trades, onEdit, onDelete }: TradeStrategyTableProps) => {
+const TradeStrategyTable = ({ signals, onCreate, trades, onEdit, onDelete }: TradeStrategyTableProps) => {
   const [selected, setSelected] = useState<Set<string>>(new Set());
   const [bulkDeleteOpen, setBulkDeleteOpen] = useState(false);
   const [deleteTarget, setDeleteTarget] = useState<string | null>(null);
@@ -25,6 +30,7 @@ const TradeStrategyTable = ({ trades, onEdit, onDelete }: TradeStrategyTableProp
   const [editingTrade, setEditingTrade] = useState<TradeStrategy | null>(null);
   const [editForm, setEditForm] = useState<Record<string, string>>({});
   const fid = useId();
+  const addButton = useRef<HTMLButtonElement>(null);
 
   const toggleSelect = (ticker: string) => {
     setSelected(prev => {
@@ -48,7 +54,9 @@ const TradeStrategyTable = ({ trades, onEdit, onDelete }: TradeStrategyTableProp
     if (deleteTarget) { onDelete(deleteTarget); setDeleteTarget(null); }
   };
 
+  const {saving,error,setError,confirm} = useConfirmedSave();
   const openEdit = (trade: TradeStrategy) => {
+    setError("");
     setEditingTrade(trade);
     setEditForm({
       ticker: trade.ticker,
@@ -62,21 +70,16 @@ const TradeStrategyTable = ({ trades, onEdit, onDelete }: TradeStrategyTableProp
     setEditOpen(true);
   };
 
-  const saveEdit = (e: React.FormEvent) => {
+  const saveEdit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!editingTrade) return;
-    const updated: TradeStrategy = {
-      ticker: editForm.ticker || editingTrade.ticker,
-      entryPrice: parseFloat(editForm.entryPrice) || editingTrade.entryPrice,
-      livePrice: editingTrade.livePrice,
-      target1: parseFloat(editForm.target1) || editingTrade.target1,
-      target2: parseFloat(editForm.target2) || editingTrade.target2,
-      target3: parseFloat(editForm.target3) || editingTrade.target3,
-      stopLoss: parseFloat(editForm.stopLoss) || editingTrade.stopLoss,
-      trailingStopLoss: parseFloat(editForm.trailingStopLoss) || editingTrade.trailingStopLoss,
-    };
-    onEdit(editingTrade.ticker, updated);
-    setEditOpen(false);
+    const result = strategyDraft(editForm, trades, editingTrade);
+    if (!result.trade) return setError(result.error);
+    if (editingTrade) {
+      if (await confirm(() => onEdit(editingTrade.ticker, result.trade))) setEditOpen(false);
+    } else if (onCreate) {
+      if (await confirm(() => onCreate(result.trade))) setEditOpen(false);
+      else setError("Could not save setup. Check your connection and retry.");
+    }
   };
 
   const updateField = (field: string, value: string) => setEditForm(prev => ({ ...prev, [field]: value }));
@@ -89,6 +92,12 @@ const TradeStrategyTable = ({ trades, onEdit, onDelete }: TradeStrategyTableProp
             <h2 className="text-lg font-semibold">Trade Strategy Tracker</h2>
             <p className="text-xs text-muted-foreground mt-1">Active trade setups with targets & stop losses · Live prices in ₹</p>
           </div>
+          {onCreate && <Button ref={addButton} size="sm" disabled={saving} onClick={() => {
+            setEditingTrade(null);
+            setError("");
+            setEditForm({ticker:"",entryPrice:"",target1:"",target2:"",target3:"",stopLoss:"",trailingStopLoss:""});
+            setEditOpen(true);
+          }}>Add setup</Button>}
           {selected.size > 0 && (
             <Button variant="destructive" size="sm" className="gap-1.5 text-xs" onClick={() => setBulkDeleteOpen(true)}>
               <Trash2 className="h-3.5 w-3.5" /> Delete {selected.size} selected
@@ -128,10 +137,15 @@ const TradeStrategyTable = ({ trades, onEdit, onDelete }: TradeStrategyTableProp
             </TableHeader>
             <TableBody>
               {trades.map((trade) => {
-                const pctChange = calcPercentChange(trade.entryPrice, trade.livePrice);
-                const targetStatus = getTargetStatus(trade);
-                const slRisk = getSLRiskIndicator(trade);
-                const progress = getProgressPercent(trade);
+                const quote = signals?.["NSE:"+trade.ticker];
+                const marked = {...trade,livePrice:quote?.price ?? trade.livePrice};
+                const priced = Number.isFinite(marked.livePrice) && marked.livePrice>0;
+                const pctChange = priced ? calcPercentChange(trade.entryPrice, marked.livePrice) : null;
+                const validTargets = [trade.entryPrice,trade.target1,trade.target2,trade.target3].every(v=>Number.isFinite(v)&&v>0)
+                  && trade.entryPrice<trade.target1 && trade.target1<=trade.target2 && trade.target2<=trade.target3;
+                const targetStatus = !quote ? "No current quote" : validTargets ? getTargetStatus(marked) : "Check targets";
+                const slRisk = quote && Number.isFinite(trade.stopLoss) && trade.stopLoss>0 ? getSLRiskIndicator(marked) : null;
+                const progress = getProgressPercent(marked);
                 return (
                   <TableRow key={trade.ticker} className={`border-border hover:bg-accent/50 ${selected.has(trade.ticker) ? "bg-accent/30" : ""}`}>
                     <TableCell className="w-10 p-2">
@@ -154,12 +168,12 @@ const TradeStrategyTable = ({ trades, onEdit, onDelete }: TradeStrategyTableProp
                         </DropdownMenuContent>
                       </DropdownMenu>
                     </TableCell>
-                    <TableCell className="zf-sticky-col font-mono font-semibold text-primary text-sm">{trade.ticker}</TableCell>
+                    <TableCell className="zf-sticky-col font-mono font-semibold text-primary text-sm"><IssuerIcon market="NSE" ticker={trade.ticker} />{trade.ticker}</TableCell>
                     <TableCell className="text-right font-mono text-sm">₹{trade.entryPrice.toFixed(1)}</TableCell>
-                    <TableCell className="text-right font-mono text-sm">₹{trade.livePrice.toFixed(2)}</TableCell>
+                    <TableCell className="text-right font-mono text-sm">{priced ? "₹"+marked.livePrice.toFixed(2)+(quote?"":" stored") : "Unavailable"}</TableCell>
                     <TableCell className="text-right">
-                      <span className={`font-mono text-sm font-medium ${pctChange >= 0 ? "text-profit" : "text-loss"}`}>
-                        {pctChange >= 0 ? "+" : "−"}{Math.abs(pctChange).toFixed(2)}%
+                      <span className={`font-mono text-sm font-medium ${!pctChange ? "" : pctChange > 0 ? "text-profit" : "text-loss"}`}>
+                        {pctChange===null?"—":(pctChange>0?"+":"")+pctChange.toFixed(2)+"%"}
                       </span>
                     </TableCell>
                     <TableCell className="text-right font-mono text-sm">₹{trade.target1}</TableCell>
@@ -169,8 +183,8 @@ const TradeStrategyTable = ({ trades, onEdit, onDelete }: TradeStrategyTableProp
                     <TableCell className="text-right font-mono text-sm text-warning">₹{trade.trailingStopLoss}</TableCell>
                     <TableCell className="min-w-[120px]">
                       <div className="flex items-center gap-2">
-                        <Progress value={progress} className="h-2 flex-1" />
-                        <span className="font-mono text-xs text-muted-foreground w-8">{progress.toFixed(0)}%</span>
+                        {quote && validTargets && <Progress value={progress} className="h-2 flex-1" />}
+                        <span className="font-mono text-xs text-muted-foreground w-8">{quote && validTargets ? progress.toFixed(0)+"%" : "—"}</span>
                       </div>
                     </TableCell>
                     <TableCell>
@@ -185,11 +199,11 @@ const TradeStrategyTable = ({ trades, onEdit, onDelete }: TradeStrategyTableProp
                     </TableCell>
                     <TableCell>
                       <span className={`text-xs font-medium ${
-                        slRisk.level === "safe" ? "text-profit" :
+                        !slRisk ? "text-muted-foreground" : slRisk.level === "safe" ? "text-profit" :
                         slRisk.level === "risk" ? "text-warning" :
                         "text-loss"
                       }`}>
-                        {slRisk.emoji} {slRisk.label}
+                        {slRisk?.emoji} {slRisk?.label ?? "Unavailable"}
                       </span>
                     </TableCell>
                   </TableRow>
@@ -202,47 +216,53 @@ const TradeStrategyTable = ({ trades, onEdit, onDelete }: TradeStrategyTableProp
       </div>
 
       {/* Edit dialog */}
-      <Dialog open={editOpen} onOpenChange={setEditOpen}>
-        <DialogContent className="sm:max-w-lg bg-card border-border" aria-describedby={undefined}>
+      <Dialog open={editOpen} onOpenChange={open => { if (!saving) setEditOpen(open); }}>
+        <DialogContent onCloseAutoFocus={event=>{
+          if (!editingTrade && addButton.current) {
+            event.preventDefault();
+            addButton.current.focus();
+          }
+        }} className="max-h-[90dvh] overflow-y-auto sm:max-w-lg bg-card border-border" aria-describedby={undefined}>
           <DialogHeader>
-            <DialogTitle className="text-foreground">Edit Trade Strategy</DialogTitle>
+            <DialogTitle className="text-foreground">{editingTrade ? "Edit Trade Strategy" : "New NSE equity setup"}</DialogTitle>
           </DialogHeader>
           <form onSubmit={saveEdit} className="space-y-3">
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div className="space-y-1.5">
                 <Label htmlFor={`${fid}-ticker`} className="text-xs text-muted-foreground">Ticker</Label>
-                <Input id={`${fid}-ticker`} value={editForm.ticker} onChange={e => updateField("ticker", e.target.value)} className="bg-secondary border-border text-sm font-mono" />
+                <Input disabled={saving} id={`${fid}-ticker`} value={editForm.ticker} onChange={e => updateField("ticker", e.target.value)} className="bg-secondary border-border text-sm font-mono" />
               </div>
               <div className="space-y-1.5">
                 <Label htmlFor={`${fid}-entry`} className="text-xs text-muted-foreground">Entry Price (₹)</Label>
-                <Input id={`${fid}-entry`} type="number" step="0.01" value={editForm.entryPrice} onChange={e => updateField("entryPrice", e.target.value)} className="bg-secondary border-border text-sm font-mono" />
+                <Input disabled={saving} id={`${fid}-entry`} type="number" step="0.01" value={editForm.entryPrice} onChange={e => updateField("entryPrice", e.target.value)} className="bg-secondary border-border text-sm font-mono" />
               </div>
             </div>
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
               <div className="space-y-1.5">
                 <Label htmlFor={`${fid}-t1`} className="text-xs text-muted-foreground">Target 1 (₹)</Label>
-                <Input id={`${fid}-t1`} type="number" step="0.01" value={editForm.target1} onChange={e => updateField("target1", e.target.value)} className="bg-secondary border-border text-sm font-mono" />
+                <Input disabled={saving} id={`${fid}-t1`} type="number" step="0.01" value={editForm.target1} onChange={e => updateField("target1", e.target.value)} className="bg-secondary border-border text-sm font-mono" />
               </div>
               <div className="space-y-1.5">
                 <Label htmlFor={`${fid}-t2`} className="text-xs text-muted-foreground">Target 2 (₹)</Label>
-                <Input id={`${fid}-t2`} type="number" step="0.01" value={editForm.target2} onChange={e => updateField("target2", e.target.value)} className="bg-secondary border-border text-sm font-mono" />
+                <Input disabled={saving} id={`${fid}-t2`} type="number" step="0.01" value={editForm.target2} onChange={e => updateField("target2", e.target.value)} className="bg-secondary border-border text-sm font-mono" />
               </div>
               <div className="space-y-1.5">
                 <Label htmlFor={`${fid}-t3`} className="text-xs text-muted-foreground">Target 3 (₹)</Label>
-                <Input id={`${fid}-t3`} type="number" step="0.01" value={editForm.target3} onChange={e => updateField("target3", e.target.value)} className="bg-secondary border-border text-sm font-mono" />
+                <Input disabled={saving} id={`${fid}-t3`} type="number" step="0.01" value={editForm.target3} onChange={e => updateField("target3", e.target.value)} className="bg-secondary border-border text-sm font-mono" />
               </div>
             </div>
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div className="space-y-1.5">
                 <Label htmlFor={`${fid}-sl`} className="text-xs text-muted-foreground">Stop Loss (₹)</Label>
-                <Input id={`${fid}-sl`} type="number" step="0.01" value={editForm.stopLoss} onChange={e => updateField("stopLoss", e.target.value)} className="bg-secondary border-border text-sm font-mono" />
+                <Input disabled={saving} id={`${fid}-sl`} type="number" step="0.01" value={editForm.stopLoss} onChange={e => updateField("stopLoss", e.target.value)} className="bg-secondary border-border text-sm font-mono" />
               </div>
               <div className="space-y-1.5">
                 <Label htmlFor={`${fid}-tsl`} className="text-xs text-muted-foreground">Trailing SL (₹)</Label>
-                <Input id={`${fid}-tsl`} type="number" step="0.01" value={editForm.trailingStopLoss} onChange={e => updateField("trailingStopLoss", e.target.value)} className="bg-secondary border-border text-sm font-mono" />
+                <Input disabled={saving} id={`${fid}-tsl`} type="number" step="0.01" value={editForm.trailingStopLoss} onChange={e => updateField("trailingStopLoss", e.target.value)} className="bg-secondary border-border text-sm font-mono" />
               </div>
             </div>
-            <Button type="submit" className="w-full mt-2">Save Changes</Button>
+            {error && <p role="alert">{error}</p>}
+            <Button disabled={saving} type="submit" className="w-full mt-2">{saving ? "Saving…" : editingTrade ? "Save Changes" : "Create setup"}</Button>
           </form>
         </DialogContent>
       </Dialog>

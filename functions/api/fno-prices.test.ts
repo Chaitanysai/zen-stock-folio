@@ -36,10 +36,14 @@ describe("POST /api/fno-prices", () => {
   it("fetches option premiums from Upstox with correctly built instrument keys", async () => {
     const fetchMock = vi.fn(async (input: RequestInfo | URL) => {
       const url = String(input);
-      expect(url).toContain("NFO_OPT%7CNIFTY%7C2026-11-27%7C25000%7CCE");
+      if (url.endsWith("NSE.json.gz")) return new Response(new Blob([JSON.stringify([{
+        segment:"NSE_FO",instrument_key:"NSE_FO|999",underlying_symbol:"NIFTY",instrument_type:"CE",
+        expiry:Date.parse("2026-11-27T12:00:00Z"),strike_price:25000,lot_size:75
+      }])]).stream().pipeThrough(new CompressionStream("gzip")));
+      expect(url).toContain("NSE_FO%7C999");
       return upstreamJson({
         status: "success",
-        data: { "NFO_OPT:NIFTY:2026-11-27:25000:CE": { last_price: 120.5, ohlc: { close: 110 }, option_greeks: { iv: 12.5, delta: 0.42 }, oi: 1000 } },
+        data: { "NSE_FO:NIFTY": { instrument_token:"NSE_FO|999", last_trade_time:"2026-11-26T06:00:00Z", last_price: 120.5, ohlc: { close: 110 }, option_greeks: { iv: 12.5, delta: 0.42 }, oi: 1000 } },
       });
     });
     vi.stubGlobal("fetch", fetchMock);
@@ -53,6 +57,7 @@ describe("POST /api/fno-prices", () => {
 
     expect(res.status).toBe(200);
     expect(body.source).toBe("upstox-nfo");
+    expect(body.ltpMap["trade-1"]).toMatchObject({contract:{key:"NSE_FO|999"},exchangeMs:Date.parse("2026-11-26T06:00:00Z")});
     expect(body.ltpMap["trade-1"].ltp).toBe(120.5);
     expect(body.ltpMap["trade-1"].iv).toBe(12.5);
     expect(JSON.stringify(body)).not.toContain("upstox-secret-token");

@@ -57,3 +57,11 @@ describe("parseSnapshot market defaults", () => {
     expect(parsed?.executions?.[0].id).toBe("indmoney:1");
   });
 });
+
+it("retains explicit trading venues and never rewrites an unknown venue to NSE",()=>{
+  const venues = ["NYSE","NASDAQ","US","BSE","NSE","OTHER"];
+  const stocks = venues.map(market=>({...base.stocks[0],market,...(market==="OTHER"?{currency:"USD"}:{})}));
+  const parsed = parseSnapshot({...base,stocks})!;
+  expect(parsed.stocks.map(s=>s.market)).toEqual(venues);
+  expect(parsed.stocks.map(s=>s.currency)).toEqual(["USD","USD","USD","INR","INR","USD"]);
+});

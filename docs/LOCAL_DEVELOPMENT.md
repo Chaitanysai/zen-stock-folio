@@ -1,3 +1,17 @@
+## Integration checks for Phase 7A
+
+Use the integration root, installed dependencies, Java, the existing Firestore v1.19.8 JAR under the user Firebase emulator cache and firebase-tools 14.11.0 installed locally or in the npm execution cache. Free loopback ports 4400, 8080, 9099 and 9150 before starting. Run separately in PowerShell.
+
+~~~powershell
+npm run test:rules
+npm run test:migration
+$env:ZF_FLOWS='phase7a'
+node local/c2-local.mjs
+Remove-Item Env:ZF_FLOWS
+~~~
+
+Each npm command pins a demo project and isolated configuration under .zf. The CLI runs from the new directory so the root review log is left alone. Checks require the expected executed inventory and fail if prerequisites are missing. No Firebase default project is used. The browser command uses the existing local C2 tooling and synthetic fixtures. See [the register](PHASE7A.md) for exact evidence and limitations.
+
 # V2 local runbook
 
 Run PowerShell in E:\Projects\Zen-Stock-Folio\ZenFolio-V2. Use the existing npm dependency tree. No cloud login, configuration values or browser profile imports are needed.
@@ -14,7 +28,9 @@ Run PowerShell in E:\Projects\Zen-Stock-Folio\ZenFolio-V2. Use the existing npm 
 1. Open a terminal in the V2 root. Run `npm.cmd --offline run dev:v2` or `node local/services.mjs`. Keep the terminal open. Use the same process tree for automation because separate shell sandboxes may not share loopback.
 2. Wait for the local command prompt after Auth 200, Firestore 200, KV 200 ok, anonymous health 401 and quotes 503 LOCAL_DISABLED. Stop if any response differs. Do not start a second instance.
 3. Enter `seed` once. Wait for both accounts and exit code 0. The expected Firestore permission-denied log is the cross-owner test. Use only these synthetic accounts. Their passwords are random per run and passed to the test children in memory.
-4. Enter `browser` to run the authenticated Chromium checks and refresh the screenshot inventory. Wait for browser 0. Use a fresh profile for any manual viewing at http://127.0.0.1:5197/login. Do not enter real credentials or broker tokens.
+4. For ZF-007B enter `shell-check` after seed and wait for `shell-check 0`. This uses the sample account and writes eleven app captures to `docs/screenshots/zf007b`. Then use step 5 for the separate empty-account trade test. The historical baseline command below rewrites baseline evidence and is unnecessary for B.
+
+   Enter `browser` to run the authenticated Chromium checks and refresh the screenshot inventory. Wait for browser 0. Use a fresh profile for any manual viewing at http://127.0.0.1:5197/login. Do not enter real credentials or broker tokens.
 5. Enter `trade` after capturing the empty scenario. This changes only the empty fixture account. Check for quantity 4 after refresh.
 6. Enter `stop` in the same terminal. Auth and Firestore are ephemeral. On failure stop the launcher and verify local ports are free before retrying. Never terminate an unrelated listener.
 
