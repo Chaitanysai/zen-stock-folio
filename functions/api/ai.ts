@@ -6,19 +6,18 @@ import { fetchJson } from "./_lib/upstream";
 import type { PagesHandler } from "./_lib/types";
 
 /**
- * POST /api/ai — portfolio analysis + chat (Groq primary, OpenRouter fallback).
+ * POST /api/ai — portfolio analysis + chat (Groq only).
  * Contract preserved from api/ai.ts: { response, insights, source }.
  *
  * Changes from the Vercel version, all deliberate: requires a Firebase ID
  * token (this endpoint spends LLM quota and must never be an open proxy),
  * 10/min per-user rate limit, 32 KB body cap with schema validation and
- * hard input-size limits, and a FINITE fallback chain: Groq (2 models) →
- * OpenRouter (2 models) → 503. No secrets and no upstream error bodies are
- * ever echoed to the client.
+ * hard input-size limits, and at most two Groq attempts.
+ * Never echo upstream errors to the client.
  */
 
 const GROQ_TIMEOUT_MS = 15_000;
-const OPENROUTER_TIMEOUT_MS = 20_000;
+const GROQ_MODELS = ["openai/gpt-oss-120b", "openai/gpt-oss-20b"];
 const MAX_CONTEXT_CHARS = 16_000;
 const MAX_MESSAGE_CHARS = 8_000;
 
@@ -62,18 +61,15 @@ Use this data when answering questions. If asked about specific stocks, refer to
 
 type ChatMessage = { role: string; content: string };
 
-const callProvider = async (
-  url: string,
+const callGroq = async (
   apiKey: string | undefined,
-  models: string[],
   messages: ChatMessage[],
-  timeoutMs: number,
 ): Promise<string | null> => {
   if (!apiKey) return null;
 
-  for (const model of models) {
-    const result = await fetchJson<{ choices?: Array<{ message?: { content?: string } }> }>(
-      url,
+  for (const model of GROQ_MODELS) {
+    const result = await fetchJson<{ choices?: Array<{ finish_reason?: string; message?: { content?: string } }> }>(
+      "https://api.groq.com/openai/v1/chat/completions",
       {
         method: "POST",
         headers: {
@@ -83,17 +79,20 @@ const callProvider = async (
         body: JSON.stringify({
           model,
           messages,
-          max_tokens: 1200,
+          max_completion_tokens: 1200,
+          reasoning_effort: "low",
+          include_reasoning: false,
           temperature: 0.7,
           stream: false,
         }),
       },
-      timeoutMs,
+      GROQ_TIMEOUT_MS,
     );
 
     if (result.ok) {
-      const content = result.data.choices?.[0]?.message?.content;
-      if (content) return content;
+      const choice = result.data.choices?.[0];
+      const content = choice?.message?.content;
+      if (choice?.finish_reason !== "length" && typeof content === "string" && content.trim()) return content;
       continue;
     }
     // 429 (rate limit) and transient errors: try the next model. Auth errors
@@ -149,32 +148,12 @@ export const onRequestPost: PagesHandler = async ({ request, env }) => {
     ];
   }
 
-  // Finite chain: Groq (2 models) → OpenRouter (2 models) → 503.
-  let text = await callProvider(
-    "https://api.groq.com/openai/v1/chat/completions",
-    env.GROQ_API_KEY,
-    ["llama-3.3-70b-versatile", "llama-3.1-8b-instant"],
-    messages,
-    GROQ_TIMEOUT_MS,
-  );
-  let source = "groq";
-
-  if (!text) {
-    text = await callProvider(
-      "https://openrouter.ai/api/v1/chat/completions",
-      env.OPENROUTER_API_KEY,
-      ["meta-llama/llama-3.3-70b-instruct:free", "meta-llama/llama-3.1-8b-instruct:free"],
-      messages,
-      OPENROUTER_TIMEOUT_MS,
-    );
-    source = "openrouter";
-  }
-
+  const text = await callGroq(env.GROQ_API_KEY, messages);
   if (!text) {
     return errorResponse(env, request, 503, "AI service temporarily unavailable. Try again in a moment.");
   }
 
-  return jsonResponse(env, request, { response: text, insights: text, source });
+  return jsonResponse(env, request, { response: text, insights: text, source: "groq" });
 };
 
 export const onRequestOptions: PagesHandler = async ({ request, env }) =>

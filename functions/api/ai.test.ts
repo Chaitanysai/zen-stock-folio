@@ -51,32 +51,61 @@ describe("POST /api/ai", () => {
     expect(JSON.stringify(body)).not.toContain("groq-secret");
   });
 
-  it("falls back to OpenRouter when Groq is rate-limited on both models", async () => {
-    const fetchMock = vi.fn(async (input: RequestInfo | URL) => {
-      if (String(input).includes("api.groq.com")) return upstreamJson({ error: { message: "rate" } }, 429);
-      return upstreamJson({ choices: [{ message: { content: "From OpenRouter." } }] });
+  it("sends analysis to Groq with the bounded GPT-OSS payload", async () => {
+    const mock = vi.fn().mockResolvedValue(upstreamJson({
+      choices: [{ finish_reason: "stop", message: { content: "Coverage is partial.", reasoning: "private" } }],
+    }));
+    vi.stubGlobal("fetch", mock);
+    const res = await onRequestPost({
+      request: authedRequest(URL, { type: "analysis", portfolioSummary: "One unpriced holding" }),
+      env: makeEnv({ GROQ_API_KEY: "test-key" }),
+      params: {},
     });
-    vi.stubGlobal("fetch", fetchMock);
-
-    const res = await chatRequest({ GROQ_API_KEY: "g", OPENROUTER_API_KEY: "o" });
-    const body = (await res.json()) as { source: string; response: string };
-    expect(body.source).toBe("openrouter");
-    expect(body.response).toBe("From OpenRouter.");
+    expect(res.status).toBe(200);
+    expect(await res.json()).toEqual({ response: "Coverage is partial.", insights: "Coverage is partial.", source: "groq" });
+    expect(mock).toHaveBeenCalledTimes(1);
+    const [url, init] = mock.mock.calls[0];
+    expect(url).toBe("https://api.groq.com/openai/v1/chat/completions");
+    expect(init.headers.Authorization).toBe("Bearer test-key");
+    expect(JSON.parse(init.body)).toEqual({
+      model: "openai/gpt-oss-120b", stream: false, temperature: 0.7,
+      max_completion_tokens: 1200, reasoning_effort: "low", include_reasoning: false,
+      messages: [
+        { role: "system", content: expect.any(String) },
+        { role: "user", content: expect.stringContaining("One unpriced holding") },
+      ],
+    });
   });
 
-  it("returns 503 when the whole finite chain fails", async () => {
-    vi.stubGlobal("fetch", vi.fn(async () => upstreamJson({}, 500)));
-    const res = await chatRequest({ GROQ_API_KEY: "g", OPENROUTER_API_KEY: "o" });
+  it.each([400, 404, 429, 503])("retries chat on Groq 20B after %i", async (status) => {
+    const mock = vi.fn()
+      .mockResolvedValueOnce(upstreamJson({}, status))
+      .mockResolvedValueOnce(upstreamJson({ choices: [{ message: { content: "Recovered" } }] }));
+    vi.stubGlobal("fetch", mock);
+    const res = await chatRequest({ GROQ_API_KEY: "g" });
+    expect(await res.json()).toMatchObject({ source: "groq", response: "Recovered" });
+    expect(mock.mock.calls.map(([, init]) => JSON.parse(init.body).model))
+      .toEqual(["openai/gpt-oss-120b", "openai/gpt-oss-20b"]);
+  });
+
+  it.each([[401, 1], [403, 1], [429, 2], [500, 2]])("sanitizes Groq %i and stays Groq-only", async (status, attempts) => {
+    const mock = vi.fn(async () => upstreamJson({ error: "private detail test-key" }, status));
+    vi.stubGlobal("fetch", mock);
+    const res = await chatRequest({ GROQ_API_KEY: "test-key", OPENROUTER_API_KEY: "unused" });
     expect(res.status).toBe(503);
+    expect(mock).toHaveBeenCalledTimes(attempts);
+    expect(mock).toHaveBeenCalledWith("https://api.groq.com/openai/v1/chat/completions", expect.anything());
+    expect(await res.text()).not.toMatch(/private detail|test-key|unused/);
   });
 
-  it("enforces input bounds and stops after a bounded number of attempts", async () => {
-    const fetchMock = vi.fn(async () => upstreamJson({}, 500));
-    vi.stubGlobal("fetch", fetchMock);
-    await chatRequest({ GROQ_API_KEY: "g", OPENROUTER_API_KEY: "o" });
-    // 2 Groq models + 2 OpenRouter models — the chain is finite.
-    expect(fetchMock).toHaveBeenCalledTimes(4);
+  it("rejects truncated and reasoning-only replies", async () => {
+    vi.stubGlobal("fetch", vi.fn()
+      .mockResolvedValueOnce(upstreamJson({ choices: [{ finish_reason: "length", message: { content: "Partial" } }] }))
+      .mockResolvedValueOnce(upstreamJson({ choices: [{ message: { reasoning: "private" } }] })));
+    expect((await chatRequest({ GROQ_API_KEY: "g" })).status).toBe(503);
+  });
 
+  it("enforces input bounds", async () => {
     const oversizedContext = await onRequestPost({
       request: authedRequest(URL, {
         type: "analysis",
