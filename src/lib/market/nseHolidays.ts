@@ -47,8 +47,6 @@ interface HolidayYear {
   holidays: Record<string, string>;
   /** IST date (YYYY-MM-DD) → special session that overrides a closed day. */
   specialSessions?: Record<string, SpecialSession>;
-  /** IST date (YYYY-MM-DD) → note for an announced but as-yet untimed session. */
-  specialSessionNotes?: Record<string, string>;
 }
 
 export const HOLIDAY_CALENDAR: Record<number, HolidayYear> = {
@@ -77,36 +75,17 @@ export const HOLIDAY_CALENDAR: Record<number, HolidayYear> = {
     },
   },
   2026: {
-    // Verified against the NSE equity holiday list (/api/holiday-master?type=trading,
-    // 20 entries). Weekend-dated entries are kept so the list matches the circular.
-    coverage: "verified",
+    // PROVISIONAL: fixed-date national holidays only. The lunar-calendar and
+    // announced holidays (Holi, Id, Mahavir Jayanti, Good Friday, Ganesh
+    // Chaturthi, Dussehra, Diwali, Gurpurb …) are NOT yet listed and must be
+    // added from the official NSE circular when it is published.
+    coverage: "provisional",
     holidays: {
-      "2026-01-15": "Municipal Corporation Election - Maharashtra",
       "2026-01-26": "Republic Day",
-      "2026-02-15": "Mahashivratri",
-      "2026-03-03": "Holi",
-      "2026-03-21": "Id-Ul-Fitr (Ramadan Eid)",
-      "2026-03-26": "Shri Ram Navami",
-      "2026-03-31": "Shri Mahavir Jayanti",
-      "2026-04-03": "Good Friday",
-      "2026-04-14": "Dr. Baba Saheb Ambedkar Jayanti",
       "2026-05-01": "Maharashtra Day",
-      "2026-05-28": "Bakri Id",
-      "2026-06-26": "Muharram",
-      "2026-08-15": "Independence Day",
-      "2026-09-14": "Ganesh Chaturthi",
       "2026-10-02": "Mahatma Gandhi Jayanti",
-      "2026-10-20": "Dussehra",
-      "2026-11-08": "Diwali Laxmi Pujan",
-      "2026-11-10": "Diwali-Balipratipada",
-      "2026-11-24": "Prakash Gurpurb Sri Guru Nanak Dev",
       "2026-12-25": "Christmas",
-    },
-    // NSE has announced Muhurat trading on Sunday 2026-11-08, but the session
-    // timings were not yet notified when this calendar was updated. An untimed
-    // announcement is shown as a note and never opens a tradeable window.
-    specialSessionNotes: {
-      "2026-11-08": "Muhurat Trading scheduled; timings not yet notified.",
+      // 2026-08-15 (Independence Day) falls on a Saturday — already closed.
     },
   },
 };
@@ -125,10 +104,4 @@ export function getHolidayName(istDate: string): string | null {
 export function getSpecialSession(istDate: string): SpecialSession | null {
   const year = Number(istDate.slice(0, 4));
   return HOLIDAY_CALENDAR[year]?.specialSessions?.[istDate] ?? null;
-}
-
-/** Returns the note for an announced-but-untimed special session, or null. */
-export function getSpecialSessionNote(istDate: string): string | null {
-  const year = Number(istDate.slice(0, 4));
-  return HOLIDAY_CALENDAR[year]?.specialSessionNotes?.[istDate] ?? null;
 }

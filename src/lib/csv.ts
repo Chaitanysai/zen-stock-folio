@@ -12,12 +12,13 @@
  */
 
 /** Characters a spreadsheet interprets as the start of a formula. */
-const FORMULA_PREFIX = /^[=+\-@\t\r]/;
+const FORMULA_PREFIX = /^(?:[\t\r\n]|\s*[=+\-@])/;
 
 /** Values needing RFC 4180 quoting. */
 const NEEDS_QUOTING = /[",\n\r]/;
 
 export function csvCell(value: unknown): string {
+  if (typeof value === "number") return Number.isFinite(value) ? String(value) : "";
   let text = value == null ? "" : String(value);
   // Prefix before quoting: the guard must stay at column start to work.
   if (FORMULA_PREFIX.test(text)) text = `'${text}`;

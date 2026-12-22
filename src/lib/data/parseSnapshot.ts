@@ -8,52 +8,20 @@ import type { Execution, PortfolioSnapshot } from "./snapshotTypes.ts";
  * `executions` array becomes `[]`.
  */
 
-const asMarket = (value: unknown): "NSE" | "US" => (value === "US" ? "US" : "NSE");
-
-/**
- * A stored row's prices are in its market's native currency, so the market
- * decides it: a US row is always USD and every other row INR. A contradicting
- * stored currency is corrected here rather than preserved; only in-memory
- * conversions (`toInrStocks`) may relabel a U.S. row as INR.
- */
-const asCurrency = (market: "NSE" | "US"): "INR" | "USD" => (market === "US" ? "USD" : "INR");
-
-const SOURCES = new Set<NonNullable<PortfolioStock["source"]>>([
-  "manual",
-  "indmoney",
-  "groww",
-  "zerodha",
-]);
-
-/**
- * A stored cost of `0`, a blank string or a non-finite number is not a cost;
- * it normalizes to `null` so downstream maths cannot treat it as free shares.
- * Legacy documents never hold `null`, so this only affects rows whose source
- * statement never stated a purchase price.
- */
-const asCost = (value: unknown): number | null =>
-  typeof value === "number" && Number.isFinite(value) && value > 0 ? value : null;
-
-const asText = (value: unknown): string | undefined =>
-  typeof value === "string" && value.trim() ? value : undefined;
-
 function normalizeStock(value: unknown): PortfolioStock | null {
   if (typeof value !== "object" || value === null) return null;
   const row = value as PortfolioStock;
   if (typeof row.ticker !== "string" || !row.ticker) return null;
-  const market = asMarket(row.market);
-  const entryDate = asText(row.entryDate);
-  const statementFingerprint = asText(row.statementFingerprint);
+  const market = row.market == null ? "NSE" : typeof row.market === "string" && row.market.trim() ? row.market : "UNKNOWN";
+  // Retain the established legacy currency rules. Other venues keep their
+  // declared denomination when the application has no native feed.
+  const currency = ["US","NYSE","NASDAQ"].includes(market) ? "USD"
+    : ["NSE","BSE"].includes(market) ? "INR" : row.currency;
   return {
     ...row,
     market,
-    currency: asCurrency(market),
-    source: row.source && SOURCES.has(row.source) ? row.source : "manual",
-    entryPrice: asCost(row.entryPrice),
-    // Firestore rejects explicit `undefined`, so absent optionals are omitted
-    // rather than carried as keys. Their absence already means "not known".
-    ...(entryDate ? { entryDate } : {}),
-    ...(statementFingerprint ? { statementFingerprint } : {}),
+    ...(currency ? {currency} : {}),
+    source: row.source === "indmoney" ? "indmoney" : "manual",
   };
 }
 

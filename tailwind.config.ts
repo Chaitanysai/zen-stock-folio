@@ -1,5 +1,5 @@
+import animate from "tailwindcss-animate";
 import type { Config } from "tailwindcss";
-import tailwindcssAnimate from "tailwindcss-animate";
 
 export default {
   darkMode: ["class"],
@@ -18,9 +18,9 @@ export default {
     },
     extend: {
       fontFamily: {
-        sans: ["Geist", "system-ui", "sans-serif"],
-        mono: ["Geist Mono", "monospace"],
-        serif: ["Instrument Serif", "Georgia", "serif"],
+        sans: ["var(--font-ui)"],
+        mono: ["var(--font-ui)"],
+        serif: ["var(--font-ui)"],
       },
       colors: {
         border: "hsl(var(--border))",
@@ -56,17 +56,6 @@ export default {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
-        brand: {
-          DEFAULT: "hsl(var(--brand))",
-          strong: "hsl(var(--brand-strong))",
-          ink: "hsl(var(--brand-ink))",
-          foreground: "hsl(var(--brand-foreground))",
-        },
-        gold: {
-          DEFAULT: "hsl(var(--ledger-gold))",
-          strong: "hsl(var(--ledger-gold-strong))",
-          ink: "hsl(var(--ledger-gold-ink))",
-        },
         profit: "hsl(var(--profit))",
         loss: "hsl(var(--loss))",
         warning: "hsl(var(--warning))",
@@ -82,18 +71,9 @@ export default {
         },
       },
       borderRadius: {
-        xs: "var(--radius-xs)",
-        sm: "calc(var(--radius) - 2px)",
-        md: "var(--radius)",
-        lg: "var(--radius-card)",
-        xl: "var(--radius-card)",
-        "2xl": "var(--radius-panel)",
-        "3xl": "calc(var(--radius-panel) + 4px)",
-      },
-      transitionDuration: { ledger: "var(--dur)" },
-      transitionTimingFunction: {
-        ledger: "var(--ease-out)",
-        drawer: "var(--ease-drawer)",
+        lg: "var(--radius)",
+        md: "var(--radius-control)",
+        sm: "var(--radius-small)",
       },
       keyframes: {
         "accordion-down": {
@@ -119,15 +99,7 @@ export default {
         "pulse-dot": "pulse-dot 2s ease-in-out infinite",
         "slide-in": "slide-in 0.3s cubic-bezier(0.22, 1, 0.36, 1) both",
       },
-      // Panel open/close durations (tailwindcss-animate reads this scale).
-      animationDuration: {
-        "125": "125ms",
-        "ledger": "var(--dur)",
-        "160": "160ms",
-        "180": "180ms",
-        "220": "220ms",
-      },
     },
   },
-  plugins: [tailwindcssAnimate],
+  plugins: [animate],
 } satisfies Config;

@@ -262,6 +262,16 @@ describe("first-load hydration gate", () => {
     expect(loaded.snapshot?.executions).toEqual(ledger);
   });
 
+  it("does not cache unacknowledged F&O saves",async()=>{
+    db.currentUser=USER_A;
+    const hook=syncFor(USER_A);
+    await hook.current.load();
+    const previous=window.localStorage.getItem(userStorageKey(USER_A));
+    db.currentUser=USER_B;
+    expect(await hook.current.save(snapshotFor("DENIED"),true)).toBeTruthy();
+    expect(window.localStorage.getItem(userStorageKey(USER_A))).toBe(previous);
+  });
+
   it("becomes writable once a successful read has completed", async () => {
     db.currentUser = USER_A;
     await saveToServer(USER_A, snapshotFor("SERVER"));

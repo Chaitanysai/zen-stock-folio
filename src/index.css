@@ -1,387 +1,152 @@
-/* The Geist stylesheet is linked from index.html: an @import here is only
-   discovered after this file loads, which delays first paint by one
-   round-trip. See the <link rel="stylesheet"> next to the font preconnects. */
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* ════════════════════════════════════════════════════════════════════════════
-   ZenFolio Obsidian — design tokens (single source of truth)
-
-   Colour tokens are HSL triplets so Tailwind (`bg-card`, `text-brand-ink`) and
-   plain CSS (`hsl(var(--card) / .5)`) read the same values. The theme class
-   (`light` / `dark`) is set on <html> by the inline script in index.html before
-   first paint and afterwards by next-themes (localStorage key `theme`).
-
-   Layers (light → dark):
-     page        --background   warm ivory  → obsidian
-     surface 1   --card         white       → graphite
-     surface 2   --surface-2    inset panels, inputs
-     surface 3   --surface-3    tracks, hover fills
-     glass       --glass        nav / toolbar groups only (blur ≤ 16px)
-   Brand: ink and burnished gold. Warm ember is reserved for warning and
-   concentration states; `--brand-strong` carries white text.
-   ════════════════════════════════════════════════════════════════════════════ */
 @layer base {
+  /* HSL channels keep Tailwind opacity modifiers valid, including in portals. */
   :root {
-    --ledger-mark-ink: 220 25% 12%;
-    --ledger-gold: 40 52% 52%;
-    --ledger-gold-strong: 37 62% 37%;
-    --ledger-gold-ink: 38 78% 26%;
-    --radius-xs: var(--space-1);
-    --radius-panel: 16px;
-    --stroke: 1px;
-    --space-1: 4px;
-    --space-2: 8px;
-    --space-3: 12px;
-    --space-4: 16px;
-    --space-5: 20px;
-    --panel-pad: clamp(var(--space-4), 1.4vw, var(--space-5));
-    --grid-gap: clamp(var(--space-3), 1.2vw, var(--space-4));
-    --page-inset: clamp(16px, 1.5vw, 28px);
-    --public-inset: clamp(20px, 3.2vw, 56px);
-    --workspace-max: 2200px;
-    --public-max: 1680px;
-    /* ── Typography scale ──
-       One ladder for the whole product. Components read these tokens instead
-       of hard-coding px sizes, so a single edit rebalances every screen.
-         11 micro   uppercase micro-labels, kbd hints, dense badges
-         12 label   table heads, chips, captions, status tags
-         13 support helper text, subtitles, secondary metadata
-         13.5 data  table cells and dense financial rows
-         14 body    paragraphs, controls, buttons, navigation
-         16 card    card titles, empty-state titles
-         20 section panel and section headings
-         24-30 page page titles (responsive)
-         22-28 figure KPI values (container-aware)
-         32-40 hero portfolio value */
-    --type-micro: 0.6875rem;
-    --type-label: 0.75rem;
-    --type-support: 0.8125rem;
-    --type-data: 0.84375rem;
-    --type-body: 0.875rem;
-    --type-card: 1rem;
-    --type-section: 1.25rem;
-    --type-page: clamp(1.5rem, 2vw, 1.875rem);
-    --type-figure: clamp(1.375rem, 1.8vw, 1.75rem);
-    --type-hero: clamp(2rem, 2.5vw, 2.5rem);
-    --lh-tight: 1.15;
-    --lh-snug: 1.35;
-    --lh-body: 1.5;
-    --lh-relaxed: 1.6;
-    --ease-drawer: cubic-bezier(.22, 1, .36, 1);
-    /* ── Surfaces & text ── */
-    --background:           40 30% 96.1%;
-    --foreground:           220 25% 12%;
-    --card:                 0 0% 100%;
-    --card-foreground:      var(--foreground);
-    --popover:              0 0% 100%;
-    --popover-foreground:   var(--foreground);
-    --surface-2:            40 22% 98%;
-    --surface-3:            36 16% 92%;
-    --secondary:            36 15% 93%;
-    --secondary-foreground: 222 18% 22%;
-    --muted:                var(--secondary);
-    --muted-foreground:     219 12% 36%;   /* 6.6:1 on white, 5.6:1 on surface-3 */
-    --faint-foreground:     220 8% 39%;    /* placeholders / captions, ≥4.5:1 */
-
-    /* ── Action colours ── ink actions and paper surfaces */
-    --primary:              218 42% 20%;
-    --primary-foreground:   0 0% 100%;
-    --accent:               40 45% 90%;    /* hover tint (shadcn semantics) */
-    --accent-foreground:    222 30% 16%;
-    --brand:                var(--primary);
-    --brand-strong:         218 42% 20%;    /* fill that carries white text (5:1) */
-    --brand-ink:            var(--ledger-gold-ink);
-    --brand-foreground:     0 0% 100%;
-    --on-brand:             0 0% 100%;
-    /* Accent chrome: the 3px rules, active indicators and tinted icon wells
-       that belong to the selected palette. They default to the Sovereign
-       Ledger gold here and are overwritten on :root by useAccent() whenever a
-       palette (including the default steel blue) is applied. */
-    --accent-line:          var(--ledger-gold);
-    --accent-line-ink:      var(--ledger-gold-ink);
-    --shadow-accent:        0 18px 36px -26px hsl(var(--ledger-gold-strong) / .42);
-    --destructive:          356 70% 42%;
-    --destructive-foreground: 0 0% 100%;
-
-    /* ── Borders & focus ── */
-    --border:               35 13% 84%;
-    --border-strong:        34 10% 70%;
-    --input:                220 9% 46%;   /* control boundary ≥3:1 on white + page */
-    --ring:                 var(--ledger-gold-ink);
-    --radius: 8px;
-    --radius-card: 12px;
-
-    /* ── Financial semantics (text-safe) ── */
-    --profit:               156 70% 24%;
-    --profit-foreground:    156 72% 10%;
-    --loss:                 356 70% 42%;
-    --loss-foreground:      356 70% 96%;
-    --warning:              32 92% 29%;
-    --warning-foreground:   32 92% 10%;
-
-    /* ── Charts ── cool, distinct series; `--chart-ink` is the dark bar colour */
-    --chart-1:              215 45% 32%;
-    --chart-2:              var(--ledger-gold-ink);
-    --chart-3:              181 50% 28%;
-    --chart-4:              18 46% 40%;
-    --chart-5:              220 10% 52%;
-    --chart-ink:            222 28% 14%;
-    --chart-grid:           222 30% 12% / .07;
-
-    /* ── Glass (nav + toolbar groups; cards stay opaque) ── */
-    --glass:                212 60% 99% / .62;
-    --glass-surface:        212 60% 99% / .86;
-    --glass-elevated:       212 60% 99% / .94;
-    --glass-overlay:        var(--popover);
-    --glass-border:         220 30% 30% / .13;
-    --glass-border-strong:  220 30% 30% / .20;
-    --glass-highlight:      inset 0 1px 0 hsl(0 0% 100% / .8);
-    /* Card surfaces: near-opaque, cool, one hairline and one soft shadow. The
-       top rim comes from a token so dark mode never inherits a white edge. */
-    --card-rim:             inset 0 1px 0 hsl(0 0% 100% / .6);
-    --card-veil:            none;
-    --card-sheen:           none;
-    --sheen-spot:           hsl(0 0% 100% / .3);
-    --shadow-card:          0 1px 2px hsl(222 30% 16% / .05);
-    /* On-night ink for the hero card, which keeps its dark glass in both themes. */
-    --on-night:             210 40% 98%;
-    --on-night-dim:         210 28% 78%;
-    --night-rim:            inset 0 1px 0 hsl(210 70% 100% / .14);
-    --blur-sm: 8px;
-    --blur-md: 14px;
-    --blur-lg: 16px;
-    --blur-pop: 22px;
-
-    /* Floating panels (menus, popovers, tooltips, search results): translucent,
-       blurred behind the panel only. Opaque enough to read over charts and cards. */
-    --glass-pop:            var(--popover);
-    --glass-pop-border:     220 24% 30% / .16;
-    /* Sheen = the glass highlight layers above the fill: subtle blue tint and soft white falloff.
-       Edge = inner light that separates the panel from the page. Shared by menus, popovers, dialogs. */
-    --glass-sheen:
-      radial-gradient(120% 90% at 0% 0%, hsl(var(--brand) / .14), transparent 60%),
-      linear-gradient(160deg, hsl(0 0% 100% / .65), hsl(214 60% 98% / 0) 55%);
-    --glass-edge: inset 0 1px 0 hsl(0 0% 100% / .95), inset 0 0 0 1px hsl(0 0% 100% / .38);
-    --shadow-pop: 0 1px 2px hsl(222 40% 20% / .06), 0 2px 10px hsl(222 40% 20% / .10);
-
-    /* ── Elevation ── */
-    --shadow-1: 0 1px 2px hsl(222 40% 20% / .05), 0 1px 1px hsl(222 40% 20% / .03);
-    --shadow-2: 0 3px 12px hsl(222 40% 20% / .08);
-    --shadow-3: 0 8px 24px hsl(222 40% 20% / .10);
-    --shadow-brand: var(--shadow-2);
-    --scrim: 222 30% 8%;
-    --focus-ring: 0 0 0 2px hsl(var(--background)), 0 0 0 4px hsl(var(--ring));
-
-    /* ── Gradients & atmosphere ── */
-    --grad-primary:       none;
-    --grad-primary-hover: none;
-    --grad-brand:         none;
-    /* Restrained cool page tints give the card system depth without a glow. */
-    --atmosphere:
-      radial-gradient(46rem 28rem at 88% -6%, hsl(var(--brand) / .05), transparent 62%);
-    --dot: 222 20% 12% / .05;
-
-    /* ── Motion ── */
-    --dur-fast: 125ms;
-    --dur: 160ms;
-    --dur-slow: 320ms;
+    --background: 220.00 35.29% 93.33%; /* #e8ecf4 */
+    --navigation: 0 0% 100%; /* #FFFFFF */
+    --header: 0 0% 100%; /* #FFFFFF */
+    --card: 0 0% 100%; /* #FFFFFF */
+    --popover: 0 0% 100%; /* #FFFFFF */
+    --selected: 217.50 44.44% 96.47%; /* #f2f5fa */
+    --hero: 223.40 62.67% 14.71%; /* #0e1b3d */
+    --hero-foreground: 0 0% 100%; /* #FFFFFF */
+    --hero-secondary: 233.846 100% 92.353%; /* #D8DCFF */
+    --foreground: 221.74 43.40% 10.39%; /* #0f1626 */
+    --muted-foreground: 220.00 20.45% 34.51%; /* #46526a */
+    --primary: 231.33 68.92% 49.22%; /* #2740d4 */
+    --primary-foreground: 0 0% 100%; /* #FFFFFF */
+    --border: 217.50 36.36% 91.37%; /* #e1e7f1 */
+    --input: 215.385 16.318% 46.863%; /* #64748B */
+    --profit: 162.931 93.548% 24.314%; /* #047857 */
+    --profit-surface: 151.765 80.952% 95.882%; /* #ECFDF5 */
+    --loss: 345.349 82.692% 40.784%; /* #BE123C */
+    --loss-surface: 355.714 100% 97.255%; /* #FFF1F2 */
+    --warning: 22.727 82.5% 31.373%; /* #92400E */
+    --warning-surface: 48 100% 96.078%; /* #FFFBEB */
+    --chart-5: 201.266 96.341% 32.157%; /* #0369A1 */
+    --chart-6: 215.294 19.318% 34.51%; /* #475569 */
+    --hero-contour: 0 0% 100% / .12;
+    --radius-small: 4px;
+    --font-ui: "Segoe UI", system-ui, sans-serif;
+    --space-unit: 4px;
+    --space-base: 8px;
+    --space-compact: 16px;
+    --space-section: 24px;
+    --radius-control: 12px;
+    --radius-pill: 9999px;
+    --radius-circle: 50%;
+    --radius-card: 20px;
+    --radius-hero: 20px;
+    --target: 44px;
+    --focus-width: 2px;
+    --focus-offset: 2px;
+    --motion-press: 100ms;
+    --motion-color: 220ms;
+    --motion-segment: 300ms;
+    --motion-pop-in: 350ms;
+    --motion-pop-out: 280ms;
+    --motion-dialog-in: 370ms;
+    --motion-dialog-out: 280ms;
     --ease-out: cubic-bezier(.16, 1, .3, 1);
-    --dur-route: 420ms;
-    --ease-route: cubic-bezier(.4, 0, .2, 1);
-    --dur-panel: 240ms;
-    --dur-feedback: 180ms;
-    --stagger-step: 15ms;
-    --dur-indicator: 240ms;
-    --ease-section: cubic-bezier(.33, 0, .2, 1);
-    --dur-hover: var(--dur);
-    --enter-y: 8px;
-    --dur-reveal: 640ms;
-    --ease-reveal: cubic-bezier(.65, 0, .25, 1);
-
-    /* -- Layers: scrim + dialogs < menus/popovers < tooltips (all above the page chrome) -- */
-    --z-overlay: 100;
-    --z-pop: 110;
-    --z-tip: 120;
-
-    /* ── Sidebar (shadcn sidebar component) ── */
-    --sidebar-background: 220 30% 98%;
-    --sidebar-foreground: 222 16% 26%;
-    --sidebar-primary: 222 32% 11%;
-    --sidebar-primary-foreground: 210 40% 98%;
-    --sidebar-accent: 220 22% 94%;
-    --sidebar-accent-foreground: 222 32% 11%;
-    --sidebar-border: 220 20% 90%;
-    --sidebar-ring: var(--ring);
-
-    /* ── Colour-value aliases ──
-       Feature components (FnOTable, HealthPanel, SymbolSearch, MarketIndexStrip…)
-       read these names. They live on :root so portalled dialogs resolve them. */
-    --bg-app: hsl(var(--background));
-    --bg-solid: hsl(var(--card));
-    --bg-card: hsl(var(--card));
-    --bg-surface: hsl(var(--surface-2));
-    --bg-hover: hsl(var(--surface-3));
-    --bg-input: hsl(var(--surface-2));
-    --bg-glass: hsl(var(--glass));
-    --bg-overlay: hsl(var(--popover) / .97);
-    --tx-900: hsl(var(--foreground));
-    --tx-700: hsl(var(--secondary-foreground));
-    --tx-600: hsl(var(--secondary-foreground));
-    --tx-500: hsl(var(--muted-foreground));
-    --tx-400: hsl(var(--muted-foreground));
-    --tx-300: hsl(var(--faint-foreground));
-    --bd-200: hsl(var(--border-strong));
-    --bd-100: hsl(var(--border));
-    --bd-50:  hsl(var(--border) / .6);
-    --bd-input: hsl(var(--input));
-    --brand-tint: hsl(var(--brand) / .10);
-    --accent-dim: hsl(var(--brand) / .10);
-    --accent-bd:  hsl(var(--brand) / .32);
-    --accent-fill: hsl(var(--brand-strong));
-    --accent-2: hsl(var(--chart-2));
-    --green: hsl(var(--profit));
-    --green-bg: hsl(var(--profit) / .10);
-    --green-bd: hsl(var(--profit) / .26);
-    --red: hsl(var(--loss));
-    --red-bg: hsl(var(--loss) / .09);
-    --red-bd: hsl(var(--loss) / .26);
-    --amber: hsl(var(--warning));
-    --amber-bg: hsl(var(--warning) / .10);
-    --amber-bd: hsl(var(--warning) / .28);
-    --sh-1: var(--shadow-1);
-    --sh-2: var(--shadow-2);
-    --sh-3: var(--shadow-3);
-    --r-sm: 6px; --r-md: var(--radius); --r-lg: 10px; --r-xl: var(--radius-card);
-    /* Portal-safe radius scale: sheets, popovers and dialogs render outside `.zf`,
-       so the workspace radius tokens must also resolve from :root. */
-    --zf-r-xs: var(--r-sm);
-    --zf-r-sm: var(--radius);
-    --zf-r-md: var(--r-lg);
-    --zf-r-lg: var(--radius-card);
-    --zf-r-xl: calc(var(--radius-card) + 2px);
-    --zf-r-2xl: var(--radius-panel);
-    --zf-r-pill: 999px;
-    --ff-body: 'Geist', -apple-system, system-ui, sans-serif;
-    --ff-mono: 'Geist Mono', 'SF Mono', ui-monospace, monospace;
-    --ff-display: 'Geist', -apple-system, system-ui, sans-serif;
+    --ease-std: cubic-bezier(.4, 0, .2, 1);
+    --shadow-1: 0 1px 2px rgb(18 28 60 / .05), 0 10px 28px -14px rgb(18 28 60 / .16);
+    --shadow-2: 0 4px 12px rgb(15 12 42 / .08);
+    --shadow-3: 0 8px 24px rgb(0 0 0 / .12);
+    --scrim: 240 30% 10%;
   }
 
   .dark {
-    --ledger-gold-ink: 40 60% 68%;
-    --ledger-mark-ink: 214 19% 43%;
-    --on-brand: 0 0% 100%;
-    --brand-foreground: var(--primary-foreground);
-    --background:           220 21% 5.5%;
-    --foreground:           36 24% 94%;
-    --card:                 222 14% 9.5%;
-    --card-foreground:      var(--foreground);
-    --popover:              222 14% 11%;
-    --popover-foreground:   var(--foreground);
-    --surface-2:            220 17% 12%;
-    --surface-3:            220 15% 16%;
-    --secondary:            220 16% 14%;
-    --secondary-foreground: 214 14% 82%;
-    --muted:                var(--secondary);
-    --muted-foreground:     216 13% 72%;
-    --faint-foreground:     216 10% 66%;
+    --hero-contour: 247.706 55.897% 61.765%; /* #7567D4 */
+    --background: 224.00 51.72% 5.69%; /* #070b16 */
+    --navigation: 227.27 52.38% 12.35%; /* #0f1630 */
+    --header: 227.27 52.38% 12.35%; /* #0f1630 */
+    --card: 227.27 52.38% 12.35%; /* #0f1630 */
+    --popover: 227.27 52.38% 12.35%; /* #0f1630 */
+    --selected: 227.44 48.31% 17.45%; /* #172042 */
+    --hero: 227.14 65.63% 25.10%; /* #16286a */
+    --hero-foreground: 0 0% 100%; /* #FFFFFF */
+    --hero-secondary: 233.846 100% 92.353%; /* #D8DCFF */
+    --foreground: 222.86 70.00% 96.08%; /* #eef2fc */
+    --muted-foreground: 222.44 31.30% 74.31%; /* #a9b5d2 */
+    --primary: 229.47 100.00% 74.31%; /* #7c93ff */
+    --primary-foreground: 226.83 74.55% 10.78%; /* #071030 */
+    --border: 224.00 37.19% 23.73%; /* #263253 */
+    --input: 215 20.225% 65.098%; /* #94A3B8 */
+    --profit: 156.198 71.598% 66.863%; /* #6EE7B7 */
+    --profit-surface: 178.333 50% 14.118%; /* #123635 */
+    --loss: 352.584 95.699% 81.765%; /* #FDA4AF */
+    --loss-surface: 317.838 39.785% 18.235%; /* #411C36 */
+    --warning: 45.943 96.685% 64.51%; /* #FCD34D */
+    --warning-surface: 33.6 28.09% 17.451%; /* #392E20 */
+    --chart-5: 198.438 93.204% 59.608%; /* #38BDF8 */
+    --chart-6: 215 20.225% 65.098%; /* #94A3B8 */
+  }
 
-    --primary:              40 60% 65%;
-    --primary-foreground:   222 30% 8%;
-    --accent:               37 23% 18%;
-    --accent-foreground:    210 30% 92%;
-    --brand:                var(--primary);
-    --brand-strong:         218 38% 26%;
-    --brand-ink:            var(--ledger-gold-ink);
-    --accent-line:          var(--ledger-gold);
-    --accent-line-ink:      var(--ledger-gold-ink);
-    --shadow-accent:        0 18px 36px -26px hsl(var(--ledger-gold) / .38);
-    --destructive:          356 72% 63%;
-    --destructive-foreground: 24 12% 9%;
-
-    --border:               218 14% 22%;
-    --border-strong:        219 12% 35%;
-    --input:                217 11% 54%;
-    --ring:                 var(--ledger-gold-ink);
-
-    --profit:               152 62% 56%;
-    --profit-foreground:    152 58% 92%;
-    --loss:                 356 86% 68%;
-    --loss-foreground:      356 76% 94%;
-    --warning:              38 92% 62%;
-    --warning-foreground:   38 88% 94%;
-
-    --chart-1:              212 52% 71%;
-    --chart-2:              var(--ledger-gold);
-    --chart-3:              178 40% 60%;
-    --chart-4:              18 56% 68%;
-    --chart-5:              216 12% 62%;
-    --chart-ink:            210 18% 84%;
-    --chart-grid:           210 40% 100% / .07;
-
-    --glass:                222 14% 9% / .86;
-    --glass-surface:        222 14% 9.5% / .92;
-    --glass-elevated:       222 14% 11% / .96;
-    --glass-overlay:        var(--popover);
-    --glass-border:         210 30% 100% / .08;
-    --glass-border-strong:  210 30% 100% / .12;
-    --glass-highlight:      inset 0 1px 0 hsl(210 60% 100% / .05);
-    /* Dark cards are ink with a hairline, never a white rim. */
-    --card-rim:             inset 0 1px 0 hsl(210 60% 100% / .04);
-    --card-veil:            none;
-    --card-sheen:           none;
-    --sheen-spot:           hsl(210 60% 100% / .04);
-    --shadow-card:          0 1px 2px hsl(222 40% 2% / .35);
-    --on-night:             210 40% 98%;
-    --on-night-dim:         210 24% 76%;
-    --night-rim:            inset 0 1px 0 hsl(210 70% 100% / .12);
-    --glass-pop:            var(--popover);
-    --glass-pop-border:     210 30% 100% / .10;
-    --glass-sheen:
-      linear-gradient(160deg, hsl(210 60% 100% / .04), transparent 45%);
-    --glass-edge: inset 0 1px 0 hsl(210 60% 100% / .08), inset 0 0 0 1px hsl(210 40% 100% / .03);
-    --shadow-pop: 0 1px 2px hsl(222 60% 3% / .30), 0 8px 20px -8px hsl(222 60% 3% / .45);
-
-    --shadow-1: 0 1px 2px hsl(222 60% 3% / .25);
-    --shadow-2: 0 2px 8px hsl(222 60% 3% / .22);
-    --shadow-3: 0 6px 18px hsl(222 60% 3% / .28);
-    --shadow-brand: var(--shadow-2);
-    --scrim: 222 30% 3%;
-
-    --grad-primary:       none;
-    --grad-primary-hover: none;
-    --atmosphere:
-      radial-gradient(46rem 28rem at 88% -8%, hsl(var(--brand) / .06), transparent 62%);
-    --dot: 210 40% 100% / .035;
-
-    --sidebar-background: 222 30% 8%;
-    --sidebar-foreground: 214 16% 78%;
-    --sidebar-primary: 210 30% 95%;
-    --sidebar-primary-foreground: 222 30% 9%;
-    --sidebar-accent: 222 24% 14%;
-    --sidebar-accent-foreground: 210 30% 95%;
-    --sidebar-border: 220 16% 16%;
+  /* Bind aliases at each theme boundary, never at the dashboard mount. */
+  :root, .dark {
+    /* Approved categorical order. Slots 5 and 6 remain overflow compatibility colors. */
+    --chart-1: var(--primary);
+    --chart-2: var(--profit);
+    --chart-3: var(--warning);
+    --chart-4: var(--loss);
+    --card-foreground: var(--foreground);
+    --popover-foreground: var(--foreground);
+    --secondary: var(--selected);
+    --secondary-foreground: var(--foreground);
+    --muted: var(--background);
+    --accent: var(--selected);
+    --accent-foreground: var(--foreground);
+    --destructive: var(--loss);
+    --destructive-foreground: var(--card);
+    --profit-foreground: var(--card);
+    --loss-foreground: var(--card);
+    --warning-foreground: var(--card);
+    --flat: var(--foreground);
+    --neutral: var(--muted-foreground);
+    --unavailable: var(--muted-foreground);
+    --ring: var(--primary);
+    --radius: var(--radius-card);
+    --sidebar-background: var(--navigation);
+    --sidebar-foreground: var(--foreground);
+    --sidebar-primary: var(--primary);
+    --sidebar-primary-foreground: var(--primary-foreground);
+    --sidebar-accent: var(--selected);
+    --sidebar-accent-foreground: var(--primary);
+    --sidebar-border: var(--border);
     --sidebar-ring: var(--ring);
+    --glass-surface: var(--card);
+    --glass-elevated: var(--popover);
+    --glass-overlay: var(--popover);
+    --glass-border: var(--border);
+    --glass-border-strong: var(--border);
+    --glass-highlight: 0 0 0 transparent;
+    --blur-sm: 0px;
+    --blur-md: 0px;
+    --blur-lg: 0px;
+    --blur: 0px;
+    --atmosphere: none;
+    --dur-fast: var(--motion-color);
+    --dur: var(--motion-dialog-in);
+    --dur-slow: var(--motion-dialog-in);
+    --focus-ring: 0 0 0 var(--focus-offset) hsl(var(--card)), 0 0 0 4px hsl(var(--ring));
   }
 }
+
 @layer base {
   * { @apply border-border; }
-  html { scroll-behavior: smooth; overflow-x: clip; color-scheme: light; }
-  html.dark { color-scheme: dark; }
+  html { scroll-behavior: smooth; overflow-x: hidden; }
   body {
     @apply bg-background text-foreground antialiased;
-    font-family: var(--ff-body);
-    font-feature-settings: "cv01","cv02","ss01";
-    /* clip, not hidden: hidden turns body into a scroll container, which
-       silently disables every position: sticky descendant. */
-    overflow-x: clip;
+    font-family: var(--font-ui);
+    font-variant-numeric: lining-nums tabular-nums;
+    overflow-x: hidden;
     -webkit-overflow-scrolling: touch;
   }
-  .font-mono { font-family: 'Geist Mono', monospace; }
-  table { font-variant-numeric: lining-nums tabular-nums; }
-  ::selection { background: hsl(var(--brand) / .28); }
+  .font-mono { font-family: var(--font-ui); }
+  .font-serif { font-family: var(--font-ui); }
 }
 
 @layer components {
@@ -401,7 +166,7 @@
     background-color: hsl(var(--background));
     background-image: var(--atmosphere);
   }
-  /* Full-page canvases keep the light fixed while content scrolls. */
+  /* Preserve legacy canvas hooks. */
   .atmosphere-bg { background-attachment: fixed; }
 
   /* ── Glass surfaces (level 1 → 3). Opaque fallback lives at file end. ── */
@@ -409,47 +174,27 @@
   .glass-elevated,
   .glass-overlay {
     border: 1px solid hsl(var(--glass-border));
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
   }
   .glass-surface {
-    background-color: hsl(var(--card));
+    background-color: hsl(var(--glass-surface));
     box-shadow: var(--glass-highlight), var(--shadow-1);
   }
   .glass-elevated {
     background-color: hsl(var(--glass-elevated));
-    box-shadow: var(--shadow-1);
+    box-shadow: var(--glass-highlight), var(--shadow-2);
   }
   .glass-overlay {
     background-color: hsl(var(--glass-overlay));
-    background-image: none;
     border-color: hsl(var(--glass-border-strong));
-    box-shadow: var(--shadow-3);
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
+    box-shadow: var(--glass-highlight), var(--shadow-3);
   }
-  /* Floating panels: shared by every menu, popover, select, tooltip and search list. */
-  .glass-pop {
-    background-color: hsl(var(--glass-pop));
-    background-image: none;
-    border: 1px solid hsl(var(--glass-pop-border));
-    box-shadow: var(--shadow-pop);
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-  }
-  /* Fill that always carries white text (used with `text-white` on CTAs).
-     !important so it wins over the Button's default gradient utility. */
   .gradient-primary {
-    background-color: hsl(var(--brand-strong));
-    background-image: var(--grad-brand) !important;
-  }
-  .gradient-primary:hover {
-    filter: brightness(1.08);
+    background: hsl(var(--primary));
+    color: hsl(var(--primary-foreground)) !important;
   }
 
-  /* Tint only. The dialog panel carries the blur; the page behind stays sharp. */
   .glass-scrim {
-    background-color: hsl(var(--scrim) / .46);
+    background-color: hsl(var(--scrim) / .5);
   }
 
   /* ── STAT CARD ── */
@@ -458,10 +203,9 @@
     background: hsl(var(--card));
     border: 1px solid hsl(var(--border));
     border-radius: var(--radius);
-    padding: 1.125rem 0.625rem;
+    padding: 1.125rem 1.25rem;
     overflow: hidden;
     cursor: default;
-    transition: border-color var(--dur-fast) ease, background-color var(--dur-fast) ease;
   }
   .stat-card::before {
     content: '';
@@ -469,41 +213,27 @@
     top: 0; left: 0; right: 0;
     height: 2px;
     border-radius: 2px 2px 0 0;
-    background: linear-gradient(90deg, hsl(var(--brand)) 0%, hsl(var(--brand) / 0.3) 100%);
+    background: linear-gradient(90deg, hsl(var(--primary)) 0%, hsl(var(--primary) / 0.3) 100%);
     opacity: 0;
     transition: opacity 0.22s ease;
   }
-  .stat-card:hover {
-    border-color: hsl(var(--border-strong));
-    box-shadow: none;
-    transform: none;
-  }
-  .stat-card:hover::before { opacity: 1; }
-
   .stat-card-profit::before { background: hsl(var(--profit)); opacity: 1; }
   .stat-card-loss::before   { background: hsl(var(--loss)); opacity: 1; }
 
   /* ── GLASS CARD ── */
   .glass-card {
-    background-color: hsl(var(--card));
+    background-color: hsl(var(--glass-surface));
     border: 1px solid hsl(var(--glass-border));
     border-radius: var(--radius);
     box-shadow: var(--glass-highlight), var(--shadow-1);
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
     overflow: hidden;
-    transition: border-color var(--dur-fast) ease, background-color var(--dur-fast) ease;
+    transition: box-shadow 0.22s ease, border-color 0.22s ease;
   }
-  .glass-card:hover {
-    border-color: hsl(var(--border-strong));
-    box-shadow: var(--shadow-1);
-  }
+
 
   /* ── HEADER GLASS ── */
   .header-glass {
-    background: hsl(var(--background) / 0.92);
-    backdrop-filter: blur(24px) saturate(180%);
-    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    background: hsl(var(--header));
     border-bottom: 1px solid hsl(var(--border));
   }
 
@@ -518,7 +248,7 @@
     background: hsl(var(--primary));
     color: hsl(var(--primary-foreground));
     border-radius: calc(var(--radius) - 1px);
-    box-shadow: 0 2px 12px hsl(var(--brand) / 0.35);
+    box-shadow: 0 2px 12px hsl(var(--primary) / 0.35);
   }
 
   /* ── SIDEBAR ── */
@@ -534,7 +264,7 @@
     flex-direction: column;
     background: hsl(var(--sidebar-background));
     border-right: 1px solid hsl(var(--sidebar-border));
-    box-shadow: 16px 0 48px hsl(var(--scrim) / 0.4);
+    box-shadow: 16px 0 48px hsl(222 38% 4% / 0.4);
     max-height: 100dvh;
     overflow-y: auto;
   }
@@ -550,8 +280,7 @@
 
   .sidebar-overlay {
     position: fixed; inset: 0; z-index: 99;
-    background: hsl(var(--scrim) / 0.55);
-    backdrop-filter: blur(4px);
+    background: hsl(222 38% 4% / 0.55);
     opacity: 0; pointer-events: none;
     transition: opacity 0.28s ease;
   }
@@ -561,13 +290,12 @@
   /* ── BOTTOM NAV ── */
   .bottom-nav-glass {
     background: hsl(var(--card) / 0.95);
-    backdrop-filter: blur(20px);
     border-top: 1px solid hsl(var(--border));
-    box-shadow: 0 -4px 20px hsl(var(--scrim) / 0.06);
+    box-shadow: 0 -4px 20px hsl(222 38% 4% / 0.06);
   }
   .dark .bottom-nav-glass {
     background: hsl(var(--card) / 0.96);
-    box-shadow: 0 -4px 20px hsl(var(--scrim) / 0.3);
+    box-shadow: 0 -4px 20px hsl(222 38% 4% / 0.3);
   }
 
   /* ── TABLE OVERRIDES (wc-ctnr) ── */
@@ -579,21 +307,21 @@
   .wc-ctnr th {
     height: auto !important;
     padding: 10px 16px !important;
-    font-size: var(--type-label) !important;
-    font-weight: 600 !important;
+    font-size: 9.5px !important;
+    font-weight: 700 !important;
     text-transform: uppercase !important;
-    letter-spacing: 0.06em !important;
+    letter-spacing: 0.09em !important;
     color: hsl(var(--muted-foreground)) !important;
     background: hsl(var(--muted)) !important;
     border-bottom: 1px solid hsl(var(--border)) !important;
     white-space: nowrap;
     vertical-align: middle !important;
     position: sticky; top: 0; z-index: 2;
-    font-family: 'Geist Mono', monospace !important;
+    font-family: var(--font-ui) !important;
   }
   .wc-ctnr td {
-    padding: 11px 16px !important;
-    font-size: var(--type-data) !important;
+    padding: 12px 16px !important;
+    font-size: 13px !important;
     border-bottom: 1px solid hsl(var(--border)) !important;
     vertical-align: middle !important;
     line-height: 1.4;
@@ -623,40 +351,15 @@
 
   /* ── Typography helpers ── */
   .table-header {
-    font-size: var(--type-label);
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
+    @apply text-[10px] font-semibold uppercase tracking-widest;
     color: hsl(var(--muted-foreground));
   }
 
   /* ── Dropdown ── */
-  /* Popper wrappers copy z-index from the panel itself (--z-pop / --z-tip in the ui primitives). */
-
-  /* ── Animations ── */
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(12px); }
-    to   { opacity: 1; transform: translateY(0); }
+  [data-radix-popper-content-wrapper] {
+    z-index: 999999 !important;
+    position: fixed !important;
   }
-  @keyframes shimmer {
-    0%   { transform: translateX(-100%) skewX(-12deg); }
-    100% { transform: translateX(250%)  skewX(-12deg); }
-  }
-  @keyframes pulseGlow {
-    0%, 100% { opacity: 1; }
-    50%       { opacity: 0.55; }
-  }
-
-  .animate-fade-up    { animation: fadeUp 0.36s cubic-bezier(0.22, 1, 0.36, 1) both; }
-  .animate-pulse-glow { animation: pulseGlow 2s ease-in-out infinite; }
-
-  .stagger > *:nth-child(1) { animation-delay: 0ms; }
-  .stagger > *:nth-child(2) { animation-delay: 55ms; }
-  .stagger > *:nth-child(3) { animation-delay: 110ms; }
-  .stagger > *:nth-child(4) { animation-delay: 165ms; }
-  .stagger > *:nth-child(5) { animation-delay: 220ms; }
-  .stagger > *:nth-child(6) { animation-delay: 275ms; }
-  .stagger > *:nth-child(7) { animation-delay: 330ms; }
 
   /* ── Scrollbars ── */
   .scroll-x-mobile {
@@ -666,33 +369,17 @@
   }
   .scroll-x-mobile::-webkit-scrollbar { display: none; }
 
-  /* ── Smooth transitions ── */
-  *, *::before, *::after {
-    transition-property: background-color, border-color, color, box-shadow;
-    transition-duration: 160ms;
-    transition-timing-function: ease;
-  }
-  /* Scoped to no-preference: a layered !important would otherwise beat the
-     unlayered reduced-motion override at the end of this file. */
-  @media (prefers-reduced-motion: no-preference) {
-    button, a, input, select, textarea {
-      transition-duration: var(--dur-hover) !important;
-    }
-  }
-  /* Deliberately transform-animated elements opt out of the global transition.
-     The sliding nav indicator sets its own transform transition, so it must not
-     be included here. */
-  .animate-fade-up { transition-property: none !important; }
-
   button, a { -webkit-tap-highlight-color: transparent; }
-  button:active { opacity: 0.82; transform: scale(0.97); }
-  *:focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: 2px; }
+  .control-feedback { transition-duration: var(--motion-color); }
+  .control-feedback:active { transition-duration: var(--motion-press); }
+  .segment-feedback { transition-duration: var(--motion-segment); }
+  *:focus-visible { outline: var(--focus-width) solid hsl(var(--ring)); outline-offset: var(--focus-offset); }
 
   @media (max-width: 640px) {
     .stat-card { padding: 0.875rem 1rem; }
   }
   @media (min-width: 1280px) {
-    .stat-card { padding: 0.625rem 1.375rem; }
+    .stat-card { padding: 1.25rem 1.375rem; }
   }
 }
 
@@ -700,21 +387,7 @@
 * { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
 
 /* Tabular figures wherever the codebase marks numbers as mono */
-.font-mono, .tabular-nums { font-variant-numeric: tabular-nums; }
-
-/* Readability fallback: no blur support or reduced transparency → opaque glass. */
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  :root, .dark {
-    --glass-surface: var(--card); --glass-elevated: var(--popover); --glass-overlay: var(--popover); --glass-pop: var(--popover);
-    --glass-sheen: linear-gradient(transparent, transparent);
-  }
-}
-@media (prefers-reduced-transparency: reduce) {
-  :root, .dark {
-    --glass-surface: var(--card); --glass-elevated: var(--popover); --glass-overlay: var(--popover); --glass-pop: var(--popover);
-    --glass-sheen: linear-gradient(transparent, transparent);
-  }
-}
+.font-mono, .tabular-nums { font-variant-numeric: lining-nums tabular-nums; }
 
 /* Honour reduced-motion app-wide (Radix/tailwindcss-animate, toasts, hovers). */
 @media (prefers-reduced-motion: reduce) {
@@ -723,282 +396,14 @@
     animation-duration: 1ms !important;
     animation-delay: 0ms !important;
     animation-iteration-count: 1 !important;
-    transition-delay: 0ms !important;
     transition-duration: 1ms !important;
+    transition-delay: 0ms !important;
   }
-  button:active { transform: none; }
+
 }
 
-/* ── Route transitions ─────────────────────────────────────────────────────────
-   Coordinated exit + enter between routed views (see RouteTransition.tsx). With
-   View Transitions the outgoing view fades away while the incoming one settles;
-   without it (or under reduced motion) only the entrance runs. Scoped to
-   html[data-route-transition] so it never shares rules with the theme reveal. */
-@keyframes zf-route-in {
-  from { opacity: 0; transform: translate3d(0, var(--enter-y), 0); }
-  to   { opacity: 1; transform: none; }
-}
-@keyframes zf-route-out {
-  to { opacity: 0; transform: translate3d(-8px, 0, 0); filter: blur(2px); }
-}
-@keyframes zf-route-in-vt {
-  from { opacity: 0; transform: translate3d(10px, 0, 0); filter: blur(2px); }
-  to   { opacity: 1; transform: none; filter: none; }
-}
-.zf-route { animation: zf-route-in var(--dur-route) var(--ease-route) backwards; }
-/* The landing sequence owns its timing. Keep generic route motion elsewhere. */
-.zf-route:has(.zl-hero) { animation: none; }
-.zf-route .zf-in, .zf-route .animate-fade-up { animation: none; }
-@media (prefers-reduced-motion: no-preference) {
-  html[data-route-transition]::view-transition-old(root),
-  html[data-route-transition]::view-transition-new(root) { mix-blend-mode: normal; }
-  html[data-route-transition]::view-transition { pointer-events: none; }
-  html[data-route-transition]::view-transition-old(root) {
-    z-index: 1;
-    animation: zf-route-out var(--dur-route) var(--ease-route) both;
-  }
-  html[data-route-transition]::view-transition-new(root) {
-    z-index: 2;
-    animation: zf-route-in-vt var(--dur-route) var(--ease-route) both;
-  }
-}
-@media (prefers-reduced-motion: reduce) { .zf-route { animation: none; } }
-
-/* ── Theme reveal ──────────────────────────────────────────────────────────────
-   View Transitions API (see src/hooks/useThemeReveal.ts). The browser freezes the old page,
-   applies the new theme underneath, then the NEW page is clipped to a circle that grows from
-   the clicked control (--reveal-x/y/r are set by the hook in viewport pixels). Old stays
-   still beneath, new sits on top, so the target theme is revealed, never hidden.
-   Only runs while html[data-theme-reveal] is set, and never under reduced motion. */
-@media (prefers-reduced-motion: no-preference) {
-  html[data-theme-reveal]::view-transition-old(root),
-  html[data-theme-reveal]::view-transition-new(root) {
-    animation: none;
-    mix-blend-mode: normal;
-  }
-  /* Clicks fall through to the live page during the reveal, so the app stays responsive. */
-  html[data-theme-reveal]::view-transition { pointer-events: none; }
-  html[data-theme-reveal]::view-transition-old(root) { z-index: 1; }
-  html[data-theme-reveal]::view-transition-new(root) {
-    z-index: 2;
-    animation: zf-reveal var(--dur-reveal) var(--ease-reveal) both;
-  }
-}
-@keyframes zf-reveal {
-  from { clip-path: circle(0px at var(--reveal-x) var(--reveal-y)); }
-  to   { clip-path: circle(var(--reveal-r) at var(--reveal-x) var(--reveal-y)); }
-}
-@media (prefers-reduced-motion: reduce) {
-  html::view-transition-group(*), html::view-transition-old(*), html::view-transition-new(*) { animation: none !important; }
-}
-
-.zf-route h1:focus, .zf-route h1:focus-visible { outline: none; box-shadow: none; }
-
-.zf-sr-only {
-  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden;
-  clip: rect(0,0,0,0); white-space: nowrap; border: 0;
-}
-
-@keyframes zf-fade { from { opacity: 0; } to { opacity: 1; } }
-
-/* ── Skeleton loading system (shared across pre-load shell and lazy sections) ── */
-.zf-skeleton-block { position: relative; overflow: hidden; border-radius: 8px; background: hsl(var(--surface-3)); flex-shrink: 0; }
-.zf-skeleton-block::after {
-  content: ""; position: absolute; inset: 0; transform: translateX(-100%);
-  background: linear-gradient(90deg, transparent, hsl(var(--card) / .55), transparent);
-  animation: zf-skeleton-shimmer 1.5s ease-in-out infinite;
-}
-.zf-skeleton-text { display: flex; flex-direction: column; gap: 8px; }
-@keyframes zf-skeleton-shimmer { to { transform: translateX(100%); } }
-@media (prefers-reduced-motion: reduce) { .zf-skeleton-block::after { animation: none; opacity: 0; } }
-
-.zf-shell-skel {
-  display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0; padding: 0;
-  min-height: 100dvh; align-items: stretch;
-  background-color: hsl(var(--background));
-}
-.zf-skel-rail {
-  display: flex; flex-direction: column; align-items: stretch; gap: 14px;
-  width: 228px; height: calc(100dvh - 20px); margin: 10px 0 10px 10px; padding: 14px 10px;
-  border-radius: var(--radius-panel); background: hsl(var(--card));
-  border: 1px solid hsl(var(--border)); box-shadow: var(--shadow-card);
-}
-.zf-skel-rail-links { display: flex; flex-direction: column; gap: 7px; margin-top: 12px; }
-.zf-main-skel { display: flex; flex-direction: column; gap: 16px; min-width: 0; padding-bottom: 40px; }
-.zf-skel-top {
-  display: flex; align-items: center; gap: 12px; min-height: 56px;
-  margin: 8px 10px 0; padding: 6px 12px;
-  background: hsl(var(--card)); border: 1px solid hsl(var(--border));
-  border-radius: var(--radius-card); box-shadow: var(--shadow-card);
-}
-.zf-skel-pills { display: flex; gap: 8px; margin-left: auto; }
-.zf-skel-head { display: flex; flex-direction: column; gap: 10px; padding: 8px 4px; margin-inline: var(--page-inset); }
-.zf-skel-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-inline: var(--page-inset); }
-.zf-skel-card {
-  display: flex; flex-direction: column; gap: 12px; padding: 18px; min-width: 0;
-  border-radius: var(--radius-card); background: hsl(var(--card));
-  border: 1px solid hsl(var(--border)); box-shadow: var(--shadow-card);
-}
-.zf-skel-columns { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(240px, .7fr); gap: 16px; align-items: start; margin-inline: var(--page-inset); }
-.zf-skel-holdings { gap: 14px; }
-.zf-skel-row { display: flex; align-items: center; gap: 12px; min-height: 56px; padding-top: 10px; border-top: 1px solid hsl(var(--border)); }
-.zf-skel-stack { display: flex; flex-direction: column; gap: 16px; }
-/* Loading state for a lazily fetched section: same card vocabulary as the
-   shell skeleton, sized for a panel rather than a whole page. */
-.zf-section-skel { display: flex; flex-direction: column; gap: 16px; animation: zf-fade var(--dur-fast) var(--ease-out) both; }
-.zf-section-skel .zf-skel-card { box-shadow: none; }
-@media (max-width: 1200px) and (min-width: 769px) {
-  .zf-skel-rail { width: 216px; }
-}
-@media (max-width: 1100px) {
-  .zf-skel-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .zf-skel-columns { grid-template-columns: 1fr; }
-}
-@media (max-width: 768px) {
-  .zf-shell-skel { grid-template-columns: 1fr; }
-  .zf-skel-rail, .zf-skel-pills { display: none; }
-  .zf-skel-top { margin: 6px 8px 0; min-height: 52px; padding: 6px 10px; }
-  .zf-skel-head, .zf-skel-cards, .zf-skel-columns { margin-inline: 14px; }
-  .zf-main-skel { padding-bottom: max(18px, env(safe-area-inset-bottom)); }
-}
-@media (max-width: 520px) {
-  .zf-skel-cards { grid-template-columns: minmax(0, 1fr); }
-}
-
-.zf-broker-skel-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
-   @media (max-width: 1100px) { .zf-broker-skel-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.zf-broker-skel-tile {
-  display: flex; flex-direction: column; gap: 14px; padding: 20px;
-  border-radius: var(--zf-r-xl); background: hsl(var(--card)); border: 1px solid hsl(var(--border));
-}
-.zf-broker-skel-id { display: flex; align-items: center; gap: 12px; min-width: 0; }
-.zf-broker-skel-lines { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
-@media (max-width: 700px) { .zf-broker-skel-grid { grid-template-columns: 1fr; } }
-
-/* ── KPI tile ──────────────────────────────────────────────────────────────────
-   The compact financial metric block (see src/components/ui/kpi-stat.tsx).
-   Numbers are the product here: the figure uses tabular numerals at a fixed
-   scale, so a column of tiles aligns digit-for-digit, and the delta sits on the
-   same baseline as the hint. Colour is applied by the component's tone class,
-   never hard-coded here. */
-.zf-kpi {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  padding: var(--space-4) var(--panel-pad);
-  border-radius: var(--radius-card);
-  border: var(--stroke) solid hsl(var(--border));
-  background: hsl(var(--card));
-  box-shadow: var(--card-rim), var(--shadow-1);
-}
-.zf-kpi-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.zf-kpi-label {
-  font-size: var(--type-label);
-  font-weight: 600;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
-  color: hsl(var(--muted-foreground));
-}
-.zf-kpi-action { display: inline-flex; align-items: center; color: hsl(var(--muted-foreground)); }
-.zf-kpi-value {
-  font-family: var(--ff-mono);
-  font-size: var(--type-figure);
-  font-weight: 600;
-  line-height: 1.15;
-  font-variant-numeric: tabular-nums;
-}
-.zf-kpi-foot { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
-.zf-kpi-delta {
-  font-family: var(--ff-mono);
-  font-size: var(--type-support);
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-}
-.zf-kpi-hint { font-size: var(--type-label); color: hsl(var(--muted-foreground)); }
-
-/* ── Tilt card ─────────────────────────────────────────────────────────────────
-   Pointer-responsive depth (see src/components/ui/tilt-card.tsx). The component
-   writes --tilt-x/--tilt-y/--tilt-lift/--spot-* and only attaches listeners on a
-   fine pointer without reduced motion; the defaults below are the resting state,
-   so a card that never receives a pointer still renders correctly.
-
-   Transform-only on purpose: nothing here can affect layout, and the surface
-   never intercepts pointer events. */
-.zf-tilt {
-  --tilt-x: 0deg;
-  --tilt-y: 0deg;
-  --tilt-lift: 0px;
-  --spot-x: 50%;
-  --spot-y: 50%;
-  position: relative;
-  transform: perspective(var(--tilt-perspective, 900px))
-    rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) translate3d(0, calc(var(--tilt-lift) * -1), 0);
-  transition: transform var(--dur) var(--ease-out);
-  transform-style: preserve-3d;
-  will-change: transform;
-}
-/* The highlight tracks the pointer. Purely decorative, so it is hidden from AT
-   and never sits over content that needs selecting. */
-.zf-tilt-spot {
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  opacity: 0;
-  background: radial-gradient(
-    220px circle at var(--spot-x) var(--spot-y),
-    hsl(var(--brand) / .10),
-    transparent 62%
-  );
-  transition: opacity var(--dur) var(--ease-out);
-}
-.zf-tilt:hover .zf-tilt-spot { opacity: 1; }
-@media (prefers-reduced-motion: reduce) {
-  .zf-tilt { transform: none; will-change: auto; transition: none; }
-  .zf-tilt-spot { display: none; }
-}
-
-
-/* Enterprise baseline: cool matte surfaces, explicit input sizing and native touch behavior. */
-html, body, #root { min-height: 100%; }
-html { overscroll-behavior-y: none; -webkit-tap-highlight-color: transparent; }
-body { min-height: 100dvh; overscroll-behavior-y: none; }
-button, a, [role="button"] { touch-action: manipulation; }
-button, [role="button"], .zf-rbtn, .zf-iconbtn { user-select: none; -webkit-user-select: none; }
-input, textarea, select { min-width: 0; }
-@media (pointer: coarse) {
-  /* 16px is the floor that stops iOS zooming the viewport when a control takes
-     focus. Controls are also matched with [class] so a single component class
-     cannot pull them under the floor; the two-class component rules that can
-     still win are raised where they are declared. */
-  input, textarea, select,
-  input[class], textarea[class], select[class] { font-size: 16px; }
-}
-@media (hover: hover) and (pointer: fine) {
-  .glass-card:hover { border-color: hsl(var(--border-strong)); box-shadow: var(--shadow-1); }
-  .stat-card:hover { transform: none; box-shadow: none; }
-}
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { scroll-behavior: auto !important; }
-}
-
-@media (forced-colors: active) {
-  *:focus-visible { outline: 2px solid Highlight !important; outline-offset: 2px; }
-  button, a, input, select, textarea, [role="button"], [role="tab"], [role="checkbox"] {
-    forced-color-adjust: auto;
-  }
-  .zf-card, .glass-card, .glass-overlay, .glass-pop, [role="dialog"], .zl-preview, .zl-pv-card, .zl-final {
-    border: 1px solid CanvasText !important;
-  }
-  .zf-rbtn[aria-current="page"],
-  [role="tab"][aria-selected="true"],
-  [aria-pressed="true"],
-  .zf-pill-active {
-    outline: 2px solid Highlight !important;
-    outline-offset: -2px;
-  }
-  .zf-dot, .zl-pulse, .zf-market i, .zf-status i, .zf-meter-seg, .zf-legend-dot {
-    forced-color-adjust: none;
-    border: 1px solid CanvasText;
-  }
-}
+/* Radix state attributes also apply to portals outside the shell. */
+.glass-elevated[data-state="open"] { animation-duration: var(--motion-pop-in); }
+.glass-elevated[data-state="closed"] { animation-duration: var(--motion-pop-out); }
+.glass-overlay[data-state="open"] { animation-duration: var(--motion-dialog-in); }
+.glass-overlay[data-state="closed"] { animation-duration: var(--motion-dialog-out); }

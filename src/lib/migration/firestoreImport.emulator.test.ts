@@ -2,16 +2,8 @@
 import { beforeAll, beforeEach, describe, expect, it } from "vitest";
 import bcrypt from "bcryptjs";
 import { buildSyntheticFixture, type SyntheticFixture, type UidMapping } from "./fixture";
-import { buildImportPlan, type ExistingDocuments, type ImportInput } from "./importPlan";
-import type { Firestore } from "firebase-admin/firestore"
-// firebase-admin's Firestore client comes from @google-cloud/firestore, an
-// OPTIONAL dependency: a plain `npm ci` (as on CI) does not install it, so the
-// module graph is imported lazily in beforeAll — after the emulator gate below
-// has decided whether this suite runs at all. Loading it at file scope would
-// throw "Cannot find module '@google-cloud/firestore'" during collection and
-// fail the default test run in every environment without the emulator.
-let getAdminDb: () => Firestore;
-let applyImportPlan: typeof import("./firestoreImport").applyImportPlan;
+import { buildImportPlan, type ImportInput } from "./importPlan";
+import { initAdminForEmulator, getAdminDb, applyImportPlan, assertEmulatorOnly } from "./firestoreImport";
 
 /**
  * Firestore-emulator integration test for the importer.
@@ -38,12 +30,9 @@ const mapping: UidMapping = {
 };
 
 d("firestoreImport (emulator)", () => {
-  beforeAll(async () => {
-    const firestoreImport = await import("./firestoreImport");
-    firestoreImport.assertEmulatorOnly();
-    firestoreImport.initAdminForEmulator(PROJECT_ID);
-    getAdminDb = firestoreImport.getAdminDb;
-    applyImportPlan = firestoreImport.applyImportPlan;
+  beforeAll(() => {
+    assertEmulatorOnly();
+    initAdminForEmulator(PROJECT_ID);
     fixture = buildSyntheticFixture((password) => bcrypt.hashSync(password, 10));
   });
 
@@ -81,12 +70,9 @@ d("firestoreImport (emulator)", () => {
     const first = buildImportPlan(input(), mapping, { portfolios: new Set(), users: new Set() });
     await applyImportPlan(db, first, input());
 
-    // Annotated explicitly: `doc.id` narrows to `string` only when
-    // firebase-admin's optional @google-cloud/firestore types resolve, so the
-    // inferred Set element type is not stable across environments.
-    const existing: ExistingDocuments = {
-      portfolios: new Set<string>((await db.collection("portfolios").get()).docs.map((doc) => doc.id)),
-      users: new Set<string>((await db.collection("users").get()).docs.map((doc) => doc.id)),
+    const existing = {
+      portfolios: new Set((await db.collection("portfolios").get()).docs.map((doc) => doc.id)),
+      users: new Set((await db.collection("users").get()).docs.map((doc) => doc.id)),
     };
     const second = buildImportPlan(input(), mapping, existing);
     const secondResult = await applyImportPlan(db, second, input());

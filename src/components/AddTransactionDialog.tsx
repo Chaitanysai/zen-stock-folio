@@ -1,33 +1,28 @@
-import { useId, useState, useRef, useEffect, type ReactNode } from "react";
-import type { PortfolioStock } from "@/data/sampleData";
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { useConfirmedSave } from "@/hooks/useConfirmedSave";
+import { createPortal } from "react-dom";
+import { useId, useState, useRef, useEffect } from "react";
+import { PortfolioStock } from "@/data/sampleData";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { DateField } from "@/components/ui/date-field";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Plus, Loader2, CheckCircle2, AlertCircle, TrendingUp } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { fetchQuotes } from "@/lib/market-data/client";
 import { instrumentKey } from "@/lib/market-data/symbols";
+import { EMPTY_FORM, buildDialogPosition, quoteRequestKey, isCurrentQuote, isEntryTodayOrBlank } from "./transactionForm";
 import { useFxRate } from "@/hooks/useFxRate";
 import { currencySymbol, formatNative } from "@/lib/portfolio/display";
-import {
-  EMPTY_FORM,
-  buildDialogPosition,
-  isCurrentQuote,
-  isEntryTodayOrBlank,
-  quoteRequestKey,
-} from "./addTransactionDialogModel";
 
 interface AddTransactionDialogProps {
-  onAdd: (stock: PortfolioStock) => void;
-  /** Custom opener (rendered inside `DialogTrigger asChild`). Defaults to the standard button. */
-  trigger?: ReactNode;
+  triggerTarget?: HTMLElement | null;
+  onAdd: (stock: PortfolioStock) => Promise<boolean>;
 }
 
-const AddTransactionDialog = ({ onAdd, trigger }: AddTransactionDialogProps) => {
-  const fieldId = useId();
+const AddTransactionDialog = ({ onAdd, triggerTarget }: AddTransactionDialogProps) => {
+  const [validation, setValidation] = useState<"missing" | "invalid" | null>(null);
+  const summary = useRef<HTMLDivElement>(null);
   const [open, setOpen]     = useState(false);
   const [form, setForm]     = useState(EMPTY_FORM);
   const [fetchedCmp, setFetchedCmp]         = useState<number | null>(null);
@@ -35,17 +30,20 @@ const AddTransactionDialog = ({ onAdd, trigger }: AddTransactionDialogProps) => 
   const [fetchedLow, setFetchedLow]         = useState<number | null>(null);
   const [fetchedChange, setFetchedChange]   = useState<number | null>(null);
   const [priceStatus, setPriceStatus]       = useState<"idle" | "loading" | "success" | "error">("idle");
-  const [formError, setFormError]           = useState<string | null>(null);
-  const [fieldErrors, setFieldErrors]       = useState<Partial<Record<"ticker" | "stockName" | "entryPrice" | "quantity", string>>>({});
-  const tickerRef = useRef<HTMLInputElement>(null);
-  const nameRef = useRef<HTMLInputElement>(null);
-  const priceRef = useRef<HTMLInputElement>(null);
-  const quantityRef = useRef<HTMLInputElement>(null);
   const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const quoteAbortRef = useRef<AbortController | null>(null);
   const quoteKeyRef = useRef<string | null>(null);
   const formRef = useRef(form);
   const { toast } = useToast();
+  const uid = useId();
+  const {saving, error, setError, confirm} = useConfirmedSave();
+  const [invalid, setInvalid] = useState<string[]>([]);
+  const field = (name: string) => ({
+    id: uid + name, name, disabled:saving,
+    required:["ticker","stockName","entryPrice","quantity","cmp","exitPrice"].includes(name),
+    "aria-invalid":invalid.includes(name),
+    "aria-describedby":invalid.includes(name) ? uid + "detail" : undefined,
+  });
 
   const { rate: usdInr, loading: fxLoading, error: fxError } = useFxRate({ enabled: form.market === "US" });
   const symbol = currencySymbol(form.market === "US" ? "USD" : "INR");
@@ -54,13 +52,9 @@ const AddTransactionDialog = ({ onAdd, trigger }: AddTransactionDialogProps) => 
     formRef.current = form;
   }, [form]);
 
-  const f = (field: string, value: string) => {
-    setForm(p => ({ ...p, [field]: value }));
-    if (formError) setFormError(null);
-    if (field === "ticker" || field === "stockName" || field === "entryPrice" || field === "quantity") {
-      setFieldErrors(prev => prev[field] ? { ...prev, [field]: undefined } : prev);
-    }
-  };
+  const qty = Number(form.quantity)
+  const canStep = Number.isSafeInteger(qty) && qty >= 0
+  const f = (field: string, value: string) => setForm(p => ({ ...p, [field]: value }));
 
   /** Drop the pending timer and any in-flight quote for the old instrument. */
   const cancelQuoteRequest = () => {
@@ -127,27 +121,28 @@ const AddTransactionDialog = ({ onAdd, trigger }: AddTransactionDialogProps) => 
     }, 800);
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    const nextErrors: Partial<Record<"ticker" | "stockName" | "entryPrice" | "quantity", string>> = {};
-    if (!form.ticker.trim()) nextErrors.ticker = "Enter a ticker symbol.";
-    if (!form.stockName.trim()) nextErrors.stockName = "Enter a stock name.";
-    const entryNum = Number(form.entryPrice);
-    if (!form.entryPrice || !Number.isFinite(entryNum) || entryNum <= 0) nextErrors.entryPrice = "Enter a valid entry price.";
-    const qtyNum = Number(form.quantity);
-    if (!form.quantity || !Number.isInteger(qtyNum) || qtyNum <= 0) nextErrors.quantity = "Enter a whole-number quantity.";
+  // Focus the in-flow summary once. A second live region or toast would repeat it.
+  const showValidation = (reason: "missing" | "invalid") => {
+    setValidation(reason);
+    requestAnimationFrame(() => {
+      summary.current?.focus({ preventScroll: true });
+      summary.current?.closest('[role="dialog"]')?.scrollTo(0, 0);
+    });
+  };
 
-    if (Object.keys(nextErrors).length > 0) {
-      setFieldErrors(nextErrors);
-      setFormError("Ticker, stock name, entry price and whole-number quantity are required.");
-      toast({ title: "Missing fields", description: "Ticker, stock name, entry price and quantity are required.", variant: "destructive" });
-      if (nextErrors.ticker) tickerRef.current?.focus();
-      else if (nextErrors.stockName) nameRef.current?.focus();
-      else if (nextErrors.entryPrice) priceRef.current?.focus();
-      else if (nextErrors.quantity) quantityRef.current?.focus();
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const inputs = Array.from(e.currentTarget.querySelectorAll("input"));
+    const issues = inputs.filter(i => !i.validity.valid || (i.required && !i.value.trim())).map(i => i.name);
+    if (!Number.isSafeInteger(Number(form.quantity))) issues.push("quantity");
+    setInvalid(issues);
+    setError("");
+    if (!form.ticker || !form.stockName || !form.entryPrice || !form.quantity) {
+      showValidation("missing");
       return;
     }
 
+    if (issues.length) return showValidation("invalid");
     const stock = buildDialogPosition(
       form,
       { cmp: fetchedCmp, high: fetchedHigh, low: fetchedLow, change: fetchedChange },
@@ -155,19 +150,13 @@ const AddTransactionDialog = ({ onAdd, trigger }: AddTransactionDialogProps) => 
     );
 
     if (!stock) {
-      setFormError("Check the ticker symbol, entry price, and whole-number quantity.");
-      toast({
-        title: "Invalid trade",
-        description: "Check the ticker symbol, entry price, and whole-number quantity.",
-        variant: "destructive",
-      });
-      tickerRef.current?.focus();
+      setInvalid(["ticker"]);
+      showValidation("invalid");
       return;
     }
 
-    setFieldErrors({});
-    setFormError(null);
-    onAdd(stock);
+    setValidation(null);
+    if (!await confirm(() => onAdd(stock))) return;
     toast({ title: "Trade added", description: `${stock.ticker} added to your portfolio.` });
     cancelQuoteRequest();
     setForm(EMPTY_FORM);
@@ -185,41 +174,53 @@ const AddTransactionDialog = ({ onAdd, trigger }: AddTransactionDialogProps) => 
   const entryBackDated = form.market === "US" && !isEntryTodayOrBlank(form.entryDate);
   const fxUnavailable = form.market === "US" && !fxLoading && usdInr === null && fxError !== null;
 
-  return (
-    <Dialog open={open} onOpenChange={(nextOpen) => {
-      setOpen(nextOpen);
-      if (!nextOpen) {
-        setFieldErrors({});
-        setFormError(null);
-      }
-    }}>
-      <DialogTrigger asChild>
-        {trigger ?? (
-          <Button size="sm" className="gap-1.5 text-xs border-0 font-semibold">
-            <Plus className="h-3.5 w-3.5" aria-hidden="true" /> Add Trade
-          </Button>
-        )}
-      </DialogTrigger>
+  // Move only the trigger. Keep the dialog and its draft mounted on resize.
+  const trigger = (
+    <DialogTrigger asChild>
+      <Button className="h-11 gap-2 font-semibold">
+        <Plus size={18} aria-hidden /> Add Trade
+      </Button>
+    </DialogTrigger>
+  );
 
-      <DialogContent className="ledger-feature ledger-equity sm:max-w-lg bg-card border-border">
+  return (
+    <Dialog open={open} onOpenChange={next => { if (saving) return; setError(""); setInvalid([]); setValidation(null); setOpen(next); }}>
+      {triggerTarget ? createPortal(trigger, triggerTarget) : trigger}
+
+      <DialogContent className="sm:max-w-lg bg-popover border-border p-4 sm:p-6 max-sm:top-[46%] max-sm:max-h-[82dvh] max-sm:[&_input]:text-base max-sm:[&_button]:min-h-11 max-sm:[&>button]:w-11 max-sm:[&>button]:top-1 max-sm:[&>button]:right-1 max-sm:[&_input]:h-11 max-sm:[&_[role=combobox]]:text-base max-sm:[&_label]:block max-sm:[&_label]:tracking-normal">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2 text-foreground">
-            <TrendingUp className="h-5 w-5" style={{ color: "hsl(var(--primary))" }} aria-hidden="true" />
+            <TrendingUp className="h-5 w-5" style={{ color: "hsl(var(--primary))" }} />
             Add New Trade
           </DialogTitle>
-          <DialogDescription>
-            Record an equity position with market, entry cost, quantity and status. Fields marked * are required.
-          </DialogDescription>
         </DialogHeader>
 
-        <form onSubmit={handleSubmit} className="space-y-4 pt-1" noValidate>
+        <form noValidate onSubmit={handleSubmit} onInput={() => {setValidation(null); setInvalid([]);}} className="min-w-0 space-y-3 pt-1 sm:space-y-4">
+
+          {validation && (
+            <div
+              ref={summary}
+              role="group"
+              tabIndex={-1}
+              aria-labelledby={uid+"title"}
+              aria-describedby={uid+"detail"}
+              className="rounded-md border border-loss/40 bg-loss/5 px-3 py-2 text-sm text-loss focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring"
+            >
+              <strong id={uid+"title"}>{validation === "missing" ? "Missing fields" : "Invalid trade"}</strong>
+              <p id={uid+"detail"}>
+                {validation === "missing"
+                  ? "Ticker, stock name, entry price and quantity are required."
+                  : "Check the ticker and stock name. Enter positive prices with up to two decimals and a positive whole-number quantity. Closed trades require an exit price."}
+              </p>
+            </div>
+          )}
 
           {/* Market */}
           <div className="space-y-1.5">
-            <Label htmlFor={fieldId + "-market"} className="text-xs font-semibold text-muted-foreground ">
+            <Label htmlFor={uid+"market"} className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">
               Market
             </Label>
-            <Select
+            <Select required
               value={form.market}
               onValueChange={(value) => {
                 // The old market's quote must not survive the switch: cancel
@@ -233,7 +234,7 @@ const AddTransactionDialog = ({ onAdd, trigger }: AddTransactionDialogProps) => 
                 setPriceStatus("idle");
               }}
             >
-              <SelectTrigger id={fieldId + "-market"} className="bg-secondary border-input text-sm">
+              <SelectTrigger id={uid+"market"} disabled={saving} aria-required="true" className="bg-card border-input text-sm">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent className="bg-popover border-border">
@@ -251,63 +252,52 @@ const AddTransactionDialog = ({ onAdd, trigger }: AddTransactionDialogProps) => 
           </div>
 
           {/* Ticker + live price fetch */}
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <div className="space-y-1.5">
-              <Label htmlFor={fieldId + "-ticker"} className="text-xs font-semibold text-muted-foreground ">
+              <Label htmlFor={uid+"ticker"} className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">
                 Ticker Symbol *
               </Label>
               <div className="relative">
-                <Input ref={tickerRef} id={fieldId + "-ticker"}
+                <Input {...field("ticker")}
                   placeholder="e.g. RELIANCE"
                   value={form.ticker}
-                  required
-                  aria-required="true"
-                  aria-invalid={fieldErrors.ticker ? true : undefined}
-                  aria-describedby={fieldErrors.ticker ? fieldId + "-ticker-err" : undefined}
                   onChange={e => handleTickerChange(e.target.value)}
-                  className="bg-secondary border-input text-sm font-mono pr-8 uppercase"
+                  className="bg-card border-input text-sm font-mono pr-8 uppercase"
                 />
-                <div className="absolute right-2.5 top-1/2 -translate-y-1/2" aria-hidden="true">
-                  {priceStatus === "loading" && <Loader2 className="h-3.5 w-3.5 motion-safe:animate-spin text-muted-foreground" />}
+                <div className="absolute right-2.5 top-1/2 -translate-y-1/2">
+                  {priceStatus === "loading" && <Loader2 className="h-3.5 w-3.5 animate-spin text-muted-foreground" />}
                   {priceStatus === "success" && <CheckCircle2 className="h-3.5 w-3.5 text-profit" />}
                   {priceStatus === "error"   && <AlertCircle  className="h-3.5 w-3.5 text-loss" />}
                 </div>
               </div>
-              {fieldErrors.ticker && <p id={fieldId + "-ticker-err"} className="text-xs text-loss">{fieldErrors.ticker}</p>}
             </div>
             <div className="space-y-1.5">
-              <Label htmlFor={fieldId + "-name"} className="text-xs font-semibold text-muted-foreground ">
+              <Label htmlFor={uid+"stockName"} className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">
                 Stock Name *
               </Label>
-              <Input ref={nameRef} id={fieldId + "-name"}
+              <Input {...field("stockName")}
                 placeholder="e.g. Reliance Industries"
                 value={form.stockName}
-                required
-                aria-required="true"
-                aria-invalid={fieldErrors.stockName ? true : undefined}
-                aria-describedby={fieldErrors.stockName ? fieldId + "-name-err" : undefined}
                 onChange={e => f("stockName", e.target.value)}
-                className="bg-secondary border-input text-sm"
+                className="bg-card border-input text-sm"
               />
-              {fieldErrors.stockName && <p id={fieldId + "-name-err"} className="text-xs text-loss">{fieldErrors.stockName}</p>}
             </div>
           </div>
 
           {/* Live CMP banner — shows after fetch */}
-          <div aria-live="polite">
           {priceStatus === "loading" && (
-            <div role="status" className="flex items-center gap-2 px-3 py-2.5 rounded-xl text-xs"
+            <div className="flex items-center gap-2 px-3 py-2.5 rounded-xl text-xs"
                  style={{ background: "hsl(var(--muted))", color: "hsl(var(--muted-foreground))" }}>
-              <Loader2 className="h-3.5 w-3.5 motion-safe:animate-spin shrink-0" aria-hidden="true" />
+              <Loader2 className="h-3.5 w-3.5 animate-spin shrink-0" />
               Fetching live price for <strong>{form.ticker}</strong>…
             </div>
           )}
 
           {priceStatus === "success" && fetchedCmp && (
-            <div role="status" className="flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-medium"
+            <div className="flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-medium"
                  style={{ background: "hsl(var(--profit) / 0.08)", border: "1px solid hsl(var(--profit) / 0.25)" }}>
               <div className="flex items-center gap-2">
-                <CheckCircle2 className="h-4 w-4 text-profit shrink-0" aria-hidden="true" />
+                <CheckCircle2 className="h-4 w-4 text-profit shrink-0" />
                 <span className="text-muted-foreground">Live CMP fetched:</span>
                 <span className="font-bold ticker text-sm" style={{ color: "hsl(var(--profit))" }}>
                   {formatNative(fetchedCmp, form.market === "US" ? "USD" : "INR", 2)}
@@ -317,7 +307,6 @@ const AddTransactionDialog = ({ onAdd, trigger }: AddTransactionDialogProps) => 
                 {fetchedChange !== null && (
                   <span className={`font-semibold ticker ${isPositive ? "text-profit" : "text-loss"}`}>
                     {isPositive ? "▲" : "▼"} {Math.abs(fetchedChange).toFixed(2)}%
-                    <span className="sr-only">{isPositive ? " gain" : " loss"}</span>
                   </span>
                 )}
                 {fetchedHigh && <span>52W H: <span className="ticker">{formatNative(fetchedHigh, form.market === "US" ? "USD" : "INR", 0)}</span></span>}
@@ -327,75 +316,61 @@ const AddTransactionDialog = ({ onAdd, trigger }: AddTransactionDialogProps) => 
           )}
 
           {priceStatus === "error" && (
-            <div role="status" className="flex items-center gap-2 px-3 py-2.5 rounded-xl text-xs"
+            <div className="flex items-center gap-2 px-3 py-2.5 rounded-xl text-xs"
                  style={{ background: "hsl(var(--loss) / 0.08)", border: "1px solid hsl(var(--loss) / 0.2)", color: "hsl(var(--loss))" }}>
-              <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <AlertCircle className="h-3.5 w-3.5 shrink-0" />
               Could not fetch price for <strong>{form.ticker}</strong> — check the ticker symbol. CMP will use entry price.
             </div>
           )}
-          </div>
 
-          <h3 className="ledger-divider">Entry details</h3>
-          <div className="ledger-entry grid grid-cols-3 gap-3">
+          {/* Entry Price + Qty + Date */}
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 sm:gap-3">
             <div className="space-y-1.5">
-              <Label htmlFor={fieldId + "-price"} className="text-xs font-semibold text-muted-foreground ">
+              <Label htmlFor={uid+"entryPrice"} className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">
                 Entry Price ({symbol}) *
               </Label>
-              <Input ref={priceRef} id={fieldId + "-price"}
-                type="number" step="0.01" placeholder={`${symbol}0.00`}
+              <Input {...field("entryPrice")} min="0.01"
+                aria-label="Entry price" type="number" step="0.01" placeholder={`${symbol}0.00`}
                 value={form.entryPrice}
-                required
-                aria-required="true"
-                aria-invalid={fieldErrors.entryPrice ? true : undefined}
-                aria-describedby={fieldErrors.entryPrice ? fieldId + "-price-err" : undefined}
                 onChange={e => f("entryPrice", e.target.value)}
-                className="bg-secondary border-input text-sm font-mono"
+                className="bg-card border-input text-sm font-mono"
               />
-              {fieldErrors.entryPrice && <p id={fieldId + "-price-err"} className="text-xs text-loss">{fieldErrors.entryPrice}</p>}
             </div>
             <div className="space-y-1.5">
-              <Label htmlFor={fieldId + "-quantity"} className="text-xs font-semibold text-muted-foreground ">
-                Quantity *
-              </Label>
-              <Input ref={quantityRef} id={fieldId + "-quantity"}
-                type="number" placeholder="0"
-                value={form.quantity}
-                required
-                aria-required="true"
-                aria-invalid={fieldErrors.quantity ? true : undefined}
-                aria-describedby={fieldErrors.quantity ? fieldId + "-quantity-err" : undefined}
-                onChange={e => f("quantity", e.target.value)}
-                className="bg-secondary border-input text-sm font-mono"
-              />
-              {fieldErrors.quantity && <p id={fieldId + "-quantity-err"} className="text-xs text-loss">{fieldErrors.quantity}</p>}
+              <Label htmlFor={uid+"quantity"} className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">Quantity *</Label>
+                <div className="c2-stepper">
+                  <Button type="button" variant="secondary" aria-label="Decrease quantity" disabled={!canStep||qty<=1} onClick={()=>f("quantity",String(qty-1))}>−</Button>
+                  <Input {...field("quantity")} min="1" type="number" placeholder="0" value={form.quantity}
+                    onChange={e=>f("quantity",e.target.value)} className="bg-card border-input text-sm font-mono" />
+                  <Button type="button" variant="secondary" aria-label="Increase quantity" disabled={!canStep||qty>=Number.MAX_SAFE_INTEGER} onClick={()=>f("quantity",String(qty+1))}>+</Button>
+                </div>
             </div>
-            <div className="space-y-1.5">
-              <Label htmlFor={fieldId + "-date"} className="text-xs font-semibold text-muted-foreground ">
+            <div className="min-w-0 space-y-1.5">
+              <Label htmlFor={uid+"entryDate"} className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">
                 Entry Date
               </Label>
-              <DateField id={fieldId + "-date"}
+              <Input {...field("entryDate")}
+                type="date" aria-label="Entry Date"
                 value={form.entryDate}
-                onChange={(value) => f("entryDate", value)}
-                placeholder="Today"
-                toDate={new Date()}
-                aria-label="Entry date"
+                onChange={e => f("entryDate", e.target.value)}
+                className="bg-card border-input text-sm"
               />
             </div>
           </div>
 
           {/* Status */}
           <div className="space-y-1.5">
-            <Label htmlFor={fieldId + "-status"} className="text-xs font-semibold text-muted-foreground ">
+            <Label htmlFor={uid+"status"} className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">
               Trade Status
             </Label>
-            <Select value={form.status} onValueChange={v => f("status", v)}>
-              <SelectTrigger id={fieldId + "-status"} className="bg-secondary border-input text-sm">
+            <Select required value={form.status} onValueChange={v => f("status", v)}>
+              <SelectTrigger id={uid+"status"} disabled={saving} aria-required="true" className="bg-card border-input text-sm">
                 <SelectValue />
               </SelectTrigger>
-              <SelectContent className="ledger-menu">
-                <SelectItem value="Active"><span className="inline-flex items-center gap-2"><TrendingUp className="h-3.5 w-3.5 text-profit" aria-hidden="true" />Active — Position Open</span></SelectItem>
-                <SelectItem value="Sold Profit"><span className="inline-flex items-center gap-2"><CheckCircle2 className="h-3.5 w-3.5 text-profit" aria-hidden="true" />Closed — Profit</span></SelectItem>
-                <SelectItem value="Sold Loss"><span className="inline-flex items-center gap-2"><AlertCircle className="h-3.5 w-3.5 text-loss" aria-hidden="true" />Closed — Loss</span></SelectItem>
+              <SelectContent className="bg-popover border-border">
+                <SelectItem value="Active">Active — Position Open</SelectItem>
+                <SelectItem value="Sold Profit">Closed — Profit</SelectItem>
+                <SelectItem value="Sold Loss">Closed — Loss</SelectItem>
               </SelectContent>
             </Select>
           </div>
@@ -404,40 +379,34 @@ const AddTransactionDialog = ({ onAdd, trigger }: AddTransactionDialogProps) => 
           {form.status !== "Active" && (
             <div className="grid grid-cols-2 gap-3">
               <div className="space-y-1.5">
-                <Label htmlFor={fieldId + "-exit"} className="text-xs font-semibold text-muted-foreground ">
+                <Label htmlFor={uid+"exitPrice"} className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">
                   Exit Price ({symbol})
                 </Label>
-                <Input id={fieldId + "-exit"}
+                <Input {...field("exitPrice")} min="0.01"
                   type="number" step="0.01" placeholder={`${symbol}0.00`}
                   value={form.exitPrice}
                   onChange={e => f("exitPrice", e.target.value)}
-                  className="bg-secondary border-input text-sm font-mono"
+                  className="bg-card border-input text-sm font-mono"
                 />
               </div>
               <div className="space-y-1.5">
-                <Label htmlFor={fieldId + "-sold"} className="text-xs font-semibold text-muted-foreground ">
+                <Label htmlFor={uid+"exitDate"} className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">
                   Exit Date
                 </Label>
-                <DateField id={fieldId + "-sold"}
+                <Input {...field("exitDate")}
+                  type="date"
                   value={form.exitDate}
-                  onChange={(value) => f("exitDate", value)}
-                  placeholder="Pick exit date"
-                  toDate={new Date()}
-                  aria-label="Exit date"
+                  onChange={e => f("exitDate", e.target.value)}
+                  className="bg-card border-input text-sm"
                 />
               </div>
             </div>
           )}
 
-          {formError && (
-            <p role="alert" className="rounded-lg border border-loss/30 bg-loss/10 px-3 py-2 text-xs text-loss">
-              {formError}
-            </p>
-          )}
-
-          <Button type="submit" className="w-full mt-1 border-0 font-semibold gap-2">
-            <TrendingUp className="h-4 w-4" aria-hidden="true" />
-            Add Trade to Portfolio
+          {error && <p role="alert" className="text-sm text-loss">{error}</p>}
+          <Button disabled={saving} type="submit" className="w-full mt-1 gradient-primary border-0 text-white font-semibold gap-2">
+            <TrendingUp className="h-4 w-4" />
+            {saving ? "Saving…" : "Add Trade to Portfolio"}
           </Button>
         </form>
       </DialogContent>

@@ -1,3 +1,5 @@
+import { master, istDay } from "./_lib/nseMaster";
+import type { InstrumentRecord } from "../../src/lib/market-data/instruments.ts";
 import { z } from "zod";
 import { requireVerifiedIdentity } from "./_lib/auth";
 import { checkRateLimit, RATE_LIMITS } from "./_lib/ratelimit";
@@ -29,8 +31,6 @@ const tradeSchema = z.object({
   symbol: symbolSchema,
   instrumentType: z.enum(["CE", "PE", "FUT"]),
   strike: z.number().nonnegative().optional(),
-  // Strict date shape: a loose length check let commas through into the
-  // comma-joined Upstox instrument_key query.
   expiry: z.string().regex(/^\d{1,2}-(\d{1,2}|[A-Za-z]{3})-\d{4}$/, "expiry must be DD-MM-YYYY or DD-Mon-YYYY"),
   lotSize: z.number().int().positive().max(100_000),
   lots: z.number().int().min(0).max(10_000),
@@ -53,15 +53,13 @@ const toISODate = (expiry: string): string => {
   return `${parts[2]}-${parts[1].padStart(2, "0")}-${parts[0].padStart(2, "0")}`;
 };
 
-const buildInstrumentKey = (trade: Trade): string => {
-  const isoDate = toISODate(trade.expiry);
-  if (trade.instrumentType === "FUT") return `NFO_FUT|${trade.symbol}|${isoDate}`;
-  const strikeInt = Math.round(trade.strike ?? 0);
-  return `NFO_OPT|${trade.symbol}|${isoDate}|${strikeInt}|${trade.instrumentType}`;
-};
-
 interface FnOPrice {
   ltp: number;
+  contract?: {key:string; segment:string; currency:string; symbol:string; expiryISO:string; instrumentType:string; strike?:number; lotSize:number};
+  exchangeMs?:number;
+  source?:"upstox";
+  instrumentToken?:string;
+  cached?:false;
   change?: number;
   iv?: number;
   delta?: number;
@@ -74,18 +72,22 @@ const fetchUpstoxFnO = async (
 ): Promise<Record<string, FnOPrice> | null> => {
   if (!accessToken) return null;
 
-  const keyToId: Record<string, string> = {};
-  const keys: string[] = [];
-  for (const trade of trades) {
-    const key = buildInstrumentKey(trade);
-    keyToId[key] = trade.id;
-    keys.push(key);
-  }
+  let rows:InstrumentRecord[];
+  try { rows=await master(); } catch { return null; }
+  const contracts = trades.flatMap(t=>{
+    const hits=rows.filter(r=>r.segment==="NSE_FO" && r.underlying_symbol===t.symbol && r.instrument_type===t.instrumentType &&
+      istDay(r.expiry!)===toISODate(t.expiry) && r.lot_size===t.lotSize &&
+      (t.instrumentType==="FUT" || (t.strike!=null && t.strike>0 && r.strike_price===t.strike)));
+    if (hits.length!==1 || rows.filter(r=>r.instrument_key===hits[0].instrument_key).length!==1) return [];
+    return [{t,key:hits[0].instrument_key}];
+  });
+  const keys=[...new Set(contracts.map(c=>c.key))];
+  if (!keys.length) return null;
 
   const result = await fetchJson<{
     status?: string;
     data?: Record<string, {
-      last_price?: number;
+      instrument_token?: string; last_trade_time?: string; last_price?: number;
       ohlc?: { close?: number };
       prev_close?: number;
       oi?: number;
@@ -93,17 +95,24 @@ const fetchUpstoxFnO = async (
     }>;
   }>(
     `https://api.upstox.com/v2/market-quote/quotes?instrument_key=${keys.map(encodeURIComponent).join(",")}`,
-    { headers: { Authorization: `Bearer ${accessToken}`, Accept: "application/json" } },
+    { cache:"no-store", headers: { Authorization: `Bearer ${accessToken}`, Accept: "application/json" } },
     UPSTOX_TIMEOUT_MS,
   );
   if (!result.ok || result.data.status !== "success") return null;
 
   const out: Record<string, FnOPrice> = {};
-  for (const [rawKey, tradeId] of Object.entries(keyToId)) {
-    const q = result.data.data?.[rawKey.replace(/\|/g, ":")];
-    if (!q || typeof q.last_price !== "number") continue;
+  for (const {t,key} of contracts) {
+    const hits = Object.values(result.data.data ?? {}).filter(q=>q.instrument_token===key);
+    const q=hits[0];
+    if(hits.length!==1 || typeof q.last_price!=="number" || !Number.isFinite(q.last_price) || q.last_price<=0) continue;
+    const time=q.last_trade_time ?? "";
+    const exchangeMs=/^\d{13}$/.test(time)?Number(time):/(Z|[+-]\d\d:\d\d)$/.test(time)?Date.parse(time):NaN;
     const prevClose = q.ohlc?.close ?? q.prev_close ?? q.last_price;
-    out[tradeId] = {
+    out[t.id] = {
+      source:"upstox",instrumentToken:q.instrument_token,cached:false,
+      contract:{key,segment:"NSE_FO",currency:"INR",symbol:t.symbol,expiryISO:toISODate(t.expiry),
+        instrumentType:t.instrumentType,strike:t.instrumentType==="FUT"?undefined:t.strike,lotSize:t.lotSize},
+      exchangeMs:Number.isFinite(exchangeMs)?exchangeMs:undefined,
       ltp: q.last_price,
       change: q.last_price - prevClose,
       oi: q.oi ?? undefined,
@@ -179,17 +188,10 @@ export const onRequestPost: PagesHandler = async ({ request, env }) => {
     return errorResponse(env, request, 400, "trades must be a valid array of 1-50 F&O trades");
   }
 
-  // Canonicalize symbols before keys are built: the validator guarantees
-  // non-null, and Upstox instrument keys are case-sensitive.
-  const trades = parsed.data.trades.map((trade) => ({
-    ...trade,
-    symbol: normalizeSymbol(trade.symbol)!,
-  }));
-
-  let ltpMap = await fetchUpstoxFnO(env.UPSTOX_ACCESS_TOKEN, trades);
+  let ltpMap = await fetchUpstoxFnO(env.UPSTOX_ACCESS_TOKEN, parsed.data.trades);
   let source = ltpMap ? "upstox-nfo" : "";
 
-  const missingTrades = trades.filter((t) => !ltpMap?.[t.id]);
+  const missingTrades = parsed.data.trades.filter((t) => !ltpMap?.[t.id]);
   if (missingTrades.length > 0) {
     const fallback = await fetchYahooFutFallback(missingTrades);
     if (fallback) {
@@ -206,7 +208,7 @@ export const onRequestPost: PagesHandler = async ({ request, env }) => {
     ltpMap,
     source,
     fetchedAt: new Date().toISOString(),
-    note: "CE/PE LTP = option premium. FUT LTP = futures price (≈ spot).",
+    note: "Only timed, matched contracts support valuation. Yahoo spot is reference only.",
   });
 };
 

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+﻿import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   Newspaper,
   RefreshCw,
@@ -217,21 +217,21 @@ export default function StockNewsFeed({ stocks }: Props) {
     return (
       <section className="rounded-xl border border-border/70 bg-card/85 px-6 py-12 text-center shadow-sm backdrop-blur-md">
         <Newspaper size={32} className="mx-auto mb-3 text-muted-foreground" aria-hidden="true" />
-        <h2 className="text-base font-semibold text-card-foreground">No active holdings</h2>
+        <h2 className="text-sm font-semibold text-card-foreground">No active holdings</h2>
         <p className="mt-1 text-sm text-muted-foreground">Add stocks to your portfolio to see news here.</p>
       </section>
     );
   }
 
   return (
-    <section className="ledger-news flex flex-col overflow-hidden rounded-xl border border-border bg-card" aria-label="Holdings news">
+    <section className="flex flex-col overflow-hidden rounded-xl border border-border/70 bg-card/85 shadow-sm backdrop-blur-md" aria-label="Holdings news">
       <header className="flex flex-wrap items-center justify-between gap-3 border-b border-border/60 bg-muted/35 px-4 py-3 sm:px-5">
         <div className="flex min-w-0 items-center gap-3">
           <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground shadow-sm">
             <Newspaper size={16} aria-hidden="true" />
           </div>
           <div className="min-w-0">
-            <h2 className="text-base font-semibold text-card-foreground">Holdings News</h2>
+            <h2 className="text-sm font-semibold text-card-foreground">Holdings News</h2>
             <div className="mt-1 flex items-center gap-1.5" role="status" aria-live="polite">
               {error ? (
                 <>
@@ -252,7 +252,7 @@ export default function StockNewsFeed({ stocks }: Props) {
 
         <div className="flex items-center gap-2">
           {news.length > 0 && !loading && !error && (
-            <div className={`flex h-8 items-center gap-1.5 rounded border px-3 text-xs font-semibold ${overall.classes}`}>
+            <div className={`flex h-8 items-center gap-1.5 rounded-full border px-3 text-xs font-semibold ${overall.classes}`}>
               <overall.Icon size={12} aria-hidden="true" /> {overall.label} overall
             </div>
           )}
@@ -262,7 +262,7 @@ export default function StockNewsFeed({ stocks }: Props) {
             disabled={loading}
             aria-label="Refresh news"
             title="Refresh news"
-            className={`flex h-10 w-10 items-center justify-center rounded-lg border border-border/70 bg-background/50 text-primary transition-colors hover:bg-accent disabled:cursor-not-allowed disabled:opacity-50 max-[768px]:min-h-11 max-[768px]:min-w-11 ${focusRing}`}
+            className={`flex h-10 w-10 items-center justify-center rounded-lg border border-border/70 bg-background/50 text-primary transition-colors hover:bg-accent disabled:cursor-not-allowed disabled:opacity-50 ${focusRing}`}
           >
             <RefreshCw size={15} className={loading ? "motion-safe:animate-spin" : ""} aria-hidden="true" />
           </button>
@@ -283,7 +283,7 @@ export default function StockNewsFeed({ stocks }: Props) {
               <div className="font-mono text-xl font-bold leading-6 tabular-nums">
                 {sentCounts[sentiment.key] ?? 0}
               </div>
-              <div className="mt-0.5 text-xs font-semibold">
+              <div className="mt-0.5 text-xs font-semibold uppercase tracking-wider">
                 {sentiment.label}
               </div>
             </div>
@@ -308,13 +308,13 @@ export default function StockNewsFeed({ stocks }: Props) {
               key={ticker}
               onClick={() => setActiveTicker(ticker)}
               aria-pressed={selected}
-              className={`flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md border px-3 text-xs transition-colors max-[768px]:min-h-11 ${selected ? "border-primary/25 bg-primary/10 font-semibold text-primary" : "border-transparent font-medium text-muted-foreground hover:bg-muted hover:text-foreground"} ${focusRing}`}
+              className={`flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-3 text-xs transition-colors ${selected ? "border-primary/25 bg-primary/10 font-semibold text-primary" : "border-transparent font-medium text-muted-foreground hover:bg-muted hover:text-foreground"} ${focusRing}`}
             >
               {ticker !== "ALL" && sentiment && (
                 <span className={`inline-block h-1.5 w-1.5 shrink-0 rounded-full ${sentiment.dot}`} aria-hidden="true" />
               )}
               {ticker}
-              <span className={`inline-flex h-5 min-w-5 items-center justify-center rounded px-1.5 text-xs font-semibold tabular-nums ${selected ? "bg-primary/10 text-primary" : "bg-muted text-muted-foreground"}`}>
+              <span className={`inline-flex h-5 min-w-5 items-center justify-center rounded-full px-1.5 text-xs font-semibold tabular-nums ${selected ? "bg-primary/10 text-primary" : "bg-muted text-muted-foreground"}`}>
                 {count}
               </span>
             </button>
@@ -331,7 +331,7 @@ export default function StockNewsFeed({ stocks }: Props) {
         ) : error ? (
           <div className="px-6 py-10 text-center" role="alert">
             <WifiOff size={26} className="mx-auto mb-3 text-warning" aria-hidden="true" />
-            <h3 className="text-base font-semibold text-card-foreground">News is unavailable</h3>
+            <h3 className="text-sm font-semibold text-card-foreground">News is unavailable</h3>
             <p className="mx-auto mt-1 max-w-md text-sm leading-6 text-muted-foreground">{error}</p>
             <button
               type="button"
@@ -345,7 +345,7 @@ export default function StockNewsFeed({ stocks }: Props) {
         ) : filtered.length === 0 ? (
           <div className="px-6 py-12 text-center">
             <Newspaper size={28} className="mx-auto mb-2.5 text-muted-foreground" aria-hidden="true" />
-            <h3 className="text-base font-semibold text-card-foreground">No news found</h3>
+            <h3 className="text-sm font-semibold text-card-foreground">No news found</h3>
             <p className="mt-1 text-sm text-muted-foreground">Try selecting a different stock or refresh.</p>
           </div>
         ) : (

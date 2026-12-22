@@ -30,7 +30,8 @@ import { getMarketStatus, getPriceRefreshIntervalMs } from "@/lib/market/marketS
 import { useMarketStatus } from "@/hooks/useMarketStatus";
 import { fetchQuotes, MarketDataApiError } from "@/lib/market-data/client.ts";
 import { dataModeLabel } from "@/lib/market-data/freshness.ts";
-import { instrumentKey } from "@/lib/market-data/symbols.ts";
+import { positionKey, providerMarket } from "@/lib/portfolio/valuation";
+import { instrumentKey, normalizeSymbol } from "@/lib/market-data/symbols.ts";
 import type { DataMode, Instrument, QuoteEnvelope } from "@/lib/market-data/types.ts";
 
 /** Server-side cap per request (`MAX_QUOTES_PER_REQUEST`). */
@@ -60,8 +61,7 @@ export interface UseLivePricesResult {
   lastUpdated: string | null;
   error: string | null;
   marketOpen: boolean;
-  /** Resolves to the terminal result of this specific fetch attempt. */
-  refresh: () => Promise<"success" | "error" | "skipped">;
+  refresh: () => void;
 }
 
 const MODE_RANK: Record<DataMode, number> = { realtime: 0, delayed: 1, eod: 2, unknown: 3 };
@@ -80,7 +80,7 @@ function weakestMode(envelopes: Record<string, QuoteEnvelope>): DataMode {
 /** Flatten an envelope into the legacy shape, or null when unusable. */
 function toStockPrice(envelope: QuoteEnvelope): StockPrice | null {
   const quote = envelope.quote;
-  if (!quote || quote.price === null) return null;
+  if (!quote || quote.price === null || !Number.isFinite(quote.price) || quote.price<=0) return null;
   return {
     price: quote.price,
     weekHigh52: quote.weekHigh52,
@@ -100,7 +100,9 @@ function toBatches(instruments: Instrument[]): Instrument[][] {
   return batches;
 }
 
-export function useLivePrices(instruments: Instrument[]): UseLivePricesResult {
+export type ListingInstrument = {market:string; ticker:string};
+
+export function useLivePrices(instruments: ListingInstrument[]): UseLivePricesResult {
   const [envelopes, setEnvelopes] = useState<Record<string, QuoteEnvelope>>({});
   const [loading, setLoading] = useState(false);
   const [lastUpdated, setLastUpdated] = useState<string | null>(null);
@@ -114,7 +116,7 @@ export function useLivePrices(instruments: Instrument[]): UseLivePricesResult {
   // depending on it directly would resubscribe the poller (and refetch) on
   // every render.
   const instrumentKeyString = useMemo(
-    () => [...new Set(instruments.map(instrumentKey))].sort().join(","),
+    () => [...new Set(instruments.map(positionKey))].sort().join(","),
     [instruments],
   );
   const latestInstruments = useRef(instruments);
@@ -124,12 +126,12 @@ export function useLivePrices(instruments: Instrument[]): UseLivePricesResult {
   const inFlightRef = useRef<AbortController | null>(null);
   const lastFetchRef = useRef<number>(0);
 
-  const fetchPrices = useCallback(async (): Promise<"success" | "error" | "skipped"> => {
-    if (!instrumentKeyString) return "skipped";
+  const fetchPrices = useCallback(async () => {
+    if (!instrumentKeyString) return;
 
     // Collapse duplicate triggers from several mounted consumers.
     const now = Date.now();
-    if (now - lastFetchRef.current < 800) return "skipped";
+    if (now - lastFetchRef.current < 800) return;
     lastFetchRef.current = now;
 
     inFlightRef.current?.abort();
@@ -138,7 +140,13 @@ export function useLivePrices(instruments: Instrument[]): UseLivePricesResult {
     setLoading(true);
 
     try {
-      const unique = [...new Map(latestInstruments.current.map((i) => [instrumentKey(i), i])).values()];
+      const listings = latestInstruments.current;
+      const feeds = new Map<string,Instrument>();
+      for (const {market:exchange,ticker} of listings) {
+        const market = providerMarket(exchange);
+        if (market && normalizeSymbol(ticker, market)) feeds.set(instrumentKey({market,ticker}), {market,ticker});
+      }
+      const unique = [...feeds.values()];
       const merged: Record<string, QuoteEnvelope> = {};
       const notes: string[] = [];
       let fetchedAt: string | null = null;
@@ -150,20 +158,33 @@ export function useLivePrices(instruments: Instrument[]): UseLivePricesResult {
         fetchedAt = response.fetchedAt;
       }
 
-      setEnvelopes((previous) => ({ ...previous, ...merged }));
+      if (controller.signal.aborted) return;
+      const scoped: Record<string,QuoteEnvelope> = {};
+      for (const listing of listings) {
+        const market = providerMarket(listing.market);
+        if (!market || !normalizeSymbol(listing.ticker, market)) continue;
+        const envelope = merged[instrumentKey({market,ticker:listing.ticker})];
+        if (!envelope) continue;
+        if (listing.market !== market) {
+          const q = envelope.quote;
+          const venues = listing.market === "NYSE" ? ["NYSE","NYQ"] : ["NASDAQ","NMS","NGM","NCM"];
+          if (!q || q.market !== market || q.symbol !== listing.ticker ||
+              (q.currency && q.currency !== "USD") || !venues.includes(q.exchange?.toUpperCase() ?? "")) continue;
+        }
+        scoped[positionKey(listing)] = envelope;
+      }
+      setEnvelopes(scoped);
       if (fetchedAt) setLastUpdated(fetchedAt);
 
-      const withQuote = Object.values(merged).some((envelope) => envelope.quote !== null);
+      const withQuote = Object.values(scoped).some((envelope) => toStockPrice(envelope) !== null);
       setError(withQuote ? null : notes[0] ?? "No price data returned for these symbols.");
-      return withQuote ? "success" : "error";
     } catch (caught) {
-      if (caught instanceof DOMException && caught.name === "AbortError") return "skipped";
+      if (caught instanceof DOMException && caught.name === "AbortError") return;
       setError(
         caught instanceof MarketDataApiError
           ? caught.message
           : "Live prices are temporarily unavailable. Please try again in a moment.",
       );
-      return "error";
     } finally {
       setLoading(false);
     }
@@ -184,26 +205,13 @@ export function useLivePrices(instruments: Instrument[]): UseLivePricesResult {
       const delay = Math.max(MIN_POLL_MS, getPriceRefreshIntervalMs(getMarketStatus()));
       intervalRef.current = setTimeout(() => {
         if (cancelled) return;
-        // Background tabs are throttled anyway; don't spend a request there.
-        if (document.hidden) {
-          schedule();
-          return;
-        }
         void fetchPrices().then(schedule);
       }, delay);
     };
     schedule();
 
-    // Coming back to the tab should show current prices immediately, not after
-    // the remainder of the poll interval.
-    const onVisibility = () => {
-      if (!document.hidden) void fetchPrices();
-    };
-    document.addEventListener("visibilitychange", onVisibility);
-
     return () => {
       cancelled = true;
-      document.removeEventListener("visibilitychange", onVisibility);
       clearTimeout(intervalRef.current);
       intervalRef.current = null;
       inFlightRef.current?.abort();
@@ -211,7 +219,7 @@ export function useLivePrices(instruments: Instrument[]): UseLivePricesResult {
     };
   }, [fetchPrices]);
 
-  // Keys are the server's `market:ticker` keys, so no re-keying is needed.
+  // Keep the original listing keys in both views.
   const prices = useMemo(() => {
     const flat: Record<string, StockPrice> = {};
     for (const [key, envelope] of Object.entries(envelopes)) {

@@ -283,13 +283,15 @@ describe("POST /api/broker/indmoney/sync", () => {
     expect(PRICE_CACHE.store.size).toBe(0);
   });
 
-  it("is disabled when only the Firestore project is missing, without spending a unit", async () => {
+  it("fails closed before spending a unit when only the Firestore project is missing", async () => {
     const fetchMock = stubUpstreamRoutes([]);
     const PRICE_CACHE = memoryKv();
 
+    // The invitation gate needs FIREBASE_PROJECT_ID to read invites; without it
+    // the request is refused as unavailable before any broker work happens.
     const response = await call({ mode: "preview" }, { FIREBASE_PROJECT_ID: undefined, PRICE_CACHE });
     expect(response.status).toBe(503);
-    expect(await response.json()).toMatchObject({ code: "BROKER_DISABLED" });
+    expect(await response.json()).toMatchObject({ error: "Access verification temporarily unavailable" });
     expect(fetchMock).not.toHaveBeenCalled();
     expect(PRICE_CACHE.put).not.toHaveBeenCalled();
   });

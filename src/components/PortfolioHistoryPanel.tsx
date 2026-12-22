@@ -45,12 +45,12 @@ export function PortfolioHistoryPanel({ stocks, height = 130 }: PortfolioHistory
     >
       {current > 0 ? (
         <>
-          <span style={{ fontSize: 12, color: "var(--tx-500)", fontFamily: "var(--ff-mono)" }}>
+          <span style={{ fontSize: 11, color: "var(--tx-500)", fontFamily: "var(--ff-mono)" }}>
             No portfolio history recorded yet
           </span>
           <span
             style={{
-              fontSize: 12,
+              fontSize: 10,
               color: "var(--tx-300)",
               fontFamily: "var(--ff-mono)",
               maxWidth: 320,
@@ -62,7 +62,7 @@ export function PortfolioHistoryPanel({ stocks, height = 130 }: PortfolioHistory
           </span>
         </>
       ) : (
-        <span style={{ fontSize: 13, color: "var(--tx-300)" }}>
+        <span style={{ fontSize: 12, color: "var(--tx-300)" }}>
           Add an active position to track portfolio value
         </span>
       )}

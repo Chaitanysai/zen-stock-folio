@@ -11,7 +11,7 @@
  * shows the server's own warning instead of a flat placeholder line.
  */
 
-import { memo, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   CandlestickSeries,
   ColorType,
@@ -22,10 +22,8 @@ import {
   type UTCTimestamp,
 } from "lightweight-charts";
 import type { Candle, CandlesEnvelope, CandleRange, Market } from "@/lib/market-data/types.ts";
-import { describeProvenance, RANGE_PRESETS } from "@/lib/market-data/freshness.ts";
-import { chartTimeAxisOptions } from "@/lib/charts/timeAxis";
+import { describeProvenance } from "@/lib/market-data/freshness.ts";
 import { fetchCandles, MarketDataApiError } from "@/lib/market-data/client.ts";
-import { candleThemeOptions, chartThemeOptions, readChartColors, useChartColors } from "@/hooks/useChartTheme";
 
 export interface MarketCandlestickProps {
   symbol: string;
@@ -73,33 +71,43 @@ function describeFailure(error: unknown): { message: string; retryable: boolean 
   return { message: "Chart data could not be loaded.", retryable: true };
 }
 
-function MarketCandlestickBase({ symbol, market = "NSE", range, height = 260, showProvenance = true }: MarketCandlestickProps) {
+export function MarketCandlestick({ symbol, market = "NSE", range, height = 260, showProvenance = true }: MarketCandlestickProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const chartRef = useRef<IChartApi | null>(null);
   const seriesRef = useRef<ISeriesApi<"Candlestick"> | null>(null);
 
   const [state, setState] = useState<PanelState>({ kind: "loading" });
   const [attempt, setAttempt] = useState(0);
-  const colors = useChartColors();
-  const initialAxis = useRef(chartTimeAxisOptions(RANGE_PRESETS[range].resolution));
 
   // Create the chart once per mount; data updates reuse the same series.
   useEffect(() => {
     if (!containerRef.current) return;
 
-    const initial = readChartColors();
-    const themed = chartThemeOptions(initial);
+    const isDark = document.documentElement.classList.contains("dark");
     const chart = createChart(containerRef.current, {
       width: containerRef.current.clientWidth,
       height,
-      ...themed,
-      layout: { ...themed.layout, background: { type: ColorType.Solid, color: "transparent" } },
+      layout: {
+        textColor: isDark ? "#94a3b8" : "#64748b",
+        background: { type: ColorType.Solid, color: "transparent" },
+      },
+      grid: {
+        vertLines: { color: isDark ? "#ffffff0d" : "#0000000d" },
+        horzLines: { color: isDark ? "#ffffff0d" : "#0000000d" },
+      },
       crosshair: { mode: 1 },
-      timeScale: { ...themed.timeScale, ...initialAxis.current.timeScale },
-      localization: initialAxis.current.localization,
+      rightPriceScale: { borderColor: isDark ? "#ffffff14" : "#00000014" },
+      timeScale: { borderColor: isDark ? "#ffffff14" : "#00000014", secondsVisible: false },
     });
 
-    const series = chart.addSeries(CandlestickSeries, candleThemeOptions(initial));
+    const series = chart.addSeries(CandlestickSeries, {
+      upColor: "#10b981",
+      downColor: "#ef4444",
+      borderUpColor: "#10b981",
+      borderDownColor: "#ef4444",
+      wickUpColor: "#10b981",
+      wickDownColor: "#ef4444",
+    });
 
     chartRef.current = chart;
     seriesRef.current = series;
@@ -116,12 +124,6 @@ function MarketCandlestickBase({ symbol, market = "NSE", range, height = 260, sh
       seriesRef.current = null;
     };
   }, [height]);
-
-  // Re-theme in place when the theme class changes; data and zoom are kept.
-  useEffect(() => {
-    chartRef.current?.applyOptions(chartThemeOptions(colors));
-    seriesRef.current?.applyOptions?.(candleThemeOptions(colors));
-  }, [colors]);
 
   // Load candles whenever the symbol, market, range, or retry counter changes.
   useEffect(() => {
@@ -141,7 +143,6 @@ function MarketCandlestickBase({ symbol, market = "NSE", range, height = 260, sh
           return;
         }
 
-        chartRef.current?.applyOptions(chartTimeAxisOptions(envelope.resolution));
         seriesRef.current?.setData(envelope.candles.map(toBar));
         chartRef.current?.timeScale().fitContent();
         setState({ kind: "ready", envelope });
@@ -156,13 +157,10 @@ function MarketCandlestickBase({ symbol, market = "NSE", range, height = 260, sh
     return () => controller.abort();
   }, [symbol, market, range, attempt]);
 
-  const latestBar = state.kind === "ready" ? state.envelope.candles[state.envelope.candles.length - 1] : undefined;
-
   return (
     <div style={{ position: "relative", minHeight: height }}>
       {state.kind !== "ready" && (
         <div
-          role={state.kind === "error" ? "alert" : "status"}
           style={{
             position: "absolute",
             inset: 0,
@@ -176,26 +174,24 @@ function MarketCandlestickBase({ symbol, market = "NSE", range, height = 260, sh
           }}
         >
           {state.kind === "loading" && (
-            <span style={{ fontSize: 12, color: "var(--tx-400)", fontFamily: "var(--ff-mono)" }}>Loading candles…</span>
+            <span style={{ fontSize: 11, color: "var(--tx-400)", fontFamily: "var(--ff-mono)" }}>Loading candles…</span>
           )}
           {(state.kind === "empty" || state.kind === "error") && (
             <>
-              <span style={{ fontSize: 12, color: "var(--tx-400)", fontFamily: "var(--ff-mono)", maxWidth: 320 }}>
+              <span style={{ fontSize: 11, color: "var(--tx-400)", fontFamily: "var(--ff-mono)", maxWidth: 300 }}>
                 {state.message}
               </span>
               {state.kind === "error" && state.retryable && (
                 <button
-                  type="button"
                   onClick={() => setAttempt((n) => n + 1)}
                   style={{
-                    fontSize: 12,
+                    fontSize: 10.5,
                     fontFamily: "var(--ff-mono)",
                     cursor: "pointer",
-                    minHeight: 24,
-                    padding: "4px 10px",
-                    borderRadius: 4,
+                    padding: "3px 10px",
+                    borderRadius: 999,
                     background: "transparent",
-                    color: "hsl(var(--brand-ink))",
+                    color: "hsl(var(--primary))",
                     border: "1px solid var(--accent-bd)",
                   }}
                 >
@@ -209,7 +205,6 @@ function MarketCandlestickBase({ symbol, market = "NSE", range, height = 260, sh
 
       <div
         ref={containerRef}
-        aria-hidden="true"
         style={{
           width: "100%",
           height,
@@ -217,18 +212,12 @@ function MarketCandlestickBase({ symbol, market = "NSE", range, height = 260, sh
           transition: "opacity .2s",
         }}
       />
-      {state.kind === "ready" && latestBar && (
-        <p className="sr-only">
-          {symbol} ({market}) {range} candlestick chart with {state.envelope.candles.length} bars at {state.envelope.resolution}.
-          Latest close {latestBar.close.toFixed(2)}, high {latestBar.high.toFixed(2)}, low {latestBar.low.toFixed(2)}.
-        </p>
-      )}
 
       {showProvenance && state.kind === "ready" && (
         <div
           style={{
             marginTop: 6,
-            fontSize: 12,
+            fontSize: 10,
             fontFamily: "var(--ff-mono)",
             color: "var(--tx-400)",
             display: "flex",
@@ -249,5 +238,4 @@ function MarketCandlestickBase({ symbol, market = "NSE", range, height = 260, sh
   );
 }
 
-export const MarketCandlestick = memo(MarketCandlestickBase);
 export default MarketCandlestick;

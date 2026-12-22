@@ -85,18 +85,6 @@ export const RATE_LIMITS = {
   search: { limit: 30, windowMs: 60_000 },
   /** /api/health — diagnostics; ?deep=1 probes providers, so keep it tight. */
   health: { limit: 10, windowMs: 60_000 },
-  /** /api/brokers/providers and /connections reads. */
-  brokerRead: { limit: 60, windowMs: 60_000 },
-  /** Connection creation and credential replacement. */
-  brokerWrite: { limit: 20, windowMs: 60_000 },
-  /** Authorization start; each start creates a one-time state record. */
-  brokerAuthorize: { limit: 10, windowMs: 60_000 },
-  /** Unauthenticated provider callback, keyed by client IP. */
-  brokerCallback: { limit: 30, windowMs: 60_000 },
-  /** Connection test; may mint a Groww token. */
-  brokerTest: { limit: 10, windowMs: 60_000 },
-  /** Sync is expensive on both sides; avoid overlapping runs. */
-  brokerSync: { limit: 6, windowMs: 60_000 },
   /** /api/client-error — browser error reports; a crash loop must not become
    * a log flood, so this is deliberately the tightest budget in the table. */
   clientError: { limit: 5, windowMs: 60_000 },
@@ -104,15 +92,4 @@ export const RATE_LIMITS = {
   fx: { limit: 30, windowMs: 60_000 },
   /** /api/broker/** — link + preview/apply; also bounded to 20/day per user. */
   broker: { limit: 6, windowMs: 60_000, daily: 20 },
-  /** /api/assistant/chat — one turn is a model round-trip plus tool calls, so
-   * this is deliberately tighter than /api/ai: a turn can cost several provider
-   * calls, and a stuck client must not be able to spend them in a loop. */
-  assistant: { limit: 20, windowMs: 60_000 },
-  /**
-   * /api/index-history — one request per month view, plus a neighbour month
-   * when a month's first session needs its previous-session baseline. Cached
-   * per (index, month) server-side and per (index, month) client-side, so
-   * steady state is far below this even while navigating months quickly.
-   */
-  indexHistory: { limit: 60, windowMs: 60_000 },
 } as const;

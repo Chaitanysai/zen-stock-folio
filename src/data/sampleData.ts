@@ -1,21 +1,9 @@
-import type { BrokerStockProvenance } from "@/lib/brokers/contracts";
-
-export interface PortfolioStock {
+﻿export interface PortfolioStock {
   ticker: string;
   stockName: string;
   sector?: string;
-  /**
-   * Absent when the source statement did not state a purchase date (Zerodha's
-   * P&L export has no transaction dates). Never defaulted to the import date.
-   */
-  entryDate?: string;
-  /**
-   * Cost per unit, or `null` when the source statement only reported a market
-   * value. `null` is a real state, not zero: P&L and invested value stay
-   * unavailable until a cost is supplied.
-   */
-  entryPrice: number | null;
-  /** Stored last-known price; `0` means "no market price", never "free". */
+  entryDate: string;
+  entryPrice: number;
   cmp: number;
   /** Absent until a quote refresh supplies it; `cmp` is the documented sentinel. */
   weekHigh52?: number;
@@ -24,34 +12,18 @@ export interface PortfolioStock {
   quantity: number;
   exitPrice?: number;
   exitDate?: string;
-  /** `Sold` is a closed lot whose P&L cannot be derived (unknown cost). */
-  status: "Active" | "Sold Profit" | "Sold Loss" | "Sold";
+  status: "Active" | "Sold Profit" | "Sold Loss";
   notes?: TradeJournalEntry;
   /** Listing market. Absent on legacy rows; `parseSnapshot` defaults it to NSE. */
-  market?: "NSE" | "US";
+  market?: string; // Original listing, including legacy US and unsupported venues.
   /** Native trading currency. Absent on legacy rows; defaults to INR. */
   currency?: "INR" | "USD";
   /** USD→INR rate when the lot was opened. Absent means FX P&L is unavailable. */
   fxAtCost?: number;
   /** Who owns the row for sync. Manual rows are never modified by a sync. */
-  source?: "manual" | "indmoney" | "groww" | "zerodha";
-  /**
-   * Deterministic identity of this row within its broker statement. Broker
-   * re-imports compare fingerprints to report retained vs replaced rows, and
-   * unlike `entryDate` it never depends on the day the file was imported.
-   */
-  statementFingerprint?: string;
+  source?: "manual" | "indmoney";
   /** Broker symbol/exchange as returned, e.g. "NSE:RELIANCE". */
   brokerRef?: string;
-  /** ISIN from the broker statement when it carried one; identity, never a price. */
-  isin?: string;
-  /**
-   * The statement's own realised P&L for a closed row, kept for reconciliation.
-   * The price-derived result stays canonical; a material difference is surfaced.
-   */
-  statementPnl?: number;
-  /** Present only on rows imported from a broker connection. */
-  broker?: BrokerStockProvenance;
 }
 
 export interface TradeJournalEntry {
@@ -82,7 +54,7 @@ export interface WatchlistStock {
   target1: number;
   target2: number;
   target3: number;
-  rsi: number;
+  rsi: number | null;
   sma50: number;
   ema10: number;
   ema21: number;
@@ -154,32 +126,12 @@ export const watchlistData: WatchlistStock[] = [
 ];
 
 // Calculation helpers
-
-/**
- * True only when a real, positive cost per unit is recorded. Every P&L and
- * invested-value derivation must gate on this rather than treating a missing
- * cost as zero.
- */
-export function hasKnownCost(
-  stock: Pick<PortfolioStock, "entryPrice">,
-): stock is Pick<PortfolioStock, "entryPrice"> & { entryPrice: number } {
-  return typeof stock.entryPrice === "number" && Number.isFinite(stock.entryPrice) && stock.entryPrice > 0;
+export function calcInvestedValue(stock: PortfolioStock): number {
+  return stock.entryPrice * stock.quantity;
 }
 
-/** `null` when cost is unknown — never zero, which would imply a 100% gain. */
-export function calcInvestedValue(stock: PortfolioStock): number | null {
-  return hasKnownCost(stock) ? stock.entryPrice * stock.quantity : null;
-}
-
-/** `null` when cost is unknown, or when a closed lot has no exit price. */
-export function calcProfitLoss(stock: PortfolioStock): number | null {
-  if (!hasKnownCost(stock)) return null;
-  if (stock.status !== "Active") {
-    // A closed lot without an exit price has no realised result. Falling back
-    // to CMP would report an unrealised mark as a realised gain or loss.
-    if (stock.exitPrice === undefined || !Number.isFinite(stock.exitPrice) || stock.exitPrice <= 0) {
-      return null;
-    }
+export function calcProfitLoss(stock: PortfolioStock): number {
+  if (stock.status !== "Active" && stock.exitPrice) {
     return (stock.exitPrice - stock.entryPrice) * stock.quantity;
   }
   return (stock.cmp - stock.entryPrice) * stock.quantity;
@@ -192,15 +144,8 @@ export function calcFinalValue(stock: PortfolioStock): number {
   return stock.cmp * stock.quantity;
 }
 
-export function calcWeeklyGainLoss(stock: PortfolioStock): number | null {
-  if (!hasKnownCost(stock)) return null;
-  const price =
-    stock.status === "Active"
-      ? stock.cmp
-      : stock.exitPrice !== undefined && stock.exitPrice > 0
-        ? stock.exitPrice
-        : null;
-  if (price === null) return null;
+export function calcWeeklyGainLoss(stock: PortfolioStock): number {
+  const price = stock.status !== "Active" && stock.exitPrice ? stock.exitPrice : stock.cmp;
   return ((price - stock.entryPrice) / stock.entryPrice) * 100;
 }
 
@@ -215,11 +160,11 @@ export function getTargetStatus(strategy: TradeStrategy): string {
   return "Below T1";
 }
 
-export function getSLRiskIndicator(strategy: TradeStrategy): { label: string; level: "safe" | "risk" | "hit" } {
+export function getSLRiskIndicator(strategy: TradeStrategy): { label: string; emoji: string; level: "safe" | "risk" | "hit" } {
   const slDistance = ((strategy.livePrice - strategy.stopLoss) / strategy.stopLoss) * 100;
-  if (strategy.livePrice < strategy.stopLoss) return { label: "Stop Loss Hit", level: "hit" };
-  if (slDistance < 2) return { label: "Risk", level: "risk" };
-  return { label: "Safe (Above SL)", level: "safe" };
+  if (strategy.livePrice < strategy.stopLoss) return { label: "Stop Loss Hit", emoji: "❌", level: "hit" };
+  if (slDistance < 2) return { label: "Risk", emoji: "⚠️", level: "risk" };
+  return { label: "Safe (Above SL)", emoji: "✅", level: "safe" };
 }
 
 export function getProgressPercent(strategy: TradeStrategy): number {
@@ -228,16 +173,17 @@ export function getProgressPercent(strategy: TradeStrategy): number {
   return Math.max(0, Math.min(100, (current / range) * 100));
 }
 
-export function getWatchlistStatus(stock: WatchlistStock): { label: string; level: "entry" | "target" | "sl" | "neutral" } {
-  if (stock.cmp < stock.stopLoss) return { label: "SL Hit", level: "sl" };
-  if (stock.cmp >= stock.entryZoneLow && stock.cmp <= stock.entryZoneHigh) return { label: "Entry Opportunity", level: "entry" };
-  if (stock.cmp > stock.target1) return { label: "Target Hit", level: "target" };
-  return { label: "Watching", level: "neutral" };
+export function getWatchlistStatus(stock: WatchlistStock, current?: number): { label: string; emoji: string; level: "entry" | "target" | "sl" | "neutral" } {
+  const {entryZoneLow:low,entryZoneHigh:high,stopLoss,target1} = stock;
+  if (!current || ![current,low,high,stopLoss,target1].every(v=>Number.isFinite(v)&&v>0) || low>high)
+    return {label:"No verified signal",emoji:"",level:"neutral"};
+  if (current < stopLoss) return {label:"SL Hit",emoji:"❌",level:"sl"};
+  if (current >= low && current <= high) return {label:"Entry Opportunity",emoji:"🟢",level:"entry"};
+  if (current > target1) return {label:"Target Hit",emoji:"🎯",level:"target"};
+  return {label:"Watching",emoji:"👀",level:"neutral"};
 }
 
-/** `null` when the entry date is unknown: holding period is unavailable, not 0. */
-export function calcHoldingDays(entryDate: string | undefined, exitDate?: string): number | null {
-  if (!entryDate) return null;
+export function calcHoldingDays(entryDate: string, exitDate?: string): number {
   const parseDate = (d: string): Date => {
     if (!d) return new Date();
     // Format 1: YYYY-MM-DD (from HTML date input)
@@ -266,25 +212,18 @@ export function calcHoldingDays(entryDate: string | undefined, exitDate?: string
 }
 
 export function getTradeAnalytics(stocks: PortfolioStock[]) {
-  const closedTrades = stocks.filter(s => s.status !== "Active");
-  // Unknown-cost lots have no outcome to score; they affect no average here.
-  const scored = closedTrades
-    .map((stock) => ({ stock, pnl: calcProfitLoss(stock) }))
-    .filter((row): row is { stock: PortfolioStock; pnl: number } => row.pnl !== null);
-  const winners = scored.filter(r => r.pnl > 0).map(r => r.pnl);
-  const losers = scored.filter(r => r.pnl <= 0).map(r => r.pnl);
-
-  const winRate = scored.length > 0 ? (winners.length / scored.length) * 100 : 0;
-  const avgProfit = winners.length > 0 ? winners.reduce((s, value) => s + value, 0) / winners.length : 0;
-  const avgLoss = losers.length > 0 ? Math.abs(losers.reduce((s, value) => s + value, 0) / losers.length) : 0;
+  const closedTrades = stocks.filter(s => s.status !== "Active" && Number.isFinite(s.exitPrice) && s.exitPrice! > 0);
+  const winners = closedTrades.filter(s => calcProfitLoss(s) > 0);
+  const losers = closedTrades.filter(s => calcProfitLoss(s) < 0);
+  
+  const winRate = closedTrades.length > 0 ? (winners.length / closedTrades.length) * 100 : 0;
+  const avgProfit = winners.length > 0 ? winners.reduce((s, w) => s + calcProfitLoss(w), 0) / winners.length : 0;
+  const avgLoss = losers.length > 0 ? Math.abs(losers.reduce((s, l) => s + calcProfitLoss(l), 0) / losers.length) : 0;
   const riskRewardRatio = avgLoss > 0 ? avgProfit / avgLoss : 0;
   const totalTrades = stocks.length;
-  const holdingDays = closedTrades
-    .map((t) => calcHoldingDays(t.entryDate, t.exitDate))
-    .filter((days): days is number => days !== null);
-  const avgHoldingDays = holdingDays.length > 0 ? holdingDays.reduce((s, days) => s + days, 0) / holdingDays.length : 0;
-  const largestWin = winners.length > 0 ? Math.max(...winners) : 0;
-  const largestLoss = losers.length > 0 ? Math.min(...losers) : 0;
+  const avgHoldingDays = closedTrades.length > 0 ? closedTrades.reduce((s, t) => s + calcHoldingDays(t.entryDate, t.exitDate), 0) / closedTrades.length : 0;
+  const largestWin = winners.length > 0 ? Math.max(...winners.map(w => calcProfitLoss(w))) : 0;
+  const largestLoss = losers.length > 0 ? Math.min(...losers.map(l => calcProfitLoss(l))) : 0;
 
   return { winRate, avgProfit, avgLoss, riskRewardRatio, totalTrades, closedTrades: closedTrades.length, avgHoldingDays, largestWin, largestLoss };
 }
@@ -293,32 +232,27 @@ export function getSectorAllocation(stocks: PortfolioStock[]): { sector: string;
   const sectorMap = new Map<string, number>();
   const activeStocks = stocks.filter(s => s.status === "Active");
   
-  // Unknown-cost rows still have a known market value; weight them by that
-  // rather than inventing a cost or dropping the position from the chart.
-  const weightOf = (s: PortfolioStock): number =>
-    calcInvestedValue(s) ?? (s.cmp > 0 && Number.isFinite(s.cmp) ? s.cmp * s.quantity : 0);
-
   activeStocks.forEach(s => {
     const sector = s.sector || SECTOR_MAP[s.ticker] || "Other";
-    sectorMap.set(sector, (sectorMap.get(sector) || 0) + weightOf(s));
+    sectorMap.set(sector, (sectorMap.get(sector) || 0) + calcInvestedValue(s));
   });
-
-  const total = activeStocks.reduce((s, st) => s + weightOf(st), 0);
-  return Array.from(sectorMap.entries())
-    .filter(([, value]) => value > 0)
-    .map(([sector, value]) => ({
-      sector,
-      value,
-      percentage: total > 0 ? (value / total) * 100 : 0,
-    })).sort((a, b) => b.value - a.value);
+  
+  const total = activeStocks.reduce((s, st) => s + calcInvestedValue(st), 0);
+  return Array.from(sectorMap.entries()).map(([sector, value]) => ({
+    sector,
+    value,
+    percentage: total > 0 ? (value / total) * 100 : 0,
+  })).sort((a, b) => b.value - a.value);
 }
 
-// ════════════════════════════════════════════════════════════════════════════
+// ----------------------------------------
 // F&O DATA TYPES + SAMPLE DATA
-// ════════════════════════════════════════════════════════════════════════════
+// ----------------------------------------
 
 export type FnOInstrumentType = "FUT" | "CE" | "PE";
-export type FnOStatus = "Open" | "Closed Profit" | "Closed Loss" | "Expired";
+export type FnOStatus = "Open" | "Closed" | "Closed Profit" | "Closed Loss" | "Closed Flat" | "Expired";
+export type FnOSide = "long" | "short";
+export type SettlementKind = "trade" | "expiry";
 
 export interface FnOTrade {
   id:              string;
@@ -333,6 +267,9 @@ export interface FnOTrade {
   entryDate:       string;
   exitDate?:       string;
   status:          FnOStatus;
+  side?:           FnOSide;
+  chargesInr?:     number; // Actual total, omitted when unknown
+  settlementKind?: SettlementKind;
   ltp?:            number;       // live last traded price (from API)
   dayChange?:      number;       // absolute day move per unit (ltp - previous close)
   iv?:             number;       // implied volatility % (options only)
@@ -342,7 +279,7 @@ export interface FnOTrade {
 
 // NSE standard lot sizes (as of 2025)
 export const LOT_SIZES: Record<string, number> = {
-  // ── Nifty 50 & large-cap F&O stocks (NSE lot sizes as of 2025-26) ──
+  // Nifty 50 & large-cap F&O stocks (NSE lot sizes as of 2025-26)
   RELIANCE:      250,
   TCS:           150,
   INFY:          300,
@@ -363,14 +300,14 @@ export const LOT_SIZES: Record<string, number> = {
   ASIANPAINT:    200,
   ULTRACEMCO:    200,
   ONGC:          3850,
-  // ── IT & Midcap tech ──
+  // IT & Midcap tech
   OFSS:          75,       // Oracle Financial Services
   MPHASIS:       275,
   LTTS:          150,
   PERSISTENT:    150,
   COFORGE:       150,
   TECHM:         600,
-  // ── Banking & Finance ──
+  // Banking & Finance
   FEDERALBNK:    5000,
   INDUSINDBK:    500,
   BANDHANBNK:    2500,
@@ -383,13 +320,13 @@ export const LOT_SIZES: Record<string, number> = {
   HDFCLIFE:      1100,
   SBILIFE:       750,
   ICICIGI:       375,
-  // ── Auto & EV ──
+  // Auto & EV
   HEROMOTOCO:    300,
   BAJAJAUTO:     250,
   EICHERMOT:     175,
   MM:            700,
   TVSMOTOR:      700,
-  // ── Energy & Infra ──
+  // Energy & Infra
   POWERGRID:     3850,
   NTPC:          3000,
   COALINDIA:     4200,
@@ -400,13 +337,13 @@ export const LOT_SIZES: Record<string, number> = {
   ADANIGREEN:    500,
   ADANITRANS:    500,
   TORNTPOWER:    500,
-  // ── Pharma & Healthcare ──
+  // Pharma & Healthcare
   DRREDDY:       125,
   CIPLA:         650,
   DIVISLAB:      300,
   BIOCON:        2500,
   APOLLOHOSP:    250,
-  // ── FMCG & Consumer ──
+  // FMCG & Consumer
   HINDUNILVR:    300,
   NESTLEIND:     40,
   BRITANNIA:     200,
@@ -414,15 +351,15 @@ export const LOT_SIZES: Record<string, number> = {
   DABUR:         2750,
   MARICO:        2000,
   GODREJCP:      1000,
-  // ── Metals & Materials ──
+  // Metals & Materials
   HINDALCO:      1700,
   JSWSTEEL:      1350,
   VEDL:          4000,
   NMDC:          7500,
   SAIL:          7500,
-  // ── Telecom & Media ──
+  // Telecom & Media
   BHARTIARTL:    475,
-  // ── Index derivatives (unit = 1 per lot) ──
+  // Index derivatives (unit = 1 per lot)
   NIFTY:         50,
   BANKNIFTY:     15,
   FINNIFTY:      40,
@@ -436,12 +373,76 @@ export function getLotSize(symbol: string): number {
 }
 
 // Helper: calc F&O P&L
+/** Whole-array replacement removes cleared fields. Quotes are session data. */
+// NSE contract amounts are in INR. Reject unrepresentable fractions of a paise.
+export function isFnOAmount(value: unknown): value is number {
+  return typeof value === "number" && value >= 0 &&
+    Number.isSafeInteger(Math.round(value * 100)) && Math.round(value * 100) / 100 === value;
+}
+
+export function serializeFnO(rows: FnOTrade[]): FnOTrade[] {
+  for (const {side, chargesInr, settlementKind} of rows) {
+    if ((side !== undefined && side !== "long" && side !== "short") ||
+        (chargesInr !== undefined && !isFnOAmount(chargesInr)) ||
+        (settlementKind !== undefined && settlementKind !== "trade" && settlementKind !== "expiry")) {
+      throw new Error("Invalid F&O direction, charges or settlement");
+    }
+  }
+  return rows.map(row => Object.fromEntries(Object.entries(row).filter(([key,value]) =>
+    value !== undefined && !["ltp","dayChange","iv","delta"].includes(key)
+  )) as unknown as FnOTrade);
+}
+
+export function grossPnL(entry:number, exit:number, lots:number, size:number, side:"long"|"short"): number {
+  if ((side !== "long" && side !== "short") || !isFnOAmount(entry) || entry === 0 || !isFnOAmount(exit) ||
+      !Number.isSafeInteger(lots) || !Number.isSafeInteger(size) || lots <= 0 || size <= 0 ||
+      !Number.isSafeInteger(lots * size)) return NaN;
+  const paise = (Math.round(exit * 100) - Math.round(entry * 100)) * (lots * size);
+  if (!Number.isSafeInteger(paise)) return NaN;
+  return (side === "short" && paise ? -paise : paise) / 100;
+}
+
+// Only a confirmed cash exit can realise a result. The LTP endpoint can
+// include underlying spot prices without an exchange timestamp.
+export function fnoResult(t: FnOTrade) {
+  const open = t.status === "Open";
+  const side = t.side === "long" ? "Long" : t.side === "short" ? "Short" : "Unknown";
+  const settled = t.settlementKind === "expiry" || (t.settlementKind === "trade" && t.status !== "Expired");
+  const gross = !open && side !== "Unknown" && settled && t.exitPrice != null &&
+    ["CE","PE","FUT"].includes(t.instrumentType)
+    ? grossPnL(t.entryPrice, t.exitPrice, t.lots, t.lotSize, t.side!) : NaN;
+  const paise = isFnOAmount(t.chargesInr) ? Math.round(gross * 100) - Math.round(t.chargesInr * 100) : NaN;
+  const net = Number.isSafeInteger(paise) ? paise / 100 : NaN;
+  const status: FnOStatus = open ? "Open" : !Number.isFinite(net) ? "Closed" :
+    net > 0 ? "Closed Profit" : net < 0 ? "Closed Loss" : "Closed Flat";
+  const discrepancy = Number.isFinite(net) && t.status.startsWith("Closed ") && t.status !== status;
+  const availability = side === "Unknown" ? "Confirm direction" : open ? "No verified contract quote" :
+    !settled ? "Confirm settlement" : !Number.isFinite(gross) ? "Check prices and units" :
+    !Number.isFinite(net) ? "Gross only - check charges" : discrepancy ? "Recorded outcome differs" : "Complete";
+  return { gross, net, side, status, discrepancy, availability };
+}
+
 export function calcFnOPnL(trade: FnOTrade): number {
-  const exitP = trade.exitPrice ?? trade.ltp ?? trade.entryPrice;
-  const direction = trade.instrumentType === "PE"
-    ? (trade.entryPrice - exitP)   // PE: profit when price falls
-    : (exitP - trade.entryPrice);  // CE / FUT: profit when price rises
-  return direction * trade.lots * trade.lotSize;
+  return fnoResult(trade).gross;
+}
+
+export function fnoMoney(value: number) {
+  return Number.isFinite(value) ? value.toLocaleString("en-IN", {
+    style:"currency", currency:"INR", minimumFractionDigits:0, maximumFractionDigits:2
+  }).replace("-", "\u2212") : "Unavailable";
+}
+
+export function fnoSummary(trades: FnOTrade[]) {
+  const results = trades.filter(t => t.status !== "Open").map(fnoResult);
+  const gross = results.map(r => r.gross).filter(Number.isFinite);
+  const net = results.map(r => r.net).filter(Number.isFinite);
+  const sum = (values: number[]) => {
+    const paise = values.reduce((total, v) => total + Math.round(v * 100), 0);
+    return values.length && Number.isSafeInteger(paise) ? paise / 100 : NaN;
+  };
+  const wins = net.filter(v => v > 0).length;
+  return { closed:results.length, gross:sum(gross), net:sum(net), grossCount:gross.length, netCount:net.length,
+    wins, flat:net.filter(v => v === 0).length, winRate:net.length ? Math.round(100 * wins / net.length)+"%" : "\u2014" };
 }
 
 // Helper: calc F&O invested (margin approximation)

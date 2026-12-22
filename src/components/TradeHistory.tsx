@@ -1,47 +1,39 @@
+import IssuerIcon from "./IssuerIcon";
+import { inPeriod } from "@/lib/financialIntegrity";
+import { positionKey } from "@/lib/portfolio/valuation";
 import { useState } from "react";
-import { PortfolioStock, calcProfitLoss, calcHoldingDays, hasKnownCost } from "@/data/sampleData";
+import { FnOTrade, fnoResult, fnoMoney, PortfolioStock, calcProfitLoss, calcHoldingDays } from "@/data/sampleData";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { CheckCircle2, History, XCircle } from "lucide-react";
+import { History } from "lucide-react";
 
 interface TradeHistoryProps {
   stocks: PortfolioStock[];
+  derivatives?: FnOTrade[];
 }
 
 type FilterPeriod = "7d" | "30d" | "all";
 
-const TradeHistory = ({ stocks }: TradeHistoryProps) => {
+const TradeHistory = ({ stocks, derivatives=[] }: TradeHistoryProps) => {
   const [filter, setFilter] = useState<FilterPeriod>("all");
 
   const closedTrades = stocks.filter(s => s.status !== "Active");
 
-  const parseDate = (d: string) => {
-    const parts = d.split("-");
-    return new Date(`${parts[1]} ${parts[0]}, ${parts[2]}`);
-  };
-
-  const filtered = closedTrades.filter(s => {
-    if (filter === "all" || !s.exitDate) return true;
-    const exitDate = parseDate(s.exitDate);
-    const now = new Date();
-    const diff = (now.getTime() - exitDate.getTime()) / (1000 * 60 * 60 * 24);
-    if (filter === "7d") return diff <= 7;
-    if (filter === "30d") return diff <= 30;
-    return true;
-  });
+  const contracts = derivatives.filter(t=>t.status!=="Open" && (filter==="all" || inPeriod(t.exitDate,filter==="7d"?7:30)));
+  const filtered = closedTrades.filter(s => filter === "all" || inPeriod(s.exitDate, filter === "7d" ? 7 : 30));
 
   return (
-    <div className="ledger-report ledger-history">
+    <div className="glass-card overflow-hidden">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border p-4 sm:px-5">
         <div className="flex items-center gap-2">
-          <History className="h-4 w-4 text-primary" aria-hidden="true" />
+          <History className="h-4 w-4 text-primary" />
           <div>
-            <h2 className="zf-panel-title">Trade History</h2>
-            <p className="zf-panel-sub">{filtered.length} completed trades</p>
+            <h2 className="text-lg font-semibold">Trade History</h2>
+            <p className="text-xs text-muted-foreground mt-1">{filtered.length+contracts.length} completed trades</p>
           </div>
         </div>
-        <div className="ledger-period" role="group" aria-label="History period">
+        <div className="flex gap-1">
           {(["7d", "30d", "all"] as FilterPeriod[]).map(p => (
             <Button
               key={p}
@@ -56,7 +48,11 @@ const TradeHistory = ({ stocks }: TradeHistoryProps) => {
           ))}
         </div>
       </div>
-      {filtered.length === 0 ? (
+      {contracts.map(t=>{
+        const result = fnoResult(t);
+        return <p className="px-4 py-2 text-sm" key={t.id}>{t.symbol} / {t.instrumentType} / {result.side} / {t.exitDate || "Exit date unavailable"} / {t.settlementKind || "Settlement unknown"} / Gross {fnoMoney(result.gross)} / Net {fnoMoney(result.net)} / {result.status} / {result.availability}</p>;
+      })}
+      {filtered.length === 0 ? contracts.length ? null : (
         <div className="zf-empty-state">
           <div className="zf-empty-icon" aria-hidden="true"><History /></div>
           <h3 className="zf-empty-title">No completed trades in this period</h3>
@@ -67,8 +63,7 @@ const TradeHistory = ({ stocks }: TradeHistoryProps) => {
           </p>
         </div>
       ) : (
-      <>
-      <div className="overflow-x-auto zf-history-desktop-table" role="region" aria-label="Completed trades" tabIndex={0}>
+      <div className="overflow-x-auto">
         <Table className="min-w-[860px] [font-variant-numeric:tabular-nums]">
           <TableHeader>
             <TableRow className="hover:bg-transparent border-border">
@@ -84,55 +79,33 @@ const TradeHistory = ({ stocks }: TradeHistoryProps) => {
             </TableRow>
           </TableHeader>
           <TableBody>
-            {filtered.map((stock, index) => {
-                const pl = calcProfitLoss(stock);
-                const plPct =
-                  pl !== null && hasKnownCost(stock) && stock.exitPrice
-                    ? ((stock.exitPrice - stock.entryPrice) / stock.entryPrice) * 100
-                    : null;
+            {filtered.map(stock => {
+                const priced = Number.isFinite(stock.exitPrice) && stock.exitPrice! > 0;
+                const pl = priced ? calcProfitLoss(stock) : NaN;
+                const plPct = !priced || stock.entryPrice<=0 ? NaN : ((stock.exitPrice! - stock.entryPrice) / stock.entryPrice) * 100;
                 const days = calcHoldingDays(stock.entryDate, stock.exitDate);
                 return (
-                  <TableRow key={`${stock.ticker}-${index}`} className="border-border hover:bg-accent/50">
-                    <TableCell className="zf-sticky-col font-mono font-semibold text-primary text-sm">{stock.ticker}</TableCell>
-                    <TableCell className="text-sm ledger-company">{stock.stockName}</TableCell>
-                    <TableCell className="text-right font-mono text-sm">
-                      {hasKnownCost(stock) ? `₹${stock.entryPrice.toFixed(1)}` : <span className="text-muted-foreground" title="The statement only reported a market value">—</span>}
-                    </TableCell>
-                    <TableCell className="text-right font-mono text-sm">₹{stock.exitPrice?.toFixed(2)}</TableCell>
+                  <TableRow key={positionKey(stock)+":"+stock.entryDate+":"+stock.exitDate} className="border-border hover:bg-accent/50">
+                    <TableCell className="zf-sticky-col font-mono font-semibold text-primary text-sm"><IssuerIcon market={stock.market ?? "NSE"} ticker={stock.ticker} />{stock.ticker}</TableCell>
+                    <TableCell className="text-sm truncate max-w-[140px]">{stock.stockName}</TableCell>
+                    <TableCell className="text-right font-mono text-sm">₹{stock.entryPrice.toFixed(1)}</TableCell>
+                    <TableCell className="text-right font-mono text-sm">{priced ? "₹"+stock.exitPrice!.toFixed(2) : "—"}</TableCell>
                     <TableCell className="text-right font-mono text-sm">{stock.quantity}</TableCell>
                     <TableCell className="text-right">
-                      {pl === null ? (
-                        <span className="font-mono text-sm text-muted-foreground" title="No cost basis in the statement">—</span>
-                      ) : (
-                        <span className={`font-mono text-sm font-medium ${pl >= 0 ? "text-profit" : "text-loss"}`}>
-                          {pl >= 0 ? "+" : "−"}₹{Math.abs(pl).toLocaleString("en-IN", { maximumFractionDigits: 0 })}
-                          <span className="sr-only">{pl >= 0 ? " gain" : " loss"}</span>
-                        </span>
-                      )}
+                      <span className={`font-mono text-sm font-medium ${!pl ? "" : pl > 0 ? "text-profit" : "text-loss"}`}>
+                        {priced ? pl.toLocaleString("en-IN",{style:"currency",currency:"INR",signDisplay:"exceptZero"}) : "Unavailable"}
+                      </span>
                     </TableCell>
                     <TableCell className="text-right">
-                      {plPct === null ? (
-                        <span className="font-mono text-sm text-muted-foreground">—</span>
-                      ) : (
-                        <span className={`font-mono text-sm ${plPct >= 0 ? "text-profit" : "text-loss"}`}>
-                          {plPct >= 0 ? "+" : "−"}{Math.abs(plPct).toFixed(2)}%
-                          <span className="sr-only">{plPct >= 0 ? " gain" : " loss"}</span>
-                        </span>
-                      )}
+                      <span className={`font-mono text-sm ${!plPct ? "" : plPct > 0 ? "text-profit" : "text-loss"}`}>
+                        {Number.isFinite(plPct) ? (plPct>0?"+":"")+plPct.toFixed(2)+"%" : "—"}
+                      </span>
                     </TableCell>
-                    <TableCell className="text-right font-mono text-sm text-muted-foreground">
-                      {days === null ? "—" : `${days}d`}
-                    </TableCell>
+                    <TableCell className="text-right font-mono text-sm text-muted-foreground">{stock.exitDate ? days+"d" : "—"}</TableCell>
                     <TableCell>
-                      {pl === null ? (
-                        <Badge variant="outline" className="text-xs border-border text-muted-foreground bg-muted/40" title="Closed, but the statement had no cost or realised P&L">
-                          Closed
-                        </Badge>
-                      ) : (
-                        <Badge variant="outline" className={`text-xs ${pl >= 0 ? "border-profit text-profit bg-profit/10" : "border-loss text-loss bg-loss/10"}`}>
-                          <span className="inline-flex items-center gap-1"><span aria-hidden="true">{pl >= 0 ? <CheckCircle2 size={13} /> : <XCircle size={13} />}</span>{pl >= 0 ? "Profit" : "Loss"}</span>
-                        </Badge>
-                      )}
+                      <Badge variant="outline" className={`text-xs ${!pl ? "" : pl > 0 ? "border-profit text-profit bg-profit/10" : "border-loss text-loss bg-loss/10"}`}>
+                        {!priced ? "Check exit" : pl === 0 ? "Flat" : pl > 0 ? "✅ Profit" : "❌ Loss"}
+                      </Badge>
                     </TableCell>
                   </TableRow>
                 );
@@ -140,29 +113,6 @@ const TradeHistory = ({ stocks }: TradeHistoryProps) => {
           </TableBody>
         </Table>
       </div>
-      <div className="zf-history-mobile-list" role="group" aria-label="Completed trade cards">
-        {filtered.map((stock, index) => {
-          const pl = calcProfitLoss(stock);
-          const plPct = pl !== null && hasKnownCost(stock) && stock.exitPrice
-            ? ((stock.exitPrice - stock.entryPrice) / stock.entryPrice) * 100
-            : null;
-          const days = calcHoldingDays(stock.entryDate, stock.exitDate);
-          return (
-            <article className="zf-history-mobile-card" key={"mobile-" + stock.ticker + "-" + index}>
-              <div className="zf-history-mobile-head"><strong>{stock.ticker}</strong><span>{stock.stockName}</span></div>
-              <dl>
-                <div><dt>Entry</dt><dd>{hasKnownCost(stock) ? "₹" + stock.entryPrice.toFixed(1) : "—"}</dd></div>
-                <div><dt>Exit</dt><dd>{stock.exitPrice === undefined ? "—" : "₹" + stock.exitPrice.toFixed(2)}</dd></div>
-                <div><dt>Quantity</dt><dd>{stock.quantity}</dd></div>
-                <div><dt>Holding</dt><dd>{days === null ? "—" : days + " days"}</dd></div>
-                <div><dt>P&amp;L</dt><dd data-tone={pl === null ? "flat" : pl >= 0 ? "up" : "down"}>{pl === null ? "Unavailable" : (pl >= 0 ? "+" : "−") + "₹" + Math.abs(pl).toLocaleString("en-IN", { maximumFractionDigits: 0 })}{pl !== null && <span className="sr-only">{pl >= 0 ? " gain" : " loss"}</span>}</dd></div>
-                <div><dt>P&amp;L %</dt><dd data-tone={plPct === null ? "flat" : plPct >= 0 ? "up" : "down"}>{plPct === null ? "—" : (plPct >= 0 ? "+" : "−") + Math.abs(plPct).toFixed(2) + "%"}{plPct !== null && <span className="sr-only">{plPct >= 0 ? " gain" : " loss"}</span>}</dd></div>
-              </dl>
-            </article>
-          );
-        })}
-      </div>
-      </>
       )}
     </div>
   );

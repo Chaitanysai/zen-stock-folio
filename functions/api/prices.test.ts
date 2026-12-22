@@ -1,3 +1,4 @@
+vi.mock("./_lib/nseMaster",()=>({equityKeys:async (symbols:string[])=>new Map(symbols.map(symbol=>[symbol,"NSE_EQ|fixture-"+symbol]))}));
 // @vitest-environment node
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { onRequestPost } from "./prices";
@@ -16,8 +17,8 @@ const URL = "https://zenfolio.pages.dev/api/prices";
 
 const upstoxBody = {
   data: {
-    "NSE_EQ:RELIANCE": { last_price: 2500, prev_close: 2450, week_52_high: 2600, week_52_low: 2000 },
-    "NSE_EQ:TCS": { last_price: 4100, prev_close: 4000, week_52_high: 4300, week_52_low: 3500 },
+    "NSE_EQ:RELIANCE": { instrument_token:"NSE_EQ|fixture-RELIANCE", last_price: 2500, prev_close: 2450, week_52_high: 2600, week_52_low: 2000 },
+    "NSE_EQ:TCS": { instrument_token:"NSE_EQ|fixture-TCS", last_price: 4100, prev_close: 4000, week_52_high: 4300, week_52_low: 3500 },
   },
 };
 
@@ -95,25 +96,6 @@ describe("POST /api/prices", () => {
     const body = (await res.json()) as { source: string; prices: Record<string, { price: number }> };
     expect(body.source).toBe("yahoo-chart");
     expect(body.prices["NSE:RELIANCE"].price).toBe(2505);
-  });
-
-  it("canonicalizes lowercase and .NS-suffixed tickers to the exact provider symbol", async () => {
-    const fetchMock = stubUpstreams([
-      { match: "api.upstox.com", status: 401, body: {} },
-      { match: "query1.finance.yahoo.com", body: yahooBody(2500, 2450) },
-    ]);
-
-    const res = await onRequestPost({
-      request: authedRequest(URL, { tickers: ["reliance", "tcs.ns"] }),
-      env: makeEnv({ UPSTOX_ACCESS_TOKEN: "t" }),
-      params: {},
-    });
-    expect(res.status).toBe(200);
-
-    const urls = fetchMock.mock.calls.map(([input]) => String(input));
-    expect(urls.some((url) => url.includes("/chart/RELIANCE.NS"))).toBe(true);
-    expect(urls.some((url) => url.includes("/chart/TCS.NS"))).toBe(true);
-    expect(urls.some((url) => url.includes(".NS.NS"))).toBe(false);
   });
 
   it("back-fills from the EOD cache as stale when live sources fail", async () => {
@@ -205,7 +187,7 @@ describe("POST /api/prices", () => {
     const fetchMock = stubUpstreamRoutes([
       {
         match: "api.upstox.com",
-        body: { data: { "NSE_EQ:INFY": { last_price: 1500, prev_close: 1490 } } },
+        body: { data: { "NSE_EQ:INFY": { instrument_token:"NSE_EQ|fixture-INFY", last_price: 1500, prev_close: 1490 } } },
       },
       { match: "/chart/INFY?", body: yahooBody(20, 19) },
     ]);

@@ -1,8 +1,14 @@
 rules_version = '2';
 
-// ZenFolio — owner-only user data.
+// ZenFolio — owner-only user data for invited accounts.
 //
 // Layout (must match src/lib/data/firestorePortfolioStore.ts):
+//   invites/{email}  -> owner-managed invitation allowlist (lowercased email
+//                       as the document ID, e.g. { active: true }). Written
+//                       only from the Firebase console / Admin SDK, which
+//                       bypass rules. Each signed-in user may read only their
+//                       own invitation document so the Functions invitation
+//                       gate can check it with the caller's token.
 //   portfolios/{uid} -> one whole-portfolio snapshot per user
 //                       { uid, snapshot, updatedAt }
 //   users/{uid}      -> profile metadata
@@ -13,9 +19,10 @@ rules_version = '2';
 //                               expiresAt, syncedAt, updatedAt }
 //
 // The document ID is the owner's auth uid. Every read and write requires
-// request.auth.uid == uid, and every create/update additionally requires the
-// payload's `uid` field to equal the document ID — the Firestore analogue of
-// the `WITH CHECK (auth.uid() = user_id)` clause the Supabase RLS policy
+// request.auth.uid == uid AND an active invitation for the token's verified
+// email. Every create/update additionally requires the payload's `uid` field
+// to equal the document ID — the Firestore analogue of the
+// `WITH CHECK (auth.uid() = user_id)` clause the Supabase RLS policy
 // carried, so an owner cannot re-point a document at (or forge ownership
 // for) another account.
 //
@@ -35,8 +42,28 @@ service cloud.firestore {
       return request.auth != null;
     }
 
+    function invitePath() {
+      return /databases/$(database)/documents/invites/$(request.auth.token.email.lower());
+    }
+
+    function isInvited() {
+      return isSignedIn()
+        && request.auth.token.email is string
+        && request.auth.token.email_verified == true
+        && exists(invitePath())
+        && get(invitePath()).data.active == true;
+    }
+
     function isOwner(uid) {
-      return isSignedIn() && request.auth.uid == uid;
+      return isSignedIn() && request.auth.uid == uid && isInvited();
+    }
+
+    match /invites/{email} {
+      // Own invitation document only: no listing, no client writes.
+      allow get: if isSignedIn()
+        && request.auth.token.email is string
+        && email == request.auth.token.email.lower();
+      allow list, create, update, delete: if false;
     }
 
     // Upper bounds are generous for a retail portfolio and exist to cap

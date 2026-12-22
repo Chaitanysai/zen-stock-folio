@@ -251,9 +251,7 @@ export function createIndstocksClient(config: IndstocksConfig): IndstocksClient 
         response = await fetchImpl(url, {
           headers: {
             "x-api-key": config.apiKey,
-            // INDstocks expects the raw access token; a Bearer prefix is
-            // rejected with 401 "Unable to validate user token".
-            Authorization: config.token,
+            Authorization: `Bearer ${config.token}`,
             Accept: "application/json",
           },
           signal: AbortSignal.timeout(timeoutMs),
@@ -311,9 +309,7 @@ export function createIndstocksClient(config: IndstocksConfig): IndstocksClient 
           "tradingsymbol", "trading_symbol", "tradingSymbol", "symbol", "securitySymbol", "security_symbol",
         ])));
         const exchange = exchangeMarket(pick(raw, ["exchange", "exchangeSegment", "exchange_segment"]));
-        const quantity = asNumber(pick(raw, [
-          "quantity", "qty", "holdingQuantity", "holding_quantity", "totalQty", "total_qty",
-        ]));
+        const quantity = asNumber(pick(raw, ["quantity", "qty", "holdingQuantity", "holding_quantity", "totalQty"]));
         const averagePrice = asNumber(pick(raw, [
           "averagePrice", "average_price", "avgPrice", "avg_price", "averageCost", "avg_cost",
         ]));
@@ -368,13 +364,7 @@ export function createIndstocksClient(config: IndstocksConfig): IndstocksClient 
     },
 
     async tradeBook() {
-      // INDstocks rejects the call with a 4xx when `segment` is absent; EQUITY
-      // is the only segment this read-only equity sync consumes.
-      const rows = listFrom(
-        await request("/trade-book?segment=EQUITY"),
-        ["trades", "tradeBook", "tradebook"],
-        redact,
-      );
+      const rows = listFrom(await request("/trade-book"), ["trades", "tradeBook", "tradebook"], redact);
       const fills: NormalizedFill[] = [];
       const warnings: string[] = [];
       let skipped = 0;
@@ -417,7 +407,7 @@ export function createIndstocksClient(config: IndstocksConfig): IndstocksClient 
         ]));
         const executedAt = toIso(pick(raw, [
           "exchangeTimestamp", "exchange_timestamp", "fillTime", "fill_time", "tradeTime", "trade_time",
-          "executedAt", "executed_at", "orderTimestamp", "order_timestamp", "trade_date",
+          "executedAt", "executed_at", "orderTimestamp", "order_timestamp",
         ]));
 
         if (

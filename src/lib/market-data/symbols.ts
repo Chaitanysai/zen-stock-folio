@@ -12,7 +12,7 @@ import type { Instrument, Market } from "./types.ts";
 const NSE_SYMBOL_RE = /^[A-Z0-9][A-Z0-9&._-]{0,19}$/;
 
 /** U.S. tickers allow class-share dots (`BRK.B`); leading digits are rejected. */
-const US_SYMBOL_RE = /^[A-Z][A-Z0-9.]{0,9}$/;
+export const US_SYMBOL_RE = /^(?=.{1,10}$)[A-Z][A-Z0-9]*(?:\.[A-Z0-9]+)*$/;
 
 /** A provider-suffixed form we accept on input and strip. */
 const SUFFIXED_RE = /^([A-Z0-9][A-Z0-9&._-]{0,19})\.(NS|BO)$/;
@@ -31,7 +31,7 @@ export function isMarket(value: unknown): value is Market {
 export function normalizeSymbol(raw: unknown, market: Market = "NSE"): string | null {
   if (typeof raw !== "string") return null;
   const trimmed = raw.trim().toUpperCase();
-  if (!trimmed) return null;
+  if (!trimmed || trimmed.includes("..") || trimmed.endsWith(".")) return null;
 
   if (market === "US") {
     // Yahoo encodes class shares with `-` (BRK-B); the canonical form is `BRK.B`.
@@ -69,9 +69,9 @@ export function toYahooSymbol(ticker: string, market: Market = "NSE"): string {
 
 /** Recover a canonical ticker from a Yahoo symbol; `null` for a foreign NSE symbol. */
 export function fromYahooSymbol(yahooSymbol: string, market: Market = "NSE"): string | null {
-  if (market === "US") return yahooSymbol.toUpperCase().replace(/-/g, ".");
+  if (market === "US") return normalizeSymbol(yahooSymbol, "US");
   if (!yahooSymbol.endsWith(".NS")) return null;
-  return yahooSymbol.slice(0, -3);
+  return normalizeSymbol(yahooSymbol, "NSE");
 }
 
 /** Stable identity for caches, responses, and portfolio rows. */

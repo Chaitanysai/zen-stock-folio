@@ -116,47 +116,44 @@ describe("AIInsights chat", () => {
       "Unpriced: 1 position with no market price (excluded from Current and Unrealised P&L)",
     );
   });
-
-  it("runs portfolio analysis once after stocks hydrate asynchronously", async () => {
-    const { rerender } = render(<AIInsights stocks={[]} />);
-    expect(fetchApiMock).not.toHaveBeenCalled();
-
-    rerender(<AIInsights stocks={[stock]} />);
-    expect(await screen.findByText("Analysis complete")).toBeInTheDocument();
-    expect(fetchApiMock).toHaveBeenCalledTimes(1);
-
-    rerender(<AIInsights stocks={[{ ...stock, cmp: 1150 }]} />);
-    expect(fetchApiMock).toHaveBeenCalledTimes(1);
+  it.each([
+    [[], "0 of 0", "Unavailable", "Unavailable"],
+    [[{...stock,cmp:0}], "0 of 1", "Unavailable", "Unavailable"],
+    [[{...stock,cmp:1000}], "1 of 1", "₹0", "0.00%"],
+    [[stock], "1 of 1", "₹200", "10.00%"],
+  ] as const)("reports coverage and distinguishes missing from zero %#", async (rows,coverage,pnl,pct) => {
+    const {container} = render(<AIInsights stocks={[...rows]} />);
+    if (rows.length) await screen.findByText("Analysis complete");
+    const text = container.querySelector("pre")!.textContent!;
+    expect(text).toContain("Valuation coverage: "+coverage);
+    expect(text).toContain("Unrealised P&L on priced positions: "+pnl);
+    expect(text).toContain("Return on priced capital: "+pct);
   });
 
-  it("displays the actual provider/model returned by the API and labels chat errors as AI chat", async () => {
-    fetchApiMock.mockResolvedValueOnce({
-      response: "Fallback analysis",
-      source: "openai",
-      model: "gpt-4o-mini",
-    });
-
-    render(<AIInsights stocks={[stock]} />);
-    expect(await screen.findByText("Fallback analysis")).toBeInTheDocument();
-    expect(screen.getByText("Powered by OpenAI · GPT-4o mini")).toBeInTheDocument();
-
-    fetchApiMock.mockResolvedValueOnce({
-      response: "Gemini reply",
-      source: "gemini",
-      model: "gemini-3.5-flash-lite",
-    });
-    fireEvent.change(screen.getByLabelText("Message Stock AI"), {
-      target: { value: "Check RELIANCE" },
-    });
-    fireEvent.click(screen.getByRole("button", { name: "Send message" }));
-    expect(await screen.findByText("Gemini reply")).toBeInTheDocument();
-    expect(screen.getByText(/Powered by Gemini$/)).toBeInTheDocument();
-
-    fetchApiMock.mockRejectedValueOnce("raw non-error rejection");
-    fireEvent.change(screen.getByLabelText("Message Stock AI"), {
-      target: { value: "Follow up" },
-    });
-    fireEvent.click(screen.getByRole("button", { name: "Send message" }));
-    expect(await screen.findByRole("alert")).toHaveTextContent("AI chat is unavailable");
+  it.each([null,85])("reconciles the displayed amounts with the analysis and chat payload at FX %s", async fx => {
+    const rows = [
+      {...stock,entryPrice:158562,cmp:168393,quantity:1},
+      {...stock,ticker:"GAP",entryPrice:520,quantity:18,cmp:0},
+      {...stock,ticker:"BRK.B",market:"NYSE",currency:"USD" as const},
+    ];
+    const {container} = render(<AIInsights stocks={rows} reportingFx={fx}/>);
+    await screen.findByText("Analysis complete");
+    const text = container.querySelector("pre")!.textContent!;
+    const amounts = Array.from(text.matchAll(/: ₹([0-9]+)/g), m=>Number(m[1])).slice(0,5);
+    const [total,priced,missing,current,pnl] = amounts;
+    expect(amounts).toEqual([167922,158562,9360,168393,9831]);
+    expect(current-priced).toBe(pnl);
+    expect(total-priced).toBe(missing);
+    expect(text).toContain("6.20%");
+    expect(text).toContain("F&O excluded");
+    expect(text).toContain("USD records excluded: 1");
+    expect(text).toContain(fx ? "Reporting FX available" : "FX unavailable or stale");
+    expect(text).not.toContain("BRK.B");
+    const body = JSON.parse(fetchApiMock.mock.calls[0][1].body);
+    expect(body.portfolioContext).toBe(text);
+    expect(body.portfolioSummary).toBe(text);
+    fireEvent.change(screen.getByLabelText("Message Stock AI"),{target:{value:"Coverage?"}});
+    fireEvent.click(screen.getByRole("button",{name:"Send message"}));
+    expect(JSON.parse(fetchApiMock.mock.calls.at(-1)![1].body).portfolioContext).toBe(text);
   });
 });

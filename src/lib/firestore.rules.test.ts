@@ -7,7 +7,7 @@ import {
   initializeTestEnvironment,
   type RulesTestEnvironment,
 } from "@firebase/rules-unit-testing";
-import { serverTimestamp } from "firebase/firestore";
+import { collection, getDocs, serverTimestamp } from "firebase/firestore";
 
 /**
  * Firestore security-rule verification against the local emulator.
@@ -28,12 +28,33 @@ const d = emulatorUp ? describe : describe.skip;
 
 const ALICE = "alice-uid-1";
 const BOB = "bob-uid-2";
+const CAROL = "carol-uid-3";
+const emailFor = (uid: string) => `${uid}@example.com`;
+const ALICE_EMAIL = emailFor(ALICE);
+const BOB_EMAIL = emailFor(BOB);
+const CAROL_EMAIL = emailFor(CAROL);
 
 const rules = readFileSync("firestore.rules", "utf8");
 let testEnv: RulesTestEnvironment;
 
-const authed = (uid: string) => testEnv.authenticatedContext(uid).firestore();
+const authed = (uid: string, overrides: { email?: string; email_verified?: boolean; invited?: boolean } = {}) =>
+  testEnv.authenticatedContext(uid, {
+    email: overrides.email ?? emailFor(uid),
+    email_verified: overrides.email_verified ?? true,
+  }).firestore();
 const unauthed = () => testEnv.unauthenticatedContext().firestore();
+
+/** Seeds owner-managed invitation documents without going through rules. */
+const seedInvites = async (invites: Record<string, unknown> = {
+  [ALICE_EMAIL]: { active: true },
+  [BOB_EMAIL]: { active: true },
+}) => {
+  await testEnv.withSecurityRulesDisabled(async (ctx) => {
+    for (const [email, data] of Object.entries(invites)) {
+      await ctx.firestore().doc(`invites/${email}`).set(data as Record<string, unknown>);
+    }
+  });
+};
 
 const portfolioShape = {
   uid: ALICE,
@@ -50,10 +71,22 @@ d("firestore.rules — portfolios/{uid}", () => {
 
   beforeEach(async () => {
     await testEnv.clearFirestore();
+    await seedInvites();
   });
 
   afterAll(async () => {
     await testEnv.cleanup();
+  });
+
+  it("round trips confirmed and legacy contracts only for their owner", async () => {
+    const legacy = {id:"old",symbol:"DEMO",instrumentType:"PE",entryPrice:18,exitPrice:12,lots:2,lotSize:25,status:"Closed Loss"};
+    const fnoTrades = [legacy,{...legacy,id:"new",side:"short",chargesInr:0,settlementKind:"trade",status:"Closed Profit"}];
+    const path = "portfolios/"+ALICE;
+    const ref = authed(ALICE).doc(path);
+    await assertSucceeds(ref.set({uid:ALICE,snapshot:{...portfolioShape.snapshot,fnoTrades}}));
+    expect((await ref.get()).data()?.snapshot.fnoTrades).toEqual(fnoTrades);
+    await assertFails(authed(BOB).doc(path).get());
+    await assertFails(authed(BOB).doc(path).update({"snapshot.fnoTrades":[]}));
   });
 
   it("lets an owner create, read, update and delete their own snapshot", async () => {
@@ -162,6 +195,7 @@ d("firestore.rules — users/{uid}", () => {
 
   beforeEach(async () => {
     await testEnv.clearFirestore();
+    await seedInvites();
   });
 
   afterAll(async () => {
@@ -209,6 +243,7 @@ d("firestore.rules — users/{uid}/private/brokerConnection", () => {
 
   beforeEach(async () => {
     await testEnv.clearFirestore();
+    await seedInvites();
   });
 
   afterAll(async () => {
@@ -279,5 +314,72 @@ d("firestore.rules — users/{uid}/private/brokerConnection", () => {
     await assertFails(
       authed(ALICE).doc(`users/${ALICE}/private/somethingElse`).set(connection),
     );
+  });
+});
+
+d("firestore.rules — invitations", () => {
+  beforeAll(async () => {
+    testEnv = await initializeTestEnvironment({
+      projectId: "demo-zenfolio-rules",
+      firestore: { rules },
+    });
+  });
+
+  beforeEach(async () => {
+    await testEnv.clearFirestore();
+    await seedInvites();
+  });
+
+  afterAll(async () => {
+    await testEnv.cleanup();
+  });
+
+  const emptySnapshot = { stocks: [], trades: [], watchlist: [], alerts: [], fnoTrades: [] };
+
+  it("denies a verified account without an invitation from every collection", async () => {
+    const carol = authed(CAROL, { email: CAROL_EMAIL });
+    await assertFails(carol.doc(`portfolios/${CAROL}`).set({ uid: CAROL, snapshot: emptySnapshot }));
+    await assertFails(carol.doc(`portfolios/${ALICE}`).get());
+    await assertFails(carol.doc(`users/${CAROL}`).set({ uid: CAROL, displayName: "Carol" }));
+
+    // Invited users keep working.
+    await assertSucceeds(authed(ALICE).doc(`portfolios/${ALICE}`).set(portfolioShape));
+    await assertSucceeds(authed(ALICE).doc(`portfolios/${ALICE}`).get());
+  });
+
+  it("denies an inactive invitation until it is activated", async () => {
+    await seedInvites({ [CAROL_EMAIL]: { active: false } });
+    const carol = authed(CAROL, { email: CAROL_EMAIL });
+
+    await assertFails(carol.doc(`portfolios/${CAROL}`).set({ uid: CAROL, snapshot: emptySnapshot }));
+
+    await testEnv.withSecurityRulesDisabled(async (ctx) => {
+      await ctx.firestore().doc(`invites/${CAROL_EMAIL}`).set({ active: true });
+    });
+    await assertSucceeds(carol.doc(`portfolios/${CAROL}`).set({ uid: CAROL, snapshot: emptySnapshot }));
+  });
+
+  it("denies an unverified token even when the email is invited", async () => {
+    await seedInvites({ [CAROL_EMAIL]: { active: true } });
+    const carol = authed(CAROL, { email: CAROL_EMAIL, email_verified: false });
+    await assertFails(carol.doc(`portfolios/${CAROL}`).set({ uid: CAROL, snapshot: emptySnapshot }));
+  });
+
+  it("denies a token without an email claim", async () => {
+    await seedInvites({ [CAROL_EMAIL]: { active: true } });
+    const carol = testEnv.authenticatedContext(CAROL).firestore();
+    await assertFails(carol.doc(`portfolios/${CAROL}`).set({ uid: CAROL, snapshot: emptySnapshot }));
+  });
+
+  it("allows reading only your own invitation and blocks writes and listing", async () => {
+    await seedInvites({ [CAROL_EMAIL]: { active: true } });
+    const carol = authed(CAROL, { email: CAROL_EMAIL });
+
+    await assertSucceeds(carol.doc(`invites/${CAROL_EMAIL}`).get());
+    await assertFails(carol.doc(`invites/${ALICE_EMAIL}`).get());
+    await assertFails(getDocs(collection(carol, "invites")));
+    await assertFails(carol.doc(`invites/${CAROL_EMAIL}`).set({ active: true }));
+    await assertFails(carol.doc(`invites/${CAROL_EMAIL}`).update({ active: false }));
+    await assertFails(carol.doc(`invites/${CAROL_EMAIL}`).delete());
   });
 });
