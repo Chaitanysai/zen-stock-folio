@@ -1,3 +1,4 @@
+import { getExchangeStatus } from "./market/exchangeStatus";
 import { quoteIneligibility } from "./alerts/evaluator";
 import { STALE_AFTER_MS } from "./market-data/freshness";
 import { providerMarket } from "./portfolio/valuation";
@@ -17,7 +18,7 @@ export function currentQuote(envelope: QuoteEnvelope | undefined, exchange: stri
 export type DayMoveReason =
   | "unsupported_market" | "missing_quote" | "missing_timestamp" | "invalid_timestamp"
   | "session_closed" | "session_unknown" | "previous_session" | "future_timestamp"
-  | "stale" | "cached" | "not_current_mode" | "missing_change";
+  | "stale" | "cached" | "not_current_mode" | "missing_change" | "missing_reference";
 
 const sessionDay = (market: "NSE" | "US", ms: number) =>
   new Intl.DateTimeFormat("en-CA", { timeZone: market === "US" ? ET_TIME_ZONE : IST_TIME_ZONE }).format(new Date(ms));
@@ -44,11 +45,13 @@ export function dayMoveQuote(
   if (!envelope.exchangeTimestamp) return { ok: false, reason: "missing_timestamp" };
   const stamp = Date.parse(envelope.exchangeTimestamp);
   if (!Number.isFinite(stamp)) return { ok: false, reason: "invalid_timestamp" };
-  const session = marketSessionState(market, new Date(now));
-  if (session === "unknown") return { ok: false, reason: "session_unknown" };
-  if (session !== "open") return { ok: false, reason: "session_closed" };
-  if (stamp > now + 60_000) return { ok: false, reason: "future_timestamp" };
+  const venue = market === "US" ? "NYSE" : "NSE";
+  const session = getExchangeStatus(venue, new Date(now));
+  if (session.phase === "unknown" || (session.specialSessionNote && !session.specialSessionName)) return { ok: false, reason: "session_unknown" };
+  if (!session.isOpen) return { ok: false, reason: "session_closed" };
+  if (stamp > now) return { ok: false, reason: "future_timestamp" };
   if (sessionDay(market, stamp) !== sessionDay(market, now)) return { ok: false, reason: "previous_session" };
+  if (!getExchangeStatus(venue, new Date(stamp)).isOpen) return { ok: false, reason: "stale" };
   if (envelope.dataMode !== "realtime" && envelope.dataMode !== "delayed") return { ok: false, reason: "not_current_mode" };
   if (envelope.cached !== false) return { ok: false, reason: "cached" };
   if (envelope.stale !== false || now - stamp > STALE_AFTER_MS[envelope.dataMode]) return { ok: false, reason: "stale" };
@@ -56,6 +59,9 @@ export function dayMoveQuote(
   if (typeof price !== "number" || !Number.isFinite(price) || price <= 0) return { ok: false, reason: "missing_quote" };
   const change = envelope.quote.change;
   if (typeof change !== "number" || !Number.isFinite(change)) return { ok: false, reason: "missing_change" };
+  const previous = envelope.quote.previousClose;
+  if (typeof previous !== "number" || !Number.isFinite(previous) || previous <= 0 ||
+      Math.abs(price - previous - change) > 0.011) return { ok: false, reason: "missing_reference" };
   return { ok: true, mode: envelope.dataMode, asOf: envelope.exchangeTimestamp };
 }
 

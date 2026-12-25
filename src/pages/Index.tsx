@@ -1,3 +1,4 @@
+import { CompletedSessionPnl } from "@/components/CompletedSessionPnl";
 import { openGross, type ContractEvidence } from "@/lib/contractEvidence";
 import CompanyArtwork from "@/components/CompanyArtwork";
 import { currentQuote, dayMoveQuote, eligibleFx, type DayMoveReason } from "@/lib/financialIntegrity";
@@ -16,6 +17,7 @@ const DAY_REASON_LABEL: Record<DayMoveReason | "refresh_failed", string> = {
   stale: "stale quote",
   cached: "cached quote",
   not_current_mode: "end-of-day quote",
+  missing_reference: "missing or inconsistent previous close",
   missing_change: "no previous-close change",
 };
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
@@ -761,6 +763,7 @@ export default function Index() {
   const today    = new Date();
   // Today's P&L basis (owner decision, 23 Dec 2026): current-session realtime
   // or delayed quotes against the previous close, with each exclusion counted.
+  const refreshLabel = priceError === "Quote provider unavailable" ? priceError : "Refresh unavailable";
   const dayChecks = activePos.map(stock => priceError
     ? { ok: false as const, reason: "refresh_failed" as const }
     : dayMoveQuote(envelopes?.[positionKey(stock)], stock.market ?? "NSE", today.getTime()));
@@ -976,7 +979,7 @@ export default function Index() {
 
               <div className="c2-overview">
               <div className="c2-overview-notices">
-              <p className="c2-coverage" role="status">{loadFailed?"Cloud load failed · local records only":priceError?"Refresh unavailable":quoteLabel} · Values may include stored prices.</p>
+              <p className="c2-coverage" role="status">{loadFailed?"Cloud load failed · local records only":priceError ? refreshLabel : quoteLabel} · Values may include stored prices.</p>
               {lotNotice}
               </div>
               <section className="zf-kpi-row" aria-label="Portfolio summary">
@@ -1056,9 +1059,10 @@ export default function Index() {
                     {dayAvailable ? sign(todayPnl)+fmt(Math.abs(todayPnl)) : "Unavailable"}
                   </div>
                   <div className="zf-kpi-sub">
-                    {priceError?"Refresh unavailable":quoteLabel}
+                    {priceError ? refreshLabel : quoteLabel}
                   </div><div className="c2-facts">{dayAvailable&&partialDay&&"Partial · "}{dayBasis}{contractsToday.length>0 && " · F&O before charges"}</div>
                   {dayExcluded.length>0 && <div className="c2-facts">Not included: {dayExcluded.join(" · ")}</div>}
+                  <CompletedSessionPnl active={activePos} closed={closedPos} now={today} usdInr={usdInr} />
                   {todayRealisedExcluded && (
                     <p className="zf-kpi-sub c2-warning" role="status">
                       USD realised P&L excluded until the USD→INR rate is available.
@@ -1167,17 +1171,17 @@ export default function Index() {
                         No active holdings.{" "}
                         <button type="button" className="zf-link-btn" onClick={() => goTo("holdings")}>Add a position</button>
                       </div>
-                    ) : activePos.slice(0, 7).map((s) => {
+                    ) : activePos.slice(0, 7).map((s, index) => {
                       const priced = isValidPrice(s.cmp);
                       const costKnown = isCostKnown(s);
                       const pl    = priced && costKnown && s.entryPrice > 0 ? (s.cmp - s.entryPrice) / s.entryPrice * 100 : null;
                       const plAmt = priced && costKnown ? (s.cmp - s.entryPrice) * s.quantity : null;
                       const pos   = (plAmt ?? 0) >= 0;
-                      const initials = <CompanyArtwork market={s.market ?? "NSE"} ticker={s.ticker} />;
+                      const initials = <CompanyArtwork length={2} market={s.market ?? "NSE"} ticker={s.ticker} />;
                       const selected = selectedChartStock !== null && positionKey(selectedChartStock) === positionKey(s);
                       const priceUnavailable = plAmt === null || pl === null;
                       return (
-                        <button key={positionKey(s)} type="button" className={`zf-trow${selected ? " selected" : ""}`}
+                        <button key={positionKey(s) + ":" + index} type="button" className={`zf-trow${selected ? " selected" : ""}`}
                           aria-pressed={selected}
                           aria-label={priceUnavailable
                             ? `${s.stockName ?? s.ticker}: ${s.quantity} shares, average ${costKnown?formatNative(s.entryPrice,currencyOf(s),2):"unknown"}, ${priced?`last ${formatNative(s.cmp,currencyOf(s),2)}`:"last price unavailable"}, P&L unavailable. Show in price chart`
@@ -1189,10 +1193,10 @@ export default function Index() {
                             </span>
                             <span className="min-w-0">
                               <span className="zf-ticker-name block">{s.stockName ?? s.ticker}</span>
-                              <span className="zf-sector-tag">{s.sector}</span>
+                              <span className="zf-sector-tag">{s.ticker}</span>
                             </span>
                           </span>
-                          <span className="zf-td r">{s.quantity}</span>
+                          <span className="zf-td r">{s.quantity.toLocaleString("en-IN", { maximumFractionDigits: 20 })}</span>
                           <span className="zf-td r">{costKnown ? formatNative(s.entryPrice,currencyOf(s),2) : "—"}</span>
                           <span className="zf-td r">{priced ? `${formatNative(s.cmp,currencyOf(s),2)}` : "—"}</span>
                           <span className="text-right">

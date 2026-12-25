@@ -182,7 +182,7 @@ export function useLivePrices(instruments: ListingInstrument[]): UseLivePricesRe
       if (caught instanceof DOMException && caught.name === "AbortError") return;
       setError(
         caught instanceof MarketDataApiError
-          ? caught.message
+          ? caught.code === "provider_unavailable" ? "Quote provider unavailable" : caught.message
           : "Live prices are temporarily unavailable. Please try again in a moment.",
       );
     } finally {

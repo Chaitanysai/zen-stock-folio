@@ -97,6 +97,13 @@ describe("useLivePrices", () => {
     expect(result.current.prices).toEqual({});
   });
 
+  it("identifies an explicit provider outage independently of network errors", async () => {
+    const { MarketDataApiError } = await import("@/lib/market-data/client.ts");
+    fetchQuotes.mockRejectedValueOnce(new MarketDataApiError("down", 502, "provider_unavailable"));
+    const { result } = renderHook(() => useLivePrices([nse("A")]));
+    await waitFor(() => expect(result.current.error).toBe("Quote provider unavailable"));
+  });
+
   it("reports the weakest mode across the symbols that returned a quote", async () => {
     fetchQuotes.mockResolvedValue(
       reply({

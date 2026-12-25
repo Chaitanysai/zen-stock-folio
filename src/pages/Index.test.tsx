@@ -264,7 +264,7 @@ describe("Index dashboard shell", () => {
     const date = vi.spyOn(Date, "now").mockReturnValue(now);
     vi.useFakeTimers({ now, toFake: ["Date"] });
     const asOf = new Date(now - 10 * 60_000).toISOString();
-    const envelope = (change: number) => ({ quote: { price: 120, change }, stale: false, cached: false, exchangeTimestamp: asOf, dataMode: "delayed" });
+    const envelope = (change: number) => ({ quote: { price: 120, change, previousClose: 120 - change }, stale: false, cached: false, exchangeTimestamp: asOf, dataMode: "delayed" });
     Object.assign(livePrices, {
       prices: { "NSE:RELIANCE": { price: 120, change: 2 }, "NSE:INFY": { price: 180, change: -1 } },
       envelopes: {
