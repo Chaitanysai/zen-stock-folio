@@ -80,3 +80,17 @@ describe("dayMoveQuote (Today's P&L basis)", () => {
     expect(reason(us, "NASDAQ", nyOpen)).toBe("ok");
   });
 });
+
+it("requires a consistent prior close even when change is finite", () => {
+  for (const previousClose of [null, 0, 990]) {
+    expect(reason({ ...delayed, quote: { ...delayed.quote!, previousClose } })).toBe("missing_reference");
+  }
+});
+
+it("excludes pre-open ticks, future ticks and quotes after a US early close", () => {
+  const check = (tick: string, at: string, market = "NSE") =>
+    reason({ ...delayed, exchangeTimestamp: tick }, market, Date.parse(at));
+  expect(check("2026-06-15T03:44Z", "2026-06-15T03:47Z")).toBe("stale");
+  expect(check("2026-06-15T05:30:02Z", "2026-06-15T05:30Z")).toBe("future_timestamp");
+  expect(check("2026-11-27T18:01Z", "2026-11-27T18:02Z", "NYSE")).toBe("session_closed");
+});

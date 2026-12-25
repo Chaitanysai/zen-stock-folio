@@ -315,3 +315,19 @@ it("G-E04 preserves gross proceeds and blocks ambiguous templates and empty sale
     }
   }
 });
+
+it.skipIf(!fixturesAvailable)("protected Groww JPL disposal survives full import, replay and reload", async () => {
+  const { project } = await import("./portfolio/canonicalProjection");
+  const { rows } = statementPreview(parseStatementSheets(groww), "groww", "NSE");
+  const stocks = findDuplicateImports([], rows).accepted;
+  const saved = parseSnapshot(JSON.parse(JSON.stringify({ stocks, trades: [], alerts: [], watchlist: [] })))!;
+  expect(findDuplicateImports(saved.stocks, rows).accepted).toHaveLength(0);
+  const result = project(saved.stocks, null);
+  expect(result.active.filter(s => s.ticker === "JPL")).toHaveLength(0);
+  expect(result.closed.filter(s => s.ticker === "JPL")).toMatchObject([{
+    entryDate: "2026-10-28", entryPrice: 1391, quantity: 8, exitDate: "2026-11-09", exitPrice: 1410.5
+  }]);
+  expect(result.rows.filter(r => r.stock.ticker === "JPL")).toMatchObject([
+    { calculatedRealisedPnl: 156, effectiveQuantity: 0, closedQuantity: 8 }
+  ]);
+});

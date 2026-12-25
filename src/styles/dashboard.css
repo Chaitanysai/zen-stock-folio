@@ -1,3 +1,10 @@
+@font-face {
+  font-family: Manrope;
+  src: url("/fonts/manrope-latin-wght-normal.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
 /* Dashboard compatibility aliases. Colors inherit the root theme channels.
    Keep Tailwind's --ring and --accent as channel lists even below .zf. */
 .zf {
@@ -45,6 +52,10 @@
   --r-md: 12px;
   --r-lg: var(--radius-card);
   --r-xl: var(--radius-hero);
+  --font-ui: Manrope, "Segoe UI", system-ui, sans-serif;
+  --type-table: .8125rem;
+  --type-section: .9375rem;
+  font-variant-numeric: tabular-nums;
   --ff-body: var(--font-ui);
   --ff-mono: var(--font-ui);
   font-family: var(--ff-body);
@@ -221,22 +232,37 @@
 
 /* Compact holdings table (solid surface for density) */
 .zf-tbl-head {
-  display: grid; grid-template-columns: 2fr .6fr 1fr 1fr .9fr; gap: var(--space-base);
+  display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(3ch, .55fr) repeat(2, minmax(8ch, 1fr)) minmax(10ch, 1.15fr); gap: var(--space-base);
   padding: var(--space-base) var(--space-compact); background: var(--bg-surface);
   border-bottom: 1px solid var(--bd-50); position: sticky; top: 0; z-index: 2;
 }
 .zf-th { font-size: var(--type-label); font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--tx-400); }
 .zf-th.r { text-align: right; }
 .zf-trow {
-  display: grid; grid-template-columns: 2fr .6fr 1fr 1fr .9fr; gap: var(--space-base); width: 100%;
+  display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(3ch, .55fr) repeat(2, minmax(8ch, 1fr)) minmax(10ch, 1.15fr); gap: var(--space-base); width: 100%;
   padding: var(--space-intermediate) var(--space-compact); align-items: center; border: none; border-bottom: 1px solid var(--bd-50);
   background: transparent; text-align: left; font: inherit; color: inherit; cursor: pointer;
   transition: background var(--dur-fast) ease;
 }
-.zf-trow:hover, .zf-trow.selected { background: var(--bg-hover); }
-.zf-trow.selected { box-shadow: inset 2px 0 0 var(--action-ink); }
+.zf-trow:hover { background: var(--bg-surface); }
+.zf-trow.selected { background: var(--bg-hover); box-shadow: inset 2px 0 0 var(--action-ink); }
 .zf-trow:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--action-ink); }
-.zf-trow:last-child { border-bottom: none; }
+.zf-trow:last-child { border-bottom-color: transparent; }
+.zf.shell .zf-card button.zf-trow[aria-pressed] { border-radius: 0; min-height: 62px; padding-block: 10px; }
+.shell .zf-trow:focus-visible { outline: 2px solid var(--action-ink); outline-offset: -2px; }
+.shell .zf-tbl-head { border-bottom-color: var(--bd-100); }
+.shell .zf-trow :is(.zf-td, .zf-pl, .zf-pl-sub) { white-space: nowrap; line-height: 1.4; }
+.shell .zf-trow :is(.zf-td, .zf-pl, .zf-ticker-name) { font-size: var(--type-table); }
+.shell .zf-trow .zf-ticker-name { white-space: normal; overflow-wrap: anywhere; line-height: 1.35; }
+.shell .zf-trow .zf-sector-tag { display: block; overflow-wrap: anywhere; line-height: 1.4; color: var(--tx-500); }
+.shell .zf-th { color: var(--tx-500); letter-spacing: .045em; }
+.shell .zf-card .zf-card-title { font-size: var(--type-section); font-weight: 700; line-height: 1.4; }
+.zf.shell [aria-labelledby="zf-kpi-today"] .c2-facts {
+  font-size: var(--type-label); line-height: 1.45; padding-top: 6px; margin-top: 6px;
+}
+.zf.shell .zf-session { line-height: 1.45; font-size: var(--type-label); color: var(--tx-700); margin-top: 8px; }
+.zf-session time { white-space: nowrap; font-weight: 650; }
+.shell .zf-kpi-lbl { font-weight: 650; letter-spacing: .01em; }
 .zf-stock-cell { display: flex; align-items: center; gap: var(--space-base); min-width: 0; }
 .zf-logo-wrap {
   width: 32px; height: 32px; border-radius:var(--radius-control);
@@ -457,7 +483,9 @@
   .zf-tab-panel { min-height: 60vh !important; }
 }
 @media (max-width: 520px) {
-  .zf-tbl-head, .zf-trow { grid-template-columns: 1.8fr 1fr 1fr; }
+  .zf-tbl-head, .zf-trow { grid-template-columns: minmax(0, 1fr) minmax(8ch, .7fr) minmax(10ch, .85fr); padding-inline: 8px; gap: 6px; }
+  .shell .zf-trow { padding-inline: 8px; }
+  .zf-trow .zf-logo-wrap { display: none; }
   .zf-tbl-head > :nth-child(2), .zf-tbl-head > :nth-child(3),
   .zf-trow > :nth-child(2), .zf-trow > :nth-child(3) { display: none; }
   .zf-hbar { grid-template-columns: 72px minmax(0,1fr) 92px; gap: var(--space-base); }
