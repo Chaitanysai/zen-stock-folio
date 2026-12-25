@@ -1,25 +1,17 @@
 import { getSectorAllocation, PortfolioStock } from "@/data/sampleData";
 import { PieChart, Pie, Cell, Tooltip, ResponsiveContainer } from "recharts";
 import { PieChart as PieChartIcon } from "lucide-react";
+import { buildSectorSegments, CONCENTRATION_PCT, isConcentrated, type SectorMeterSegment } from "@/lib/portfolio/sectorMeter";
+import { formatInr } from "@/lib/portfolio/display";
 
-// Categorical sector colours come from the shared chart tokens (indigo-led,
-// theme-aware) so green/red stay reserved for gains and losses.
-const PALETTE = [
-  "hsl(var(--chart-1))", "hsl(var(--chart-2))", "hsl(var(--chart-3))",
-  "hsl(var(--chart-4))", "hsl(var(--chart-5))", "hsl(var(--chart-6))",
-];
-
-const CustomTooltip = ({ active, payload }: {active?:boolean; payload?: {name?:string; value?:number; payload?:{percentage?:number}}[]}) => {
-  if (!active || !payload?.length) return null;
+const SectorTip = ({ active, payload }: { active?: boolean; payload?: { payload?: SectorMeterSegment }[] }) => {
+  const seg = active ? payload?.[0]?.payload : undefined;
+  if (!seg) return null;
   return (
-    <div className="bg-popover border border-border rounded-lg px-3 py-2 shadow-lg">
-      <p className="text-xs font-semibold text-foreground">{payload[0]?.name}</p>
-      <p className="text-sm font-mono text-primary">
-        ₹{Number(payload[0]?.value).toLocaleString("en-IN")}
-      </p>
-      <p className="text-[11px] text-muted-foreground font-mono">
-        {payload[0]?.payload?.percentage?.toFixed(1)}% of portfolio
-      </p>
+    <div className="c2-tip">
+      <p className="c2-tip-title">{seg.label}</p>
+      <p className="c2-tip-value">{formatInr(seg.value)}</p>
+      <p className="c2-tip-sub">{seg.pct.toFixed(1)}% of invested cost</p>
     </div>
   );
 };
@@ -45,92 +37,62 @@ const SectorDiversification = ({ stocks }: SectorDiversificationProps) => {
     );
   }
 
-  const chartData = sectorData.map((s) => ({
-    name: s.sector,
-    value: s.value,
-    percentage: s.percentage,
-  }));
-
-  const topSector = sectorData[0];
+  const segments = buildSectorSegments(sectorData);
+  const top = sectorData.find((s) => s.sector !== "Other") ?? sectorData[0];
+  const concentrated = isConcentrated(sectorData);
 
   return (
-    <div className="glass-card overflow-hidden">
-      {/* Header */}
-      <div className="flex items-center justify-between px-5 py-4 border-b border-border">
+    <section className="zf-card c2-sector" aria-labelledby="c2-sector-title">
+      <div className="zf-card-head">
         <div>
-          <h2 className="text-base font-semibold text-foreground tracking-tight">
-            Sector Diversification
-          </h2>
-          <p className="text-[11px] text-muted-foreground font-mono mt-0.5">
-            Active portfolio breakdown
-          </p>
+          <h2 className="zf-card-title" id="c2-sector-title">Sector diversification</h2>
+          <p className="c2-caption">Active equity by invested cost</p>
         </div>
-        <div className="text-right">
-          <div className="text-[11px] font-mono font-semibold text-primary">
-            {topSector?.sector}
-          </div>
-          <div className="text-[10px] text-muted-foreground font-mono">
-            top sector · {topSector?.percentage?.toFixed(1)}%
-          </div>
+        <div className="c2-sector-top">
+          <b>{top.sector}</b>
+          <span>top sector · {top.percentage.toFixed(1)}%</span>
         </div>
       </div>
 
-      <div className="p-5 flex flex-col lg:flex-row items-center gap-6">
-        {/* Donut */}
-        <div className="flex-shrink-0">
-          <ResponsiveContainer width={160} height={160}>
+      {concentrated && (
+        <p className="c2-sector-warn" role="status">
+          <b>Concentrated.</b> {top.sector} holds {top.percentage.toFixed(1)}% of invested cost, at or above the {CONCENTRATION_PCT}% threshold.
+        </p>
+      )}
+
+      <div className="c2-sector-meter" aria-hidden="true">
+        {segments.map((seg) => (
+          <span key={seg.id} style={{ flexGrow: seg.pct, background: seg.color }} title={`${seg.label} ${seg.pct.toFixed(1)}%`} />
+        ))}
+      </div>
+
+      <div className="c2-sector-body">
+        <div className="c2-sector-donut" aria-hidden="true">
+          <ResponsiveContainer width="100%" height="100%">
             <PieChart>
-              <Pie
-                data={chartData}
-                dataKey="value"
-                nameKey="name"
-                cx="50%"
-                cy="50%"
-                outerRadius={72}
-                innerRadius={42}
-                strokeWidth={2}
-                stroke="hsl(var(--card))"
-              >
-                {chartData.map((_, i) => (
-                  <Cell key={i} fill={PALETTE[i % PALETTE.length]} />
-                ))}
+              <Pie data={segments} dataKey="value" nameKey="label" outerRadius="96%" innerRadius="60%" paddingAngle={segments.length > 1 ? 1.5 : 0} stroke="hsl(var(--card))" strokeWidth={2} isAnimationActive={false}>
+                {segments.map((seg) => <Cell key={seg.id} fill={seg.color} />)}
               </Pie>
-              <Tooltip content={<CustomTooltip />} />
+              <Tooltip content={<SectorTip />} isAnimationActive={false} />
             </PieChart>
           </ResponsiveContainer>
         </div>
 
-        {/* Legend */}
-        <div className="w-full flex flex-col gap-2.5">
-          {sectorData.map((s, i) => (
-            <div key={s.sector} className="flex items-center gap-3">
-              <div
-                className="h-2.5 w-2.5 rounded-sm flex-shrink-0"
-                style={{ backgroundColor: PALETTE[i % PALETTE.length] }}
-              />
-              <div className="flex-1 flex items-center gap-2 min-w-0">
-                <span className="text-[12px] text-foreground font-medium flex-1 truncate">
-                  {s.sector}
-                </span>
-                {/* Bar */}
-                <div className="w-16 h-1.5 bg-border rounded-full overflow-hidden">
-                  <div
-                    className="h-full rounded-full transition-[width] duration-700 motion-reduce:transition-none"
-                    style={{
-                      width: `${s.percentage}%`,
-                      backgroundColor: PALETTE[i % PALETTE.length],
-                    }}
-                  />
-                </div>
-                <span className="text-[11px] font-mono font-semibold text-foreground w-10 text-right flex-shrink-0">
-                  {s.percentage.toFixed(1)}%
-                </span>
-              </div>
-            </div>
-          ))}
-        </div>
+        <table className="c2-sector-legend">
+          <caption className="sr-only">Sector share of invested cost</caption>
+          <thead className="sr-only"><tr><th scope="col">Sector</th><th scope="col">Invested</th><th scope="col">Share</th></tr></thead>
+          <tbody>
+            {segments.map((seg) => (
+              <tr key={seg.id}>
+                <th scope="row"><i style={{ background: seg.color }} aria-hidden="true" />{seg.label}</th>
+                <td>{formatInr(seg.value)}</td>
+                <td>{seg.pct.toFixed(1)}%</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </div>
-    </div>
+    </section>
   );
 };
 

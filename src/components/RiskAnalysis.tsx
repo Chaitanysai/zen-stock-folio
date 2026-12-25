@@ -80,7 +80,7 @@ const RiskAnalysis = ({ stocks, trades, onEditTrade }: RiskAnalysisProps) => {
             <div key={r.trade.ticker} className="bg-secondary/50 rounded-lg p-3 border border-border">
               <div className="flex items-center justify-between mb-2">
                 <div className="font-mono font-semibold text-primary text-sm">{r.trade.ticker}</div>
-                <Button variant="ghost" size="sm" className="h-7 px-2 text-[11px]" onClick={() => openEdit(r.trade)}>
+                <Button variant="ghost" size="sm" className="h-7 px-2 text-xs" onClick={() => openEdit(r.trade)}>
                   <Pencil className="h-3 w-3 mr-1" />
                   Edit
                 </Button>
@@ -107,7 +107,7 @@ const RiskAnalysis = ({ stocks, trades, onEditTrade }: RiskAnalysisProps) => {
                 {r.rrRatio < 1.5 && (
                   <div className="flex items-center gap-1 text-warning mt-1">
                     <AlertTriangle className="h-3 w-3" />
-                    <span className="text-[10px]">Low R:R — review setup</span>
+                    <span className="text-xs">Low R:R — review setup</span>
                   </div>
                 )}
               </div>

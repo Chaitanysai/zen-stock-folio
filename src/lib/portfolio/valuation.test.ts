@@ -19,6 +19,7 @@ import {
   headlineFor,
   candleMarket,
   currencyOf,
+  isCostKnown,
   isValidPrice,
   portfolioTotals,
   positionKey,
@@ -458,4 +459,34 @@ it("retains native denominations and omits ambiguous amounts even with fresh FX"
 it("does not route malformed dotted symbols to candles",()=>{
   expect(candleMarket({market:"NYSE",ticker:"BRK..B"},[])).toBeNull();
   expect(candleMarket({market:"NYSE",ticker:"BRK.B"},[])).toBe("US");
+});
+
+it("keeps unconfirmed zero acquisition cost unknown across valuation helpers (F03)", () => {
+  const unknown = usStock({ market: "NSE", currency: "INR", entryPrice: 0, cmp: 120, fxAtCost: undefined });
+  const confirmed = { ...unknown, costKnown: true };
+  expect(isCostKnown(unknown)).toBe(false);
+  expect(isCostKnown(confirmed)).toBe(true);
+  expect(pricePnlInr(unknown, 120, null)).toBeNull();
+  expect(pricePnlInr(confirmed, 120, null)).toBe(1200);
+  expect(realisedPnlInr({ ...unknown, status: "Sold Profit", exitPrice: 120 }, null)).toBeNull();
+  expect(realisedPnlInr({ ...confirmed, status: "Sold Profit", exitPrice: 120 }, null)).toBe(1200);
+  expect(portfolioTotals([{ stock: unknown, cmp: 120 }], null)).toMatchObject({
+    valueInr: 1200,
+    investedInr: null,
+    pricePnlInr: null,
+    pricedCount: 1,
+    costKnownCount: 0,
+    unknownCostCount: 1,
+  });
+  expect(portfolioTotals([
+    { stock: unknown, cmp: 120 },
+    { stock: usStock({ market: "NSE", currency: "INR", entryPrice: 100, cmp: 120, fxAtCost: undefined }), cmp: 120 },
+  ], null)).toMatchObject({
+    valueInr: 2400,
+    investedInr: 1000,
+    pricePnlInr: 200,
+    pricedCount: 2,
+    costKnownCount: 1,
+    unknownCostCount: 1,
+  });
 });

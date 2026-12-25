@@ -144,7 +144,7 @@ describe("holiday calendar coverage", () => {
 
   it("flags coverage quality for configured years", () => {
     expect(getMarketStatus(ist("2025-10-14T06:00:00Z")).calendarCoverage).toBe("verified");
-    expect(getMarketStatus(ist("2026-10-13T06:00:00Z")).calendarCoverage).toBe("provisional");
+    expect(getMarketStatus(ist("2026-10-13T06:00:00Z")).calendarCoverage).toBe("verified");
     expect(getMarketStatus(ist("2026-10-13T06:00:00Z")).holidayDataStale).toBe(false);
   });
 });

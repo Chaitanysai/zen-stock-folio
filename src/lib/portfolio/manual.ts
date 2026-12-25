@@ -1,5 +1,12 @@
 import { US_SYMBOL_RE as US_TICKER_PATTERN } from "../market-data/symbols.ts";
 import type { PortfolioStock } from "../../data/sampleData.ts";
+import {
+  classifyTransactionStatus,
+  isChronologyValid,
+  normalizeOptionalDate,
+  parseCanonicalDate,
+  resolveClosedStatus,
+} from "./transactionContract.ts";
 
 /**
  * Ticker shapes accepted for manual entry. The U.S. rule allows the dotted
@@ -13,6 +20,7 @@ export interface ManualPositionInput {
   market: "NSE" | "US";
   ticker: string;
   stockName: string;
+  /** Supplied acquisition date. Missing values stay unknown (never defaulted to today). */
   entryDate?: string;
   entryPrice: number;
   quantity: number;
@@ -25,6 +33,8 @@ export interface ManualPositionInput {
   status?: PortfolioStock["status"];
   /** USD→INR at the time of purchase. Omitted when unknown — never estimated. */
   fxAtCost?: number;
+  /** Separate import timestamp (ISO); never substitutes for `entryDate`. */
+  importedAt?: string;
 }
 
 export function buildManualPosition(input: ManualPositionInput): PortfolioStock | null {
@@ -40,7 +50,14 @@ export function buildManualPosition(input: ManualPositionInput): PortfolioStock 
   const fxAtCost = input.fxAtCost !== undefined && Number.isFinite(input.fxAtCost) && input.fxAtCost > 0
     ? input.fxAtCost
     : undefined;
-  const status = input.status ?? "Active";
+
+  let status: PortfolioStock["status"] = "Active";
+  if (input.status !== undefined) {
+    const classified = classifyTransactionStatus(input.status);
+    if (!classified.ok) return null;
+    status = classified.status;
+  }
+
   const exitPrice = input.exitPrice !== undefined && Number.isFinite(input.exitPrice) && input.exitPrice > 0
     ? input.exitPrice
     : undefined;
@@ -48,13 +65,22 @@ export function buildManualPosition(input: ManualPositionInput): PortfolioStock 
   // A closed row with no exit price would book the mark (cmp) as realised.
   // Reject it instead of inventing a sale price.
   if (status !== "Active" && exitPrice === undefined) return null;
+  status = resolveClosedStatus(status, input.entryPrice, exitPrice);
+
+  const rawEntryDate = normalizeOptionalDate(input.entryDate);
+  const entryDate = rawEntryDate ? parseCanonicalDate(rawEntryDate) ?? undefined : undefined;
+  if (rawEntryDate && !entryDate) return null;
+
+  const rawExitDate = normalizeOptionalDate(input.exitDate);
+  const exitDate = rawExitDate ? parseCanonicalDate(rawExitDate) ?? undefined : undefined;
+  if (rawExitDate && !exitDate) return null;
+
+  if (status !== "Active" && !isChronologyValid(entryDate, exitDate)) return null;
 
   return {
     ticker,
     stockName: input.stockName.trim() || ticker,
-    entryDate:
-      input.entryDate ||
-      new Date().toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" }),
+    ...(entryDate ? { entryDate, acquisitionDateKnown: true } : { acquisitionDateKnown: false }),
     entryPrice: input.entryPrice,
     cmp,
     weekHigh52: input.weekHigh52 ?? Math.max(cmp, input.entryPrice),
@@ -69,6 +95,7 @@ export function buildManualPosition(input: ManualPositionInput): PortfolioStock 
     source: "manual",
     ...(input.market === "US" && fxAtCost !== undefined ? { fxAtCost } : {}),
     ...(exitPrice !== undefined ? { exitPrice } : {}),
-    ...(input.exitDate ? { exitDate: input.exitDate } : {}),
+    ...(status !== "Active" && exitDate ? { exitDate } : {}),
+    ...(input.importedAt ? { importedAt: input.importedAt } : {}),
   };
 }

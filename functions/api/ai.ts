@@ -17,7 +17,7 @@ import type { PagesHandler } from "./_lib/types";
  */
 
 const GROQ_TIMEOUT_MS = 15_000;
-const GROQ_MODELS = ["openai/gpt-oss-120b", "openai/gpt-oss-20b"];
+export const GROQ_MODELS = ["openai/gpt-oss-120b", "openai/gpt-oss-20b"] as const;
 const MAX_CONTEXT_CHARS = 16_000;
 const MAX_MESSAGE_CHARS = 8_000;
 

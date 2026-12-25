@@ -54,7 +54,7 @@ if (!child) {
   run([join(root,"node_modules/vitest/vitest.mjs"),"run",...tests,"--maxWorkers=1",
     "--reporter=default","--reporter=json","--outputFile.json="+report],{cwd:root});
   const result = JSON.parse(readFileSync(report,"utf8"));
-  assert.equal(result.numPassedTests,rules?22:4,"Required emulator inventory did not execute");
+  assert.equal(result.numPassedTests,rules?30:4,"Required emulator inventory did not execute");
   assert.equal(result.numPendingTests,rules?0:1,"Unexpected skipped tests");
   if (!rules) assert(result.testResults.flatMap(t=>t.assertionResults).some(t=>
     t.status==="skipped" && t.title.includes("original password")), "Unexpected migration skip");

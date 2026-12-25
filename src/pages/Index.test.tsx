@@ -4,6 +4,8 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { ThemeProvider } from "next-themes";
 import type { PortfolioSnapshot } from "@/hooks/usePortfolioSync";
 import type { PortfolioStock, WatchlistStock } from "@/data/sampleData";
+import type { StatementEvidence } from "@/lib/data/snapshotTypes";
+import { EvidenceConflictError } from "@/lib/portfolio/headerClassification";
 
 // ── Mocks: no network, no auth backend, deterministic data ──────────────────
 // Hook mocks return STABLE references, as the real hooks do; fresh objects per
@@ -48,14 +50,28 @@ vi.mock("lightweight-charts", () => ({
   ColorType: { Solid: "solid" },
   CandlestickSeries: {},
   createChart: () => ({
-    addSeries: () => ({ setData: () => {} }),
+    addSeries: () => ({ setData: () => {}, applyOptions: () => {} }),
     applyOptions: () => {},
     timeScale: () => ({ fitContent: () => {} }),
     remove: () => {},
   }),
 }));
 vi.stubGlobal("fetch", vi.fn(() => Promise.resolve({ json: () => Promise.resolve({}) })));
+// Holdings mounts the broker card, whose sync hook is tested separately.
+vi.mock("@/components/BrokerSyncCard", () => ({ default: () => null }));
+// Capture the dashboard's import handler instead of driving the file picker.
+let importRows: (rows: PortfolioStock[], evidence?: StatementEvidence) => Promise<boolean> = async () => false;
+vi.mock("@/components/ImportTradesDialog", () => ({
+  default: ({ onImport }: { onImport: (rows: PortfolioStock[], evidence?: StatementEvidence) => Promise<boolean> }) => {
+    importRows = onImport;
+    return <button type="button">Import trades</button>;
+  },
+}));
 
+import { reconciliationFixture } from "@/test/reconciliationFixture";
+import { reconcileLots, positionView } from "@/lib/portfolio/positions";
+import { unrealisedByHolding, realisedByPeriod } from "@/lib/portfolio/pnlCharts";
+import * as toastMod from "@/hooks/use-toast";
 import Index from "./Index";
 
 const stock = (ticker: string, entryPrice: number, cmp: number, quantity: number): PortfolioStock => ({
@@ -106,6 +122,42 @@ beforeEach(() => {
 });
 
 describe("Index dashboard shell", () => {
+  it("P102 uses only confirmed balances across Dashboard, both Holdings views and analytics", async () => {
+    const stocks = reconciliationFixture();
+    const original = JSON.stringify(stocks);
+    snapshot = { ...snapshot, stocks };
+    const ledger = reconcileLots(stocks);
+    const active = ledger.activeIndexes.map(i => positionView(stocks[i], ledger.effectiveQuantities.get(i)));
+    expect(active.map(s => [s.ticker, s.quantity])).toEqual([["JPL",6],["STALE",10],["COST",10]]);
+    expect(unrealisedByHolding(active, null)).toMatchObject({ total: 320, excluded: 1 });
+    expect(realisedByPeriod(ledger.closedIndexes.map(i => stocks[i]), null).total).toBe(900);
+    await renderIndex();
+    const value = screen.getByRole("article", { name: /portfolio value/i });
+    expect(value).toHaveTextContent("₹1,920.00");
+    expect(value).toHaveTextContent("2 of 3 equities included");
+    expect(screen.getByText(/OVER: Needs reconciliation/)).toHaveTextContent("exceed");
+    expect(screen.getByText(/REVIEW: Needs reconciliation/)).toHaveTextContent("unlinked");
+    fireEvent.click(within(screen.getByRole("navigation", { name: "Sections" })).getByRole("button", { name: "Holdings" }));
+    const row = (ticker: string) => screen.getAllByRole("button", { name: "Inspect " + ticker })[0].closest("tr")!;
+    expect(within(row("JPL")).getByText("6")).toBeVisible();
+    expect(row("JPL")).toHaveTextContent("600");
+    expect(row("COST")).toHaveTextContent("1,000");
+    expect(row("STALE")).not.toHaveTextContent("₹120.00");
+    for (const ticker of ["OVER","REVIEW"]) expect(row(ticker)).toHaveTextContent("Needs reconciliation");
+    fireEvent.click(screen.getByRole("button", { name: "All positions" }));
+    expect((await screen.findAllByText("Needs reconciliation")).length).toBeGreaterThanOrEqual(2);
+    const group = screen.getAllByText("JPL").find(el => el.closest("tr"))!.closest("tr")!;
+    expect(group).toHaveTextContent("720");
+    expect(group).toHaveTextContent("120");
+    expect(JSON.stringify(stocks)).toBe(original);
+    expect(save).not.toHaveBeenCalled();
+  });
+
+  it("opens the assistant from the authenticated shell", async () => {
+    await renderIndex();
+    fireEvent.click(await screen.findByRole("button", { name: "AssistZF" }));
+    expect(await screen.findByLabelText("Ask AssistZF")).toBeInTheDocument();
+  });
   it("keeps the empty state out of the initial read and avoids empty realised zero",async()=>{
     snapshot={...snapshot,stocks:[],watchlist:[]};
     let release!:()=>void;
@@ -127,21 +179,18 @@ describe("Index dashboard shell", () => {
     snapshot={...snapshot,stocks:[stock("FLAT",100,100,3),{...stock("CLOSED",100,0,2),status:"Sold Profit",exitPrice:120}],
       fnoTrades:[{id:"old",symbol:"XYZ",instrumentType:"PE",lots:1,lotSize:50,entryPrice:18,entryDate:"2026-01-01",expiry:"20-Feb-2026",status:"Expired"}]};
     await renderIndex();
-    expect(screen.getByText("+₹40")).toHaveStyle({color:"var(--green)"});
+    expect(screen.getByText("+₹40").style.color).toBe("var(--green)");
     expect(screen.queryByText(/^\+₹0 /)).toBeNull();
     expect(screen.getByText(/Equity realised/)).toBeInTheDocument();
   });
 
-  it("reconciles the recorded premium loss without counting a winning trade",async()=>{
+  it("keeps F&O out of the dashboard overview and the premium loss out of equity totals",async()=>{
     snapshot={...snapshot,stocks:[],fnoTrades:[{
       id:"review",side:"long",chargesInr:0,settlementKind:"trade",symbol:"DEMO",instrumentType:"PE",lots:2,lotSize:25,entryPrice:18,exitPrice:12,
       entryDate:"2026-12-01",exitDate:"2026-12-15",expiry:"28-Jan-2027",status:"Closed Loss"
     }]};
     await renderIndex();
-    const region=screen.getByRole("region",{name:"F&O positions"});
-    expect(within(region).getByText("−₹300")).toBeInTheDocument();
-    expect(within(region).getByText("0/1 profitable")).toBeInTheDocument();
-    expect(within(region).getByText("0%")).toBeInTheDocument();
+    expect(screen.queryByRole("region",{name:"F&O positions"})).toBeNull();
     expect(screen.queryByText("+₹300")).toBeNull();
   });
 
@@ -193,10 +242,98 @@ describe("Index dashboard shell", () => {
     expect(within(hero).getByText(/\+₹100 \(\+5\.0%\)/)).toBeInTheDocument();
   });
 
+  it("counts a duplicated lot once and drops an open copy of a sold lot (HEROMOTOCO / JPL fixture)", async () => {
+    const hero = { ...stock("HEROMOTOCO", 4000, 4500, 10), entryDate: "2026-03-02" } as PortfolioStock;
+    const jplOpen = { ...stock("JPL", 120, 150, 50), entryDate: "2026-02-01" } as PortfolioStock;
+    const jplSold = { ...jplOpen, status: "Sold Profit", exitPrice: 140, exitDate: "2026-05-01" } as PortfolioStock;
+    snapshot = { ...snapshot, stocks: [hero, { ...hero, ticker: "heromotoco.NS" }, jplOpen, jplSold] };
+    await renderIndex();
+    const value = screen.getByRole("article", { name: /portfolio value/i });
+    // Only one HEROMOTOCO lot is valued: 10 × 4500. JPL is closed.
+    expect(value).toHaveTextContent("₹45,000.00");
+    expect(value).toHaveTextContent("1 of 1 equities included");
+    const notice = screen.getByText(/stored rows? not counted/);
+    expect(notice).toHaveTextContent("HEROMOTOCO (duplicate)");
+    expect(notice).toHaveTextContent("JPL (open copy of a sold lot)");
+    // Stored records are left untouched: nothing was written.
+    expect(save).not.toHaveBeenCalled();
+  });
+
+  it("states Today's P&L from current-session delayed quotes with its basis", async () => {
+    const now = Date.parse("2026-06-15T05:30:00Z"); // Monday 11:00 IST
+    const date = vi.spyOn(Date, "now").mockReturnValue(now);
+    vi.useFakeTimers({ now, toFake: ["Date"] });
+    const asOf = new Date(now - 10 * 60_000).toISOString();
+    const envelope = (change: number) => ({ quote: { price: 120, change }, stale: false, cached: false, exchangeTimestamp: asOf, dataMode: "delayed" });
+    Object.assign(livePrices, {
+      prices: { "NSE:RELIANCE": { price: 120, change: 2 }, "NSE:INFY": { price: 180, change: -1 } },
+      envelopes: {
+        "NSE:RELIANCE": envelope(2),
+        "NSE:INFY": { ...envelope(-1), exchangeTimestamp: "2026-06-12T09:59:00Z" },
+      },
+    });
+    try {
+      await renderIndex();
+      const tile = screen.getByRole("article", { name: /today's p&l/i });
+      // RELIANCE 10 × +2 = +20. INFY carries Friday's quote and is excluded.
+      expect(tile).toHaveTextContent("+₹20");
+      expect(tile).toHaveTextContent("Partial · 1 of 2 equities · Delayed · as of 15 Jun, 10:50 IST");
+      expect(tile).toHaveTextContent("Not included: 1 previous-session quote");
+      // Day movers use the same gate: INFY's Friday move is never a mover.
+      const movers = screen.getByRole("article", { name: "Day movers" });
+      expect(movers).toHaveTextContent("RELIANCE");
+      expect(movers).not.toHaveTextContent("INFY");
+      expect(movers).toHaveTextContent("1 holding without a current-session quote");
+    } finally {
+      vi.useRealTimers();
+      date.mockRestore();
+      Object.assign(livePrices, { prices: {}, envelopes: {} });
+    }
+  });
+
+  it("skips duplicate rows on import and writes only the new ones", async () => {
+    await renderIndex();
+    const nav = screen.getByRole("navigation", { name: "Sections" });
+    fireEvent.click(within(nav).getByRole("button", { name: "Holdings" }));
+    const reliance = snapshot.stocks[0];
+    const tcs = stock("TCS", 3500, 3600, 2);
+    let saved = false;
+    await act(async () => { saved = await importRows([{ ...reliance, ticker: "reliance" }, tcs, tcs]); });
+    expect(saved).toBe(true);
+    expect(save).toHaveBeenCalledTimes(1);
+    expect(save.mock.calls[0][0].stocks.map((s: PortfolioStock) => s.ticker)).toEqual(["RELIANCE", "INFY", "TCS"]);
+  });
+
+  it("resets equity history only after the exact phrase, keeping the watchlist", async () => {
+    snapshot = { ...snapshot, alerts: [{ id: "a", ticker: "RELIANCE", type: "target_hit", direction: "above", targetPrice: 200, triggered: false, createdAt: "2026-01-06T05:00:00Z" }] };
+    await renderIndex();
+    fireEvent.click(within(screen.getByRole("navigation", { name: "Sections" })).getByRole("button", { name: "Holdings" }));
+    fireEvent.click(screen.getByRole("button", { name: "All positions" }));
+    fireEvent.click(await screen.findByRole("button", { name: "Delete all history" }));
+    const dialog = await screen.findByRole("alertdialog");
+    const confirm = within(dialog).getByRole("button", { name: "Delete all history" });
+    expect(confirm).toBeDisabled();
+    fireEvent.change(within(dialog).getByRole("textbox"), { target: { value: "DELETE ALL HISTORY" } });
+    await act(async () => { fireEvent.click(confirm); });
+    const written = save.mock.calls.at(-1)?.[0];
+    expect(written.stocks).toEqual([]);
+    expect(written.alerts).toEqual([]);
+    expect(written.watchlist).toHaveLength(1);
+  });
+
+  it("treats a file made only of duplicates as a completed import without writing", async () => {
+    await renderIndex();
+    fireEvent.click(within(screen.getByRole("navigation", { name: "Sections" })).getByRole("button", { name: "Holdings" }));
+    let saved = false;
+    await act(async () => { saved = await importRows([...snapshot.stocks]); });
+    expect(saved).toBe(true);
+    expect(save).not.toHaveBeenCalled();
+  });
+
   it("keeps one trade trigger and one market refresh across sections", async () => {
     await renderIndex();
     const nav = screen.getByRole("navigation", { name: "Sections" });
-    expect(within(nav).getAllByRole("button")).toHaveLength(13);
+    expect(within(nav).getAllByRole("button")).toHaveLength(15);
     for (const name of ["Dashboard", "Holdings", "History"]) {
       fireEvent.click(within(nav).getByRole("button", { name }));
       expect(screen.getByRole("button", { name: "Add Trade" })).toBeInTheDocument();
@@ -239,17 +376,6 @@ describe("Index dashboard shell", () => {
     await renderIndex();
     expect(localStorage.getItem("zf-dark")).toBeNull();
     expect(localStorage.getItem("theme")).toBe("light");
-  });
-
-  it("withholds conflicting F&O results and renders named expiry months", async () => {
-    const trade = {id:"test",instrumentType:"PE" as const,symbol:"DEMO",strike:350,expiry:"28-Jan-2027",lotSize:25,lots:2,entryPrice:18,entryDate:"2026-12-01"};
-    snapshot = {...snapshot,fnoTrades:[
-      {...trade,status:"Closed Loss",exitPrice:24,exitDate:"2026-12-15"},
-      {...trade,id:"open",instrumentType:"CE",status:"Open",ltp:21}
-    ]};
-    await renderIndex();
-    expect(screen.getByText(/Closed F&O results unavailable/)).toBeInTheDocument();
-    expect(screen.getByText("28 Jan '27")).toBeInTheDocument();
   });
 
   it("does not render a fabricated watchlist sparkline", async () => {
@@ -469,5 +595,96 @@ describe("Index dashboard shell", () => {
     const saved = save.mock.calls.at(-1)?.[0];
     expect(saved?.alerts).toHaveLength(1);
     expect(saved?.executions).toHaveLength(1);
+  });
+
+  it("discloses an unscoreable same-day F&O exit alongside a scored exit in Today's P&L (F07)", async () => {
+    const today = todayIso();
+    snapshot = {
+      ...snapshot,
+      stocks: [],
+      fnoTrades: [
+        {
+          id: "scored", symbol: "RELIANCE", instrumentType: "FUT", expiry: "28-Jan-2027",
+          lotSize: 10, lots: 1, entryPrice: 100, exitPrice: 120,
+          entryDate: "2026-12-01", exitDate: today, status: "Closed Profit",
+          side: "long", settlementKind: "trade", chargesInr: 0,
+        },
+        {
+          id: "unknown-dir", symbol: "INFY", instrumentType: "CE", strike: 1800, expiry: "28-Jan-2027",
+          lotSize: 10, lots: 1, entryPrice: 50, exitPrice: 60,
+          entryDate: "2026-12-01", exitDate: today, status: "Closed Profit",
+          settlementKind: "trade",
+        },
+      ],
+    };
+
+    await renderIndex();
+
+    const todayCard = screen.getByRole("article", { name: /Today's P&L/i });
+    expect(within(todayCard).getByText("+₹200")).toBeInTheDocument();
+    expect(within(todayCard).getByText(/Partial/i)).toBeInTheDocument();
+    expect(within(todayCard).getByText(/1 F&O exit \(confirm direction\)/i)).toBeInTheDocument();
+  });
+
+  it("shows market value without fabricating gain or ₹0 cost when acquisition cost is unknown (F03)", async () => {
+    snapshot = {
+      ...snapshot,
+      stocks: [{
+        ticker: "X", stockName: "X", entryDate: "", entryPrice: 0, cmp: 120,
+        quantity: 10, market: "NSE", currency: "INR", status: "Active", source: "groww",
+      }],
+    };
+
+    await renderIndex();
+
+    const hero = screen.getByRole("article", { name: /portfolio value/i });
+    expect(within(hero).getByText("₹1,200.00")).toBeInTheDocument();
+    expect(within(hero).getByText(/Cost basis unavailable/i)).toBeInTheDocument();
+    expect(within(hero).queryByText(/\+₹1,200/)).toBeNull();
+    expect(within(hero).getByText(/missing a known cost basis/i)).toBeInTheDocument();
+  });
+
+  it("updates ledger React state on quarantine import and rejects conflicting evidence cleanly", async () => {
+    const toastSpy = vi.fn();
+    const useToastSpy = vi.spyOn(toastMod, "useToast").mockReturnValue({ toasts: [], toast: toastSpy, dismiss: vi.fn() });
+    try {
+      await renderIndex();
+      fireEvent.click(within(screen.getByRole("navigation", { name: "Sections" })).getByRole("button", { name: "Holdings" }));
+      const first: StatementEvidence = {
+        id: "ev-1",
+        broker: "zerodha",
+        venue: "NSE",
+        route: "quarantine",
+        payload: JSON.stringify([{
+          sheet: "Equity",
+          header: 1,
+          columns: [{ raw: "CashOut", key: "cashout", field: null, meaning: "unsupported" }],
+          rows: [{ number: 2, values: [291], kind: "UNKNOWN", errors: ["Unsupported header CashOut"] }],
+        }]),
+        charges: 10,
+      };
+      let ok = false;
+      await act(async () => { ok = await importRows([], first); });
+      expect(ok).toBe(true);
+      expect(save).toHaveBeenCalledTimes(1);
+      expect(save.mock.calls[0][0].ledger.statements[0].id).toBe("ev-1");
+
+      const conflicting: StatementEvidence = { ...first, charges: 25 };
+      await expect(act(async () => { await importRows([], conflicting); })).rejects.toBeInstanceOf(EvidenceConflictError);
+      expect(save).toHaveBeenCalledTimes(1);
+      expect(toastSpy).toHaveBeenCalledWith(expect.objectContaining({
+        title: "Conflicting source evidence",
+        variant: "destructive",
+      }));
+
+      // Verify write queue was not poisoned by the conflict error.
+      const nextValid: StatementEvidence = { ...first, id: "ev-2" };
+      await act(async () => { ok = await importRows([], nextValid); });
+      expect(ok).toBe(true);
+      expect(save).toHaveBeenCalledTimes(2);
+      expect(save.mock.calls[1][0].ledger.statements.map((s: StatementEvidence) => s.id)).toEqual(["ev-1", "ev-2"]);
+    } finally {
+      useToastSpy.mockRestore();
+    }
   });
 });

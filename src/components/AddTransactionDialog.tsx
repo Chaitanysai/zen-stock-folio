@@ -11,7 +11,8 @@ import { Plus, Loader2, CheckCircle2, AlertCircle, TrendingUp } from "lucide-rea
 import { useToast } from "@/hooks/use-toast";
 import { fetchQuotes } from "@/lib/market-data/client";
 import { instrumentKey } from "@/lib/market-data/symbols";
-import { EMPTY_FORM, buildDialogPosition, quoteRequestKey, isCurrentQuote, isEntryTodayOrBlank } from "./transactionForm";
+import { createDefaultForm, buildDialogPosition, quoteRequestKey, isCurrentQuote, isEntryTodayOrBlank } from "./transactionForm";
+import { isClosedPosition } from "@/lib/portfolio/transactionContract";
 import { useFxRate } from "@/hooks/useFxRate";
 import { currencySymbol, formatNative } from "@/lib/portfolio/display";
 
@@ -24,7 +25,7 @@ const AddTransactionDialog = ({ onAdd, triggerTarget }: AddTransactionDialogProp
   const [validation, setValidation] = useState<"missing" | "invalid" | null>(null);
   const summary = useRef<HTMLDivElement>(null);
   const [open, setOpen]     = useState(false);
-  const [form, setForm]     = useState(EMPTY_FORM);
+  const [form, setForm]     = useState(() => createDefaultForm());
   const [fetchedCmp, setFetchedCmp]         = useState<number | null>(null);
   const [fetchedHigh, setFetchedHigh]       = useState<number | null>(null);
   const [fetchedLow, setFetchedLow]         = useState<number | null>(null);
@@ -159,7 +160,7 @@ const AddTransactionDialog = ({ onAdd, triggerTarget }: AddTransactionDialogProp
     if (!await confirm(() => onAdd(stock))) return;
     toast({ title: "Trade added", description: `${stock.ticker} added to your portfolio.` });
     cancelQuoteRequest();
-    setForm(EMPTY_FORM);
+    setForm(createDefaultForm());
     setFetchedCmp(null);
     setFetchedHigh(null);
     setFetchedLow(null);
@@ -171,7 +172,8 @@ const AddTransactionDialog = ({ onAdd, triggerTarget }: AddTransactionDialogProp
   const isPositive = (fetchedChange ?? 0) >= 0;
   // FX P&L needs a rate at cost. A back-dated lot gets no rate (today's would
   // be wrong), and an unavailable rate is disclosed only after it has settled.
-  const entryBackDated = form.market === "US" && !isEntryTodayOrBlank(form.entryDate);
+  const entryDateUnknown = form.market === "US" && form.entryDate.trim() === "";
+  const entryBackDated = form.market === "US" && form.entryDate.trim() !== "" && !isEntryTodayOrBlank(form.entryDate);
   const fxUnavailable = form.market === "US" && !fxLoading && usdInr === null && fxError !== null;
 
   // Move only the trigger. Keep the dialog and its draft mounted on resize.
@@ -242,9 +244,11 @@ const AddTransactionDialog = ({ onAdd, triggerTarget }: AddTransactionDialogProp
                 <SelectItem value="US">US · United States ($)</SelectItem>
               </SelectContent>
             </Select>
-            {(entryBackDated || fxUnavailable) && (
+            {(entryDateUnknown || entryBackDated || fxUnavailable) && (
               <p className="text-xs text-muted-foreground" role="status">
-                {entryBackDated
+                {entryDateUnknown
+                  ? "Entry date cleared — today's USD→INR rate is not assigned to an undated trade, so FX P&L will be unavailable."
+                  : entryBackDated
                   ? "Entry is back-dated — today's USD→INR rate is not the rate at cost, so FX P&L will be unavailable for this trade."
                   : "USD→INR rate unavailable — FX P&L will be unavailable for this trade."}
               </p>
@@ -355,6 +359,7 @@ const AddTransactionDialog = ({ onAdd, triggerTarget }: AddTransactionDialogProp
                 onChange={e => f("entryDate", e.target.value)}
                 className="bg-card border-input text-sm"
               />
+              <p className="text-xs text-muted-foreground">Default: today (clear if unknown).</p>
             </div>
           </div>
 
@@ -376,7 +381,7 @@ const AddTransactionDialog = ({ onAdd, triggerTarget }: AddTransactionDialogProp
           </div>
 
           {/* Exit fields only if closed */}
-          {form.status !== "Active" && (
+          {isClosedPosition({ status: form.status }) && (
             <div className="grid grid-cols-2 gap-3">
               <div className="space-y-1.5">
                 <Label htmlFor={uid+"exitPrice"} className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">

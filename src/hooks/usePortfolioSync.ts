@@ -2,6 +2,7 @@ import { useCallback, useRef } from "react";
 import { getPortfolioDataStore } from "@/lib/data";
 import type { LoadSnapshotResult } from "@/lib/data/types";
 import type { PortfolioSnapshot } from "@/lib/data/snapshotTypes";
+import { ledgerSaveError, preservesLedger, validLedger } from "@/lib/data/snapshotTypes";
 
 export type { PortfolioSnapshot };
 
@@ -38,9 +39,12 @@ const CLEARABLE_EXACT_KEYS = ["zf-fno-trades", DISPLAY_NAME_PREFIX];
 // ── Local helpers ──────────────────────────────────────────────────────────────
 export const saveToLocal = (snapshot: PortfolioSnapshot, storageKey: string) => {
   try {
+    const previous = window.localStorage.getItem(storageKey);
+    if (ledgerSaveError(snapshot) || (previous && !preservesLedger(JSON.parse(previous)?.ledger,snapshot.ledger))) return false;
     window.localStorage.setItem(storageKey, JSON.stringify(snapshot));
+    return true;
   } catch {
-    // quota exceeded or private mode — ignore
+    return false;
   }
 };
 
@@ -50,6 +54,7 @@ export const loadFromLocal = (storageKey: string): PortfolioSnapshot | null => {
     if (!raw) return null;
     const parsed = JSON.parse(raw) as Partial<PortfolioSnapshot>;
     if (
+      (parsed.ledger !== undefined && !validLedger(parsed.ledger)) ||
       !Array.isArray(parsed.stocks) ||
       !Array.isArray(parsed.trades) ||
       !Array.isArray(parsed.watchlist) ||
@@ -58,6 +63,7 @@ export const loadFromLocal = (storageKey: string): PortfolioSnapshot | null => {
       return null;
     }
     return {
+      ...(parsed.ledger && {ledger:parsed.ledger}),
       stocks: parsed.stocks,
       trades: parsed.trades,
       watchlist: parsed.watchlist,
@@ -185,7 +191,10 @@ export const usePortfolioSync = (userId: string | undefined) => {
 
   const save = useCallback(async (snapshot: PortfolioSnapshot, requireAck = false): Promise<string | null> => {
     // F&O keeps its draft in the form until the cloud confirms replacement.
-    if (!requireAck || !userId) saveToLocal(snapshot, storageKeyFor(userId));
+    const errorMessage = ledgerSaveError(snapshot);
+    if (errorMessage) return errorMessage;
+    if ((!requireAck || !userId) && !saveToLocal(snapshot, storageKeyFor(userId)) && !userId)
+      return "Local storage is full or the ledger changed. Reload before saving.";
 
     if (!userId) return null; // saved only locally (anonymous)
 

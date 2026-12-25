@@ -23,6 +23,8 @@ interface TradeStrategyTableProps {
 }
 
 const TradeStrategyTable = ({ signals, onCreate, trades, onEdit, onDelete }: TradeStrategyTableProps) => {
+  const [query, setQuery] = useState("");
+  const matches = trades.filter(trade => trade.ticker.toUpperCase().includes(query.trim().toUpperCase()));
   const [selected, setSelected] = useState<Set<string>>(new Set());
   const [bulkDeleteOpen, setBulkDeleteOpen] = useState(false);
   const [deleteTarget, setDeleteTarget] = useState<string | null>(null);
@@ -41,7 +43,7 @@ const TradeStrategyTable = ({ signals, onCreate, trades, onEdit, onDelete }: Tra
   };
 
   const toggleAll = () => {
-    setSelected(prev => prev.size === trades.length ? new Set() : new Set(trades.map(t => t.ticker)));
+    setSelected(prev => prev.size === matches.length ? new Set() : new Set(matches.map(t => t.ticker)));
   };
 
   const confirmBulkDelete = () => {
@@ -92,6 +94,11 @@ const TradeStrategyTable = ({ signals, onCreate, trades, onEdit, onDelete }: Tra
             <h2 className="text-lg font-semibold">Trade Strategy Tracker</h2>
             <p className="text-xs text-muted-foreground mt-1">Active trade setups with targets & stop losses · Live prices in ₹</p>
           </div>
+          <div>
+            <Input type="search" aria-label="Find a trade by ticker" placeholder="Find a trade by ticker" value={query}
+              onChange={event => { setQuery(event.target.value); setSelected(new Set()); }} />
+            <p role="status" className="mt-1 text-xs text-muted-foreground">{matches.length} of {trades.length} setups</p>
+          </div>
           {onCreate && <Button ref={addButton} size="sm" disabled={saving} onClick={() => {
             setEditingTrade(null);
             setError("");
@@ -118,7 +125,7 @@ const TradeStrategyTable = ({ signals, onCreate, trades, onEdit, onDelete }: Tra
             <TableHeader>
               <TableRow className="hover:bg-transparent border-border">
                 <TableHead className="table-header w-10">
-                  <Checkbox checked={trades.length > 0 && selected.size === trades.length} onCheckedChange={toggleAll} aria-label="Select all" />
+                  <Checkbox checked={matches.length > 0 && selected.size === matches.length} onCheckedChange={toggleAll} aria-label="Select all" />
                 </TableHead>
                 <TableHead className="table-header w-8"></TableHead>
                 <TableHead className="table-header zf-sticky-col">Ticker</TableHead>
@@ -136,7 +143,7 @@ const TradeStrategyTable = ({ signals, onCreate, trades, onEdit, onDelete }: Tra
               </TableRow>
             </TableHeader>
             <TableBody>
-              {trades.map((trade) => {
+              {matches.map((trade) => {
                 const quote = signals?.["NSE:"+trade.ticker];
                 const marked = {...trade,livePrice:quote?.price ?? trade.livePrice};
                 const priced = Number.isFinite(marked.livePrice) && marked.livePrice>0;

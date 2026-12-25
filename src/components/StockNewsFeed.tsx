@@ -138,9 +138,11 @@ function NewsCard({ item, showTicker }: { item: NewsItem; showTicker: boolean })
   );
 }
 
+import { isOpenPosition } from "@/lib/portfolio/transactionContract";
+
 export default function StockNewsFeed({ stocks }: Props) {
   const activeTickersKey = [...new Set(
-    stocks.filter((s) => s.status === "Active").map((s) => s.ticker),
+    stocks.filter((s) => isOpenPosition(s)).map((s) => s.ticker),
   )].slice(0, 8).join(",");
   const activeTickers = useMemo(
     () => activeTickersKey ? activeTickersKey.split(",") : [],

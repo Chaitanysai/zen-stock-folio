@@ -1,5 +1,70 @@
 import { describe, expect, it } from "vitest";
 import { parseSnapshot } from "./parseSnapshot";
+import { preservesLedger, validLedger } from "./snapshotTypes";
+
+it("retains independent evidence without a stock and refuses unsupported ledger versions", () => {
+  const ledger = { version: 1, statements: [{ id:"A", broker:"zerodha", venue:"NSE", route:"quarantine",
+    payload: JSON.stringify([{sheet:"Equity",header:1,columns:[{raw:"SaleUnknown",key:"saleunknown",field:null,meaning:"unsupported"}],rows:[{number:2,values:["291"],kind:"UNKNOWN",errors:["Unsupported"]}]}]) }] };
+  expect(parseSnapshot({...base,stocks:[],ledger})?.ledger).toEqual(ledger);
+  expect(parseSnapshot({...base,ledger:{...ledger,version:2}})).toBeNull();
+  expect(parseSnapshot({...base,ledger:{version:1,statements:[{}]}})).toBeNull();
+});
+
+describe("Stage 2.2 strict ledger validation and immutability", () => {
+  const makeStatement = (blockOverrides: Record<string, unknown> = {}, stmtOverrides: Record<string, unknown> = {}) => ({
+    id: "S1",
+    broker: "zerodha",
+    venue: "NSE",
+    route: "quarantine" as const,
+    payload: JSON.stringify([{
+      sheet: "Equity",
+      header: 1,
+      columns: [{ raw: "CashOut", key: "cashout", field: null, meaning: "unsupported" }],
+      rows: [{ number: 2, values: [291], kind: "UNKNOWN", errors: ["Unsupported"] }],
+      ...blockOverrides,
+    }]),
+    ...stmtOverrides,
+  });
+
+  it("rejects non-positive header indexes, empty rows/columns, duplicate row numbers, and missing meaning", () => {
+    expect(validLedger({ version: 1, statements: [makeStatement()] })).toBe(true);
+    expect(validLedger({ version: 1, statements: [makeStatement({ header: 0 })] })).toBe(false);
+    expect(validLedger({ version: 1, statements: [makeStatement({ header: -1 })] })).toBe(false);
+    expect(validLedger({ version: 1, statements: [makeStatement({ columns: [] })] })).toBe(false);
+    expect(validLedger({ version: 1, statements: [makeStatement({
+      columns: [{ raw: "CashOut", key: "cashout", field: null }],
+    })] })).toBe(false);
+    expect(validLedger({ version: 1, statements: [makeStatement({
+      columns: [{ raw: "CashOut", key: "cashout", field: null, meaning: "" }],
+    })] })).toBe(false);
+    expect(validLedger({ version: 1, statements: [makeStatement({ rows: [] })] })).toBe(false);
+    expect(validLedger({ version: 1, statements: [makeStatement({
+      rows: [
+        { number: 2, values: [291], kind: "UNKNOWN", errors: [] },
+        { number: 2, values: [300], kind: "UNKNOWN", errors: [] },
+      ],
+    })] })).toBe(false);
+    expect(validLedger({ version: 1, statements: [makeStatement({
+      rows: [{ number: 0, values: [291], kind: "UNKNOWN", errors: [] }],
+    })] })).toBe(false);
+  });
+
+  it("detects added, removed, or modified statement metadata fields in preservesLedger", () => {
+    const baseLedger = { version: 1 as const, statements: [makeStatement()] };
+    expect(preservesLedger(baseLedger, baseLedger)).toBe(true);
+    expect(preservesLedger(baseLedger, { version: 1, statements: [makeStatement({}, { charges: 10 })] })).toBe(false);
+    expect(preservesLedger(
+      { version: 1, statements: [makeStatement({}, { charges: 10 })] },
+      { version: 1, statements: [makeStatement({}, { charges: 25 })] },
+    )).toBe(false);
+    expect(preservesLedger(
+      { version: 1, statements: [makeStatement({}, { adjustments: 5 })] },
+      baseLedger,
+    )).toBe(false);
+    expect(preservesLedger(baseLedger, { version: 1, statements: [] })).toBe(false);
+    expect(preservesLedger(baseLedger, { version: 1, statements: [makeStatement({ header: 0 })] })).toBe(false);
+  });
+});
 
 const base = {
   stocks: [
@@ -64,4 +129,18 @@ it("retains explicit trading venues and never rewrites an unknown venue to NSE",
   const parsed = parseSnapshot({...base,stocks})!;
   expect(parsed.stocks.map(s=>s.market)).toEqual(venues);
   expect(parsed.stocks.map(s=>s.currency)).toEqual(["USD","USD","USD","INR","INR","USD"]);
+});
+
+it("preserves invalid statuses with rawStatus, omits blank entryDate, and keeps upstox source (F106-02, F106-03)", () => {
+  const parsed = parseSnapshot({
+    ...base,
+    stocks: [
+      { ...base.stocks[0], entryDate: "", status: "VOID", source: "upstox" },
+      { ...base.stocks[0], entryDate: "   ", status: "Active", acquisitionDateKnown: false },
+    ],
+  })!;
+  expect(parsed.stocks[0]).toMatchObject({ status: "VOID", rawStatus: "VOID", source: "upstox", acquisitionDateKnown: false });
+  expect(parsed.stocks[0].entryDate).toBeUndefined();
+  expect(parsed.stocks[1].acquisitionDateKnown).toBe(false);
+  expect(parsed.stocks[1].entryDate).toBeUndefined();
 });

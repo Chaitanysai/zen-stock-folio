@@ -4,22 +4,30 @@ import * as Popover from "@radix-ui/react-popover";
 import { useLayoutEffect, useEffect, useRef, useState, type ComponentProps } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import * as Menu from "@radix-ui/react-dropdown-menu";
-import { Search, ChevronDown, Moon, Sun, LogOut, Menu as MenuIcon, PanelLeft, RefreshCw, X } from "lucide-react";
+import { MessageCircle, Search, ChevronDown, Moon, Sun, LogOut, Menu as MenuIcon, PanelLeft, X } from "lucide-react";
 import { destinations, groups, railLabels, type Section } from "@/lib/sections";
+import { getAllExchangeStatuses } from "@/lib/market/exchangeStatus";
 import type { MarketStatus } from "@/lib/market/marketStatus";
 import { useIsMobile } from "@/hooks/use-mobile";
 import LogoMark from "./LogoMark";
 import ThemeToggle from "./ThemeToggle";
+import AccentPicker from "./AccentPicker";
+import RefreshControl from "./RefreshControl";
 import AddTransactionDialog from "./AddTransactionDialog";
 import "@/styles/shell.css";
 
 type Navigation = { active: Section; navigate: (id: Section) => void };
 type Props = Navigation & ComponentProps<typeof AddTransactionDialog> & {
   market: MarketStatus;
+  assistantOpen?: boolean;
+  openAssistant?: () => void;
   symbols: {label:string; section:Section; market?:string; symbol:string}[];
   find: (section:Section, symbol:string)=>void;
   profile:()=>void;
-  refresh: () => void;
+  refresh: () => void | Promise<unknown>;
+  /** In-flight state and last error of the price request behind `refresh`. */
+  refreshing?: boolean;
+  refreshError?: string | null;
   email: string;
   signOut: () => void;
 };
@@ -54,12 +62,27 @@ function useSelection(active: Section, visible = true) {
   return ref;
 }
 
+function ExchangeHours() {
+  const [statuses, setStatuses] = useState(() => getAllExchangeStatuses());
+  useEffect(() => {
+    const interval = window.setInterval(() => setStatuses(getAllExchangeStatuses()), 15000);
+    return () => window.clearInterval(interval);
+  }, []);
+  return <div className="grid gap-3 text-sm" aria-label="Exchange hours">
+    {Object.values(statuses).map(status => <div key={status.exchange}>
+      <strong>{status.exchange} · {status.label}</strong>
+      <p>{status.localTime} {status.zoneLabel} · {status.localDate}</p>
+      {status.calendarCoverage !== "verified" && <p>Calendar {status.calendarCoverage}</p>}
+    </div>)}
+  </div>;
+}
+
 function Sections({ active, navigate }: Navigation) {
   return <nav ref={useSelection(active)} aria-label="Sections" className="shell-groups">
     {groups.map(group => <section key={group.label}>
       <h2>{group.label}</h2>
       {group.items.map(({ id, label, icon: Icon }) =>
-        <button key={id} type="button" className="zf-nav-item" onClick={() => navigate(id)}
+        <button key={id} type="button" className="zf-nav-item" data-destination={id} onClick={() => navigate(id)}
           aria-current={active === id ? "page" : undefined}>
           <Icon size={18} aria-hidden />{label}
         </button>)}
@@ -103,6 +126,8 @@ function Drawer({ active, navigate, rail = false, compact = false }: Navigation 
           <Dialog.Close aria-label="Close navigation" className="shell-icon"><X size={18} /></Dialog.Close>
         </div>
         <Sections active={active} navigate={id => { setOpen(false); navigate(id); }} />
+        <div className="p-4"><ExchangeHours /></div>
+        <div className="shell-drawer-accent"><AccentPicker className="shell-icon" /><span aria-hidden>Accent colour</span></div>
       </Dialog.Content>
     </Dialog.Portal>
   </Dialog.Root>;
@@ -151,8 +176,11 @@ function Account({ email, signOut, profile }: Pick<Props, "email" | "signOut" | 
   </Menu.Root>;
 }
 
-export default function ApplicationShell({ active, navigate, symbols, find, profile, market, refresh, email, signOut, onAdd, triggerTarget }: Props) {
+export default function ApplicationShell({ assistantOpen, openAssistant, active, navigate, symbols, find, profile, market, refresh, refreshing, refreshError, email, signOut, onAdd, triggerTarget }: Props) {
   const mobile = useIsMobile();
+  const assistant = <button type="button" className="zf-assistant-trigger shell-icon" aria-label="AssistZF"
+    aria-haspopup="dialog" aria-expanded={assistantOpen} aria-controls="zf-assistant-panel"
+    title="Open AssistZF (Ctrl or ⌘ + J)" onClick={openAssistant}><MessageCircle size={18} aria-hidden />{mobile && "Assist"}</button>;
   const mobileNav = useSelection(active, mobile);
   const [search,setSearch]=useState(false)
   const [query,setQuery]=useState("")
@@ -244,16 +272,24 @@ export default function ApplicationShell({ active, navigate, symbols, find, prof
           </Popover.Content>
         </Popover.Portal>
       </Popover.Root>
-      <span className="shell-market" role="status" title={market.description} data-open={market.isOpen}>
+      <Popover.Root>
+        <Popover.Trigger className="shell-market" title={market.description} data-open={market.isOpen}
+          aria-label={"Exchange hours for NSE, NYSE and NASDAQ. " + market.description}>
         NSE {market.isOpen ? "open" : market.label.toLowerCase().replace("market ", "")}
-      </span>
-      <button type="button" className="shell-icon" onClick={refresh} aria-label="Refresh prices" title="Refresh prices">
-        <RefreshCw size={18} aria-hidden />
-      </button>
-      {!mobile && <ThemeToggle />}
+        </Popover.Trigger>
+        <Popover.Portal>
+          <Popover.Content className="shell-popover" sideOffset={8} collisionPadding={12} aria-label="Exchange hours">
+            <ExchangeHours />
+          </Popover.Content>
+        </Popover.Portal>
+      </Popover.Root>
+      <RefreshControl refresh={refresh} loading={refreshing ?? false} error={refreshError ?? null} />
+      {!mobile && assistant}
+      {!mobile && <AccentPicker />}
+      <ThemeToggle />
       <Account email={email} signOut={signOut} profile={profile} />
       <AddTransactionDialog onAdd={onAdd} triggerTarget={mobile ? triggerTarget : null} />
     </header>
-    {mobile&&<nav ref={mobileNav} className="c2-mobile" aria-label="Quick navigation">{destinations.filter(d=>["overview","holdings","watchlist"].includes(d.id)).map(({id,icon:Icon,label})=><button key={id} aria-current={active===id?"page":undefined} onClick={()=>navigate(id)}><Icon size={18}/>{id==="overview"?"Home":id==="watchlist"?"Watch":label}</button>)}<Drawer active={active} navigate={navigate} rail compact/></nav>}
+    {mobile&&<nav ref={mobileNav} className="c2-mobile" aria-label="Quick navigation">{destinations.filter(d=>["overview","holdings","watchlist"].includes(d.id)).map(({id,icon:Icon,label})=><button key={id} aria-current={active===id?"page":undefined} onClick={()=>navigate(id)}><Icon size={18}/>{id==="overview"?"Home":id==="watchlist"?"Watch":label}</button>)}{assistant}<Drawer active={active} navigate={navigate} rail compact/></nav>}
   </>;
 }

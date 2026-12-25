@@ -42,8 +42,10 @@ const MAX_STOCKS = 1000;
 const MAX_EXECUTIONS = 10_000;
 const EPSILON = 1e-6;
 
+import { isOpenPosition } from "./transactionContract.ts";
+
 const isSynced = (row: PortfolioStock): boolean => row.source === "indmoney";
-const isOpen = (row: PortfolioStock): boolean => row.status === "Active";
+const isOpen = (row: PortfolioStock): boolean => isOpenPosition(row);
 const rowKey = (row: Pick<PortfolioStock, "market" | "ticker">): string =>
   `${row.market ?? "NSE"}:${row.ticker}`;
 
@@ -278,10 +280,11 @@ export function buildSyncPlan(input: SyncPlanInput): SyncPlan {
     const previous = previousOpen.get(holding.ticker);
     const firstBuy = earliestBuy.get(holding.ticker);
     const entryDate =
-      previous?.entryDate ?? (firstBuy ? formatTradeDate(firstBuy) : formatTradeDate(now));
-    if (!previous && !firstBuy) {
+      previous?.entryDate || (firstBuy ? formatTradeDate(firstBuy) : "");
+    const acquisitionDateKnown = Boolean(previous?.entryDate ? previous.acquisitionDateKnown ?? true : firstBuy);
+    if (!previous?.entryDate && !firstBuy) {
       warnings.push(
-        `No trade-book BUY was found for ${holding.ticker}; the entry date is set to today.`,
+        `No trade-book BUY was found for ${holding.ticker}; the acquisition date remains unknown.`,
       );
     }
 
@@ -289,6 +292,7 @@ export function buildSyncPlan(input: SyncPlanInput): SyncPlan {
       ticker: holding.ticker,
       stockName: previous?.stockName ?? holding.ticker,
       entryDate,
+      acquisitionDateKnown,
       entryPrice: holding.averagePrice,
       cmp: preservedCmp(previous, holding),
       quantity: holding.quantity,
@@ -489,6 +493,7 @@ export function buildSyncPlan(input: SyncPlanInput): SyncPlan {
       requiresEmptyConfirmation,
     },
     nextSnapshot: {
+      ...(input.snapshot.ledger ? { ledger: input.snapshot.ledger } : {}),
       stocks: nextStocks,
       trades: input.snapshot.trades,
       watchlist: input.snapshot.watchlist,

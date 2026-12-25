@@ -14,6 +14,7 @@
 
 import type { PortfolioStock } from "@/data/sampleData";
 import { calcFinalValue } from "@/data/sampleData";
+import { isOpenPosition } from "@/lib/portfolio/transactionContract";
 
 export interface PortfolioHistoryPanelProps {
   stocks: PortfolioStock[];
@@ -27,7 +28,7 @@ function formatValue(value: number): string {
 }
 
 export function PortfolioHistoryPanel({ stocks, height = 130 }: PortfolioHistoryPanelProps) {
-  const active = stocks.filter((stock) => stock.status === "Active");
+  const active = stocks.filter((stock) => isOpenPosition(stock));
   const current = active.reduce((sum, stock) => sum + calcFinalValue(stock), 0);
 
   return (
@@ -50,7 +51,7 @@ export function PortfolioHistoryPanel({ stocks, height = 130 }: PortfolioHistory
           </span>
           <span
             style={{
-              fontSize: 10,
+              fontSize: "var(--type-label)",
               color: "var(--tx-300)",
               fontFamily: "var(--ff-mono)",
               maxWidth: 320,
@@ -62,7 +63,7 @@ export function PortfolioHistoryPanel({ stocks, height = 130 }: PortfolioHistory
           </span>
         </>
       ) : (
-        <span style={{ fontSize: 12, color: "var(--tx-300)" }}>
+        <span style={{ fontSize: "var(--type-label)", color: "var(--tx-300)" }}>
           Add an active position to track portfolio value
         </span>
       )}

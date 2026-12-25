@@ -7,7 +7,7 @@ import {
   initializeTestEnvironment,
   type RulesTestEnvironment,
 } from "@firebase/rules-unit-testing";
-import { collection, getDocs, serverTimestamp } from "firebase/firestore";
+import { collection, deleteField, getDocs, serverTimestamp } from "firebase/firestore";
 
 /**
  * Firestore security-rule verification against the local emulator.
@@ -381,5 +381,319 @@ d("firestore.rules — invitations", () => {
     await assertFails(carol.doc(`invites/${CAROL_EMAIL}`).set({ active: true }));
     await assertFails(carol.doc(`invites/${CAROL_EMAIL}`).update({ active: false }));
     await assertFails(carol.doc(`invites/${CAROL_EMAIL}`).delete());
+  });
+});
+
+d("firestore.rules — snapshot.ledger", () => {
+  beforeAll(async () => {
+    testEnv = await initializeTestEnvironment({
+      projectId: "demo-zenfolio-rules",
+      firestore: { rules },
+    });
+  });
+
+  beforeEach(async () => {
+    await testEnv.clearFirestore();
+    await seedInvites();
+  });
+
+  afterAll(async () => {
+    await testEnv.cleanup();
+  });
+
+  const path = `portfolios/${ALICE}`;
+  const baseSnapshot = {
+    stocks: [{ ticker: "RELIANCE" }],
+    trades: [],
+    watchlist: [],
+    alerts: [],
+    fnoTrades: [],
+  };
+  const mkStatement = (id: string, overrides: Record<string, unknown> = {}) => ({
+    id,
+    broker: "zerodha",
+    venue: "NSE",
+    route: "statement",
+    payload: JSON.stringify([{
+      sheet: "Trades",
+      header: 1,
+      columns: [{ raw: "Symbol", key: "symbol", field: "ticker", meaning: "security", index: 0 }],
+      rows: [{ number: 2, values: ["RELIANCE"], kind: "BUY", errors: [] }],
+    }]),
+    charges: 12.5,
+    adjustments: 0,
+    ...overrides,
+  });
+  // Sorted ascending by id: statement0 < statementA < statementB < statementC.
+  const statement0 = mkStatement('["hash-0","zerodha","NSE","statement"]');
+  const statementA = mkStatement('["hash-a","zerodha","NSE","statement"]');
+  const statementB = mkStatement('["hash-b","zerodha","NSE","statement"]');
+  const statementC = mkStatement('["hash-c","zerodha","NSE","statement"]');
+
+  const seedPortfolioWithLedger = async (ledger: Record<string, unknown>) => {
+    await testEnv.withSecurityRulesDisabled(async (ctx) => {
+      await ctx.firestore().doc(path).set({
+        uid: ALICE,
+        snapshot: { ...baseSnapshot, ledger },
+      });
+    });
+  };
+
+  it("allows creating a portfolio with a valid v1 ledger and rejects invalid shapes or versions", async () => {
+    const alice = authed(ALICE);
+    const ref = alice.doc(path);
+    const withLedger = (ledger: unknown) => ({
+      uid: ALICE,
+      snapshot: { ...baseSnapshot, ledger },
+    });
+
+    // Reject invalid ledger shapes and versions on create (before the doc exists).
+    await assertFails(ref.set(withLedger(null)));
+    await assertFails(ref.set(withLedger("invalid")));
+    await assertFails(ref.set(withLedger({ version: 1 })));
+    await assertFails(ref.set(withLedger({ statements: [] })));
+    await assertFails(ref.set(withLedger({ version: 1, statements: [], extra: true })));
+    await assertFails(ref.set(withLedger({ version: 2, statements: [] })));
+    await assertFails(ref.set(withLedger({ version: "1", statements: [] })));
+    await assertFails(ref.set(withLedger({ version: 1.5, statements: [] })));
+    await assertFails(ref.set(withLedger({ version: 1, statements: "not-a-list" })));
+    await assertFails(
+      ref.set(withLedger({
+        version: 1,
+        statements: Array.from({ length: 1001 }, (_, i) => ({ id: `s${i}` })),
+      })),
+    );
+
+    // Valid empty v1 ledger on create.
+    await assertSucceeds(ref.set(withLedger({ version: 1, statements: [] })));
+    await assertSucceeds(ref.delete());
+
+    // Valid v1 ledger at the 1000-statement cap on create.
+    await assertSucceeds(
+      ref.set(withLedger({
+        version: 1,
+        statements: Array.from({ length: 1000 }, (_, i) => ({ id: `s${i}` })),
+      })),
+    );
+    await assertSucceeds(ref.delete());
+
+    // Valid realistic v1 ledger round-trips cleanly.
+    const ledger = { version: 1, statements: [statementB] };
+    await assertSucceeds(ref.set(withLedger(ledger)));
+    expect((await ref.get()).data()?.snapshot.ledger).toEqual(ledger);
+  }, 30000);
+
+  it("allows updating a legacy portfolio without a ledger and upgrading it to a valid v1 ledger", async () => {
+    const alice = authed(ALICE);
+    const ref = alice.doc(path);
+
+    await assertSucceeds(ref.set({ uid: ALICE, snapshot: baseSnapshot }));
+    await assertSucceeds(
+      ref.update({
+        uid: ALICE,
+        snapshot: { ...baseSnapshot, stocks: [{ ticker: "TCS" }] },
+      }),
+    );
+
+    // Upgrading with an invalid ledger shape or non-v1 version is denied.
+    await assertFails(ref.update({ "snapshot.ledger": null }));
+    await assertFails(ref.update({ "snapshot.ledger": { version: 2, statements: [] } }));
+    await assertFails(
+      ref.update({ "snapshot.ledger": { version: 1, statements: [], extra: true } }),
+    );
+
+    // Upgrading with a valid v1 ledger succeeds.
+    const ledger = { version: 1, statements: [statementB] };
+    await assertSucceeds(ref.update({ "snapshot.ledger": ledger }));
+    expect((await ref.get()).data()?.snapshot.ledger).toEqual(ledger);
+  });
+
+  it("denies full set() or update() replacing snapshot without ledger when one exists", async () => {
+    const alice = authed(ALICE);
+    const ref = alice.doc(path);
+    await seedPortfolioWithLedger({ version: 1, statements: [statementB] });
+
+    await assertFails(ref.set({ uid: ALICE, snapshot: baseSnapshot }));
+    await assertFails(ref.update({ uid: ALICE, snapshot: baseSnapshot }));
+    await assertFails(ref.update({ "snapshot.ledger": deleteField() }));
+    await assertFails(
+      ref.set({ uid: ALICE, snapshot: { ...baseSnapshot, ledger: null } }),
+    );
+  });
+
+  it("denies deleting, mutating, or replacing an existing statement in ledger.statements", async () => {
+    const alice = authed(ALICE);
+    const ref = alice.doc(path);
+    await seedPortfolioWithLedger({ version: 1, statements: [statementA, statementB] });
+
+    // Deletions.
+    await assertFails(
+      ref.set({ uid: ALICE, snapshot: { ...baseSnapshot, ledger: { version: 1, statements: [statementA] } } }),
+    );
+    await assertFails(
+      ref.update({ "snapshot.ledger.statements": [] }),
+    );
+
+    // Field mutation and extra property on an existing statement.
+    await assertFails(
+      ref.set({
+        uid: ALICE,
+        snapshot: {
+          ...baseSnapshot,
+          ledger: {
+            version: 1,
+            statements: [statementA, { ...statementB, charges: 99 }],
+          },
+        },
+      }),
+    );
+    await assertFails(
+      ref.update({
+        "snapshot.ledger.statements": [statementA, { ...statementB, payload: "[]" }],
+      }),
+    );
+    await assertFails(
+      ref.update({
+        "snapshot.ledger.statements": [statementA, { ...statementB, extra: true }],
+      }),
+    );
+
+    // Same-length replacement and duplicate-to-drop replacement.
+    await assertFails(
+      ref.update({ "snapshot.ledger.statements": [statementA, statementC] }),
+    );
+    await assertFails(
+      ref.update({ "snapshot.ledger.statements": [statementA, statementA] }),
+    );
+
+    // Extra field added directly to snapshot.ledger.
+    await assertFails(
+      ref.update({ "snapshot.ledger.extra": true }),
+    );
+  });
+
+  it("allows appending a new statement in sorted order via set() or update()", async () => {
+    const alice = authed(ALICE);
+    const ref = alice.doc(path);
+    await seedPortfolioWithLedger({ version: 1, statements: [statementB] });
+
+    // Insert statementA at index 0 before existing statementB via set().
+    await assertSucceeds(
+      ref.set({
+        uid: ALICE,
+        snapshot: {
+          ...baseSnapshot,
+          ledger: { version: 1, statements: [statementA, statementB] },
+        },
+      }),
+    );
+
+    // Insert statement0 at index 0 before statementA and statementB via update().
+    await assertSucceeds(
+      ref.update({
+        "snapshot.ledger": {
+          version: 1,
+          statements: [statement0, statementA, statementB],
+        },
+      }),
+    );
+    expect((await ref.get()).data()?.snapshot.ledger.statements).toEqual([
+      statement0,
+      statementA,
+      statementB,
+    ]);
+
+    // Still enforces the 1000-statement ceiling on update.
+    await assertFails(
+      ref.update({
+        "snapshot.ledger.statements": [
+          statement0,
+          statementA,
+          statementB,
+          ...Array.from({ length: 998 }, (_, i) => ({ id: `extra-${i}` })),
+        ],
+      }),
+    );
+  }, 30000);
+
+  it("allows non-ledger partial updates via mergeFields or dot-path update without dropping ledger", async () => {
+    const alice = authed(ALICE);
+    const ref = alice.doc(path);
+    const ledger = { version: 1, statements: [statementB] };
+    await seedPortfolioWithLedger(ledger);
+
+    // Mirrors firestorePortfolioStore.saveSnapshot() mergeFields path.
+    await assertSucceeds(
+      ref.set(
+        {
+          uid: ALICE,
+          snapshot: { ...baseSnapshot, stocks: [{ ticker: "TCS" }] },
+          updatedAt: serverTimestamp(),
+        },
+        {
+          mergeFields: [
+            "uid",
+            "updatedAt",
+            "snapshot.stocks",
+            "snapshot.trades",
+            "snapshot.watchlist",
+            "snapshot.alerts",
+            "snapshot.fnoTrades",
+          ],
+        },
+      ),
+    );
+    expect((await ref.get()).data()?.snapshot.ledger).toEqual(ledger);
+
+    // Mirrors broker sync updateMask: ["uid", "snapshot.stocks", "snapshot.executions"].
+    await assertSucceeds(
+      ref.update({
+        uid: ALICE,
+        "snapshot.stocks": [{ ticker: "INFY" }],
+        "snapshot.executions": [{ id: "indmoney:1" }],
+      }),
+    );
+    expect((await ref.get()).data()?.snapshot.ledger).toEqual(ledger);
+    expect((await ref.get()).data()?.snapshot.stocks).toEqual([{ ticker: "INFY" }]);
+  });
+
+  it("denies changing or downgrading ledger.version while preserving future version updates", async () => {
+    const alice = authed(ALICE);
+    const ref = alice.doc(path);
+    await seedPortfolioWithLedger({ version: 1, statements: [statementB] });
+
+    await assertFails(
+      ref.set({
+        uid: ALICE,
+        snapshot: { ...baseSnapshot, ledger: { version: 0, statements: [statementB] } },
+      }),
+    );
+    await assertFails(ref.update({ "snapshot.ledger.version": 2 }));
+
+    // Future v2 document (e.g., seeded by migration/Admin SDK).
+    await seedPortfolioWithLedger({ version: 2, statements: [statementB] });
+    await assertSucceeds(ref.update({ "snapshot.stocks": [{ ticker: "HDFCBANK" }] }));
+    await assertFails(ref.update({ "snapshot.ledger.version": 1 }));
+    await assertFails(ref.set({ uid: ALICE, snapshot: baseSnapshot }));
+  });
+
+  it("denies another authenticated user from reading or updating snapshot.ledger", async () => {
+    const bob = authed(BOB);
+    const ref = bob.doc(path);
+    await seedPortfolioWithLedger({ version: 1, statements: [statementB] });
+
+    await assertFails(ref.get());
+    await assertFails(
+      ref.update({
+        "snapshot.ledger": { version: 1, statements: [statementA, statementB] },
+      }),
+    );
+    await assertFails(ref.update({ "snapshot.ledger.statements": [] }));
+    await assertFails(
+      ref.set({
+        uid: BOB,
+        snapshot: { ...baseSnapshot, ledger: { version: 1, statements: [] } },
+      }),
+    );
   });
 });

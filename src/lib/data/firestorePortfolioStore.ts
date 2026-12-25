@@ -1,11 +1,13 @@
 import {
   doc,
   getDoc,
+  runTransaction,
   serverTimestamp,
   setDoc,
 } from "firebase/firestore";
 import { getFirebaseDb } from "@/lib/firebase/firestore";
 import { parseSnapshot } from "./parseSnapshot";
+import { ledgerSaveError, preservesLedger, validLedger } from "./snapshotTypes";
 import type { PortfolioDataStore } from "./types";
 
 /**
@@ -48,6 +50,8 @@ export const firestorePortfolioStore: PortfolioDataStore = {
       const data = snap.data();
       if (data?.uid !== userId) return { status: "ok", snapshot: null };
 
+      if (data.snapshot?.ledger !== undefined && !validLedger(data.snapshot.ledger))
+        return {status:"error",error:"Unsupported or damaged evidence ledger."};
       return { status: "ok", snapshot: parseSnapshot(data.snapshot) };
     } catch (error) {
       return { status: "error", error: firestoreErrorMessage(error) };
@@ -56,11 +60,29 @@ export const firestorePortfolioStore: PortfolioDataStore = {
 
   async saveSnapshot(userId, snapshot) {
     try {
-      await setDoc(doc(getFirebaseDb(), PORTFOLIOS_COLLECTION, userId), {
-        uid: userId,
-        snapshot,
-        updatedAt: serverTimestamp(),
-      });
+      const error = ledgerSaveError(snapshot);
+      if (error) return error;
+      const db = getFirebaseDb();
+      const ref = doc(db, PORTFOLIOS_COLLECTION, userId);
+      const data = {uid:userId, snapshot, updatedAt:serverTimestamp()};
+      if (snapshot.ledger) {
+        await runTransaction(db, async tx=>{
+          const old=(await tx.get(ref)).data();
+          if (old && (old.uid!==userId || !preservesLedger(old.snapshot?.ledger,snapshot.ledger)))
+            throw new Error("Portfolio evidence changed. Reload before importing.");
+          tx.set(ref,data);
+        });
+      } else {
+        // A legacy tab cannot erase a ledger created by a newer tab.
+        const mergeFields = [
+          "uid",
+          "updatedAt",
+          ...Object.entries(snapshot)
+            .filter(([key, value]) => key !== "ledger" && value !== undefined)
+            .map(([key]) => "snapshot." + key),
+        ];
+        await setDoc(ref, data, { mergeFields });
+      }
       return null;
     } catch (error) {
       return firestoreErrorMessage(error);

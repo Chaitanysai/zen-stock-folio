@@ -30,6 +30,15 @@ if (process.env.ZF_RECOVERY === '1') {
       lotSize:10,lots:2,entryPrice:100,entryDate:'2026-12-01',status:'Open'}]
   }
 }
+// Only synthetic invitations use the rules-test context. Portfolio writes below use the signed-in account.
+const {initializeTestEnvironment}=await import("@firebase/rules-unit-testing")
+const testEnv=await initializeTestEnvironment({projectId:project,firestore:{host:"127.0.0.1",port:8188}})
+try {
+ await testEnv.withSecurityRulesDisabled(async ctx=>{
+  const store=ctx.firestore()
+  for(const name of Object.keys(fixtures)) await store.doc("invites/"+name+"@example.invalid").set({active:true})
+ })
+} finally { await testEnv.cleanup() }
 let first
 for(const [name,snapshot] of Object.entries(fixtures)){
  const email=name+'@example.invalid'

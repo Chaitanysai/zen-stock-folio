@@ -1,4 +1,5 @@
 import type { PortfolioSnapshot } from "../../../src/lib/data/snapshotTypes.ts";
+import { validLedger } from "../../../src/lib/data/snapshotTypes.ts";
 import type { Env } from "./types";
 
 /**
@@ -223,7 +224,10 @@ export async function readPortfolio(
     return malformedRead();
   }
 
+  const ledger = fields.snapshot.ledger;
+  if (ledger !== undefined && !validLedger(ledger)) return malformedRead();
   const snapshot: PortfolioSnapshot = {
+    ...(ledger && {ledger}),
     stocks: fields.snapshot.stocks,
     trades: fields.snapshot.trades,
     watchlist: fields.snapshot.watchlist,
@@ -235,6 +239,17 @@ export async function readPortfolio(
 }
 
 export type SnapshotPrecondition = { updateTime: string } | { exists: false };
+
+export interface CommitOptions {
+  /**
+   * Controls the write mask on existing-document updates (`updateTime` precondition).
+   * - `"sync-fields"` (default): updates only `uid`, `snapshot.stocks`, and `snapshot.executions`
+   *   so existing `snapshot.ledger` (and non-sync fields) can never be erased even when omitted.
+   * - `"replace-snapshot"`: replaces the full `snapshot` field; fails closed if `snapshot.ledger`
+   *   is omitted so an ambiguous caller cannot silently wipe stored evidence.
+   */
+  mode?: "sync-fields" | "replace-snapshot";
+}
 
 export interface CommitResult {
   ok: boolean;
@@ -258,12 +273,33 @@ export async function commitSnapshot(
   snapshot: PortfolioSnapshot,
   precondition: SnapshotPrecondition,
   fetchImpl: typeof fetch = fetch,
+  options?: CommitOptions,
 ): Promise<CommitResult> {
   if (!env.FIREBASE_PROJECT_ID) {
     return { ok: false, updateTime: null, error: "Firestore project is not configured" };
   }
   if (!UID_PATTERN.test(uid)) {
     return { ok: false, updateTime: null, error: "Invalid portfolio id", code: "invalid_uid" };
+  }
+
+  if (snapshot.ledger !== undefined && !validLedger(snapshot.ledger)) {
+    return {
+      ok: false,
+      updateTime: null,
+      error: "Unsupported or damaged evidence ledger. Nothing was replaced.",
+      code: "invalid_input",
+    };
+  }
+
+  const isUpdate = "updateTime" in precondition;
+  const replaceFull = !isUpdate || options?.mode === "replace-snapshot";
+  if (isUpdate && replaceFull && snapshot.ledger === undefined) {
+    return {
+      ok: false,
+      updateTime: null,
+      error: "Cannot replace an existing snapshot when evidence ledger is omitted.",
+      code: "invalid_input",
+    };
   }
 
   let payload: string;
@@ -273,7 +309,13 @@ export async function commitSnapshot(
         name: portfolioPath(env.FIREBASE_PROJECT_ID, uid),
         fields: encodeFields({ uid, snapshot }),
       },
-      updateMask: { fieldPaths: ["uid", "snapshot"] },
+      // Existing-document updates default to sync-owned field paths so a direct
+      // caller omitting `snapshot.ledger` can never silently overwrite stored
+      // evidence. `snapshot.ledger` remains encoded in `fields` above so the
+      // payload cap check below accounts for ledger bytes when supplied.
+      updateMask: { fieldPaths: replaceFull
+        ? ["uid", "snapshot"]
+        : ["uid", "snapshot.stocks", "snapshot.executions"] },
       updateTransforms: [{ fieldPath: "updatedAt", setToServerValue: "REQUEST_TIME" }],
       currentDocument: precondition,
     };

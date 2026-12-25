@@ -22,6 +22,17 @@ export interface LogFields {
 /** Field names whose values are never written to a log line. */
 const REDACT_KEY = /authorization|token|secret|password|cookie|api[-_]?key|idtoken/i;
 
+/** Scrub common credential patterns even inside free-text error messages. */
+const redactString = (input: string): string =>
+  input
+    .replace(/(\b(?:set-)?cookie\s*:\s*)[^\r\n]+/gi, "$1[REDACTED]")
+    .replace(/Bearer\s+[A-Za-z0-9._~+/=-]+/gi, "Bearer [REDACTED]")
+    .replace(/Basic\s+[A-Za-z0-9+/=]+/gi, "Basic [REDACTED]")
+    .replace(/(\b(?:(?:client|api)[_-]?secret|(?:(?:access|refresh|id|auth)[_-]?)?token|api[_-]?key|secret|password|code|authorization|cookie)\b["']?\s*[:=]\s*)(?:"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|[^\s&,]+)/gi, "$1[REDACTED]")
+    .replace(/\bAIza[A-Za-z0-9_-]{20,}\b/g, "[REDACTED]")
+    .replace(/\b(?:gsk|sk|pk)_[A-Za-z0-9_-]{16,}\b/g, "[REDACTED]")
+    .replace(/\beyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\b/g, "[REDACTED]");
+
 /** Longest string kept verbatim; longer values are clipped with an ellipsis. */
 const MAX_STRING = 300;
 /** Arrays are capped so one bad payload cannot flood a log line. */
@@ -32,11 +43,12 @@ const MAX_OBJECT_KEYS = 30;
 const clip = (value: unknown, depth = 0): unknown => {
   if (value === null || value === undefined) return value;
   if (typeof value === "string") {
-    return value.length > MAX_STRING ? `${value.slice(0, MAX_STRING)}…` : value;
+    const safe = redactString(value);
+    return safe.length > MAX_STRING ? `${safe.slice(0, MAX_STRING)}…` : safe;
   }
   if (typeof value === "number" || typeof value === "boolean") return value;
   if (value instanceof Error) {
-    return { name: value.name, message: clip(value.message, depth + 1) };
+    return { name: clip(value.name, depth + 1), message: clip(value.message, depth + 1) };
   }
   if (depth >= 3) return "[depth-limit]";
   if (Array.isArray(value)) {
@@ -48,12 +60,12 @@ const clip = (value: unknown, depth = 0): unknown => {
     for (const [key, item] of Object.entries(value as Record<string, unknown>)) {
       if (kept >= MAX_OBJECT_KEYS) break;
       if (REDACT_KEY.test(key)) continue;
-      out[key] = clip(item, depth + 1);
+      out[redactString(key)] = clip(item, depth + 1);
       kept += 1;
     }
     return out;
   }
-  return String(value);
+  return redactString(String(value));
 };
 
 /**

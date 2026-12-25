@@ -680,6 +680,7 @@ export default function FnOTable({ trades, onUpdate, evidence={}, onEvidence }: 
           </div>
         </div>
 
+        {!summary.grossCount && closed.length > 0 && <p role="status" className="fno-sum-sub">Closed F&amp;O results unavailable. Check direction and settlement.</p>}
         <p className="fno-sum-sub">Edit to confirm direction and settlement. Net win rate includes flat trades and excludes unknown results. Open gross requires a current contract quote. Spot references are excluded. Physical delivery, exercise and assignment are unsupported.</p>
         <div className="fno-filter-row" role="group" aria-label="Filter F&O trades">
           {(["ALL", "Open", "Closed", "FUT", "CE", "PE"] as const).map(f => (

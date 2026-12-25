@@ -2,7 +2,8 @@ import { quoteIneligibility } from "./alerts/evaluator";
 import { STALE_AFTER_MS } from "./market-data/freshness";
 import { providerMarket } from "./portfolio/valuation";
 import type { QuoteEnvelope } from "./market-data/types";
-import { marketSessionState } from "./market/sessions";
+import { ET_TIME_ZONE, marketSessionState } from "./market/sessions";
+import { IST_TIME_ZONE } from "./market/marketStatus";
 
 export function currentQuote(envelope: QuoteEnvelope | undefined, exchange: string, now: number) {
   const market = providerMarket(exchange);
@@ -11,6 +12,51 @@ export function currentQuote(envelope: QuoteEnvelope | undefined, exchange: stri
       envelope.cached !== false || envelope.stale !== false) return false;
   const age = now - Date.parse(envelope.exchangeTimestamp);
   return age >= 0 && age <= STALE_AFTER_MS.realtime && marketSessionState(market,new Date(now)) === "open";
+}
+
+export type DayMoveReason =
+  | "unsupported_market" | "missing_quote" | "missing_timestamp" | "invalid_timestamp"
+  | "session_closed" | "session_unknown" | "previous_session" | "future_timestamp"
+  | "stale" | "cached" | "not_current_mode" | "missing_change";
+
+const sessionDay = (market: "NSE" | "US", ms: number) =>
+  new Intl.DateTimeFormat("en-CA", { timeZone: market === "US" ? ET_TIME_ZONE : IST_TIME_ZONE }).format(new Date(ms));
+
+/**
+ * Eligibility of a quote for Today's P&L (owner decision, 23 Dec 2026).
+ *
+ * Accepts realtime or delayed quotes while the listing's session is open, when
+ * the exchange timestamp falls on that session's calendar day, is not in the
+ * future, is within its mode's freshness window, was not served from cache,
+ * and carries a finite change against the previous close. Everything else
+ * returns a reason, so the caller can disclose what was left out.
+ *
+ * Alerts and other realtime-only uses keep `currentQuote`.
+ */
+export function dayMoveQuote(
+  envelope: QuoteEnvelope | undefined,
+  exchange: string,
+  now: number,
+): { ok: true; mode: "realtime" | "delayed"; asOf: string } | { ok: false; reason: DayMoveReason } {
+  const market = providerMarket(exchange);
+  if (!market) return { ok: false, reason: "unsupported_market" };
+  if (!envelope?.quote) return { ok: false, reason: "missing_quote" };
+  if (!envelope.exchangeTimestamp) return { ok: false, reason: "missing_timestamp" };
+  const stamp = Date.parse(envelope.exchangeTimestamp);
+  if (!Number.isFinite(stamp)) return { ok: false, reason: "invalid_timestamp" };
+  const session = marketSessionState(market, new Date(now));
+  if (session === "unknown") return { ok: false, reason: "session_unknown" };
+  if (session !== "open") return { ok: false, reason: "session_closed" };
+  if (stamp > now + 60_000) return { ok: false, reason: "future_timestamp" };
+  if (sessionDay(market, stamp) !== sessionDay(market, now)) return { ok: false, reason: "previous_session" };
+  if (envelope.dataMode !== "realtime" && envelope.dataMode !== "delayed") return { ok: false, reason: "not_current_mode" };
+  if (envelope.cached !== false) return { ok: false, reason: "cached" };
+  if (envelope.stale !== false || now - stamp > STALE_AFTER_MS[envelope.dataMode]) return { ok: false, reason: "stale" };
+  const price = envelope.quote.price;
+  if (typeof price !== "number" || !Number.isFinite(price) || price <= 0) return { ok: false, reason: "missing_quote" };
+  const change = envelope.quote.change;
+  if (typeof change !== "number" || !Number.isFinite(change)) return { ok: false, reason: "missing_change" };
+  return { ok: true, mode: envelope.dataMode, asOf: envelope.exchangeTimestamp };
 }
 
 export function eligibleFx(rate:number|null, stale:boolean, asOf:string|null, now:number) {
@@ -35,10 +81,11 @@ export function inPeriod(value:string | undefined, days:number, today = new Date
 }
 
 import type { PortfolioStock } from "@/data/sampleData";
+import { isOpenPosition } from "@/lib/portfolio/transactionContract";
 
 // The caller provides the reporting-currency view. Strategies are NSE-only.
 export function riskWeight(book:PortfolioStock[], ticker:string) {
-  const active = book.filter(s=>s.status==="Active" && s.quantity>0 && s.entryPrice>0);
+  const active = book.filter(s=>isOpenPosition(s) && s.quantity>0 && s.entryPrice>0);
   const cost = (rows:PortfolioStock[])=>rows.reduce((sum,s)=>sum+s.entryPrice*s.quantity,0);
   const size = cost(active.filter(s=>s.ticker===ticker && s.market!=="US"));
   const total = cost(active);

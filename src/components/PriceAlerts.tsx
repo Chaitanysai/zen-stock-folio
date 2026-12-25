@@ -117,7 +117,7 @@ const PriceAlerts = ({ alerts, onAddAlert, onEditAlert, onDeleteAlert, onDismiss
         </Dialog>
       </div>
 
-      <p className="border-b border-border bg-secondary/30 px-4 py-2 text-[11px] text-muted-foreground">
+      <p className="border-b border-border bg-secondary/30 px-4 py-2 text-xs text-muted-foreground">
         Each alert tracks a single threshold, including entry alerts. Evaluated while this app is open · no background or push notifications. Alerts fire only on quotes received after the alert was created. Symbols outside your portfolio are fetched with your price updates.
       </p>
 
@@ -151,7 +151,7 @@ const PriceAlerts = ({ alerts, onAddAlert, onEditAlert, onDeleteAlert, onDismiss
               <div key={a.id} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border bg-secondary/40 px-3 py-2.5">
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="font-mono text-sm font-semibold text-primary"><IssuerIcon market="NSE" ticker={a.ticker} />{a.ticker}</span>
-                  <Badge variant="outline" className="text-[10px]">
+                  <Badge variant="outline" className="text-xs">
                     {a.type === "target_hit" ? "🎯 Target" : a.type === "sl_hit" ? "🛑 SL" : "🟢 Entry"}
                   </Badge>
                   <span className="text-xs text-muted-foreground">

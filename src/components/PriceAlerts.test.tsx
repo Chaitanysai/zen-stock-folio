@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import PriceAlerts from "./PriceAlerts";
 import type { PriceAlert } from "@/data/sampleData";
@@ -34,11 +34,11 @@ const openAddDialog = () => {
   return screen.getByRole("dialog");
 };
 
-const fillAlert = (ticker: string, price: string) => {
-  fireEvent.change(screen.getByLabelText(/^Ticker/i), {
+const fillAlert = (dialog: HTMLElement, ticker: string, price: string) => {
+  fireEvent.change(within(dialog).getByLabelText(/^Ticker/i), {
     target: { value: ticker },
   });
-  fireEvent.change(screen.getByLabelText(/^Target Price/i), {
+  fireEvent.change(within(dialog).getByLabelText(/^Target Price/i), {
     target: { value: price },
   });
 };
@@ -76,9 +76,9 @@ describe("PriceAlerts creation", () => {
   it("creates a normalized alert through onAddAlert", () => {
     const { onAddAlert } = setup([]);
 
-    openAddDialog();
-    fillAlert(" reliance ", "2700");
-    fireEvent.click(screen.getByRole("button", { name: "Create Alert" }));
+    const dialog = openAddDialog();
+    fillAlert(dialog, " reliance ", "2700");
+    fireEvent.click(within(dialog).getByRole("button", { name: "Create Alert" }));
 
     expect(onAddAlert).toHaveBeenCalledTimes(1);
     expect(onAddAlert).toHaveBeenCalledWith(
@@ -94,9 +94,9 @@ describe("PriceAlerts creation", () => {
   it("rejects a non-positive target price", () => {
     const { onAddAlert } = setup([]);
 
-    openAddDialog();
-    fillAlert("RELIANCE", "0");
-    fireEvent.click(screen.getByRole("button", { name: "Create Alert" }));
+    const dialog = openAddDialog();
+    fillAlert(dialog, "RELIANCE", "0");
+    fireEvent.click(within(dialog).getByRole("button", { name: "Create Alert" }));
 
     expect(onAddAlert).not.toHaveBeenCalled();
   });
@@ -104,9 +104,9 @@ describe("PriceAlerts creation", () => {
   it("rejects an empty ticker", () => {
     const { onAddAlert } = setup([]);
 
-    openAddDialog();
-    fillAlert("   ", "2700");
-    fireEvent.click(screen.getByRole("button", { name: "Create Alert" }));
+    const dialog = openAddDialog();
+    fillAlert(dialog, "   ", "2700");
+    fireEvent.click(within(dialog).getByRole("button", { name: "Create Alert" }));
 
     expect(onAddAlert).not.toHaveBeenCalled();
   });

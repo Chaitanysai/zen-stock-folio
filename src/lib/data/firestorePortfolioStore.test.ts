@@ -13,6 +13,7 @@ const firestoreMock = vi.hoisted(() => ({
   doc: vi.fn(),
   getDoc: vi.fn(),
   setDoc: vi.fn(),
+  runTransaction: vi.fn(),
   serverTimestamp: vi.fn(() => "SERVER_TIMESTAMP"),
 }));
 
@@ -55,12 +56,13 @@ describe("firestorePortfolioStore.loadSnapshot", () => {
     const result = await firestorePortfolioStore.loadSnapshot("user-a");
 
     // Reads apply parseSnapshot's documented defaults: legacy rows gain
-    // market/currency/source and a missing execution ledger becomes [].
+    // market/currency/source, missing entryDate records acquisitionDateKnown: false,
+    // and a missing execution ledger becomes [].
     expect(result).toEqual({
       status: "ok",
       snapshot: {
         ...snapshotShape,
-        stocks: [{ ticker: "RELIANCE", status: "Active", market: "NSE", currency: "INR", source: "manual" }],
+        stocks: [{ ticker: "RELIANCE", status: "Active", market: "NSE", currency: "INR", source: "manual", acquisitionDateKnown: false }],
         executions: [],
       },
     });
@@ -113,6 +115,47 @@ describe("firestorePortfolioStore.loadSnapshot", () => {
 });
 
 describe("firestorePortfolioStore.saveSnapshot", () => {
+  it("accepts a lossless append and refuses a stale same-version writer", async () => {
+    const first = {id:"a", broker:"groww", venue:"NSE", route:"quarantine" as const,
+      payload:JSON.stringify([{sheet:"Equity",header:1,columns:[{raw:"SaleProceeds",key:"saleproceeds",field:null,meaning:"unspecified-proceeds"}],
+        rows:[{number:2,kind:"UNKNOWN",values:[291],errors:["ambiguous"]}]}])};
+    const old = {...snapshotShape,ledger:{version:1 as const,statements:[first]}};
+    const next = {...old,ledger:{version:1 as const,statements:[first,{...first,id:"b"}]}};
+    const set = vi.fn();
+    for (const snapshot of [old,next]) {
+      firestoreMock.runTransaction.mockImplementationOnce((_,run)=>run({
+        get:async()=>({data:()=>({uid:"user-a",snapshot})}),set,
+      }));
+    }
+    expect(await firestorePortfolioStore.saveSnapshot("user-a",next)).toBeNull();
+    expect(set.mock.calls[0][1].snapshot).toEqual(next);
+    expect(await firestorePortfolioStore.saveSnapshot("user-a",old)).toMatch(/changed/);
+    expect(set).toHaveBeenCalledTimes(1);
+  });
+  it("refuses mutated statement metadata (added charges) on an existing ledger id", async () => {
+    const first = {id:"a", broker:"groww", venue:"NSE", route:"quarantine" as const,
+      payload:JSON.stringify([{sheet:"Equity",header:1,columns:[{raw:"CashOut",key:"cashout",field:null,meaning:"unsupported"}],
+        rows:[{number:2,kind:"UNKNOWN",values:[291],errors:["unsupported"]}]}])};
+    const old = {...snapshotShape,ledger:{version:1 as const,statements:[first]}};
+    const mutated = {...snapshotShape,ledger:{version:1 as const,statements:[{...first,charges:12}]}};
+    const set = vi.fn();
+    firestoreMock.runTransaction.mockImplementationOnce((_,run)=>run({
+      get:async()=>({data:()=>({uid:"user-a",snapshot:old})}),set,
+    }));
+    expect(await firestorePortfolioStore.saveSnapshot("user-a",mutated)).toMatch(/changed/);
+    expect(set).not.toHaveBeenCalled();
+  });
+  it("refuses stale and oversized ledger replacements",async()=>{
+    const set=vi.fn();
+    firestoreMock.runTransaction.mockImplementationOnce((_,run)=>run({set,get:async()=>({
+      data:()=>({uid:"user-a",snapshot:{ledger:{version:2,statements:[]}}})
+    })}));
+    const snapshot={...snapshotShape,ledger:{version:1 as const,statements:[]}};
+    expect(await firestorePortfolioStore.saveSnapshot("user-a",snapshot)).toMatch(/changed/);
+    expect(set).not.toHaveBeenCalled();
+    expect(await firestorePortfolioStore.saveSnapshot("user-a",{...snapshot,stocks:Array(1001).fill(snapshot.stocks[0])})).toMatch(/capacity/);
+    expect(firestoreMock.runTransaction).toHaveBeenCalledTimes(1);
+  });
   it("writes exactly to portfolios/{callerUid} with uid == document id", async () => {
     firestoreMock.doc.mockReturnValue("ref");
     firestoreMock.setDoc.mockResolvedValueOnce(undefined);
@@ -124,6 +167,21 @@ describe("firestorePortfolioStore.saveSnapshot", () => {
     expect(payload.uid).toBe("user-a");
     expect(payload.snapshot).toEqual(snapshotShape);
     expect(payload.updatedAt).toBe("SERVER_TIMESTAMP");
+    expect(firestoreMock.setDoc.mock.calls[0][2].mergeFields).not.toContain("snapshot");
+    expect(firestoreMock.setDoc.mock.calls[0][2].mergeFields).not.toContain("snapshot.ledger");
+  });
+
+  it("omits snapshot.ledger from mergeFields when ledger is explicitly undefined", async () => {
+    firestoreMock.doc.mockReturnValue("ref");
+    firestoreMock.setDoc.mockResolvedValueOnce(undefined);
+
+    await expect(
+      firestorePortfolioStore.saveSnapshot("user-a", { ...snapshotShape, ledger: undefined }),
+    ).resolves.toBeNull();
+
+    const mergeFields = firestoreMock.setDoc.mock.calls[0][2].mergeFields as string[];
+    expect(mergeFields).not.toContain("snapshot");
+    expect(mergeFields).not.toContain("snapshot.ledger");
   });
 
   it("returns an error string instead of throwing on failure", async () => {

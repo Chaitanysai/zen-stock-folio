@@ -70,3 +70,39 @@ it("rejects empty ticker segments on entry and preserves valid classes",()=>{
   for (const ticker of ["BRK..B","BRK.",".B"]) expect(buildManualPosition({...base,market:"US",ticker})).toBeNull();
   for (const ticker of ["BRK.A","BRK.B"]) expect(buildManualPosition({...base,market:"US",ticker})?.ticker).toBe(ticker);
 });
+
+it("preserves missing entryDate as unknown, separates importedAt, and rejects invalid status/chronology (F106-02, F106-03)", () => {
+  const undated = buildManualPosition({
+    ticker: "INFY",
+    stockName: "Infosys",
+    market: "NSE",
+    entryDate: "",
+    entryPrice: 100,
+    quantity: 5,
+    importedAt: "2026-12-24T10:00:00.000Z",
+  });
+  expect(undated).not.toBeNull();
+  expect(undated?.entryDate).toBeUndefined();
+  expect(undated?.acquisitionDateKnown).toBe(false);
+  expect(undated?.importedAt).toBe("2026-12-24T10:00:00.000Z");
+
+  for (const badStatus of ["VOID", "Cancelled", "Rejected", "Reversed", "Pending", ""] as const) {
+    expect(buildManualPosition({ ...base, market: "NSE", status: badStatus as never })).toBeNull();
+  }
+  expect(buildManualPosition({
+    ...base,
+    market: "NSE",
+    entryDate: "2026-05-01",
+    exitDate: "2026-01-04",
+    exitPrice: 120,
+    status: "Sold Profit",
+  })).toBeNull();
+  expect(buildManualPosition({
+    ...base,
+    market: "NSE",
+    entryDate: "2026-01-04",
+    exitDate: "2026-01-04",
+    exitPrice: 120,
+    status: "Sold Profit",
+  })?.exitDate).toBe("2026-01-04");
+});

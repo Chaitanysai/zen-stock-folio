@@ -1,76 +1,37 @@
-/**
- * Generates src/lib/market-data/nseIsinMap.json from the Upstox NSE master.
- *
- * The full master (~40 MB expanded) cannot be loaded in the browser or in a
- * Workers isolate (verified constraint documented in functions/api/search.ts),
- * so statement imports resolve ISIN/name → symbol against this slim
- * equity-only artifact instead.
- *
- * Run: npx vite-node scripts/market-data/build-isin-map.ts
- */
-
+// node scripts/market-data/build-isin-map.ts [directory containing NSE.json.gz and BSE.json.gz]
 import { gunzipSync } from "node:zlib";
 import { readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
 
-const MASTER_URL = "https://assets.upstox.com/market-quote/instruments/exchange/NSE.json.gz";
-const OUT_FILE = new URL("../../src/lib/market-data/nseIsinMap.json", import.meta.url);
-
-interface RawRecord {
-  segment?: string;
-  instrument_key?: string;
-  isin?: string;
-  name?: string;
-  short_name?: string;
-  trading_symbol?: string;
-  instrument_type?: string;
+function validIsin(value: string) {
+  if (!/^IN[A-Z0-9]{9}\d$/.test(value)) return false;
+  const digits = [...value].map(c => parseInt(c, 36)).join("");
+  return [...digits].reverse().reduce((sum, c, i) => {
+    const n = Number(c) * (i % 2 ? 2 : 1);
+    return sum + n - (n > 9 ? 9 : 0);
+  }, 0) % 10 === 0;
 }
 
-const ISIN_RE = /^[A-Z]{2}[A-Z0-9]{9}[0-9]$/;
-
-async function main(): Promise<void> {
-  const gzPath = process.argv[2];
-  const raw: RawRecord[] = gzPath
-    ? JSON.parse(gunzipSync(readFileSync(gzPath)).toString("utf8"))
-    : JSON.parse(
-        gunzipSync(
-          new Uint8Array(await (await fetch(MASTER_URL)).arrayBuffer()),
-        ).toString("utf8"),
-      );
-
-  const byIsin = new Map<string, { s: string; n: string; t: string }>();
-  let skipped = 0;
-
-  for (const record of raw) {
-    if (record.segment !== "NSE_EQ") continue;
-    const symbol = (record.trading_symbol ?? "").trim().toUpperCase();
-    const isin = (record.isin ?? "").trim().toUpperCase();
-    if (!symbol || !ISIN_RE.test(isin)) {
-      skipped += 1;
-      continue;
-    }
-    const name = (record.name ?? record.short_name ?? "").trim();
-    // EQ-series rows are the tradeable share; later duplicate ISINs (BE/BZ
-    // surveillance series) must not replace the primary listing.
-    const series = (record.instrument_type ?? "").trim().toUpperCase();
-    const existing = byIsin.get(isin);
-    if (existing && existing.t === "EQ") continue;
-    byIsin.set(isin, { s: symbol, n: name, t: series });
+const groups = { NSE: ["EQ","BE","BZ","SM","ST"], BSE: ["A","B","X","XT","M","MT","T","Z","ZP","P","E","MS"] };
+const listings: Record<string, string[][]> = {};
+for (const venue of ["NSE", "BSE"] as const) {
+  const url = "https://assets.upstox.com/market-quote/instruments/exchange/" + venue + ".json.gz";
+  const buffer = process.argv[2] ? readFileSync(join(process.argv[2], venue+".json.gz")) : await fetch(url).then(async response => {
+    if (!response.ok) throw Error(venue+" "+response.status);
+    return Buffer.from(await response.arrayBuffer());
+  });
+  const rows = JSON.parse(gunzipSync(buffer).toString());
+  const valid = new Set<string>();
+  let eligible = 0;
+  for (const row of rows) {
+    if (row.segment !== venue+"_EQ" || !groups[venue].includes(row.instrument_type)) continue;
+    eligible++;
+    const symbol = row.trading_symbol?.trim().toUpperCase();
+    if (!symbol || !validIsin(row.isin) || row.instrument_key !== row.segment+"|"+row.isin) continue;
+    valid.add(JSON.stringify([row.isin,symbol,venue==="BSE" ? String(row.exchange_token) : ""]));
   }
-
-  const equities = [...byIsin.entries()]
-    .sort(([a], [b]) => a.localeCompare(b))
-    .map(([isin, row]) => [row.s, isin, row.n] as [string, string, string]);
-
-  const artifact = {
-    source: MASTER_URL,
-    generatedAt: new Date().toISOString(),
-    equities,
-  };
-  writeFileSync(OUT_FILE, JSON.stringify(artifact));
-
-  console.log(
-    `nseIsinMap.json written: ${equities.length} ISINs, ${skipped} records skipped (no symbol/ISIN or non-EQ duplicate)`,
-  );
+  if (valid.size < 2000) throw Error("Incomplete master for "+venue);
+  listings[venue] = [...valid].sort().map(s => JSON.parse(s));
+  console.log(venue, {eligible, listings:valid.size, isins:new Set(listings[venue].map(row=>row[0])).size});
 }
-
-void main();
+writeFileSync(new URL("../../src/lib/market-data/equityListings.json",import.meta.url), JSON.stringify(listings)+"\n");

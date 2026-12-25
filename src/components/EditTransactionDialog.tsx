@@ -10,6 +10,7 @@ import { useToast } from "@/hooks/use-toast";
 import { normalizeSymbol } from "@/lib/market-data/symbols";
 import { currencyOf, marketOf, providerMarket } from "@/lib/portfolio/valuation";
 import { currencySymbol } from "@/lib/portfolio/display";
+import { classifyTransactionStatus, isChronologyValid, isClosedPosition, isOpenPosition } from "@/lib/portfolio/transactionContract";
 
 interface EditTransactionDialogProps {
   stock: PortfolioStock | null;
@@ -54,7 +55,7 @@ const EditTransactionDialog = ({ stock, open, onOpenChange, onSave, returnFocus 
       setForm({
         ticker: stock.ticker,
         stockName: stock.stockName,
-        entryDate: stock.entryDate,
+        entryDate: stock.entryDate ?? "",
         entryPrice: stock.entryPrice.toString(),
         cmp: stock.cmp.toString(),
         weekHigh52: stock.weekHigh52?.toString() ?? "",
@@ -71,6 +72,11 @@ const EditTransactionDialog = ({ stock, open, onOpenChange, onSave, returnFocus 
     const inputs = Array.from(e.currentTarget.querySelectorAll("input"));
     const issues = inputs.filter(i => !i.validity.valid || (i.required && !i.value.trim())).map(i => i.name);
     if (!Number.isSafeInteger(Number(form.quantity))) issues.push("quantity");
+    const statusCheck = classifyTransactionStatus(form.status);
+    if (!statusCheck.ok) issues.push("status");
+    if (statusCheck.ok && statusCheck.lifecycle === "CLOSED" && !isChronologyValid(form.entryDate, form.exitDate)) {
+      issues.push("exitDate");
+    }
     const market = stock && providerMarket(marketOf(stock));
     if (market ? !normalizeSymbol(form.ticker, market) : /(^\.|\.\.|\.$)/.test(form.ticker.trim())) issues.push("ticker");
     setInvalid(issues);
@@ -84,11 +90,14 @@ const EditTransactionDialog = ({ stock, open, onOpenChange, onSave, returnFocus 
     // market, currency, source, fxAtCost, brokerRef -- is identity and must
     // survive an edit: dropping `market: "US"` would turn the row into
     // `NSE:<ticker>` on save and silently relabel a U.S. position as INR.
+    const isClosed = isClosedPosition({ status: form.status });
+    const trimmedEntry = form.entryDate.trim();
     const updated: PortfolioStock = {
       ...stock,
       ticker: form.ticker.trim().toUpperCase(),
       stockName: form.stockName,
-      entryDate: form.entryDate,
+      entryDate: trimmedEntry,
+      acquisitionDateKnown: Boolean(trimmedEntry),
       entryPrice: parseFloat(form.entryPrice),
       cmp: parseFloat(form.cmp),
       // Blank means "unknown", not "equal to CMP".
@@ -96,6 +105,7 @@ const EditTransactionDialog = ({ stock, open, onOpenChange, onSave, returnFocus 
       quantity: parseInt(form.quantity),
       status: form.status,
     };
+    if (classifyTransactionStatus(form.status).ok) delete updated.rawStatus;
 
     // A blank exit is *removed*, not set to `undefined`: setting `undefined`
     // would leave the key on the row, and the whole snapshot is written to
@@ -103,9 +113,9 @@ const EditTransactionDialog = ({ stock, open, onOpenChange, onSave, returnFocus 
     // `ignoreUndefinedProperties` is configured), failing the save silently.
     // Deleting the property also clears a stale exit that `...stock` above
     // would otherwise resurrect.
-    if (form.status !== "Active" && form.exitPrice) updated.exitPrice = parseFloat(form.exitPrice);
+    if (isClosed && form.exitPrice) updated.exitPrice = parseFloat(form.exitPrice);
     else delete updated.exitPrice;
-    if (form.status !== "Active" && form.exitDate) updated.exitDate = form.exitDate;
+    if (isClosed && form.exitDate) updated.exitDate = form.exitDate;
     else delete updated.exitDate;
 
     if (!await confirm(() => onSave(updated))) return;
@@ -169,11 +179,15 @@ const EditTransactionDialog = ({ stock, open, onOpenChange, onSave, returnFocus 
                   <SelectItem value="Active">Active (Open)</SelectItem>
                   <SelectItem value="Sold Profit">Closed (Profit)</SelectItem>
                   <SelectItem value="Sold Loss">Closed (Loss)</SelectItem>
+                  <SelectItem value="Sold">Closed (P&amp;L unavailable)</SelectItem>
                 </SelectContent>
               </Select>
+              {!classifyTransactionStatus(form.status).ok && (
+                <p className="text-xs text-loss mt-1">Current status &ldquo;{String(form.status)}&rdquo; is invalid. Select a valid status to save.</p>
+              )}
             </div>
           </div>
-          {form.status !== "Active" && (
+          {!isOpenPosition({ status: form.status }) && isClosedPosition({ status: form.status }) && (
             <div className="grid grid-cols-2 gap-3">
               <div>
                 <Label htmlFor={uid+"exitPrice"} className="text-xs text-muted-foreground">Exit Price ({symbol})</Label>

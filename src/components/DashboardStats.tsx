@@ -1,7 +1,8 @@
 import { PortfolioStock, calcInvestedValue } from "@/data/sampleData";
 import { TrendingUp, TrendingDown, Wallet, BarChart3, Activity, Award } from "lucide-react";
 import { useLivePrices } from "@/hooks/useLivePrices";
-import { portfolioTotals, quoteFor } from "@/lib/portfolio/valuation";
+import { isCostKnown, portfolioTotals, quoteFor } from "@/lib/portfolio/valuation";
+import { isClosedPosition, isOpenPosition } from "@/lib/portfolio/transactionContract";
 import type { ListingInstrument } from "@/hooks/useLivePrices";
 
 interface DashboardStatsProps {
@@ -15,28 +16,27 @@ const DashboardStats = ({ stocks }: DashboardStatsProps) => {
   }));
   const { prices } = useLivePrices(instruments);
 
-  // Only count active positions for invested / current value
-  const activeStocks = stocks.filter((s) => s.status === "Active");
-  const closedStocks = stocks.filter((s) => s.status !== "Active");
+  // Only count validated active positions for invested / current value
+  const activeStocks = stocks.filter((s) => isOpenPosition(s));
+  const closedStocks = stocks.filter((s) => isClosedPosition(s));
 
   const totals = portfolioTotals(activeStocks.map(stock => ({
     stock, cmp:quoteFor(prices,stock)?.price ?? stock.cmp,
   })), null);
   const {investedInr:totalInvested, valueInr:totalCurrentValue, pricePnlInr:totalPL} = totals;
   const hasValue = totals.pricedCount > 0;
-  const profitPct = totalInvested > 0 ? (totalPL / totalInvested) * 100 : 0;
+  const hasCost = totalInvested !== null && totalPL !== null;
+  const profitPct = hasCost && totalInvested > 0 ? (totalPL / totalInvested) * 100 : 0;
 
   // Win rate from closed trades
-  const winners = closedStocks.filter((s) => {
-    const pl = ((s.exitPrice ?? s.cmp) - s.entryPrice) * s.quantity;
-    return pl > 0;
-  });
+  const scoredClosed = closedStocks.filter((s) => isCostKnown(s) && Number.isFinite(s.exitPrice) && s.exitPrice! > 0);
+  const winners = scoredClosed.filter((s) => (s.exitPrice! - s.entryPrice) * s.quantity > 0);
   const winRate =
-    closedStocks.length > 0
-      ? (winners.length / closedStocks.length) * 100
+    scoredClosed.length > 0
+      ? (winners.length / scoredClosed.length) * 100
       : 0;
 
-  const isProfit = totalPL >= 0;
+  const isProfit = (totalPL ?? 0) >= 0;
 
 
   const fmt = (n: number) => {
@@ -49,8 +49,8 @@ const DashboardStats = ({ stocks }: DashboardStatsProps) => {
   const stats = [
     {
       label: "Priced capital",
-      value: hasValue ? fmt(totalInvested) : "Unavailable",
-      sub: `${totals.pricedCount} of ${activeStocks.length} active priced in INR`,
+      value: hasValue && totalInvested !== null ? fmt(totalInvested) : "Unavailable",
+      sub: `${totals.costKnownCount} of ${activeStocks.length} active with known cost in INR`,
       icon: Wallet,
       iconColor: "text-primary",
       iconBg: "bg-primary/10",
@@ -59,7 +59,7 @@ const DashboardStats = ({ stocks }: DashboardStatsProps) => {
     {
       label: "Current priced value",
       value: hasValue ? fmt(totalCurrentValue) : "Unavailable",
-      sub: hasValue ? `${profitPct >= 0 ? "+" : ""}${profitPct.toFixed(2)}% on priced capital` : "No priced capital",
+      sub: hasValue && hasCost ? `${profitPct >= 0 ? "+" : ""}${profitPct.toFixed(2)}% on known cost` : hasValue ? "Cost basis unavailable" : "No priced capital",
       icon: BarChart3,
       iconColor: "text-primary",
       iconBg: "bg-primary/10",
@@ -67,13 +67,13 @@ const DashboardStats = ({ stocks }: DashboardStatsProps) => {
     },
     {
       label: "Priced P&L",
-      value: hasValue ? `${isProfit ? "+" : "−"}${fmt(Math.abs(totalPL))}` : "Unavailable",
-      sub: `${isProfit ? "+" : ""}${profitPct.toFixed(1)}% return`,
+      value: hasValue && totalPL !== null ? `${isProfit ? "+" : "−"}${fmt(Math.abs(totalPL))}` : "Unavailable",
+      sub: hasCost ? `${isProfit ? "+" : ""}${profitPct.toFixed(1)}% return` : "Cost basis unavailable",
       icon: isProfit ? TrendingUp : TrendingDown,
-      iconColor: isProfit ? "text-profit" : "text-loss",
-      iconBg: isProfit ? "bg-profit/10" : "bg-loss/10",
-      accent: isProfit ? "stat-card-profit" : "stat-card-loss",
-      valueColor: isProfit ? "text-profit" : "text-loss",
+      iconColor: !hasCost ? "text-muted-foreground" : isProfit ? "text-profit" : "text-loss",
+      iconBg: !hasCost ? "bg-muted" : isProfit ? "bg-profit/10" : "bg-loss/10",
+      accent: !hasCost ? "" : isProfit ? "stat-card-profit" : "stat-card-loss",
+      valueColor: !hasCost ? "text-muted-foreground" : isProfit ? "text-profit" : "text-loss",
     },
     {
       label: "Win Rate",
@@ -116,7 +116,7 @@ const DashboardStats = ({ stocks }: DashboardStatsProps) => {
             >
               <stat.icon className={`h-4 w-4 ${stat.iconColor}`} />
             </div>
-            <span className="text-[10px] font-semibold tracking-widest uppercase text-muted-foreground font-mono">
+            <span className="text-xs font-semibold tracking-widest uppercase text-muted-foreground font-mono">
               {stat.label}
             </span>
           </div>
@@ -131,7 +131,7 @@ const DashboardStats = ({ stocks }: DashboardStatsProps) => {
           </p>
 
           {/* Subtitle */}
-          <p className="text-[11px] text-muted-foreground font-mono">
+          <p className="text-xs text-muted-foreground font-mono">
             {stat.sub}
           </p>
         </div>
