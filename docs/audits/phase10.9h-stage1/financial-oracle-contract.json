@@ -1,0 +1,66 @@
+{
+  "phase": "10.9H-stage1",
+  "status": "PROPOSAL - not implemented",
+  "fixtureRootProposed": "docs/audits/financial-acceptance-fixture/",
+  "oracleRootProposed": "docs/audits/financial-acceptance-fixture/oracle/",
+  "forbiddenImports": [
+    "src/lib/statementImport.ts",
+    "src/lib/portfolio/positions.ts",
+    "src/lib/portfolio/csvImport.ts",
+    "src/lib/portfolio/valuation.ts",
+    "src/lib/portfolio/fifo.ts",
+    "src/data/sampleData.ts",
+    "src/components/ExportPortfolio.tsx",
+    "src/pages/Index.tsx"
+  ],
+  "allowedInputs": [
+    "fixture inputs under docs/audits/financial-acceptance-fixture/inputs/",
+    "protected sanitized fixtures under %TEMP%/zenfolio-phase-10.9c/sanitized-fixtures/ (read-only, hash-checked)",
+    "protected original workbooks outside the repo (hash-checked, skip when absent)"
+  ],
+  "arithmetic": "integer paise or BigInt fixed point; decimal rounding half away from zero; no binary float for expected totals",
+  "protectedInputs": [
+    { "id": "SAN-GROWW-TL-109C", "sha256": "96e57e4a41d004446bf8ea34e30f57a6690be75d37f66091b1fba9439fd43ced" },
+    { "id": "SAN-GROWW-SL-109C", "sha256": "502ee0e8cdec1a6f4866dbe90ff8ea80140371dddfbbe2912a4e8547a52ec2da" },
+    { "id": "SAN-ZERODHA-EQ-109C", "sha256": "0160e53ebb512d59782791945110cd83361944bdc80865db361a1ed55705f750" },
+    { "id": "MAP-SOURCE-ROWS-109C", "sha256": "6722329c61b9ee8afafadb6b1b9d0ec434985a88a10887a4af731f148eb05d5a" },
+    { "id": "GROWW-ORIGINAL", "sha256": "e9369c82cbab3bea175495cb15256aa1d6b2e8fde161b6a92156e59158875fce" },
+    { "id": "ZERODHA-ORIGINAL", "sha256": "ea4734bf7733056b21fa67281faf345a79bad5d9d356d1cf411160271cbdbad8" }
+  ],
+  "expectedObjectSchema": {
+    "scenarioId": "string",
+    "classifications": [{ "rowKey": "string", "kind": "BUY|SELL|OPENING_BALANCE|CLOSING_BALANCE|SUMMARY|QUARANTINED|UNKNOWN", "reason": "string|null" }],
+    "holdings": [{ "ticker": "string", "isin": "string|null", "original": "number", "closed": "number", "effective": "number", "unresolved": "number", "confirmed": "number", "cost": "number|null", "market": "number|null", "reconciliationStatus": "CONFIRMED|UNRESOLVED|QUARANTINED|MATERIAL_DIFFERENCE|NOT_COMPARABLE" }],
+    "totals": { "units": "number", "confirmedUnits": "number", "unresolvedUnits": "number", "cost": "number|null", "market": "number|null", "unrealised": "number|null", "realisedCalculated": "number|null", "realisedReported": "number|null", "charges": "number|null" },
+    "exportFormats": { "csvRaw": "object", "xlsxRaw": "object", "csvReconciled": "object", "xlsxReconciled": "object" }
+  },
+  "scenarios": [
+    { "id": "F-001", "name": "Original Groww reference", "inputs": ["GROWW-ORIGINAL", "SAN-GROWW-TL-109C", "SAN-GROWW-SL-109C"], "expected": { "growwGrossRealised": 17546.97, "openUnits": 144, "openCost": 21951.36, "openMarket": 14561.28, "historicalUnmapped": 18, "matchedIsins": 140, "rightsRowQuarantined": 1 } },
+    { "id": "F-002", "name": "Original Zerodha reference", "inputs": ["ZERODHA-ORIGINAL", "SAN-ZERODHA-EQ-109C"], "expected": { "zerodhaGrossRealised": -19168.13, "closedSymbols": 40, "silverbeesUnits": 122, "tempsensUnits": 80, "openCost": 80219.74, "openMarket": 65076.70, "charges": 2384.1786, "adjustments": -1113.8782, "inventedDates": 0 } },
+    { "id": "F-003", "name": "Complete Groww", "inputs": ["SAN-GROWW-TL-109C", "SAN-GROWW-SL-109C"], "expected": { "confirmedUnits": 144, "unresolvedUnits": 0, "confirmedCost": 21951.36, "confirmedMarket": 14561.28 } },
+    { "id": "F-004", "name": "Incomplete Groww", "inputs": ["SAN-GROWW-TL-109C minus last row", "SAN-GROWW-SL-109C"], "expected": { "confirmedUnits": 0, "unresolvedUnits": 144 } },
+    { "id": "F-005", "name": "Historical 144-unit opening", "inputs": ["SAN-GROWW-TL-109C", "SAN-GROWW-SL-109C"], "expected": { "openingCountedOnce": true } },
+    { "id": "F-006", "name": "Historical nine-unit sale", "inputs": ["SAN-GROWW-TL-109C", "SAN-GROWW-SL-109C"], "expected": { "nineUnitSaleClosedOnce": true } },
+    { "id": "F-007", "name": "SaleProceeds reproduction", "inputs": ["synthetic CSV: Symbol,Exchange,Quantity,Buy Price,SaleProceeds\\nRELIANCE,NSE,3,83,291"], "expected": { "mustNotBecomeOpenPosition": true, "acceptable": ["closed sale: 3 units, exit 97, proceeds 291, realised 42", "quarantined with reason"] } },
+    { "id": "F-008", "name": "All compact sale aliases", "inputs": ["one synthetic statement per alias", "one synthetic template per alias"], "expected": { "statementAliases": ["SaleValue","SalesValue","SoldValue","SellValue"], "templateRejected": ["SaleValue","SalesValue","SoldValue","SellValue","SaleAmount","SalesAmount","AmountSold","SellAmount","QuantitySold","SoldQuantity","SaleQuantity","SellQuantity"], "unknownCompactReview": ["SaleProceeds","NetSaleValue","GrossSaleValue","TotalSaleValue","SalePrice","SellingPrice"] } },
+    { "id": "F-009", "name": "Duplicate summary evidence", "inputs": ["complete Groww with duplicated Scrip Level row"], "expected": { "confirmedUnits": 144, "unresolvedUnits": 0, "sameAsF003": true } },
+    { "id": "F-010", "name": "Conflicting transaction identities", "inputs": ["two rows sharing executionId with different economics"], "expected": { "status": "QUARANTINED", "confirmedAllocation": false } },
+    { "id": "F-011", "name": "Contradictory realised P&L", "inputs": ["3 @ 83, SaleValue 291, Realised P&L 999", "3 @ 83, SaleValue 291, Realised P&L -999"], "expected": { "calculatedRealised": 42, "reportedRetained": true, "status": "MATERIAL_DIFFERENCE" } },
+    { "id": "F-012", "name": "Missing purchase dates", "inputs": ["rows with blank buy date"], "expected": { "entryDate": null, "neverImportDate": true } },
+    { "id": "F-013", "name": "Unknown acquisition cost", "inputs": ["open row without cost"], "expected": { "costKnown": false, "countedInCostTotals": false } },
+    { "id": "F-014", "name": "Partial sale", "inputs": ["buy 10 at 100, linked sells 4 and 3 at 110"], "expected": { "effective": 3, "allocatedCost": 700, "realisedCalculated": 70 } },
+    { "id": "F-015", "name": "Complete sale", "inputs": ["buy 10 at 100, sell 10 at 110"], "expected": { "effective": 0, "realisedCalculated": 100 } },
+    { "id": "F-016", "name": "Over-closure", "inputs": ["buy 10, linked sells 7 and 5"], "expected": { "issue": "over-closed", "openingExcluded": true } },
+    { "id": "F-017", "name": "Repeated imports", "inputs": ["F-003 imported twice"], "expected": { "idempotent": true } },
+    { "id": "F-018", "name": "Reversed import order", "inputs": ["I then C", "C then I"], "expected": { "identicalModel": true, "neverConfirmedAndUnresolvedSameBalance": true } },
+    { "id": "F-019", "name": "Persistence reload", "inputs": ["F-003 -> serialize -> parseSnapshot -> reload"], "expected": { "identical": true } },
+    { "id": "F-020", "name": "Raw CSV export", "inputs": ["F-001","F-002","F-007"], "expected": { "rawFieldsPreserved": true } },
+    { "id": "F-021", "name": "Reconciled CSV export", "inputs": ["F-001","F-002","F-007"], "expected": { "quantitiesAndStatusPerOracle": true } },
+    { "id": "F-022", "name": "Raw XLSX export", "inputs": ["F-001","F-002","F-007"], "expected": { "matchesCsvRaw": true } },
+    { "id": "F-023", "name": "Reconciled XLSX export", "inputs": ["F-001","F-002","F-007"], "expected": { "matchesCsvReconciled": true } },
+    { "id": "F-024", "name": "Order permutations", "inputs": ["Z, C, I, D in all orders"], "expected": { "orderIndependentTotals": true } },
+    { "id": "F-025", "name": "Unexplained sale-bearing header", "inputs": ["each H01-family header not in the registry"], "expected": { "neverOpenPurchase": true, "status": "QUARANTINED or defined mapping" } }
+  ],
+  "protectedOriginalsUnmodified": true,
+  "reuseRule": "Every future remediation and independent acceptance phase runs this fixture; expectations are only changed by explicit owner decision recorded in manifest.json."
+}

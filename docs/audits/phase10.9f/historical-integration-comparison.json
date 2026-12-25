@@ -1,0 +1,34 @@
+{
+  "phase": "10.9F-Stage1",
+  "historicalReferences": ["cdd1f44", "obsidian pre-7388ae7 (bffac9c)", "feat/indmoney-sync (16cd88e)", "integration/zenfolio-c2 (adc0233)"],
+  "comparisonByBlocker": [
+    {
+      "id": "E01",
+      "encounteredSameShape": "Yes in cdd1f44/7388ae7 (Groww Trade Level + Scrip Level dual sheet).",
+      "legacyBehavior": "cdd1f44:statementImport.ts:563-578 used the identical instrument-only `summarisedBy` check, with zero open-balance corroboration against Scrip Level. 16cd88e and adc0233 lacked statementImport.ts.",
+      "migrationChange": "Phase 10.9D added one-sided open corroboration (`detail.lots.filter(!closed)`), leaving missing/excluded open detail unchecked.",
+      "recoverable": "No safe legacy behavior to recover; keep V2 corroboration and make it symmetric."
+    },
+    {
+      "id": "E02",
+      "encounteredSameShape": "Yes (both price and value columns present in Groww statements).",
+      "legacyBehavior": "cdd1f44 statementImport.ts had zero unit-price × qty vs total-value consistency check; trusted both blindly. 16cd88e and adc0233 lacked statementImport.ts.",
+      "migrationChange": "Phase 10.9D validated closingValue and unrealizedPnl against Scrip Level totals, but missed `buyPrice * quantity ≈ buyValue`.",
+      "recoverable": "No safe legacy behavior to recover; add explicit math consistency checks in V2."
+    },
+    {
+      "id": "E03",
+      "encounteredSameShape": "Partially (legacy had no tradeId/executionId columns).",
+      "legacyBehavior": "16cd88e, adc0233, and cdd1f44 csvImport.ts used `Object.keys(data[0])` and silently overwrote colliding headers (`headerMap[h] = mapped`). cdd1f44 statementImport.ts stripped punctuation via `replace(/[^a-z0-9&/ ]/g, '')` (same `.` bug!).",
+      "migrationChange": "Phase 10.9D added duplicate rejection independently in both parsers without unifying normalization or alias sets.",
+      "recoverable": "Recover the matrix-first parsing principle only; replace duplicated normalization with one shared module."
+    },
+    {
+      "id": "E04",
+      "encounteredSameShape": "Yes (mixed template + broker columns).",
+      "legacyBehavior": "16cd88e and adc0233 routed CSVs strictly to sparse template parser (no statementImport). cdd1f44 ImportTradesDialog.tsx:200-225 ran statement-first and fell back to template only when `lots.length === 0 && sheets.length === 0` (which lost Status).",
+      "migrationChange": "Phase 10.9D added `classifyLayout` with a 5-term hard-coded regex that missed synonyms like `'Sale Value'`.",
+      "recoverable": "Keep V2 fail-closed `'ambiguous'` layout gate, backed by the full shared alias dictionary instead of a 5-term regex."
+    }
+  ]
+}

@@ -1,0 +1,144 @@
+{
+  "application": {
+    "exit": 0,
+    "command": "node node_modules/typescript/bin/tsc -p tsconfig.app.json --noEmit",
+    "log": "app-final.log"
+  },
+  "functions": {
+    "exit": 0,
+    "command": "node node_modules/typescript/bin/tsc -p tsconfig.functions.json --noEmit",
+    "log": "functions.log"
+  },
+  "lint": {
+    "exit": 0,
+    "command": "npm.cmd run lint",
+    "log": "lint-final.log"
+  },
+  "focused": [
+    [
+      "red.log",
+      1,
+      29,
+      9
+    ],
+    [
+      "positions.log",
+      0,
+      28,
+      0
+    ],
+    [
+      "green.log",
+      0,
+      38,
+      0
+    ],
+    [
+      "parent-red.log",
+      1,
+      32,
+      1
+    ],
+    [
+      "adjacent.log",
+      0,
+      92,
+      0
+    ],
+    [
+      "index-final.log",
+      0,
+      36,
+      0
+    ]
+  ],
+  "focusedColumns": [
+    "log",
+    "exit",
+    "pass",
+    "fail"
+  ],
+  "integrated": {
+    "command": "node node_modules/vitest/vitest.mjs run --maxWorkers=3 --reporter=verbose --reporter=json --outputFile.json=docs/audits/phase10.5/integrated.json",
+    "exit": 0,
+    "passed": 1978,
+    "failed": 0,
+    "skipped": 27,
+    "filesPassed": 169,
+    "filesSkipped": 3,
+    "skips": {
+      "rules": 22,
+      "authMigration": 2,
+      "firestoreMigration": 3
+    },
+    "warnings": {
+      "act": 281,
+      "dialogDescriptions": 4
+    },
+    "note": "The warning summary was compacted during the integrated run. The affected Index suite was rerun on final source, 36 passed."
+  },
+  "rules": {
+    "command": "node local/test-emulators.mjs rules",
+    "exit": 0,
+    "passed": 22,
+    "skipped": 0,
+    "failed": 0
+  },
+  "migration": {
+    "command": "node local/test-emulators.mjs migration",
+    "exit": 0,
+    "passed": 4,
+    "skipped": 1,
+    "failed": 0
+  },
+  "emulatorWarnings": "CLI MOTD unavailable, metadata lookup warning on migration, expected permission denials in negative tests and SIGINT on shutdown.",
+  "viteConfig": {
+    "command": "node --test local/vite-config.test.mjs",
+    "exit": 0,
+    "passed": 18,
+    "skipped": 0,
+    "failed": 0
+  },
+  "build": {
+    "command": "node docs/audits/phase10.5/build.mjs",
+    "exit": 0,
+    "synthetic": true,
+    "path": ".zf/p105-build-17468",
+    "marketCalendarQaMatches": 0,
+    "warnings": [
+      "Mixed dynamic and static lightweight-charts imports",
+      "Chunks above 500 kB: XLSX 500.06, Firestore 549.36, Index 1486.42"
+    ]
+  },
+  "audit": {
+    "command": "npm.cmd audit --json",
+    "exit": 1,
+    "moderate": 2,
+    "high": 0,
+    "critical": 0,
+    "report": "npm-audit-fresh.json",
+    "runtime": {
+      "command": "npm.cmd audit --omit=dev --json",
+      "exit": 0,
+      "total": 0,
+      "report": "npm-runtime.json"
+    },
+    "initialAttempt": "Sandbox DNS failed for both calls (exit 1), retried with registry access."
+  },
+  "openspec": {
+    "command": "openspec.cmd validate --all --strict --no-interactive",
+    "exit": 1,
+    "passed": 5,
+    "failed": 6,
+    "individualChangeExit": 0
+  },
+  "browser": {
+    "before": 0,
+    "light": 0,
+    "dark": 0,
+    "accents": 0,
+    "readback": 0,
+    "local": "demo-zenfolio-v2, loopback only. External service requests disabled. Expected 401/503 guard responses.",
+    "retries": "Initial profile watch lock and local worker network error resolved by separating browser and worker temp directories. Read-back switched to Node buffers and explicit UTF-8 BOM handling."
+  }
+}

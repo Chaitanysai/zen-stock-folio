@@ -1,0 +1,22 @@
+{
+  "required": [
+    "Authorize the exact dialog behavior for subsequent work, or require a separate implementation that moves admission policy into the importer. Prior scope exception remains on record.",
+    "Approve the proposed one-line dialog clarification and regression verification separately.",
+    "Provide hash-matched preimages for the five uncertain paths or explicitly accept the documented limit for line-level attribution.",
+    "Provide redacted real-config build evidence or acknowledge the unresolved production-mode verification gap.",
+    "Record acceptance or separate treatment of both development dependency findings and the fee reporting policy."
+  ],
+  "proposal": {
+    "path": "src/components/ImportTradesDialog.tsx",
+    "lines": "158-166 and 263",
+    "retain": "Preserve worksheet offsets. Continue only for nonempty results without blocking errors. Quarantined summaries must remain excluded.",
+    "replaceLine263": "Only confirmed positions contribute to totals. Summary-only positions are saved for review. P&L uses buy and sale prices before fees. Repeated lots are skipped.",
+    "verify": "Under separate authorization check mixed blocking and quarantine errors, physical row provenance, preview and stored counts, both export modes and all protected tests. No financial changes proposed."
+  },
+  "notPerformed": [
+    "Source or test edits",
+    "Dependency updates",
+    "Configuration changes",
+    "Stage 3"
+  ]
+}

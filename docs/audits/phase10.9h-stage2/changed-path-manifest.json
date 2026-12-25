@@ -1,0 +1,63 @@
+{
+  "phase": "10.9H-stage2",
+  "baselineCheckpoint": "docs/audits/phase10.9h-stage2/pre-approval/repository-checkpoint.json",
+  "branch": "release/zenfolio-c2",
+  "head": "d884a58729435e906b24c9399b264dc665ff2c46",
+  "application": [
+    "functions/api/_lib/firestore.ts",
+    "src/components/ExportPortfolio.tsx",
+    "src/components/ImportTradesDialog.tsx",
+    "src/hooks/usePortfolioSync.ts",
+    "src/lib/data/firestorePortfolioStore.ts",
+    "src/lib/data/parseSnapshot.ts",
+    "src/lib/data/snapshotTypes.ts",
+    "src/lib/portfolio/canonicalProjection.ts",
+    "src/lib/portfolio/csvImport.ts",
+    "src/lib/portfolio/headerClassification.ts",
+    "src/lib/portfolio/headerSchema.ts",
+    "src/lib/portfolio/positions.ts",
+    "src/lib/portfolio/valuation.ts",
+    "src/lib/statementImport.ts",
+    "src/pages/Index.tsx",
+    "src/styles/c2.css"
+  ],
+  "tests": [
+    "functions/api/_lib/firestore.test.ts",
+    "src/hooks/usePortfolioSync.test.ts",
+    "src/lib/data/firestorePortfolioStore.test.ts",
+    "src/lib/data/parseSnapshot.test.ts",
+    "src/lib/statementImport.test.ts"
+  ],
+  "fixtures": [
+    "docs/audits/financial-acceptance-fixture/downloads.cjs",
+    "docs/audits/financial-acceptance-fixture/oracle/index.cjs",
+    "docs/audits/financial-acceptance-fixture/run.cjs"
+  ],
+  "configuration": [],
+  "auditFiles": [
+    "docs/audits/phase10.9h-stage2/authorized-path-manifest.json",
+    "docs/audits/phase10.9h-stage2/changed-path-manifest.json",
+    "docs/audits/phase10.9h-stage2/IMPLEMENTATION-INVENTORY.md",
+    "docs/audits/phase10.9h-stage2/STAGE2-VERIFICATION-SUMMARY.md",
+    "docs/audits/phase10.9h-stage2/PERSISTENCE-APPROVAL.md",
+    "docs/audits/phase10.9h-stage2/remaining-blockers.json",
+    "docs/audits/phase10.9h-stage2/export-verification.json",
+    "docs/audits/phase10.9h-stage2/fixture-final.json",
+    "docs/audits/phase10.9h-stage2/headers-final.json",
+    "docs/audits/phase10.9h-stage2/geometry-final.json",
+    "docs/audits/phase10.9h-stage2/matrix-resume/summary.json",
+    "docs/audits/phase10.9h-stage2/visual-resume.json",
+    "docs/audits/phase10.9h-stage2/visual-resume-light1440overview.png",
+    "docs/audits/phase10.9h-stage2/visual-resume-dark1440overview.png",
+    "docs/audits/phase10.9h-stage2/visual-resume-light320overview.png",
+    "docs/audits/phase10.9h-stage2/visual-resume-dark320overview.png",
+    "docs/audits/phase10.9h-stage2/visual-resume-light1440holdings.png",
+    "docs/audits/phase10.9h-stage2/visual-resume-dark1440holdings.png",
+    "docs/audits/phase10.9h-stage2/visual-resume-light320holdings.png",
+    "docs/audits/phase10.9h-stage2/visual-resume-dark320holdings.png"
+  ],
+  "nonManifestChanged": [],
+  "nonManifestAdded": [],
+  "historicalAuditMismatches": [],
+  "manifestCompliant": true
+}

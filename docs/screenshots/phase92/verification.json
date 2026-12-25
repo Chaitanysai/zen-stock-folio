@@ -1,0 +1,242 @@
+{
+  "matched": [
+    "light-1440-overview",
+    "light-1440-holdings",
+    "light-1440-holdings-hover",
+    "light-1440-holdings-focus",
+    "light-1440-checked",
+    "light-1440-selected",
+    "light-1440-selected-end",
+    "light-1440-position",
+    "light-1440-position-hover",
+    "light-1440-position-focus",
+    "light-1440-position-end",
+    "light-1440-hover",
+    "light-1440-expanded",
+    "light-320-holdings",
+    "light-320-position",
+    "light-390-holdings",
+    "light-390-position",
+    "light-768-holdings",
+    "light-768-position",
+    "dark-1440-overview",
+    "dark-1440-holdings",
+    "dark-1440-holdings-hover",
+    "dark-1440-holdings-focus",
+    "dark-1440-checked",
+    "dark-1440-selected",
+    "dark-1440-selected-end",
+    "dark-1440-position",
+    "dark-1440-position-hover",
+    "dark-1440-position-focus",
+    "dark-1440-position-end",
+    "dark-1440-hover",
+    "dark-1440-expanded",
+    "dark-320-holdings",
+    "dark-320-position",
+    "dark-390-holdings",
+    "dark-390-position",
+    "dark-768-holdings",
+    "dark-768-position"
+  ],
+  "dashboard": {
+    "light": {
+      "phase91BeforeFinalMatch": true,
+      "sha256": "d2e96ae53f5aef95c82b63dba563146256ce1b7b9adcfea2e1777621de01d151"
+    },
+    "dark": {
+      "phase91BeforeFinalMatch": true,
+      "sha256": "1fd160a56660902442b8fee5095d26630d393cb8816eec3ee9aeb9ae8d367290"
+    }
+  },
+  "rows": [
+    [
+      "light-1440-holdings",
+      "rgb(255, 255, 255)",
+      57
+    ],
+    [
+      "light-1440-holdings-hover",
+      "rgb(242, 245, 250)",
+      57
+    ],
+    [
+      "light-1440-checked",
+      "rgb(242, 245, 250)",
+      57
+    ],
+    [
+      "light-1440-position",
+      "rgb(255, 255, 255)",
+      65
+    ],
+    [
+      "light-1440-position-hover",
+      "rgb(242, 245, 250)",
+      65
+    ],
+    [
+      "dark-1440-holdings",
+      "rgb(15, 22, 48)",
+      57
+    ],
+    [
+      "dark-1440-holdings-hover",
+      "rgb(23, 32, 66)",
+      57
+    ],
+    [
+      "dark-1440-checked",
+      "rgb(23, 32, 66)",
+      57
+    ],
+    [
+      "dark-1440-position",
+      "rgb(15, 22, 48)",
+      65
+    ],
+    [
+      "dark-1440-position-hover",
+      "rgb(23, 32, 66)",
+      65
+    ]
+  ],
+  "scroll": [
+    [
+      "light-1440-selected-end",
+      268,
+      172
+    ],
+    [
+      "light-1440-position-end",
+      268,
+      54
+    ],
+    [
+      "dark-1440-selected-end",
+      269,
+      174
+    ],
+    [
+      "dark-1440-position-end",
+      269,
+      56
+    ]
+  ],
+  "focus": [
+    [
+      "light-1440-sort-focus",
+      [
+        true,
+        "rgba(0, 96, 226, 0.7) solid 2px",
+        "2px"
+      ]
+    ],
+    [
+      "light-1440-holdings-focus",
+      [
+        "c2-column-scroll",
+        true,
+        "rgba(0, 96, 226, 0.7) solid 2px",
+        "-2px",
+        "4"
+      ]
+    ],
+    [
+      "light-1440-position-focus",
+      [
+        "c2-column-scroll",
+        true,
+        "rgba(0, 96, 226, 0.7) solid 2px",
+        "-2px",
+        "4"
+      ]
+    ],
+    [
+      "dark-1440-sort-focus",
+      [
+        true,
+        "rgba(0, 96, 226, 0.7) solid 2px",
+        "2px"
+      ]
+    ],
+    [
+      "dark-1440-holdings-focus",
+      [
+        "c2-column-scroll",
+        true,
+        "rgba(0, 96, 226, 0.7) solid 2px",
+        "-2px",
+        "4"
+      ]
+    ],
+    [
+      "dark-1440-position-focus",
+      [
+        "c2-column-scroll",
+        true,
+        "rgba(0, 96, 226, 0.7) solid 2px",
+        "-2px",
+        "4"
+      ]
+    ]
+  ],
+  "status": [
+    [
+      "light",
+      "open",
+      "rgb(0, 112, 214)",
+      "rgba(1, 144, 254, 0.1)",
+      16.1
+    ],
+    [
+      "light",
+      "profit",
+      "rgb(30, 138, 79)",
+      "rgba(95, 200, 138, 0.14)",
+      16.37
+    ],
+    [
+      "light",
+      "loss",
+      "rgb(196, 50, 10)",
+      "rgba(240, 68, 56, 0.1)",
+      15.85
+    ],
+    [
+      "light",
+      "not-counted",
+      "rgb(178, 94, 0)",
+      "rgba(242, 138, 46, 0.12)",
+      16.26
+    ],
+    [
+      "dark",
+      "open",
+      "rgb(0, 112, 214)",
+      "rgba(1, 144, 254, 0.1)",
+      14.05
+    ],
+    [
+      "dark",
+      "profit",
+      "rgb(30, 138, 79)",
+      "rgba(95, 200, 138, 0.14)",
+      12.36
+    ],
+    [
+      "dark",
+      "loss",
+      "rgb(196, 50, 10)",
+      "rgba(240, 68, 56, 0.1)",
+      14.67
+    ],
+    [
+      "dark",
+      "not-counted",
+      "rgb(178, 94, 0)",
+      "rgba(242, 138, 46, 0.12)",
+      13.45
+    ]
+  ]
+}

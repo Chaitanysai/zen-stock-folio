@@ -1,0 +1,15 @@
+{
+  "verifiedAt": "2026-12-24T09:44:52Z",
+  "keyboardNavigation": {
+    "ctrlKSearch": "PASS (light and dark)",
+    "tabShiftTabEscapeReturnFocus": "PASS (light and dark)",
+    "destinationHeadingFocus": "PASS (all 15 destinations, light and dark at 200% zoom)"
+  },
+  "genuineZoom200": { "cssWidth": 720, "devicePixelRatio": 2, "visits": 30, "overflowFailures": 0 },
+  "reducedMotion": { "refreshIconAnimationName": "none", "pass": true },
+  "targetSizeCheck": { "viewportAndZoomVisitsFlagged": 0, "accentTealSubPixelRounding": "3 buttons at 23.999755859375px" },
+  "unverifiedExternal": {
+    "X03_physicalMobileAndScreenReaders": "NOT_VERIFIED",
+    "X04_fullColorVisionAndHighContrast": "NOT_VERIFIED"
+  }
+}

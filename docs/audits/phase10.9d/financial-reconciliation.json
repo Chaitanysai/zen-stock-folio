@@ -1,0 +1,115 @@
+{
+  "groww": [
+    {
+      "detected": "groww",
+      "errors": 0,
+      "exclusions": 0,
+      "lots": 368,
+      "matched": 140,
+      "stored": 367,
+      "closed": 366,
+      "active": 1,
+      "openQuantity": 144,
+      "cost": 21951.36,
+      "value": 14561.28,
+      "unrealized": -7390.08,
+      "reportedOpen": -7390.08,
+      "gross": 17546.97,
+      "reportedRealized": 17546.97,
+      "charges": 12104.17,
+      "netAfterCharges": 5442.8,
+      "issues": 0
+    },
+    {
+      "detected": "groww",
+      "errors": 0,
+      "exclusions": 4,
+      "lots": 368,
+      "matched": 140,
+      "stored": 367,
+      "closed": 366,
+      "active": 1,
+      "openQuantity": 144,
+      "cost": 21951.36,
+      "value": 14561.28,
+      "unrealized": -7390.08,
+      "reportedOpen": -7390.08,
+      "gross": 17546.97,
+      "reportedRealized": 17546.97,
+      "charges": 12104.17,
+      "netAfterCharges": 5442.8,
+      "issues": 0
+    }
+  ],
+  "zerodha": [
+    {
+      "detected": "zerodha",
+      "errors": 0,
+      "exclusions": 0,
+      "lots": 42,
+      "matched": 0,
+      "stored": 42,
+      "closed": 40,
+      "active": 2,
+      "openQuantity": 202,
+      "cost": 80219.74,
+      "value": 65076.7,
+      "unrealized": -15143.04,
+      "reportedOpen": -15143.04,
+      "gross": -19168.13,
+      "reportedRealized": -19168.13,
+      "charges": 2384.1786,
+      "adjustments": -1113.8782,
+      "netAfterCharges": -21552.3086,
+      "issues": 0
+    },
+    {
+      "detected": "zerodha",
+      "errors": 0,
+      "exclusions": 0,
+      "lots": 42,
+      "matched": 0,
+      "stored": 42,
+      "closed": 40,
+      "active": 2,
+      "openQuantity": 202,
+      "cost": 80219.74,
+      "value": 65076.7,
+      "unrealized": -15143.04,
+      "reportedOpen": -15143.04,
+      "gross": -19168.13,
+      "reportedRealized": -19168.13,
+      "charges": 2384.1786,
+      "adjustments": -1113.8782,
+      "netAfterCharges": -21552.3086,
+      "issues": 0
+    }
+  ],
+  "analytics": {
+    "datedRealized": 17546.97,
+    "undatedSales": 40,
+    "unrealized": -22533.12,
+    "sources": [
+      {
+        "source": "zerodha",
+        "label": "Zerodha",
+        "lots": 42,
+        "openLots": 2,
+        "invested": 80219.74,
+        "realised": -19168.12999999996,
+        "unrealised": -15143.040000000008,
+        "excluded": 0
+      },
+      {
+        "source": "groww",
+        "label": "Groww",
+        "lots": 367,
+        "openLots": 1,
+        "invested": 21951.36,
+        "realised": 17546.970000000005,
+        "unrealised": -7390.079999999999,
+        "excluded": 0
+      }
+    ]
+  }
+}

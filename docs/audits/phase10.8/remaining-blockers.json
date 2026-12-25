@@ -1,0 +1,19 @@
+{
+  "generatedAt": "2026-12-24T09:59:00Z",
+  "p0P1OpenDefects": [],
+  "secondaryP2Findings": [
+    { "id": "F108-01", "severity": "P2", "location": "src/lib/portfolio/csvImport.ts:375", "summary": "Duplicate identical header strings (e.g., two 'Entry Price' columns) silently overwrite the earlier cell value before duplicate-column conflict detection runs (100 overwritten by 999)." },
+    { "id": "F108-02", "severity": "P2", "location": "src/components/ImportTradesDialog.tsx:28-34", "summary": "isTemplateHeaderRow returns false whenever an ISIN column is present, misrouting template CSVs containing ISIN to statementImport.ts (broker 'unknown')." },
+    { "id": "F108-03", "severity": "P2", "location": "src/lib/portfolio/csvImport.ts:294; src/lib/portfolio/manual.ts", "summary": "Contradictory explicit closed labels ('Sold Profit' with exitPrice < entryPrice or 'Sold Loss' with exitPrice > entryPrice) are accepted without validation error." },
+    { "id": "F108-04", "severity": "P2", "location": "src/lib/portfolio/syncPlan.ts:253,384", "summary": "Previously synced INDmoney row with invalid status (VOID) is grouped into previousClosed (!isOpen) and overwritten by a matching derived closed row; break-even FIFO sales are labeled 'Sold Profit' instead of 'Sold'." },
+    { "id": "F108-05", "severity": "P2 (pre-existing V2)", "location": "src/lib/portfolio/positions.ts:230-239", "summary": "Pre-stored conflicting opening rows sharing the same tradeId remain order-dependent ([100,150] keeps ₹1,000; [150,100] keeps ₹1,500). Blocked on new imports by findDuplicateImports." }
+  ],
+  "governanceAndExternalBlockers": [
+    "OpenSpec repo-wide strict gate FAIL (6 pre-existing historical changes lacking requirement deltas / skip_specs).",
+    "2 pre-existing moderate dev-only npm audit findings (@tailwindcss/typography@0.5.20 -> postcss-selector-parser@6.0.10); 0 runtime vulnerabilities.",
+    "External verification items X01/X02 (OWNER ACTION REQUIRED) and X03/X04 (NOT VERIFIED).",
+    "Upstox and Dhan real statement fixtures not present in repository.",
+    "Historical 164-path exclusion manifest unavailable.",
+    "Pre-existing .c2-overview CSS grid vertical gap when lotNotice renders (frozen per Phase 9.2 CSS preservation)."
+  ]
+}

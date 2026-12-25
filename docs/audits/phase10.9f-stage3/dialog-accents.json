@@ -1,0 +1,113 @@
+{
+  "captures": [
+    {
+      "theme": "light",
+      "id": "blue",
+      "primary": "231.33 68.92% 49.22%",
+      "width": 670,
+      "content": 887,
+      "copyVisible": true,
+      "alert": true
+    },
+    {
+      "theme": "light",
+      "id": "ember",
+      "primary": "24 86% 37%",
+      "width": 670,
+      "content": 887,
+      "copyVisible": true,
+      "alert": true
+    },
+    {
+      "theme": "light",
+      "id": "teal",
+      "primary": "174 72% 27%",
+      "width": 670,
+      "content": 887,
+      "copyVisible": true,
+      "alert": true
+    },
+    {
+      "theme": "light",
+      "id": "violet",
+      "primary": "262 68% 57%",
+      "width": 670,
+      "content": 887,
+      "copyVisible": true,
+      "alert": true
+    },
+    {
+      "theme": "light",
+      "id": "emerald",
+      "primary": "152 62% 29%",
+      "width": 670,
+      "content": 887,
+      "copyVisible": true,
+      "alert": true
+    },
+    {
+      "theme": "light",
+      "id": "rose",
+      "primary": "344 74% 46%",
+      "width": 670,
+      "content": 887,
+      "copyVisible": true,
+      "alert": true
+    },
+    {
+      "theme": "dark",
+      "id": "blue",
+      "primary": "229.47 100.00% 74.31%",
+      "width": 670,
+      "content": 887,
+      "copyVisible": true,
+      "alert": true
+    },
+    {
+      "theme": "dark",
+      "id": "ember",
+      "primary": "24 86% 48%",
+      "width": 670,
+      "content": 887,
+      "copyVisible": true,
+      "alert": true
+    },
+    {
+      "theme": "dark",
+      "id": "teal",
+      "primary": "174 72% 40%",
+      "width": 670,
+      "content": 887,
+      "copyVisible": true,
+      "alert": true
+    },
+    {
+      "theme": "dark",
+      "id": "violet",
+      "primary": "262 68% 68%",
+      "width": 670,
+      "content": 887,
+      "copyVisible": true,
+      "alert": true
+    },
+    {
+      "theme": "dark",
+      "id": "emerald",
+      "primary": "152 62% 40%",
+      "width": 670,
+      "content": 887,
+      "copyVisible": true,
+      "alert": true
+    },
+    {
+      "theme": "dark",
+      "id": "rose",
+      "primary": "344 74% 62%",
+      "width": 670,
+      "content": 887,
+      "copyVisible": true,
+      "alert": true
+    }
+  ],
+  "issues": []
+}

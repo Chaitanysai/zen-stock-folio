@@ -1,0 +1,411 @@
+{
+  "scope": "Synthetic only, actual TypeScript functions loaded in memory. All prices INR unless stated. Base lot 10 at 100, mark 120. No production records.",
+  "duplicate": {
+    "active": [
+      0
+    ],
+    "closed": [],
+    "held": 10,
+    "issues": [
+      "duplicate"
+    ],
+    "value": 1200
+  },
+  "reimport": {
+    "accepted": [],
+    "skipped": 1
+  },
+  "closedCopy": {
+    "active": [],
+    "closed": [
+      1
+    ],
+    "held": 0,
+    "issues": [
+      "superseded"
+    ],
+    "value": 0
+  },
+  "partialStoredOpenPlusClosedSlice": {
+    "active": [
+      0
+    ],
+    "closed": [
+      1
+    ],
+    "held": 10,
+    "issues": [],
+    "value": 1200
+  },
+  "partialSplitUpstream": {
+    "active": [
+      0
+    ],
+    "closed": [
+      1
+    ],
+    "held": 6,
+    "issues": [],
+    "value": 720
+  },
+  "fifo": [
+    {
+      "ticker": "JPL",
+      "quantity": 4,
+      "averageBuyPrice": 100,
+      "sellPrice": 120,
+      "boughtOn": "2026-01-01T04:00:00Z",
+      "soldOn": "2026-01-02T04:00:00Z"
+    },
+    {
+      "ticker": "JPL",
+      "quantity": 6,
+      "averageBuyPrice": 100,
+      "sellPrice": 130,
+      "boughtOn": "2026-01-01T04:00:00Z",
+      "soldOn": "2026-01-03T04:00:00Z"
+    }
+  ],
+  "multipleDates": {
+    "active": [
+      0,
+      1
+    ],
+    "closed": [],
+    "held": 20,
+    "issues": [],
+    "value": 2400
+  },
+  "reentry": {
+    "active": [
+      2
+    ],
+    "closed": [
+      1
+    ],
+    "held": 10,
+    "issues": [
+      "superseded"
+    ],
+    "value": 1200
+  },
+  "twoIdenticalEconomicsDifferentTradeIDs": {
+    "parsed": 2,
+    "accepted": 1
+  },
+  "crossBroker": {
+    "active": [
+      0,
+      1
+    ],
+    "closed": [],
+    "held": 20,
+    "issues": [
+      "possible-duplicate"
+    ],
+    "value": 2400
+  },
+  "venues": [
+    {
+      "market": "NSE",
+      "ticker": "RELIANCE",
+      "isin": "INE002A01018",
+      "code": ""
+    },
+    {
+      "market": "BSE",
+      "ticker": "RELIANCE",
+      "isin": "INE002A01018",
+      "code": "500325"
+    },
+    null
+  ],
+  "usdAt80": {
+    "investedInr": 16000,
+    "valueInr": 19200,
+    "pricePnlInr": 3200,
+    "fxPnlInr": null,
+    "fxEstimated": true,
+    "pricedCount": 1,
+    "unpricedCount": 0,
+    "usdExposureInr": 19200,
+    "incomplete": false
+  },
+  "noFX": {
+    "investedInr": 1000,
+    "valueInr": 1200,
+    "pricePnlInr": 200,
+    "fxPnlInr": null,
+    "fxEstimated": false,
+    "pricedCount": 1,
+    "unpricedCount": 0,
+    "usdExposureInr": null,
+    "incomplete": true
+  },
+  "missingPrice": {
+    "investedInr": 1000,
+    "valueInr": 1200,
+    "pricePnlInr": 200,
+    "fxPnlInr": null,
+    "fxEstimated": false,
+    "pricedCount": 1,
+    "unpricedCount": 1,
+    "usdExposureInr": null,
+    "incomplete": false
+  },
+  "delayed10min": {
+    "ok": true,
+    "mode": "delayed",
+    "asOf": "2026-06-15T05:20:00.000Z"
+  },
+  "stale31min": {
+    "ok": false,
+    "reason": "stale"
+  },
+  "previousSession": {
+    "ok": false,
+    "reason": "previous_session"
+  },
+  "dayChangeTwo": 20,
+  "closedPnl": 300,
+  "periods": {
+    "months": [
+      {
+        "key": "2026-02",
+        "label": "Feb '26",
+        "value": 300,
+        "lots": 1
+      },
+      {
+        "key": "2026-03",
+        "label": "Mar '26",
+        "value": 0,
+        "lots": 0
+      },
+      {
+        "key": "2026-04",
+        "label": "Apr '26",
+        "value": -50,
+        "lots": 1
+      }
+    ],
+    "years": [
+      {
+        "key": "2026",
+        "label": "2026",
+        "value": 250,
+        "lots": 2
+      }
+    ],
+    "total": 250,
+    "undated": 0,
+    "unscoreable": 0,
+    "fxExcluded": 0
+  },
+  "fnoLong": {
+    "gross": 500,
+    "net": 485,
+    "side": "Long",
+    "status": "Closed Profit",
+    "discrepancy": false,
+    "availability": "Complete"
+  },
+  "fnoShort": {
+    "gross": -500,
+    "net": -515,
+    "side": "Short",
+    "status": "Closed Loss",
+    "discrepancy": false,
+    "availability": "Complete"
+  },
+  "fnoUnknown": {
+    "gross": null,
+    "net": null,
+    "side": "Unknown",
+    "status": "Closed",
+    "discrepancy": false,
+    "availability": "Confirm direction"
+  },
+  "brokerSnapshot": {
+    "first": [
+      "JPL",
+      "HEROMOTORS"
+    ],
+    "secondInput": [
+      "HEROMOTORS"
+    ],
+    "afterSecond": [
+      "JPL",
+      "HEROMOTORS"
+    ],
+    "secondTotals": {
+      "investedInr": 2000,
+      "valueInr": 2400,
+      "pricePnlInr": 400,
+      "fxPnlInr": null,
+      "fxEstimated": false,
+      "pricedCount": 2,
+      "unpricedCount": 0,
+      "usdExposureInr": 0,
+      "incomplete": false
+    }
+  },
+  "missingBrokerMark": {
+    "merged": {
+      "ticker": "X",
+      "stockName": "X",
+      "entryDate": "2026-06-15",
+      "entryPrice": 100,
+      "cmp": 100,
+      "market": "NSE",
+      "currency": "INR",
+      "quantity": 10,
+      "status": "Active",
+      "broker": {
+        "provider": "groww",
+        "connectionId": "mock",
+        "key": "groww:mock:X",
+        "instrumentId": "X",
+        "exchange": "NSE",
+        "source": "holding",
+        "quantity": 10,
+        "averagePrice": 100,
+        "lastSyncedAt": "2026-06-15T05:30:00Z"
+      }
+    },
+    "totals": {
+      "investedInr": 1000,
+      "valueInr": 1000,
+      "pricePnlInr": 0,
+      "fxPnlInr": null,
+      "fxEstimated": false,
+      "pricedCount": 1,
+      "unpricedCount": 0,
+      "usdExposureInr": 0,
+      "incomplete": false
+    }
+  },
+  "zeroBrokerCost": {
+    "dashboard": {
+      "investedInr": 0,
+      "valueInr": 1200,
+      "pricePnlInr": 1200,
+      "fxPnlInr": null,
+      "fxEstimated": false,
+      "pricedCount": 1,
+      "unpricedCount": 0,
+      "usdExposureInr": 0,
+      "incomplete": false
+    },
+    "historyPnl": null
+  },
+  "globalExportDuplicate": {
+    "csv": [
+      "Ticker,Stock Name,Sector,Entry Date,Entry Price,CMP,52W High,52W Low,Quantity,Exit Price,Exit Date,Status,Currency,Invested Value,Current/Final Value,P&L,Open Value INR,Coverage",
+      "HEROMOTORS,Synthetic equity,,2026-01-01,100,120,,,10,,,Active,INR,1000,1200,200,1200,INR reference value",
+      " heromotors.NS ,Synthetic equity,,2026-01-01,100,120,,,10,,,Active,INR,1000,1200,200,1200,INR reference value"
+    ],
+    "xlsxRows": [
+      {
+        "Ticker": "HEROMOTORS",
+        "Currency": "INR",
+        "Stock Name": "Synthetic equity",
+        "Sector": "",
+        "Entry Date": "2026-01-01",
+        "Entry Price": 100,
+        "CMP": 120,
+        "52W High": "",
+        "52W Low": "",
+        "Quantity": 10,
+        "Exit Price": "",
+        "Exit Date": "",
+        "Status": "Active",
+        "Invested Value": 1000,
+        "Current/Final Value": 1200,
+        "P&L": 200,
+        "Open Value INR": 1200,
+        "Coverage": "INR reference value"
+      },
+      {
+        "Ticker": " heromotors.NS ",
+        "Currency": "INR",
+        "Stock Name": "Synthetic equity",
+        "Sector": "",
+        "Entry Date": "2026-01-01",
+        "Entry Price": 100,
+        "CMP": 120,
+        "52W High": "",
+        "52W Low": "",
+        "Quantity": 10,
+        "Exit Price": "",
+        "Exit Date": "",
+        "Status": "Active",
+        "Invested Value": 1000,
+        "Current/Final Value": 1200,
+        "P&L": 200,
+        "Open Value INR": 1200,
+        "Coverage": "INR reference value"
+      }
+    ]
+  },
+  "globalExportZeroCost": {
+    "csv": [
+      "Ticker,Stock Name,Sector,Entry Date,Entry Price,CMP,52W High,52W Low,Quantity,Exit Price,Exit Date,Status,Currency,Invested Value,Current/Final Value,P&L,Open Value INR,Coverage",
+      "X,X,,2026-06-15,0,120,,,10,,,Active,INR,0,1200,1200,1200,INR reference value"
+    ],
+    "xlsxRows": [
+      {
+        "Ticker": "X",
+        "Currency": "INR",
+        "Stock Name": "X",
+        "Sector": "",
+        "Entry Date": "2026-06-15",
+        "Entry Price": 0,
+        "CMP": 120,
+        "52W High": "",
+        "52W Low": "",
+        "Quantity": 10,
+        "Exit Price": "",
+        "Exit Date": "",
+        "Status": "Active",
+        "Invested Value": 0,
+        "Current/Final Value": 1200,
+        "P&L": 1200,
+        "Open Value INR": 1200,
+        "Coverage": "INR reference value"
+      }
+    ]
+  },
+  "inputs": {
+    "base": {
+      "ticker": "HEROMOTORS",
+      "stockName": "Synthetic equity",
+      "source": "groww",
+      "entryDate": "2026-01-01",
+      "entryPrice": 100,
+      "cmp": 120,
+      "quantity": 10,
+      "market": "NSE",
+      "currency": "INR",
+      "status": "Active"
+    },
+    "sold": {
+      "ticker": "JPL",
+      "stockName": "Synthetic equity",
+      "source": "groww",
+      "entryDate": "2026-01-01",
+      "entryPrice": 100,
+      "cmp": 120,
+      "quantity": 10,
+      "market": "NSE",
+      "currency": "INR",
+      "status": "Sold Profit",
+      "exitPrice": 130,
+      "exitDate": "2026-02-05"
+    },
+    "identicalFills": "Zerodha Symbol,ISIN,Qty,Buy average,Exchange,Trade ID. RELIANCE,INE002A01018,10,100,NSE,A and B.",
+    "partial": "original active 10 plus sale copy of 4, same buy date, price, ticker, source",
+    "broker": "Groww NSE snapshots, 10 per ticker at 100, mark 120. X missing mark or averagePrice=0. No live quote override.",
+    "exports": "Actual ExportPortfolio click handlers. In-memory downloads with SheetJS workbook write/read."
+  }
+}

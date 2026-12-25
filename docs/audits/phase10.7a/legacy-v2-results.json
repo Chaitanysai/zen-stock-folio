@@ -1,0 +1,86 @@
+{
+  "executedAt": "2026-12-24T08:44:46.624Z",
+  "nodeVersion": "v24.22.3",
+  "legacyRef": "cdd1f44a1bd8fb4699920425a70f873f953f5c64",
+  "v2Ref": "d884a58729435e906b24c9399b264dc665ff2c46+uncommitted-working-tree",
+  "harnessLocation": "%TEMP%/zf107a/run_compare.mjs and %TEMP%/zf107a/run_extra.mjs (outside tracked repo)",
+  "scenarios": [
+    {
+      "id": "01-opening-first",
+      "name": "Original CSV opening-first (standalone + JPL=6 base)",
+      "legacy": { "route": "statement-parseStatementSheets", "rows": 2, "marketValue": 1200, "realised": 0, "entryDate": [null, null], "entryPrice": [null, null], "statuses": ["Active", "Sold"], "withJplBaseMv": 2400, "withJplBaseRealised": 120 },
+      "v2": { "route": "template-parseRows", "rows": 1, "parseErrors": ["Row 3: Missing exit price for closed trade NODATE"], "openValueInr": 1200, "realisedInr": 0, "entryDate": ["24 Dec 2026"], "withJplBaseOpenValueInr": 1920, "withJplBaseRealisedInr": 120 }
+    },
+    {
+      "id": "02-sale-first",
+      "name": "Original CSV sale-first (standalone + JPL=6 base)",
+      "legacy": { "route": "statement-parseStatementSheets", "rows": 2, "marketValue": 1200, "realised": 0, "entryDate": [null, null], "entryPrice": [null, null], "statuses": ["Sold", "Active"], "withJplBaseMv": 2400, "withJplBaseRealised": 120 },
+      "v2": { "route": "template-parseRows", "rows": 2, "parseErrors": [], "openValueInr": 0, "realisedInr": 120, "entryDate": ["24 Dec 2026", "24 Dec 2026"], "issues": ["ambiguous-overlap"], "withJplBaseOpenValueInr": 720, "withJplBaseRealisedInr": 240 }
+    },
+    {
+      "id": "03-shuffled-imports",
+      "name": "Reversed & shuffled 3-row CSV imports (7 orders)",
+      "legacy": "All 7 orders routed via statementImport: 3 rows, marketValue 1800, realised 0 (missing 'entry price' alias -> entryPrice null).",
+      "v2": "Only orders starting with the sale row (sale10-open-alpha: MV 600, realised 300, superseded; sale4-open-alpha: MV 600, realised 120, ambiguous-overlap) parsed all 3 rows; all 5 other orders (opening or ALPHA first) dropped the sale row with 'Missing exit price' and reported MV 1800, realised 0."
+    },
+    {
+      "id": "04-missing-purchase-date",
+      "name": "Missing purchase date (template 10/10 vs Zerodha 10/4)",
+      "legacy": { "templateEqualSaleFirst": { "mv": 1200, "realised": 0, "entryDates": [null, null] }, "zerodhaStatement": { "mv": 1200, "realised": 120, "entryDates": [null, null], "issues": [] } },
+      "v2": { "templateEqualSaleFirst": { "openValueInr": 0, "realisedInr": 300, "entryDates": ["24 Dec 2026", "24 Dec 2026"], "issues": ["superseded"], "allocations": [[0, 1]] }, "zerodhaStatement": { "openValueInr": 0, "realisedInr": 120, "entryDates": ["", ""], "issues": ["ambiguous-overlap"], "allocations": [] } }
+    },
+    {
+      "id": "05-import-timestamp-vs-tx-date",
+      "name": "Import timestamp vs transaction date",
+      "legacy": { "manualEntryDate": "24 Dec 2026", "statementEntryDateKeyPresent": false },
+      "v2": { "manualEntryDate": "24 Dec 2026", "statementEntryDateKeyPresent": true, "statementEntryDateValue": "", "fifoFormatTradeDate": "4-Jan-2026" }
+    },
+    {
+      "id": "06-void-status",
+      "name": "VOID status (template CSV BADSTATE + stored BROKEN)",
+      "legacy": { "templateCsvBadstate": "Active (entryPrice null, MV 1200)", "storedBrokenSnapshot": { "mv": 2400, "realised": 240, "brokenSoldQty": 4, "brokenRemainingQty": 10 } },
+      "v2": { "templateCsvBadstate": "Active (entryPrice 100, openValue 1200, unrealised 200)", "storedBrokenSnapshot": { "openValueInr": 1440, "realisedInr": 240, "brokenActiveQty": 6, "brokenClosedQty": 4, "allocations": [[1, 0], [3, 2]] } }
+    },
+    {
+      "id": "07-cancelled-rejected-statuses",
+      "name": "VOID, Cancelled, Canceled, Rejected, Reversed, Pending, Failed, blank, Sold, Closed, Exit, Sold Profit, Sold Loss, Active",
+      "legacy": "Dialog CSV path ignored Status column (no-exit -> Active, with-exit -> Sold); direct parseRows defaulted first 7 + blank to Active; storedWithParent treated all non-Active values as closed sales (MV 1200, soldQty 4).",
+      "v2": "CSV parseRows defaulted VOID, Cancelled, Canceled, Rejected, Reversed, Pending, Failed, Active, and blank to Active (both with and without exitPrice); Sold, Closed, Exit, Sold Profit, Sold Loss required exitPrice. StoredWithParent treated all non-Active values as closed sales consuming 4 shares (activeQty 6, openValue 720, realised 120)."
+    },
+    {
+      "id": "08-repeated-imports",
+      "name": "Repeated imports (idempotency & conflicts)",
+      "legacy": { "templateDuplicate": { "added": 0, "retained": 1 }, "zerodhaSameFingerprint": { "added": 0, "retained": 1 } },
+      "v2": { "templateDuplicate": { "accepted": 0, "skipped": 1, "conflicts": 0 }, "zerodhaSameTradeId": { "accepted": 0, "skipped": 1 }, "zerodhaConflictingOpening": { "accepted": 0, "conflicts": 1 }, "zerodhaConflictingSale": { "accepted": 1, "conflicts": 0, "note": "retained for ledger conflicting-sale review" }, "sameDayUndatedTemplateReplay": { "accepted": 0, "skipped": 1, "caveat": "Next-day replay would fail dedup because entryDate embeds import date" } }
+    },
+    {
+      "id": "09-multiple-purchases-one-sale",
+      "name": "TWIN (two 10-share openings + one sale of 10 or 4)",
+      "legacy": { "unlinkedSale10": { "mv": 2400, "realised": 300 }, "unlinkedSale4": { "mv": 2400, "realised": 120 }, "linkedToLotASale10": { "mv": 2400, "realised": 300 } },
+      "v2": { "unlinkedSale10": { "openValueInr": 0, "realisedInr": 300, "issues": ["ambiguous-overlap", "ambiguous-overlap"], "orderInvariant": true }, "unlinkedSale4": { "openValueInr": 0, "realisedInr": 120, "issues": ["ambiguous-overlap", "ambiguous-overlap"], "orderInvariant": true }, "linkedToLotASale10": { "openValueInr": 1200, "realisedInr": 300, "issues": ["superseded"], "orderInvariant": true } }
+    },
+    {
+      "id": "10-partial-and-complete-closures",
+      "name": "Linked 4+3, linked 4+6, linked 7+5 over-closed, unlinked dated 10/4 & 10/10",
+      "legacy": { "linked4And3": { "mv": 1200, "realised": 210 }, "linked4And6": { "mv": 1200, "realised": 300 }, "linked7And5": { "mv": 1200, "realised": 360 }, "unlinked10And4": { "mv": 1200, "realised": 120 }, "unlinked10And10": { "mv": 1200, "realised": 300 } },
+      "v2": { "linked4And3": { "openValueInr": 360, "realisedInr": 210, "effectiveQty": 3 }, "linked4And6": { "openValueInr": 0, "realisedInr": 300, "issues": ["superseded"] }, "linked7And5": { "openValueInr": 0, "realisedInr": 360, "issues": ["over-closed"] }, "unlinked10And4": { "openValueInr": 0, "realisedInr": 120, "issues": ["ambiguous-overlap"] }, "unlinked10And10": { "openValueInr": 0, "realisedInr": 300, "issues": ["superseded"] } }
+    },
+    {
+      "id": "11-heromotors-regression",
+      "name": "HEROMOTORS (two identical manual Active rows of 10, phase10.5/ledger.json)",
+      "legacy": { "mv": 2400, "remainingQty": 20, "issues": [] },
+      "v2": { "openValueInr": 1200, "activeQty": 10, "issues": ["duplicate"] }
+    },
+    {
+      "id": "12-jpl-regression",
+      "name": "JPL (10 open + 4 linked sale, phase10.5/ledger.json)",
+      "legacy": { "mv": 1200, "realised": 120, "remainingQty": 10, "boughtQty": 14 },
+      "v2": { "openValueInr": 720, "realisedInr": 120, "effectiveQty": 6, "allocations": "order-invariant ([1,0] open-first, [0,1] sale-first)" }
+    }
+  ],
+  "extraEdgeProbes": {
+    "v2ReconcileBlankDateEqual10": "ambiguous-overlap, no allocation (confirms positions.ts handles genuinely blank dates safely)",
+    "v2ReconcileInvertedDateEqual10": "superseded, allocated [1,0] despite exitDate 2026-01-04 < entryDate 24 Dec 2026 (confirms missing chronology check in positions.ts:288)",
+    "v2ReconcileConflictingOpeningABvsBA": "index 0 wins in both orders (confirms minor order dependence on pre-stored duplicate tradeId openings)"
+  }
+}

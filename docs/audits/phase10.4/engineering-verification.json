@@ -1,0 +1,86 @@
+{
+  "tools": {
+    "app": {
+      "cmd": "node node_modules/typescript/bin/tsc -p tsconfig.app.json --noEmit",
+      "exit": 0
+    },
+    "functions": {
+      "cmd": "node node_modules/typescript/bin/tsc -p tsconfig.functions.json --noEmit",
+      "exit": 0
+    },
+    "lint": {
+      "cmd": "npm.cmd run lint",
+      "exit": 0
+    },
+    "vite-config": {
+      "cmd": "node --test local/vite-config.test.mjs",
+      "exit": 0
+    },
+    "integrated": {
+      "cmd": "node node_modules/vitest/vitest.mjs run --maxWorkers=3 --reporter=verbose --reporter=json --outputFile.json=docs/audits/phase10.4/integrated.json",
+      "exit": 0
+    },
+    "rules": {
+      "cmd": "node local/test-emulators.mjs rules",
+      "exit": 0
+    },
+    "migration": {
+      "cmd": "node local/test-emulators.mjs migration",
+      "exit": 0
+    },
+    "build": {
+      "cmd": "node node_modules/vite/bin/vite.js build --outDir .zf/p104-build-5472 --emptyOutDir=false (synthetic Firebase configuration)",
+      "exit": 0
+    },
+    "strict": {
+      "cmd": "openspec.cmd validate --all --strict --no-interactive",
+      "exit": 1
+    },
+    "npm": {
+      "cmd": "npm.cmd audit --json",
+      "exit": 1
+    },
+    "npm-production": {
+      "cmd": "npm.cmd audit --omit=dev --json",
+      "exit": 0
+    }
+  },
+  "node": "v24.22.3",
+  "integrated": {
+    "passed": 1965,
+    "failed": 0,
+    "skipped": [
+      [
+        "firestore.rules.test.ts",
+        22
+      ],
+      [
+        "authImport.emulator.test.ts",
+        2
+      ],
+      [
+        "firestoreImport.emulator.test.ts",
+        3
+      ]
+    ],
+    "total": 1992,
+    "files": 172
+  },
+  "emulators": {
+    "rules": 22,
+    "migration": 4,
+    "skipped": 1
+  },
+  "uniquePasses": 1991,
+  "viteConfig": 18,
+  "build": {
+    "dir": ".zf/p104-build-5472",
+    "qaChunkMatches": 0,
+    "chunks": [
+      ".zf/p104-build-5472/assets/xlsx-BGhuli8m.js                       500.06 kB │ gzip: 163.12 kB\r",
+      ".zf/p104-build-5472/assets/firestore-Co_Z7jbG.js                  549.36 kB │ gzip: 147.59 kB\r",
+      ".zf/p104-build-5472/assets/Index-CRjzMIl_.js                    1,483.60 kB │ gzip: 429.33 kB\r"
+    ]
+  },
+  "warningLines": 285
+}

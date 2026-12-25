@@ -1,0 +1,35 @@
+{
+  "sourceAndTests": [
+    {
+      "path": "src/lib/statement109d.test.ts",
+      "before": "aeee3d1e793fbfe24f96d4a2d293e249e52fa9a74916ddd98890b03cb7ca4591",
+      "after": "9f23f937b6c4e50b7ce4a9fbb43950c0fb3749914607b904aabab0bece55574c"
+    },
+    {
+      "path": "src/lib/statementImport.ts",
+      "before": "34b8948a96b923f59e088c6c13965c8d694366eb78d69dbcef26defb2c31fc65",
+      "after": "c16622d30fac4905729058e8fd233c4cf452dd0b1cee2134a01405b460c41818"
+    },
+    {
+      "path": "src/lib/portfolio/positions.ts",
+      "before": "ba93f37e09033e10de71af369d9dcfe9a7f5de537876d1a3465421936fd11dae",
+      "after": "e8490992ebaead17e7e276ec81078bae2af75386a99b8b87606b57e5d1643bca"
+    },
+    {
+      "path": "src/pages/Index.tsx",
+      "before": "a34f6bd57de5c42e12c61c1e62cf13bb11f66a51fc258fc36c9cf6ca888bd01d",
+      "after": "31a9a6fdfd988af5c4d67a2cb2e6baeaa9b5a98cd0a8ef769bc96067b6123535"
+    },
+    {
+      "path": "src/lib/portfolio/headerSchema.ts",
+      "before": "250dce710ef6523acf52686c6eb82fe0b1e6e8a96c2391f1a07ec25c53dfc7eb",
+      "after": "53af5c3ecb26cbc5521bf85fb01afec93d840a8e3042e31a1d54190f220d274f"
+    },
+    {
+      "path": "src/components/ExportPortfolio.tsx",
+      "before": "08af5dfe16ac9e69eb0c9cfb9ec6e3fc8b3a9b264d55b2bae8cb73d864c5c435",
+      "after": "5245de6b42ecfee2087654881307c0540af8d14f0769536eb2803ffe3f646de5"
+    }
+  ],
+  "evidenceRoot": "docs/audits/phase10.9g-stage2/"
+}

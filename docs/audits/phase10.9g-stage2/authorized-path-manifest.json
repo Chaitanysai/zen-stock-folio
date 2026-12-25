@@ -1,0 +1,30 @@
+{
+  "proposal": "docs/audits/phase10.9g-stage1/phase109g-remediation-proposal.md",
+  "permitted": [
+    "src/lib/statement109d.test.ts",
+    "src/lib/statementImport.test.ts",
+    "src/lib/portfolio/positions.test.ts",
+    "src/lib/portfolio/csvImport.test.ts",
+    "src/lib/data/parseSnapshot.test.ts",
+    "src/components/ImportTradesDialog.test.tsx",
+    "src/components/ExportPortfolio.test.tsx",
+    "src/lib/statementImport.ts",
+    "src/lib/portfolio/positions.ts",
+    "src/pages/Index.tsx",
+    "src/lib/portfolio/headerSchema.ts",
+    "src/lib/portfolio/csvImport.ts",
+    "src/components/ImportTradesDialog.tsx",
+    "src/lib/portfolio/valuation.ts",
+    "src/components/PortfolioTable.tsx",
+    "src/components/history/PositionHistoryTable.tsx",
+    "src/components/TradeAnalytics.tsx",
+    "src/components/ExportPortfolio.tsx"
+  ],
+  "conditionalExcluded": [
+    "src/data/sampleData.ts",
+    "src/lib/data/parseSnapshot.ts",
+    "src/hooks/usePortfolioSync.ts"
+  ],
+  "protected": "All other paths including fixtures, schemas, sync, configurations and historical audits. No changes to E02 price tolerances or E03 identity resolution.",
+  "scope": "E01 sale control and summary review. E04 shared aliases and admission. Only necessary consumers and regression tests. Evidence under docs/audits/phase10.9g-stage2/"
+}

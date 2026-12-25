@@ -1,0 +1,8 @@
+{
+  "cause": "Unrecognized compact tokens bypassed dictionary and whole-word guard.",
+  "change": "Existing normalized registry now maps exact gross proceeds, sale quantity and direction aliases. Source column decisions retained in parsed blocks. Unknown or invalid directional claims, incomplete sale proceeds and incompatible templates fail closed. Explicit dated mixed-table purchases with buy amount and empty sale columns are preserved. No raw workbook persistence.",
+  "compact": 24,
+  "passed": 24,
+  "correctedStage1Reference": "docs/audits/phase10.9g-stage1/e04-validated-scalar-matrix.json",
+  "expectations": "Standalone paired sale with 2 at 100 and gross 190 closes at 95. Mixed templates rejected. Valid purchases and unrelated words remain unaffected."
+}

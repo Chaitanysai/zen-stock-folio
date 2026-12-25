@@ -1,0 +1,37 @@
+{
+  "priorPause": {
+    "status": "Stopped before implementation under Stage 2 sections 3, 6, 9 and 11. No remediation or engineering verification claimed.",
+    "decision": "Owner selected Option B and distinct execution identities. Stage 1 permitted-stage2-paths.json names the following additional paths for Option B. Stage 2 explicitly protects positions and export and omits the model from its intended boundary.",
+    "dependencies": [
+      {
+        "path": "src/data/sampleData.ts",
+        "lines": "10, 34–54",
+        "scope": "Extend PortfolioStock statementBasis and type separate identity fields and summary provenance. Existing union cannot express a summary-only unresolved balance."
+      },
+      {
+        "path": "src/lib/portfolio/positions.ts",
+        "lines": "152–184, 291–301, 455 onward",
+        "scope": "Exclude unresolved summaries from confirmed positions and produce an explicit review issue. Include execution identity in import filtering and reconciliation. Distinct executions with identical economics under one order can collapse because neither existing key considers executionId."
+      },
+      {
+        "path": "src/components/ExportPortfolio.tsx",
+        "lines": "61–77, 158–176",
+        "scope": "Retain unresolved summaries in both export modes with original and unresolved quantity, zero confirmed quantity, labelled reported values and separate identifiers. Current reconciled filter drops every excluded row."
+      }
+    ],
+    "existingSupport": "PortfolioTable.tsx already reads exclusion reasons and excludes such rows from totals. No redesign or changes to valuation, Index, styles or backend requested.",
+    "checkpoint": "starting-state.json records full Git status, 3312 matching prior hashes, both original workbook and four protected input digests, and current hashes for 19 Stage 1 and 19 Phase 10.9E files. No independent Stage 1 content digest manifest was available for those 38 files."
+  },
+  "resolution": "Owner authorized narrow model, positions and export changes. Prior pause superseded.",
+  "financial": [
+    "Missing-detail scenario still needs acquisition evidence for 144 units.",
+    "Zerodha fee rounding difference 0.0001 and separate adjustment -1113.8782 remain as reported. Execution chronology unavailable.",
+    "Rights error cell excluded. Historical unmapped sales retained."
+  ],
+  "engineering": [
+    "Missing standard build configuration",
+    "Two moderate dependency findings",
+    "27 skipped tests",
+    "Independent review pending, no Stage 3 performed"
+  ]
+}

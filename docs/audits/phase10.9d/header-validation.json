@@ -1,0 +1,70 @@
+{
+  "method": "routing.cjs with synthetic labels on both matrix paths",
+  "collisions": [
+    {
+      "fields": [
+        "Ticker",
+        "Symbol"
+      ],
+      "template": "Conflicting values in duplicate columns mapped to ticker: Ticker / Ticker / Symbol",
+      "statement": "Duplicate symbol columns: Ticker / Ticker / Symbol"
+    },
+    {
+      "fields": [
+        "quantity",
+        "Qty"
+      ],
+      "template": "Conflicting values in duplicate columns mapped to quantity: Quantity / quantity / Qty",
+      "statement": "Duplicate quantity columns: Quantity / quantity / Qty"
+    },
+    {
+      "fields": [
+        "Trade ID",
+        "Trade-ID"
+      ],
+      "template": "Conflicting values in duplicate columns mapped to tradeId: Trade ID / Trade-ID",
+      "statement": "Duplicate tradeId columns: Trade ID / Trade-ID"
+    },
+    {
+      "fields": [
+        "Sell price",
+        "Exit price"
+      ],
+      "template": "Conflicting values in duplicate columns mapped to exitPrice: Sell price / Exit price",
+      "statement": "Duplicate sellPrice columns: Sell price / Exit price"
+    },
+    {
+      "fields": [
+        "Order ID",
+        "order_id"
+      ],
+      "template": "Conflicting values in duplicate columns mapped to orderId: Order ID / order_id",
+      "statement": "Duplicate orderId columns: Order ID / order_id"
+    },
+    {
+      "fields": [
+        "ENTRY PRICE",
+        "Buy Price"
+      ],
+      "template": "Conflicting values in duplicate columns mapped to entryPrice: Entry Price / ENTRY PRICE / Buy Price",
+      "statement": "Duplicate buyPrice columns: Entry Price / ENTRY PRICE / Buy Price"
+    },
+    {
+      "fields": [
+        "ISIN",
+        "isin!"
+      ],
+      "template": "Conflicting values in duplicate columns mapped to isin: ISIN / ISIN / isin!",
+      "statement": "Duplicate isin columns: ISIN / ISIN / isin!"
+    },
+    {
+      "fields": [
+        "Quantity",
+        "Quantity"
+      ],
+      "template": "Conflicting values in duplicate columns mapped to quantity: Quantity / Quantity / Quantity",
+      "statement": "Duplicate quantity columns: Quantity / Quantity / Quantity"
+    }
+  ],
+  "exception": "A paired Buy Quantity and Sell Quantity is checked for equality as separate legs. Notes are not financial identifiers."
+}

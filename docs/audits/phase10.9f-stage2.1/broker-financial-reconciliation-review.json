@@ -1,0 +1,143 @@
+{
+  "priorIndependentReference": {
+    "method": "ZIP XML cell addresses with decimal arithmetic. No application or SheetJS computations.",
+    "groww": {
+      "rows": 367,
+      "matched": 140,
+      "gross": "17546.97",
+      "charges": "12104.17",
+      "net": "5442.80",
+      "unmapped": 19,
+      "historicalContribution": "2225.05",
+      "rights": {
+        "type": "e",
+        "quantity": "1.0",
+        "formula": false,
+        "error": "#NUM!"
+      },
+      "open": "144.0",
+      "cost": "21951.36",
+      "value": "14561.28",
+      "unrealized": "-7390.08"
+    },
+    "zerodha": {
+      "rows": 41,
+      "closed": 40,
+      "gross": "-19168.1300",
+      "fees": "2384.1785",
+      "reported": "2384.1786",
+      "other": "-1113.8782",
+      "open": {
+        "SILVERBEES": "122.0000",
+        "TEMPSENS": "80.0000"
+      },
+      "cost": "80219.7400",
+      "value": "65076.70000000",
+      "unrealized": "-15143.04000000"
+    }
+  },
+  "currentProtectedFixtureRun": {
+    "groww": {
+      "rows": 367,
+      "fees": 12104.17,
+      "net": 5442.8,
+      "gross": 17546.97,
+      "matches": 140,
+      "errors": 0,
+      "open": [
+        [
+          "HEROMOTORS",
+          144
+        ]
+      ],
+      "feeFields": [],
+      "withZTotal": 0
+    },
+    "zerodha": {
+      "rows": 42,
+      "fees": 2384.1786,
+      "net": -21552.3086,
+      "gross": -19168.13,
+      "matches": 0,
+      "errors": 0,
+      "open": [
+        [
+          "SILVERBEES",
+          122
+        ],
+        [
+          "TEMPSENS",
+          80
+        ]
+      ],
+      "feeFields": [],
+      "withZTotal": 0
+    }
+  },
+  "decimalTotals": {
+    "gross": "-1621.1600",
+    "value": "79637.98000000",
+    "cost": "102171.1000",
+    "unrealized": "-22533.12000000"
+  },
+  "quantity": "144 + 122 + 80 = 346",
+  "comparison": "All four fresh original exports agree at reported currency precision. Matched ISIN groups 140/140. No substitution of the altered-detail scenario. Separate component delta 0.0001.",
+  "originalReadback": [
+    {
+      "mode": "reconciled",
+      "format": "CSV",
+      "count": 409,
+      "units": 346,
+      "cost": 102171.1,
+      "value": 79637.98,
+      "unrealized": -22533.12,
+      "realized": -1621.16,
+      "reported": -1621.16,
+      "unresolved": 0,
+      "closed": 19323,
+      "original": 19669
+    },
+    {
+      "mode": "reconciled",
+      "format": "XLSX",
+      "count": 409,
+      "units": 346,
+      "cost": 102171.1,
+      "value": 79637.98,
+      "unrealized": -22533.12,
+      "realized": -1621.16,
+      "reported": -1621.16,
+      "unresolved": 0,
+      "closed": 19323,
+      "original": 19669
+    },
+    {
+      "mode": "raw",
+      "format": "CSV",
+      "count": 409,
+      "units": 346,
+      "cost": 102171.1,
+      "value": 79637.98,
+      "unrealized": -22533.12,
+      "realized": -1621.16,
+      "reported": -1621.16,
+      "unresolved": 0,
+      "closed": 19323,
+      "original": 19669
+    },
+    {
+      "mode": "raw",
+      "format": "XLSX",
+      "count": 409,
+      "units": 346,
+      "cost": 102171.1,
+      "value": 79637.98,
+      "unrealized": -22533.12,
+      "realized": -1621.16,
+      "reported": -1621.16,
+      "unresolved": 0,
+      "closed": 19323,
+      "original": 19669
+    }
+  ]
+}

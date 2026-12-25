@@ -1,0 +1,11 @@
+Ticker,Name,Market,Currency,Source,Position status,Lot status,Counted,Entry date,Entry price,Quantity,Exit date,Exit price,CMP,Cost (native),Result (native),Result INR
+JPL,Synthetic,NSE,INR,Manual,Partially sold,Open,Yes,2026-02-02,100.00,6,,,120.00,600.00,120.00,120.00
+JPL,Synthetic,NSE,INR,Manual,Partially sold,Sold · profit,Yes,2026-02-02,100.00,4,2026-02-05,130.00,,400.00,120.00,120.00
+STALE,COST,NSE,INR,Zerodha,Active,Open,Yes,,100.00,10,,,,1000.00,,
+REVIEW,Synthetic,NSE,INR,Manual,Needs reconciliation,Open,"No: Needs reconciliation: unlinked partial sale overlap, remaining quantity unknown",2026-02-02,100.00,10,,,120.00,,,
+REVIEW,Synthetic,NSE,INR,Manual,Needs reconciliation,Sold · profit,Yes,2026-02-02,100.00,4,2026-02-05,130.00,,400.00,120.00,120.00
+OVER,Synthetic,NSE,INR,Manual,Needs reconciliation,Open,No: Needs reconciliation: linked sales exceed the opening quantity,2026-02-02,100.00,10,,,120.00,,,
+OVER,Synthetic,NSE,INR,Manual,Needs reconciliation,Sold · profit,Yes,2026-02-02,100.00,12,2026-02-05,130.00,,1200.00,360.00,360.00
+COST,COST,NSE,INR,Zerodha,Active,Open,Yes,,100.00,10,,,120.00,1000.00,200.00,200.00
+FULL,Synthetic,NSE,INR,Manual,Closed,Open,No: Open copy of a lot recorded as sold,2026-02-02,100.00,10,,,120.00,,,
+FULL,Synthetic,NSE,INR,Manual,Closed,Sold · profit,Yes,2026-02-02,100.00,10,2026-02-05,130.00,,1000.00,300.00,300.00

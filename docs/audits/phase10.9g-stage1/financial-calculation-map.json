@@ -1,0 +1,77 @@
+{
+  "scope": "Equities in INR at fixture marks. See broker-reconciliation-baseline.json for exact decimal source arithmetic and cross-surface-defect-tracing.json for application outputs.",
+  "metrics": [
+    {
+      "metric": "Original units",
+      "basis": "transaction or snapshot",
+      "authority": "statementImport.ts:286–311, csvImport.ts parseMatrix",
+      "definition": "Reported quantity or separate opening quantity, not necessarily bought flow"
+    },
+    {
+      "metric": "Effective open",
+      "basis": "lot",
+      "authority": "positions.ts:201–445",
+      "definition": "Active indexes only, effective override after valid allocations, else full quantity"
+    },
+    {
+      "metric": "Closed",
+      "basis": "lot",
+      "authority": "positions.ts links, pending and allocations",
+      "definition": "Accepted closed slices, never subtract unlinked aggregate sales a second time"
+    },
+    {
+      "metric": "Unresolved",
+      "basis": "hybrid",
+      "authority": "positions.ts:221,316,401 and ExportPortfolio.tsx:53–77",
+      "definition": "Exclude review rows, 288 flags can describe one 144 exposure"
+    },
+    {
+      "metric": "Acquisition cost",
+      "basis": "position",
+      "authority": "valuation.ts:328 portfolioTotals",
+      "definition": "Known basis x effective units x applicable conversion. Export also calculates original units independently."
+    },
+    {
+      "metric": "Market",
+      "basis": "position",
+      "authority": "Index.tsx:707 and valuation.ts:328",
+      "definition": "Eligible quantity times valid mark converted to INR"
+    },
+    {
+      "metric": "Realised",
+      "basis": "transaction",
+      "authority": "valuation.ts:399, Index.tsx:712–716",
+      "definition": "Valid closed exit less entry times units and rate. Independent oracle sums gross sells less buys."
+    },
+    {
+      "metric": "Unrealised",
+      "basis": "position",
+      "authority": "valuation.ts:253,328",
+      "definition": "Price difference on priced known-cost quantities. FX effects separate. Missing coverage is not zero."
+    },
+    {
+      "metric": "Combined",
+      "basis": "hybrid",
+      "authority": "Index.tsx:724–731 and statementImport.ts:677–680",
+      "definition": "Combined gross across brokers 17546.97 minus 19168.13 = -1621.16. Adding -22533.12 unrealised yields -24154.28 before fees as an analytical sum only. Dashboard keeps components separate."
+    },
+    {
+      "metric": "Charges",
+      "basis": "statement",
+      "authority": "statementImport.ts:674–680",
+      "definition": "Report gross less charges when known. Other credits/debits separate. Do not absorb 0.0001 source residual."
+    },
+    {
+      "metric": "Corporate adjustments",
+      "basis": "source only",
+      "authority": "statementImport.ts:740–765 and statement109d.test.ts",
+      "definition": "Preserve valued historical rows, exclude unsupported zero rights, no inferred adjustment."
+    },
+    {
+      "metric": "Display and export",
+      "basis": "derived",
+      "authority": "Index.tsx:647–662,815,1333–1409, ExportPortfolio.tsx:84–98,139–176",
+      "definition": "History and inspector show row evidence. Holdings uses effective quantities. Charts and risk filter counted inputs. Export recomputes per-row price differences and rounds money cells. Different coverage is intentional, no mismatch measured in 32 projections."
+    }
+  ]
+}

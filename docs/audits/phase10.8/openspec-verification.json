@@ -1,0 +1,25 @@
+{
+  "verifiedAt": "2026-12-24T09:32:04Z",
+  "command": "npx openspec validate --all --strict --no-interactive",
+  "exitCode": 1,
+  "gate": "FAIL",
+  "passed": 6,
+  "failed": 6,
+  "passedChanges": [
+    "phase105-financial-reconciliation",
+    "phase107-transaction-ingestion",
+    "phase6b-completeness",
+    "phase91-visual-corrections",
+    "phase92-table-surfaces",
+    "v2-dashboard-restoration"
+  ],
+  "failedHistoricalChanges": [
+    "c2-production-integration",
+    "fno-direction-costs",
+    "phase6a-integrity",
+    "phase7a-remediation",
+    "zf005-design-governance",
+    "zf007b-shell"
+  ],
+  "note": "No historical changes were deleted, archived, rewritten, or excluded. Gate remains FAIL until owner resolves the six historical delta specifications."
+}

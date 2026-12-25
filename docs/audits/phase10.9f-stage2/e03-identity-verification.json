@@ -1,0 +1,279 @@
+{
+  "dialog": {
+    "test": "identity",
+    "grossMismatch": false,
+    "accepted": true,
+    "ambiguous": false,
+    "duplicate": false,
+    "stored": 1,
+    "active": [
+      {
+        "units": 2,
+        "cost": 200,
+        "tradeId": "10",
+        "status": "Active",
+        "market": "NSE",
+        "execution": "11"
+      }
+    ]
+  },
+  "duplicate": {
+    "test": "punctuation",
+    "grossMismatch": false,
+    "accepted": false,
+    "ambiguous": false,
+    "duplicate": true,
+    "stored": 0,
+    "active": null
+  },
+  "ordering": {
+    "alias": [
+      {
+        "errors": 0,
+        "chosen": "10"
+      },
+      {
+        "errors": 0,
+        "chosen": "11"
+      }
+    ],
+    "period": [
+      {
+        "errors": 1
+      },
+      {
+        "errors": 1
+      }
+    ],
+    "normal": [
+      {
+        "errors": 1
+      },
+      {
+        "errors": 1
+      }
+    ]
+  },
+  "note": "Order probe fixes cells at 10 and 11 while swapping labels. Trade ID follows its own label. Execution, order, transaction and reference have distinct meanings.",
+  "replay": {
+    "price": [
+      {
+        "stored": 2,
+        "open": 0,
+        "units": 0,
+        "sales": 0,
+        "issues": [
+          "conflicting-revision",
+          "conflicting-revision"
+        ],
+        "replayed": 0
+      },
+      {
+        "stored": 2,
+        "open": 0,
+        "units": 0,
+        "sales": 0,
+        "issues": [
+          "conflicting-revision",
+          "conflicting-revision"
+        ],
+        "replayed": 0
+      }
+    ],
+    "quantity": [
+      {
+        "stored": 2,
+        "open": 0,
+        "units": 0,
+        "sales": 0,
+        "issues": [
+          "conflicting-revision",
+          "conflicting-revision"
+        ],
+        "replayed": 0
+      },
+      {
+        "stored": 2,
+        "open": 0,
+        "units": 0,
+        "sales": 0,
+        "issues": [
+          "conflicting-revision",
+          "conflicting-revision"
+        ],
+        "replayed": 0
+      }
+    ],
+    "fills": [
+      {
+        "stored": 2,
+        "open": 2,
+        "units": 20,
+        "sales": 0,
+        "issues": [],
+        "replayed": 0
+      },
+      {
+        "stored": 2,
+        "open": 2,
+        "units": 20,
+        "sales": 0,
+        "issues": [],
+        "replayed": 0
+      }
+    ],
+    "duplicate": [
+      {
+        "stored": 1,
+        "open": 1,
+        "units": 10,
+        "sales": 0,
+        "issues": [],
+        "replayed": 0
+      },
+      {
+        "stored": 1,
+        "open": 1,
+        "units": 10,
+        "sales": 0,
+        "issues": [],
+        "replayed": 0
+      }
+    ],
+    "partial": [
+      {
+        "stored": 2,
+        "open": 1,
+        "units": 6,
+        "sales": 1,
+        "issues": [],
+        "replayed": 0
+      },
+      {
+        "stored": 2,
+        "open": 1,
+        "units": 6,
+        "sales": 1,
+        "issues": [],
+        "replayed": 0
+      }
+    ],
+    "full": [
+      {
+        "stored": 2,
+        "open": 0,
+        "units": 0,
+        "sales": 1,
+        "issues": [
+          "superseded"
+        ],
+        "replayed": 0
+      },
+      {
+        "stored": 2,
+        "open": 0,
+        "units": 0,
+        "sales": 1,
+        "issues": [
+          "superseded"
+        ],
+        "replayed": 0
+      }
+    ],
+    "excess": [
+      {
+        "stored": 2,
+        "open": 0,
+        "units": 0,
+        "sales": 1,
+        "issues": [
+          "over-closed"
+        ],
+        "replayed": 0
+      },
+      {
+        "stored": 2,
+        "open": 0,
+        "units": 0,
+        "sales": 1,
+        "issues": [
+          "over-closed"
+        ],
+        "replayed": 0
+      }
+    ],
+    "parentConflict": [
+      {
+        "stored": 3,
+        "open": 0,
+        "units": 0,
+        "sales": 0,
+        "issues": [
+          "conflicting-revision",
+          "conflicting-revision",
+          "missing-parent"
+        ],
+        "replayed": 0
+      },
+      {
+        "stored": 3,
+        "open": 0,
+        "units": 0,
+        "sales": 0,
+        "issues": [
+          "conflicting-revision",
+          "conflicting-revision",
+          "missing-parent"
+        ],
+        "replayed": 0
+      }
+    ],
+    "unlinked": [
+      {
+        "stored": 3,
+        "open": 0,
+        "units": 0,
+        "sales": 1,
+        "issues": [
+          "ambiguous-overlap",
+          "ambiguous-overlap"
+        ],
+        "replayed": 0
+      },
+      {
+        "stored": 3,
+        "open": 0,
+        "units": 0,
+        "sales": 1,
+        "issues": [
+          "ambiguous-overlap",
+          "ambiguous-overlap"
+        ],
+        "replayed": 0
+      }
+    ]
+  },
+  "properties": {
+    "method": "Engineering assertions via properties.cjs, seeded Fisher-Yates permutations and staged imports in memory",
+    "seed": 1092026,
+    "scenarios": {
+      "partial": 100,
+      "full": 100,
+      "over": 100,
+      "conflicting": 100
+    },
+    "permutations": 1600,
+    "fixtureRuns": {
+      "groww": 30,
+      "zerodha": 30
+    },
+    "failures": 0,
+    "checks": [
+      "Same order with distinct executions",
+      "Conflicting prices, quantities and exact replay",
+      "Retain both versions, count neither",
+      "Stored and incoming union, reverse, split and duplicate batches"
+    ],
+    "additional": "statement109d.test.ts and positions.test.ts"
+  }
+}

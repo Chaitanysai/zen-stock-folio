@@ -1,0 +1,35 @@
+{
+  "seed": 108202612,
+  "generator": "Mulberry32 (independent of Phase 10.6/10.7 LCG 1062412)",
+  "totalRuns": 1220,
+  "equityScenarios": 300,
+  "equityPermutationsPerScenario": 4,
+  "csvShuffledRuns": 20,
+  "csvPermFailures": 0,
+  "sparseXlsxIdentical": true,
+  "failures": [],
+  "fnoCases": [
+    {
+      "side": "long",
+      "expectedGross": -900,
+      "gross": -900,
+      "net": -923,
+      "ok": true
+    },
+    {
+      "side": "short",
+      "expectedGross": 900,
+      "gross": 900,
+      "net": 877,
+      "ok": true
+    },
+    {
+      "side": null,
+      "expectedGross": null,
+      "gross": null,
+      "net": null,
+      "ok": true
+    }
+  ],
+  "fixtureCount": 300
+}

@@ -1,0 +1,38 @@
+{
+  "phase": "10.9C",
+  "verifiedAt": "2026-12-24T11:05:00Z",
+  "existingUnitTestRun": {
+    "command": "npx vitest run src/lib/statementImport.test.ts",
+    "exitCode": 0,
+    "passed": 8,
+    "failed": 0,
+    "durationMs": 17240
+  },
+  "testedComponentsReadOnly": [
+    "src/lib/portfolio/workbookGuard.ts",
+    "src/components/ImportTradesDialog.tsx (isTemplateHeaderRow + exact XLSX.read options)",
+    "src/lib/statementImport.ts (parseStatementSheets + statementPreview)",
+    "src/lib/portfolio/positions.ts (reconcileLots)",
+    "src/lib/portfolio/csvImport.ts (parseMatrix — not routed for either workbook)",
+    "src/lib/portfolio/transactionContract.ts (break-even 'Sold' resolution verified via Groww preview)"
+  ],
+  "matrix": [
+    { "check": "Pre-parse ZIP guard (workbookGuard.ts)", "groww": "PASS (10 entries)", "zerodha": "PASS (18 entries)" },
+    { "check": "XLSX XML parsing (xlsx@0.20.3)", "groww": "PASS (A1:K403, A1:I150)", "zerodha": "PASS (recomputed B1:N79, B1:E59 despite bogus dimension='A1')" },
+    { "check": "Template vs statement routing (isTemplateHeaderRow)", "groww": "PASS (statement)", "zerodha": "PASS (statement)" },
+    { "check": "Broker auto-detection", "groww": "PASS ('groww')", "zerodha": "FAIL ('unknown' on real filename pnl-***099.xlsx; detects 'zerodha' only when filename contains 'zerodha')" },
+    { "check": "Header & multi-block detection", "groww": "PASS (realised block r21 + unrealised block r390; Scrip Level safely skipped)", "zerodha": "PARTIAL (Equity header r20 found; Other Debits & Credits ignored; Open Quantity columns unmapped)" },
+    { "check": "Blank cells preserved", "groww": "PASS (defval: '')", "zerodha": "PASS (defval: '')" },
+    { "check": "Dates normalized safely", "groww": "PASS (ISO YYYY-MM-DD, 0 missing)", "zerodha": "PASS (40/40 blank preserved — zero fabricated today dates)" },
+    { "check": "ISIN preservation", "groww": "PASS (preserved; 6 corporate-action/historical ISINs missing from static listing map)", "zerodha": "PASS (preserved)" },
+    { "check": "Listing resolution without manual venue", "groww": "4/368 auto-resolved (JINDHOT, NSDL BSE-only); 364 skipped as ambiguous NSE/BSE", "zerodha": "0/40 (broker unknown); 1/40 with manual broker='zerodha' (NSDL BSE-only)" },
+    { "check": "Listing resolution WITH manual venue='NSE'", "groww": "PARTIAL: 349/368 (19 rows / 6 ISINs / ₹2,225.05 P&L skipped)", "zerodha": "PARTIAL: 40/40 closed rows (-₹19,168.13 exact match); 0/2 open positions (₹80,219.74 cost lost)" },
+    { "check": "Break-even status ('Sold')", "groww": "PASS (SAKUMA, IFCI -> 'Sold'; INE549A20018 rights row skipped)", "zerodha": "N/A (0 break-even rows)" },
+    { "check": "Unrealised P&L field mapping", "groww": "BUG: 'Unrealised P&L' (-7390.08) mapped to realizedPnl on closed:false open lot (statementImport.ts:196-197,467)", "zerodha": "MISSING: 'Unrealized P&L' unmapped" },
+    { "check": "Reconciliation of open + closed P&L lots", "groww": "GAP: HEROMOTORS (144 open + 9 closed delivery, same buyDate/buyPrice) flagged ambiguous-overlap -> activeCount drops from 1 to 0! Order-reversed identical.", "zerodha": "N/A (no open rows survived parser)" },
+    { "check": "Charges & Other Debits/Credits", "groww": "IGNORED (₹12,104.17 summary banner)", "zerodha": "IGNORED (₹2,384.1786 charges + -₹1,113.8782 Other Debits/Credits)" },
+    { "check": "Duplicate/execution identity detection", "groww": "NOT VERIFIABLE (no tradeId/orderId in file)", "zerodha": "NOT VERIFIABLE (no tradeId/orderId in file)" }
+  ],
+  "standaloneGrowwScripLevelDefect": "If a standalone Scrip Level file were imported, row 49 (INE549A20018 rights issue: buy=0, sell=0, pnl=0) is misclassified as closed=false (open) because no sellDate/sellValue/sellPrice evidence exists.",
+  "noiseExclusionsGroww": "4 harmless non-trade rows (section header 'Unrealised trades' r389 + 3 disclaimer lines r392-394) emitted as 'invalid-quantity' skip messages."
+}

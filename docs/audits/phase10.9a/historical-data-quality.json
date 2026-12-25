@@ -1,0 +1,71 @@
+{
+  "phase": "10.9A",
+  "generatedAt": "2026-12-24T10:15:00Z",
+  "overallDataQuality": "INSUFFICIENT_FOR_REAL_HISTORICAL_REPLAY",
+  "datasetsAssessed": [
+    {
+      "datasetId": "DS-SYN-MIG-01",
+      "classification": "synthetic-fixture",
+      "suitableForRealReplay": false,
+      "confirmedFacts": [
+        "Exists across 32 identical or near-identical copies inside repository/worktree migration fixture paths.",
+        "Primary release copy SHA-256: 64ae6b5900953334cb957a3f50d7643a10b8b8987c156d84795b76a675b0d838 (3,027 bytes)."
+      ],
+      "missingFields": ["Real broker statements", "Live trade IDs", "Real account history", "Production corporate actions"]
+    },
+    {
+      "datasetId": "DS-SYN-QA-01",
+      "classification": "synthetic-qa-only",
+      "suitableForRealReplay": false,
+      "confirmedFacts": [
+        "Contains 14 synthetic equity rows (01-Oct-2026 to 04-Oct-2026), 5 trade setups, 4 watchlist entries, and 5 F&O rows (10-Mar-2025 to 08-Apr-2025).",
+        "Tickers are synthetic QA labels (AURORAINFRA00..01, ZEN2..ZEN11, WEST)."
+      ],
+      "missingFields": ["tradeId", "orderId", "lotId", "parentLotId", "isin", "source"]
+    },
+    {
+      "datasetId": "DS-EXCL-DB-01",
+      "classification": "uninspected-sensitive-backup",
+      "suitableForRealReplay": false,
+      "confirmedFacts": [
+        "File path exists: E:/Projects/Zen-Stock-Folio/app/db_cluster-21-10-2026@15-06-23.backup.gz.",
+        "Timestamp predates the Nov 1–3, 2026 positions.ts and statementImport.ts lineage."
+      ],
+      "missingFields": ["Contents intentionally uninspected and unhashed without explicit owner authorization"]
+    }
+  ],
+  "completenessChecklist": {
+    "missingTransactionDates": "Unassessable on real data (0 real statements). Verified on synthetic fixtures: legacy manual.ts fabricated today's date; legacy statementImport.ts omitted entryDate; V2 Phase 10.7 preserves missing dates as unknown.",
+    "missingTradeIds": "Unassessable on real data. Legacy schema lacked tradeId/orderId/lotId/parentLotId; V2 supports them.",
+    "missingIsins": "INDmoney production mapping audit (2026-11-18) confirms ISIN is parsed by indstocks.ts but omitted from syncPlan.ts open-row construction.",
+    "missingAcquisitionCosts": "Both legacy and V2 represent unknown cost explicitly (null in legacy, costKnown flag in V2).",
+    "missingMarketPrices": "Both legacy and V2 treat 0/missing CMP as unknown market price rather than zero valuation.",
+    "duplicateTransactionIdentities": "Legacy used content fingerprints plus order-dependent occurrence suffixes in brokerImport.ts; V2 enforces fillKey with tradeId and blocks conflicting imports.",
+    "conflictingTransactionStatuses": "Neither legacy nor V2 had real broker statement fixtures containing cancelled/rejected/reversed statuses for end-to-end verification.",
+    "inconsistentAccountIdentities": "Legacy positions.ts grouped by source:market:ticker (no account/connectionId separation); V2 isolates by broker/account.",
+    "brokerMigration": "No real pre-migration/post-migration portfolio export pair located.",
+    "currencyInconsistencies": "No real multi-currency broker statements located; V2 handles explicit Unknown currency.",
+    "corporateActions": "No real split/bonus/merger/delisting fixtures located in authorized project paths.",
+    "splitAndBonusAdjustments": "NOT_AVAILABLE (no historical dataset).",
+    "delistedInstruments": "NOT_AVAILABLE (no historical dataset).",
+    "fnoExpiryAndSettlementRecords": "Only synthetic F&O rows exist (DS-SYN-QA-01 and Phase 10.5/10.8 unit tests); no real broker F&O settlement statements located.",
+    "reversedAndCancelledExecutions": "No real broker statements containing reversed or cancelled executions located.",
+    "partialClosures": "Verified on synthetic fixtures only (JPL 10 open + 4 linked sale)."
+  },
+  "epistemicTaxonomy": {
+    "confirmedHistoricalFacts": [
+      "Historical source code at cdd1f44 (11 extracted modules), obsidian pre-7388ae7, feat/indmoney-sync (16cd88e), and integration/zenfolio-c2 (adc0233).",
+      "Phase 10.7A runtime execution outcomes on synthetic fixtures (legacy-v2-results.json).",
+      "INDmoney mapping audit (2026-11-18) documenting GET /user/profile only on 2026-11-01 and missing exchange/symbol/side in documented API shapes."
+    ],
+    "sourceProvidedValues": ["None from real broker statements (0 recovered)."],
+    "derivedValues": ["Synthetic benchmark outputs computed in Phase 10.7A, 10.7, and 10.8."],
+    "inferredValues": ["None promoted to confirmed facts."],
+    "unknownValues": [
+      "Contents of db_cluster-21-10-2026@15-06-23.backup.gz.",
+      "Actual live INDstocks holdings and trade-book JSON payloads.",
+      "Genuine Groww, Zerodha, Upstox, and Dhan CSV/XLSX statement exports.",
+      "Whether an external pre-Nov-1 repository or cloud backup exists outside authorized local roots."
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "path": "src/components/ImportTradesDialog.tsx",
+  "line": 263,
+  "before": "<p>Only confirmed listings with cost and quantity are imported. P&amp;L uses buy and sale prices before fees. Repeated lots are skipped.</p>",
+  "after": "<p>We import confirmed trades. We may also save unverified opening balances for review, outside confirmed totals. Missing trade details, purchase dates and costs remain unknown. P&amp;L uses buy and sale prices before fees. Repeated lots are skipped.</p>",
+  "beforeSha256": "8c33eeb0b7c49824bb3a81706dd46d76666ff5a6b768c9ea04b1a8cbaac5e828",
+  "afterSha256": "83fce704e33ede5663448742eb9d7ccf4da3d34366c9a43a987f4938d893e8bd",
+  "onlyChangedBytes": "First sentence replaced, all other bytes including controls, classes and line endings unchanged."
+}

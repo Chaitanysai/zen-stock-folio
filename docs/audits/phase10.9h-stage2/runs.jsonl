@@ -1,0 +1,32 @@
+{"command":"node node_modules/vitest/vitest.mjs run --no-cache --maxWorkers=2 --reporter=verbose src/lib/data/parseSnapshot.test.ts","exit":1,"log":"red.log"}
+{"command":"node node_modules/vitest/vitest.mjs run --no-cache --maxWorkers=2 --reporter=verbose src/lib/data/parseSnapshot.test.ts src/lib/data/firestorePortfolioStore.test.ts src/hooks/usePortfolioSync.test.ts functions/api/_lib/firestore.test.ts functions/api/broker/indmoney/sync.test.ts","exit":0,"log":"storage.log"}
+{"command":"node docs/audits/financial-acceptance-fixture/run.cjs docs/audits/phase10.9h-stage2 baseline","exit":1,"log":"baseline.log"}
+{"command":"node docs/audits/financial-acceptance-fixture/run.cjs docs/audits/phase10.9h-stage2 fixture-storage","exit":1,"log":"fixture-storage.log"}
+{"command":"node docs/audits/financial-acceptance-fixture/run.cjs docs/audits/phase10.9h-stage2 fixture-a","exit":1,"log":"fixture-a.log"}
+{"command":"node node_modules/vitest/vitest.mjs run --no-cache --maxWorkers=2 --reporter=verbose src/lib/statement109d.test.ts src/lib/statementImport.test.ts src/lib/portfolio/csvImport src/components/ImportTradesDialog","exit":0,"log":"a-tests.log"}
+{"command":"node docs/audits/financial-acceptance-fixture/run.cjs docs/audits/phase10.9h-stage2 fixture-b","exit":1,"log":"fixture-b.log"}
+{"command":"node node_modules/typescript/bin/tsc --noEmit -p tsconfig.app.json","exit":2,"log":"ts-b.log"}
+{"command":"node node_modules/vitest/vitest.mjs run --no-cache --maxWorkers=2 --reporter=verbose src/lib/portfolio/positions src/components/ExportPortfolio src/lib/statement109d.test.ts","exit":0,"log":"b-tests.log"}
+{"command":"node docs/audits/financial-acceptance-fixture/run.cjs docs/audits/phase10.9h-stage2 fixture-c","exit":0,"log":"fixture-c.log"}
+{"command":"node docs/audits/phase10.9h-stage2/geometry.cjs before","exit":0,"log":"before.log"}
+{"command":"node docs/audits/financial-acceptance-fixture/run.cjs docs/audits/phase10.9h-stage2 fixture-d","exit":0,"log":"fixture-d.log"}
+{"command":"node docs/audits/phase10.9h-stage2/chrome.cjs probe","exit":0,"log":"probe.log"}
+{"command":"node docs/audits/phase10.9h-stage2/matrices.cjs matrix","exit":0,"log":"matrix.log"}
+{"command":"node node_modules/typescript/bin/tsc --noEmit -p tsconfig.functions.json","exit":0,"log":"types-functions.log"}
+{"command":"node node_modules/typescript/bin/tsc --noEmit -p tsconfig.app.json","exit":0,"log":"types-app.log"}
+{"command":"node node_modules/eslint/bin/eslint.js .","exit":0,"log":"lint.log"}
+{"command":"node docs/audits/phase10.9h-stage2/chrome.cjs main","exit":0,"log":"main.log"}
+{"command":"node docs/audits/phase10.9h-stage2/chrome.cjs visual","exit":0,"log":"visual.log"}
+{"command":"node docs/audits/phase10.9h-stage2/geometry.cjs after","exit":0,"log":"after.log"}
+{"command":"node node_modules/vitest/vitest.mjs run --no-cache --maxWorkers=2 --reporter=verbose src/lib/statementImport.test.ts","exit":0,"log":"focus-final.log"}
+{"command":"node node_modules/typescript/bin/tsc --noEmit -p tsconfig.app.json","exit":0,"log":"app-final.log"}
+{"command":"node node_modules/typescript/bin/tsc --noEmit -p tsconfig.functions.json","exit":0,"log":"functions-final.log"}
+{"command":"node docs/audits/phase10.9h-stage2/matrices.cjs matrix-final","exit":0,"log":"matrix-final.log"}
+{"command":"node node_modules/vitest/vitest.mjs run --no-cache --maxWorkers=2 --reporter=verbose src/lib/data/firestorePortfolioStore.test.ts","exit":0,"log":"store-final.log"}
+{"command":"node node_modules/vitest/vitest.mjs run --no-cache --maxWorkers=2 --reporter=verbose src/lib/statement109d.test.ts src/lib/statementImport.test.ts src/lib/portfolio/positions src/lib/portfolio/csvImport src/lib/portfolio/transactionContract src/lib/portfolio/workbookGuard src/components/ImportTradesDialog src/components/ExportPortfolio src/lib/portfolio/valuation.test.ts src/lib/portfolio/pnlCharts.test.ts src/lib/data/parseSnapshot.test.ts src/lib/data/firestorePortfolioStore.test.ts src/hooks/usePortfolioSync.test.ts functions/api/_lib/firestore.test.ts functions/api/broker/indmoney/sync.test.ts src/pages/Index.test.tsx src/lib/config/firebaseConfig.test.ts","exit":0,"log":"integrated.log"}
+{"command":"node docs/audits/phase10.9h-stage2/geometry.cjs geometry-final","exit":0,"log":"geometry-final.log"}
+{"command":"node docs/audits/phase10.9h-stage2/headers.cjs headers-initial","exit":1,"log":"headers-initial.log"}
+{"command":"node docs/audits/phase10.9h-stage2/chrome.cjs main2","exit":0,"log":"main2.log"}
+{"command":"node node_modules/eslint/bin/eslint.js .","exit":0,"log":"eslint-final.log"}
+{"command":"node node_modules/typescript/bin/tsc --noEmit -p tsconfig.app.json","exit":0,"log":"app-tests-final.log"}
+{"command":"node docs/audits/phase10.9h-stage2/chrome.cjs probe2","exit":0,"log":"probe2.log"}

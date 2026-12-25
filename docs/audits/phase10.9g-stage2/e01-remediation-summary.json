@@ -1,0 +1,260 @@
+{
+  "cause": "Deduplication discarded control metadata on identical closed rows. Missing membership made a historical 9-unit sale exclude an unrelated 144-unit opening.",
+  "change": "Copy-on-write enrichment only for an exact no-fill trade duplicate with matching section, economics and incoming same-scope balance control. No economic key changes. Index persists updates with accepted rows even for evidence-only admission. Confirmed matching single summary retained as supporting evidence, never counted as a second position. Review is derived again on reload. Raw export preserves the observation, reconciled export omits it.",
+  "scope": "No bulk rewriting. An old ledger lacking controls needs complete corroboration presented again. No inference from ticker or price alone. Unmatched or conflicting observations remain subject to review.",
+  "results": [
+    {
+      "seq": "CZ",
+      "trace": [
+        [
+          "C",
+          367,
+          0,
+          0
+        ],
+        [
+          "Z",
+          42,
+          0,
+          0
+        ]
+      ],
+      "expect": {
+        "units": 346,
+        "market": 79637.98,
+        "cost": 102171.1,
+        "gross": -1621.16,
+        "unresolved": 0
+      },
+      "actual": {
+        "digest": "fb0d9fcf098881a3a2af80c6bba4a8028a98291592cfc805d82df10f84e68975",
+        "records": 409,
+        "units": 346,
+        "basis": 102171.1,
+        "market": 79637.98,
+        "unrealised": -22533.12,
+        "closed": 406,
+        "closedUnits": 19323,
+        "gross": -1621.16,
+        "issues": [],
+        "controlledSales": 2
+      },
+      "financialMatch": true,
+      "reloadAndReplay": {
+        "digest": "920e5dd4e63282797ff87095974747b8253320e6e1198379ed830613b47149c0",
+        "records": 409,
+        "units": 346,
+        "basis": 102171.1,
+        "market": 79637.98,
+        "unrealised": -22533.12,
+        "closed": 406,
+        "closedUnits": 19323,
+        "gross": -1621.16,
+        "issues": [],
+        "controlledSales": 2
+      },
+      "stable": false
+    },
+    {
+      "seq": "IZ",
+      "trace": [
+        [
+          "I",
+          367,
+          0,
+          0
+        ],
+        [
+          "Z",
+          42,
+          0,
+          0
+        ]
+      ],
+      "expect": {
+        "units": 202,
+        "market": 65076.7,
+        "cost": 80219.74,
+        "gross": -1621.16,
+        "unresolved": 144
+      },
+      "actual": {
+        "digest": "e2f4cab08638a876cf7c0f30328293e40fc930b893ac1881f4bb711b6f245020",
+        "records": 409,
+        "units": 202,
+        "basis": 80219.74,
+        "market": 65076.7,
+        "unrealised": -15143.04,
+        "closed": 406,
+        "closedUnits": 19323,
+        "gross": -1621.16,
+        "issues": [
+          [
+            "summary-unresolved",
+            144
+          ]
+        ],
+        "controlledSales": 0
+      },
+      "financialMatch": true,
+      "reloadAndReplay": {
+        "digest": "e3fdbaec297874eb57e9491478b2299ab50f0ebcaf49f93a78dc895955459f64",
+        "records": 409,
+        "units": 202,
+        "basis": 80219.74,
+        "market": 65076.7,
+        "unrealised": -15143.04,
+        "closed": 406,
+        "closedUnits": 19323,
+        "gross": -1621.16,
+        "issues": [
+          [
+            "summary-unresolved",
+            144
+          ]
+        ],
+        "controlledSales": 0
+      },
+      "stable": false
+    },
+    {
+      "seq": "ICZ",
+      "trace": [
+        [
+          "I",
+          367,
+          0,
+          0
+        ],
+        [
+          "C",
+          1,
+          366,
+          0
+        ],
+        [
+          "Z",
+          42,
+          0,
+          0
+        ]
+      ],
+      "expect": {
+        "units": 346,
+        "market": 79637.98,
+        "cost": 102171.1,
+        "gross": -1621.16,
+        "unresolved": 0
+      },
+      "actual": {
+        "digest": "315fe221664ac2f631af7270eb953822c3bd2fe8bf87a713c1991ae968a4a59f",
+        "records": 410,
+        "units": 346,
+        "basis": 102171.1,
+        "market": 79637.98,
+        "unrealised": -22533.12,
+        "closed": 406,
+        "closedUnits": 19323,
+        "gross": -1621.16,
+        "issues": [
+          [
+            "summary-corroborated",
+            144
+          ]
+        ],
+        "controlledSales": 2
+      },
+      "financialMatch": true,
+      "reloadAndReplay": {
+        "digest": "1d8f47d6f09099925def27b3ead114b7780e791b94554a9982b50a5d9233ac9e",
+        "records": 410,
+        "units": 346,
+        "basis": 102171.1,
+        "market": 79637.98,
+        "unrealised": -22533.12,
+        "closed": 406,
+        "closedUnits": 19323,
+        "gross": -1621.16,
+        "issues": [
+          [
+            "summary-corroborated",
+            144
+          ]
+        ],
+        "controlledSales": 2
+      },
+      "stable": false
+    },
+    {
+      "seq": "CIZ",
+      "trace": [
+        [
+          "C",
+          367,
+          0,
+          0
+        ],
+        [
+          "I",
+          1,
+          366,
+          0
+        ],
+        [
+          "Z",
+          42,
+          0,
+          0
+        ]
+      ],
+      "expect": {
+        "units": 346,
+        "market": 79637.98,
+        "cost": 102171.1,
+        "gross": -1621.16,
+        "unresolved": 0
+      },
+      "actual": {
+        "digest": "315fe221664ac2f631af7270eb953822c3bd2fe8bf87a713c1991ae968a4a59f",
+        "records": 410,
+        "units": 346,
+        "basis": 102171.1,
+        "market": 79637.98,
+        "unrealised": -22533.12,
+        "closed": 406,
+        "closedUnits": 19323,
+        "gross": -1621.16,
+        "issues": [
+          [
+            "summary-corroborated",
+            144
+          ]
+        ],
+        "controlledSales": 2
+      },
+      "financialMatch": true,
+      "reloadAndReplay": {
+        "digest": "1d8f47d6f09099925def27b3ead114b7780e791b94554a9982b50a5d9233ac9e",
+        "records": 410,
+        "units": 346,
+        "basis": 102171.1,
+        "market": 79637.98,
+        "unrealised": -22533.12,
+        "closed": 406,
+        "closedUnits": 19323,
+        "gross": -1621.16,
+        "issues": [
+          [
+            "summary-corroborated",
+            144
+          ]
+        ],
+        "controlledSales": 2
+      },
+      "stable": false
+    }
+  ],
+  "controls": [
+    "1d8f47d6f09099925def27b3ead114b7780e791b94554a9982b50a5d9233ac9e"
+  ]
+}

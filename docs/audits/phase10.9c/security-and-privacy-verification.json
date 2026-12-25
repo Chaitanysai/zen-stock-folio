@@ -1,0 +1,17 @@
+{
+  "phase": "10.9C",
+  "verifiedAt": "2026-12-24T11:05:00Z",
+  "redactionPolicy": {
+    "growwClientName": "WITHHELD ([REDACTED_CLIENT_NAME])",
+    "growwUniqueClientCode": "MASKED (****6467)",
+    "zerodhaClientId": "MASKED (***099)",
+    "docPropsCreator": "WITHHELD ([REDACTED])"
+  },
+  "sanitizedFixtureScanPassed": true,
+  "originalWorkbooksModified": false,
+  "originalWorkbooksCopiedIntoRepo": false,
+  "externalUploadsOrAiCalls": false,
+  "liveBrokerCalls": false,
+  "firestoreOrDatabaseWrites": false,
+  "note": "Private intermediate row dumps (%TEMP%/zenfolio-phase-10.9c/*-rows.private.json) reside outside the repository and should be removed after owner review."
+}

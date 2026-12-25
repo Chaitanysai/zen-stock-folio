@@ -1,0 +1,35 @@
+{
+  "phase": "10.9B",
+  "verifiedAt": "2026-12-24T10:35:00Z",
+  "containerFormat": "gzip (RFC 1952), unencrypted",
+  "databaseFormat": "Plain-text SQL cluster dump produced by pg_dumpall / pg_dump",
+  "databaseEngine": "PostgreSQL 17.6",
+  "dumpTool": "pg_dump version 17.11 (Debian 17.11-1.pgdg12+2)",
+  "encoding": "UTF8",
+  "standardConformingStrings": true,
+  "restrictDirectivePresent": true,
+  "databasesInDump": ["template1", "postgres"],
+  "rolesCount": 14,
+  "hasAlterRolePassword": false,
+  "extensions": [
+    { "name": "pg_stat_statements", "schema": "extensions" },
+    { "name": "pgcrypto", "schema": "extensions" },
+    { "name": "supabase_vault", "schema": "vault" },
+    { "name": "uuid-ossp", "schema": "extensions" }
+  ],
+  "supabaseMigrationMarkers": {
+    "authMigrationsCount": 82,
+    "authMin": "00",
+    "authMax": "20260831180000",
+    "realtimeMigrationsCount": 68,
+    "realtimeMin": "20211116024918",
+    "realtimeMax": "20260218120000",
+    "storageMigrationsCount": 73,
+    "storageLast3": [
+      "list-objects-with-versions",
+      "objects-delete-marker-index",
+      "drop-bucketid-objname-index"
+    ]
+  },
+  "inspectionMethod": "Offline read-only streaming Node.js gunzip to %TEMP%/zenfolio-phase-10.9b/backup.extracted followed by custom read-only SQL DDL/COPY parser. No PostgreSQL server started, no network access, no restoration performed, no live connection."
+}

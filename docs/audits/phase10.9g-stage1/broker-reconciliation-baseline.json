@@ -1,0 +1,71 @@
+{
+  "method": "Exact base 10 with 30 decimal places from protected JSON numeric lexemes. Units times mark, less reported open cost. Gross closed sell minus buy. Absolute cross-sheet residual below 1e-7 per field. No cost or fee correction. XML sheet1 raw values.",
+  "groww": {
+    "rows": 367,
+    "groups": 140,
+    "unique": 140,
+    "matches": 140,
+    "max": "0.00000000002",
+    "buy": "3151307.51",
+    "sale": "3168854.48",
+    "gross": "17546.97",
+    "charges": "12104.17",
+    "summaryMatches": true
+  },
+  "zerodha": {
+    "rows": 41,
+    "buy": "1518011.23",
+    "sale": "1498843.10",
+    "gross": "-19168.13",
+    "C15": "2384.1786",
+    "fees": [
+      "321.0617",
+      "95.6612",
+      "0.00",
+      "0.00",
+      "0.00",
+      "75.9735",
+      "1725.00",
+      "3.0971",
+      "161.00",
+      "2.385"
+    ],
+    "fee": "2384.1785",
+    "delta": "0.0001"
+  },
+  "holdings": {
+    "HEROMOTORS": {
+      "units": "144.00",
+      "cost": "21951.36",
+      "market": "14561.28",
+      "unrealised": "-7390.08"
+    },
+    "SILVERBEES": {
+      "units": "122.00",
+      "cost": "34497.94",
+      "market": "16756.70",
+      "unrealised": "-17741.24"
+    },
+    "TEMPSENS": {
+      "units": "80.00",
+      "cost": "45721.80",
+      "market": "48320.00",
+      "unrealised": "2598.20"
+    }
+  },
+  "complete": {
+    "units": "346.00",
+    "cost": "102171.10",
+    "market": "79637.98",
+    "unrealised": "-22533.12",
+    "gross": "-1621.16"
+  },
+  "incomplete": {
+    "units": "202.00",
+    "cost": "80219.74",
+    "market": "65076.70",
+    "unrealised": "-15143.04",
+    "gross": "-1621.16",
+    "HEROMOTORSReview": "144.00"
+  }
+}

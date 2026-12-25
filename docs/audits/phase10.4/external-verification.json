@@ -1,0 +1,18 @@
+{
+  "X01": {
+    "status": "OWNER ACTION REQUIRED",
+    "reason": "src/lib/migration/authImport.emulator.test.ts:75 explicit skip. Imported account retrieval passes, password sign-in requires approved isolated staging rehearsal."
+  },
+  "X02": {
+    "status": "OWNER ACTION REQUIRED",
+    "reason": "Live sandbox access, registered applications and data permissions/licensing not demonstrated. No provider login or live operation."
+  },
+  "X03": {
+    "status": "NOT VERIFIED",
+    "reason": "Chromium emulation only. Physical iOS/Android, VoiceOver and TalkBack untested."
+  },
+  "X04": {
+    "status": "NOT VERIFIED",
+    "reason": "Three dark calendar CVD simulations and measured focus samples only. Full populated high contrast and colour-vision certification missing."
+  }
+}

@@ -1,0 +1,182 @@
+[
+  {
+    "component": "Statement importer",
+    "previousPath": "src/lib/statementImport.ts (cdd1f44, 878 lines) + src/components/ImportTradesDialog.tsx (cdd1f44, 664 lines)",
+    "previousImplementation": "Dialog ran parseStatementSheets FIRST using sheet_to_json({ header: 1, raw: false, defval: '' }). Detected Groww/Zerodha headers, parsed multiple blocks per sheet, skipped Groww Scrip Level summary when Trade Level covered instruments, resolved ISIN via nseIsinMap.json, preserved missing buyDate (omitted key), preserved unknown cost as null, emitted status 'Sold' when P&L unavailable, generated occurrence-suffixed statementFingerprint without import date, and stored statementPnl.",
+    "currentV2Path": "src/lib/statementImport.ts (uncommitted, 701 lines) + src/components/ImportTradesDialog.tsx (uncommitted, 289 lines)",
+    "currentImplementation": "Dialog runs sheet_to_json({ raw: false }) (NO defval) and parseRows FIRST, then checks first-row keys for template heuristic (ticker|symbol|stock_ticker + entry price + !isin + 1 sheet). Non-template files go to rewritten parseStatementSheets using equityListings.json resolveListing(), adds tradeId/orderId/exchange/currency, returns entryDate: lot.buyDate ?? '' (empty string), rejects buyDate > sellDate, drops 'Sold' status, drops statementFingerprint/assignFingerprints, drops statementPnl, drops ISIN/name fallback resolver, drops Scrip/Trade conflict tolerance (errors if both remain).",
+    "originalDesignOrAlgorithm": "Statement-first matrix parsing with defval:'', multi-block detection, alias dictionary (no 'entry price' or 'status' alias), Groww summary dedup, ISIN map lookup, deterministic occurrence-suffixed fingerprint.",
+    "v2DesignOrAlgorithm": "Template-first sparse-object parsing (F106-01 trigger), then rewritten listing-validated statement engine with tradeId/orderId and strict date/number rejection.",
+    "behaviouralDifferences": [
+      "Routing inverted: cdd1f44 sent headered CSVs through parseStatementSheets first; V2 routes template CSVs through parseRows on sparse SheetJS objects.",
+      "cdd1f44 statementImport lacked 'entry price' and 'status' aliases, so a template CSV sent through it produced entryPrice: null and inferred closed strictly from exit columns (ignoring Status='VOID' or 'Sold Profit').",
+      "V2 statementImport rejects conflicting sellDate < buyDate (line 686) and preserves blank buyDate as '' (line 692), whereas cdd1f44 omitted entryDate key entirely and did not check sellDate < buyDate.",
+      "V2 dropped statementFingerprint (assignFingerprints), statementPnl discrepancy checking, and the 'Sold' status for unknown-P&L closures."
+    ],
+    "regressionIntroduced": "YES (routing order change + sparse sheet_to_json without defval exposes csvImport.ts F106-01 bug; loss of statementFingerprint/statementPnl/'Sold' status). Note: legacy statementImport also lacked 'entry price' alias and had its own issues when given template CSVs.",
+    "reusable": "ADAPT",
+    "restorationRisks": "Blindly copying cdd1f44 statementImport.ts would lose tradeId, orderId, exchange/BSE disambiguation (equityListings.json), invalid-date/number rejection, and sellDate < buyDate validation. Conversely, keeping V2 ImportTradesDialog template-first sparse parsing leaves F106-01 active."
+  },
+  {
+    "component": "Transaction normalizer (template CSV & manual)",
+    "previousPath": "src/lib/portfolio/csvImport.ts (cdd1f44, 196 lines) + src/lib/portfolio/manual.ts (cdd1f44, 73 lines)",
+    "previousImplementation": "csvImport.parseRows took headers from Object.keys(data[0]) (line 103), defaulted unknown status text to 'Active' (line 69-75), parsed numbers via Number()/isFinite(), validated market/currency, and passed entryDate: mapped.entryDate || undefined to manual.buildManualPosition, which defaulted missing entryDate to new Date().toLocaleDateString('en-IN', ...) (lines 55-57).",
+    "currentV2Path": "src/lib/portfolio/csvImport.ts (196 lines, byte-identical logic) + src/lib/portfolio/manual.ts (74 lines, 1-line US_SYMBOL_RE import change)",
+    "currentImplementation": "Exact same code as 21a9251 and cdd1f44. No changes made in Phase 10.5.",
+    "originalDesignOrAlgorithm": "Header discovery from first JS object, substring status classifier with silent Active default, manual-entry fallback to local machine date.",
+    "v2DesignOrAlgorithm": "Unchanged — inherited directly from 21a9251.",
+    "behaviouralDifferences": "None between cdd1f44 and V2 inside csvImport.ts/manual.ts themselves; the difference is that cdd1f44's ImportTradesDialog routed template-like files through parseStatementSheets first, masking these bugs for files matching statement headers.",
+    "regressionIntroduced": "NO regression inside these two files — they are pre-existing defects from 21a9251 (2026-11-01) newly exposed by V2 template-first routing (F106-01), manual date fallback feeding exact-match reconciliation (F106-02), and invalid status defaulting to Active (F106-03).",
+    "reusable": "REIMPLEMENT",
+    "restorationRisks": "Restoring cdd1f44 csvImport.ts or manual.ts preserves all three P1 defects verbatim."
+  },
+  {
+    "component": "Transaction identity",
+    "previousPath": "src/lib/statementImport.ts:assignFingerprints & statementKey (cdd1f44) + src/lib/portfolio/brokerImport.ts:fingerprintOf",
+    "previousImplementation": "Deterministic content fingerprint using source|isin|ticker|normalizedName|buyDate|sellDate|quantity|buyValue|buyPrice|sellValue|sellPrice|realizedPnl + '#occurrence' suffix (never import date or CMP). Template CSV used statementKey(ticker|entryDate|quantity|entryPrice|exitDate). No tradeId, orderId, lotId, or parentLotId fields.",
+    "currentV2Path": "src/lib/portfolio/positions.ts:fillKey, recordKey, buyKey (uncommitted) + src/lib/statementImport.ts (tradeId, orderId) + src/data/sampleData.ts",
+    "currentImplementation": "Two-tier identity: (1) when tradeId is present, fillKey = source|market|canonicalTicker|statementId|tradeId|(open|closed); (2) when tradeId is absent, recordKey includes source, buyKey, isin, statementId, orderId, status, exitPrice, exitDate, currency, costKnown, lotId, parentLotId. Cross-source buyKey detects possible-duplicate.",
+    "originalDesignOrAlgorithm": "Content-based fingerprint with occurrence counter (#0, #1) so identical lots in one statement stay distinct without colliding.",
+    "v2DesignOrAlgorithm": "Broker-supplied tradeId/orderId/statementId/lotId/parentLotId execution identity plus full normalized recordKey fallback.",
+    "behaviouralDifferences": [
+      "Legacy occurrence suffix (#0, #1) depended on row order inside a statement, though two identical rows remained distinct.",
+      "V2 collapses exact identical rows without tradeId as duplicates (HEROMOTORS rule) and uses tradeId to keep economically identical distinct fills separate.",
+      "V2 tracks parentLotId/lotId for explicit partial-sale linking; legacy had no linking concept."
+    ],
+    "regressionIntroduced": "Mixed: V2 identity model is substantially stronger for tradeId/parentLotId and HEROMOTORS dedup, but lost content fingerprinting for re-import replacement planning (statementFingerprint) and did not fix missing entryDate before keying.",
+    "reusable": "ADAPT",
+    "restorationRisks": "Legacy occurrence suffix (#0, #1) changes identity if rows are reordered inside a statement; do not reintroduce order-dependent #occurrence counters."
+  },
+  {
+    "component": "Date handling",
+    "previousPath": "src/lib/statementImport.ts:parseStatementDate (cdd1f44) + src/lib/portfolio/manual.ts + src/lib/data/parseSnapshot.ts:asText + src/lib/portfolio/positions.ts:dayValue",
+    "previousImplementation": "statementImport omitted entryDate when missing (never defaulted to today); parseSnapshot stripped whitespace-only entryDate via asText; positions.ts kept firstEntryDate/lastExitDate as null when absent. HOWEVER: statementImport had a Date.parse() fallback (line 262), and manual.ts still defaulted missing entryDate to today's local en-IN date; syncPlan.ts:276 also defaulted missing entryDate to formatTradeDate(now) with a warning.",
+    "currentV2Path": "src/lib/statementImport.ts:parseStatementDate (ISO YYYY-MM-DD, no Date.parse fallback) + src/lib/portfolio/manual.ts + src/lib/data/parseSnapshot.ts + src/lib/brokers/merge.ts + src/lib/portfolio/positions.ts",
+    "currentImplementation": "statementImport returns ISO YYYY-MM-DD without local TZ shift and removes Date.parse() fallback, storing entryDate: '' when missing; brokers/merge.ts keeps entryDate: '' and acquisitionDateKnown: false. HOWEVER: sampleData.ts reverted entryDate to required string; parseSnapshot.ts removed asText; manual.ts still fabricates local import date (lines 55-57); csvImport.ts passes undefined to manual.ts; positions.ts:288 treats matching entryDate strings as closure proof without chronology check (exitDate >= entryDate); calcHoldingDays (sampleData.ts:201) still defaults unparseable/blank dates to new Date().",
+    "originalDesignOrAlgorithm": "Nullable/absent entryDate? on PortfolioStock in statementImport and parseSnapshot; no fabrication on statement import.",
+    "v2DesignOrAlgorithm": "Mixed: statementImport and brokers/merge preserve missing dates as '', while manual.ts/csvImport.ts/syncPlan.ts/calcHoldingDays fabricate today's date.",
+    "behaviouralDifferences": [
+      "Legacy omitted entryDate key completely ('entryDate' in stock === false); V2 writes entryDate: '' (key present).",
+      "Legacy statementImport formatted dates as 'dd MMM yyyy' and allowed Date.parse fallback; V2 uses ISO 'YYYY-MM-DD' with no Date.parse fallback.",
+      "Legacy had no entryDate-based lot supersession, so manual.ts's fabricated today date did not trigger false closures; V2 positions.ts:288 added entryDate equality matching, turning manual.ts's fabricated date into false closure evidence (F106-02)."
+    ],
+    "regressionIntroduced": "YES — b37a98a reverted entryDate?: string to required entryDate: string and dropped asText in parseSnapshot; positions.ts:288 relies on entryDate equality without provenance (acquisitionDateKnown) or chronology checks.",
+    "reusable": "ADAPT",
+    "restorationRisks": "Adopt legacy optional entryDate? semantics (absent = unknown, separate import timestamp) alongside V2's strict ISO parseStatementDate (no Date.parse fallback) and merge.ts's acquisitionDateKnown flag."
+  },
+  {
+    "component": "Status handling",
+    "previousPath": "src/data/sampleData.ts (cdd1f44) + src/lib/statementImport.ts:toPortfolioStock + src/lib/portfolio/csvImport.ts:parseStatus + src/lib/data/parseSnapshot.ts + src/lib/portfolio/positions.ts:toLot",
+    "previousImplementation": "PortfolioStock.status had 4 values: 'Active' | 'Sold Profit' | 'Sold Loss' | 'Sold' ('Sold' = closed with unknown P&L). statementImport inferred closed purely from sell columns (sellDate/sellPrice/sellValue). parseSnapshot did NOT validate status (spread ...row). csvImport.parseStatus defaulted unknown text to 'Active'. positions.ts:toLot treated closed = stock.status !== 'Active'.",
+    "currentV2Path": "src/data/sampleData.ts + src/lib/statementImport.ts:696 + src/lib/portfolio/csvImport.ts:69-75 + src/lib/data/parseSnapshot.ts:11-26 + src/lib/portfolio/positions.ts:134,179,235,242,301,373,386",
+    "currentImplementation": "b37a98a dropped 'Sold' leaving 3 values: 'Active' | 'Sold Profit' | 'Sold Loss'. csvImport.parseStatus still defaults unknown text (e.g. 'VOID', 'Cancelled', 'Rejected') to 'Active'. parseSnapshot still spreads ...row with zero status validation. positions.ts, ExportPortfolio.tsx, TradeHistory.tsx, TradeAnalytics.tsx, PortfolioTable.tsx, positionHistory.ts, pnlCharts.ts, summaryTiles.ts, valuation.ts, PortfolioCharts.tsx, AIInsights.tsx all test status === 'Active' / status !== 'Active', treating any non-'Active' string (including 'VOID') as a closed sale.",
+    "originalDesignOrAlgorithm": "4-state union ('Active' | 'Sold Profit' | 'Sold Loss' | 'Sold'), closed inferred from exit columns on statements, no runtime status validation on snapshot load, binary !== 'Active' check downstream.",
+    "v2DesignOrAlgorithm": "3-state union (dropped 'Sold'), same unvalidated parseSnapshot, same Active-defaulting parseStatus, same binary !== 'Active' check downstream — now feeding active lot allocation and remaining-quantity subtraction.",
+    "behaviouralDifferences": [
+      "Legacy included 'Sold' to avoid mislabelling unknown-P&L exits as Profit/Loss; V2 lost 'Sold'.",
+      "Both legacy and V2 lacked runtime status validation for 'VOID'/'Cancelled'/'Rejected'/'Reversed'/'Pending' at parseStatus, parseSnapshot, and reconciliation.",
+      "Because legacy positions.ts did not allocate sales against openings, stored 'VOID' booked an extra realised sale without reducing the opening's remaining quantity (MV 2400, realised 240); in V2 positions.ts, stored 'VOID' with parentLotId consumes 4 opening shares AND books +120 realised (MV 1440, realised 240)."
+    ],
+    "regressionIntroduced": "Partial: dropping 'Sold' was a regression from b37a98a; lacking runtime status validation is a shared gap in BOTH legacy and V2 that became far more damaging once V2 added lot allocation (F106-03).",
+    "reusable": "REIMPLEMENT",
+    "restorationRisks": "Restoring cdd1f44 does NOT fix F106-03 (legacy also accepted VOID as Active via csvImport and as closed sale via parseSnapshot/positions.ts)."
+  },
+  {
+    "component": "Lot reconciliation",
+    "previousPath": "src/lib/portfolio/positions.ts (cdd1f44, 869 lines) + src/lib/portfolio/fifo.ts (148 lines)",
+    "previousImplementation": "positions.ts did NOT reconcile sales against openings, did NOT detect duplicates, did NOT handle parentLotId/lotId, and did NOT compute effective remaining quantities. It grouped rows by source:market:ticker and treated every Active row as remaining += qty and every non-Active row as sold += qty. Separately, fifo.ts ran chronological FIFO strictly for INDmoney NSE/INR executions (syncPlan.ts).",
+    "currentV2Path": "src/lib/portfolio/positions.ts (uncommitted, 422 lines) + src/lib/portfolio/fifo.ts (148 lines, unchanged)",
+    "currentImplementation": "Two-pass lot reconciliation: Pass 1 dedups exact rows, tracks tradeId fillKey, retains distinct sale revisions as conflicting-sale. Pass 2 indexes openings and lotIds before allocating sales via parentLotId (with cross-account/cross-broker/missing/invalid/conflicting checks) or exact unlinked match (same source/market/ticker/entryPrice/compatible entryDate + equal qty + tradeId or both dates present). Pass 3 detects over-closed, superseded, partial effectiveQuantities, and cross-source possible-duplicate. fifo.ts remains isolated to INDmoney syncPlan.",
+    "originalDesignOrAlgorithm": "Simple grouping/aggregation (source:market:ticker), assuming each stored row is already an independent, non-overlapping lot.",
+    "v2DesignOrAlgorithm": "Graph/link-based reconciliation (parentLotId + exact-match supersession + duplicate detection + conflict quarantine) before active/closed selection.",
+    "behaviouralDifferences": [
+      "JPL (10 open + 4 linked sale): legacy kept 10 remaining (₹1,200 MV + ₹120 realised); V2 computes 6 remaining (₹720 MV + ₹120 realised).",
+      "HEROMOTORS (2 identical manual Active rows of 10): legacy summed both (₹2,400 MV); V2 dedups exact replay (₹1,200 MV).",
+      "TWIN (2 openings of 10 + 1 unlinked sale of 10): legacy kept 20 remaining (₹2,400 MV + ₹300 realised); V2 flags both openings ambiguous-overlap (₹0 confirmed MV + ₹300 realised).",
+      "Undated Zerodha RELIANCE (10 open + 4 sale): legacy kept 10 remaining (₹1,200 MV + ₹120 realised); V2 flags ambiguous-overlap (₹0 confirmed MV + ₹120 realised).",
+      "V2 still has order sensitivity on conflicting opening tradeIds (first index wins) and lacks chronology validation on positions.ts:288."
+    ],
+    "regressionIntroduced": "NO regression vs legacy on allocation invariants — V2 positions.ts actually fixes major legacy overstatements (JPL, HEROMOTORS, TWIN, RELIANCE). However, it lacks upstream validation (dates, statuses, sparse CSV headers) and has minor tie-break/chronology gaps.",
+    "reusable": "RETAIN V2",
+    "restorationRisks": "Replacing V2 positions.ts with cdd1f44 positions.ts would immediately reintroduce JPL ₹480 overstatement, HEROMOTORS ₹1,200 double-count, TWIN ₹2,400 ambiguity error, and RELIANCE ₹1,200 undated overstatement."
+  },
+  {
+    "component": "Partial sales",
+    "previousPath": "src/lib/portfolio/positions.ts:toLot & toPosition (cdd1f44)",
+    "previousImplementation": "Summed remaining = sum(Active rows) and sold = sum(non-Active rows). Labelled position 'partial' whenever both > 0, but NEVER reduced an Active opening row's remaining quantity by a linked or overlapping sale row. boughtQty became openQty + soldQty (e.g., 10 + 4 = 14 on JPL).",
+    "currentV2Path": "src/lib/portfolio/positions.ts:reconcileLots & effectiveQuantity (uncommitted)",
+    "currentImplementation": "Computes effectiveQuantities = opening.quantity - sum(linked valid sales) when sum < opening.quantity; marks superseded when sum === opening.quantity; excludes opening as over-closed when sum > opening.quantity. Unlinked partial sales (no parentLotId) flag opening as ambiguous-overlap rather than guessing.",
+    "originalDesignOrAlgorithm": "Assumed upstream broker statements had already split open vs sold rows cleanly without overlapping opening balances.",
+    "v2DesignOrAlgorithm": "Explicit parentLotId linking with conservation checks and conservative exclusion of unlinked partial overlaps.",
+    "behaviouralDifferences": "On JPL (10 open + 4 linked sale), legacy reported boughtQty=14, soldQty=4, remainingQty=10 (₹1,200 open). V2 reports effectiveQty=6 (₹720 open), 4 closed (+₹120 realised). On linked 4+3=7 of 10, legacy reported remainingQty=10; V2 reports 3.",
+    "regressionIntroduced": "NO — V2 is strictly more accurate for partial sales. Legacy assumed pre-split lots.",
+    "reusable": "RETAIN V2",
+    "restorationRisks": "Reverting to legacy breaks JPL and every linked partial sale."
+  },
+  {
+    "component": "Duplicate handling",
+    "previousPath": "src/lib/portfolio/brokerImport.ts:planBrokerImport (cdd1f44) + src/lib/statementImport.ts:assignFingerprints & summarisedBy",
+    "previousImplementation": "Three mechanisms: (1) Groww Scrip Level sheet dropped when Trade Level covers all instruments; (2) planBrokerImport replaced all rows for a given broker source (groww or zerodha) on confirmed re-import, preserving other sources; (3) template CSV deduped by statementKey (no status/source/market). No read-time dedup in positions.ts.",
+    "currentV2Path": "src/lib/portfolio/positions.ts:reconcileLots & findDuplicateImports + src/lib/statementImport.ts:summarisedBy + src/pages/Index.tsx:handlePortfolioImport",
+    "currentImplementation": "Import-time findDuplicateImports filters against stored + earlier incoming rows (skips exact duplicates, blocks conflicting opening tradeIds, retains conflicting sale revisions for ledger review). Read-time reconcileLots also dedups exact rows and detects cross-source possible-duplicate. statementImport retains Groww Scrip Level skip and errors if trade/scrip disagree. planBrokerImport source-replacement planner is NOT present.",
+    "originalDesignOrAlgorithm": "Source-authoritative replacement on broker statement re-import (with confirmation checkbox), plus Groww summary dedup.",
+    "v2DesignOrAlgorithm": "Append-and-dedup via fillKey/recordKey plus read-time duplicate exclusion; no broker-statement full-source replacement workflow.",
+    "behaviouralDifferences": [
+      "Legacy did NOT deduplicate pre-stored exact duplicates like HEROMOTORS (₹2,400 vs ₹1,200).",
+      "Legacy supported full-source replacement on confirmed Groww/Zerodha re-import; V2 only appends new/non-duplicate rows (leaving vanished statement rows intact unless deleted manually).",
+      "Legacy statementKey omitted status, source, market, and exitPrice, risking false template collisions."
+    ],
+    "regressionIntroduced": "Mixed: V2 fixed read-time duplicates and conflicting revisions, while losing legacy's confirmed broker-source replacement workflow (planBrokerImport) and confirmation UX.",
+    "reusable": "ADAPT",
+    "restorationRisks": "Do not replace findDuplicateImports with statementKey (too coarse). If owner wants broker re-import replacement back, adapt planBrokerImport on top of tradeId/recordKey identity and validated statuses."
+  },
+  {
+    "component": "Financial valuation",
+    "previousPath": "src/lib/portfolio/valuation.ts (cdd1f44) + src/lib/portfolio/positions.ts:toLot",
+    "previousImplementation": "Used hasKnownCost(stock) (entryPrice !== null && > 0). Zero was never a valid cost. Unpriced sentinel cmp=0 excluded from marketValue/unrealised. Missing FX rate excluded USD rows from INR totals and counted fxExcluded. Closed lots never marked at cmp. All-or-nothing position aggregates returned null when any lot lacked cost/price.",
+    "currentV2Path": "src/lib/portfolio/valuation.ts (471 lines, modified uncommitted)",
+    "currentImplementation": "Added isCostKnown (entryPrice > 0 unless costKnown===false; entryPrice === 0 only if costKnown===true or broker.costKnown===true), unknown market handling (providerMarket, currencyOf returning 'Unknown'), broker.priceKnown===false guard, explicit unknownCostCount, null investedInr/pricePnlInr when all priced rows lack cost, strict positive FX validation (isValidPrice(usdInr)).",
+    "originalDesignOrAlgorithm": "Null-preserving cost model with hasKnownCost, strict positive price check, FX exclusion.",
+    "v2DesignOrAlgorithm": "Flag-based cost model (costKnown) allowing confirmed-zero cost while guarding unconfirmed-zero, plus explicit 'Unknown' currency/market support.",
+    "behaviouralDifferences": [
+      "Legacy encoded unknown cost as entryPrice: null (type-enforced); V2 stores entryPrice: 0 with costKnown: false (runtime-flag-enforced, easy to bypass in raw helpers like sampleData.calcInvestedValue).",
+      "V2 adds BSE/unknown-venue protection (currencyOf can return 'Unknown' instead of forcing NSE/INR)."
+    ],
+    "regressionIntroduced": "Partial: sampleData.ts reverting entryPrice: number | null to entryPrice: number weakened type safety, though valuation.ts isCostKnown covers valuation consumers. Legacy helpers in sampleData.ts (calcInvestedValue, calcProfitLoss, calcWeeklyGainLoss) do NOT check isCostKnown.",
+    "reusable": "RETAIN V2",
+    "restorationRisks": "Reverting valuation.ts loses BSE/unknown-venue safety, confirmed-zero cost support, and broker.priceKnown guards."
+  },
+  {
+    "component": "Portfolio calculations (UI surfaces)",
+    "previousPath": "src/lib/portfolio/positions.ts (summarisePositions, realisedByMonthFromPositions, unrealisedByHolding, outcomeDistribution, sourceBreakdown) + src/pages/Index.tsx (cdd1f44)",
+    "previousImplementation": "Single canonical module (positions.ts) fed Home summary, Portfolio dashboard, charts, outcome distribution, and broker breakdown. Home used homePositions = buildPositions(inrView).positions.",
+    "currentV2Path": "src/pages/Index.tsx + src/lib/portfolio/valuation.ts + src/lib/portfolio/pnlCharts.ts + src/lib/portfolio/summaryTiles.ts + src/lib/portfolio/calculations.ts + src/data/sampleData.ts + src/components/history/positionHistory.ts + src/components/TradeAnalytics.tsx + src/components/TradeHistory.tsx",
+    "currentImplementation": "Calculations are split across 7+ modules: valuation.ts (headline totals), pnlCharts.ts (Charts tab), summaryTiles.ts (Dashboard tiles), positionHistory.ts (All positions), sampleData.ts (calcProfitLoss, getTradeAnalytics, getSectorAllocation — still ignoring isCostKnown!), calculations.ts (legacy pure helpers, still binary status !== 'Active'), TradeHistory.tsx, PortfolioTable.tsx. All rely on status === 'Active' / !== 'Active'.",
+    "originalDesignOrAlgorithm": "Single canonical position engine powering all dashboard and portfolio views.",
+    "v2DesignOrAlgorithm": "Shared reconcileLots output passed into separate per-surface aggregators (valuation, pnlCharts, summaryTiles, positionHistory, TradeAnalytics, ExportPortfolio).",
+    "behaviouralDifferences": [
+      "Reconciliation is centralized in Index.tsx (reconcileLots), but status/date interpretation and P&L helpers are duplicated across multiple modules.",
+      "TradeAnalytics uses sampleData.getTradeAnalytics which calls calcProfitLoss and calcHoldingDays (fabricating new Date() for missing dates and skipping isCostKnown).",
+      "Index.tsx line 720 filters closedStocks via isValidPrice(exitPrice), while PnlCharts uses outcomeDistribution directly on closedPos."
+    ],
+    "regressionIntroduced": "YES (fragmentation of calculation helpers and unguarded sampleData.calcHoldingDays / getTradeAnalytics / calcProfitLoss).",
+    "reusable": "ADAPT",
+    "restorationRisks": "Adopt legacy's single-source-of-truth discipline over V2's reconciled lot view rather than porting legacy buildPositions."
+  },
+  {
+    "component": "Export generation",
+    "previousPath": "src/components/ExportPortfolio.tsx (cdd1f44, 117 lines)",
+    "previousImplementation": "Single export mode (raw stored stocks only). CSV had 11 columns; XLSX had 15 columns (added 52W Low, Invested Value, Current/Final Value, P&L). Handled null cost and cmp=0 sentinel as blank cells.",
+    "currentV2Path": "src/components/ExportPortfolio.tsx (uncommitted, 254 lines) + src/components/history/positionHistory.ts:buildHistoryCsv",
+    "currentImplementation": "Two modes: 'Reconciled ledger' (default) and 'Raw stored records'. Shared typed cell array for both CSV and XLSX, includes Original Quantity, Effective Counted Quantity, Closed Quantity, Unresolved Quantity, Reconciliation Status, Amount Basis, Counted (Yes/Partial/Historical/No), Exclusion Reason, Cost/Price Status, Open Value INR, Coverage, Market, Source, Trade ID, plus F&O sheet. Separate buildHistoryCsv in PositionHistoryTable exports raw lot status with 'Active' vs 'Sold · profit' vs 'Sold · loss'.",
+    "originalDesignOrAlgorithm": "Simple raw-row export with CSV/XLSX column divergence.",
+    "v2DesignOrAlgorithm": "Dual-mode reconciliation-aware export with unified CSV/XLSX schema, explicit quantity conservation columns, and formula-injection guards.",
+    "behaviouralDifferences": [
+      "Legacy exported 11 CSV vs 15 XLSX columns with no reconciliation metadata, no exclusion reasons, no F&O sheet, and no effective remaining quantities.",
+      "V2 exports identical typed columns in both CSV and XLSX with full reconciliation provenance. However, upstream invalid statuses (VOID) and fabricated dates propagate faithfully into exports, and buildHistoryCsv uses a separate binary lotStatus mapping."
+    ],
+    "regressionIntroduced": "NO — V2 ExportPortfolio is far superior. F106 propagation into exports is caused upstream by csvImport/manual/parseSnapshot/positions.",
+    "reusable": "RETAIN V2",
+    "restorationRisks": "Reverting ExportPortfolio would lose reconciled vs raw modes, F&O export, quantity conservation columns, and CSV/XLSX parity."
+  }
+]

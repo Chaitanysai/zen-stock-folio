@@ -1,0 +1,19 @@
+{
+  "verifiedAt": "2026-12-24T09:58:00Z",
+  "checks": [
+    { "name": "Application TypeScript", "command": "node node_modules/typescript/bin/tsc -p tsconfig.app.json --noEmit", "exitCode": 0 },
+    { "name": "Functions TypeScript", "command": "node node_modules/typescript/bin/tsc -p tsconfig.functions.json --noEmit", "exitCode": 0 },
+    { "name": "ESLint", "command": "npm run lint", "exitCode": 0 },
+    { "name": "Vite Config Tests", "command": "node local/vite-config.test.mjs", "exitCode": 0, "passed": 18, "failed": 0, "skipped": 0 },
+    { "name": "Production Build (synthetic non-secret env)", "command": "node node_modules/vite/bin/vite.js build --outDir %TEMP%/zf108-build --emptyOutDir", "exitCode": 0, "modules": 3625, "devChunkLeak": false, "warnings": "2 Rollup PURE-comment warnings in zod/v4, 1 static+dynamic lightweight-charts warning, 3 chunks > 500 kB" },
+    { "name": "Integrated Vitest", "command": "node node_modules/vitest/vitest.mjs run --maxWorkers=3 --reporter=default --reporter=json --outputFile.json=%TEMP%/zf108/vitest.json", "exitCode": 0, "testFiles": { "passed": 171, "skipped": 3, "failed": 0, "total": 174 }, "tests": { "passed": 2035, "skipped": 27, "failed": 0, "total": 2062 }, "durationSeconds": 268.49 },
+    { "name": "Firestore Rules Emulator", "command": "npm run test:rules", "exitCode": 0, "passed": 22, "failed": 0, "skipped": 0 },
+    { "name": "Migration Emulator", "command": "npm run test:migration", "exitCode": 0, "passed": 4, "failed": 0, "skipped": 1, "skipInvestigation": "authImport.emulator.test.ts:10 skips original-password round-trip because firebase-tools auth emulator client sign-in path returns EMAIL_NOT_FOUND for importUsers accounts (reproduced on 13.29.2, 14.11.0, 15.34.1 per source comment); requires staging rehearsal X01." },
+    { "name": "Runtime npm audit", "command": "npm audit --omit=dev --json", "exitCode": 0, "vulnerabilities": 0 },
+    { "name": "Full npm audit", "command": "npm audit --json", "exitCode": 1, "vulnerabilities": 2 },
+    { "name": "Strict OpenSpec (repo-wide)", "command": "npx openspec validate --all --strict --no-interactive", "exitCode": 1, "passed": 6, "failed": 6 },
+    { "name": "Independent Property Suite (Mulberry32 seed 108202612)", "command": "node %TEMP%/zf108/audit108.mjs", "exitCode": 0, "runs": 1220, "failures": 0, "conservationViolations": 0 },
+    { "name": "Independent CSV/XLSX Read-Back", "command": "node %TEMP%/zf108/readback108.mjs", "exitCode": 0, "checksPassed": 10, "checksTotal": 10 }
+  ],
+  "distinctTestNote": "2,035 integrated Vitest passes + 22 rules passes + 4 migration passes = 2,061 distinct automated Vitest test passes; 1 skipped test in authImport.emulator.test.ts is not counted as passing."
+}

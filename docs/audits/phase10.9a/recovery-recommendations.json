@@ -1,0 +1,24 @@
+{
+  "phase": "10.9A",
+  "generatedAt": "2026-12-24T10:15:00Z",
+  "decisionGate": "B. PARTIAL HISTORICAL RECOVERY",
+  "rollbackRecommended": false,
+  "rationale": "Rolling back to cdd1f44 would reintroduce severe financial defects already fixed in V2 (no partial-sale subtraction on JPL, no duplicate detection on HEROMOTORS, no ambiguity quarantine on TWIN, VOID booked as closed sale, fabricated today dates in manual.ts and syncPlan.ts, Object.keys(data[0]) header omission, no account isolation). All five Phase 10.8 P2 defects either also existed in cdd1f44 (F108-01, F108-02, F108-03, F108-04) or concern V2 tradeId features absent in cdd1f44 (F108-05).",
+  "recommendations": [
+    { "target": "src/lib/portfolio/positions.ts", "recommendation": "RETAIN V2", "confidence": "HIGH", "evidence": "Solves JPL, HEROMOTORS, TWIN, undated overlaps, over-closure, and VOID quarantine; legacy lacked all of these.", "risk": "Address F108-05 pre-stored conflicting opening tradeId policy separately." },
+    { "target": "src/lib/portfolio/valuation.ts", "recommendation": "RETAIN V2", "confidence": "HIGH", "evidence": "Preserves unknown cost/price/currency handling and aligns with reconciled quantities.", "risk": "Low." },
+    { "target": "src/lib/portfolio/transactionContract.ts", "recommendation": "RETAIN V2", "confidence": "HIGH", "evidence": "Authoritative status allowlist and orthogonal direction/lifecycle absent in cdd1f44.", "risk": "Low." },
+    { "target": "src/lib/brokers/merge.ts", "recommendation": "RETAIN V2", "confidence": "HIGH", "evidence": "Adds snapshotState, costKnown, priceKnown, acquisitionDateKnown.", "risk": "Low." },
+    { "target": "src/components/ExportPortfolio.tsx", "recommendation": "RETAIN V2", "confidence": "HIGH", "evidence": "Dual-mode raw/reconciled CSV+XLSX with conservation columns.", "risk": "Low." },
+    { "target": "src/lib/portfolio/csvImport.ts", "recommendation": "ADAPT", "confidence": "HIGH", "evidence": "Phase 10.7 matrix parsing beats cdd1f44; narrow fixes needed for F108-01 (identical duplicate headers) and F108-03 (contradictory Sold Profit/Loss).", "risk": "Low." },
+    { "target": "src/components/ImportTradesDialog.tsx", "recommendation": "ADAPT", "confidence": "HIGH", "evidence": "Phase 10.7 explicit partial-import confirmation beats cdd1f44; narrow fix needed for F108-02 (template CSV with ISIN).", "risk": "Low." },
+    { "target": "src/lib/portfolio/manual.ts", "recommendation": "ADAPT", "confidence": "HIGH", "evidence": "Phase 10.7 preserves blank dates; align with F108-03 contradictory label validation.", "risk": "Low." },
+    { "target": "src/lib/portfolio/syncPlan.ts", "recommendation": "ADAPT", "confidence": "HIGH", "evidence": "Fix F108-04 (!isOpen invalid status overwrite + break-even 'Sold'), persist ISIN from NormalizedHolding, and await live INDstocks payload verification.", "risk": "Medium (requires live API contract confirmation per 2026-11-18 audit)." },
+    { "target": "src/lib/statementImport.ts", "recommendation": "RETAIN V2", "confidence": "MEDIUM", "evidence": "Combines legacy multi-block/Groww dedup with V2 strict status, statementPnl, tradeId, and missing-date preservation.", "risk": "Medium until verified against real Groww/Zerodha/Upstox/Dhan statement files." },
+    { "target": "src/lib/data/parseSnapshot.ts", "recommendation": "RETAIN V2", "confidence": "HIGH", "evidence": "Preserves invalid status verbatim with rawStatus and omits blank entryDate.", "risk": "Low." },
+    { "target": "cdd1f44:src/lib/portfolio/brokerImport.ts (planBrokerImport)", "recommendation": "OWNER DECISION REQUIRED", "confidence": "MEDIUM", "evidence": "Legacy replaced whole broker source on re-import; V2 uses incremental findDuplicateImports.", "risk": "Full replacement risks wiping history if user uploads a partial statement." },
+    { "target": "Real broker statements & INDstocks live payloads", "recommendation": "RECOVER DATA", "confidence": "HIGH", "evidence": "0 real statement files and 0 live holdings/trade-book payloads exist locally; needed for genuine historical replay and Upstox/Dhan/INDmoney verification.", "risk": "Blocks proving live broker compatibility (X02)." },
+    { "target": "db_cluster-21-10-2026@15-06-23.backup.gz", "recommendation": "OWNER DECISION REQUIRED", "confidence": "LOW", "evidence": "Excluded without inspection; predates Nov 1–3 financial modules.", "risk": "Sensitive cluster data/credentials." },
+    { "target": "Historical 164-path exclusion manifest", "recommendation": "NOT RECOVERABLE", "confidence": "HIGH", "evidence": "Not present anywhere in searched local project roots or Git refs.", "risk": "Documented gap; must never be fabricated." }
+  ]
+}

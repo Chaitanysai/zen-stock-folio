@@ -1,0 +1,45 @@
+{
+  "source": "Original workbook XML Decimal calculation identical to 10.9E oracle",
+  "reference": {
+    "rows": 367,
+    "matched": 140,
+    "gross": "17546.97",
+    "charges": "12104.17",
+    "net": "5442.80",
+    "unmapped": 19,
+    "historicalContribution": "2225.05",
+    "rights": {
+      "type": "e",
+      "quantity": "1.0",
+      "formula": false,
+      "error": "#NUM!"
+    },
+    "open": "144.0",
+    "cost": "21951.36",
+    "value": "14561.28",
+    "unrealized": "-7390.08"
+  },
+  "measured": {
+    "pending": [],
+    "detected": "groww",
+    "errors": 0,
+    "exclusions": 4,
+    "matched": 140,
+    "rows": 367,
+    "open": 1,
+    "qty": 144,
+    "cost": 21951.36,
+    "reportedCost": 21951.36,
+    "value": 14561.28,
+    "unrealized": -7390.08,
+    "reportedOpen": -7390.08,
+    "gross": 17546.97,
+    "reportedGross": 17546.97,
+    "charges": 12104.17,
+    "net": 5442.8,
+    "undated": 0,
+    "rightsIncluded": false
+  },
+  "comparison": "Cost, value, gross, unrealized, reported charges equal",
+  "coverage": "Groww 368 trade rows, 140 scrip groups, rights excluded, 18 retained unmapped sales"
+}

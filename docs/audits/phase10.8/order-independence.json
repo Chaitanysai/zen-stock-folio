@@ -1,0 +1,13 @@
+{
+  "seed": 108202612,
+  "totalRuns": 1220,
+  "orderDependenceFailures": [],
+  "csvPermFailures": 0,
+  "openingFirstEqualsSaleFirst": true,
+  "sparseXlsxIdentical": true,
+  "preStoredConflictingOpeningTradeIdNote": {
+    "abInvested": 1000,
+    "baInvested": 1500,
+    "orderDependent": true
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "reason": "Decision C and sections 5.6 and 12. Independent raw quarantine observations have no lossless persisted representation.",
+  "request": "PERSISTENCE-APPROVAL.md",
+  "probe": "persistence-verification.json",
+  "exitCodes": [
+    0,
+    0
+  ],
+  "implementationStarted": false,
+  "stage3Ready": false
+}

@@ -1,0 +1,95 @@
+{
+  "tests": [
+    {
+      "id": "R109C-01",
+      "names": [
+        {
+          "name": "R01 identifies structural evidence only",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "id": "R109C-02",
+      "names": [
+        {
+          "name": "R02/03/04 zerodha reconciles after storage",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "id": "R109C-04",
+      "names": [
+        {
+          "name": "R02/03/04 groww reconciles after storage",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "id": "R109C-06",
+      "names": [
+        {
+          "name": "typed cells never conflate blanks, errors and cached numbers",
+          "pass": true
+        },
+        {
+          "name": "R06 exposes the rights exception even on a suppressed summary",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "id": "F108-03",
+      "names": [
+        {
+          "name": "F03 derives labels numerically",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "id": "F108-05",
+      "names": [
+        {
+          "name": "F05 preserves every incompatible revision without a winner",
+          "pass": true
+        }
+      ]
+    }
+  ],
+  "probes": {
+    "reversedZerodhaMisleadingName": "zerodha",
+    "opens": [],
+    "reversedHistorical": 18,
+    "quarantined": true,
+    "errorWarning": true,
+    "formula": "formula-error",
+    "breakeven": "Sold",
+    "collision": {
+      "label": "collision",
+      "stored": 2,
+      "active": 0,
+      "issues": [
+        "conflicting-revision",
+        "conflicting-revision"
+      ],
+      "replay": 0
+    }
+  },
+  "explanation": "The first reversed-sheet probe deliberately used a contradictory Groww filename. Empty preview is correct.",
+  "mismatch": [
+    "Conflicting filename and report. Confirm the source."
+  ],
+  "neutralName": [
+    [
+      "SILVERBEES",
+      122
+    ],
+    [
+      "TEMPSENS",
+      80
+    ]
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "ms": 2293,
+  "exit": 0,
+  "command": "node docs/audits/phase10.9g-stage2/protected.cjs"
+}

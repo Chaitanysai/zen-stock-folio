@@ -1,0 +1,149 @@
+{
+  "environment": "Windows PowerShell, Node v24.22.3. Read-only files and memory. No external services or Firestore. No whole-suite rerun. Earlier 10.9F Stage 2.2 failure and retry recorded in historical-implementation-investigation.json.",
+  "vitest": [
+    {
+      "command": "node node_modules/vitest/vitest.mjs run --no-cache --maxWorkers=3 --reporter=verbose src/lib/statement109d.test.ts src/lib/statementImport.test.ts src/lib/portfolio/positions src/lib/portfolio/csvImport src/lib/portfolio/transactionContract src/lib/portfolio/workbookGuard src/components/ImportTradesDialog src/components/ExportPortfolio",
+      "provenance": "Existing run.json and focused.log, verified unchanged. Not rerun.",
+      "exit": 0,
+      "passed": 174,
+      "failed": 0,
+      "skipped": 0,
+      "wallMs": 25362,
+      "durationSeconds": 22.01,
+      "warnings": "No WARN or stderr markers. Some encoded check marks garbled."
+    },
+    {
+      "command": "$dir='docs/audits/phase10.9g-stage1'; $timer=[Diagnostics.Stopwatch]::StartNew(); node node_modules/vitest/vitest.mjs run --no-cache --maxWorkers=2 --reporter=verbose src/lib/data/parseSnapshot.test.ts src/lib/portfolio/valuation.test.ts src/lib/portfolio/pnlCharts.test.ts *> \"$dir/adjacent.log\"; Write-Output \"$LASTEXITCODE $($timer.ElapsedMilliseconds)\"; Get-Content \"$dir/adjacent.log\" -Tail 9",
+      "log": "adjacent.log",
+      "exit": 0,
+      "passed": 57,
+      "failed": 0,
+      "skipped": 0,
+      "wallMs": 7085,
+      "durationSeconds": 5.62,
+      "warnings": "None observed."
+    }
+  ],
+  "evidenceChecks": {
+    "command": "@'\nconst fs=require('fs'),cp=require('child_process'),d='docs/audits/phase10.9g-stage1/',f='docs/audits/phase10.9f',s=f+'-stage3/',read=p=>fs.readFileSync(p,'utf8'),json=p=>JSON.parse(read(p)),save=(p,x)=>fs.writeFileSync(d+p,typeof x==='string'?x:JSON.stringify(x,null,2),{flag:'wx'}),hash=p=>require('crypto').createHash('sha256').update(fs.readFileSync(p)).digest('hex'),git=(...a)=>cp.execFileSync('git',['--no-optional-locks',...a],{encoding:'utf8',maxBuffer:2**26});\nconst order=json(d+'e01-import-order-matrix.json'),h=json(d+'e04-validated-scalar-matrix.json').tests,p=json(d+'protected-regression-status.json'),e=json(d+'export-roundtrips.json').out,selectors=json(d+'cross-surface-defect-tracing.json').rows,b=json(d+'broker-reconciliation-baseline.json'),history=json(d+'historical-implementation-investigation.json'),cases=order.cases;\nlet checks={};function count(label,a,fn){const passed=a.filter(fn).length;checks[label]={passed,failed:a.length-passed,skipped:0}}\ncount('E01 complete financial expectation including standalone sources',cases,v=>v.financialMatch);\ncount('E01 replay numeric and issues',cases,v=>{let {digest:x,...a}=v.actual,{digest:y,...b}=v.reloadAndReplay;return JSON.stringify(a)===JSON.stringify(b)});\ncount('E01 mixed stale summary absent',cases.filter(v=>v.seq.includes('C')&&v.seq.includes('I')),v=>!v.actual.issues.some(([k])=>k==='summary-unresolved'));\ncount('E01 variants',order.vtests,v=>v.actual.units===(v.name.startsWith('reverse')?144:0)&&v.replay===0);\ncount('E04 compact no open units',h.filter(v=>['SaleValue','SalesValue','SoldValue','SellValue'].includes(v.name)),v=>v.units===0);\ncount('E04 order invariance',h.filter(v=>v.order==='last'),v=>h.filter(t=>t.isTemplate===v.isTemplate&&t.name===v.name).every(t=>t.units===v.units&&t.market===v.market&&t.route===v.route&&JSON.stringify(t.csv)===JSON.stringify(v.csv)&&JSON.stringify(t.statement)===JSON.stringify(v.statement)));\ncount('price',p.price.e2,v=>v.verdict);\ncount('protected families',p.tests,v=>v.log.length===1&&read(d+'focused.log').includes('174 passed'));\ncount('collision rejects',p.identity.id.filter(v=>v.expect==='reject'),v=>!v.csv&&!v.status.length);\ncount('serializations vs selectors',e,v=>selectors.some(a=>a.k===v.seq&&a.units===v.units&&a.market===v.market&&a.gross===v.gross));\ncount('oracle',[b.groww.matches===140,b.groww.gross==='17546.97',b.zerodha.gross==='-19168.13',b.zerodha.delta==='0.0001',b.complete.units==='346.00',b.complete.cost==='102171.10',b.complete.market==='79637.98',b.complete.unrealised==='-22533.12',b.complete.gross==='-1621.16',b.incomplete.HEROMOTORSReview==='144.00',b.holdings.SILVERBEES.units==='122.00',b.holdings.TEMPSENS.units==='80.00'],Boolean);\nconsole.log(JSON.stringify(checks));\n'@ | node",
+    "exit": 0,
+    "wallSeconds": 1.5990963,
+    "warnings": "None. Observational counts, including known failures. Exit indicates successful measurement only. Suites overlap.",
+    "results": {
+      "E01 complete financial expectation including standalone sources": {
+        "passed": 28,
+        "failed": 13,
+        "skipped": 0
+      },
+      "E01 replay numeric and issues": {
+        "passed": 41,
+        "failed": 0,
+        "skipped": 0
+      },
+      "E01 mixed stale summary absent": {
+        "passed": 0,
+        "failed": 26,
+        "skipped": 0
+      },
+      "E01 variants": {
+        "passed": 9,
+        "failed": 0,
+        "skipped": 0
+      },
+      "E04 compact no open units": {
+        "passed": 0,
+        "failed": 24,
+        "skipped": 0
+      },
+      "E04 order invariance": {
+        "passed": 120,
+        "failed": 0,
+        "skipped": 0
+      },
+      "price": {
+        "passed": 20,
+        "failed": 0,
+        "skipped": 0
+      },
+      "protected families": {
+        "passed": 6,
+        "failed": 0,
+        "skipped": 0
+      },
+      "collision rejects": {
+        "passed": 12,
+        "failed": 0,
+        "skipped": 0
+      },
+      "serializations vs selectors": {
+        "passed": 32,
+        "failed": 0,
+        "skipped": 0
+      },
+      "oracle": {
+        "passed": 12,
+        "failed": 0,
+        "skipped": 0
+      }
+    }
+  },
+  "probes": {
+    "reference": "probe-methods-a.json and probe-methods-b.json. Times approximate tool elapsed seconds inclusive of startup. No assertion timeout changes. Observation runs have no intrinsic pass count. See evidenceChecks for scored outcomes.",
+    "runs": [
+      [
+        "base + kit + history",
+        0,
+        6.4,
+        "Earlier exploratory git show b37a98a found missing path. Used actual tree membership."
+      ],
+      [
+        "base + kit + orders",
+        0,
+        4.8,
+        "29 non-identical hashes after date normalization. Numeric replay stable."
+      ],
+      [
+        "base + protected",
+        0,
+        2.9,
+        "Stage 3 probe.cjs filesystem output intercepted. 120 identity shuffles passed, 96 paired sale variations passed, 0 failed and 0 skipped."
+      ],
+      [
+        "base + kit + invalidFirst",
+        0,
+        2.2,
+        "Invalid array-valued template input. Discard first matrix for decisions."
+      ],
+      [
+        "base + kit + scalar",
+        0,
+        2.1,
+        "Corrected scalar input. 360 observations."
+      ],
+      [
+        "base + kit + oracle",
+        0,
+        2,
+        "No warning."
+      ],
+      [
+        "base + kit + initialExportError",
+        1,
+        2.5,
+        "React invalid component warnings, setMode is not a function. Harness failure before evidence."
+      ],
+      [
+        "base + kit + exports",
+        0,
+        3.8,
+        "Fixed only in-memory UI mocks. No warning. 32 output observations."
+      ],
+      [
+        "base + kit + selectors",
+        0,
+        4.1,
+        "8 selector projections. No warning."
+      ]
+    ]
+  }
+}

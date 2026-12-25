@@ -1,0 +1,20 @@
+{
+  "phase": "10.9B",
+  "verifiedAt": "2026-12-24T10:35:00Z",
+  "status": "NOT_AVAILABLE",
+  "brokerSyncRecordsFound": 0,
+  "importHistoryRecordsFound": 0,
+  "brokerPayloadsFound": 0,
+  "nonFinancialTimestampsObserved": {
+    "authUsersCreated": "2026-10-13T10:38:00.699192Z (1 user, email/OTP provider)",
+    "authUsersLastSignIn": "2026-10-13T10:50:59.263289Z",
+    "authUsersUpdated": "2026-10-14T20:20:35.828261Z",
+    "authSessionCreated": "2026-10-13T10:50:59.263778Z",
+    "authSessionLastRefreshed": "2026-10-14T20:20:35.890501Z",
+    "authRefreshTokensPresent": 4,
+    "authRefreshTokenSeqHighWater": 48,
+    "eodPriceCacheFetchedAtRange": ["2026-03-27T06:09:21.211Z", "2026-10-13T10:55:07.142Z"],
+    "eodPriceCacheSource": "yahoo-chart"
+  },
+  "reason": "Zero broker synchronization tables, logs, counts, or payloads exist. The only historical refresh/fetch timestamps belong to Supabase email-OTP auth sessions and Yahoo Chart EOD price-cache fetches."
+}

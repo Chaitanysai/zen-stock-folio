@@ -1,0 +1,184 @@
+{
+  "runs": [
+    {
+      "name": "schema",
+      "exit": 0,
+      "command": "node node_modules/vitest/vitest.mjs run --maxWorkers=3 src/lib/portfolio/csvImport.test.ts -t shared",
+      "counts": [
+        "Test Files  1 skipped (1)",
+        "Tests  16 skipped (16)"
+      ]
+    },
+    {
+      "name": "headers",
+      "exit": 0,
+      "command": "node node_modules/vitest/vitest.mjs run --maxWorkers=3 src/lib/portfolio/csvImport.test.ts -t shared",
+      "counts": [
+        "Test Files  1 passed (1)",
+        "Tests  7 passed | 16 skipped (23)"
+      ]
+    },
+    {
+      "name": "csv",
+      "exit": 0,
+      "command": "node node_modules/vitest/vitest.mjs run --maxWorkers=3 src/lib/portfolio/csvImport.test.ts",
+      "counts": [
+        "Test Files  1 passed (1)",
+        "Tests  47 passed (47)"
+      ]
+    },
+    {
+      "name": "initial",
+      "exit": 0,
+      "command": "node node_modules/vitest/vitest.mjs run --maxWorkers=3 src/lib/statement109d.test.ts src/lib/statementImport.test.ts src/lib/portfolio/positions src/lib/portfolio/csvImport src/lib/portfolio/transactionContract src/lib/portfolio/workbookGuard src/components/ImportTradesDialog src/components/ExportPortfolio",
+      "counts": [
+        "Test Files  8 passed (8)",
+        "Tests  159 passed (159)"
+      ]
+    },
+    {
+      "name": "audit",
+      "exit": 1,
+      "command": "npm.cmd audit --json",
+      "counts": []
+    },
+    {
+      "name": "build",
+      "exit": 1,
+      "command": "npm.cmd run build",
+      "counts": []
+    },
+    {
+      "name": "functions",
+      "exit": 0,
+      "command": "node node_modules/typescript/bin/tsc -p tsconfig.functions.json --noEmit",
+      "counts": []
+    },
+    {
+      "name": "app",
+      "exit": 0,
+      "command": "node node_modules/typescript/bin/tsc -p tsconfig.app.json --noEmit",
+      "counts": []
+    },
+    {
+      "name": "matrix",
+      "exit": 0,
+      "command": "node node_modules/vitest/vitest.mjs run --maxWorkers=3 src/lib/statement109d.test.ts src/lib/statementImport.test.ts src/lib/portfolio/positions src/lib/portfolio/csvImport src/lib/portfolio/transactionContract src/lib/portfolio/workbookGuard src/components/ImportTradesDialog src/components/ExportPortfolio",
+      "counts": [
+        "Test Files  8 passed (8)",
+        "Tests  174 passed (174)"
+      ]
+    },
+    {
+      "name": "app-tests",
+      "exit": 0,
+      "command": "node node_modules/typescript/bin/tsc -p tsconfig.app.json --noEmit",
+      "counts": []
+    },
+    {
+      "name": "synthetic",
+      "exit": 0,
+      "command": "node docs/audits/phase10.8/build.mjs",
+      "counts": []
+    },
+    {
+      "name": "probes",
+      "exit": 0,
+      "command": "node docs/audits/phase10.9f-stage2/probes.cjs",
+      "counts": []
+    },
+    {
+      "name": "properties",
+      "exit": 0,
+      "command": "node docs/audits/phase10.9f-stage2/properties.cjs",
+      "counts": []
+    },
+    {
+      "name": "negative",
+      "exit": 0,
+      "command": "node docs/audits/phase10.9f-stage2/downloads.cjs --negative",
+      "counts": []
+    },
+    {
+      "name": "lint",
+      "exit": 1,
+      "command": "npm.cmd run lint",
+      "counts": []
+    },
+    {
+      "name": "downloads",
+      "exit": 0,
+      "command": "node docs/audits/phase10.9f-stage2/downloads.cjs",
+      "counts": []
+    },
+    {
+      "name": "browser",
+      "exit": 1,
+      "command": "node docs/audits/phase10.9f-stage2/browser.cjs",
+      "counts": []
+    },
+    {
+      "name": "focused-final",
+      "exit": 0,
+      "command": "node node_modules/vitest/vitest.mjs run --maxWorkers=3 src/lib/statement109d.test.ts src/lib/statementImport.test.ts src/lib/portfolio/positions src/lib/portfolio/csvImport src/lib/portfolio/transactionContract src/lib/portfolio/workbookGuard src/components/ImportTradesDialog src/components/ExportPortfolio",
+      "counts": [
+        "Test Files  8 passed (8)",
+        "Tests  174 passed (174)"
+      ]
+    },
+    {
+      "name": "integrated",
+      "exit": 0,
+      "command": "node node_modules/vitest/vitest.mjs run --maxWorkers=3",
+      "counts": [
+        "Test Files  172 passed | 3 skipped (175)",
+        "Tests  2093 passed | 27 skipped (2120)"
+      ]
+    },
+    {
+      "name": "browser-final",
+      "exit": 1,
+      "command": "node docs/audits/phase10.9f-stage2/browser.cjs",
+      "counts": []
+    },
+    {
+      "name": "lint-final",
+      "exit": 0,
+      "command": "npm.cmd run lint",
+      "counts": []
+    },
+    {
+      "name": "browser-inspector",
+      "exit": 0,
+      "command": "node docs/audits/phase10.9f-stage2/browser.cjs",
+      "counts": []
+    },
+    {
+      "name": "audit-online",
+      "exit": 1,
+      "command": "npm.cmd audit --json"
+    },
+    {
+      "name": "oracle",
+      "exit": 0,
+      "command": "python docs/audits/phase10.9f-stage2/oracle.py"
+    }
+  ],
+  "integrated": {
+    "passed": 2093,
+    "skipped": 27,
+    "failed": 0
+  },
+  "focused": {
+    "passed": 174,
+    "skipped": 0,
+    "failed": 0
+  },
+  "limitations": [
+    "Initial schema filter selected nothing, superseded by headers and full focused suite.",
+    "Initial ESLint unnecessary regex escape removed, lint-final passed. Integrated run started before equivalent regex cleanup.",
+    "First browser check required inline quantity at compact width. Second selector matched historical rows too. Final check opens the excluded row inspector at both zooms.",
+    "Production configuration absent, synthetic build passed with annotation, mixed import and large chunk warnings.",
+    "Registry access initially failed. Online audit returned two moderate findings in @tailwindcss/typography and postcss-selector-parser. No upgrades."
+  ]
+}

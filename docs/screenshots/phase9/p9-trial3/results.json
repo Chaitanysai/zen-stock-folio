@@ -1,0 +1,246 @@
+{
+ "hosts": [
+  "http://127.0.0.1:5197",
+  "http://127.0.0.1:9099",
+  "http://127.0.0.1:8188"
+ ],
+ "blocked": [],
+ "errors": [],
+ "results": [
+  {
+   "name": "assistant-open",
+   "theme": "initial",
+   "width": 390,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "holdings",
+   "title": "Holdings"
+  },
+  {
+   "name": "light-1440-overview",
+   "theme": "light",
+   "zoom": 1,
+   "width": 1440,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 1,
+   "targets": [
+    [
+     "A",
+     "",
+     17
+    ]
+   ],
+   "section": "overview",
+   "title": "Dashboard"
+  },
+  {
+   "name": "light-1440-holdings",
+   "theme": "light",
+   "zoom": 1,
+   "width": 1440,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "holdings",
+   "title": "Holdings"
+  },
+  {
+   "name": "light-768-overview",
+   "theme": "light",
+   "zoom": 1,
+   "width": 768,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 1,
+   "targets": [
+    [
+     "A",
+     "",
+     17
+    ]
+   ],
+   "section": "overview",
+   "title": "Dashboard"
+  },
+  {
+   "name": "light-768-holdings",
+   "theme": "light",
+   "zoom": 1,
+   "width": 768,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "holdings",
+   "title": "Holdings"
+  },
+  {
+   "name": "light-zoom200-overview",
+   "theme": "light",
+   "zoom": 2,
+   "keyboard": true,
+   "width": 720,
+   "dpr": 2,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 1,
+   "targets": [
+    [
+     "A",
+     "",
+     17.5
+    ]
+   ],
+   "section": "overview",
+   "title": "Dashboard"
+  },
+  {
+   "name": "light-zoom200-holdings",
+   "theme": "light",
+   "zoom": 2,
+   "keyboard": true,
+   "width": 720,
+   "dpr": 2,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "holdings",
+   "title": "Holdings"
+  },
+  {
+   "name": "dark-1440-overview",
+   "theme": "dark",
+   "zoom": 1,
+   "width": 1440,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 1,
+   "targets": [
+    [
+     "A",
+     "",
+     17
+    ]
+   ],
+   "section": "overview",
+   "title": "Dashboard"
+  },
+  {
+   "name": "dark-1440-holdings",
+   "theme": "dark",
+   "zoom": 1,
+   "width": 1440,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "holdings",
+   "title": "Holdings"
+  },
+  {
+   "name": "dark-768-overview",
+   "theme": "dark",
+   "zoom": 1,
+   "width": 768,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 1,
+   "targets": [
+    [
+     "A",
+     "",
+     17
+    ]
+   ],
+   "section": "overview",
+   "title": "Dashboard"
+  },
+  {
+   "name": "dark-768-holdings",
+   "theme": "dark",
+   "zoom": 1,
+   "width": 768,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "holdings",
+   "title": "Holdings"
+  },
+  {
+   "name": "dark-zoom200-overview",
+   "theme": "dark",
+   "zoom": 2,
+   "keyboard": true,
+   "width": 720,
+   "dpr": 2,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 1,
+   "targets": [
+    [
+     "A",
+     "",
+     17.5
+    ]
+   ],
+   "section": "overview",
+   "title": "Dashboard"
+  },
+  {
+   "name": "dark-zoom200-holdings",
+   "theme": "dark",
+   "zoom": 2,
+   "keyboard": true,
+   "width": 720,
+   "dpr": 2,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "holdings",
+   "title": "Holdings"
+  },
+  {
+   "name": "accent-teal-overview",
+   "theme": "current",
+   "zoom": 1,
+   "width": 1440,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "overview",
+   "title": "Your whole portfolio, calmly in one place."
+  }
+ ]
+}

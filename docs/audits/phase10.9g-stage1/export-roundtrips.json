@@ -1,0 +1,421 @@
+{
+  "method": "Real ExportPortfolio TSX transpiled in memory, React state and DOM/download sinks substituted. CSV Blob and SheetJS workbook serialized in memory and read back via SheetJS. No disk downloads or backend. Fixture marks. E04 proceeds 230 as Stage 3.",
+  "out": [
+    {
+      "seq": "ICZ",
+      "mode": "raw",
+      "format": "csv",
+      "bytes": 135519,
+      "rows": 410,
+      "units": 202,
+      "market": 65076.7,
+      "review": 288,
+      "gross": -1621.16
+    },
+    {
+      "seq": "ICZ",
+      "mode": "raw",
+      "format": "xlsx",
+      "bytes": 732563,
+      "rows": 410,
+      "units": 202,
+      "market": 65076.7,
+      "review": 288,
+      "gross": -1621.16
+    },
+    {
+      "seq": "ICZ",
+      "mode": "reconciled",
+      "format": "csv",
+      "bytes": 120321,
+      "rows": 409,
+      "units": 202,
+      "market": 65076.7,
+      "review": 144,
+      "gross": -1621.16
+    },
+    {
+      "seq": "ICZ",
+      "mode": "reconciled",
+      "format": "xlsx",
+      "bytes": 715103,
+      "rows": 409,
+      "units": 202,
+      "market": 65076.7,
+      "review": 144,
+      "gross": -1621.16
+    },
+    {
+      "seq": "CIZ",
+      "mode": "raw",
+      "format": "csv",
+      "bytes": 135356,
+      "rows": 410,
+      "units": 346,
+      "market": 79637.98,
+      "review": 144,
+      "gross": -1621.16
+    },
+    {
+      "seq": "CIZ",
+      "mode": "raw",
+      "format": "xlsx",
+      "bytes": 732364,
+      "rows": 410,
+      "units": 346,
+      "market": 79637.98,
+      "review": 144,
+      "gross": -1621.16
+    },
+    {
+      "seq": "CIZ",
+      "mode": "reconciled",
+      "format": "csv",
+      "bytes": 120632,
+      "rows": 410,
+      "units": 346,
+      "market": 79637.98,
+      "review": 144,
+      "gross": -1621.16
+    },
+    {
+      "seq": "CIZ",
+      "mode": "reconciled",
+      "format": "xlsx",
+      "bytes": 716820,
+      "rows": 410,
+      "units": 346,
+      "market": 79637.98,
+      "review": 144,
+      "gross": -1621.16
+    },
+    {
+      "seq": "CZ",
+      "mode": "raw",
+      "format": "csv",
+      "bytes": 134638,
+      "rows": 409,
+      "units": 346,
+      "market": 79637.98,
+      "review": 0,
+      "gross": -1621.16
+    },
+    {
+      "seq": "CZ",
+      "mode": "raw",
+      "format": "xlsx",
+      "bytes": 730113,
+      "rows": 409,
+      "units": 346,
+      "market": 79637.98,
+      "review": 0,
+      "gross": -1621.16
+    },
+    {
+      "seq": "CZ",
+      "mode": "reconciled",
+      "format": "csv",
+      "bytes": 119914,
+      "rows": 409,
+      "units": 346,
+      "market": 79637.98,
+      "review": 0,
+      "gross": -1621.16
+    },
+    {
+      "seq": "CZ",
+      "mode": "reconciled",
+      "format": "xlsx",
+      "bytes": 714569,
+      "rows": 409,
+      "units": 346,
+      "market": 79637.98,
+      "review": 0,
+      "gross": -1621.16
+    },
+    {
+      "seq": "IZ",
+      "mode": "raw",
+      "format": "csv",
+      "bytes": 135009,
+      "rows": 409,
+      "units": 202,
+      "market": 65076.7,
+      "review": 144,
+      "gross": -1621.16
+    },
+    {
+      "seq": "IZ",
+      "mode": "raw",
+      "format": "xlsx",
+      "bytes": 730609,
+      "rows": 409,
+      "units": 202,
+      "market": 65076.7,
+      "review": 144,
+      "gross": -1621.16
+    },
+    {
+      "seq": "IZ",
+      "mode": "reconciled",
+      "format": "csv",
+      "bytes": 120321,
+      "rows": 409,
+      "units": 202,
+      "market": 65076.7,
+      "review": 144,
+      "gross": -1621.16
+    },
+    {
+      "seq": "IZ",
+      "mode": "reconciled",
+      "format": "xlsx",
+      "bytes": 715103,
+      "rows": 409,
+      "units": 202,
+      "market": 65076.7,
+      "review": 144,
+      "gross": -1621.16
+    },
+    {
+      "seq": "SaleValue",
+      "mode": "raw",
+      "format": "csv",
+      "bytes": 930,
+      "rows": 1,
+      "units": 2,
+      "market": 210,
+      "review": 0,
+      "gross": 0,
+      "first": [
+        "Active",
+        null
+      ]
+    },
+    {
+      "seq": "SaleValue",
+      "mode": "raw",
+      "format": "xlsx",
+      "bytes": 19474,
+      "rows": 1,
+      "units": 2,
+      "market": 210,
+      "review": 0,
+      "gross": 0,
+      "first": [
+        "Active",
+        ""
+      ]
+    },
+    {
+      "seq": "SaleValue",
+      "mode": "reconciled",
+      "format": "csv",
+      "bytes": 894,
+      "rows": 1,
+      "units": 2,
+      "market": 210,
+      "review": 0,
+      "gross": 0,
+      "first": [
+        "Active",
+        null
+      ]
+    },
+    {
+      "seq": "SaleValue",
+      "mode": "reconciled",
+      "format": "xlsx",
+      "bytes": 19434,
+      "rows": 1,
+      "units": 2,
+      "market": 210,
+      "review": 0,
+      "gross": 0,
+      "first": [
+        "Active",
+        ""
+      ]
+    },
+    {
+      "seq": "SalesValue",
+      "mode": "raw",
+      "format": "csv",
+      "bytes": 930,
+      "rows": 1,
+      "units": 2,
+      "market": 210,
+      "review": 0,
+      "gross": 0,
+      "first": [
+        "Active",
+        null
+      ]
+    },
+    {
+      "seq": "SalesValue",
+      "mode": "raw",
+      "format": "xlsx",
+      "bytes": 19474,
+      "rows": 1,
+      "units": 2,
+      "market": 210,
+      "review": 0,
+      "gross": 0,
+      "first": [
+        "Active",
+        ""
+      ]
+    },
+    {
+      "seq": "SalesValue",
+      "mode": "reconciled",
+      "format": "csv",
+      "bytes": 894,
+      "rows": 1,
+      "units": 2,
+      "market": 210,
+      "review": 0,
+      "gross": 0,
+      "first": [
+        "Active",
+        null
+      ]
+    },
+    {
+      "seq": "SalesValue",
+      "mode": "reconciled",
+      "format": "xlsx",
+      "bytes": 19434,
+      "rows": 1,
+      "units": 2,
+      "market": 210,
+      "review": 0,
+      "gross": 0,
+      "first": [
+        "Active",
+        ""
+      ]
+    },
+    {
+      "seq": "SoldValue",
+      "mode": "raw",
+      "format": "csv",
+      "bytes": 930,
+      "rows": 1,
+      "units": 2,
+      "market": 210,
+      "review": 0,
+      "gross": 0,
+      "first": [
+        "Active",
+        null
+      ]
+    },
+    {
+      "seq": "SoldValue",
+      "mode": "raw",
+      "format": "xlsx",
+      "bytes": 19474,
+      "rows": 1,
+      "units": 2,
+      "market": 210,
+      "review": 0,
+      "gross": 0,
+      "first": [
+        "Active",
+        ""
+      ]
+    },
+    {
+      "seq": "SoldValue",
+      "mode": "reconciled",
+      "format": "csv",
+      "bytes": 894,
+      "rows": 1,
+      "units": 2,
+      "market": 210,
+      "review": 0,
+      "gross": 0,
+      "first": [
+        "Active",
+        null
+      ]
+    },
+    {
+      "seq": "SoldValue",
+      "mode": "reconciled",
+      "format": "xlsx",
+      "bytes": 19434,
+      "rows": 1,
+      "units": 2,
+      "market": 210,
+      "review": 0,
+      "gross": 0,
+      "first": [
+        "Active",
+        ""
+      ]
+    },
+    {
+      "seq": "SellValue",
+      "mode": "raw",
+      "format": "csv",
+      "bytes": 930,
+      "rows": 1,
+      "units": 2,
+      "market": 210,
+      "review": 0,
+      "gross": 0,
+      "first": [
+        "Active",
+        null
+      ]
+    },
+    {
+      "seq": "SellValue",
+      "mode": "raw",
+      "format": "xlsx",
+      "bytes": 19474,
+      "rows": 1,
+      "units": 2,
+      "market": 210,
+      "review": 0,
+      "gross": 0,
+      "first": [
+        "Active",
+        ""
+      ]
+    },
+    {
+      "seq": "SellValue",
+      "mode": "reconciled",
+      "format": "csv",
+      "bytes": 894,
+      "rows": 1,
+      "units": 2,
+      "market": 210,
+      "review": 0,
+      "gross": 0,
+      "first": [
+        "Active",
+        null
+      ]
+    },
+    {
+      "seq": "SellValue",
+      "mode": "reconciled",
+      "format": "xlsx",
+      "bytes": 19434,
+      "rows": 1,
+      "units": 2,
+      "market": 210,
+      "review": 0,
+      "gross": 0,
+      "first": [
+        "Active",
+        ""
+      ]
+    }
+  ]
+}

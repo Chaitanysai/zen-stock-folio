@@ -1,0 +1,44 @@
+{
+  "verifiedAt": "2026-12-24T09:11:31Z",
+  "firestoreRules": {
+    "command": "npm run test:rules",
+    "exitCode": 0,
+    "passed": 22,
+    "failed": 0,
+    "skipped": 0,
+    "evidenceDir": ".zf/7a-rules-7tNSYJ/results.json"
+  },
+  "migrationEmulator": {
+    "command": "npm run test:migration",
+    "exitCode": 0,
+    "passed": 4,
+    "failed": 0,
+    "skipped": 1,
+    "evidenceDir": ".zf/7a-migration-T4YoW4/results.json"
+  },
+  "npmAuditRuntime": {
+    "command": "npm audit --omit=dev --json",
+    "exitCode": 0,
+    "vulnerabilities": { "info": 0, "low": 0, "moderate": 0, "high": 0, "critical": 0, "total": 0 }
+  },
+  "npmAuditAll": {
+    "command": "npm audit --json",
+    "exitCode": 1,
+    "vulnerabilities": { "info": 0, "low": 0, "moderate": 2, "high": 0, "critical": 0, "total": 2 },
+    "packages": ["@tailwindcss/typography", "postcss-selector-parser"],
+    "note": "Pre-existing dev-only moderate findings; no dependency upgrades authorized in Phase 10.7."
+  },
+  "inputAndExportGuards": {
+    "prototypeSafeColumnMap": true,
+    "csvFormulaInjectionGuardPreserved": true,
+    "xlsxNoSharedStringsNoFormulasVerified": true,
+    "maxImportBytesAndRowLimitPreserved": true,
+    "noDevChunkLeakInProductionBuild": true,
+    "noAuthOrRulesModified": true
+  },
+  "browserNetworkIsolation": {
+    "allowedOrigins": ["http://127.0.0.1:5197", "http://127.0.0.1:9099", "http://127.0.0.1:8188"],
+    "blockedExternalRequests": 0,
+    "pageErrors": 0
+  }
+}

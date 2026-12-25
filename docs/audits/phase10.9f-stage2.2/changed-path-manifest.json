@@ -1,0 +1,130 @@
+{
+  "algorithm": "SHA256",
+  "paths": {
+    "src/components/ImportTradesDialog.tsx": {
+      "before": "8c33eeb0b7c49824bb3a81706dd46d76666ff5a6b768c9ea04b1a8cbaac5e828",
+      "after": "83fce704e33ede5663448742eb9d7ccf4da3d34366c9a43a987f4938d893e8bd"
+    },
+    "docs/audits/phase10.9f-stage2.2/accessibility-verification.json": {
+      "before": null,
+      "after": "b1b9f3164818487bdb8ac16c6b73104e6bfcdf2f650cb7419c0747f146c2ad7c"
+    },
+    "docs/audits/phase10.9f-stage2.2/admission-behaviour-verification.json": {
+      "before": null,
+      "after": "7530e7f6666424959eab5af06f00ccc8c6baf05b403c52f00eb8577e473fdb44"
+    },
+    "docs/audits/phase10.9f-stage2.2/app.log": {
+      "before": null,
+      "after": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/audits/phase10.9f-stage2.2/broker-financial-reconciliation.json": {
+      "before": null,
+      "after": "87b65043026aadcb3ffbcc40f333518aa1fafb02edb68a6e77c51bdab826bec0"
+    },
+    "docs/audits/phase10.9f-stage2.2/browser-verification.json": {
+      "before": null,
+      "after": "faea6ab39a716b5c01cbc48c37deaf897f85766b66379d20d1ba52465338b814"
+    },
+    "docs/audits/phase10.9f-stage2.2/browser.log": {
+      "before": null,
+      "after": "6535367de1ffc92b761f9c0b47d4f6883e77f55688c5dc999569ae800282319d"
+    },
+    "docs/audits/phase10.9f-stage2.2/commands.tsv": {
+      "before": null,
+      "after": "e76354f0092741b372bef2384b74d1eeae0b890a5d49fecd727e02e29eb0f63f"
+    },
+    "docs/audits/phase10.9f-stage2.2/compare-dialog.cjs": {
+      "before": null,
+      "after": "bc8261a33f8d9fee8259ae29efe2ec5a962089e20b33b51d1efe37453b64a29b"
+    },
+    "docs/audits/phase10.9f-stage2.2/compare.log": {
+      "before": null,
+      "after": "c9984d0e71625198cdc1f982a44c02c630b1d98d9d67c21046023e30e5880334"
+    },
+    "docs/audits/phase10.9f-stage2.2/dialog-comparison.json": {
+      "before": null,
+      "after": "9cb68041f28d8c687d49aa4ef99e58358a1277ae7a9d7fcc3be66576fe848d28"
+    },
+    "docs/audits/phase10.9f-stage2.2/dialog-message-before-after.json": {
+      "before": null,
+      "after": "72ebd5e5d94dba639055ca7a309ff7d2e47c4a811cac5d00fa96b196050b846c"
+    },
+    "docs/audits/phase10.9f-stage2.2/dialog-observations.json": {
+      "before": null,
+      "after": "81b1f2414ec81eea9ab70d40bc565707cb4da274895f44f5702c01ded17e4af3"
+    },
+    "docs/audits/phase10.9f-stage2.2/dialog.log": {
+      "before": null,
+      "after": "41c1d73be921449fd74e2ce38d07122f870dff65a30d303f33d5c87f319c5212"
+    },
+    "docs/audits/phase10.9f-stage2.2/engineering-verification.json": {
+      "before": null,
+      "after": "f7856949af03fe943542c05113338e386fa4db01b3fa296e6873f96e590c0084"
+    },
+    "docs/audits/phase10.9f-stage2.2/export-verification.json": {
+      "before": null,
+      "after": "6b7dd86a15e2158cbe956e047464be93537b94753ebaffb6e0df7b7e3fadd814"
+    },
+    "docs/audits/phase10.9f-stage2.2/four-blocker-regression-results.json": {
+      "before": null,
+      "after": "2c618ae65ca0805f4675c1af3eef3ef9b262d7fe5a1a929d2a6a4bb14cd1b1c3"
+    },
+    "docs/audits/phase10.9f-stage2.2/historical-baseline-limitations.json": {
+      "before": null,
+      "after": "d793f9b0a3d0994642d339714b8cab167e8f3dfe9a6f0f0d73653844ebc07b9c"
+    },
+    "docs/audits/phase10.9f-stage2.2/IMPORT-ADMISSION-AND-SCOPE-CORRECTION.md": {
+      "before": null,
+      "after": "5bf29612a28e14a5bccf68d0678373569eb4401c95aae8744731e7d62b006702"
+    },
+    "docs/audits/phase10.9f-stage2.2/integrated.log": {
+      "before": null,
+      "after": "990bbe31356f6f83d3dbdbea1472cf34d670532136d9da324025baa9b5c68ef4"
+    },
+    "docs/audits/phase10.9f-stage2.2/lint.log": {
+      "before": null,
+      "after": "021a092208a0b8ebcdf47063a8f7c4eb6ee137d22e385ce582ecd92cb08427b5"
+    },
+    "docs/audits/phase10.9f-stage2.2/observations.log": {
+      "before": null,
+      "after": "37661b3cad08d5b1240638856e18acacdcf42c5e40425f3db683dcd9626e258f"
+    },
+    "docs/audits/phase10.9f-stage2.2/observe-dialog.cjs": {
+      "before": null,
+      "after": "9ae2c93cf1f1cfcdb055410653d31dec157b70d66e610191e36eab4db5f9faed"
+    },
+    "docs/audits/phase10.9f-stage2.2/protected-regression-results.json": {
+      "before": null,
+      "after": "fd0d7e23c4a5c311d18b34374f776cee823ed6f2cf5b7273c122c6f33f4954bb"
+    },
+    "docs/audits/phase10.9f-stage2.2/remaining-blockers.json": {
+      "before": null,
+      "after": "64a63ac438b4eb4d849fbdf910b75dbd700f984681d76ab7532fc1f17e6145eb"
+    },
+    "docs/audits/phase10.9f-stage2.2/repository-checkpoint.json": {
+      "before": null,
+      "after": "8a17d2cca80db300fe051319e233d2696afd4887118747ef02b2568911509473"
+    },
+    "docs/audits/phase10.9f-stage2.2/repository-preservation.json": {
+      "before": null,
+      "after": "d459a01a52ba73d63cae0395796cfa1092d23a9fdceac8633757b6f554170b0f"
+    },
+    "docs/audits/phase10.9f-stage2.2/retry.log": {
+      "before": null,
+      "after": "c88bc6d525b25d5cf22698668284936b65af8bd7f70da0cde8acdc5a5d90bbdf"
+    },
+    "docs/audits/phase10.9f-stage2.2/scope-exception-disposition.json": {
+      "before": null,
+      "after": "33afc7d5d4ae5e238d8841cb926700d39fb1446fa3c1f81c5a7018bc46a01e91"
+    },
+    "docs/audits/phase10.9f-stage2.2/unresolved-position-regression.json": {
+      "before": null,
+      "after": "28e30432ef2fad9c66209d4c068af0db61327558e434e489cf036d54ab3e97b9"
+    },
+    "docs/audits/phase10.9f-stage2.2/changed-path-manifest.json": {
+      "before": null,
+      "after": null
+    }
+  },
+  "exception": "Self hash omitted to avoid recursion."
+}

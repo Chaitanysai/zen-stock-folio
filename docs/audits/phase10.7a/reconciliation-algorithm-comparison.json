@@ -1,0 +1,73 @@
+{
+  "comparison": "Legacy (cdd1f44) vs Current V2 (d884a58 + uncommitted Phase 9/10/10.5)",
+  "legacyEngines": [
+    {
+      "name": "buildPositions / summarisePositions",
+      "file": "src/lib/portfolio/positions.ts (cdd1f44, 869 lines)",
+      "algorithm": [
+        "Filter rows for non-empty ticker and finite positive quantity (issues[] for invalid rows).",
+        "Group rows by `${source}:${market}:${ticker}` (no connectionId/account separation within same broker).",
+        "For each row independently: closed = stock.status !== 'Active'; remaining = closed ? 0 : quantity; sold = closed ? quantity : 0.",
+        "Never links sales to opening rows; never subtracts sold quantity from an Active opening row; never deduplicates identical rows.",
+        "Aggregates boughtQty = sum(all quantities), soldQty = sum(sold), remainingQty = sum(remaining).",
+        "Computes costBasis = hasKnownCost ? entryPrice * qty : null; realised = (exit - entry) * qty or statementPnl or null; unrealised = remaining===0 ? 0 : (price - entry) * remaining or null.",
+        "All-or-nothing position averages, openCost, marketValue, unrealised (null if any open lot lacks cost or price).",
+        "Order sensitivity: low on totals (additive), though lots[] preserves input order and firstEntryDate/lastExitDate compare via dayValue()."
+      ],
+      "strengths": [
+        "Null-preserving unknown costs (hasKnownCost) and unknown prices (cmp=0 sentinel).",
+        "Single canonical source powering Home, Portfolio, Charts, Outcomes, and Broker breakdown.",
+        "Preserved 'Sold' status for closed lots with unknown P&L.",
+        "Included statementDiscrepancies() comparing computed P&L vs broker-reported statementPnl.",
+        "Included previewImportLifecycle() using the same engine for import previews."
+      ],
+      "limitations": [
+        "No lot reconciliation: JPL (10 open + 4 linked sale) overstated remaining qty as 10 (₹1,200 vs ₹720).",
+        "No duplicate detection: HEROMOTORS (2 identical 10-share rows) doubled to 20 (₹2,400 vs ₹1,200).",
+        "No ambiguity handling: TWIN (2 openings + 1 sale) kept 20 open + 10 sold (₹2,400 MV + ₹300 realised).",
+        "No undated overlap protection: Zerodha undated RELIANCE (10 open + 4 sale) kept 10 open (₹1,200 MV + ₹120 realised).",
+        "No status validation: stored VOID booked an extra realised sale without reducing opening.",
+        "No account/connectionId isolation inside key (only source:market:ticker)."
+      ]
+    },
+    {
+      "name": "deriveClosedLots / aggregateClosedLots (FIFO)",
+      "file": "src/lib/portfolio/fifo.ts (148 lines, retained in V2)",
+      "algorithm": [
+        "Filters executions to market === 'NSE' && currency === 'INR'.",
+        "Sorts deterministically by Date.parse(executedAt), then Intl.Collator numeric id, then lexicographical id.",
+        "Maintains per-ticker FIFO queue of BUY OpenLots.",
+        "SELL consumes earliest BUY lots up to execution.quantity; weighted avg buy price; warns on oversell.",
+        "Aggregates closed lots into one row per ticker."
+      ],
+      "scope": "Used exclusively by INDmoney API sync (syncPlan.ts). Never invoked for CSV template imports, Groww/Zerodha statements, or manual portfolio lots."
+    }
+  ],
+  "currentV2Engine": {
+    "name": "reconcileLots / findDuplicateImports",
+    "file": "src/lib/portfolio/positions.ts (uncommitted, 422 lines)",
+    "algorithm": [
+      "Pass 1 (dedup & fill identity): Skip invalid-quantity (<=0 or non-finite) and broker snapshotState==='missing_from_snapshot'. If tradeId present, key by fillKey = source|market|canonicalTicker|statementId|tradeId|(open|closed). Exact replays become 'duplicate'. Conflicting sale revisions are BOTH kept and flagged 'conflicting-sale'. Conflicting opening revisions keep first index and flag later index 'conflicting-revision'. Without tradeId, dedup by full normalized recordKey.",
+      "Pass 2 (index openings before allocating sales): Index every kept Active row by scope(source, market, canonicalTicker) and by lotId. For each non-Active row: check conflicting-sale; if parentLotId!=null validate target in scope (flag missing-parent, invalid-parent, cross-broker-parent, cross-account-parent, conflicting-parent; cross-scope independent sale gets historyOnly:true); else find sameBatch unlinked candidates (same source, market, ticker, entryPrice, compatible/missing entryDate, optional ISIN match). Unlinked exact-quantity supersession fires when plausible.length===1 && sale.quantity===open.quantity && (identified.length || (sale.entryDate?.trim() && open.entryDate?.trim())). Otherwise flag plausible openings 'ambiguous-overlap'.",
+      "Pass 3 (opening resolution): For each kept Active row, sum linked sales (else exact pending sales). If sold > row.quantity -> 'over-closed' (excluded). If review.has(index) -> excluded. Else record allocations, if sold===row.quantity -> 'superseded', else if sold>0 set effectiveQuantities = row.quantity - sold. Detect cross-source 'possible-duplicate' via buyKey."
+    ],
+    "strengths": [
+      "Fixes JPL partial closure (6 remaining, ₹720).",
+      "Fixes HEROMOTORS exact duplicate (10 remaining, ₹1,200).",
+      "Fixes TWIN ambiguous multi-lot overlap (both excluded, 1 sale recorded).",
+      "Fixes undated Zerodha RELIANCE overlap when entryDate is genuinely blank (ambiguous-overlap, ₹0 confirmed).",
+      "Enforces single-sale capacity, single-allocation, over-closure exclusion, cross-broker and cross-account parent isolation, and conflicting-sale quarantine."
+    ],
+    "remainingGaps": [
+      "Upstream F106-01: ImportTradesDialog.tsx:82 + csvImport.ts:103 drop sparse columns before reconcileLots runs.",
+      "Upstream F106-02: csvImport.ts:170 + manual.ts:55-57 fabricate today's date, which positions.ts:288 accepts as exact-match proof with NO chronology check (exitDate >= entryDate) — verified by v2ReconcileInvertedDateEqual10.",
+      "Upstream F106-03: csvImport.ts:69-75 + parseSnapshot.ts:11-26 + positions.ts binary status==='Active' / !=='Active' checks turn invalid statuses into buys or sales.",
+      "Minor order sensitivity inside reconcileLots: (a) conflicting opening tradeIds keep whichever row appears first (verified AB vs BA); (b) review.set tie-break uses lexicographical `kind < old.kind` (line 231); (c) `of` pointers and `firstRecordWithoutFill` depend on input index.",
+      "Partial-row import acceptance: ImportTradesDialog allows clicking Import when parseRows returned Row 3 errors alongside Row 2 parsed rows."
+    ]
+  },
+  "phase105And106Assessment": {
+    "didPhase105FixDownstreamWithoutUpstream": true,
+    "evidence": "Phase 10.5 modified positions.ts, Index.tsx, ExportPortfolio.tsx, PnlCharts.tsx (and their tests). It did NOT touch csvImport.ts, manual.ts, parseSnapshot.ts, ImportTradesDialog.tsx, or sampleData.ts. Its verification tested statementImport.ts (which already preserved blank dates) and direct synthetic PortfolioStock objects (with valid statuses and explicit ISO dates). Phase 10.6 then exercised the untouched template CSV path and injected invalid stored statuses, exposing F106-01, F106-02, and F106-03."
+  }
+}

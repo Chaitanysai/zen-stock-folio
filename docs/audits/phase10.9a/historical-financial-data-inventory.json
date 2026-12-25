@@ -1,0 +1,46 @@
+{
+  "phase": "10.9A",
+  "realHistoricalDatasetsFound": 0,
+  "nonAuditCandidateFilesScanned": 33,
+  "auditGeneratedDataFilesSkippedFromRealCount": 96,
+  "datasets": [
+    {
+      "datasetId": "DS-SYN-MIG-01",
+      "source": "Repository synthetic migration fixture (32 identical/near-identical copies across worktrees)",
+      "broker": "N/A (synthetic)",
+      "fileType": "JSON",
+      "originalPath": "E:/workspace/ZenFolio-V2-Release/scripts/migration/fixtures/synthetic-fixture.json",
+      "sha256": "64ae6b5900953334cb957a3f50d7643a10b8b8987c156d84795b76a675b0d838",
+      "bytes": 3027,
+      "dataQuality": "synthetic-fixture",
+      "recoveryStatus": "available-synthetic-only"
+    },
+    {
+      "datasetId": "DS-SYN-QA-01",
+      "source": "ui-ux-refinement worktree ledger QA fixture",
+      "broker": "N/A (synthetic QA)",
+      "fileType": "JSON",
+      "originalPath": "E:/Projects/Zen-Stock-Folio/worktrees/ui-ux-refinement/ledger-qa.local/fixture.json",
+      "sha256": "407e73b6a1a436afba6acc55f6effd9e20ea1fffd9686162535488fc2113212e",
+      "bytes": 6575,
+      "recordCount": 14,
+      "dateRange": "01-Oct-2026 to 04-Oct-2026 (equity); 10-Mar-2025 to 08-Apr-2025 (F&O)",
+      "accountCoverage": "Synthetic QA fixture (AURORAINFRA00..01, ZEN2..ZEN11, WEST)",
+      "instrumentCoverage": "Equity (14), Trade setups (5), Watchlist (4), F&O (5)",
+      "transactionFields": ["ticker", "stockName", "quantity", "entryPrice", "cmp", "market", "currency", "status", "entryDate", "sector"],
+      "missingFields": ["tradeId", "orderId", "lotId", "parentLotId", "isin", "source"],
+      "dataQuality": "synthetic-qa-only",
+      "recoveryStatus": "available-synthetic-only"
+    },
+    {
+      "datasetId": "DS-EXCL-DB-01",
+      "source": "Pre-Nov-2026 database cluster backup",
+      "broker": "Unknown (Supabase/Postgres cluster)",
+      "fileType": "GZ",
+      "originalPath": "E:/Projects/Zen-Stock-Folio/app/db_cluster-21-10-2026@15-06-23.backup.gz",
+      "sha256": "NOT_HASHED_EXCLUDED",
+      "dataQuality": "uninspected",
+      "recoveryStatus": "excluded-sensitive-requires-owner-authorization"
+    }
+  ]
+}

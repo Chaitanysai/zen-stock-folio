@@ -1,0 +1,37 @@
+{
+  "method": "Rehash of entry inventory plus Git paths and prior audit files. Includes ignored phase logs. Excludes secrets and ignored build caches.",
+  "branch": "release/zenfolio-c2",
+  "head": "d884a58729435e906b24c9399b264dc665ff2c46",
+  "staged": [],
+  "beforeFiles": 3245,
+  "missing": [],
+  "recovered": 220,
+  "baseline": 2127,
+  "priorEvidenceChanged": false,
+  "unrelatedChanges": [],
+  "archiveException": {
+    "name": "stage2.patch",
+    "inventoryDigestLength": 65,
+    "actualSha256": "7fdc88275cf24b1add73cd3adb41f2fb5c9edfc397a2947436f8f0dc6cea2df2",
+    "sizeMatches": true,
+    "verified": false,
+    "useAllowed": false
+  },
+  "source": [
+    "src/components/ExportPortfolio.tsx",
+    "src/components/ImportTradesDialog.tsx",
+    "src/data/sampleData.ts",
+    "src/lib/portfolio/csvImport.ts",
+    "src/lib/portfolio/positions.test.ts",
+    "src/lib/portfolio/positions.ts",
+    "src/lib/portfolio/transactionContract.test.ts",
+    "src/lib/portfolio/transactionContract.ts",
+    "src/lib/portfolio/workbookCells.ts",
+    "src/lib/statement109d.test.ts",
+    "src/lib/statementImport.test.ts",
+    "src/lib/statementImport.ts",
+    "src/pages/Index.tsx"
+  ],
+  "statusBefore": "starting-state.json",
+  "statusAfter": "changed-path-manifest.json"
+}

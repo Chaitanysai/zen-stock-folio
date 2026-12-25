@@ -1,0 +1,2206 @@
+{
+  "e2": [
+    {
+      "name": "144 mismatch",
+      "want": "reject",
+      "result": "reject",
+      "pass": true,
+      "errors": [
+        "Row 372 INE012G01022: gross buy calculated 22095.36, reported 21951.36, difference 144"
+      ]
+    },
+    {
+      "name": "baseline",
+      "want": "confirmed",
+      "result": "confirmed",
+      "pass": true,
+      "errors": []
+    },
+    {
+      "name": "cost -0.011",
+      "want": "confirmed",
+      "result": "confirmed",
+      "pass": true,
+      "errors": []
+    },
+    {
+      "name": "cost 0.011",
+      "want": "confirmed",
+      "result": "confirmed",
+      "pass": true,
+      "errors": []
+    },
+    {
+      "name": "cost 0.0111",
+      "want": "reject",
+      "result": "reject",
+      "pass": true,
+      "errors": [
+        "Row 372 INE012G01022: gross buy calculated 21951.3711, reported 21951.36, difference 0.011099999999714782"
+      ]
+    },
+    {
+      "name": "cost -0.0111",
+      "want": "reject",
+      "result": "reject",
+      "pass": true,
+      "errors": [
+        "Row 372 INE012G01022: gross buy calculated 21951.348899999997, reported 21951.36, difference 0.011100000003352761"
+      ]
+    },
+    {
+      "name": "cost 0.0093",
+      "want": "confirmed",
+      "result": "confirmed",
+      "pass": true,
+      "errors": []
+    },
+    {
+      "name": "cost 0.015",
+      "want": "reject",
+      "result": "reject",
+      "pass": true,
+      "errors": [
+        "Row 372 INE012G01022: gross buy calculated 21951.375, reported 21951.36, difference 0.014999999999417923"
+      ]
+    },
+    {
+      "name": "avg -0.005",
+      "want": "confirmed",
+      "result": "confirmed",
+      "pass": true,
+      "errors": []
+    },
+    {
+      "name": "avg 0.005",
+      "want": "confirmed",
+      "result": "confirmed",
+      "pass": true,
+      "errors": []
+    },
+    {
+      "name": "avg -0.0051",
+      "want": "review",
+      "result": "review",
+      "pass": true,
+      "errors": [
+        "Needs reconciliation: isin:INE012G01022 — inconsistent or incomplete opening evidence. Summary quantity only. Reported values excluded."
+      ]
+    },
+    {
+      "name": "avg 0.0051",
+      "want": "review",
+      "result": "review",
+      "pass": true,
+      "errors": [
+        "Needs reconciliation: isin:INE012G01022 — inconsistent or incomplete opening evidence. Summary quantity only. Reported values excluded."
+      ]
+    },
+    {
+      "name": "avg 0.007",
+      "want": "review",
+      "result": "review",
+      "pass": true,
+      "errors": [
+        "Needs reconciliation: isin:INE012G01022 — inconsistent or incomplete opening evidence. Summary quantity only. Reported values excluded."
+      ]
+    },
+    {
+      "name": "fees",
+      "want": "reject",
+      "result": "reject",
+      "pass": true,
+      "errors": [
+        "Row 372 INE012G01022: gross buy calculated 21951.36, reported 21958.61, difference 7.25. unrealised P&L calculated -7397.33, reported -7390.08, difference 7.25"
+      ]
+    },
+    {
+      "name": "no charges",
+      "want": "confirmed",
+      "result": "confirmed",
+      "pass": true,
+      "errors": []
+    },
+    {
+      "name": "no unit",
+      "want": "confirmed",
+      "result": "confirmed",
+      "pass": true,
+      "errors": []
+    },
+    {
+      "name": "no gross",
+      "want": "confirmed",
+      "result": "confirmed",
+      "pass": true,
+      "errors": []
+    },
+    {
+      "name": "zero",
+      "want": "review",
+      "result": "review",
+      "pass": true,
+      "errors": []
+    },
+    {
+      "name": "text",
+      "want": "review",
+      "result": "review",
+      "pass": true,
+      "errors": []
+    },
+    {
+      "name": "reversed",
+      "want": "reject",
+      "result": "reject",
+      "pass": true,
+      "errors": [
+        "Row 372 INE012G01022: gross buy calculated 22095.36, reported 21951.36, difference 144"
+      ]
+    },
+    {
+      "name": "additional -0.01101",
+      "want": "reject",
+      "result": "reject",
+      "pass": true,
+      "errors": [
+        "Row 372 INE012G01022: gross buy calculated 21951.348990000002, reported 21951.36, difference 0.011009999998350395"
+      ]
+    },
+    {
+      "name": "additional 0.01099",
+      "want": "confirmed",
+      "result": "confirmed",
+      "pass": true,
+      "errors": []
+    },
+    {
+      "name": "additional 0.01101",
+      "want": "reject",
+      "result": "reject",
+      "pass": true,
+      "errors": [
+        "Row 372 INE012G01022: gross buy calculated 21951.37101, reported 21951.36, difference 0.011009999998350395"
+      ]
+    },
+    {
+      "name": "additional -0.01099",
+      "want": "confirmed",
+      "result": "confirmed",
+      "pass": true,
+      "errors": []
+    },
+    {
+      "name": "additional -144",
+      "want": "reject",
+      "result": "reject",
+      "pass": true,
+      "errors": [
+        "Row 372 INE012G01022: gross buy calculated 21807.36, reported 21951.36, difference 144"
+      ]
+    }
+  ],
+  "permutations": [
+    {
+      "order": [
+        10,
+        7,
+        0,
+        1,
+        4,
+        3,
+        2,
+        9,
+        8,
+        5,
+        6
+      ],
+      "pass": true
+    },
+    {
+      "order": [
+        8,
+        9,
+        0,
+        4,
+        6,
+        10,
+        3,
+        7,
+        2,
+        1,
+        5
+      ],
+      "pass": true
+    },
+    {
+      "order": [
+        4,
+        6,
+        0,
+        5,
+        2,
+        10,
+        3,
+        1,
+        7,
+        9,
+        8
+      ],
+      "pass": true
+    },
+    {
+      "order": [
+        0,
+        5,
+        4,
+        7,
+        2,
+        10,
+        1,
+        9,
+        8,
+        3,
+        6
+      ],
+      "pass": true
+    },
+    {
+      "order": [
+        6,
+        3,
+        0,
+        1,
+        2,
+        9,
+        8,
+        10,
+        4,
+        7,
+        5
+      ],
+      "pass": true
+    },
+    {
+      "order": [
+        2,
+        8,
+        0,
+        5,
+        4,
+        9,
+        6,
+        7,
+        1,
+        10,
+        3
+      ],
+      "pass": true
+    },
+    {
+      "order": [
+        0,
+        2,
+        9,
+        4,
+        7,
+        3,
+        8,
+        1,
+        6,
+        5,
+        10
+      ],
+      "pass": true
+    },
+    {
+      "order": [
+        2,
+        8,
+        0,
+        10,
+        1,
+        7,
+        5,
+        9,
+        4,
+        3,
+        6
+      ],
+      "pass": true
+    },
+    {
+      "order": [
+        6,
+        4,
+        2,
+        7,
+        3,
+        1,
+        10,
+        8,
+        5,
+        9,
+        0
+      ],
+      "pass": true
+    },
+    {
+      "order": [
+        2,
+        1,
+        0,
+        6,
+        10,
+        5,
+        4,
+        7,
+        9,
+        3,
+        8
+      ],
+      "pass": true
+    },
+    {
+      "order": [
+        0,
+        3,
+        4,
+        7,
+        2,
+        8,
+        6,
+        1,
+        5,
+        9,
+        10
+      ],
+      "pass": true
+    },
+    {
+      "order": [
+        2,
+        6,
+        10,
+        7,
+        8,
+        1,
+        4,
+        3,
+        9,
+        5,
+        0
+      ],
+      "pass": true
+    },
+    {
+      "order": [
+        2,
+        7,
+        6,
+        8,
+        0,
+        9,
+        4,
+        5,
+        1,
+        3,
+        10
+      ],
+      "pass": true
+    },
+    {
+      "order": [
+        6,
+        2,
+        5,
+        4,
+        3,
+        9,
+        10,
+        7,
+        8,
+        1,
+        0
+      ],
+      "pass": true
+    },
+    {
+      "order": [
+        0,
+        4,
+        6,
+        7,
+        2,
+        10,
+        3,
+        1,
+        8,
+        9,
+        5
+      ],
+      "pass": true
+    },
+    {
+      "order": [
+        0,
+        8,
+        2,
+        7,
+        6,
+        9,
+        1,
+        3,
+        4,
+        10,
+        5
+      ],
+      "pass": true
+    },
+    {
+      "order": [
+        6,
+        9,
+        2,
+        4,
+        1,
+        8,
+        0,
+        5,
+        3,
+        7,
+        10
+      ],
+      "pass": true
+    },
+    {
+      "order": [
+        2,
+        1,
+        0,
+        4,
+        6,
+        10,
+        3,
+        9,
+        8,
+        7,
+        5
+      ],
+      "pass": true
+    },
+    {
+      "order": [
+        2,
+        10,
+        0,
+        9,
+        5,
+        6,
+        3,
+        1,
+        4,
+        7,
+        8
+      ],
+      "pass": true
+    },
+    {
+      "order": [
+        6,
+        2,
+        9,
+        10,
+        4,
+        1,
+        0,
+        3,
+        8,
+        5,
+        7
+      ],
+      "pass": true
+    },
+    {
+      "order": [
+        0,
+        2,
+        10,
+        8,
+        4,
+        1,
+        7,
+        5,
+        6,
+        3,
+        9
+      ],
+      "pass": true
+    },
+    {
+      "order": [
+        2,
+        8,
+        0,
+        3,
+        6,
+        5,
+        1,
+        7,
+        10,
+        9,
+        4
+      ],
+      "pass": true
+    },
+    {
+      "order": [
+        2,
+        4,
+        8,
+        7,
+        10,
+        5,
+        6,
+        9,
+        0,
+        1,
+        3
+      ],
+      "pass": true
+    },
+    {
+      "order": [
+        0,
+        10,
+        8,
+        6,
+        4,
+        1,
+        7,
+        3,
+        2,
+        5,
+        9
+      ],
+      "pass": true
+    },
+    {
+      "order": [
+        2,
+        10,
+        4,
+        1,
+        0,
+        3,
+        7,
+        8,
+        9,
+        5,
+        6
+      ],
+      "pass": true
+    },
+    {
+      "order": [
+        0,
+        5,
+        8,
+        3,
+        2,
+        1,
+        6,
+        7,
+        4,
+        10,
+        9
+      ],
+      "pass": true
+    },
+    {
+      "order": [
+        2,
+        6,
+        0,
+        7,
+        4,
+        8,
+        9,
+        1,
+        3,
+        10,
+        5
+      ],
+      "pass": true
+    },
+    {
+      "order": [
+        0,
+        2,
+        6,
+        7,
+        9,
+        5,
+        4,
+        8,
+        3,
+        1,
+        10
+      ],
+      "pass": true
+    },
+    {
+      "order": [
+        2,
+        3,
+        0,
+        6,
+        7,
+        9,
+        10,
+        5,
+        4,
+        1,
+        8
+      ],
+      "pass": true
+    },
+    {
+      "order": [
+        8,
+        10,
+        4,
+        3,
+        9,
+        5,
+        6,
+        7,
+        0,
+        1,
+        2
+      ],
+      "pass": true
+    },
+    {
+      "order": [
+        6,
+        4,
+        3,
+        8,
+        2,
+        10,
+        0,
+        1,
+        9,
+        7,
+        5
+      ],
+      "pass": true
+    },
+    {
+      "order": [
+        10,
+        4,
+        2,
+        8,
+        6,
+        1,
+        9,
+        3,
+        7,
+        5,
+        0
+      ],
+      "pass": true
+    },
+    {
+      "order": [
+        4,
+        7,
+        8,
+        1,
+        0,
+        3,
+        2,
+        9,
+        6,
+        10,
+        5
+      ],
+      "pass": true
+    },
+    {
+      "order": [
+        2,
+        1,
+        4,
+        5,
+        0,
+        8,
+        3,
+        9,
+        6,
+        10,
+        7
+      ],
+      "pass": true
+    },
+    {
+      "order": [
+        0,
+        10,
+        4,
+        7,
+        8,
+        6,
+        3,
+        1,
+        5,
+        9,
+        2
+      ],
+      "pass": true
+    },
+    {
+      "order": [
+        4,
+        1,
+        10,
+        7,
+        6,
+        5,
+        2,
+        3,
+        8,
+        9,
+        0
+      ],
+      "pass": true
+    },
+    {
+      "order": [
+        0,
+        4,
+        7,
+        8,
+        2,
+        6,
+        3,
+        9,
+        10,
+        5,
+        1
+      ],
+      "pass": true
+    },
+    {
+      "order": [
+        0,
+        10,
+        5,
+        6,
+        4,
+        1,
+        3,
+        9,
+        8,
+        7,
+        2
+      ],
+      "pass": true
+    },
+    {
+      "order": [
+        0,
+        4,
+        2,
+        7,
+        6,
+        8,
+        5,
+        1,
+        3,
+        9,
+        10
+      ],
+      "pass": true
+    },
+    {
+      "order": [
+        10,
+        6,
+        4,
+        7,
+        5,
+        1,
+        2,
+        9,
+        0,
+        3,
+        8
+      ],
+      "pass": true
+    },
+    {
+      "order": [
+        8,
+        3,
+        0,
+        4,
+        1,
+        7,
+        6,
+        10,
+        2,
+        5,
+        9
+      ],
+      "pass": true
+    },
+    {
+      "order": [
+        0,
+        2,
+        10,
+        3,
+        8,
+        1,
+        4,
+        9,
+        6,
+        7,
+        5
+      ],
+      "pass": true
+    },
+    {
+      "order": [
+        0,
+        4,
+        8,
+        7,
+        6,
+        9,
+        10,
+        1,
+        5,
+        3,
+        2
+      ],
+      "pass": true
+    },
+    {
+      "order": [
+        4,
+        6,
+        2,
+        7,
+        0,
+        1,
+        10,
+        8,
+        9,
+        3,
+        5
+      ],
+      "pass": true
+    },
+    {
+      "order": [
+        2,
+        8,
+        0,
+        4,
+        10,
+        7,
+        1,
+        5,
+        9,
+        3,
+        6
+      ],
+      "pass": true
+    },
+    {
+      "order": [
+        8,
+        2,
+        1,
+        4,
+        6,
+        3,
+        10,
+        9,
+        0,
+        7,
+        5
+      ],
+      "pass": true
+    },
+    {
+      "order": [
+        10,
+        5,
+        0,
+        7,
+        2,
+        8,
+        6,
+        1,
+        3,
+        9,
+        4
+      ],
+      "pass": true
+    },
+    {
+      "order": [
+        6,
+        4,
+        0,
+        7,
+        9,
+        5,
+        2,
+        8,
+        3,
+        10,
+        1
+      ],
+      "pass": true
+    },
+    {
+      "order": [
+        0,
+        2,
+        10,
+        8,
+        3,
+        6,
+        1,
+        5,
+        7,
+        9,
+        4
+      ],
+      "pass": true
+    },
+    {
+      "order": [
+        8,
+        10,
+        5,
+        3,
+        2,
+        6,
+        1,
+        7,
+        0,
+        9,
+        4
+      ],
+      "pass": true
+    },
+    {
+      "order": [
+        0,
+        4,
+        10,
+        5,
+        6,
+        7,
+        2,
+        1,
+        8,
+        9,
+        3
+      ],
+      "pass": true
+    },
+    {
+      "order": [
+        0,
+        6,
+        2,
+        7,
+        10,
+        1,
+        8,
+        3,
+        4,
+        9,
+        5
+      ],
+      "pass": true
+    },
+    {
+      "order": [
+        6,
+        10,
+        7,
+        8,
+        2,
+        3,
+        0,
+        5,
+        9,
+        1,
+        4
+      ],
+      "pass": true
+    },
+    {
+      "order": [
+        8,
+        5,
+        2,
+        6,
+        0,
+        1,
+        3,
+        7,
+        10,
+        9,
+        4
+      ],
+      "pass": true
+    },
+    {
+      "order": [
+        10,
+        4,
+        9,
+        6,
+        2,
+        7,
+        5,
+        1,
+        8,
+        3,
+        0
+      ],
+      "pass": true
+    },
+    {
+      "order": [
+        6,
+        2,
+        9,
+        7,
+        0,
+        5,
+        8,
+        3,
+        4,
+        10,
+        1
+      ],
+      "pass": true
+    },
+    {
+      "order": [
+        6,
+        2,
+        10,
+        1,
+        0,
+        7,
+        8,
+        5,
+        4,
+        9,
+        3
+      ],
+      "pass": true
+    },
+    {
+      "order": [
+        0,
+        4,
+        2,
+        6,
+        1,
+        3,
+        8,
+        7,
+        10,
+        9,
+        5
+      ],
+      "pass": true
+    },
+    {
+      "order": [
+        6,
+        2,
+        8,
+        4,
+        7,
+        3,
+        10,
+        9,
+        5,
+        1,
+        0
+      ],
+      "pass": true
+    },
+    {
+      "order": [
+        4,
+        5,
+        0,
+        9,
+        2,
+        1,
+        6,
+        3,
+        10,
+        7,
+        8
+      ],
+      "pass": true
+    },
+    {
+      "order": [
+        10,
+        9,
+        2,
+        7,
+        0,
+        1,
+        6,
+        8,
+        5,
+        3,
+        4
+      ],
+      "pass": true
+    },
+    {
+      "order": [
+        2,
+        6,
+        0,
+        5,
+        8,
+        3,
+        1,
+        9,
+        10,
+        7,
+        4
+      ],
+      "pass": true
+    },
+    {
+      "order": [
+        2,
+        10,
+        8,
+        4,
+        6,
+        5,
+        9,
+        1,
+        0,
+        7,
+        3
+      ],
+      "pass": true
+    },
+    {
+      "order": [
+        4,
+        8,
+        9,
+        10,
+        0,
+        6,
+        1,
+        3,
+        2,
+        5,
+        7
+      ],
+      "pass": true
+    },
+    {
+      "order": [
+        4,
+        7,
+        2,
+        8,
+        0,
+        10,
+        3,
+        5,
+        9,
+        1,
+        6
+      ],
+      "pass": true
+    },
+    {
+      "order": [
+        0,
+        2,
+        1,
+        10,
+        4,
+        8,
+        9,
+        7,
+        6,
+        3,
+        5
+      ],
+      "pass": true
+    },
+    {
+      "order": [
+        2,
+        6,
+        0,
+        4,
+        7,
+        10,
+        9,
+        1,
+        8,
+        3,
+        5
+      ],
+      "pass": true
+    },
+    {
+      "order": [
+        8,
+        4,
+        2,
+        5,
+        1,
+        6,
+        9,
+        3,
+        0,
+        7,
+        10
+      ],
+      "pass": true
+    },
+    {
+      "order": [
+        0,
+        4,
+        8,
+        9,
+        10,
+        6,
+        3,
+        5,
+        7,
+        1,
+        2
+      ],
+      "pass": true
+    },
+    {
+      "order": [
+        6,
+        4,
+        5,
+        3,
+        2,
+        1,
+        0,
+        10,
+        8,
+        7,
+        9
+      ],
+      "pass": true
+    },
+    {
+      "order": [
+        4,
+        2,
+        3,
+        6,
+        0,
+        7,
+        5,
+        1,
+        10,
+        9,
+        8
+      ],
+      "pass": true
+    },
+    {
+      "order": [
+        0,
+        6,
+        2,
+        7,
+        5,
+        10,
+        8,
+        9,
+        4,
+        3,
+        1
+      ],
+      "pass": true
+    },
+    {
+      "order": [
+        0,
+        2,
+        7,
+        1,
+        4,
+        3,
+        10,
+        5,
+        6,
+        9,
+        8
+      ],
+      "pass": true
+    },
+    {
+      "order": [
+        0,
+        10,
+        1,
+        8,
+        6,
+        3,
+        2,
+        7,
+        9,
+        5,
+        4
+      ],
+      "pass": true
+    },
+    {
+      "order": [
+        6,
+        8,
+        10,
+        5,
+        4,
+        7,
+        0,
+        1,
+        2,
+        9,
+        3
+      ],
+      "pass": true
+    },
+    {
+      "order": [
+        8,
+        2,
+        4,
+        6,
+        9,
+        7,
+        5,
+        3,
+        10,
+        1,
+        0
+      ],
+      "pass": true
+    },
+    {
+      "order": [
+        8,
+        3,
+        2,
+        4,
+        1,
+        6,
+        7,
+        10,
+        0,
+        5,
+        9
+      ],
+      "pass": true
+    },
+    {
+      "order": [
+        8,
+        2,
+        6,
+        4,
+        3,
+        9,
+        5,
+        7,
+        10,
+        1,
+        0
+      ],
+      "pass": true
+    },
+    {
+      "order": [
+        8,
+        5,
+        0,
+        4,
+        7,
+        10,
+        2,
+        1,
+        6,
+        9,
+        3
+      ],
+      "pass": true
+    },
+    {
+      "order": [
+        10,
+        5,
+        2,
+        4,
+        7,
+        9,
+        8,
+        3,
+        0,
+        1,
+        6
+      ],
+      "pass": true
+    },
+    {
+      "order": [
+        0,
+        8,
+        10,
+        6,
+        7,
+        1,
+        4,
+        5,
+        3,
+        9,
+        2
+      ],
+      "pass": true
+    },
+    {
+      "order": [
+        10,
+        8,
+        2,
+        3,
+        0,
+        5,
+        6,
+        9,
+        1,
+        7,
+        4
+      ],
+      "pass": true
+    },
+    {
+      "order": [
+        0,
+        2,
+        3,
+        4,
+        6,
+        7,
+        5,
+        10,
+        8,
+        9,
+        1
+      ],
+      "pass": true
+    },
+    {
+      "order": [
+        0,
+        8,
+        4,
+        7,
+        9,
+        6,
+        10,
+        3,
+        2,
+        5,
+        1
+      ],
+      "pass": true
+    },
+    {
+      "order": [
+        0,
+        6,
+        2,
+        1,
+        4,
+        8,
+        10,
+        5,
+        9,
+        3,
+        7
+      ],
+      "pass": true
+    },
+    {
+      "order": [
+        0,
+        8,
+        9,
+        3,
+        4,
+        6,
+        5,
+        10,
+        2,
+        1,
+        7
+      ],
+      "pass": true
+    },
+    {
+      "order": [
+        8,
+        2,
+        4,
+        5,
+        3,
+        10,
+        0,
+        1,
+        6,
+        7,
+        9
+      ],
+      "pass": true
+    },
+    {
+      "order": [
+        4,
+        6,
+        0,
+        7,
+        10,
+        9,
+        5,
+        3,
+        8,
+        1,
+        2
+      ],
+      "pass": true
+    },
+    {
+      "order": [
+        6,
+        3,
+        2,
+        4,
+        10,
+        1,
+        8,
+        5,
+        0,
+        9,
+        7
+      ],
+      "pass": true
+    },
+    {
+      "order": [
+        6,
+        8,
+        0,
+        5,
+        2,
+        3,
+        4,
+        9,
+        10,
+        7,
+        1
+      ],
+      "pass": true
+    },
+    {
+      "order": [
+        2,
+        8,
+        0,
+        6,
+        10,
+        3,
+        9,
+        1,
+        5,
+        7,
+        4
+      ],
+      "pass": true
+    },
+    {
+      "order": [
+        8,
+        1,
+        4,
+        5,
+        0,
+        6,
+        7,
+        9,
+        2,
+        3,
+        10
+      ],
+      "pass": true
+    },
+    {
+      "order": [
+        4,
+        10,
+        8,
+        1,
+        6,
+        7,
+        0,
+        5,
+        2,
+        9,
+        3
+      ],
+      "pass": true
+    },
+    {
+      "order": [
+        4,
+        2,
+        1,
+        3,
+        0,
+        9,
+        6,
+        8,
+        10,
+        5,
+        7
+      ],
+      "pass": true
+    },
+    {
+      "order": [
+        0,
+        8,
+        6,
+        4,
+        5,
+        7,
+        9,
+        1,
+        2,
+        10,
+        3
+      ],
+      "pass": true
+    },
+    {
+      "order": [
+        10,
+        2,
+        6,
+        4,
+        9,
+        7,
+        8,
+        3,
+        1,
+        5,
+        0
+      ],
+      "pass": true
+    },
+    {
+      "order": [
+        6,
+        3,
+        0,
+        8,
+        10,
+        1,
+        4,
+        5,
+        7,
+        9,
+        2
+      ],
+      "pass": true
+    },
+    {
+      "order": [
+        8,
+        2,
+        5,
+        6,
+        3,
+        1,
+        4,
+        10,
+        0,
+        9,
+        7
+      ],
+      "pass": true
+    },
+    {
+      "order": [
+        2,
+        4,
+        8,
+        7,
+        6,
+        5,
+        3,
+        10,
+        0,
+        1,
+        9
+      ],
+      "pass": true
+    },
+    {
+      "order": [
+        10,
+        8,
+        0,
+        7,
+        9,
+        6,
+        1,
+        3,
+        4,
+        5,
+        2
+      ],
+      "pass": true
+    },
+    {
+      "order": [
+        0,
+        2,
+        9,
+        10,
+        4,
+        1,
+        8,
+        5,
+        6,
+        3,
+        7
+      ],
+      "pass": true
+    },
+    {
+      "order": [
+        0,
+        2,
+        8,
+        6,
+        10,
+        3,
+        4,
+        7,
+        1,
+        5,
+        9
+      ],
+      "pass": true
+    },
+    {
+      "order": [
+        8,
+        4,
+        5,
+        10,
+        6,
+        3,
+        2,
+        1,
+        0,
+        9,
+        7
+      ],
+      "pass": true
+    },
+    {
+      "order": [
+        4,
+        2,
+        1,
+        9,
+        0,
+        7,
+        6,
+        3,
+        10,
+        5,
+        8
+      ],
+      "pass": true
+    },
+    {
+      "order": [
+        2,
+        8,
+        0,
+        1,
+        10,
+        3,
+        4,
+        5,
+        6,
+        7,
+        9
+      ],
+      "pass": true
+    },
+    {
+      "order": [
+        8,
+        2,
+        4,
+        5,
+        1,
+        3,
+        0,
+        10,
+        6,
+        9,
+        7
+      ],
+      "pass": true
+    },
+    {
+      "order": [
+        0,
+        2,
+        6,
+        10,
+        4,
+        8,
+        3,
+        1,
+        5,
+        7,
+        9
+      ],
+      "pass": true
+    },
+    {
+      "order": [
+        6,
+        5,
+        0,
+        10,
+        9,
+        1,
+        8,
+        3,
+        2,
+        7,
+        4
+      ],
+      "pass": true
+    },
+    {
+      "order": [
+        8,
+        2,
+        3,
+        7,
+        10,
+        1,
+        6,
+        5,
+        4,
+        9,
+        0
+      ],
+      "pass": true
+    },
+    {
+      "order": [
+        6,
+        1,
+        4,
+        3,
+        2,
+        9,
+        0,
+        8,
+        7,
+        10,
+        5
+      ],
+      "pass": true
+    },
+    {
+      "order": [
+        0,
+        4,
+        3,
+        7,
+        10,
+        9,
+        8,
+        1,
+        6,
+        5,
+        2
+      ],
+      "pass": true
+    },
+    {
+      "order": [
+        0,
+        2,
+        4,
+        7,
+        1,
+        10,
+        8,
+        9,
+        6,
+        3,
+        5
+      ],
+      "pass": true
+    },
+    {
+      "order": [
+        2,
+        6,
+        0,
+        4,
+        1,
+        7,
+        3,
+        9,
+        8,
+        10,
+        5
+      ],
+      "pass": true
+    },
+    {
+      "order": [
+        4,
+        8,
+        5,
+        3,
+        0,
+        6,
+        10,
+        7,
+        2,
+        1,
+        9
+      ],
+      "pass": true
+    },
+    {
+      "order": [
+        6,
+        2,
+        3,
+        4,
+        7,
+        8,
+        0,
+        1,
+        10,
+        5,
+        9
+      ],
+      "pass": true
+    },
+    {
+      "order": [
+        4,
+        10,
+        9,
+        6,
+        0,
+        5,
+        7,
+        3,
+        8,
+        1,
+        2
+      ],
+      "pass": true
+    },
+    {
+      "order": [
+        0,
+        8,
+        2,
+        4,
+        7,
+        6,
+        1,
+        5,
+        3,
+        9,
+        10
+      ],
+      "pass": true
+    },
+    {
+      "order": [
+        10,
+        2,
+        1,
+        4,
+        8,
+        9,
+        0,
+        7,
+        5,
+        3,
+        6
+      ],
+      "pass": true
+    },
+    {
+      "order": [
+        2,
+        3,
+        0,
+        4,
+        5,
+        8,
+        6,
+        9,
+        7,
+        10,
+        1
+      ],
+      "pass": true
+    },
+    {
+      "order": [
+        2,
+        4,
+        6,
+        8,
+        1,
+        7,
+        0,
+        9,
+        10,
+        3,
+        5
+      ],
+      "pass": true
+    }
+  ],
+  "collisions": [
+    {
+      "h": [
+        "Trade ID",
+        "Trade.ID"
+      ],
+      "rejected": true
+    },
+    {
+      "h": [
+        "Execution ID",
+        "Fill ID"
+      ],
+      "rejected": true
+    },
+    {
+      "h": [
+        "Order ID",
+        "Order No"
+      ],
+      "rejected": true
+    },
+    {
+      "h": [
+        "Transaction ID",
+        "Transaction:ID"
+      ],
+      "rejected": true
+    },
+    {
+      "h": [
+        "Broker Reference",
+        "Broker Ref"
+      ],
+      "rejected": true
+    }
+  ],
+  "identity": [
+    {
+      "label": "same",
+      "stored": 1,
+      "active": 1,
+      "issues": [],
+      "replay": 0
+    },
+    {
+      "label": "distinct",
+      "stored": 2,
+      "active": 2,
+      "issues": [],
+      "replay": 0
+    },
+    {
+      "label": "missing",
+      "stored": 1,
+      "active": 1,
+      "issues": [],
+      "replay": 0
+    },
+    {
+      "label": "collision",
+      "stored": 2,
+      "active": 0,
+      "issues": [
+        "conflicting-revision",
+        "conflicting-revision"
+      ],
+      "replay": 0
+    },
+    {
+      "label": "parent",
+      "stored": 2,
+      "active": 0,
+      "issues": [
+        "missing-parent",
+        "missing-parent"
+      ],
+      "replay": 0
+    }
+  ],
+  "seed": 93017
+}

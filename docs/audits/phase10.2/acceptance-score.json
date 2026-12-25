@@ -1,0 +1,25 @@
+{
+  "phase": "10.2",
+  "auditDate": "2026-12-24",
+  "verdict": "CONDITIONAL FAIL",
+  "threshold": 95,
+  "totalScore": 86,
+  "phase10BaselineScore": 77,
+  "categories": [
+    { "name": "Visual design and consistency", "max": 25, "phase10": 24, "score": 24, "notes": "Approved Phase 9.2 design intact, zero visual regressions, 12/12 accents invariant; minor deduction for dense phone calendar/narrow labels." },
+    { "name": "Functional completeness", "max": 20, "phase10": 16, "score": 17, "notes": "P05 fixed (+1). Open P01-P04, P06, P102-F2 (Holdings omits effectiveQuantities), and unverified live paths." },
+    { "name": "Financial integrity", "max": 20, "phase10": 11, "score": 15, "notes": "F01, F02, F03, F07, HEROMOTORS, JPL, distinct trade IDs, and default reconciled CSV/XLSX verified (+4). Deducted -5 for reproduced P102-F1 (same-tradeId open+closed locks active), P102-F2 (Holdings tab omits effectiveQuantities), P102-F3 (ambiguous-overlap & priceKnown:false export/valuation gaps), P102-F4/P102-F5." },
+    { "name": "Accessibility and responsiveness", "max": 15, "phase10": 12, "score": 13, "notes": "A01 fixed (+1; dark 4.64-5.20:1 blue-over-halo, 13.63-15.30:1 halo), 210/210 matrix, 200% zoom, keyboard return, reduced motion, Holdings CVD sims. -2 for X03/X04." },
+    { "name": "Engineering quality", "max": 10, "phase10": 8, "score": 9, "notes": "E01/E03/G01 fixed (+1), 1,976 passed / 0 failed / 1 external skip, clean tsc/lint/vite-config/build. -1 for 6 legacy OpenSpec failures under --all, E02, E04, 42 Recharts 130x130 warnings." },
+    { "name": "Security and release readiness", "max": 10, "phase10": 6, "score": 8, "notes": "S01 + 0C/0H npm audit + workbookGuard (+2). -2 for P102-S1 (free-text secret regex gaps), P102-S2, S02-S05, X01, X02, and missing 164-path manifest." }
+  ],
+  "mandatoryGates": {
+    "antiAiSlop": "PASS",
+    "financialIntegrity": "CONDITIONAL FAIL",
+    "securityClearance": "PASS (LOCAL SCOPE, CONDITIONS OPEN)",
+    "repositoryPreservation": "PASS (MISSING HISTORICAL MANIFEST DISCLOSED)",
+    "openSpecGovernance": "PARTIAL (4/10 ALL; 3/3 ACTIVE PHASE 9/10 PASS)",
+    "zeroUnresolvedP0P1": "PASS (0 P0, 0 CONFIRMED PROD P1; P102-F1 IS P2, ESCALATES TO P1 IF BROKER REUSES BUY TRADE_ID ON CLOSED LOT)"
+  },
+  "releaseAuthorization": "NOT AUTHORIZED — HOLD RELEASE PREPARATION"
+}

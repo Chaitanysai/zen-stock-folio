@@ -1,0 +1,91 @@
+{
+  "scope": "Actual component CSV and XLSX downloads from verified fixture matrices and separate synthetic conflicting openings.",
+  "exports": [
+    {
+      "mode": "reconciled",
+      "format": "CSV",
+      "count": 409,
+      "units": 346,
+      "cost": 102171.1,
+      "value": 79637.98,
+      "unrealized": -22533.12,
+      "realized": -1621.16,
+      "reported": -1621.16,
+      "unresolved": 0,
+      "closed": 19323,
+      "original": 19669
+    },
+    {
+      "mode": "reconciled",
+      "format": "XLSX",
+      "count": 409,
+      "units": 346,
+      "cost": 102171.1,
+      "value": 79637.98,
+      "unrealized": -22533.12,
+      "realized": -1621.16,
+      "reported": -1621.16,
+      "unresolved": 0,
+      "closed": 19323,
+      "original": 19669
+    },
+    {
+      "mode": "raw",
+      "format": "CSV",
+      "count": 409,
+      "units": 346,
+      "cost": 102171.1,
+      "value": 79637.98,
+      "unrealized": -22533.12,
+      "realized": -1621.16,
+      "reported": -1621.16,
+      "unresolved": 0,
+      "closed": 19323,
+      "original": 19669
+    },
+    {
+      "mode": "raw",
+      "format": "XLSX",
+      "count": 409,
+      "units": 346,
+      "cost": 102171.1,
+      "value": 79637.98,
+      "unrealized": -22533.12,
+      "realized": -1621.16,
+      "reported": -1621.16,
+      "unresolved": 0,
+      "closed": 19323,
+      "original": 19669
+    }
+  ],
+  "conflictChecks": [
+    {
+      "mode": "raw",
+      "format": "CSV",
+      "rows": 411,
+      "unresolvedRows": 2,
+      "confirmedConflictUnits": 0
+    },
+    {
+      "mode": "raw",
+      "format": "XLSX",
+      "rows": 411,
+      "unresolvedRows": 2,
+      "confirmedConflictUnits": 0
+    },
+    {
+      "mode": "reconciled",
+      "format": "CSV",
+      "rows": 409,
+      "unresolvedRows": 0,
+      "confirmedConflictUnits": 0
+    },
+    {
+      "mode": "reconciled",
+      "format": "XLSX",
+      "rows": 409,
+      "unresolvedRows": 0,
+      "confirmedConflictUnits": 0
+    }
+  ]
+}

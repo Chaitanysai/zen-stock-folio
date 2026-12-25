@@ -1,0 +1,33 @@
+{
+  "verifiedAt": "2026-12-24T09:06:36Z",
+  "phase107Change": {
+    "id": "phase107-transaction-ingestion",
+    "path": "openspec/changes/phase107-transaction-ingestion",
+    "command": "npx openspec validate phase107-transaction-ingestion --strict",
+    "exitCode": 0,
+    "result": "valid"
+  },
+  "repositoryWide": {
+    "command": "npx openspec validate --all --strict",
+    "exitCode": 1,
+    "passed": 6,
+    "failed": 6,
+    "passedChanges": [
+      "phase105-financial-reconciliation",
+      "phase107-transaction-ingestion",
+      "phase6b-completeness",
+      "phase91-visual-corrections",
+      "phase92-table-surfaces",
+      "v2-dashboard-restoration"
+    ],
+    "preExistingHistoricalFailures": [
+      "c2-production-integration",
+      "fno-direction-costs",
+      "phase6a-integrity",
+      "phase7a-remediation",
+      "zf005-design-governance",
+      "zf007b-shell"
+    ],
+    "note": "No historical OpenSpec changes were modified, deleted, archived, or weakened."
+  }
+}

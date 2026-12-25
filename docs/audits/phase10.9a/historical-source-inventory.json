@@ -1,0 +1,45 @@
+{
+  "phase": "10.9A",
+  "generatedAt": "2026-12-24T10:10:00Z",
+  "mode": "read-only",
+  "searchedRoots": [
+    "E:/workspace/ZenFolio-V2-Release",
+    "E:/workspace/ZenFolio-V2-Integration",
+    "E:/workspace/zf-scripts",
+    "E:/workspace/ZenFolio-Integration.git (bare)",
+    "E:/Projects/Zen-Stock-Folio (app + 25 worktrees + ZenFolio-V2* + _aw_old + assistzf-b1-patch-backup)",
+    "E:/Projects/zen-stock-folio-phase1-acceptance"
+  ],
+  "gitRefs": {
+    "currentBranch": "release/zenfolio-c2",
+    "currentHead": "d884a58729435e906b24c9399b264dc665ff2c46",
+    "originMain": "cb07b83 (Merge pull request #22 from Chaitanysai/release/zenfolio-c2; diff vs d884a58 empty)",
+    "integrationBranch": "adc0233 (integration/zenfolio-c2)",
+    "historicalBaseline": "cdd1f44a1bd8fb4699920425a70f873f953f5c64",
+    "tags": []
+  },
+  "extractedCdd1f44Modules": [
+    { "path": "src/lib/portfolio/csvImport.ts", "lines": 196, "sha256": "0ecff3950356e39de9182373b9eadbd1d164ed87b3fe46f7a1ee5fa6a3199c99" },
+    { "path": "src/lib/portfolio/manual.ts", "lines": 73, "sha256": "3c4468d2cb0719b9be37e6e59e473c40605ed20115cb7dbed0add0801aef8fdb" },
+    { "path": "src/lib/portfolio/brokerImport.ts", "lines": 138, "sha256": "3d321630c08bd56a3b292622cb7883ceeb5159167655375a25d07ef60c03b42b" },
+    { "path": "src/lib/portfolio/positions.ts", "lines": 869, "sha256": "0fa5f93d5f231e6b7957c637c6d8b4591e30992feb1c248d735a3b1cbc60fd80" },
+    { "path": "src/lib/portfolio/syncPlan.ts", "lines": 500, "sha256": "da20ed6ae77a1994a971c9bca63b49c81623fdb16810e379bf03a407479a88bf" },
+    { "path": "src/lib/portfolio/fifo.ts", "lines": 148, "sha256": "97a333d7ec6ac8c80bc6295b2ae2e5349b8b688237a40ada484fd2bceb653ef5" },
+    { "path": "src/lib/statementImport.ts", "lines": 878, "sha256": "d8ad7e6937b42df5ea0eb6bab05ed6976bd91992b8dde354147df7f1ecc9ad4f" },
+    { "path": "src/lib/data/parseSnapshot.ts", "lines": 118, "sha256": "d4a3d82a3c04c4c9366fc0317d816a8f28cd32bbeed1f98c1c77c854e2e5f81a" },
+    { "path": "src/components/ImportTradesDialog.tsx", "lines": 664, "sha256": "1872dbf1327737beca0864c24e64803e8c5063ba6a90dae16132cc92e23df099" },
+    { "path": "src/components/ExportPortfolio.tsx", "lines": 117, "sha256": "02a3461fe914c318bd3e126c1aaa4093314187a2fa14acc1cd8d07eb40dd71ef" },
+    { "path": "src/data/sampleData.ts", "lines": 561, "sha256": "f8c548f2b5c8cc0683a799450fdfcab9ce29d08794707d723de52d86c31314fb" }
+  ],
+  "historicalSpecsRecovered": [
+    "cdd1f44:docs/superpowers/specs/2026-11-03-active-vs-historical-portfolio-design.md",
+    "E:/Projects/Zen-Stock-Folio/ZENFOLIO-INDMONEY-PRODUCTION-MAPPING-AUDIT.md"
+  ],
+  "worktreeFinancialHashes": {
+    "market-calendar-repair": { "positions.ts": "155c066724f0", "statementImport.ts": "6473fecae911", "brokerImport.ts": "c50c9fe25996" },
+    "ui-ux-refinement": { "positions.ts": "155c066724f0", "statementImport.ts": "6473fecae911", "brokerImport.ts": "c50c9fe25996" },
+    "obsidian": { "positions.ts": "c0213b815b0f", "statementImport.ts": "e698a3ad95df", "brokerImport.ts": "e6ab35e5fcae" },
+    "indmoney-obsidian": { "positions.ts": "155c066724f0", "statementImport.ts": "6473fecae911", "brokerImport.ts": "c50c9fe25996" },
+    "zenfolio-enterprise-ui-redesign": { "positions.ts": "155c066724f0", "statementImport.ts": "6473fecae911", "brokerImport.ts": "c50c9fe25996" }
+  }
+}

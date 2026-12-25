@@ -1,0 +1,134 @@
+[
+  {
+    "component": "Statement importer (src/lib/statementImport.ts)",
+    "recommendation": "ADAPT",
+    "supportingEvidence": "V2 statementImport.ts (701 lines) improves on legacy cdd1f44 (878 lines) with tradeId/orderId, equityListings.json NSE/BSE disambiguation, strict ISO dates (no Date.parse fallback), and sellDate < buyDate rejection. Legacy had valuable features dropped in b37a98a: statementFingerprint (non-date content identity), statementPnl discrepancy checks, and 'Sold' status for unknown-P&L closures.",
+    "behaviouralComparison": "Both preserve missing buyDate (legacy omits key; V2 sets ''). Both skip Groww Scrip Level summaries. Neither accepts a Status column.",
+    "dependencies": ["src/lib/market-data/equityListings.json", "src/data/sampleData.ts"],
+    "migrationImplications": "Additive optional fields (statementPnl?, statementFingerprint?) only; existing rows unaffected.",
+    "compatibilityRisks": "Low if optional fields are additive and ISO date format is standardized.",
+    "regressionRisks": "Do not restore Date.parse() fallback or #occurrence order-dependent suffixes.",
+    "recommendedTests": "Undated Zerodha/Groww, multi-block, Scrip vs Trade disagreement, conflicting ISIN/symbol, reversed sellDate < buyDate, unknown-P&L closed lot, reordered statement rows."
+  },
+  {
+    "component": "ImportTradesDialog routing & SheetJS options (src/components/ImportTradesDialog.tsx)",
+    "recommendation": "REIMPLEMENT",
+    "supportingEvidence": "F106-01 is triggered by ImportTradesDialog.tsx:82 (sheet_to_json without defval:'') plus line 93 (template-first routing) plus allowing partial acceptance when parseErrors is non-empty.",
+    "behaviouralComparison": "Legacy cdd1f44 used header:1, defval:'' matrix parsing first and had previewImportLifecycle + statementDiscrepancies, but misparsed template CSV headers lacking 'buy price'.",
+    "dependencies": ["xlsx", "src/lib/portfolio/csvImport.ts", "src/lib/statementImport.ts"],
+    "migrationImplications": "None to stored data.",
+    "compatibilityRisks": "Low; preview UX stays within existing dialog structure.",
+    "regressionRisks": "Must keep row/column/ZIP guards (workbookGuard.ts) intact and reject/quarantine rows rather than silently dropping related sales while certifying openings.",
+    "recommendedTests": "Opening-first, sale-first, sparse first row, ALPHA-first, partial error blocking/review warning, XLSX & CSV parity, malformed workbook rejection."
+  },
+  {
+    "component": "Template CSV normalizer (src/lib/portfolio/csvImport.ts)",
+    "recommendation": "REIMPLEMENT",
+    "supportingEvidence": "Unchanged since 21a9251 in both legacy and V2. Directly causes F106-01 (Object.keys(data[0]) at line 103), F106-02 (passes blank date to manual.ts at line 170), and F106-03 (parseStatus defaults unknown text to Active at lines 69-75).",
+    "behaviouralComparison": "Identical defects in cdd1f44 and V2.",
+    "dependencies": ["src/lib/portfolio/manual.ts", "src/data/sampleData.ts"],
+    "migrationImplications": "Unknown dates remain empty/absent; invalid statuses rejected or quarantined (owner decision required).",
+    "compatibilityRisks": "Stricter status parsing may reject non-standard user spreadsheets previously coerced to Active — surface clear row errors.",
+    "regressionRisks": "Retain existing market/currency/number/finite/integer checks (csvImport.test.ts).",
+    "recommendedTests": "Header union/matrix parsing, blank entryDate preservation, VOID/Cancelled/Rejected/Reversed/Pending/Failed/blank status cases, 'not sold'/'profitless' substring traps, order permutations."
+  },
+  {
+    "component": "Manual position builder & date fallback (src/lib/portfolio/manual.ts & transactionForm.ts)",
+    "recommendation": "ADAPT",
+    "supportingEvidence": "manual.ts:55-57 fabricates today's en-IN date when entryDate is blank. Used by both Add Trade UI (where blank-means-today is documented) and CSV template import (where blank means unknown — F106-02).",
+    "behaviouralComparison": "Identical in legacy cdd1f44 and V2 (except 1-line US_SYMBOL_RE import refactor).",
+    "dependencies": ["src/lib/market-data/symbols.ts", "src/components/transactionForm.ts"],
+    "migrationImplications": "Decouple UI 'default today' convenience from CSV/import builder (which must keep missing dates blank/undefined and validate ISO chronology).",
+    "compatibilityRisks": "Check transactionForm.test.ts and AddTransactionDialog.test.ts so manual UI blank-date behavior is decided explicitly by owner.",
+    "regressionRisks": "Keep ticker regex, finite positive price, safe integer quantity, and closed-without-exitPrice guards.",
+    "recommendedTests": "Blank entryDate in CSV import stays unknown (never today); explicit date preserved; Add Trade dialog behavior per owner decision; fxAtCostAt never attaches today's FX to unknown date."
+  },
+  {
+    "component": "Snapshot normalizer (src/lib/data/parseSnapshot.ts)",
+    "recommendation": "ADAPT",
+    "supportingEvidence": "Legacy cdd1f44 had asCost, asText, and SOURCES validation (lost in b37a98a), while V2 added explicit venue preservation (BSE/NYSE/NASDAQ/OTHER). Neither validated row.status (F106-03).",
+    "behaviouralComparison": "Legacy stripped whitespace entryDate and coerced invalid entryPrice to null; V2 preserves arbitrary markets and arbitrary status strings.",
+    "dependencies": ["src/data/sampleData.ts", "src/lib/data/snapshotTypes.ts"],
+    "migrationImplications": "Must NOT drop or rewrite stored invalid-status rows on load (preserve originals for user review); instead flag/quarantine them (e.g., invalid status recognized explicitly by reconciliation and UI).",
+    "compatibilityRisks": "Keep existing venue preservation test passing (parseSnapshot.test.ts). Also check source 'upstox' handling at line 24.",
+    "regressionRisks": "Never coerce an invalid status to 'Active' or a closed sale during parseSnapshot.",
+    "recommendedTests": "VOID/Cancelled/Rejected preserved visibly without active/closed effect; blank/whitespace entryDate normalized to absent/''; invalid market retained; valid NSE/BSE/US/NYSE/NASDAQ/OTHER rows unchanged."
+  },
+  {
+    "component": "Lot reconciliation engine (src/lib/portfolio/positions.ts)",
+    "recommendation": "RETAIN V2",
+    "supportingEvidence": "V2 positions.ts (422 lines) fixes four major overstatements present in legacy cdd1f44 positions.ts (JPL ₹480, HEROMOTORS ₹1,200, TWIN ₹2,400, undated RELIANCE ₹1,200) and enforces single-allocation, capacity bounds, cross-broker/account isolation, and conflicting-sale quarantine.",
+    "behaviouralComparison": "Legacy buildPositions did NOT reconcile lots at all. V2 needs targeted upstream-contract hardening ONLY: (1) reject/quarantine invalid statuses instead of `!== 'Active'`; (2) require valid compatible chronology (exitDate >= entryDate) and known date provenance on line 288; (3) make conflicting-opening tie-break and review kind priority order-independent; (4) optionally adopt legacy statementDiscrepancies() helper.",
+    "dependencies": ["src/data/sampleData.ts", "src/lib/trading.ts"],
+    "migrationImplications": "Reconciliation is read-only over stored rows; no migration needed.",
+    "compatibilityRisks": "Low if valid Active / Sold Profit / Sold Loss / Sold flows preserve Phase 10.5 outputs.",
+    "regressionRisks": "Replacing V2 positions.ts with legacy cdd1f44 would reintroduce all Phase 10.4 P1 defects.",
+    "recommendedTests": "All Phase 10.5/10.6 fixtures, F106-01/02/03, inverted exitDate < entryDate, conflicting opening AB vs BA, invalid status with parentLotId, cross-day undated replay."
+  },
+  {
+    "component": "Broker statement replacement planner (legacy src/lib/portfolio/brokerImport.ts)",
+    "recommendation": "ADAPT",
+    "supportingEvidence": "Deleted by b37a98a; not restored in V2. Provides confirmed full-source replacement for Groww/Zerodha re-imports.",
+    "behaviouralComparison": "V2 only appends/dedups via findDuplicateImports (cannot detect rows removed from a newer full statement).",
+    "dependencies": ["src/lib/portfolio/positions.ts", "src/components/ImportTradesDialog.tsx"],
+    "migrationImplications": "Optional product capability; requires owner decision on append-vs-replace policy for broker CSV/XLSX statements.",
+    "compatibilityRisks": "Must NOT reintroduce coarse statementKey or order-dependent #occurrence fingerprints.",
+    "regressionRisks": "Replacing without confirmation could silently remove manual or historical lots.",
+    "recommendedTests": "Broker isolation, empty-statement refusal, confirmation requirement, retained/replaced/added counts."
+  },
+  {
+    "component": "Valuation & currency engine (src/lib/portfolio/valuation.ts)",
+    "recommendation": "RETAIN V2",
+    "supportingEvidence": "V2 extends legacy valuation with isCostKnown (supporting confirmed-zero cost), providerMarket, 'Unknown' currency, broker.priceKnown, and explicit unknownCostCount.",
+    "behaviouralComparison": "Strictly stronger than cdd1f44 valuation.ts.",
+    "dependencies": ["src/data/sampleData.ts", "src/lib/market-data/symbols.ts"],
+    "migrationImplications": "None.",
+    "compatibilityRisks": "Ensure status checks reject invalid statuses rather than only checking === 'Active'.",
+    "regressionRisks": "Keep BSE/unknown-venue isolation and FX guards.",
+    "recommendedTests": "Existing valuation.test.ts + invalid-status exclusion."
+  },
+  {
+    "component": "Export generator (src/components/ExportPortfolio.tsx)",
+    "recommendation": "RETAIN V2",
+    "supportingEvidence": "V2 dual-mode export (Reconciled ledger / Raw stored records) with identical CSV/XLSX columns, quantity conservation columns, F&O sheet, and formula guards strictly supersedes legacy cdd1f44 (11 CSV / 15 XLSX raw-only).",
+    "behaviouralComparison": "Upstream F106 defects propagate into export because ExportPortfolio reads upstream statuses/dates.",
+    "dependencies": ["src/lib/portfolio/positions.ts", "src/lib/portfolio/valuation.ts", "src/lib/csv.ts"],
+    "migrationImplications": "None.",
+    "compatibilityRisks": "Update binary status checks so invalid-status rows render clearly as quarantined/excluded instead of 'Historical sale' or 'Closed ↓'.",
+    "regressionRisks": "Maintain CSV/XLSX typed cell parity.",
+    "recommendedTests": "Existing ExportPortfolio.test.tsx + quarantined VOID row."
+  },
+  {
+    "component": "Legacy sampleData helpers (calcHoldingDays, getTradeAnalytics, calcProfitLoss, calcInvestedValue)",
+    "recommendation": "ADAPT",
+    "supportingEvidence": "sampleData.ts:201-225 fabricates new Date() for missing/unparseable dates; sampleData.ts:144-166 and 228-243 ignore isCostKnown and use binary status !== 'Active'.",
+    "behaviouralComparison": "Unchanged gap from legacy.",
+    "dependencies": ["src/components/TradeAnalytics.tsx", "src/components/SectorDiversification.tsx", "src/pages/Index.tsx"],
+    "migrationImplications": "Unknown holding days return null/'—' instead of fabricating from today's date; exclude invalid statuses and unknown costs.",
+    "compatibilityRisks": "Check existing TradeAnalytics / sampleData tests.",
+    "regressionRisks": "Low — prevents silent synthetic metrics.",
+    "recommendedTests": "Blank entryDate in TradeAnalytics -> '—', unknown cost excluded from win rate/avg profit, VOID excluded."
+  },
+  {
+    "component": "Broker live API sync (src/lib/brokers/merge.ts & functions/api/brokers/*)",
+    "recommendation": "RETAIN V2",
+    "supportingEvidence": "Present V2 merge.ts properly separates acquisitionDateKnown, costKnown, priceKnown, snapshotState, and connectionId; never copies syncedAt into entryDate. Provider adapters omit acquiredOn when absent.",
+    "behaviouralComparison": "Strictly stronger than cdd1f44 merge.ts.",
+    "dependencies": ["src/lib/brokers/contracts.ts"],
+    "migrationImplications": "None.",
+    "compatibilityRisks": "Verify live payloads separately when authorized (X02).",
+    "regressionRisks": "None identified locally.",
+    "recommendedTests": "Existing merge.test.ts and provider adapter suites."
+  },
+  {
+    "component": "INDmoney FIFO ledger (src/lib/portfolio/fifo.ts & syncPlan.ts)",
+    "recommendation": "ADAPT",
+    "supportingEvidence": "fifo.ts is deterministic and order-independent. syncPlan.ts:276 falls back to formatTradeDate(now) when INDmoney holdings lack trade-book BUY executions (with warning).",
+    "behaviouralComparison": "Unchanged from 21a9251/cdd1f44.",
+    "dependencies": ["src/lib/data/snapshotTypes.ts"],
+    "migrationImplications": "Consider aligning syncPlan missing-BUY entryDate policy with F106-02 (unknown instead of today) in future scope with owner approval.",
+    "compatibilityRisks": "Check syncPlan.test.ts expectations before changing.",
+    "regressionRisks": "Low if isolated to INDmoney sync path.",
+    "recommendedTests": "Existing fifo.test.ts and syncPlan.test.ts."
+  }
+]

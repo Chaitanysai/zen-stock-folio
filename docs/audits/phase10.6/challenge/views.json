@@ -1,0 +1,945 @@
+{
+  "stored": {
+    "dark": false,
+    "overflow": 0,
+    "text": "Portfolio-wide\nActive equities in INR. Broker filters apply only to the positions table.\nEquity value\n₹1,440.00\nPriced capital\n₹1,200.00\nUnrealised P&L\n₹240.00\nRefresh unavailable\n2 of 2 priced\nHoldings\nAll positions\nPortfolio Holdings\n\n4 positions · INR values · marks may be stored\n\nImport CSV/XLSX\nAll\nActive\nClosed\nOriginal\nSymbol\nQuantity\nAll columns\n\t\tTICKER\tAVG COST\tMARK / EXIT\tQTY\tINVESTED\tDAY %\tSTATUS\tP&L\tVALUE\n\t\n\t\nJPL\nJPL\nNSE · INR\n\t₹100.00\t₹120.00\t6\t₹600\t—\tOpen\t\n+₹120\n\t₹720\n50.0%\n\n\t\n\t\nJPL\nJPL\nNSE · INR\n\t₹100.00\t₹130.00\t4\t₹400\t—\tClosed ↑\t\n+₹120\n\t₹520\n\t\n\t\nBROK\nBROKEN\nNSE · INR\n\t₹100.00\t₹120.00\t6\t₹600\t—\tOpen\t\n+₹120\n\t₹720\n50.0%\n\n\t\n\t\nBROK\nBROKEN\nNSE · INR\n\t₹100.00\t₹130.00\t4\t₹400\t—\tClosed ↓\t\n+₹120\n\t₹520",
+    "rows": [
+      [
+        "",
+        "",
+        "TICKER",
+        "Name",
+        "Entry Date",
+        "AVG COST",
+        "MARK / EXIT",
+        "52W High",
+        "QTY",
+        "INVESTED",
+        "DAY %",
+        "Exit",
+        "STATUS",
+        "P&L",
+        "VALUE"
+      ],
+      [
+        "",
+        "",
+        "JPL\nJPL\nNSE · INR",
+        "JPL",
+        "2025-03-09",
+        "₹100.00",
+        "₹120.00",
+        "—",
+        "6",
+        "₹600",
+        "—",
+        "—",
+        "Open",
+        "+₹120",
+        "₹720\n50.0%"
+      ],
+      [
+        "",
+        "",
+        "JPL\nJPL\nNSE · INR",
+        "JPL",
+        "2025-03-09",
+        "₹100.00",
+        "₹130.00",
+        "—",
+        "4",
+        "₹400",
+        "—",
+        "₹130.00",
+        "Closed ↑",
+        "+₹120",
+        "₹520"
+      ],
+      [
+        "",
+        "",
+        "BROK\nBROKEN\nNSE · INR",
+        "BROKEN",
+        "2025-03-09",
+        "₹100.00",
+        "₹120.00",
+        "—",
+        "6",
+        "₹600",
+        "—",
+        "—",
+        "Open",
+        "+₹120",
+        "₹720\n50.0%"
+      ],
+      [
+        "",
+        "",
+        "BROK\nBROKEN\nNSE · INR",
+        "BROKEN",
+        "2025-03-09",
+        "₹100.00",
+        "₹130.00",
+        "—",
+        "4",
+        "₹400",
+        "—",
+        "₹130.00",
+        "Closed ↓",
+        "+₹120",
+        "₹520"
+      ]
+    ],
+    "notices": []
+  },
+  "preview": {
+    "text": "Import statement file\n\nChoose a Groww or Zerodha equity statement, or use the portfolio template. Review the source and exchange before importing.\n\npositions.csv\n\nSupports .csv and .xlsx files\n\nDownload template CSV\n3 trades ready to import\nTicker\tName\tMarket\tEntry\tCMP\tQty\tStatus\nNODATE\tTest\tNSE · INR\t₹100.00\t₹120.00\t10\tProfit\nNODATE\tTest\tNSE · INR\t₹100.00\t₹120.00\t10\tOpen\nBADSTATE\tTest\tNSE · INR\t₹100.00\t₹120.00\t10\tOpen\nImport 3 Trades\nClose"
+  },
+  "dashboard": {
+    "dark": false,
+    "overflow": 0,
+    "text": "Refresh unavailable · Values may include stored prices.\n\n1 stored row not counted: NODATE (open copy of a sold lot). Review them in Holdings.\n\nPortfolio value\n3 of 3 equities included · Stored prices\n₹2,640.00\n+₹440 (+20.0%)\nUnrealised on ₹2.2K invested · 0 open F&O excluded · 0 missing LTP\nPriced positions · Cost vs current value\nCost ₹2,200\nGain ₹440\nFull bar = current value\nEquity · INR\n₹2.6K\nF&O gross · INR (0/0)\n—\nToday\nUnavailable\nToday's P&L\nUnavailable\nRefresh unavailable\n0 of 3 equities with a current-session quote\nNot included: 3 refresh failed\nUnrealised P&L\n+₹440\nOn priced positions\nHighest · JPL 20.0%\nLowest · BADSTATE 20.0%\nPriced capital\n₹2.2K\n3 active · 3 closed equity\n3 priced · 0 unpriced\n0 open F&O\nEquity win rate\n100%\nEquity realised +₹540\nEquity wins 3 · Losses 0\nTop gainer and loser\n\nReturn since purchase · open holdings\n\nTop gainer\nBADSTATE\n+20.00%\n+₹200\nTop loser\nNo holding in loss\nDay movers\n\nNo current-session quote\n\nDay moves appear once a current-session quote is available.\n\n3 holdings without a current-session quote\n\nAsset mix\nEquity\n3 holdings\n₹2,640\nF&O\n0 open\n—\nWatchlist\n1 symbol\n1\n\nEquity at the current mark · F&O as open gross\n\nSector summary\n\nTop · Other 100.0% of invested cost\n\nOther\n100.0%\nSector details\nHoldings breakdown\nLargest priced equities · Outline = cost · Fill = value\nCompare\nValue\nInvested\nP&L\n+20.0%\nBADSTATE\n₹1.0K → ₹1.2K\n+20.0%\nJPL\n₹600 → ₹720\n+20.0%\nBROKEN\n₹600 → ₹720\nSector weights\nDetails\n\nActive equity · Invested cost in INR · Includes holdings without quotes. F&O excluded.\n\nOther / unclassified\n₹2.2K · 100.0%\nCurrent holdings\nView all\nASSET\nQTY\nAVG\nMARK\nP&L\nJPL\nJPL\n6\n₹100.00\n₹120.00\n+₹120.00\n+20.0%\nBROK\nBROKEN\n6\n₹100.00\n₹120.00\n+₹120.00\n+20.0%\nBADS\nTest\n10\n₹100.00\n₹120.00\n+₹200.00\n+20.0%\nWatchlist\nManage\n\nStored prices are historical · Only current quotes can trigger signals\n\nZFD\nZFDELTA\nNSE\nEntry ₹90–95\nAwaiting quote\nNo quote\nAI insights\nAsk for a review of your positions. Highest recorded return: JPL +20.0%.\nReview observations\nPrice alerts · 1 saved\nZFALPHA · above ₹150.00\nDaily closes\n\nOne bar per trading day for each active holding, with volume below · Charts by TradingView\n\nJPL\n\nJPL\n\n—\n1M\n3M\n1Y\n\nChart unavailable\n\nRetry\nBROKEN\n\nBROKEN\n\n—\n1M\n3M\n1Y\n\nChart unavailable\n\nRetry\nBADSTATE\n\nTest\n\n—\n1M\n3M\n1Y\n\nChart unavailable\n\nRetry\nJPL · Price\nJPL\nBROKEN\nBADSTATE\n₹120.00\n— today\n1d\n5d\n1mo\nNetwork error fetching chart data.\n\t\n\t\n\n\t\n\t",
+    "rows": [
+      [
+        "",
+        "",
+        ""
+      ],
+      [
+        "",
+        "",
+        ""
+      ]
+    ],
+    "notices": [
+      "Refresh unavailable · Values may include stored prices.",
+      "1 stored row not counted: NODATE (open copy of a sold lot). Review them in Holdings."
+    ]
+  },
+  "holdings": {
+    "dark": false,
+    "overflow": 0,
+    "text": "1 stored row not counted: NODATE (open copy of a sold lot). Review them in Holdings.\n\nPortfolio-wide\nActive equities in INR. Broker filters apply only to the positions table.\nEquity value\n₹2,640.00\nPriced capital\n₹2,200.00\nUnrealised P&L\n₹440.00\nRefresh unavailable\n3 of 3 priced\nHoldings\nAll positions\nPortfolio Holdings\n\n7 positions · INR values · marks may be stored\n\nImport CSV/XLSX\nAll\nActive\nClosed\nOriginal\nSymbol\nQuantity\nAll columns\n\t\tTICKER\tAVG COST\tMARK / EXIT\tQTY\tINVESTED\tDAY %\tSTATUS\tP&L\tVALUE\n\t\n\t\nJPL\nJPL\nNSE · INR\n\t₹100.00\t₹120.00\t6\t₹600\t—\tOpen\t\n+₹120\n\t₹720\n27.3%\n\n\t\n\t\nJPL\nJPL\nNSE · INR\n\t₹100.00\t₹130.00\t4\t₹400\t—\tClosed ↑\t\n+₹120\n\t₹520\n\t\n\t\nBROK\nBROKEN\nNSE · INR\n\t₹100.00\t₹120.00\t6\t₹600\t—\tOpen\t\n+₹120\n\t₹720\n27.3%\n\n\t\n\t\nBROK\nBROKEN\nNSE · INR\n\t₹100.00\t₹130.00\t4\t₹400\t—\tClosed ↓\t\n+₹120\n\t₹520\n\t\n\t\nNODA\nNODATE\nNSE · INR\n\t₹100.00\t₹130.00\t10\t₹1,000\t—\tClosed ↑\t\n+₹300\n\t₹1,300\n\t\n\t\nNODA\nNODATE\nNSE · INR\nNot counted\n\t₹100.00\t₹120.00\t10\t—\t—\tOpen\t\n—\n\t—\n\t\n\t\nBADS\nBADSTATE\nNSE · INR\n\t₹100.00\t₹120.00\t10\t₹1,000\t—\tOpen\t\n+₹200\n\t₹1,200\n45.5%",
+    "rows": [
+      [
+        "",
+        "",
+        "TICKER",
+        "Name",
+        "Entry Date",
+        "AVG COST",
+        "MARK / EXIT",
+        "52W High",
+        "QTY",
+        "INVESTED",
+        "DAY %",
+        "Exit",
+        "STATUS",
+        "P&L",
+        "VALUE"
+      ],
+      [
+        "",
+        "",
+        "JPL\nJPL\nNSE · INR",
+        "JPL",
+        "2025-03-09",
+        "₹100.00",
+        "₹120.00",
+        "—",
+        "6",
+        "₹600",
+        "—",
+        "—",
+        "Open",
+        "+₹120",
+        "₹720\n27.3%"
+      ],
+      [
+        "",
+        "",
+        "JPL\nJPL\nNSE · INR",
+        "JPL",
+        "2025-03-09",
+        "₹100.00",
+        "₹130.00",
+        "—",
+        "4",
+        "₹400",
+        "—",
+        "₹130.00",
+        "Closed ↑",
+        "+₹120",
+        "₹520"
+      ],
+      [
+        "",
+        "",
+        "BROK\nBROKEN\nNSE · INR",
+        "BROKEN",
+        "2025-03-09",
+        "₹100.00",
+        "₹120.00",
+        "—",
+        "6",
+        "₹600",
+        "—",
+        "—",
+        "Open",
+        "+₹120",
+        "₹720\n27.3%"
+      ],
+      [
+        "",
+        "",
+        "BROK\nBROKEN\nNSE · INR",
+        "BROKEN",
+        "2025-03-09",
+        "₹100.00",
+        "₹130.00",
+        "—",
+        "4",
+        "₹400",
+        "—",
+        "₹130.00",
+        "Closed ↓",
+        "+₹120",
+        "₹520"
+      ],
+      [
+        "",
+        "",
+        "NODA\nNODATE\nNSE · INR",
+        "Test",
+        "24 Dec 2026",
+        "₹100.00",
+        "₹130.00",
+        "₹120.0",
+        "10",
+        "₹1,000",
+        "—",
+        "₹130.00",
+        "Closed ↑",
+        "+₹300",
+        "₹1,300"
+      ],
+      [
+        "",
+        "",
+        "NODA\nNODATE\nNSE · INR\nNot counted",
+        "Test",
+        "24 Dec 2026",
+        "₹100.00",
+        "₹120.00",
+        "₹120.0",
+        "10",
+        "—",
+        "—",
+        "—",
+        "Open",
+        "—",
+        "—"
+      ],
+      [
+        "",
+        "",
+        "BADS\nBADSTATE\nNSE · INR",
+        "Test",
+        "24 Dec 2026",
+        "₹100.00",
+        "₹120.00",
+        "₹120.0",
+        "10",
+        "₹1,000",
+        "—",
+        "—",
+        "Open",
+        "+₹200",
+        "₹1,200\n45.5%"
+      ]
+    ],
+    "notices": [
+      "1 stored row not counted: NODATE (open copy of a sold lot). Review them in Holdings."
+    ]
+  },
+  "all": {
+    "dark": false,
+    "overflow": 0,
+    "text": "1 stored row not counted: NODATE (open copy of a sold lot). Review them in Holdings.\n\nPortfolio-wide\nActive equities in INR. Broker filters apply only to the positions table.\nEquity value\n₹2,640.00\nPriced capital\n₹2,200.00\nUnrealised P&L\n₹440.00\nRefresh unavailable\n3 of 3 priced\nHoldings\nAll positions\nAll positions\n\n4 positions · 7 lots · open and closed · INR totals, native prices\n\nExport CSV\nDelete all history\nSearch\nStatus\nAll positions\nActive\nPartially sold\nClosed\nHistorical · unvalued\nRealised gain\nRealised loss\nUnrealised gain\nUnrealised loss\nUnknown cost\nBroker / source\nAll sources\nManual\nFrom\nFormat YYYY-MM-DD\nTo\nFormat YYYY-MM-DD\nTotal P&L\nAll\nIn gain\nIn loss\n\nDate range matches a position when any lot was entered or exited inside it. Status and gain/loss use counted lots only.\n\n4 of 4 positions shown. Sorted by Status, ascending.\n\nPosition history, one row per position; expand a row to see its lots.\nLOTS\n\tPosition\n↕\n\tSOURCE\tStatus\n↑\n\tHeld\n↕\n\tSOLD\tAvg buy\n↕\n\tCMP\n↕\n\tInvested\n↕\n\tMarket value\n↕\n\tRealised\n↕\n\tUnrealised\n↕\n\tTotal P&L\n↕\n\tEntry\n↕\n\tExit\n↕\n\n\n\tBADSTATENSE · INR\nTest\n\tManual\tActive\t10\t—\t₹100.00\t₹120.00\t₹1,000\t₹1,200\t—\t+₹200\t+₹200\t2026-12-24\t—\n\n\tJPLNSE · INR\nJPL\n\tManual\tPartially sold\t6\t4\t₹100.00\t₹120.00\t₹1,000\t₹720\t+₹120\t+₹120\t+₹240\t2025-03-09\t2026-01-04\n\n\tBROKENNSE · INR\nBROKEN\n\tManual\tPartially sold\t6\t4\t₹100.00\t₹120.00\t₹1,000\t₹720\t+₹120\t+₹120\t+₹240\t2025-03-09\t2026-01-04\n\n\tNODATENSE · INR1 not counted\nTest\n\tManual\tClosed\t—\t10\t₹100.00\t—\t₹1,000\t—\t+₹300\t—\t+₹300\t2026-12-24\t2026-01-04\nShowing 1–4 of 4 · 7 lots\nPrevious\nPage 1 of 1\nNext",
+    "rows": [
+      [
+        "LOTS",
+        "Position\n↕",
+        "SOURCE",
+        "Status\n↑",
+        "Held\n↕",
+        "SOLD",
+        "Avg buy\n↕",
+        "CMP\n↕",
+        "Invested\n↕",
+        "Market value\n↕",
+        "Realised\n↕",
+        "Unrealised\n↕",
+        "Total P&L\n↕",
+        "Entry\n↕",
+        "Exit\n↕"
+      ],
+      [
+        "",
+        "BADSTATENSE · INR\nTest",
+        "Manual",
+        "Active",
+        "10",
+        "—",
+        "₹100.00",
+        "₹120.00",
+        "₹1,000",
+        "₹1,200",
+        "—",
+        "+₹200",
+        "+₹200",
+        "2026-12-24",
+        "—"
+      ],
+      [
+        "",
+        "JPLNSE · INR\nJPL",
+        "Manual",
+        "Partially sold",
+        "6",
+        "4",
+        "₹100.00",
+        "₹120.00",
+        "₹1,000",
+        "₹720",
+        "+₹120",
+        "+₹120",
+        "+₹240",
+        "2025-03-09",
+        "2026-01-04"
+      ],
+      [
+        "",
+        "BROKENNSE · INR\nBROKEN",
+        "Manual",
+        "Partially sold",
+        "6",
+        "4",
+        "₹100.00",
+        "₹120.00",
+        "₹1,000",
+        "₹720",
+        "+₹120",
+        "+₹120",
+        "+₹240",
+        "2025-03-09",
+        "2026-01-04"
+      ],
+      [
+        "",
+        "NODATENSE · INR1 not counted\nTest",
+        "Manual",
+        "Closed",
+        "—",
+        "10",
+        "₹100.00",
+        "—",
+        "₹1,000",
+        "—",
+        "+₹300",
+        "—",
+        "+₹300",
+        "2026-12-24",
+        "2026-01-04"
+      ]
+    ],
+    "notices": [
+      "1 stored row not counted: NODATE (open copy of a sold lot). Review them in Holdings."
+    ]
+  },
+  "expanded": {
+    "dark": false,
+    "overflow": 0,
+    "text": "1 stored row not counted: NODATE (open copy of a sold lot). Review them in Holdings.\n\nPortfolio-wide\nActive equities in INR. Broker filters apply only to the positions table.\nEquity value\n₹2,640.00\nPriced capital\n₹2,200.00\nUnrealised P&L\n₹440.00\nRefresh unavailable\n3 of 3 priced\nHoldings\nAll positions\nAll positions\n\n4 positions · 7 lots · open and closed · INR totals, native prices\n\nExport CSV\nDelete all history\nSearch\nStatus\nAll positions\nActive\nPartially sold\nClosed\nHistorical · unvalued\nRealised gain\nRealised loss\nUnrealised gain\nUnrealised loss\nUnknown cost\nBroker / source\nAll sources\nManual\nFrom\nFormat YYYY-MM-DD\nTo\nFormat YYYY-MM-DD\nTotal P&L\nAll\nIn gain\nIn loss\n\nDate range matches a position when any lot was entered or exited inside it. Status and gain/loss use counted lots only.\n\n4 of 4 positions shown. Sorted by Status, ascending.\n\nPosition history, one row per position; expand a row to see its lots.\nLOTS\n\tPosition\n↕\n\tSOURCE\tStatus\n↑\n\tHeld\n↕\n\tSOLD\tAvg buy\n↕\n\tCMP\n↕\n\tInvested\n↕\n\tMarket value\n↕\n\tRealised\n↕\n\tUnrealised\n↕\n\tTotal P&L\n↕\n\tEntry\n↕\n\tExit\n↕\n\n\n\tBADSTATENSE · INR\nTest\n\tManual\tActive\t10\t—\t₹100.00\t₹120.00\t₹1,000\t₹1,200\t—\t+₹200\t+₹200\t2026-12-24\t—\n\nLots for BADSTATE\nLOT\tENTRY\tENTRY PRICE\tQTY\tEXIT\tEXIT PRICE / CMP\tRESULT\t\nACTIONS\n\n1. Open\t24 Dec 2026\t₹100.00\t10\t—\t₹120.00\t+₹200\t\nEdit\nDelete\n\n\n\tJPLNSE · INR\nJPL\n\tManual\tPartially sold\t6\t4\t₹100.00\t₹120.00\t₹1,000\t₹720\t+₹120\t+₹120\t+₹240\t2025-03-09\t2026-01-04\n\nLots for JPL\nLOT\tENTRY\tENTRY PRICE\tQTY\tEXIT\tEXIT PRICE / CMP\tRESULT\t\nACTIONS\n\n1. Open\t2025-03-09\t₹100.00\t6\t—\t₹120.00\t+₹120\t\nEdit\nDelete\n\n2. Sold · profit\t2025-03-09\t₹100.00\t4\t2026-01-04\t₹130.00\t+₹120\t\nEdit\nDelete\n\n\n\tBROKENNSE · INR\nBROKEN\n\tManual\tPartially sold\t6\t4\t₹100.00\t₹120.00\t₹1,000\t₹720\t+₹120\t+₹120\t+₹240\t2025-03-09\t2026-01-04\n\nLots for BROKEN\nLOT\tENTRY\tENTRY PRICE\tQTY\tEXIT\tEXIT PRICE / CMP\tRESULT\t\nACTIONS\n\n1. Open\t2025-03-09\t₹100.00\t6\t—\t₹120.00\t+₹120\t\nEdit\nDelete\n\n2. Sold · loss\t2025-03-09\t₹100.00\t4\t2026-01-04\t₹130.00\t+₹120\t\nEdit\nDelete\n\n\n\tNODATENSE · INR1 not counted\nTest\n\tManual\tClosed\t—\t10\t₹100.00\t—\t₹1,000\t—\t+₹300\t—\t+₹300\t2026-12-24\t2026-01-04\n\nLots for NODATE\nLOT\tENTRY\tENTRY PRICE\tQTY\tEXIT\tEXIT PRICE / CMP\tRESULT\t\nACTIONS\n\n1. Sold · profit\t24 Dec 2026\t₹100.00\t10\t2026-01-04\t₹130.00\t+₹300\t\nEdit\nDelete\n\n2. Open Not counted\n: Open copy of a lot recorded as sold\n\t24 Dec 2026\t₹100.00\t10\t—\t₹120.00\t—\t\nEdit\nDelete\nShowing 1–4 of 4 · 7 lots\nPrevious\nPage 1 of 1\nNext",
+    "rows": [
+      [
+        "LOTS",
+        "Position\n↕",
+        "SOURCE",
+        "Status\n↑",
+        "Held\n↕",
+        "SOLD",
+        "Avg buy\n↕",
+        "CMP\n↕",
+        "Invested\n↕",
+        "Market value\n↕",
+        "Realised\n↕",
+        "Unrealised\n↕",
+        "Total P&L\n↕",
+        "Entry\n↕",
+        "Exit\n↕"
+      ],
+      [
+        "",
+        "BADSTATENSE · INR\nTest",
+        "Manual",
+        "Active",
+        "10",
+        "—",
+        "₹100.00",
+        "₹120.00",
+        "₹1,000",
+        "₹1,200",
+        "—",
+        "+₹200",
+        "+₹200",
+        "2026-12-24",
+        "—"
+      ],
+      [
+        "Lots for BADSTATE\nLOT\tENTRY\tENTRY PRICE\tQTY\tEXIT\tEXIT PRICE / CMP\tRESULT\t\nACTIONS\n\n1. Open\t24 Dec 2026\t₹100.00\t10\t—\t₹120.00\t+₹200\t\nEdit\nDelete"
+      ],
+      [
+        "LOT",
+        "ENTRY",
+        "ENTRY PRICE",
+        "QTY",
+        "EXIT",
+        "EXIT PRICE / CMP",
+        "RESULT",
+        "ACTIONS"
+      ],
+      [
+        "1. Open",
+        "24 Dec 2026",
+        "₹100.00",
+        "10",
+        "—",
+        "₹120.00",
+        "+₹200",
+        "Edit\nDelete"
+      ],
+      [
+        "",
+        "JPLNSE · INR\nJPL",
+        "Manual",
+        "Partially sold",
+        "6",
+        "4",
+        "₹100.00",
+        "₹120.00",
+        "₹1,000",
+        "₹720",
+        "+₹120",
+        "+₹120",
+        "+₹240",
+        "2025-03-09",
+        "2026-01-04"
+      ],
+      [
+        "Lots for JPL\nLOT\tENTRY\tENTRY PRICE\tQTY\tEXIT\tEXIT PRICE / CMP\tRESULT\t\nACTIONS\n\n1. Open\t2025-03-09\t₹100.00\t6\t—\t₹120.00\t+₹120\t\nEdit\nDelete\n\n2. Sold · profit\t2025-03-09\t₹100.00\t4\t2026-01-04\t₹130.00\t+₹120\t\nEdit\nDelete"
+      ],
+      [
+        "LOT",
+        "ENTRY",
+        "ENTRY PRICE",
+        "QTY",
+        "EXIT",
+        "EXIT PRICE / CMP",
+        "RESULT",
+        "ACTIONS"
+      ],
+      [
+        "1. Open",
+        "2025-03-09",
+        "₹100.00",
+        "6",
+        "—",
+        "₹120.00",
+        "+₹120",
+        "Edit\nDelete"
+      ],
+      [
+        "2. Sold · profit",
+        "2025-03-09",
+        "₹100.00",
+        "4",
+        "2026-01-04",
+        "₹130.00",
+        "+₹120",
+        "Edit\nDelete"
+      ],
+      [
+        "",
+        "BROKENNSE · INR\nBROKEN",
+        "Manual",
+        "Partially sold",
+        "6",
+        "4",
+        "₹100.00",
+        "₹120.00",
+        "₹1,000",
+        "₹720",
+        "+₹120",
+        "+₹120",
+        "+₹240",
+        "2025-03-09",
+        "2026-01-04"
+      ],
+      [
+        "Lots for BROKEN\nLOT\tENTRY\tENTRY PRICE\tQTY\tEXIT\tEXIT PRICE / CMP\tRESULT\t\nACTIONS\n\n1. Open\t2025-03-09\t₹100.00\t6\t—\t₹120.00\t+₹120\t\nEdit\nDelete\n\n2. Sold · loss\t2025-03-09\t₹100.00\t4\t2026-01-04\t₹130.00\t+₹120\t\nEdit\nDelete"
+      ],
+      [
+        "LOT",
+        "ENTRY",
+        "ENTRY PRICE",
+        "QTY",
+        "EXIT",
+        "EXIT PRICE / CMP",
+        "RESULT",
+        "ACTIONS"
+      ],
+      [
+        "1. Open",
+        "2025-03-09",
+        "₹100.00",
+        "6",
+        "—",
+        "₹120.00",
+        "+₹120",
+        "Edit\nDelete"
+      ],
+      [
+        "2. Sold · loss",
+        "2025-03-09",
+        "₹100.00",
+        "4",
+        "2026-01-04",
+        "₹130.00",
+        "+₹120",
+        "Edit\nDelete"
+      ],
+      [
+        "",
+        "NODATENSE · INR1 not counted\nTest",
+        "Manual",
+        "Closed",
+        "—",
+        "10",
+        "₹100.00",
+        "—",
+        "₹1,000",
+        "—",
+        "+₹300",
+        "—",
+        "+₹300",
+        "2026-12-24",
+        "2026-01-04"
+      ],
+      [
+        "Lots for NODATE\nLOT\tENTRY\tENTRY PRICE\tQTY\tEXIT\tEXIT PRICE / CMP\tRESULT\t\nACTIONS\n\n1. Sold · profit\t24 Dec 2026\t₹100.00\t10\t2026-01-04\t₹130.00\t+₹300\t\nEdit\nDelete\n\n2. Open Not counted\n: Open copy of a lot recorded as sold\n\t24 Dec 2026\t₹100.00\t10\t—\t₹120.00\t—\t\nEdit\nDelete"
+      ],
+      [
+        "LOT",
+        "ENTRY",
+        "ENTRY PRICE",
+        "QTY",
+        "EXIT",
+        "EXIT PRICE / CMP",
+        "RESULT",
+        "ACTIONS"
+      ],
+      [
+        "1. Sold · profit",
+        "24 Dec 2026",
+        "₹100.00",
+        "10",
+        "2026-01-04",
+        "₹130.00",
+        "+₹300",
+        "Edit\nDelete"
+      ],
+      [
+        "2. Open Not counted\n: Open copy of a lot recorded as sold",
+        "24 Dec 2026",
+        "₹100.00",
+        "10",
+        "—",
+        "₹120.00",
+        "—",
+        "Edit\nDelete"
+      ]
+    ],
+    "notices": [
+      "1 stored row not counted: NODATE (open copy of a sold lot). Review them in Holdings."
+    ]
+  },
+  "analytics": {
+    "dark": false,
+    "overflow": 0,
+    "text": "F&O realised (INR) / Gross ₹0 (2/3) / Net −₹34 (2/3) / Net wins 1 of 2 including 0 flat\n\nTrade Performance\n\nBased on 3 priced equity exits\n\nAnalytics\nWin Rate\n\n100.0%\n\n3 closed trades\n\nAvg Profit / Trade\n\n+₹180\n\nper winning trade\n\nAvg Loss / Trade\n\n—\n\nper losing trade\n\nRisk / Reward\n\n—\n\nreward to risk\n\nLargest Win\n\n+₹300\n\nsingle best trade\n\nLargest Loss\n\n—\n\nsingle worst trade\n\nTotal Trades\n\n6\n\n3 closed\n\nAvg Holding\n\n201d\n\ndays per trade\n\nRisk Analysis\nAll values in ₹ INR",
+    "rows": [],
+    "notices": []
+  },
+  "charts": {
+    "dark": false,
+    "overflow": 0,
+    "text": "Realised P&L\n\nClosed lots by exit month · total +₹540\n\nMonthly\nYearly\nJan '26\n0\n150\n300\n450\n600\nRealised profit and loss by month\nPERIOD\tREALISED P&L\tSOLD LOTS\nJan '26\t+₹540\t3\nUnrealised P&L\n\nOpen lots at the current mark · total +₹440\n\n0\n50\n100\n150\n200\nBADSTATE\nBROKEN\nJPL\nUnrealised profit and loss by holding\nHOLDING\tUNREALISED P&L\nBADSTATE\t+₹200\nBROKEN\t+₹120\nJPL\t+₹120\nCombined P&L\n\nRealised plus unrealised, each lot counted once\n\n+₹980\n\nRealised\n+₹540\nUnrealised\n+₹440\nProfit vs loss\n\n3 of 3 scored lots profitable\n\nWinning lots\n3\nLosing lots\n0\nBreak-even\n0\nGross profit\n+₹540\nGross loss\n₹0\nNet realised\n+₹540\nBroker breakdown\n\nOpen cost and results by the source each lot was recorded from\n\nManual\n6 lots · 3 open\nOpen cost\n₹2,200\nRealised\n+₹540\nUnrealised\n+₹440\nCandlestick — JPL (NSE)\n\nHistorical OHLC · Yahoo Finance\n\nJPL (NSE)\nBROKEN (NSE)\nBADSTATE (NSE)\n1 Day\n5 Days\n1 Month\nMarket open\n\nFailed to fetch chart data. Check your network.\n\nRetry\n\t\n\t\n\n\t\n\t\nP&L per Stock\n\nOpen positions · marks may be stored\n\nJPL\nBROKEN\nBADSTATE\n₹0\n₹50\n₹100\n₹150\n₹200\nAllocation\n\nOpen positions by invested value\n\nJPL\n27.3%\nBROKEN\n27.3%\nBADSTATE\n45.5%",
+    "rows": [
+      [
+        "PERIOD",
+        "REALISED P&L",
+        "SOLD LOTS"
+      ],
+      [
+        "Jan '26",
+        "+₹540",
+        "3"
+      ],
+      [
+        "HOLDING",
+        "UNREALISED P&L"
+      ],
+      [
+        "BADSTATE",
+        "+₹200"
+      ],
+      [
+        "BROKEN",
+        "+₹120"
+      ],
+      [
+        "JPL",
+        "+₹120"
+      ],
+      [
+        "",
+        "",
+        ""
+      ],
+      [
+        "",
+        "",
+        ""
+      ]
+    ],
+    "notices": []
+  },
+  "history": {
+    "dark": false,
+    "overflow": 0,
+    "text": "Trade History\n\n6 completed trades\n\n7 Days\n30 Days\nAll Time\n\nDOWN / FUT / Short / 20-Mar-2025 / trade / Gross ₹324 / Net ₹307 / Closed Profit / Complete\n\nUP / FUT / Long / 20-Mar-2025 / trade / Gross −₹324 / Net −₹341 / Closed Loss / Complete\n\nUNKNOWN / FUT / Unknown / 20-Mar-2025 / trade / Gross Unavailable / Net Unavailable / Closed / Confirm direction\n\nTICKER\tSTOCK NAME\tENTRY (₹)\tEXIT (₹)\tQTY\tP&L (₹)\tP&L %\tTRADING DAYS HELD\tRESULT\nJPL\tJPL\t₹100.0\t₹130.00\t4\t+₹120.00\t+30.00%\t203\t✅ Profit\nBROKEN\tBROKEN\t₹100.0\t₹130.00\t4\t+₹120.00\t+30.00%\t203\t✅ Profit\nNODATE\tTest\t₹100.0\t₹130.00\t10\t+₹300.00\t+30.00%\t—\t✅ Profit",
+    "rows": [
+      [
+        "TICKER",
+        "STOCK NAME",
+        "ENTRY (₹)",
+        "EXIT (₹)",
+        "QTY",
+        "P&L (₹)",
+        "P&L %",
+        "TRADING DAYS HELD",
+        "RESULT"
+      ],
+      [
+        "JPL",
+        "JPL",
+        "₹100.0",
+        "₹130.00",
+        "4",
+        "+₹120.00",
+        "+30.00%",
+        "203",
+        "✅ Profit"
+      ],
+      [
+        "BROKEN",
+        "BROKEN",
+        "₹100.0",
+        "₹130.00",
+        "4",
+        "+₹120.00",
+        "+30.00%",
+        "203",
+        "✅ Profit"
+      ],
+      [
+        "NODATE",
+        "Test",
+        "₹100.0",
+        "₹130.00",
+        "10",
+        "+₹300.00",
+        "+30.00%",
+        "—",
+        "✅ Profit"
+      ]
+    ],
+    "notices": []
+  },
+  "export": {
+    "dark": false,
+    "overflow": 0,
+    "text": "Export portfolio\n\n6 equity reconciled positions · 3 F&O · 3 open · 3 closed · 1 excluded row omitted\n\nReconciled ledger\nRaw stored records\nCSV\n\nMatches the reconciled portfolio ledger, with source, exchange and cost/price status.\n\nExport CSV\nExcel (XLSX)\n\nReconciled ledger with 52-week low, invested value, current value, P&L and provenance.\n\nExport XLSX",
+    "rows": [],
+    "notices": []
+  },
+  "reloaded": {
+    "dark": false,
+    "overflow": 0,
+    "text": "1 stored row not counted: NODATE (open copy of a sold lot). Review them in Holdings.\n\nPortfolio-wide\nActive equities in INR. Broker filters apply only to the positions table.\nEquity value\n₹2,640.00\nPriced capital\n₹2,200.00\nUnrealised P&L\n₹440.00\nRefresh unavailable\n3 of 3 priced\nHoldings\nAll positions\nPortfolio Holdings\n\n7 positions · INR values · marks may be stored\n\nImport CSV/XLSX\nAll\nActive\nClosed\nOriginal\nSymbol\nQuantity\nAll columns\n\t\tTICKER\tAVG COST\tMARK / EXIT\tQTY\tINVESTED\tDAY %\tSTATUS\tP&L\tVALUE\n\t\n\t\nJPL\nJPL\nNSE · INR\n\t₹100.00\t₹120.00\t6\t₹600\t—\tOpen\t\n+₹120\n\t₹720\n27.3%\n\n\t\n\t\nJPL\nJPL\nNSE · INR\n\t₹100.00\t₹130.00\t4\t₹400\t—\tClosed ↑\t\n+₹120\n\t₹520\n\t\n\t\nBROK\nBROKEN\nNSE · INR\n\t₹100.00\t₹120.00\t6\t₹600\t—\tOpen\t\n+₹120\n\t₹720\n27.3%\n\n\t\n\t\nBROK\nBROKEN\nNSE · INR\n\t₹100.00\t₹130.00\t4\t₹400\t—\tClosed ↓\t\n+₹120\n\t₹520\n\t\n\t\nNODA\nNODATE\nNSE · INR\n\t₹100.00\t₹130.00\t10\t₹1,000\t—\tClosed ↑\t\n+₹300\n\t₹1,300\n\t\n\t\nNODA\nNODATE\nNSE · INR\nNot counted\n\t₹100.00\t₹120.00\t10\t—\t—\tOpen\t\n—\n\t—\n\t\n\t\nBADS\nBADSTATE\nNSE · INR\n\t₹100.00\t₹120.00\t10\t₹1,000\t—\tOpen\t\n+₹200\n\t₹1,200\n45.5%",
+    "rows": [
+      [
+        "",
+        "",
+        "TICKER",
+        "Name",
+        "Entry Date",
+        "AVG COST",
+        "MARK / EXIT",
+        "52W High",
+        "QTY",
+        "INVESTED",
+        "DAY %",
+        "Exit",
+        "STATUS",
+        "P&L",
+        "VALUE"
+      ],
+      [
+        "",
+        "",
+        "JPL\nJPL\nNSE · INR",
+        "JPL",
+        "2025-03-09",
+        "₹100.00",
+        "₹120.00",
+        "—",
+        "6",
+        "₹600",
+        "—",
+        "—",
+        "Open",
+        "+₹120",
+        "₹720\n27.3%"
+      ],
+      [
+        "",
+        "",
+        "JPL\nJPL\nNSE · INR",
+        "JPL",
+        "2025-03-09",
+        "₹100.00",
+        "₹130.00",
+        "—",
+        "4",
+        "₹400",
+        "—",
+        "₹130.00",
+        "Closed ↑",
+        "+₹120",
+        "₹520"
+      ],
+      [
+        "",
+        "",
+        "BROK\nBROKEN\nNSE · INR",
+        "BROKEN",
+        "2025-03-09",
+        "₹100.00",
+        "₹120.00",
+        "—",
+        "6",
+        "₹600",
+        "—",
+        "—",
+        "Open",
+        "+₹120",
+        "₹720\n27.3%"
+      ],
+      [
+        "",
+        "",
+        "BROK\nBROKEN\nNSE · INR",
+        "BROKEN",
+        "2025-03-09",
+        "₹100.00",
+        "₹130.00",
+        "—",
+        "4",
+        "₹400",
+        "—",
+        "₹130.00",
+        "Closed ↓",
+        "+₹120",
+        "₹520"
+      ],
+      [
+        "",
+        "",
+        "NODA\nNODATE\nNSE · INR",
+        "Test",
+        "24 Dec 2026",
+        "₹100.00",
+        "₹130.00",
+        "₹120.0",
+        "10",
+        "₹1,000",
+        "—",
+        "₹130.00",
+        "Closed ↑",
+        "+₹300",
+        "₹1,300"
+      ],
+      [
+        "",
+        "",
+        "NODA\nNODATE\nNSE · INR\nNot counted",
+        "Test",
+        "24 Dec 2026",
+        "₹100.00",
+        "₹120.00",
+        "₹120.0",
+        "10",
+        "—",
+        "—",
+        "—",
+        "Open",
+        "—",
+        "—"
+      ],
+      [
+        "",
+        "",
+        "BADS\nBADSTATE\nNSE · INR",
+        "Test",
+        "24 Dec 2026",
+        "₹100.00",
+        "₹120.00",
+        "₹120.0",
+        "10",
+        "₹1,000",
+        "—",
+        "—",
+        "Open",
+        "+₹200",
+        "₹1,200\n45.5%"
+      ]
+    ],
+    "notices": [
+      "1 stored row not counted: NODATE (open copy of a sold lot). Review them in Holdings."
+    ]
+  },
+  "derivatives": {
+    "dark": false,
+    "overflow": 0,
+    "text": "Equity trades\n0\nF&O positions\n3\nF&O Positions\n0 open · 3 closed · All values in ₹ INR\nRefresh references\nAdd Trade\nOPEN POSITIONS\n0\nGross priced: 0/0\nGROSS REALISED P&L\n₹0\n2/3 closed trades\nNET REALISED P&L\n−₹34\n2/3 closed trades\nNET WIN RATE\n50%\n1/2 profitable, 0 flat\n\nEdit to confirm direction and settlement. Net win rate includes flat trades and excludes unknown results. Open gross requires a current contract quote. Spot references are excluded. Physical delivery, exercise and assignment are unsupported.\n\nAll\nOpen\n0\nClosed\n3\nFutures\nCall Options\nPut Options\nINSTRUMENT\tTYPE\tSTRIKE\tEXPIRY\tLOTS × SIZE\tENTRY (₹)\tREFERENCE / EXIT (₹)\tP&L (₹)\tSTATUS\t\nACTIONS\n\n\nDOWN\nShort / trade\n\tFUT\t—\t27 Mar '25\t3 × 9\n27 units\n\t₹95.00\nNotional ₹2.6K\n\t₹83.00\t\nGross ₹324\nNet ₹307\n\t\nProfit\t\n\n\nUP\nLong / trade\n\tFUT\t—\t27 Mar '25\t3 × 9\n27 units\n\t₹95.00\nNotional ₹2.6K\n\t₹83.00\t\nGross −₹324\nNet −₹341\n\t\nLoss\t\n\n\nUNKNOWN\nUnknown / trade\n\tFUT\t—\t27 Mar '25\t3 × 9\n27 units\n\t₹95.00\nNotional ₹2.6K\n\t₹83.00\t\nGross Unavailable\nNet Unavailable\n\t\nClosed / net unknown\nConfirm direction\n\t",
+    "rows": [
+      [
+        "INSTRUMENT",
+        "TYPE",
+        "STRIKE",
+        "EXPIRY",
+        "LOTS × SIZE",
+        "ENTRY (₹)",
+        "REFERENCE / EXIT (₹)",
+        "P&L (₹)",
+        "STATUS",
+        "ACTIONS"
+      ],
+      [
+        "DOWN\nShort / trade",
+        "FUT",
+        "—",
+        "27 Mar '25",
+        "3 × 9\n27 units",
+        "₹95.00\nNotional ₹2.6K",
+        "₹83.00",
+        "Gross ₹324\nNet ₹307",
+        "Profit",
+        ""
+      ],
+      [
+        "UP\nLong / trade",
+        "FUT",
+        "—",
+        "27 Mar '25",
+        "3 × 9\n27 units",
+        "₹95.00\nNotional ₹2.6K",
+        "₹83.00",
+        "Gross −₹324\nNet −₹341",
+        "Loss",
+        ""
+      ],
+      [
+        "UNKNOWN\nUnknown / trade",
+        "FUT",
+        "—",
+        "27 Mar '25",
+        "3 × 9\n27 units",
+        "₹95.00\nNotional ₹2.6K",
+        "₹83.00",
+        "Gross Unavailable\nNet Unavailable",
+        "Closed / net unknown\nConfirm direction",
+        ""
+      ]
+    ],
+    "notices": []
+  },
+  "mobile": {
+    "dark": false,
+    "overflow": 0,
+    "text": "Equity trades\n0\nF&O positions\n3\nF&O Positions\n0 open · 3 closed · All values in ₹ INR\nRefresh references\nAdd Trade\nOPEN POSITIONS\n0\nGross priced: 0/0\nGROSS REALISED P&L\n₹0\n2/3 closed trades\nNET REALISED P&L\n−₹34\n2/3 closed trades\nNET WIN RATE\n50%\n1/2 profitable, 0 flat\n\nEdit to confirm direction and settlement. Net win rate includes flat trades and excludes unknown results. Open gross requires a current contract quote. Spot references are excluded. Physical delivery, exercise and assignment are unsupported.\n\nAll\nOpen\n0\nClosed\n3\nFutures\nCall Options\nPut Options\nINSTRUMENT\tTYPE\tSTRIKE\tEXPIRY\tLOTS × SIZE\tENTRY (₹)\tREFERENCE / EXIT (₹)\tP&L (₹)\tSTATUS\t\nACTIONS\n\n\nDOWN\nShort / trade\n\tFUT\t—\t27 Mar '25\t3 × 9\n27 units\n\t₹95.00\nNotional ₹2.6K\n\t₹83.00\t\nGross ₹324\nNet ₹307\n\t\nProfit\t\n\n\nUP\nLong / trade\n\tFUT\t—\t27 Mar '25\t3 × 9\n27 units\n\t₹95.00\nNotional ₹2.6K\n\t₹83.00\t\nGross −₹324\nNet −₹341\n\t\nLoss\t\n\n\nUNKNOWN\nUnknown / trade\n\tFUT\t—\t27 Mar '25\t3 × 9\n27 units\n\t₹95.00\nNotional ₹2.6K\n\t₹83.00\t\nGross Unavailable\nNet Unavailable\n\t\nClosed / net unknown\nConfirm direction\n\t",
+    "rows": [
+      [
+        "INSTRUMENT",
+        "TYPE",
+        "STRIKE",
+        "EXPIRY",
+        "LOTS × SIZE",
+        "ENTRY (₹)",
+        "REFERENCE / EXIT (₹)",
+        "P&L (₹)",
+        "STATUS",
+        "ACTIONS"
+      ],
+      [
+        "DOWN\nShort / trade",
+        "FUT",
+        "—",
+        "27 Mar '25",
+        "3 × 9\n27 units",
+        "₹95.00\nNotional ₹2.6K",
+        "₹83.00",
+        "Gross ₹324\nNet ₹307",
+        "Profit",
+        ""
+      ],
+      [
+        "UP\nLong / trade",
+        "FUT",
+        "—",
+        "27 Mar '25",
+        "3 × 9\n27 units",
+        "₹95.00\nNotional ₹2.6K",
+        "₹83.00",
+        "Gross −₹324\nNet −₹341",
+        "Loss",
+        ""
+      ],
+      [
+        "UNKNOWN\nUnknown / trade",
+        "FUT",
+        "—",
+        "27 Mar '25",
+        "3 × 9\n27 units",
+        "₹95.00\nNotional ₹2.6K",
+        "₹83.00",
+        "Gross Unavailable\nNet Unavailable",
+        "Closed / net unknown\nConfirm direction",
+        ""
+      ]
+    ],
+    "notices": []
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "production": {
+    "info": 0,
+    "low": 0,
+    "moderate": 0,
+    "high": 0,
+    "critical": 0,
+    "total": 0
+  },
+  "full": {
+    "info": 0,
+    "low": 0,
+    "moderate": 2,
+    "high": 0,
+    "critical": 0,
+    "total": 2
+  },
+  "advisories": {
+    "@tailwindcss/typography": {
+      "name": "@tailwindcss/typography",
+      "severity": "moderate",
+      "isDirect": true,
+      "via": [
+        "postcss-selector-parser"
+      ],
+      "effects": [],
+      "range": "<=0.0.0-insiders.fda8ce5 || >=0.5.5",
+      "nodes": [
+        "node_modules/@tailwindcss/typography"
+      ],
+      "fixAvailable": {
+        "name": "@tailwindcss/typography",
+        "version": "0.5.4",
+        "isSemVerMajor": true
+      }
+    },
+    "postcss-selector-parser": {
+      "name": "postcss-selector-parser",
+      "severity": "moderate",
+      "isDirect": false,
+      "via": [
+        {
+          "source": 1243379,
+          "name": "postcss-selector-parser",
+          "dependency": "postcss-selector-parser",
+          "title": "PostCSS: Quadratic complexity in flat selector parsing allows CPU exhaustion",
+          "url": "https://github.com/advisories/GHSA-rj75-hqrm-r3gf",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-400",
+            "CWE-407"
+          ],
+          "cvss": {
+            "score": 5.9,
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          },
+          "range": "<6.1.5"
+        },
+        {
+          "source": 1254467,
+          "name": "postcss-selector-parser",
+          "dependency": "postcss-selector-parser",
+          "title": "postcss-selector-parser: Quadratic complexity in selector parsing allows CPU exhaustion",
+          "url": "https://github.com/advisories/GHSA-67xj-gfww-g738",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-407",
+            "CWE-1333"
+          ],
+          "cvss": {
+            "score": 5.9,
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          },
+          "range": ">=4.0.0-rc.0 <6.1.6"
+        }
+      ],
+      "effects": [
+        "@tailwindcss/typography"
+      ],
+      "range": "<=6.1.5",
+      "nodes": [
+        "node_modules/@tailwindcss/typography/node_modules/postcss-selector-parser"
+      ],
+      "fixAvailable": {
+        "name": "@tailwindcss/typography",
+        "version": "0.5.4",
+        "isSemVerMajor": true
+      }
+    }
+  },
+  "installed": {
+    "@tailwindcss/typography": "0.5.20",
+    "@tailwindcss/typography/node_modules/postcss-selector-parser": "6.0.10",
+    "postcss-selector-parser": "6.1.6"
+  },
+  "pin": "6.0.10",
+  "reachability": "Direct development meta-finding and nested parser CPU exhaustion advisories. Root parser distinct. Nested parser imported by typography src/utils.js. Tailwind config registers animate. No production dependency path identified. Both 6.x advisories fixed by 6.1.6. No upgrades.",
+  "scanHits": [],
+  "scanScope": "Pattern scan of Stage 3 textual artifacts available at calculation. No assurance about other files or secrets generally.",
+  "limitation": "No Firestore writes authorized. Rules emulator integration tests require writing fixtures and were not executed. No live Firebase, broker or AI service. npm registry received dependency metadata only.",
+  "build": "No standard build. Prior missing local Firebase settings verified against build guard and template. Without legitimate client configuration the production artifact cannot be verified here. Synthetic run does not establish parity."
+}

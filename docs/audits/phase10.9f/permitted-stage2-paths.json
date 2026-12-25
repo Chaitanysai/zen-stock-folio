@@ -1,0 +1,38 @@
+{
+  "phase": "10.9F-Stage1",
+  "optionA_failClosedRecommended": {
+    "sourceFiles": [
+      "src/lib/portfolio/headerSchema.ts (new small pure helper)",
+      "src/lib/portfolio/csvImport.ts",
+      "src/lib/statementImport.ts"
+    ],
+    "testFiles": [
+      "src/lib/statement109d.test.ts",
+      "src/lib/portfolio/csvImport.test.ts",
+      "src/lib/statementImport.test.ts (optional, only if extending existing cases)"
+    ],
+    "optionalUiIfMessageTweaksNeeded": [
+      "src/components/ImportTradesDialog.tsx (messaging only; no layout/design changes)"
+    ],
+    "explicitlyOutOfScope": [
+      "src/lib/portfolio/positions.ts",
+      "src/lib/portfolio/valuation.ts",
+      "src/lib/brokers/merge.ts",
+      "src/lib/portfolio/syncPlan.ts",
+      "src/components/ExportPortfolio.tsx (unless owner chooses E01 Option B)",
+      "src/pages/Index.tsx",
+      "src/styles/*",
+      "functions/*",
+      "package.json / package-lock.json",
+      "firestore.rules",
+      "openspec/changes/* (existing historical changes)"
+    ]
+  },
+  "optionB_ifOwnerRequestsUnresolvedSummaryOpenBalance": {
+    "additionalFiles": [
+      "src/data/sampleData.ts (only if widening statementBasis union)",
+      "src/lib/portfolio/positions.ts",
+      "src/components/ExportPortfolio.tsx"
+    ]
+  }
+}

@@ -1,0 +1,210 @@
+{
+  "phase": "10.9H-stage2.2",
+  "branch": "release/zenfolio-c2",
+  "expectedHead": "d884a58729435e906b24c9399b264dc665ff2c46",
+  "baselineCheckpoint": "docs/audits/phase10.9h-stage2/pre-approval/repository-checkpoint.json",
+  "baselineEntryCount": 3564,
+  "modifiedCount": 28,
+  "addedCount": 5,
+  "historicalAuditMismatches": 0,
+  "unauthorizedPaths": [],
+  "modified": [
+    {
+      "path": "functions/api/_lib/firestore.test.ts",
+      "sha256": "4a3261d486a3988216047d527ce02ab0e2b3967f3b329a83976a20f4eca1cea5",
+      "authorized": true
+    },
+    {
+      "path": "functions/api/_lib/firestore.ts",
+      "sha256": "b5a32549f3bbd81bcec38c32427c3091a70bf5cff9825049b95f4173a8ff8c67",
+      "authorized": true
+    },
+    {
+      "path": "functions/api/assistant/_lib/context.ts",
+      "sha256": "e574082b230419f9621fd253a8b98f72ed046a1aeab3c9dce2f142c77a0d3a8c",
+      "authorized": true
+    },
+    {
+      "path": "functions/api/assistant/_lib/tools/portfolio.positionCount.test.ts",
+      "sha256": "435c2f3b8e46b14290315d14499b7d78834ffea8135ef153c009e27e6abe88fb",
+      "authorized": true
+    },
+    {
+      "path": "functions/api/assistant/_lib/tools/portfolio.ts",
+      "sha256": "a246ba6dd1cb92b4f8762168fd20179d50ed48cc22883f6ab24648ed359cfcde",
+      "authorized": true
+    },
+    {
+      "path": "src/components/ExportPortfolio.tsx",
+      "sha256": "9fd9035d6a60923681080e10365be098a0b0a04fa4b19e1130cec62ef60051fb",
+      "authorized": true
+    },
+    {
+      "path": "src/components/ImportTradesDialog.test.tsx",
+      "sha256": "4c2f7c4098cbd65cb605b320eabebc72e02f5299b7232318a155892e606d5a17",
+      "authorized": true
+    },
+    {
+      "path": "src/components/ImportTradesDialog.tsx",
+      "sha256": "53d5e599257167e89366db87eb31311b7b6d4cec81029581cbc2ed0fd566e6b4",
+      "authorized": true
+    },
+    {
+      "path": "src/hooks/useConfirmedSave.ts",
+      "sha256": "31eb682edac825acb5d5205ac30c6a8e15df28544162982404dc390241184939",
+      "authorized": true
+    },
+    {
+      "path": "src/hooks/usePortfolioSync.test.ts",
+      "sha256": "a6d13fc52092e89db633dbdf7bfeae9494560167091ea3c7ff383d6ef75aea9d",
+      "authorized": true
+    },
+    {
+      "path": "src/hooks/usePortfolioSync.ts",
+      "sha256": "9b2cc563097d916d4cef93db3834477f66587ce645717f5eaf745c53dad1f117",
+      "authorized": true
+    },
+    {
+      "path": "src/lib/data/firestorePortfolioStore.test.ts",
+      "sha256": "c71f5f9cb826711a3e15d288dbfa9c8febb57e86e09c3ef0ad993eba0005ef7c",
+      "authorized": true
+    },
+    {
+      "path": "src/lib/data/firestorePortfolioStore.ts",
+      "sha256": "d3dd3074eb22ff902f5561f271173bfcaf8831cf2e0793354282461583ba39ec",
+      "authorized": true
+    },
+    {
+      "path": "src/lib/data/parseSnapshot.test.ts",
+      "sha256": "d2e11da0498e5a45baeaf0b388e4877edd7ab41a3cdf71ac71fdc4948ea99e81",
+      "authorized": true
+    },
+    {
+      "path": "src/lib/data/parseSnapshot.ts",
+      "sha256": "e954ee658b017b1eff6bb43a69c4519cdda56c89c234f633734f7dc290f0e60a",
+      "authorized": true
+    },
+    {
+      "path": "src/lib/data/snapshotTypes.ts",
+      "sha256": "12b2c55657d552e1c553edb42d5ec31a2eec80883c47d407062047ac6b34a116",
+      "authorized": true
+    },
+    {
+      "path": "src/lib/portfolio/csvImport.test.ts",
+      "sha256": "d44b1376a11fb4919d2a12b5d04a91f68b977e275bd495a6bf6e857dd511c152",
+      "authorized": true
+    },
+    {
+      "path": "src/lib/portfolio/csvImport.ts",
+      "sha256": "9836da3ebcadd45b2265412c11a1a5bc30f57d54f064146a7eabdfe2c161b8d1",
+      "authorized": true
+    },
+    {
+      "path": "src/lib/portfolio/headerSchema.ts",
+      "sha256": "973bd3215dc5fdb84cbb64826146ec6ad6b9af927306e341cf38e1ad4d3693a5",
+      "authorized": true
+    },
+    {
+      "path": "src/lib/portfolio/positions.ts",
+      "sha256": "2984432bcab85dd0c73861c7f16eb67bb855d6382f23722a76b92c117164094c",
+      "authorized": true
+    },
+    {
+      "path": "src/lib/portfolio/syncPlan.test.ts",
+      "sha256": "0a26b007c0efb9ffcffb21387d44e1021204fde06d45c150ffc88b6f6da68437",
+      "authorized": true
+    },
+    {
+      "path": "src/lib/portfolio/syncPlan.ts",
+      "sha256": "5d76ea0ccab743cdcd15ff26b92709b441bbdb8377c1bf1357d67e1719c9d96e",
+      "authorized": true
+    },
+    {
+      "path": "src/lib/portfolio/valuation.ts",
+      "sha256": "fb296c4f8650600ea39155259a030510c8978f3b7cebc285cb0808c1f0047e7d",
+      "authorized": true
+    },
+    {
+      "path": "src/lib/statementImport.test.ts",
+      "sha256": "439493d3bc124d89ae47ac4cafd6ec12144725d9528a87b441cf8387aa301ed2",
+      "authorized": true
+    },
+    {
+      "path": "src/lib/statementImport.ts",
+      "sha256": "27a9a2eb83f37cc653584f7a71ca3406465c0581f4bbfe5638e4f2fca94e1d3a",
+      "authorized": true
+    },
+    {
+      "path": "src/pages/Index.test.tsx",
+      "sha256": "d1af2982d6adc0a9d186013321266d384fc33634779f3ab6322002beb8d0643b",
+      "authorized": true
+    },
+    {
+      "path": "src/pages/Index.tsx",
+      "sha256": "f4ed9afbccf2cb30efb7aa66adfd1cb9ac7dea4741d2cb0df57b27be1d45a912",
+      "authorized": true
+    },
+    {
+      "path": "src/styles/c2.css",
+      "sha256": "d33cbab55b42b83ba4c47a869b2514e64d9dc7c81df9467948778f704eb2f975",
+      "authorized": true
+    }
+  ],
+  "added": [
+    {
+      "path": "docs/audits/financial-acceptance-fixture/downloads.cjs",
+      "sha256": "312599355f813d7d2e9a783251685acd20569afe999d6b33d4fef4f3666836eb",
+      "authorized": true
+    },
+    {
+      "path": "docs/audits/financial-acceptance-fixture/oracle/index.cjs",
+      "sha256": "cb03c9ef7319cb8a9b99523d27b29056166dc04727b265d3e3b5059f9a2ab667",
+      "authorized": true
+    },
+    {
+      "path": "docs/audits/financial-acceptance-fixture/run.cjs",
+      "sha256": "fe3cda9670054a2aaa7c2f2982c4b94431ca7ed2ae44c49a66ea9109a356ee03",
+      "authorized": true
+    },
+    {
+      "path": "src/lib/portfolio/canonicalProjection.ts",
+      "sha256": "d062ed14476521bfc971da8e6a74c7870171c11abcdb81f7f1761722e8a1782e",
+      "authorized": true
+    },
+    {
+      "path": "src/lib/portfolio/headerClassification.ts",
+      "sha256": "49c6d7052efe27a1bd613cb06fdd791197d50111fc30e082ed1463057f1c3baa",
+      "authorized": true
+    }
+  ],
+  "stage22AddedSourceAndTestPaths": [
+    {
+      "path": "functions/api/assistant/_lib/tools/portfolio.ts",
+      "reason": "Priority 1: consume canonicalProjection.project directly so server-side assistant shares the exact canonical financial model (evidence ledger, invalid-status/quarantine exclusion, partial sales, conflicting P&L disclosures)."
+    },
+    {
+      "path": "functions/api/assistant/_lib/context.ts",
+      "reason": "Priority 1 supporting file: return broker-filtered raw stocks plus ledger from loadSnapshot instead of pre-stripping to reconcileLots active/closed indexes, allowing portfolio.ts to invoke canonicalProjection.project once with full ledger context."
+    },
+    {
+      "path": "functions/api/assistant/_lib/tools/portfolio.positionCount.test.ts",
+      "reason": "Priority 1 regression tests comparing assistant outputs to canonicalProjection.project across VOID, duplicates, superseded, partial sales, unresolved summaries, conflicting P&L, and quarantine evidence."
+    },
+    {
+      "path": "src/lib/portfolio/syncPlan.ts",
+      "reason": "Priority 3A: explicitly carry snapshot.ledger through buildSyncPlan.nextSnapshot instead of dropping it and relying on WeakSet reference identity on snapshot.trades."
+    },
+    {
+      "path": "src/lib/portfolio/syncPlan.test.ts",
+      "reason": "Priority 3A regression tests verifying ledger preservation through buildSyncPlan (including when snapshot.trades is inspected or empty)."
+    },
+    {
+      "path": "src/hooks/useConfirmedSave.ts",
+      "reason": "Priority 3G: distinguish evidence/ledger conflicts from connection/permission errors and show accurate user-facing messages."
+    },
+    {
+      "path": "src/components/ImportTradesDialog.test.tsx",
+      "reason": "Priority 3E/3G tests for formula-error template quarantine saving and accurate conflict error messaging."
+    }
+  ]
+}

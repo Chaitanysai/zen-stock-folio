@@ -1,0 +1,939 @@
+{
+  "checks": "Every permutation: per-sale and per-lot capacity, active remainder, proof for supersession, stable allocation, replay and immutability",
+  "permutations": 138,
+  "proofs": {
+    "twin": {
+      "fixture": [
+        {
+          "ticker": "LOT",
+          "stockName": "LOT",
+          "entryDate": "2026-01-06",
+          "entryPrice": 100,
+          "quantity": 10,
+          "status": "Active",
+          "market": "NSE",
+          "currency": "INR",
+          "source": "manual",
+          "cmp": 120,
+          "lotId": "a"
+        },
+        {
+          "ticker": "LOT",
+          "stockName": "LOT",
+          "entryDate": "2026-01-06",
+          "entryPrice": 100,
+          "quantity": 10,
+          "status": "Active",
+          "market": "NSE",
+          "currency": "INR",
+          "source": "manual",
+          "cmp": 120,
+          "lotId": "b"
+        },
+        {
+          "ticker": "LOT",
+          "stockName": "LOT",
+          "entryDate": "2026-01-06",
+          "entryPrice": 100,
+          "quantity": 10,
+          "status": "Sold Profit",
+          "market": "NSE",
+          "currency": "INR",
+          "source": "manual",
+          "cmp": 120,
+          "exitDate": "2026-02-15",
+          "exitPrice": 130
+        }
+      ],
+      "permutations": 6,
+      "outcome": {
+        "active": [],
+        "issues": [
+          "ambiguous-overlap",
+          "ambiguous-overlap"
+        ],
+        "closed": [
+          10
+        ],
+        "allocations": []
+      }
+    },
+    "twoSales": {
+      "fixture": [
+        {
+          "ticker": "LOT",
+          "stockName": "LOT",
+          "entryDate": "2026-01-06",
+          "entryPrice": 100,
+          "quantity": 10,
+          "status": "Active",
+          "market": "NSE",
+          "currency": "INR",
+          "source": "manual",
+          "cmp": 120,
+          "lotId": "a"
+        },
+        {
+          "ticker": "LOT",
+          "stockName": "LOT",
+          "entryDate": "2026-01-06",
+          "entryPrice": 100,
+          "quantity": 10,
+          "status": "Active",
+          "market": "NSE",
+          "currency": "INR",
+          "source": "manual",
+          "cmp": 120,
+          "lotId": "b"
+        },
+        {
+          "ticker": "LOT",
+          "stockName": "LOT",
+          "entryDate": "2026-01-06",
+          "entryPrice": 100,
+          "quantity": 10,
+          "status": "Sold Profit",
+          "market": "NSE",
+          "currency": "INR",
+          "source": "manual",
+          "cmp": 120,
+          "tradeId": "s1",
+          "exitDate": "2026-02-15",
+          "exitPrice": 130
+        },
+        {
+          "ticker": "LOT",
+          "stockName": "LOT",
+          "entryDate": "2026-01-06",
+          "entryPrice": 100,
+          "quantity": 10,
+          "status": "Sold Profit",
+          "market": "NSE",
+          "currency": "INR",
+          "source": "manual",
+          "cmp": 120,
+          "tradeId": "s2",
+          "exitDate": "2026-02-15",
+          "exitPrice": 130
+        }
+      ],
+      "permutations": 24,
+      "outcome": {
+        "active": [],
+        "issues": [
+          "ambiguous-overlap",
+          "ambiguous-overlap"
+        ],
+        "closed": [
+          10,
+          10
+        ],
+        "allocations": []
+      }
+    },
+    "separate": {
+      "fixture": [
+        {
+          "ticker": "LOT",
+          "stockName": "LOT",
+          "entryDate": "2026-01-06",
+          "entryPrice": 100,
+          "quantity": 10,
+          "status": "Active",
+          "market": "NSE",
+          "currency": "INR",
+          "source": "manual",
+          "cmp": 120,
+          "lotId": "a"
+        },
+        {
+          "ticker": "LOT",
+          "stockName": "LOT",
+          "entryDate": "2026-01-06",
+          "entryPrice": 100,
+          "quantity": 10,
+          "status": "Active",
+          "market": "NSE",
+          "currency": "INR",
+          "source": "manual",
+          "cmp": 120,
+          "lotId": "b"
+        },
+        {
+          "ticker": "LOT",
+          "stockName": "LOT",
+          "entryDate": "2026-01-06",
+          "entryPrice": 100,
+          "quantity": 10,
+          "status": "Sold Profit",
+          "market": "NSE",
+          "currency": "INR",
+          "source": "manual",
+          "cmp": 120,
+          "parentLotId": "a",
+          "tradeId": "s1",
+          "exitDate": "2026-02-15",
+          "exitPrice": 130
+        },
+        {
+          "ticker": "LOT",
+          "stockName": "LOT",
+          "entryDate": "2026-01-06",
+          "entryPrice": 100,
+          "quantity": 4,
+          "status": "Sold Profit",
+          "market": "NSE",
+          "currency": "INR",
+          "source": "manual",
+          "cmp": 120,
+          "parentLotId": "b",
+          "tradeId": "s2",
+          "exitDate": "2026-02-15",
+          "exitPrice": 130
+        }
+      ],
+      "permutations": 24,
+      "outcome": {
+        "active": [
+          [
+            "b",
+            6
+          ]
+        ],
+        "issues": [
+          "superseded"
+        ],
+        "closed": [
+          10,
+          4
+        ],
+        "allocations": [
+          [
+            "s1",
+            "a",
+            10
+          ],
+          [
+            "s2",
+            "b",
+            4
+          ]
+        ]
+      }
+    },
+    "multiple": {
+      "fixture": [
+        {
+          "ticker": "LOT",
+          "stockName": "LOT",
+          "entryDate": "2026-01-06",
+          "entryPrice": 100,
+          "quantity": 10,
+          "status": "Active",
+          "market": "NSE",
+          "currency": "INR",
+          "source": "manual",
+          "cmp": 120,
+          "lotId": "a"
+        },
+        {
+          "ticker": "LOT",
+          "stockName": "LOT",
+          "entryDate": "2026-01-06",
+          "entryPrice": 100,
+          "quantity": 10,
+          "status": "Active",
+          "market": "NSE",
+          "currency": "INR",
+          "source": "manual",
+          "cmp": 120,
+          "lotId": "b"
+        },
+        {
+          "ticker": "LOT",
+          "stockName": "LOT",
+          "entryDate": "2026-01-06",
+          "entryPrice": 100,
+          "quantity": 4,
+          "status": "Sold Profit",
+          "market": "NSE",
+          "currency": "INR",
+          "source": "manual",
+          "cmp": 120,
+          "parentLotId": "a",
+          "tradeId": "s1",
+          "exitDate": "2026-02-15",
+          "exitPrice": 130
+        },
+        {
+          "ticker": "LOT",
+          "stockName": "LOT",
+          "entryDate": "2026-01-06",
+          "entryPrice": 100,
+          "quantity": 3,
+          "status": "Sold Profit",
+          "market": "NSE",
+          "currency": "INR",
+          "source": "manual",
+          "cmp": 120,
+          "parentLotId": "a",
+          "tradeId": "s2",
+          "exitDate": "2026-02-15",
+          "exitPrice": 130
+        }
+      ],
+      "permutations": 24,
+      "outcome": {
+        "active": [
+          [
+            "a",
+            3
+          ],
+          [
+            "b",
+            10
+          ]
+        ],
+        "issues": [],
+        "closed": [
+          3,
+          4
+        ],
+        "allocations": [
+          [
+            "s1",
+            "a",
+            4
+          ],
+          [
+            "s2",
+            "a",
+            3
+          ]
+        ]
+      }
+    },
+    "cumulative": {
+      "fixture": [
+        {
+          "ticker": "LOT",
+          "stockName": "LOT",
+          "entryDate": "2026-01-06",
+          "entryPrice": 100,
+          "quantity": 10,
+          "status": "Active",
+          "market": "NSE",
+          "currency": "INR",
+          "source": "manual",
+          "cmp": 120,
+          "lotId": "a"
+        },
+        {
+          "ticker": "LOT",
+          "stockName": "LOT",
+          "entryDate": "2026-01-06",
+          "entryPrice": 100,
+          "quantity": 7,
+          "status": "Sold Profit",
+          "market": "NSE",
+          "currency": "INR",
+          "source": "manual",
+          "cmp": 120,
+          "parentLotId": "a",
+          "tradeId": "s1",
+          "exitDate": "2026-02-15",
+          "exitPrice": 130
+        },
+        {
+          "ticker": "LOT",
+          "stockName": "LOT",
+          "entryDate": "2026-01-06",
+          "entryPrice": 100,
+          "quantity": 5,
+          "status": "Sold Profit",
+          "market": "NSE",
+          "currency": "INR",
+          "source": "manual",
+          "cmp": 120,
+          "parentLotId": "a",
+          "tradeId": "s2",
+          "exitDate": "2026-02-15",
+          "exitPrice": 130
+        }
+      ],
+      "permutations": 6,
+      "outcome": {
+        "active": [],
+        "issues": [
+          "over-closed"
+        ],
+        "closed": [
+          5,
+          7
+        ],
+        "allocations": []
+      }
+    },
+    "duplicate": {
+      "fixture": [
+        {
+          "ticker": "LOT",
+          "stockName": "LOT",
+          "entryDate": "2026-01-06",
+          "entryPrice": 100,
+          "quantity": 10,
+          "status": "Active",
+          "market": "NSE",
+          "currency": "INR",
+          "source": "manual",
+          "cmp": 120,
+          "lotId": "a"
+        },
+        {
+          "ticker": "LOT",
+          "stockName": "LOT",
+          "entryDate": "2026-01-06",
+          "entryPrice": 100,
+          "quantity": 4,
+          "status": "Sold Profit",
+          "market": "NSE",
+          "currency": "INR",
+          "source": "manual",
+          "cmp": 120,
+          "parentLotId": "a",
+          "tradeId": "s1",
+          "exitDate": "2026-02-15",
+          "exitPrice": 130
+        },
+        {
+          "ticker": "LOT",
+          "stockName": "LOT",
+          "entryDate": "2026-01-06",
+          "entryPrice": 100,
+          "quantity": 4,
+          "status": "Sold Profit",
+          "market": "NSE",
+          "currency": "INR",
+          "source": "manual",
+          "cmp": 120,
+          "parentLotId": "a",
+          "tradeId": "s1",
+          "exitDate": "2026-02-15",
+          "exitPrice": 130
+        }
+      ],
+      "permutations": 6,
+      "outcome": {
+        "active": [
+          [
+            "a",
+            6
+          ]
+        ],
+        "issues": [
+          "duplicate"
+        ],
+        "closed": [
+          4
+        ],
+        "allocations": [
+          [
+            "s1",
+            "a",
+            4
+          ]
+        ]
+      }
+    },
+    "conflict": {
+      "fixture": [
+        {
+          "ticker": "LOT",
+          "stockName": "LOT",
+          "entryDate": "2026-01-06",
+          "entryPrice": 100,
+          "quantity": 10,
+          "status": "Active",
+          "market": "NSE",
+          "currency": "INR",
+          "source": "manual",
+          "cmp": 120,
+          "lotId": "a"
+        },
+        {
+          "ticker": "LOT",
+          "stockName": "LOT",
+          "entryDate": "2026-01-06",
+          "entryPrice": 100,
+          "quantity": 7,
+          "status": "Sold Profit",
+          "market": "NSE",
+          "currency": "INR",
+          "source": "manual",
+          "cmp": 120,
+          "parentLotId": "a",
+          "tradeId": "s1",
+          "exitDate": "2026-02-15",
+          "exitPrice": 130
+        },
+        {
+          "ticker": "LOT",
+          "stockName": "LOT",
+          "entryDate": "2026-01-06",
+          "entryPrice": 100,
+          "quantity": 5,
+          "status": "Sold Profit",
+          "market": "NSE",
+          "currency": "INR",
+          "source": "manual",
+          "cmp": 120,
+          "parentLotId": "a",
+          "tradeId": "s1",
+          "exitDate": "2026-02-15",
+          "exitPrice": 130
+        }
+      ],
+      "permutations": 6,
+      "outcome": {
+        "active": [],
+        "issues": [
+          "conflicting-sale",
+          "conflicting-sale",
+          "conflicting-sale"
+        ],
+        "closed": [],
+        "allocations": []
+      }
+    },
+    "unlinkedPartial": {
+      "fixture": [
+        {
+          "ticker": "LOT",
+          "stockName": "LOT",
+          "entryDate": "2026-01-06",
+          "entryPrice": 100,
+          "quantity": 10,
+          "status": "Active",
+          "market": "NSE",
+          "currency": "INR",
+          "source": "manual",
+          "cmp": 120,
+          "lotId": "a"
+        },
+        {
+          "ticker": "LOT",
+          "stockName": "LOT",
+          "entryDate": "2026-01-06",
+          "entryPrice": 100,
+          "quantity": 4,
+          "status": "Sold Profit",
+          "market": "NSE",
+          "currency": "INR",
+          "source": "manual",
+          "cmp": 120,
+          "exitDate": "2026-02-15",
+          "exitPrice": 130
+        }
+      ],
+      "permutations": 2,
+      "outcome": {
+        "active": [],
+        "issues": [
+          "ambiguous-overlap"
+        ],
+        "closed": [
+          4
+        ],
+        "allocations": []
+      }
+    },
+    "reliance": {
+      "fixture": [
+        {
+          "ticker": "RELIANCE",
+          "market": "NSE",
+          "isin": "INE002A01018",
+          "currency": "INR",
+          "source": "zerodha",
+          "stockName": "RELIANCE",
+          "entryDate": "",
+          "entryPrice": 100,
+          "quantity": 10,
+          "cmp": 120,
+          "status": "Active"
+        },
+        {
+          "ticker": "RELIANCE",
+          "market": "NSE",
+          "isin": "INE002A01018",
+          "currency": "INR",
+          "source": "zerodha",
+          "stockName": "RELIANCE",
+          "entryDate": "",
+          "entryPrice": 100,
+          "quantity": 4,
+          "cmp": 120,
+          "status": "Sold Profit",
+          "exitPrice": 130
+        }
+      ],
+      "permutations": 2,
+      "outcome": {
+        "active": [],
+        "issues": [
+          "ambiguous-overlap"
+        ],
+        "closed": [
+          4
+        ],
+        "allocations": []
+      }
+    },
+    "missing": {
+      "fixture": [
+        {
+          "ticker": "DANGLING",
+          "stockName": "DANGLING",
+          "entryDate": "2026-01-06",
+          "entryPrice": 100,
+          "quantity": 10,
+          "status": "Active",
+          "market": "NSE",
+          "currency": "INR",
+          "source": "manual",
+          "cmp": 120,
+          "lotId": "L1",
+          "tradeId": "D"
+        },
+        {
+          "ticker": "DANGLING",
+          "stockName": "DANGLING",
+          "entryDate": "2026-01-06",
+          "entryPrice": 100,
+          "quantity": 4,
+          "status": "Sold Profit",
+          "market": "NSE",
+          "currency": "INR",
+          "source": "manual",
+          "cmp": 120,
+          "parentLotId": "other",
+          "tradeId": "D",
+          "exitDate": "2026-02-15",
+          "exitPrice": 130
+        }
+      ],
+      "permutations": 2,
+      "outcome": {
+        "active": [],
+        "issues": [
+          "missing-parent",
+          "missing-parent"
+        ],
+        "closed": [],
+        "allocations": []
+      }
+    },
+    "full": {
+      "fixture": [
+        {
+          "ticker": "FULL",
+          "stockName": "FULL",
+          "entryDate": "2026-01-06",
+          "entryPrice": 100,
+          "quantity": 10,
+          "status": "Active",
+          "market": "NSE",
+          "currency": "INR",
+          "source": "manual",
+          "cmp": 120,
+          "lotId": "FULL",
+          "tradeId": "FULL"
+        },
+        {
+          "ticker": "FULL",
+          "stockName": "FULL",
+          "entryDate": "2026-01-06",
+          "entryPrice": 100,
+          "quantity": 10,
+          "status": "Sold Profit",
+          "market": "NSE",
+          "currency": "INR",
+          "source": "manual",
+          "cmp": 120,
+          "parentLotId": "FULL",
+          "tradeId": "FULL",
+          "exitDate": "2026-02-15",
+          "exitPrice": 130
+        }
+      ],
+      "permutations": 2,
+      "outcome": {
+        "active": [],
+        "issues": [
+          "superseded"
+        ],
+        "closed": [
+          10
+        ],
+        "allocations": [
+          [
+            "FULL",
+            "FULL",
+            10
+          ]
+        ]
+      }
+    },
+    "partial": {
+      "fixture": [
+        {
+          "ticker": "JPL",
+          "stockName": "JPL",
+          "entryDate": "2026-01-06",
+          "entryPrice": 100,
+          "quantity": 10,
+          "status": "Active",
+          "market": "NSE",
+          "currency": "INR",
+          "source": "manual",
+          "cmp": 120,
+          "lotId": "JPL",
+          "tradeId": "JPL"
+        },
+        {
+          "ticker": "JPL",
+          "stockName": "JPL",
+          "entryDate": "2026-01-06",
+          "entryPrice": 100,
+          "quantity": 4,
+          "status": "Sold Profit",
+          "market": "NSE",
+          "currency": "INR",
+          "source": "manual",
+          "cmp": 120,
+          "parentLotId": "JPL",
+          "tradeId": "JPL",
+          "exitDate": "2026-02-15",
+          "exitPrice": 130
+        }
+      ],
+      "permutations": 2,
+      "outcome": {
+        "active": [
+          [
+            "JPL",
+            6
+          ]
+        ],
+        "issues": [],
+        "closed": [
+          4
+        ],
+        "allocations": [
+          [
+            "JPL",
+            "JPL",
+            4
+          ]
+        ]
+      }
+    },
+    "mixed": {
+      "fixture": [
+        {
+          "ticker": "LOT",
+          "stockName": "LOT",
+          "entryDate": "2026-01-06",
+          "entryPrice": 100,
+          "quantity": 10,
+          "status": "Active",
+          "market": "NSE",
+          "currency": "INR",
+          "source": "manual",
+          "cmp": 120,
+          "lotId": "a"
+        },
+        {
+          "ticker": "LOT",
+          "stockName": "LOT",
+          "entryDate": "2026-01-06",
+          "entryPrice": 100,
+          "quantity": 4,
+          "status": "Sold Profit",
+          "market": "NSE",
+          "currency": "INR",
+          "source": "manual",
+          "cmp": 120,
+          "parentLotId": "a",
+          "tradeId": "s1",
+          "exitDate": "2026-02-15",
+          "exitPrice": 130
+        },
+        {
+          "ticker": "LOT",
+          "stockName": "LOT",
+          "entryDate": "2026-01-06",
+          "entryPrice": 100,
+          "quantity": 6,
+          "status": "Sold Profit",
+          "market": "NSE",
+          "currency": "INR",
+          "source": "manual",
+          "cmp": 120,
+          "exitDate": "2026-02-15",
+          "exitPrice": 130
+        }
+      ],
+      "permutations": 6,
+      "outcome": {
+        "active": [],
+        "issues": [
+          "ambiguous-overlap"
+        ],
+        "closed": [
+          4,
+          6
+        ],
+        "allocations": []
+      }
+    },
+    "undatedLinked": {
+      "fixture": [
+        {
+          "ticker": "LOT",
+          "stockName": "LOT",
+          "entryDate": "",
+          "entryPrice": 100,
+          "quantity": 10,
+          "status": "Active",
+          "market": "NSE",
+          "currency": "INR",
+          "source": "manual",
+          "cmp": 120,
+          "lotId": "a"
+        },
+        {
+          "ticker": "LOT",
+          "stockName": "LOT",
+          "entryDate": "",
+          "entryPrice": 100,
+          "quantity": 4,
+          "status": "Sold Profit",
+          "market": "NSE",
+          "currency": "INR",
+          "source": "manual",
+          "cmp": 120,
+          "parentLotId": "a",
+          "exitDate": "2026-02-15",
+          "exitPrice": 130
+        }
+      ],
+      "permutations": 2,
+      "outcome": {
+        "active": [
+          [
+            "a",
+            6
+          ]
+        ],
+        "issues": [],
+        "closed": [
+          4
+        ],
+        "allocations": [
+          [
+            null,
+            "a",
+            4
+          ]
+        ]
+      }
+    },
+    "twoLinkedFull": {
+      "fixture": [
+        {
+          "ticker": "LOT",
+          "stockName": "LOT",
+          "entryDate": "2026-01-06",
+          "entryPrice": 100,
+          "quantity": 10,
+          "status": "Active",
+          "market": "NSE",
+          "currency": "INR",
+          "source": "manual",
+          "cmp": 120,
+          "lotId": "a"
+        },
+        {
+          "ticker": "LOT",
+          "stockName": "LOT",
+          "entryDate": "2026-01-06",
+          "entryPrice": 100,
+          "quantity": 10,
+          "status": "Active",
+          "market": "NSE",
+          "currency": "INR",
+          "source": "manual",
+          "cmp": 120,
+          "lotId": "b"
+        },
+        {
+          "ticker": "LOT",
+          "stockName": "LOT",
+          "entryDate": "2026-01-06",
+          "entryPrice": 100,
+          "quantity": 10,
+          "status": "Sold Profit",
+          "market": "NSE",
+          "currency": "INR",
+          "source": "manual",
+          "cmp": 120,
+          "parentLotId": "a",
+          "tradeId": "s1",
+          "exitDate": "2026-02-15",
+          "exitPrice": 130
+        },
+        {
+          "ticker": "LOT",
+          "stockName": "LOT",
+          "entryDate": "2026-01-06",
+          "entryPrice": 100,
+          "quantity": 10,
+          "status": "Sold Profit",
+          "market": "NSE",
+          "currency": "INR",
+          "source": "manual",
+          "cmp": 120,
+          "parentLotId": "b",
+          "tradeId": "s2",
+          "exitDate": "2026-02-15",
+          "exitPrice": 130
+        }
+      ],
+      "permutations": 24,
+      "outcome": {
+        "active": [],
+        "issues": [
+          "superseded",
+          "superseded"
+        ],
+        "closed": [
+          10,
+          10
+        ],
+        "allocations": [
+          [
+            "s1",
+            "a",
+            10
+          ],
+          [
+            "s2",
+            "b",
+            10
+          ]
+        ]
+      }
+    }
+  }
+}

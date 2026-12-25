@@ -1,0 +1,5 @@
+{
+  "ms": 56621,
+  "command": "node node_modules/vitest/vitest.mjs run --no-cache --maxWorkers=2 --reporter=verbose src/lib/statement109d.test.ts src/lib/statementImport.test.ts src/lib/portfolio/positions src/lib/portfolio/csvImport src/lib/portfolio/transactionContract src/lib/portfolio/workbookGuard src/components/ImportTradesDialog src/components/ExportPortfolio src/lib/data/parseSnapshot.test.ts src/lib/portfolio/valuation.test.ts src/lib/portfolio/pnlCharts.test.ts",
+  "exit": 0
+}

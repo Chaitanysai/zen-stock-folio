@@ -1,0 +1,23 @@
+{
+  "phase": "10.9B",
+  "verifiedAt": "2026-12-24T10:35:00Z",
+  "schemaEvolution": {
+    "supabaseBackupOct2026": "Single JSONB blob table public.portfolio_snapshots (user_id, snapshot, updated_at) + public.profiles (id, display_name, updated_at) + disposable public.eod_price_cache (ticker, price, week_high52, week_low52, change_percent, change, fetched_at, source). Zero normalized trade/lot/broker/sync tables. Matches pre-Firebase commits 695a1d9 (2026-03-09) through a2d56a9 (2026-10-14).",
+    "phase109AHistoricalCodeLineages": {
+      "featIndmoneySync16cd88e": "After backup (post-2026-11-01): added INDmoney FIFO sync over snapshot rows.",
+      "obsidianPre7388ae7": "After backup (2026-11-03): added positions.ts, statementImport.ts, brokerImport.ts.",
+      "cdd1f44": "After backup (2026-12-19): last pre-C2 main-lineage app; still stored snapshot blobs, lacked tradeId/lotId/parentLotId/status allowlist.",
+      "integrationC2Adc0233": "After backup (2026-12-19): orphan C2 baseline promoted by b37a98a."
+    },
+    "currentV2": "Firebase Auth + Firestore portfolios/{uid} snapshot + Cloudflare KV PRICE_CACHE (hist:{INDEX}:{YYYY-MM}) + rebuilt lot reconciliation (positions.ts), valuation (valuation.ts), transactionContract.ts, csvImport.ts, syncPlan.ts, brokers/merge.ts, parseSnapshot.ts, statementImport.ts, and ExportPortfolio.tsx."
+  },
+  "phase108DefectsEvaluatedAgainstBackup": {
+    "F108-01": { "status": "CANNOT_EVALUATE", "reason": "0 CSV imports or portfolio rows in backup." },
+    "F108-02": { "status": "CANNOT_EVALUATE", "reason": "0 CSV imports or ISIN fields in backup." },
+    "F108-03": { "status": "CANNOT_EVALUATE", "reason": "0 Sold Profit / Sold Loss rows in backup." },
+    "F108-04": { "status": "CANNOT_EVALUATE", "reason": "Backup predates INDmoney sync (21a9251, 2026-11-01); 0 INDmoney rows." },
+    "F108-05": { "status": "CANNOT_EVALUATE", "reason": "Backup predates tradeId schema; 0 portfolio rows." }
+  },
+  "historicalDataImplications": "Backup predates every broker import and reconciliation implementation under audit; it provides zero evidence justifying rollback from V2.",
+  "rollbackRecommended": false
+}

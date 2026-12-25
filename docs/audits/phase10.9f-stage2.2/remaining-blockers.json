@@ -1,0 +1,9 @@
+{
+  "reported": [
+    "Supplementary horizontal fit check failed at 320, 390, 768 and 1440 CSS pixels in light and dark. Existing and new text both extend beyond the dialog viewport. No layout change authorized.",
+    "Five pre-Stage 2 source copies unavailable. Exact Stage 2.2 change verified separately.",
+    "Standard production build still requires legitimate Firebase configuration. Prior two moderate development audit findings were not revisited.",
+    "Upstream fee delta 0.0001 INR remains disclosed."
+  ],
+  "scope": "No additional implementation performed. Owner review required before any layout work or Stage 3."
+}

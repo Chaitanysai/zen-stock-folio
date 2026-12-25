@@ -1,0 +1,25 @@
+{
+  "phase": "10.8",
+  "verdict": "CONDITIONAL FAIL",
+  "score": 89,
+  "maxScore": 100,
+  "threshold": 95,
+  "categories": [
+    { "name": "Visual design and consistency", "score": 24, "max": 25, "basis": "Phase 9.2 design preserved across 212 captures (0 overflow, 0 clipping, 0 missing tokens); -1 pre-existing .c2-overview lotNotice vertical grid gap." },
+    { "name": "Functional completeness", "score": 17, "max": 20, "basis": "Core flows, Groww/Zerodha/INDmoney, exports, partial-import confirmation gate pass; -3 for F108-01 (duplicate identical header), F108-02 (ISIN template routing), missing Upstox/Dhan real fixtures, and incomplete 6-accent rerun script (Teal persisted verified)." },
+    { "name": "Financial integrity", "score": 18, "max": 20, "basis": "F106-01, F106-02, F106-03 resolved; 1,220/1,220 independent Mulberry32 runs pass; 0 conservation violations; NODATE ₹240 realised proven unfabricated; Phase 10.5 and F&O exact matches; -2 for P2 hardening items F108-03, F108-04, F108-05." },
+    { "name": "Accessibility and responsiveness", "score": 13, "max": 15, "basis": "180 viewport + 30 genuine 200% zoom visits pass with keyboard nav, heading focus, and reduced motion; -2 for unverified X03 (physical mobile/screen readers) and X04 (full colour-vision/high-contrast)." },
+    { "name": "Engineering quality", "score": 9, "max": 10, "basis": "App/functions TS 0, ESLint 0, Vitest 2,035 passed (27 emulator-gated passed separately), rules 22/22, migration 4 passed | 1 skipped, Vite config 18/18, synthetic build 0; -1 for authImport skip, OpenSpec repo-wide failure, and pre-existing warnings." },
+    { "name": "Security and release readiness", "score": 8, "max": 10, "basis": "0 runtime npm vulns, 22/22 rules, CSV NUL/bad ZIP/oversized/formula guards verified, zero dev-chunk leak; -2 for 2 dev-only moderate advisories and unverified X01/X02." }
+  ],
+  "mandatoryGates": {
+    "antiAiSlop": "PASS",
+    "financialIntegrity": "PASS",
+    "securityClearanceLocal": "PASS",
+    "repositoryPreservation": "PASS",
+    "openSpecGovernance": "FAIL",
+    "zeroUnresolvedP0P1": "PASS"
+  },
+  "releaseReady": false,
+  "releasePreparationAuthorized": false
+}

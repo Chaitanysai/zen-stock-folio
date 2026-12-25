@@ -1,0 +1,137 @@
+{
+ "hosts": [
+  "http://127.0.0.1:5197",
+  "http://127.0.0.1:9099",
+  "http://127.0.0.1:8188"
+ ],
+ "blocked": [],
+ "errors": [],
+ "results": [
+  {
+   "name": "preview-groww",
+   "broker": "groww",
+   "width": 1440,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "holdings",
+   "title": "Holdings"
+  },
+  {
+   "name": "preview-zerodha",
+   "broker": "zerodha",
+   "width": 1440,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "holdings",
+   "title": "Holdings"
+  },
+  {
+   "name": "stored-groww",
+   "broker": "groww",
+   "summary": "Equity value\n₹2,100.00\nPriced capital\n₹2,000.00\nUnrealised P&L\n₹100.00\nRefresh unavailable\n2 of 4 priced",
+   "width": 1440,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "holdings",
+   "title": "Holdings"
+  },
+  {
+   "name": "stored-zerodha",
+   "broker": "zerodha",
+   "summary": "Equity value\n₹2,100.00\nPriced capital\n₹2,000.00\nUnrealised P&L\n₹100.00\nRefresh unavailable\n2 of 4 priced",
+   "width": 1440,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "holdings",
+   "title": "Holdings"
+  },
+  {
+   "name": "columns-1440",
+   "methods": [
+    "keyboard",
+    "mouse",
+    "touch"
+   ],
+   "start": {
+    "x": 0,
+    "max": 765,
+    "first": true,
+    "last": false
+   },
+   "end": {
+    "x": 765,
+    "max": 765,
+    "first": false,
+    "last": true
+   },
+   "width": 1440,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "holdings",
+   "title": "Holdings"
+  },
+  {
+   "name": "history-1440",
+   "methods": [
+    "keyboard",
+    "mouse",
+    "touch"
+   ],
+   "start": {
+    "x": 0,
+    "max": 646,
+    "first": true,
+    "last": false
+   },
+   "end": {
+    "x": 646,
+    "max": 646,
+    "first": false,
+    "last": true
+   },
+   "width": 1440,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "holdings",
+   "title": "Holdings"
+  },
+  {
+   "name": "lots-1440",
+   "cards": false,
+   "zoom": 1,
+   "width": 1440,
+   "dpr": 1,
+   "page": 0,
+   "main": 343,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "holdings",
+   "title": "Holdings"
+  }
+ ]
+}

@@ -1,0 +1,95 @@
+{
+  "verifiedAt": "2026-12-24T09:15:22Z",
+  "checks": [
+    {
+      "name": "Application TypeScript",
+      "command": "node node_modules/typescript/bin/tsc -p tsconfig.app.json --noEmit",
+      "exitCode": 0
+    },
+    {
+      "name": "Functions TypeScript",
+      "command": "node node_modules/typescript/bin/tsc -p tsconfig.functions.json --noEmit",
+      "exitCode": 0
+    },
+    {
+      "name": "ESLint",
+      "command": "npm run lint",
+      "exitCode": 0
+    },
+    {
+      "name": "Integrated Vitest",
+      "command": "node node_modules/vitest/vitest.mjs run --maxWorkers=3 --reporter=default --reporter=json --outputFile.json=%TEMP%/zf107/vitest.json",
+      "exitCode": 0,
+      "testFiles": { "passed": 171, "failed": 0, "skipped": 3, "total": 174 },
+      "tests": { "passed": 2035, "failed": 0, "skipped": 27, "total": 2062 },
+      "durationSeconds": 205.28,
+      "skippedNote": "3 emulator-gated suites (27 tests) ran separately via npm run test:rules and npm run test:migration; skipped counts are not counted as passing in integrated Vitest."
+    },
+    {
+      "name": "Firestore Rules Emulator",
+      "command": "npm run test:rules",
+      "exitCode": 0,
+      "tests": { "passed": 22, "failed": 0, "skipped": 0, "total": 22 }
+    },
+    {
+      "name": "Migration Emulator",
+      "command": "npm run test:migration",
+      "exitCode": 0,
+      "tests": { "passed": 4, "failed": 0, "skipped": 1, "total": 5 },
+      "skippedNote": "1 skipped test in authImport.emulator.test.ts; not counted as passing."
+    },
+    {
+      "name": "Vite Config Tests",
+      "command": "node local/vite-config.test.mjs",
+      "exitCode": 0,
+      "tests": { "passed": 18, "failed": 0, "skipped": 0, "total": 18 }
+    },
+    {
+      "name": "Production Build (synthetic non-secret env)",
+      "command": "node node_modules/vite/bin/vite.js build --outDir %TEMP%/zf107-build --emptyOutDir",
+      "exitCode": 0,
+      "devChunkLeakMarketCalendarQa": false,
+      "note": "Bare `npm run build` without VITE_FIREBASE_API_KEY/PROJECT_ID/APP_ID intentionally exited 1 per AGENTS.md §1 fail-closed config rule; synthetic non-secret env build exited 0 with 3625 modules transformed and Rollup PURE-comment/chunk-size warnings only."
+    },
+    {
+      "name": "Dependency Audit (runtime)",
+      "command": "npm audit --omit=dev --json",
+      "exitCode": 0,
+      "vulnerabilities": { "total": 0 }
+    },
+    {
+      "name": "Dependency Audit (all)",
+      "command": "npm audit --json",
+      "exitCode": 1,
+      "vulnerabilities": { "moderate": 2, "total": 2, "packages": ["@tailwindcss/typography", "postcss-selector-parser"] }
+    },
+    {
+      "name": "OpenSpec Phase 10.7 Strict Validation",
+      "command": "npx openspec validate phase107-transaction-ingestion --strict",
+      "exitCode": 0
+    },
+    {
+      "name": "OpenSpec Repository-Wide Strict Validation",
+      "command": "npx openspec validate --all --strict",
+      "exitCode": 1,
+      "passed": 6,
+      "failed": 6,
+      "note": "6 pre-existing historical changes remain owner-gated and untouched."
+    },
+    {
+      "name": "Phase 10.7 Seeded Property & Ingestion Harness",
+      "command": "node %TEMP%/zf107/challenge107.mjs",
+      "exitCode": 0,
+      "propertyRuns": 990,
+      "propertyFailures": 0,
+      "conservationViolations": 0
+    },
+    {
+      "name": "Independent CSV/XLSX Read-Back",
+      "command": "node %TEMP%/zf107/readback107.mjs",
+      "exitCode": 0,
+      "assertionsPassed": 11,
+      "assertionsTotal": 11
+    }
+  ]
+}

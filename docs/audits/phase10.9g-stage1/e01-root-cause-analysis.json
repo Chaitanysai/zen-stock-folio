@@ -1,0 +1,97 @@
+{
+  "severity": "P1",
+  "finding": "First retained sale wins control membership. Equal economics have unequal reconciliation evidence. Filtering loses the later provenance before any storage. The first quantity divergence occurs in reconcileLots.",
+  "trace": [
+    "ImportTradesDialog.tsx file input",
+    "Workbook guard and sheet matrix extraction before dialog line 130",
+    "statementImport.ts:470–601 Trade Level and Scrip Level detection",
+    "headerSchema.ts:123–185 normalized named columns",
+    "statementImport.ts:264–440 numeric and lifecycle checks",
+    "606–660 summary controls by ISIN",
+    "Trade Level 399 corroborates Scrip Level 149 only in C",
+    "resolveListing and statementPreview resolve HEROMOTORS in both",
+    "statementPreview:730–736,813 attaches statementControl to balance and related sales only in C. The control contains as-of, quantity, cost, value, sales count and rounded sums. It is not a unique transaction ID.",
+    "positions.ts:142–195 fill-less recordKey excludes statementControl. 366 common closed rows. Only indexes 362 and 363 differ and only by control.",
+    "Index.tsx:489 filters against current.stocks",
+    "positions.ts:472–526 skips 366 without merging fields, accepts opposite opening representation",
+    "Both survive admission. Summary review excluded at 221. No competing fill conflict.",
+    "Index.tsx:492 appends accepted rows. JSON and parseSnapshot preserve first sale choice.",
+    "positions.ts:333–343 equal control exempts same-section ISIN sales with no fills. Without it the 9 at 152.44 matches the opening basis and compatible dates. Different sizes trigger ambiguous-overlap at 401. The other 144 sale at 172.86 does not match price.",
+    "Index.tsx:647–662,1333–1342 supplies exclusions and quantities to holdings and history",
+    "Index.tsx:707 sums only active rows. 144 times 101.12 disappears.",
+    "ExportPortfolio.tsx:27–77,139–208 projects the same exclusions into both formats."
+  ],
+  "experiments": "e01-import-order-matrix.json. Indexes zero-based. First 366 compared field by field. 13 of 26 mixed sequences fail financial totals. All 26 retain stale review evidence. Changing only index 362 control reverses both answers.",
+  "hypotheses": [
+    {
+      "id": "A",
+      "status": "rejected",
+      "support": "IC excludes confirmed balance",
+      "contrary": "CI keeps it and both store two representations",
+      "experiment": "Omit summary after admission. IC still zero Groww."
+    },
+    {
+      "id": "B",
+      "status": "confirmed",
+      "support": "First admitted duplicate controls outcome",
+      "contrary": "Same order repeats consistently, no randomness",
+      "experiment": "Reverse arrivals vs reverse retained ledger."
+    },
+    {
+      "id": "C",
+      "status": "rejected",
+      "support": "I creates a review opening",
+      "contrary": "Independent parser repeats identical results without stored state",
+      "experiment": "Repeated C and I parsing and missing-detail control."
+    },
+    {
+      "id": "D",
+      "status": "rejected",
+      "support": "Reload repeats wrong holdings",
+      "contrary": "Already wrong before storage. No in-place mutation observed",
+      "experiment": "JSON + parseSnapshot replay all sequences. No backend tested."
+    },
+    {
+      "id": "E",
+      "status": "confirmed",
+      "support": "Same balance appears as two Active-shaped rows. Review can be counted twice as flags",
+      "contrary": "No actual double buy. Removing summary does not repair IC",
+      "experiment": "Compare IC and CI raw review versus noSummary. Secondary representation issue."
+    },
+    {
+      "id": "F",
+      "status": "rejected",
+      "support": "An incompatible identifier blocks the control",
+      "contrary": "Actual ISIN, ticker and venue agree, both sales collide",
+      "experiment": "Different ISIN negative and single-field control switch."
+    },
+    {
+      "id": "G",
+      "status": "rejected",
+      "support": "Sequences differ",
+      "contrary": "Fresh matrices reproduce with independent arrays",
+      "experiment": "Compare repeat digests and reversed stored rows."
+    },
+    {
+      "id": "H",
+      "status": "rejected",
+      "support": "Confirmed units fall to 202",
+      "contrary": "Whole opening excluded before effective quantity. No 9-unit subtraction",
+      "experiment": "Compare closed counts, gross and issue flags with only control changed."
+    },
+    {
+      "id": "I",
+      "status": "confirmed",
+      "support": "Admission ignores eligibility-changing provenance",
+      "contrary": "Opening and summary keys themselves are distinct",
+      "experiment": "Compare 362 and 363, both skipped. Only 362 must change to flip outcome."
+    },
+    {
+      "id": "J",
+      "status": "rejected",
+      "support": "Arrival predicts result",
+      "contrary": "First duplicate wins, no later timestamp authority",
+      "experiment": "Change importedAt while holding control membership fixed. Different statement dates remain separate policy question."
+    }
+  ]
+}

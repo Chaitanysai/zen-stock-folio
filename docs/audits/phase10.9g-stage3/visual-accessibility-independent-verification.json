@@ -1,0 +1,980 @@
+{
+  "comparisons": [
+    {
+      "ref": "docs/screenshots/phase92/final/light-1440-overview.png",
+      "live": "visual-light1440overview.png",
+      "historical": {
+        "width": 1440,
+        "height": 960,
+        "firstDarkBand": 152
+      },
+      "current": {
+        "width": 1440,
+        "height": 960,
+        "firstDarkBand": 720
+      }
+    },
+    {
+      "ref": "docs/screenshots/phase92/final/light-1440-holdings.png",
+      "live": "visual-light1440holdings.png",
+      "historical": {
+        "width": 1440,
+        "height": 960,
+        "firstDarkBand": null
+      },
+      "current": {
+        "width": 1440,
+        "height": 960,
+        "firstDarkBand": null
+      }
+    },
+    {
+      "ref": "docs/screenshots/phase92/final/light-320-holdings.png",
+      "live": "visual-light320holdings.png",
+      "historical": {
+        "width": 320,
+        "height": 844,
+        "firstDarkBand": null
+      },
+      "current": {
+        "width": 320,
+        "height": 844,
+        "firstDarkBand": null
+      }
+    },
+    {
+      "ref": "docs/screenshots/phase92/final/dark-1440-overview.png",
+      "live": "visual-dark1440overview.png",
+      "historical": {
+        "width": 1440,
+        "height": 960,
+        "firstDarkBand": null
+      },
+      "current": {
+        "width": 1440,
+        "height": 960,
+        "firstDarkBand": null
+      }
+    },
+    {
+      "ref": "docs/screenshots/phase92/final/dark-1440-holdings.png",
+      "live": "visual-dark1440holdings.png",
+      "historical": {
+        "width": 1440,
+        "height": 960,
+        "firstDarkBand": null
+      },
+      "current": {
+        "width": 1440,
+        "height": 960,
+        "firstDarkBand": null
+      }
+    },
+    {
+      "ref": "docs/screenshots/phase92/final/dark-320-holdings.png",
+      "live": "visual-dark320holdings.png",
+      "historical": {
+        "width": 320,
+        "height": 844,
+        "firstDarkBand": null
+      },
+      "current": {
+        "width": 320,
+        "height": 844,
+        "firstDarkBand": null
+      }
+    }
+  ],
+  "geometry": [
+    {
+      "seq": "ZICD",
+      "geometry": [
+        [
+          "c2-coverage",
+          0,
+          18
+        ],
+        [
+          "c2-coverage",
+          568,
+          18
+        ],
+        [
+          "zf-kpi-row",
+          610,
+          531
+        ],
+        [
+          "c2-tiles",
+          1165,
+          318
+        ],
+        [
+          "zf-mid-row zf-a5",
+          0,
+          0
+        ],
+        [
+          "zf-bot-row zf-a6",
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "seq": "ZDCI",
+      "geometry": [
+        [
+          "c2-coverage",
+          0,
+          18
+        ],
+        [
+          "c2-coverage",
+          568,
+          18
+        ],
+        [
+          "zf-kpi-row",
+          610,
+          531
+        ],
+        [
+          "c2-tiles",
+          1165,
+          318
+        ],
+        [
+          "zf-mid-row zf-a5",
+          0,
+          0
+        ],
+        [
+          "zf-bot-row zf-a6",
+          0,
+          0
+        ]
+      ]
+    }
+  ],
+  "views": [
+    {
+      "width": 1440,
+      "theme": "light",
+      "section": "overview",
+      "dpr": 1,
+      "actualTheme": "light",
+      "overflow": 0,
+      "main": 0,
+      "heads": 10,
+      "clipped": 0,
+      "gutter": 0,
+      "colors": {
+        "teal": "174 72% 27%",
+        "ember": "24 86% 37%",
+        "emerald": "152 62% 29%",
+        "violet": "262 68% 57%",
+        "rose": "344 74% 46%",
+        "blue": "231.33 68.92% 49.22%"
+      },
+      "reduced": true,
+      "warning": true
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "section": "holdings",
+      "dpr": 1,
+      "actualTheme": "light",
+      "overflow": 0,
+      "main": 0,
+      "heads": 1,
+      "clipped": 0,
+      "gutter": 0,
+      "colors": {
+        "teal": "174 72% 27%",
+        "ember": "24 86% 37%",
+        "emerald": "152 62% 29%",
+        "violet": "262 68% 57%",
+        "rose": "344 74% 46%",
+        "blue": "231.33 68.92% 49.22%"
+      },
+      "reduced": true,
+      "warning": true
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "section": "overview",
+      "dpr": 1,
+      "actualTheme": "dark",
+      "overflow": 0,
+      "main": 0,
+      "heads": 10,
+      "clipped": 0,
+      "gutter": 0,
+      "colors": {
+        "teal": "174 72% 40%",
+        "ember": "24 86% 48%",
+        "emerald": "152 62% 40%",
+        "violet": "262 68% 68%",
+        "rose": "344 74% 62%",
+        "blue": "229.47 100.00% 74.31%"
+      },
+      "reduced": true,
+      "warning": true
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "section": "holdings",
+      "dpr": 1,
+      "actualTheme": "dark",
+      "overflow": 0,
+      "main": 0,
+      "heads": 1,
+      "clipped": 0,
+      "gutter": 0,
+      "colors": {
+        "teal": "174 72% 40%",
+        "ember": "24 86% 48%",
+        "emerald": "152 62% 40%",
+        "violet": "262 68% 68%",
+        "rose": "344 74% 62%",
+        "blue": "229.47 100.00% 74.31%"
+      },
+      "reduced": true,
+      "warning": true
+    },
+    {
+      "width": 320,
+      "theme": "light",
+      "section": "overview",
+      "dpr": 1,
+      "actualTheme": "light",
+      "overflow": 0,
+      "main": 0,
+      "heads": 10,
+      "clipped": 0,
+      "gutter": 0,
+      "colors": {
+        "teal": "174 72% 27%",
+        "ember": "24 86% 37%",
+        "emerald": "152 62% 29%",
+        "violet": "262 68% 57%",
+        "rose": "344 74% 46%",
+        "blue": "231.33 68.92% 49.22%"
+      },
+      "reduced": true,
+      "warning": true
+    },
+    {
+      "width": 320,
+      "theme": "light",
+      "section": "holdings",
+      "dpr": 1,
+      "actualTheme": "light",
+      "overflow": 0,
+      "main": 0,
+      "heads": 1,
+      "clipped": 0,
+      "gutter": 0,
+      "colors": {
+        "teal": "174 72% 27%",
+        "ember": "24 86% 37%",
+        "emerald": "152 62% 29%",
+        "violet": "262 68% 57%",
+        "rose": "344 74% 46%",
+        "blue": "231.33 68.92% 49.22%"
+      },
+      "reduced": true,
+      "warning": true
+    },
+    {
+      "width": 320,
+      "theme": "dark",
+      "section": "overview",
+      "dpr": 1,
+      "actualTheme": "dark",
+      "overflow": 0,
+      "main": 0,
+      "heads": 10,
+      "clipped": 0,
+      "gutter": 0,
+      "colors": {
+        "teal": "174 72% 40%",
+        "ember": "24 86% 48%",
+        "emerald": "152 62% 40%",
+        "violet": "262 68% 68%",
+        "rose": "344 74% 62%",
+        "blue": "229.47 100.00% 74.31%"
+      },
+      "reduced": true,
+      "warning": true
+    },
+    {
+      "width": 320,
+      "theme": "dark",
+      "section": "holdings",
+      "dpr": 1,
+      "actualTheme": "dark",
+      "overflow": 0,
+      "main": 0,
+      "heads": 1,
+      "clipped": 0,
+      "gutter": 0,
+      "colors": {
+        "teal": "174 72% 40%",
+        "ember": "24 86% 48%",
+        "emerald": "152 62% 40%",
+        "violet": "262 68% 68%",
+        "rose": "344 74% 62%",
+        "blue": "229.47 100.00% 74.31%"
+      },
+      "reduced": true,
+      "warning": true
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "section": "overview",
+      "dpr": 1,
+      "actualTheme": "light",
+      "overflow": 0,
+      "main": 0,
+      "heads": 10,
+      "clipped": 0,
+      "gutter": 0,
+      "colors": {
+        "teal": "174 72% 27%",
+        "ember": "24 86% 37%",
+        "emerald": "152 62% 29%",
+        "violet": "262 68% 57%",
+        "rose": "344 74% 46%",
+        "blue": "231.33 68.92% 49.22%"
+      },
+      "reduced": true,
+      "warning": true
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "section": "holdings",
+      "dpr": 1,
+      "actualTheme": "light",
+      "overflow": 0,
+      "main": 0,
+      "heads": 1,
+      "clipped": 0,
+      "gutter": 0,
+      "colors": {
+        "teal": "174 72% 27%",
+        "ember": "24 86% 37%",
+        "emerald": "152 62% 29%",
+        "violet": "262 68% 57%",
+        "rose": "344 74% 46%",
+        "blue": "231.33 68.92% 49.22%"
+      },
+      "reduced": true,
+      "warning": true
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "section": "overview",
+      "dpr": 1,
+      "actualTheme": "dark",
+      "overflow": 0,
+      "main": 0,
+      "heads": 10,
+      "clipped": 0,
+      "gutter": 0,
+      "colors": {
+        "teal": "174 72% 40%",
+        "ember": "24 86% 48%",
+        "emerald": "152 62% 40%",
+        "violet": "262 68% 68%",
+        "rose": "344 74% 62%",
+        "blue": "229.47 100.00% 74.31%"
+      },
+      "reduced": true,
+      "warning": true
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "section": "holdings",
+      "dpr": 1,
+      "actualTheme": "dark",
+      "overflow": 0,
+      "main": 0,
+      "heads": 1,
+      "clipped": 0,
+      "gutter": 0,
+      "colors": {
+        "teal": "174 72% 40%",
+        "ember": "24 86% 48%",
+        "emerald": "152 62% 40%",
+        "violet": "262 68% 68%",
+        "rose": "344 74% 62%",
+        "blue": "229.47 100.00% 74.31%"
+      },
+      "reduced": true,
+      "warning": true
+    },
+    {
+      "width": 768,
+      "theme": "light",
+      "section": "overview",
+      "dpr": 1,
+      "actualTheme": "light",
+      "overflow": 0,
+      "main": 0,
+      "heads": 10,
+      "clipped": 0,
+      "gutter": 0,
+      "colors": {
+        "teal": "174 72% 27%",
+        "ember": "24 86% 37%",
+        "emerald": "152 62% 29%",
+        "violet": "262 68% 57%",
+        "rose": "344 74% 46%",
+        "blue": "231.33 68.92% 49.22%"
+      },
+      "reduced": true,
+      "warning": true
+    },
+    {
+      "width": 768,
+      "theme": "light",
+      "section": "holdings",
+      "dpr": 1,
+      "actualTheme": "light",
+      "overflow": 0,
+      "main": 0,
+      "heads": 1,
+      "clipped": 0,
+      "gutter": 0,
+      "colors": {
+        "teal": "174 72% 27%",
+        "ember": "24 86% 37%",
+        "emerald": "152 62% 29%",
+        "violet": "262 68% 57%",
+        "rose": "344 74% 46%",
+        "blue": "231.33 68.92% 49.22%"
+      },
+      "reduced": true,
+      "warning": true
+    },
+    {
+      "width": 768,
+      "theme": "dark",
+      "section": "overview",
+      "dpr": 1,
+      "actualTheme": "dark",
+      "overflow": 0,
+      "main": 0,
+      "heads": 10,
+      "clipped": 0,
+      "gutter": 0,
+      "colors": {
+        "teal": "174 72% 40%",
+        "ember": "24 86% 48%",
+        "emerald": "152 62% 40%",
+        "violet": "262 68% 68%",
+        "rose": "344 74% 62%",
+        "blue": "229.47 100.00% 74.31%"
+      },
+      "reduced": true,
+      "warning": true
+    },
+    {
+      "width": 768,
+      "theme": "dark",
+      "section": "holdings",
+      "dpr": 1,
+      "actualTheme": "dark",
+      "overflow": 0,
+      "main": 0,
+      "heads": 1,
+      "clipped": 0,
+      "gutter": 0,
+      "colors": {
+        "teal": "174 72% 40%",
+        "ember": "24 86% 48%",
+        "emerald": "152 62% 40%",
+        "violet": "262 68% 68%",
+        "rose": "344 74% 62%",
+        "blue": "229.47 100.00% 74.31%"
+      },
+      "reduced": true,
+      "warning": true
+    },
+    {
+      "width": 1024,
+      "theme": "light",
+      "section": "overview",
+      "dpr": 1,
+      "actualTheme": "light",
+      "overflow": 0,
+      "main": 0,
+      "heads": 10,
+      "clipped": 0,
+      "gutter": 0,
+      "colors": {
+        "teal": "174 72% 27%",
+        "ember": "24 86% 37%",
+        "emerald": "152 62% 29%",
+        "violet": "262 68% 57%",
+        "rose": "344 74% 46%",
+        "blue": "231.33 68.92% 49.22%"
+      },
+      "reduced": true,
+      "warning": true
+    },
+    {
+      "width": 1024,
+      "theme": "light",
+      "section": "holdings",
+      "dpr": 1,
+      "actualTheme": "light",
+      "overflow": 0,
+      "main": 0,
+      "heads": 1,
+      "clipped": 0,
+      "gutter": 0,
+      "colors": {
+        "teal": "174 72% 27%",
+        "ember": "24 86% 37%",
+        "emerald": "152 62% 29%",
+        "violet": "262 68% 57%",
+        "rose": "344 74% 46%",
+        "blue": "231.33 68.92% 49.22%"
+      },
+      "reduced": true,
+      "warning": true
+    },
+    {
+      "width": 1024,
+      "theme": "dark",
+      "section": "overview",
+      "dpr": 1,
+      "actualTheme": "dark",
+      "overflow": 0,
+      "main": 0,
+      "heads": 10,
+      "clipped": 0,
+      "gutter": 0,
+      "colors": {
+        "teal": "174 72% 40%",
+        "ember": "24 86% 48%",
+        "emerald": "152 62% 40%",
+        "violet": "262 68% 68%",
+        "rose": "344 74% 62%",
+        "blue": "229.47 100.00% 74.31%"
+      },
+      "reduced": true,
+      "warning": true
+    },
+    {
+      "width": 1024,
+      "theme": "dark",
+      "section": "holdings",
+      "dpr": 1,
+      "actualTheme": "dark",
+      "overflow": 0,
+      "main": 0,
+      "heads": 1,
+      "clipped": 0,
+      "gutter": 0,
+      "colors": {
+        "teal": "174 72% 40%",
+        "ember": "24 86% 48%",
+        "emerald": "152 62% 40%",
+        "violet": "262 68% 68%",
+        "rose": "344 74% 62%",
+        "blue": "229.47 100.00% 74.31%"
+      },
+      "reduced": true,
+      "warning": true
+    },
+    {
+      "width": 1920,
+      "theme": "light",
+      "section": "overview",
+      "dpr": 1,
+      "actualTheme": "light",
+      "overflow": 0,
+      "main": 0,
+      "heads": 10,
+      "clipped": 0,
+      "gutter": 0,
+      "colors": {
+        "teal": "174 72% 27%",
+        "ember": "24 86% 37%",
+        "emerald": "152 62% 29%",
+        "violet": "262 68% 57%",
+        "rose": "344 74% 46%",
+        "blue": "231.33 68.92% 49.22%"
+      },
+      "reduced": true,
+      "warning": true
+    },
+    {
+      "width": 1920,
+      "theme": "light",
+      "section": "holdings",
+      "dpr": 1,
+      "actualTheme": "light",
+      "overflow": 0,
+      "main": 0,
+      "heads": 1,
+      "clipped": 0,
+      "gutter": 0,
+      "colors": {
+        "teal": "174 72% 27%",
+        "ember": "24 86% 37%",
+        "emerald": "152 62% 29%",
+        "violet": "262 68% 57%",
+        "rose": "344 74% 46%",
+        "blue": "231.33 68.92% 49.22%"
+      },
+      "reduced": true,
+      "warning": true
+    },
+    {
+      "width": 1920,
+      "theme": "dark",
+      "section": "overview",
+      "dpr": 1,
+      "actualTheme": "dark",
+      "overflow": 0,
+      "main": 0,
+      "heads": 10,
+      "clipped": 0,
+      "gutter": 0,
+      "colors": {
+        "teal": "174 72% 40%",
+        "ember": "24 86% 48%",
+        "emerald": "152 62% 40%",
+        "violet": "262 68% 68%",
+        "rose": "344 74% 62%",
+        "blue": "229.47 100.00% 74.31%"
+      },
+      "reduced": true,
+      "warning": true
+    },
+    {
+      "width": 1920,
+      "theme": "dark",
+      "section": "holdings",
+      "dpr": 1,
+      "actualTheme": "dark",
+      "overflow": 0,
+      "main": 0,
+      "heads": 1,
+      "clipped": 0,
+      "gutter": 0,
+      "colors": {
+        "teal": "174 72% 40%",
+        "ember": "24 86% 48%",
+        "emerald": "152 62% 40%",
+        "violet": "262 68% 68%",
+        "rose": "344 74% 62%",
+        "blue": "229.47 100.00% 74.31%"
+      },
+      "reduced": true,
+      "warning": true
+    },
+    {
+      "width": 720,
+      "theme": "light",
+      "section": "overview",
+      "dpr": 2,
+      "actualTheme": "light",
+      "overflow": 0,
+      "main": 0,
+      "heads": 10,
+      "clipped": 0,
+      "gutter": 0,
+      "colors": {
+        "teal": "174 72% 27%",
+        "ember": "24 86% 37%",
+        "emerald": "152 62% 29%",
+        "violet": "262 68% 57%",
+        "rose": "344 74% 46%",
+        "blue": "231.33 68.92% 49.22%"
+      },
+      "reduced": true,
+      "warning": true
+    },
+    {
+      "width": 720,
+      "theme": "light",
+      "section": "holdings",
+      "dpr": 2,
+      "actualTheme": "light",
+      "overflow": 0,
+      "main": 0,
+      "heads": 1,
+      "clipped": 0,
+      "gutter": 0,
+      "colors": {
+        "teal": "174 72% 27%",
+        "ember": "24 86% 37%",
+        "emerald": "152 62% 29%",
+        "violet": "262 68% 57%",
+        "rose": "344 74% 46%",
+        "blue": "231.33 68.92% 49.22%"
+      },
+      "reduced": true,
+      "warning": true
+    },
+    {
+      "width": 720,
+      "theme": "dark",
+      "section": "overview",
+      "dpr": 2,
+      "actualTheme": "dark",
+      "overflow": 0,
+      "main": 0,
+      "heads": 10,
+      "clipped": 0,
+      "gutter": 0,
+      "colors": {
+        "teal": "174 72% 40%",
+        "ember": "24 86% 48%",
+        "emerald": "152 62% 40%",
+        "violet": "262 68% 68%",
+        "rose": "344 74% 62%",
+        "blue": "229.47 100.00% 74.31%"
+      },
+      "reduced": true,
+      "warning": true
+    },
+    {
+      "width": 720,
+      "theme": "dark",
+      "section": "holdings",
+      "dpr": 2,
+      "actualTheme": "dark",
+      "overflow": 0,
+      "main": 0,
+      "heads": 1,
+      "clipped": 0,
+      "gutter": 0,
+      "colors": {
+        "teal": "174 72% 40%",
+        "ember": "24 86% 48%",
+        "emerald": "152 62% 40%",
+        "violet": "262 68% 68%",
+        "rose": "344 74% 62%",
+        "blue": "229.47 100.00% 74.31%"
+      },
+      "reduced": true,
+      "warning": true
+    }
+  ],
+  "dialog": [
+    {
+      "section": "dialog",
+      "width": 1440,
+      "theme": "light",
+      "warning": true,
+      "overflow": 217,
+      "inside": true,
+      "visible": true,
+      "focus": true,
+      "outline": "2px solid rgba(0, 0, 0, 0)",
+      "shadow": "rgb(232, 236, 244) 0px 0px 0px 2px, rgb(39, 64, 212) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "description": true,
+      "restored": true
+    },
+    {
+      "section": "dialog",
+      "width": 1440,
+      "theme": "dark",
+      "warning": true,
+      "overflow": 217,
+      "inside": true,
+      "visible": true,
+      "focus": true,
+      "outline": "2px solid rgba(0, 0, 0, 0)",
+      "shadow": "rgb(7, 11, 22) 0px 0px 0px 2px, rgb(124, 147, 255) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "description": true,
+      "restored": true
+    },
+    {
+      "section": "dialog",
+      "width": 320,
+      "theme": "light",
+      "warning": true,
+      "overflow": 593,
+      "inside": true,
+      "visible": true,
+      "focus": true,
+      "outline": "2px solid rgba(0, 0, 0, 0)",
+      "shadow": "rgb(232, 236, 244) 0px 0px 0px 2px, rgb(39, 64, 212) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "description": true,
+      "restored": true
+    },
+    {
+      "section": "dialog",
+      "width": 320,
+      "theme": "dark",
+      "warning": true,
+      "overflow": 593,
+      "inside": true,
+      "visible": true,
+      "focus": true,
+      "outline": "2px solid rgba(0, 0, 0, 0)",
+      "shadow": "rgb(7, 11, 22) 0px 0px 0px 2px, rgb(124, 147, 255) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "description": true,
+      "restored": true
+    },
+    {
+      "section": "dialog",
+      "width": 390,
+      "theme": "light",
+      "warning": true,
+      "overflow": 523,
+      "inside": true,
+      "visible": true,
+      "focus": true,
+      "outline": "2px solid rgba(0, 0, 0, 0)",
+      "shadow": "rgb(232, 236, 244) 0px 0px 0px 2px, rgb(39, 64, 212) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "description": true,
+      "restored": true
+    },
+    {
+      "section": "dialog",
+      "width": 390,
+      "theme": "dark",
+      "warning": true,
+      "overflow": 523,
+      "inside": true,
+      "visible": true,
+      "focus": true,
+      "outline": "2px solid rgba(0, 0, 0, 0)",
+      "shadow": "rgb(7, 11, 22) 0px 0px 0px 2px, rgb(124, 147, 255) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "description": true,
+      "restored": true
+    },
+    {
+      "section": "dialog",
+      "width": 768,
+      "theme": "light",
+      "warning": true,
+      "overflow": 217,
+      "inside": true,
+      "visible": true,
+      "focus": true,
+      "outline": "2px solid rgba(0, 0, 0, 0)",
+      "shadow": "rgb(232, 236, 244) 0px 0px 0px 2px, rgb(39, 64, 212) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "description": true,
+      "restored": true
+    },
+    {
+      "section": "dialog",
+      "width": 768,
+      "theme": "dark",
+      "warning": true,
+      "overflow": 217,
+      "inside": true,
+      "visible": true,
+      "focus": true,
+      "outline": "2px solid rgba(0, 0, 0, 0)",
+      "shadow": "rgb(7, 11, 22) 0px 0px 0px 2px, rgb(124, 147, 255) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "description": true,
+      "restored": true
+    },
+    {
+      "section": "dialog",
+      "width": 1024,
+      "theme": "light",
+      "warning": true,
+      "overflow": 217,
+      "inside": true,
+      "visible": true,
+      "focus": true,
+      "outline": "2px solid rgba(0, 0, 0, 0)",
+      "shadow": "rgb(232, 236, 244) 0px 0px 0px 2px, rgb(39, 64, 212) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "description": true,
+      "restored": true
+    },
+    {
+      "section": "dialog",
+      "width": 1024,
+      "theme": "dark",
+      "warning": true,
+      "overflow": 217,
+      "inside": true,
+      "visible": true,
+      "focus": true,
+      "outline": "2px solid rgba(0, 0, 0, 0)",
+      "shadow": "rgb(7, 11, 22) 0px 0px 0px 2px, rgb(124, 147, 255) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "description": true,
+      "restored": true
+    },
+    {
+      "section": "dialog",
+      "width": 1920,
+      "theme": "light",
+      "warning": true,
+      "overflow": 217,
+      "inside": true,
+      "visible": true,
+      "focus": true,
+      "outline": "2px solid rgba(0, 0, 0, 0)",
+      "shadow": "rgb(232, 236, 244) 0px 0px 0px 2px, rgb(39, 64, 212) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "description": true,
+      "restored": true
+    },
+    {
+      "section": "dialog",
+      "width": 1920,
+      "theme": "dark",
+      "warning": true,
+      "overflow": 217,
+      "inside": true,
+      "visible": true,
+      "focus": true,
+      "outline": "2px solid rgba(0, 0, 0, 0)",
+      "shadow": "rgb(7, 11, 22) 0px 0px 0px 2px, rgb(124, 147, 255) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "description": true,
+      "restored": true
+    },
+    {
+      "section": "dialog",
+      "width": 720,
+      "theme": "light",
+      "warning": true,
+      "overflow": 217,
+      "inside": true,
+      "visible": true,
+      "focus": true,
+      "outline": "2px solid rgba(0, 0, 0, 0)",
+      "shadow": "rgb(232, 236, 244) 0px 0px 0px 2px, rgb(39, 64, 212) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "description": true,
+      "restored": true
+    },
+    {
+      "section": "dialog",
+      "width": 720,
+      "theme": "dark",
+      "warning": true,
+      "overflow": 217,
+      "inside": true,
+      "visible": true,
+      "focus": true,
+      "outline": "2px solid rgba(0, 0, 0, 0)",
+      "shadow": "rgb(7, 11, 22) 0px 0px 0px 2px, rgb(124, 147, 255) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "description": true,
+      "restored": true
+    }
+  ],
+  "baseline": "Existing Phase 9.2 direction and prior six viewport matrix. Live CSS and geometry review, no pixel-perfect baseline claim.",
+  "dialogScrollComparison": "Prior 10.9F keyboard-and-geometry.json reported 217 px at 1440 and 593 px at 320. Same here. Local scroll required. Focus checked on Tab and return on Escape. No full screen-reader or contrast audit.",
+  "finding": "At >=1320px the rail occupies grid row 2. The extra full-width lotNotice falls below it, ahead of the KPI section. Index.tsx 668-690,955-958 and c2.css 87-95. Dashboard gap and dangling Review them in Holdings for corroborated-only observations. Attribution to this phase not established.",
+  "zoom": "Disposable headless Chrome profile set to native 2x zoom. 720 CSS px and DPR 2 observed. No user profile or application settings changed."
+}

@@ -1,0 +1,96 @@
+{
+ "hosts": [
+  "http://127.0.0.1:5197",
+  "http://127.0.0.1:9099",
+  "http://127.0.0.1:8188"
+ ],
+ "blocked": [],
+ "errors": [],
+ "results": [
+  {
+   "name": "assistant-open",
+   "theme": "initial",
+   "width": 390,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "holdings",
+   "title": "Holdings"
+  },
+  {
+   "name": "light-320-analytics",
+   "theme": "light",
+   "zoom": 1,
+   "width": 320,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "analytics",
+   "title": "Performance"
+  },
+  {
+   "name": "light-zoom200-analytics",
+   "theme": "light",
+   "zoom": 2,
+   "keyboard": true,
+   "width": 720,
+   "dpr": 2,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "analytics",
+   "title": "Performance"
+  },
+  {
+   "name": "dark-320-analytics",
+   "theme": "dark",
+   "zoom": 1,
+   "width": 320,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "analytics",
+   "title": "Performance"
+  },
+  {
+   "name": "dark-zoom200-analytics",
+   "theme": "dark",
+   "zoom": 2,
+   "keyboard": true,
+   "width": 720,
+   "dpr": 2,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "analytics",
+   "title": "Performance"
+  },
+  {
+   "name": "accent-teal-overview",
+   "theme": "current",
+   "zoom": 1,
+   "width": 1440,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "overview",
+   "title": "Your whole portfolio, calmly in one place."
+  }
+ ]
+}

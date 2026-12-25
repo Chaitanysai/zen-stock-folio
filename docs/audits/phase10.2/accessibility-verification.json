@@ -1,0 +1,66 @@
+{
+  "phase": "10.2",
+  "auditDate": "2026-12-24",
+  "a01FocusContrast": {
+    "standard": "WCAG 2.2 SC 1.4.11 Non-text Contrast (>= 3.0:1)",
+    "outlinePreserved": "2px solid rgba(0, 96, 226, 0.7)",
+    "darkHaloToken": "#E8EEF8",
+    "computedRatios": {
+      "lightRestingWhite": { "before": 3.23, "after": 3.23, "pass": true },
+      "lightHighlightedF2F5FA": { "before": 3.06, "after": 3.06, "pass": true },
+      "darkResting0F1630_haloVsBg": { "before": null, "after": 15.30, "pass": true },
+      "darkResting0F1630_blueOverHaloVsBg": { "before": 2.20, "after": 5.20, "pass": true },
+      "darkHighlighted172042_haloVsBg": { "before": null, "after": 13.63, "pass": true },
+      "darkHighlighted172042_blueOverHaloVsBg": { "before": 2.05, "after": 4.64, "pass": true },
+      "haloVsBlueOverHaloInternal": 2.94
+    },
+    "renderedStatesVerified": [
+      "light-holdings-scroller",
+      "light-holdings-selected-row",
+      "light-history-sort",
+      "dark-holdings-scroller",
+      "dark-holdings-selected-row (visually confirmed in dark-focus-selected-row.png)",
+      "dark-history-sort"
+    ],
+    "status": "PASS"
+  },
+  "keyboardAndMotion": {
+    "paletteCtrlK": true,
+    "tabMovedInsidePalette": true,
+    "shiftTabAndEscapeFocusReturn": true,
+    "realChrome200PctZoomVerified": true,
+    "reducedMotionRefreshAnim": "none",
+    "status": "PASS"
+  },
+  "responsiveMatrix": {
+    "destinations": 15,
+    "themes": ["light", "dark"],
+    "widthsCssPx": [320, 390, 768, 1024, 1440, 1920],
+    "zoom200CssPx": 720,
+    "zoom200Dpr": 2,
+    "totalVisits": 210,
+    "pageOverflow": 0,
+    "mainOverflow": 0,
+    "clippedCards": 0,
+    "smallControlsBelow24px": 0,
+    "missingTokens": 0,
+    "status": "PASS"
+  },
+  "accentPresets": {
+    "tested": ["Ember", "Teal", "Emerald", "Violet", "Rose", "Steel blue"],
+    "themes": ["light", "dark"],
+    "samples": 12,
+    "semanticTokensInvariant": true,
+    "openBorderInvariant": "rgb(0, 112, 214)",
+    "status": "PASS"
+  },
+  "colourVisionAndDevices": {
+    "browserSimulatedDarkHoldings": { "protan": "PASS (signs/labels preserved)", "deutan": "PASS (signs/labels preserved)", "tritan": "PASS (signs/labels preserved)", "evidence": "docs/audits/phase10.1/browser/cvd-*-dark-holdings.png" },
+    "browserSimulatedDarkCalendar": { "status": "NOT VERIFIED", "reason": "Offline local mode returns 503 for /api/index-history; captures show loading skeleton (protan/deutan) and unavailable banner (tritan), not populated heatmap cells." },
+    "chartSeriesCvd": "NOT VERIFIED",
+    "osHighContrastMode": "NOT VERIFIED",
+    "physicalIosAndroidTouchAndSafeArea": "NOT VERIFIED (X03)",
+    "screenReaderCertification": "NOT VERIFIED (X03 — NVDA/VoiceOver)"
+  },
+  "status": "PASS_BROWSER_SCOPE_EXTERNAL_OPEN"
+}

@@ -1,0 +1,14 @@
+{
+  "phase": "10.9B",
+  "verifiedAt": "2026-12-24T10:35:00Z",
+  "unavailableItems": [
+    { "id": "UNAV-109B-01", "item": "Historical portfolio_snapshots JSONB records", "reason": "Table exists in backup with 0 rows." },
+    { "id": "UNAV-109B-02", "item": "Historical user profiles", "reason": "public.profiles exists with 0 rows." },
+    { "id": "UNAV-109B-03", "item": "Normalized BUY/SELL trades, orders, executions, lots", "reason": "No such tables existed in the Supabase schema." },
+    { "id": "UNAV-109B-04", "item": "Groww, Zerodha, INDmoney, Upstox, Dhan broker records/statements", "reason": "0 tables, 0 storage objects, 0 keyword hits; backup predates 21a9251 (2026-11-01)." },
+    { "id": "UNAV-109B-05", "item": "Broker sync logs & API payloads", "reason": "0 tables, 0 rows, 0 keyword hits." },
+    { "id": "UNAV-109B-06", "item": "Corporate actions, splits, bonuses, dividends, F&O expiry/settlement", "reason": "0 tables, 0 rows." },
+    { "id": "UNAV-109B-07", "item": "Historical WAL / PITR logs or pre-Oct-21 deletions", "reason": "Not present in a pg_dumpall point-in-time snapshot." },
+    { "id": "UNAV-109B-08", "item": "Browser localStorage portfolio snapshots (if any existed in Oct 2026)", "reason": "Not stored in PostgreSQL; browser profiles intentionally not scanned." }
+  ]
+}

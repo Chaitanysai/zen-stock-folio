@@ -1,0 +1,619 @@
+{
+  "method": "Authentic git show blobs transpiled in memory with TypeScript. Results are raw parser lots, closed gross computed as sale minus buy before resolver or fees, IEEE residuals retained. Neutralized protected matrices with broker filenames, compact/template control uses Groww filename. No historical checkout. Additional 7388ae7 planner run uses its own ISIN map, resolver and fingerprint mapping. HEAD template uses its own manual and symbol modules.",
+  "history": [
+    {
+      "commit": "becc8c93a28835e6ab9aaa92ac4d185d0457c226 2026-11-02 feat(import): share one CSV writer and import broker statements",
+      "files": [
+        "src/components/ExportPortfolio.tsx",
+        "src/components/ImportTradesDialog.test.tsx",
+        "src/components/ImportTradesDialog.tsx",
+        "src/data/sampleData.test.ts",
+        "src/data/sampleData.ts",
+        "src/lib/data/parseSnapshot.ts",
+        "src/lib/portfolio/valuation.test.ts",
+        "src/lib/portfolio/valuation.ts",
+        "src/lib/statementImport.test.ts",
+        "src/lib/statementImport.ts"
+      ],
+      "blob": "85b32931acec6278455e681085ded986b4a2c467",
+      "results": {
+        "complete": {
+          "errors": 0,
+          "rows": 509,
+          "open": 0,
+          "closed": 509,
+          "gross": 20313.779999999977
+        },
+        "incomplete": {
+          "errors": 0,
+          "rows": 508,
+          "open": 0,
+          "closed": 508,
+          "gross": 27703.859999999964
+        },
+        "zerodha": {
+          "errors": 0,
+          "rows": 40,
+          "open": 9793,
+          "closed": 0,
+          "gross": 0
+        },
+        "compact": {
+          "errors": 0,
+          "rows": 1,
+          "open": 2,
+          "closed": 0,
+          "gross": 0
+        }
+      }
+    },
+    {
+      "commit": "8ee7c857b499c2d514123aa8c954d8ce557cb743 2026-11-03 feat(dashboard): add daily P&L home and safe broker re-import",
+      "files": [
+        "src/components/ExportPortfolio.tsx",
+        "src/components/ImportTradesDialog.test.tsx",
+        "src/components/ImportTradesDialog.tsx",
+        "src/data/sampleData.test.ts",
+        "src/data/sampleData.ts",
+        "src/lib/data/parseSnapshot.test.ts",
+        "src/lib/data/parseSnapshot.ts",
+        "src/lib/portfolio/csvImport.test.ts",
+        "src/lib/portfolio/csvImport.ts",
+        "src/lib/portfolio/valuation.test.ts",
+        "src/lib/portfolio/valuation.ts",
+        "src/lib/statementImport.test.ts",
+        "src/lib/statementImport.ts"
+      ],
+      "blob": "340cf3ea568b816a178ef38f45de8f25ff7d1710",
+      "results": {
+        "complete": {
+          "broker": "groww",
+          "errors": 0,
+          "rows": 509,
+          "open": 288,
+          "closed": 507,
+          "gross": 35093.939999999966
+        },
+        "incomplete": {
+          "broker": "groww",
+          "errors": 0,
+          "rows": 508,
+          "open": 144,
+          "closed": 507,
+          "gross": 35093.939999999966
+        },
+        "zerodha": {
+          "broker": "zerodha",
+          "errors": 0,
+          "rows": 40,
+          "open": 0,
+          "closed": 40,
+          "gross": -19168.12999999998
+        },
+        "compact": {
+          "broker": "groww",
+          "errors": 0,
+          "rows": 1,
+          "open": 2,
+          "closed": 0,
+          "gross": 0
+        }
+      }
+    },
+    {
+      "commit": "1c0735e3214a0e260235878c1676275f35a9e7d9 2026-11-03 feat(portfolio): separate active holdings from complete portfolio history",
+      "files": [
+        "src/components/ExportPortfolio.tsx",
+        "src/components/ImportTradesDialog.test.tsx",
+        "src/components/ImportTradesDialog.tsx",
+        "src/data/sampleData.test.ts",
+        "src/data/sampleData.ts",
+        "src/lib/data/parseSnapshot.test.ts",
+        "src/lib/data/parseSnapshot.ts",
+        "src/lib/portfolio/csvImport.test.ts",
+        "src/lib/portfolio/csvImport.ts",
+        "src/lib/portfolio/positions.test.ts",
+        "src/lib/portfolio/positions.ts",
+        "src/lib/portfolio/valuation.test.ts",
+        "src/lib/portfolio/valuation.ts",
+        "src/lib/statementImport.test.ts",
+        "src/lib/statementImport.ts"
+      ],
+      "blob": "4dfb6b8bd2fde754b6081759292d73bc673375b4",
+      "results": {
+        "complete": {
+          "broker": "groww",
+          "errors": 0,
+          "rows": 509,
+          "open": 288,
+          "closed": 507,
+          "gross": 35093.939999999966
+        },
+        "incomplete": {
+          "broker": "groww",
+          "errors": 0,
+          "rows": 508,
+          "open": 144,
+          "closed": 507,
+          "gross": 35093.939999999966
+        },
+        "zerodha": {
+          "broker": "zerodha",
+          "errors": 0,
+          "rows": 40,
+          "open": 0,
+          "closed": 40,
+          "gross": -19168.12999999998
+        },
+        "compact": {
+          "broker": "groww",
+          "errors": 0,
+          "rows": 1,
+          "open": 2,
+          "closed": 0,
+          "gross": 0
+        }
+      }
+    },
+    {
+      "commit": "7388ae78bad61d75a756832e19b35e276d50a674 2026-11-03 fix(portfolio): stop Groww imports duplicating holdings",
+      "files": [
+        "src/components/ExportPortfolio.tsx",
+        "src/components/ImportTradesDialog.test.tsx",
+        "src/components/ImportTradesDialog.tsx",
+        "src/data/sampleData.test.ts",
+        "src/data/sampleData.ts",
+        "src/lib/data/parseSnapshot.test.ts",
+        "src/lib/data/parseSnapshot.ts",
+        "src/lib/portfolio/csvImport.test.ts",
+        "src/lib/portfolio/csvImport.ts",
+        "src/lib/portfolio/positions.test.ts",
+        "src/lib/portfolio/positions.ts",
+        "src/lib/portfolio/valuation.test.ts",
+        "src/lib/portfolio/valuation.ts",
+        "src/lib/statementImport.test.ts",
+        "src/lib/statementImport.ts"
+      ],
+      "blob": "757f3f7e3ae85bf35daaa9de17c2a91bc8fa44ac",
+      "results": {
+        "complete": {
+          "broker": "groww",
+          "errors": 0,
+          "rows": 368,
+          "open": 144,
+          "closed": 367,
+          "gross": 17546.969999999987
+        },
+        "incomplete": {
+          "broker": "groww",
+          "errors": 0,
+          "rows": 367,
+          "open": 0,
+          "closed": 367,
+          "gross": 17546.969999999987
+        },
+        "zerodha": {
+          "broker": "zerodha",
+          "errors": 0,
+          "rows": 40,
+          "open": 0,
+          "closed": 40,
+          "gross": -19168.12999999998
+        },
+        "compact": {
+          "broker": "groww",
+          "errors": 0,
+          "rows": 1,
+          "open": 2,
+          "closed": 0,
+          "gross": 0
+        }
+      }
+    },
+    {
+      "commit": "cdd1f44a1bd8fb4699920425a70f873f953f5c64 2026-12-19 fix(market-calendar): harden Yahoo history endpoint, error states, and responsive grid sizing (#21)",
+      "files": [
+        "src/components/ExportPortfolio.tsx",
+        "src/components/ImportTradesDialog.test.tsx",
+        "src/components/ImportTradesDialog.tsx",
+        "src/data/sampleData.test.ts",
+        "src/data/sampleData.ts",
+        "src/lib/data/parseSnapshot.test.ts",
+        "src/lib/data/parseSnapshot.ts",
+        "src/lib/portfolio/csvImport.test.ts",
+        "src/lib/portfolio/csvImport.ts",
+        "src/lib/portfolio/positions.test.ts",
+        "src/lib/portfolio/positions.ts",
+        "src/lib/portfolio/valuation.test.ts",
+        "src/lib/portfolio/valuation.ts",
+        "src/lib/statementImport.test.ts",
+        "src/lib/statementImport.ts"
+      ],
+      "blob": "757f3f7e3ae85bf35daaa9de17c2a91bc8fa44ac",
+      "results": {
+        "complete": {
+          "broker": "groww",
+          "errors": 0,
+          "rows": 368,
+          "open": 144,
+          "closed": 367,
+          "gross": 17546.969999999987
+        },
+        "incomplete": {
+          "broker": "groww",
+          "errors": 0,
+          "rows": 367,
+          "open": 0,
+          "closed": 367,
+          "gross": 17546.969999999987
+        },
+        "zerodha": {
+          "broker": "zerodha",
+          "errors": 0,
+          "rows": 40,
+          "open": 0,
+          "closed": 40,
+          "gross": -19168.12999999998
+        },
+        "compact": {
+          "broker": "groww",
+          "errors": 0,
+          "rows": 1,
+          "open": 2,
+          "closed": 0,
+          "gross": 0
+        }
+      }
+    },
+    {
+      "commit": "adc0233a11559c5be9a7729c4fb3ad74c8e2bdde 2026-12-22 feat: integrate independently accepted ZenFolio C2 application",
+      "files": [
+        "src/components/ExportPortfolio.tsx",
+        "src/components/ImportTradesDialog.tsx",
+        "src/data/sampleData.test.ts",
+        "src/data/sampleData.ts",
+        "src/lib/data/parseSnapshot.test.ts",
+        "src/lib/data/parseSnapshot.ts",
+        "src/lib/portfolio/csvImport.test.ts",
+        "src/lib/portfolio/csvImport.ts",
+        "src/lib/portfolio/valuation.test.ts",
+        "src/lib/portfolio/valuation.ts"
+      ]
+    },
+    {
+      "commit": "b37a98ae0ea7934fddbdd2d5055624e9b76b1b86 2026-12-22 release: promote accepted ZenFolio C2 application onto production lineage",
+      "files": [
+        "src/components/ExportPortfolio.tsx",
+        "src/components/ImportTradesDialog.tsx",
+        "src/data/sampleData.test.ts",
+        "src/data/sampleData.ts",
+        "src/lib/data/parseSnapshot.test.ts",
+        "src/lib/data/parseSnapshot.ts",
+        "src/lib/portfolio/csvImport.test.ts",
+        "src/lib/portfolio/csvImport.ts",
+        "src/lib/portfolio/valuation.test.ts",
+        "src/lib/portfolio/valuation.ts"
+      ]
+    },
+    {
+      "commit": "d884a58729435e906b24c9399b264dc665ff2c46 2026-12-23 docs(risk): record owner-accepted Yahoo residual risk and invite-only controls",
+      "files": [
+        "src/components/ExportPortfolio.tsx",
+        "src/components/ImportTradesDialog.tsx",
+        "src/data/sampleData.test.ts",
+        "src/data/sampleData.ts",
+        "src/lib/data/parseSnapshot.test.ts",
+        "src/lib/data/parseSnapshot.ts",
+        "src/lib/portfolio/csvImport.test.ts",
+        "src/lib/portfolio/csvImport.ts",
+        "src/lib/portfolio/valuation.test.ts",
+        "src/lib/portfolio/valuation.ts"
+      ]
+    },
+    {
+      "commit": "cb07b839ea15cdb2050e5821d08bb890ac878b82 2026-12-23 Merge pull request #22 from Chaitanysai/release/zenfolio-c2",
+      "files": [
+        "src/components/ExportPortfolio.tsx",
+        "src/components/ImportTradesDialog.tsx",
+        "src/data/sampleData.test.ts",
+        "src/data/sampleData.ts",
+        "src/lib/data/parseSnapshot.test.ts",
+        "src/lib/data/parseSnapshot.ts",
+        "src/lib/portfolio/csvImport.test.ts",
+        "src/lib/portfolio/csvImport.ts",
+        "src/lib/portfolio/valuation.test.ts",
+        "src/lib/portfolio/valuation.ts"
+      ]
+    }
+  ],
+  "plans": {
+    "C": [
+      {
+        "k": "C",
+        "rows": 363,
+        "added": 363,
+        "replaced": 0,
+        "retained": 0,
+        "error": false,
+        "activeUnits": 144
+      }
+    ],
+    "I": [
+      {
+        "k": "I",
+        "rows": 362,
+        "added": 362,
+        "replaced": 0,
+        "retained": 0,
+        "error": false,
+        "activeUnits": 0
+      }
+    ],
+    "CC": [
+      {
+        "k": "C",
+        "rows": 363,
+        "added": 363,
+        "replaced": 0,
+        "retained": 0,
+        "error": false,
+        "activeUnits": 144
+      },
+      {
+        "k": "C",
+        "rows": 363,
+        "added": 0,
+        "replaced": 0,
+        "retained": 363,
+        "error": false,
+        "activeUnits": 144
+      }
+    ],
+    "II": [
+      {
+        "k": "I",
+        "rows": 362,
+        "added": 362,
+        "replaced": 0,
+        "retained": 0,
+        "error": false,
+        "activeUnits": 0
+      },
+      {
+        "k": "I",
+        "rows": 362,
+        "added": 0,
+        "replaced": 0,
+        "retained": 362,
+        "error": false,
+        "activeUnits": 0
+      }
+    ],
+    "CI": [
+      {
+        "k": "C",
+        "rows": 363,
+        "added": 363,
+        "replaced": 0,
+        "retained": 0,
+        "error": false,
+        "activeUnits": 144
+      },
+      {
+        "k": "I",
+        "rows": 362,
+        "added": 0,
+        "replaced": 1,
+        "retained": 362,
+        "error": false,
+        "activeUnits": 0
+      }
+    ],
+    "IC": [
+      {
+        "k": "I",
+        "rows": 362,
+        "added": 362,
+        "replaced": 0,
+        "retained": 0,
+        "error": false,
+        "activeUnits": 0
+      },
+      {
+        "k": "C",
+        "rows": 363,
+        "added": 1,
+        "replaced": 0,
+        "retained": 362,
+        "error": false,
+        "activeUnits": 144
+      }
+    ],
+    "Z": [
+      {
+        "k": "Z",
+        "rows": 40,
+        "added": 40,
+        "replaced": 0,
+        "retained": 0,
+        "error": false,
+        "activeUnits": 0
+      }
+    ],
+    "CZ": [
+      {
+        "k": "C",
+        "rows": 363,
+        "added": 363,
+        "replaced": 0,
+        "retained": 0,
+        "error": false,
+        "activeUnits": 144
+      },
+      {
+        "k": "Z",
+        "rows": 403,
+        "added": 40,
+        "replaced": 0,
+        "retained": 0,
+        "error": false,
+        "activeUnits": 144
+      }
+    ],
+    "ZC": [
+      {
+        "k": "Z",
+        "rows": 40,
+        "added": 40,
+        "replaced": 0,
+        "retained": 0,
+        "error": false,
+        "activeUnits": 0
+      },
+      {
+        "k": "C",
+        "rows": 403,
+        "added": 363,
+        "replaced": 0,
+        "retained": 0,
+        "error": false,
+        "activeUnits": 144
+      }
+    ]
+  },
+  "head": {
+    "SaleValue": {
+      "errors": 0,
+      "rows": [
+        [
+          "Active",
+          2,
+          105,
+          null
+        ]
+      ]
+    },
+    "SalesValue": {
+      "errors": 0,
+      "rows": [
+        [
+          "Active",
+          2,
+          105,
+          null
+        ]
+      ]
+    },
+    "SoldValue": {
+      "errors": 0,
+      "rows": [
+        [
+          "Active",
+          2,
+          105,
+          null
+        ]
+      ]
+    },
+    "SellValue": {
+      "errors": 0,
+      "rows": [
+        [
+          "Active",
+          2,
+          105,
+          null
+        ]
+      ]
+    },
+    "Sale Value": {
+      "errors": 0,
+      "rows": [
+        [
+          "Active",
+          2,
+          105,
+          null
+        ]
+      ]
+    }
+  },
+  "manifest": {
+    "src/components/ExportPortfolio.tsx": {
+      "recordedPreStage2Sha256": "6fe164889d709e1af1b612bb3a42362b4d95b58e211b93859e1e55da1d3db18e",
+      "stage2EndingSha256": "08af5dfe16ac9e69eb0c9cfb9ec6e3fc8b3a9b264d55b2bae8cb73d864c5c435",
+      "stage22Entry": "08af5dfe16ac9e69eb0c9cfb9ec6e3fc8b3a9b264d55b2bae8cb73d864c5c435",
+      "currentSha256": "08af5dfe16ac9e69eb0c9cfb9ec6e3fc8b3a9b264d55b2bae8cb73d864c5c435",
+      "available": "Stage 2 starting hash and changed-path manifest, Stage 2.1 implementation-scope-compliance.json, current source and tests.",
+      "currentLandmarks": "53-59, 75-79, 160-165, 185, 227",
+      "missing": "No authenticated pre-Stage 2 file bytes matching recorded digest.",
+      "historicalLineAttribution": false,
+      "functionalVerification": "Existing regression tests remain available. E01 E03",
+      "needed": "Contemporaneous file or independently authenticated snapshot matching the recorded starting SHA-256. Compare to the Stage 2 ending copy, accounting separately for the Stage 2.2 text edit."
+    },
+    "src/components/ImportTradesDialog.tsx": {
+      "recordedPreStage2Sha256": "c5c48639a9d835e9636decc8a64b5f66e86334029a2adeb3dd6d49cb72bfe0d6",
+      "stage2EndingSha256": "8c33eeb0b7c49824bb3a81706dd46d76666ff5a6b768c9ea04b1a8cbaac5e828",
+      "stage22Entry": "8c33eeb0b7c49824bb3a81706dd46d76666ff5a6b768c9ea04b1a8cbaac5e828",
+      "currentSha256": "83fce704e33ede5663448742eb9d7ccf4da3d34366c9a43a987f4938d893e8bd",
+      "available": "Stage 2 starting hash and changed-path manifest, Stage 2.1 implementation-scope-compliance.json, current source and tests.",
+      "currentLandmarks": "131-133, 158-166, 263-270, 331-337",
+      "missing": "No authenticated pre-Stage 2 file bytes matching recorded digest.",
+      "historicalLineAttribution": false,
+      "functionalVerification": "Existing regression tests remain available. E01 E03",
+      "needed": "Contemporaneous file or independently authenticated snapshot matching the recorded starting SHA-256. Compare to the Stage 2 ending copy, accounting separately for the Stage 2.2 text edit."
+    },
+    "src/lib/portfolio/csvImport.ts": {
+      "recordedPreStage2Sha256": "b04293f93c014cc7f5b4462537a8fd60b58ffad34977635317a4015079d17253",
+      "stage2EndingSha256": "db06b702dce16fa449658b0ee033f906f1b5ca7379149a414b5021fe7b6db4d1",
+      "stage22Entry": "db06b702dce16fa449658b0ee033f906f1b5ca7379149a414b5021fe7b6db4d1",
+      "currentSha256": "db06b702dce16fa449658b0ee033f906f1b5ca7379149a414b5021fe7b6db4d1",
+      "available": "Stage 2 starting hash and changed-path manifest, Stage 2.1 implementation-scope-compliance.json, current source and tests.",
+      "currentLandmarks": "25-34, 118-132, 263-277",
+      "missing": "No authenticated pre-Stage 2 file bytes matching recorded digest.",
+      "historicalLineAttribution": false,
+      "functionalVerification": "Existing regression tests remain available. E03 E04",
+      "needed": "Contemporaneous file or independently authenticated snapshot matching the recorded starting SHA-256. Compare to the Stage 2 ending copy, accounting separately for the Stage 2.2 text edit."
+    },
+    "src/lib/portfolio/positions.ts": {
+      "recordedPreStage2Sha256": "033f60ba4478511383eb35bae879914607ad19c639633f13d7acc37bfb137fe1",
+      "stage2EndingSha256": "ba93f37e09033e10de71af369d9dcfe9a7f5de537876d1a3465421936fd11dae",
+      "stage22Entry": "ba93f37e09033e10de71af369d9dcfe9a7f5de537876d1a3465421936fd11dae",
+      "currentSha256": "ba93f37e09033e10de71af369d9dcfe9a7f5de537876d1a3465421936fd11dae",
+      "available": "Stage 2 starting hash and changed-path manifest, Stage 2.1 implementation-scope-compliance.json, current source and tests.",
+      "currentLandmarks": "50, 68, 141-148, 162, 183-186, 221-224, 338, 344, 380-382, 413, 435",
+      "missing": "No authenticated pre-Stage 2 file bytes matching recorded digest.",
+      "historicalLineAttribution": false,
+      "functionalVerification": "Existing regression tests remain available. E01 E03",
+      "needed": "Contemporaneous file or independently authenticated snapshot matching the recorded starting SHA-256. Compare to the Stage 2 ending copy, accounting separately for the Stage 2.2 text edit."
+    },
+    "src/lib/statementImport.ts": {
+      "recordedPreStage2Sha256": "99eeb78db95cb77c6f361671cb3bb666973074f93f683e1172fe03275f22934d",
+      "stage2EndingSha256": "34b8948a96b923f59e088c6c13965c8d694366eb78d69dbcef26defb2c31fc65",
+      "stage22Entry": "34b8948a96b923f59e088c6c13965c8d694366eb78d69dbcef26defb2c31fc65",
+      "currentSha256": "34b8948a96b923f59e088c6c13965c8d694366eb78d69dbcef26defb2c31fc65",
+      "available": "Stage 2 starting hash and changed-path manifest, Stage 2.1 implementation-scope-compliance.json, current source and tests.",
+      "currentLandmarks": "46, 120, 159-201, 249-251, 302-425, 624-683, 714-715, 742-755, 819-822",
+      "missing": "No authenticated pre-Stage 2 file bytes matching recorded digest.",
+      "historicalLineAttribution": false,
+      "functionalVerification": "Existing regression tests remain available. E01 E02 E03 E04",
+      "needed": "Contemporaneous file or independently authenticated snapshot matching the recorded starting SHA-256. Compare to the Stage 2 ending copy, accounting separately for the Stage 2.2 text edit."
+    }
+  },
+  "refs": [
+    "+ integration/zenfolio-c2",
+    "* release/zenfolio-c2",
+    "+ zuse/phase-10-9f-stage-2",
+    "  remotes/origin/HEAD -> origin/main",
+    "  remotes/origin/integration/zenfolio-c2",
+    "  remotes/origin/main",
+    "  remotes/origin/release/zenfolio-c2"
+  ],
+  "archives": "archive-validation.json by 10.9a index plus 10.9b protected backup. Both ZIP inventories synthetic. Nine patches have no diff headers for statementImport, positions.ts, csvImport, ExportPortfolio or valuation.ts. Compiled worker is not a client ledger.",
+  "evidence": {
+    "A": "Git blobs above and local phase manifests. HEAD lacks the statement module.",
+    "B": "10.9d focused-final.log 128 passed. 10.9f-stage2 focused-final.log 174. Stage2.2 integrated.log 173 pass 1 failure ImportTradesDialog blank dates, retry.log 174 pass. No contemporaneous passing full two-broker run established for 7388ae7.",
+    "C": "Compare raw amounts and planner outputs with broker-reconciliation-baseline.json. 10.9a historical-runtime-verification.json S1 independently contradicts legacy linked partial netting.",
+    "D": "10.9b historical-financial-reconstruction.json reports zero portfolio records. Stage 3 challenge-browser.json and original XLSX probe are local broker-derived evidence only. No historical production proof."
+  }
+}

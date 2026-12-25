@@ -1,0 +1,378 @@
+{
+  "exports": [
+    {
+      "mode": "raw",
+      "format": "XLSX",
+      "missing": false,
+      "rows": 409,
+      "totals": {
+        "units": "346",
+        "cost": "102171.10",
+        "value": "79637.98",
+        "unrealized": "-22533.12",
+        "gross": "-1621.16"
+      },
+      "original": "19669",
+      "closed": "19323",
+      "unresolved": "0",
+      "holdings": {
+        "HEROMOTORS": "144",
+        "SILVERBEES": "122",
+        "TEMPSENS": "80"
+      },
+      "reported": "-1621.16",
+      "pendingRows": 0,
+      "unknownsAndEvidence": true,
+      "sourceSales": 406,
+      "matchedSales": 406,
+      "excessSales": 0,
+      "datedZ": 0,
+      "pass": true
+    },
+    {
+      "mode": "raw",
+      "format": "CSV",
+      "missing": false,
+      "rows": 409,
+      "totals": {
+        "units": "346",
+        "cost": "102171.10",
+        "value": "79637.98",
+        "unrealized": "-22533.12",
+        "gross": "-1621.16"
+      },
+      "original": "19669",
+      "closed": "19323",
+      "unresolved": "0",
+      "holdings": {
+        "HEROMOTORS": "144",
+        "SILVERBEES": "122",
+        "TEMPSENS": "80"
+      },
+      "reported": "-1621.16",
+      "pendingRows": 0,
+      "unknownsAndEvidence": true,
+      "sourceSales": 406,
+      "matchedSales": 406,
+      "excessSales": 0,
+      "datedZ": 0,
+      "pass": true
+    },
+    {
+      "mode": "reconciled",
+      "format": "XLSX",
+      "missing": false,
+      "rows": 409,
+      "totals": {
+        "units": "346",
+        "cost": "102171.10",
+        "value": "79637.98",
+        "unrealized": "-22533.12",
+        "gross": "-1621.16"
+      },
+      "original": "19669",
+      "closed": "19323",
+      "unresolved": "0",
+      "holdings": {
+        "HEROMOTORS": "144",
+        "SILVERBEES": "122",
+        "TEMPSENS": "80"
+      },
+      "reported": "-1621.16",
+      "pendingRows": 0,
+      "unknownsAndEvidence": true,
+      "sourceSales": 406,
+      "matchedSales": 406,
+      "excessSales": 0,
+      "datedZ": 0,
+      "pass": true
+    },
+    {
+      "mode": "reconciled",
+      "format": "CSV",
+      "missing": false,
+      "rows": 409,
+      "totals": {
+        "units": "346",
+        "cost": "102171.10",
+        "value": "79637.98",
+        "unrealized": "-22533.12",
+        "gross": "-1621.16"
+      },
+      "original": "19669",
+      "closed": "19323",
+      "unresolved": "0",
+      "holdings": {
+        "HEROMOTORS": "144",
+        "SILVERBEES": "122",
+        "TEMPSENS": "80"
+      },
+      "reported": "-1621.16",
+      "pendingRows": 0,
+      "unknownsAndEvidence": true,
+      "sourceSales": 406,
+      "matchedSales": 406,
+      "excessSales": 0,
+      "datedZ": 0,
+      "pass": true
+    },
+    {
+      "mode": "raw",
+      "format": "XLSX",
+      "missing": true,
+      "rows": 409,
+      "totals": {
+        "units": "202",
+        "cost": "80219.74",
+        "value": "65076.70",
+        "unrealized": "-15143.04",
+        "gross": "-1621.16"
+      },
+      "original": "19669",
+      "closed": "19323",
+      "unresolved": "144",
+      "holdings": {
+        "SILVERBEES": "122",
+        "TEMPSENS": "80"
+      },
+      "reported": "-1621.16",
+      "pendingRows": 1,
+      "unknownsAndEvidence": true,
+      "sourceSales": 406,
+      "matchedSales": 406,
+      "excessSales": 0,
+      "datedZ": 0,
+      "pass": true
+    },
+    {
+      "mode": "raw",
+      "format": "CSV",
+      "missing": true,
+      "rows": 409,
+      "totals": {
+        "units": "202",
+        "cost": "80219.74",
+        "value": "65076.70",
+        "unrealized": "-15143.04",
+        "gross": "-1621.16"
+      },
+      "original": "19669",
+      "closed": "19323",
+      "unresolved": "144",
+      "holdings": {
+        "SILVERBEES": "122",
+        "TEMPSENS": "80"
+      },
+      "reported": "-1621.16",
+      "pendingRows": 1,
+      "unknownsAndEvidence": true,
+      "sourceSales": 406,
+      "matchedSales": 406,
+      "excessSales": 0,
+      "datedZ": 0,
+      "pass": true
+    },
+    {
+      "mode": "reconciled",
+      "format": "XLSX",
+      "missing": true,
+      "rows": 409,
+      "totals": {
+        "units": "202",
+        "cost": "80219.74",
+        "value": "65076.70",
+        "unrealized": "-15143.04",
+        "gross": "-1621.16"
+      },
+      "original": "19669",
+      "closed": "19323",
+      "unresolved": "144",
+      "holdings": {
+        "SILVERBEES": "122",
+        "TEMPSENS": "80"
+      },
+      "reported": "-1621.16",
+      "pendingRows": 1,
+      "unknownsAndEvidence": true,
+      "sourceSales": 406,
+      "matchedSales": 406,
+      "excessSales": 0,
+      "datedZ": 0,
+      "pass": true
+    },
+    {
+      "mode": "reconciled",
+      "format": "CSV",
+      "missing": true,
+      "rows": 409,
+      "totals": {
+        "units": "202",
+        "cost": "80219.74",
+        "value": "65076.70",
+        "unrealized": "-15143.04",
+        "gross": "-1621.16"
+      },
+      "original": "19669",
+      "closed": "19323",
+      "unresolved": "144",
+      "holdings": {
+        "SILVERBEES": "122",
+        "TEMPSENS": "80"
+      },
+      "reported": "-1621.16",
+      "pendingRows": 1,
+      "unknownsAndEvidence": true,
+      "sourceSales": 406,
+      "matchedSales": 406,
+      "excessSales": 0,
+      "datedZ": 0,
+      "pass": true
+    }
+  ],
+  "method": "Actual browser downloads intercepted into memory in audit.cjs. Python csv.DictReader and OOXML via zipfile and ElementTree in decimal.py. Compared 406 sold rows as a multiset of ISIN, quantity, reported buy and sale values. No raw downloads stored. Compared counted ticker balances, current totals, evidence flags, blank trade fields and original/closed quantities. Cross-statement CSV challenge in challenge.cjs additionally read via SheetJS.",
+  "standardPassed": 8,
+  "additionalChallenge": [
+    {
+      "missingFlags": [
+        false
+      ],
+      "mode": "Raw stored records",
+      "rows": 409,
+      "units": 346,
+      "review": 0,
+      "market": 79637.98,
+      "cost": 102171.1,
+      "gross": -1621.16,
+      "hero": [
+        [
+          "open-balance",
+          144,
+          "Active",
+          "Yes"
+        ]
+      ]
+    },
+    {
+      "missingFlags": [
+        false
+      ],
+      "mode": "Reconciled ledger",
+      "rows": 409,
+      "units": 346,
+      "review": 0,
+      "market": 79637.98,
+      "cost": 102171.1,
+      "gross": -1621.16,
+      "hero": [
+        [
+          "open-balance",
+          144,
+          "Active",
+          "Yes"
+        ]
+      ]
+    },
+    {
+      "missingFlags": [
+        true,
+        false
+      ],
+      "mode": "Raw stored records",
+      "rows": 410,
+      "units": 202,
+      "review": 288,
+      "market": 65076.7,
+      "cost": 80219.74,
+      "gross": -1621.16,
+      "hero": [
+        [
+          "summary-open-unresolved",
+          144,
+          "Needs reconciliation",
+          "No"
+        ],
+        [
+          "open-balance",
+          144,
+          "Needs reconciliation",
+          "No"
+        ]
+      ]
+    },
+    {
+      "missingFlags": [
+        true,
+        false
+      ],
+      "mode": "Reconciled ledger",
+      "rows": 409,
+      "units": 202,
+      "review": 144,
+      "market": 65076.7,
+      "cost": 80219.74,
+      "gross": -1621.16,
+      "hero": [
+        [
+          "summary-open-unresolved",
+          144,
+          "Needs reconciliation",
+          "No"
+        ]
+      ]
+    },
+    {
+      "missingFlags": [
+        false,
+        true
+      ],
+      "mode": "Raw stored records",
+      "rows": 410,
+      "units": 346,
+      "review": 144,
+      "market": 79637.98,
+      "cost": 102171.1,
+      "gross": -1621.16,
+      "hero": [
+        [
+          "open-balance",
+          144,
+          "Active",
+          "Yes"
+        ],
+        [
+          "summary-open-unresolved",
+          144,
+          "Needs reconciliation",
+          "No"
+        ]
+      ]
+    },
+    {
+      "missingFlags": [
+        false,
+        true
+      ],
+      "mode": "Reconciled ledger",
+      "rows": 410,
+      "units": 346,
+      "review": 144,
+      "market": 79637.98,
+      "cost": 102171.1,
+      "gross": -1621.16,
+      "hero": [
+        [
+          "open-balance",
+          144,
+          "Active",
+          "Yes"
+        ],
+        [
+          "summary-open-unresolved",
+          144,
+          "Needs reconciliation",
+          "No"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,275 @@
+{
+  "verifiedAt": "2026-12-24T09:18:38.647Z",
+  "branch": "release/zenfolio-c2",
+  "expectedBranch": "release/zenfolio-c2",
+  "branchMatches": true,
+  "head": "d884a58729435e906b24c9399b264dc665ff2c46",
+  "expectedHead": "d884a58729435e906b24c9399b264dc665ff2c46",
+  "headMatches": true,
+  "stagedCount": 0,
+  "stagedFiles": [],
+  "gitStatusCount": 164,
+  "recoveredTotal": 220,
+  "recoveredMissing": [],
+  "baselineTotal": 2127,
+  "baselineMissing": [],
+  "startingStateKeys": [
+    "phase",
+    "capturedAt",
+    "branch",
+    "head",
+    "staged",
+    "statusCount",
+    "status",
+    "phase106EntryKeysCount",
+    "phase106EntryMissingCount",
+    "phase107aDirExists",
+    "trackedAndUntrackedHashedCount",
+    "hashes"
+  ],
+  "hashedFilesCompared": 2655,
+  "changedFromStartingState": [
+    {
+      "path": "src/components/ExportPortfolio.test.tsx",
+      "change": "modified",
+      "before": "ecb7112cf807fec3b737742bcf91c6b0e60e2fb0fc08dedebdeccf58cd6fdedd",
+      "after": "c8beacfafecb4cb79d11a4c8601403e1b25ca2024690df3c6cce8d65178a36fe"
+    },
+    {
+      "path": "src/components/dashboard/PnlCharts.tsx",
+      "change": "modified",
+      "before": "40e22b39dbefbcd3d63a2bc8d6eb8b209afb4346b0f7f7bab1db5380969bec55",
+      "after": "760246a84cfa5c20b194aa4314c3d798591376d3e74e16279d988bcbbed9e23d"
+    },
+    {
+      "path": "src/components/history/PositionHistoryTable.tsx",
+      "change": "modified",
+      "before": "9dace604799a1b7ba556f014aacfad1b394ecfe97e35feab8ab16b72105d8be3",
+      "after": "61f8fc33475a6e1fe81767f22be38b316e69ee17c470218a1d375489e06f404d"
+    },
+    {
+      "path": "src/components/history/positionHistory.ts",
+      "change": "modified",
+      "before": "ab72687e6642db4a1d000df93c7c942992ab3902a820fa09f2997ab1c630ec08",
+      "after": "74cce0840d9d3caadcdaea0980086c3dfc25b6f9415061e8c6248f373b76f0e3"
+    },
+    {
+      "path": "src/lib/portfolio/pnlCharts.ts",
+      "change": "modified",
+      "before": "c1095f4d77c708bee5ef662a806f3fc088048c1ac1ccbe8eb689ee5c34efef21",
+      "after": "f353ec65a6501d96faac8d1b0cad89678764ae4625ac0441bf56f3d8e17532da"
+    },
+    {
+      "path": "src/lib/portfolio/positions.test.ts",
+      "change": "modified",
+      "before": "0e5e89461f0395db1fd3dcf5ba1e1e4ada5d671930f5195d115e6a391b035fd9",
+      "after": "801620f57f83bba6f4c4b13baae0c285ddd9445e3e4ad823552424d905621e7f"
+    },
+    {
+      "path": "src/lib/portfolio/positions.ts",
+      "change": "modified",
+      "before": "2ae4d29c74e639743fc5067dc9410b3655cf0323c37c1fbda8acd3db3ff333cd",
+      "after": "c9d65bf7f6d70fb8e2d84f61895f1a86c3902a4200f53f8a54b9e85d042436c4"
+    },
+    {
+      "path": "src/lib/portfolio/summaryTiles.ts",
+      "change": "modified",
+      "before": "f18e30456ea98ec24dad3076f3be968939faac81bacb2e46ff9087278524a94a",
+      "after": "420c56a63795986ef878daade2063dd89b28bd07088bc15f30e309f66d68632d"
+    },
+    {
+      "path": "src/lib/statementImport.test.ts",
+      "change": "modified",
+      "before": "24468c9d42ce101cae6813cdc158f8f737ee778e55ea0f53c17cf656925c70ee",
+      "after": "18269f79248f68b6a0072191573ad164a1ac70c18495bcb8fffb10bd380d1ba9"
+    },
+    {
+      "path": "src/lib/statementImport.ts",
+      "change": "modified",
+      "before": "78c976524041b627cc414fe82bd7908e51b4af2ac2f969c7e49fd289a544f2a4",
+      "after": "b530900cd3c460ad78b29b9e506835944b81b97b21aedf5448945676ed8efdd9"
+    },
+    {
+      "path": "src/components/AIInsights.tsx",
+      "change": "modified",
+      "before": "e1f1c4e54790953cd060eb2334e61a1fbb868e1d284a1d9de88f017ed8027e8e",
+      "after": "4368644b9f9d8d60dfcf25eefe32995b794838aac44c2487fc48bad4ce791d86"
+    },
+    {
+      "path": "src/components/AddTransactionDialog.test.ts",
+      "change": "modified",
+      "before": "72ffe8ba83849eea6fc93e00a65f97801a368538bc6eaec60edee1183a5ba38a",
+      "after": "600f6eb84d2bc5d089a7257882e18ba18e5b3e3b458e58a48774f78220c78fa2"
+    },
+    {
+      "path": "src/components/AddTransactionDialog.tsx",
+      "change": "modified",
+      "before": "0ebe1c936f3278a83f1123ca95b8704a8bda73e52fbc3a8588dcb2caa4d4d409",
+      "after": "5623455d18caf6e58dd9a8ed8cf655d22f1f98968fb745120707784fcecb9f2f"
+    },
+    {
+      "path": "src/components/DashboardStats.tsx",
+      "change": "modified",
+      "before": "37a856861b887abb543caeb6655468cfb0adcd978eb509e73a1c9f4b44400594",
+      "after": "f848eca9cd32063a94a29ffcf64290631fda2bd6c2d199e54fd0249ccc198d5a"
+    },
+    {
+      "path": "src/components/EditTransactionDialog.tsx",
+      "change": "modified",
+      "before": "926d8eee448b120d918e54e70a2918f6ee71539ebc50ad49e99fe9786a3a1dca",
+      "after": "c7b963233f4d1a7b2ac006730f58bcb09f9b45c3f24742e6e3f69fc5f64d79c1"
+    },
+    {
+      "path": "src/components/ExportPortfolio.tsx",
+      "change": "modified",
+      "before": "2a3974d25578c0afdb3fa39982220b02a08c23eecfe5f0ef63b5a24ff028b499",
+      "after": "433f67187c7dad71e0cba2264f1c233a1635f191a86a2ca76af19804aa93d766"
+    },
+    {
+      "path": "src/components/ImportTradesDialog.tsx",
+      "change": "modified",
+      "before": "df90ed3fcc3a34177be0e7cf14510c4d0cdc3eb21079e8e37d59e0be854c5e6a",
+      "after": "53957b1d6a2e7452e7decb4e3dd284972073a1b7b5d93a2b72ca14a732ff01f8"
+    },
+    {
+      "path": "src/components/PortfolioCharts.tsx",
+      "change": "modified",
+      "before": "62da14d7eafe5a648a7e6c11fc97df84634fe055f81500b4ba03fb28b01c55ba",
+      "after": "484016f4c0526fd0ba55117f602a68b4c0253489a9fcf51871ecdf022eaaa0d5"
+    },
+    {
+      "path": "src/components/PortfolioHistoryPanel.tsx",
+      "change": "modified",
+      "before": "aa11ddf6f2bdee85f2f65dfc03cfa4ca89e7431010fcf0307e69869b53c78c3b",
+      "after": "ac554026d5c3abd0b71cf474b23adb172b7d5d215c3720b59908d2e7f2d7b294"
+    },
+    {
+      "path": "src/components/PortfolioTable.tsx",
+      "change": "modified",
+      "before": "c334eb88fc328b14a5594a191a5820241c59287726012217f627676c44fab766",
+      "after": "e60f0c220fde3fd4ea2cc6c0dde13c69d1aa21c64bf2b1d65c132324cfa58498"
+    },
+    {
+      "path": "src/components/StockNewsFeed.tsx",
+      "change": "modified",
+      "before": "3bfc52d3fa5376c2980a726991f291293e15d3901c184ad47ac5ef82d42216a5",
+      "after": "3484f6e3a121f327ea64dd2f136f92598e9e8ec6526963b6611c501e7e758ecb"
+    },
+    {
+      "path": "src/components/TradeAnalytics.tsx",
+      "change": "modified",
+      "before": "f5fe4a12e6774c4db7152f98408c93980bb5ead849b6175bc7fe1a38f9380319",
+      "after": "e14b6c862b20c83c90f66939fc7e0c5d0792a590ae435a829de74a29b99227bd"
+    },
+    {
+      "path": "src/components/TradeHistory.tsx",
+      "change": "modified",
+      "before": "a84a1ec9ce231ef68425b0be06cdcc4b262cc69405e950dddf0b615e96774ed4",
+      "after": "ec625ec22e29ba36b8e1b8fe7219cdfec002f5f47dca1990cb5ba07865205703"
+    },
+    {
+      "path": "src/components/transactionForm.ts",
+      "change": "modified",
+      "before": "2ac3c3a30f74a153c48d12bdad1f24fbf9df6696a4baa5dd794814087f702db5",
+      "after": "4b71601959d7a3016a96e934ce5e4e9edb3681aeeee93202f853bd45791dc4eb"
+    },
+    {
+      "path": "src/data/sampleData.ts",
+      "change": "modified",
+      "before": "4451f81f7c4c5aea06bb2898c3b54096d7edd37294468a37d76b0b9fb975e887",
+      "after": "f045ceaffdd42c2fabee3cc03e250a9e60d0a0e4f66593c04438c088998910a0"
+    },
+    {
+      "path": "src/lib/dashboard/presentation.ts",
+      "change": "modified",
+      "before": "424f444c46823972dfea0e27c637fad515f9c4a58a5d9e0d46176096882f8125",
+      "after": "b263892a26224eceb0d32da14fd6817368192113eadc144c6ea56998b2a46a08"
+    },
+    {
+      "path": "src/lib/data/firestorePortfolioStore.test.ts",
+      "change": "modified",
+      "before": "c58e6afe245dce8f2ba3ca9ab2ddcce31249ceed3de3e80d19bbefee70c95b0a",
+      "after": "1e717c545e59f1da1b53a33568904a620c970ceb2538a3cb8ab6a9c7ad82380f"
+    },
+    {
+      "path": "src/lib/data/parseSnapshot.test.ts",
+      "change": "modified",
+      "before": "68acdff96687198560508c54819d204c881fe180341e8feafd740ac69c725478",
+      "after": "9be4f12d083595a2cea959725adfb30c82b60ad10de8cbee8992a610fc34e47c"
+    },
+    {
+      "path": "src/lib/data/parseSnapshot.ts",
+      "change": "modified",
+      "before": "937b40627eefb7cce34c9f602471aa5cd6ecf090f7dd59f9a5100bf74fb7a41f",
+      "after": "0d5157124a24e1c7c0cdfc5cedd298d5a3503e56aed046f02fcea28b673b0a86"
+    },
+    {
+      "path": "src/lib/financialIntegrity.ts",
+      "change": "modified",
+      "before": "75154e8c7cdf6e0346a367139df03019e35ac6abed6502fd4e7f8660c3fb3444",
+      "after": "78391dd9383c987d669d8540c17c48fa532d178cd924be2eabd8b00fc8939d59"
+    },
+    {
+      "path": "src/lib/portfolio/calculations.ts",
+      "change": "modified",
+      "before": "ccb591a024f970eb0933fa82e9b09881c64a3b3a307ff572d71b2811b919ab19",
+      "after": "85fcb1e7414c782cde009b27375060e4487950dc3c249b00828fa0a895a2ec48"
+    },
+    {
+      "path": "src/lib/portfolio/csvImport.test.ts",
+      "change": "modified",
+      "before": "5b73952956c59b06bded98d88f907dd2e0aac510e7579297307922a0682bd91a",
+      "after": "747f725f196081905abd8ccad799f58f3e5ef4ccef8df0b7ee788599a0c4c7fc"
+    },
+    {
+      "path": "src/lib/portfolio/csvImport.ts",
+      "change": "modified",
+      "before": "77da766ca0872f48875b2b039d62055350dcea9f2663e0d6fb573baa976847d1",
+      "after": "3c560dfd12558b46a7c9ac6235c3811fd207bd325d91f10b5e38df25f41a4421"
+    },
+    {
+      "path": "src/lib/portfolio/manual.test.ts",
+      "change": "modified",
+      "before": "953e4ff51bdc1b537e1611b5017c46dede7755d5f8a7c2d8dd4445a0f8a413ca",
+      "after": "3d541972a5f34be0c015355a3eebb09e4e7240c22beb67e676d6d0b23d9898ed"
+    },
+    {
+      "path": "src/lib/portfolio/manual.ts",
+      "change": "modified",
+      "before": "fdd0efe0c589fcdaf1c8a74bfcab99ef6318f0326954b7ddeffcd468c3b7bbac",
+      "after": "f3333ae0c80de88970820e18647f28f7b79b736ec98adf072c4754cdca3783cf"
+    },
+    {
+      "path": "src/lib/portfolio/syncPlan.test.ts",
+      "change": "modified",
+      "before": "d17ed49b47fef7e132899d5384c5995e01d0de9a7f194f9c52c7d4fb70f0dc5a",
+      "after": "25912958360bbc77479b69e79c267d6e2964bf887951a2394e3cab238c0de019"
+    },
+    {
+      "path": "src/lib/portfolio/syncPlan.ts",
+      "change": "modified",
+      "before": "35aa6b99ff9f012391e5dd17c34cfde467e45e5f58cacf4f09d7686d18ca61ae",
+      "after": "7313cf883b233af476d4e108def31c8140efca0c2633ba2bdad912b8fdf8c472"
+    },
+    {
+      "path": "src/lib/portfolio/valuation.ts",
+      "change": "modified",
+      "before": "062ba4e9339edf76eb4f2ead6544121bb1540ac5228952fa4fbb13af1e9f1dbc",
+      "after": "a45485dce26e3f710b2bfb9e9ad41f85d3ec73de89b977419427f9e499ebd19d"
+    },
+    {
+      "path": "src/pages/Index.tsx",
+      "change": "modified",
+      "before": "fd47af5c1167deddad6c92f120da4f827deb4e62775974f1bb8a9999b979e151",
+      "after": "7dab63bae489a37b995e600d017013c6f5c1d5be449485accf95ec0ca628d690"
+    }
+  ],
+  "priorAuditsAndHistoricalSpecsModified": [],
+  "newSourceFiles": [
+    "src/lib/portfolio/transactionContract.ts",
+    "src/lib/portfolio/transactionContract.test.ts",
+    "src/components/ImportTradesDialog.test.tsx"
+  ],
+  "newOpenSpecChange": "openspec/changes/phase107-transaction-ingestion",
+  "preservationPass": true
+}

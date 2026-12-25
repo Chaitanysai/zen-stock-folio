@@ -1,0 +1,130 @@
+{
+  "commands": [
+    {
+      "command": "node node_modules/vitest/vitest.mjs run --no-cache --maxWorkers=2 --reporter=verbose src/lib/statement109d.test.ts",
+      "exit": 0,
+      "log": "focus.log"
+    },
+    {
+      "command": "openspec.cmd validate --all --strict --json",
+      "exit": 1,
+      "log": "spec.log"
+    },
+    {
+      "command": "node node_modules/vitest/vitest.mjs run --no-cache --maxWorkers=2 --reporter=verbose src/lib/statement109d.test.ts src/lib/statementImport.test.ts src/lib/portfolio/positions src/lib/portfolio/csvImport src/lib/portfolio/transactionContract src/lib/portfolio/workbookGuard src/components/ImportTradesDialog src/components/ExportPortfolio src/lib/data/parseSnapshot.test.ts src/lib/portfolio/valuation.test.ts src/lib/portfolio/pnlCharts.test.ts",
+      "exit": 0,
+      "log": "suite.log"
+    },
+    {
+      "command": "node docs/audits/phase10.9g-stage3/oracle.cjs",
+      "exit": 0,
+      "log": "oracle.log"
+    },
+    {
+      "command": "node docs/audits/phase10.9g-stage3/chrome.cjs fresh",
+      "exit": 0,
+      "log": "chrome.log"
+    },
+    {
+      "command": "node docs/audits/phase10.9g-stage3/orders.cjs",
+      "exit": 0,
+      "log": "orders.log"
+    },
+    {
+      "command": "node docs/audits/phase10.9g-stage3/headers.cjs",
+      "exit": 0,
+      "log": "headers.log"
+    },
+    {
+      "command": "node docs/audits/phase10.9g-stage3/challenge.cjs challenge",
+      "exit": 0,
+      "log": "challenge.log"
+    },
+    {
+      "command": "node docs/audits/phase10.9g-stage3/chrome.cjs visual",
+      "exit": 0,
+      "log": "visual.log"
+    },
+    {
+      "command": "node docs/audits/phase10.9g-stage3/overlap.cjs",
+      "exit": 0,
+      "log": "overlap.log"
+    },
+    {
+      "command": "node docs/audits/phase10.9g-stage3/downloads.cjs",
+      "exit": 0,
+      "log": "downloads.log"
+    },
+    {
+      "command": "node docs/audits/phase10.9g-stage3/duplicate.cjs duplicate",
+      "exit": 1,
+      "log": "duplicate.log"
+    },
+    {
+      "command": "node node_modules/vitest/vitest.mjs run --no-cache --maxWorkers=1 --reporter=verbose src/lib/config/firebaseConfig.test.ts",
+      "exit": 0,
+      "log": "guard.log"
+    },
+    {
+      "command": "node docs/audits/phase10.9g-stage3/retry.cjs retry",
+      "exit": 0,
+      "log": "retry.log"
+    },
+    {
+      "command": "node docs/audits/phase10.9g-stage3/controls.cjs",
+      "exit": 0,
+      "log": "controls.log"
+    },
+    {
+      "command": "node docs/audits/phase10.9g-stage3/evaluate.cjs",
+      "exit": 0,
+      "log": "evaluate.log"
+    },
+    {
+      "command": "node docs/audits/phase10.9g-stage3/historical.cjs",
+      "exit": 0,
+      "log": "historical.log"
+    },
+    {
+      "command": "node docs/audits/phase10.9g-stage3/preserve.cjs",
+      "exit": 0,
+      "log": "preserve.log"
+    },
+    {
+      "command": "node docs/audits/phase10.9g-stage3/verdict.cjs",
+      "exit": 0,
+      "log": "verdict.log"
+    }
+  ],
+  "workingDirectory": "E:\\workspace\\ZenFolio-V2-Release",
+  "fixtureRoot": "C:/Users/chait/AppData/Local/Temp/zenfolio-phase-10.9c/sanitized-fixtures",
+  "checkpoint": "Initial read-only inventory via inline Node, same checks as preserve.cjs. Final comparison exited 0. Only Stage 3 evidence excluded.",
+  "tests": {
+    "downloads": "40/48",
+    "financialReloads": "26/26 selected-field comparisons",
+    "guard": 7,
+    "visual": 28,
+    "compact": 24,
+    "freshOrders": 40,
+    "protectedFamilies": 6,
+    "price": "25/25",
+    "integrated": 233,
+    "originalOrders": 41,
+    "dialogs": 14,
+    "identity": "120/120",
+    "paired": 96,
+    "historicalHeaders": 360,
+    "additionalPermutations": 42,
+    "freshAdmission": "260/264",
+    "focus": 29
+  },
+  "notes": [
+    "Counts overlap. Exit zero for observation scripts means completed, not acceptance. See scorecard and mandatory gates.",
+    "Chrome uses the prior offline bundler, mocks and upload adapter with fresh flows. No prior browser outputs used as current measurements.",
+    "duplicate.cjs failed before browser launch because injection changed a source slice offset. retry.cjs corrected the harness only. Both logs retained.",
+    "headers.cjs directly probed the parser even on ambiguous layouts. admission.json evaluates the actual dialog routing before preview.",
+    "Historical replay uses input definitions, original expectations and new application calls. Additional independent scenarios use oracle.cjs.",
+    "retry.json and additional-overlap.json record the duplicate summary issue. The equal selected-field digests omit nested evidence. The downloaded review fields disagree.",
+    "The status checkpoint includes hashes, not file contents. No tests run against production."
+  ]
+}

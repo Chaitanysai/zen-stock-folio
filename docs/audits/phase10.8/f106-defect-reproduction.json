@@ -1,0 +1,156 @@
+{
+  "f106_01": {
+    "openingFirstSha256": "6cd31911239d8f5b09a9f807a003be83c65d696392e27c65be73596d20063233",
+    "saleFirstSha256": "8d5637d0c8ad20e585fecffe2702a3f846772ad2730fbb26538539cf65910064",
+    "openingFirstImported": 2,
+    "saleFirstImported": 2,
+    "identicalCanonicalRecords": true,
+    "openingSummary": {
+      "value": 720,
+      "realised": 240,
+      "issues": [
+        "NODATE:ambiguous-overlap"
+      ]
+    },
+    "saleSummary": {
+      "value": 720,
+      "realised": 240,
+      "issues": [
+        "NODATE:ambiguous-overlap"
+      ]
+    },
+    "verdict": "RESOLVED"
+  },
+  "f106_02": {
+    "nodateBreakdown": {
+      "jplRealised": 120,
+      "nodateSaleRecord": {
+        "ticker": "NODATE",
+        "stockName": "Test",
+        "acquisitionDateKnown": false,
+        "entryPrice": 100,
+        "cmp": 120,
+        "weekHigh52": 120,
+        "weekLow52": 100,
+        "quantity": 4,
+        "status": "Sold Profit",
+        "market": "NSE",
+        "currency": "INR",
+        "source": "manual",
+        "exitPrice": 130,
+        "exitDate": "2026-01-04",
+        "importedAt": "2026-12-24T09:00:00Z"
+      },
+      "nodateOpenRecord": {
+        "ticker": "NODATE",
+        "stockName": "Test",
+        "acquisitionDateKnown": false,
+        "entryPrice": 100,
+        "cmp": 120,
+        "weekHigh52": 120,
+        "weekLow52": 100,
+        "quantity": 10,
+        "status": "Active",
+        "market": "NSE",
+        "currency": "INR",
+        "source": "manual",
+        "importedAt": "2026-12-24T09:00:00Z"
+      },
+      "nodateHasFabricatedEntryDate": false,
+      "nodateHasAllocationEdge": false,
+      "nodateOpenExcluded": true,
+      "totalRealisedInr": 240
+    },
+    "csvBlankPreserved": true,
+    "manualBlankPreserved": true,
+    "syncMissingBuyPreserved": true,
+    "verdict": "RESOLVED_WITH_NOTES"
+  },
+  "f106_03": {
+    "templateBadStateBlocked": true,
+    "storedVoidResult": {
+      "activeCount": 2,
+      "openQtyByTicker": [
+        [
+          "BROKEN",
+          10
+        ],
+        [
+          "JPL",
+          6
+        ]
+      ],
+      "closedCount": 1,
+      "closedQtyByTicker": [
+        [
+          "JPL",
+          4
+        ]
+      ],
+      "allocatedQty": 4,
+      "issueKinds": [
+        "BROKEN:invalid-status"
+      ],
+      "marketValueInr": 1920,
+      "investedInr": 1600,
+      "unrealisedInr": 320,
+      "realisedInr": 120,
+      "combinedInr": 440,
+      "rawAllocations": [
+        [
+          1,
+          0
+        ]
+      ],
+      "rawIssues": [
+        {
+          "index": 3,
+          "kind": "invalid-status",
+          "ticker": "BROKEN"
+        }
+      ]
+    },
+    "verdict": "RESOLVED_WITH_NOTES"
+  },
+  "newlyIdentifiedSecondaryFindings": {
+    "duplicateIdenticalHeader": {
+      "errors": [],
+      "importedEntryPrice": 999,
+      "defected": true
+    },
+    "templateWithIsinRouting": {
+      "routedToTemplate": false,
+      "stmtFallbackBroker": "unknown",
+      "stmtFallbackErrors": []
+    },
+    "contradictoryProfitLossLabels": {
+      "errors": [],
+      "parsedStatuses": [
+        {
+          "ticker": "CONTRAP",
+          "entry": 100,
+          "exit": 80,
+          "status": "Sold Profit"
+        },
+        {
+          "ticker": "CONTRAL",
+          "entry": 100,
+          "exit": 120,
+          "status": "Sold Loss"
+        }
+      ],
+      "defected": true
+    },
+    "syncPlanVoidAndBreakEven": {
+      "evenRowStatus": "Sold Profit",
+      "voidedRowStatusAfterSync": "Sold Profit",
+      "defectedBreakEven": true,
+      "defectedVoidOverwrite": true
+    },
+    "preStoredConflictingOpeningTradeIdOrderDependence": {
+      "abInvested": 1000,
+      "baInvested": 1500,
+      "orderDependent": true
+    }
+  }
+}

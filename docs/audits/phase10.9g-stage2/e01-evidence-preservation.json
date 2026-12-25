@@ -1,0 +1,212 @@
+{
+  "controls": [
+    {
+      "seq": "C",
+      "evidence": true,
+      "same": true
+    },
+    {
+      "seq": "I",
+      "evidence": true,
+      "same": true
+    },
+    {
+      "seq": "Z",
+      "evidence": true,
+      "same": true
+    },
+    {
+      "seq": "CZ",
+      "evidence": true,
+      "same": true
+    },
+    {
+      "seq": "ZC",
+      "evidence": true,
+      "same": true
+    },
+    {
+      "seq": "IZ",
+      "evidence": true,
+      "same": true
+    },
+    {
+      "seq": "ZI",
+      "evidence": true,
+      "same": true
+    },
+    {
+      "seq": "ICZ",
+      "evidence": true,
+      "same": true
+    },
+    {
+      "seq": "IZC",
+      "evidence": true,
+      "same": true
+    },
+    {
+      "seq": "CIZ",
+      "evidence": true,
+      "same": true
+    },
+    {
+      "seq": "CZI",
+      "evidence": true,
+      "same": true
+    },
+    {
+      "seq": "ZIC",
+      "evidence": true,
+      "same": true
+    },
+    {
+      "seq": "ZCI",
+      "evidence": true,
+      "same": true
+    },
+    {
+      "seq": "IC",
+      "evidence": true,
+      "same": true
+    },
+    {
+      "seq": "CI",
+      "evidence": true,
+      "same": true
+    },
+    {
+      "seq": "IIC",
+      "evidence": true,
+      "same": true
+    },
+    {
+      "seq": "ZIIC",
+      "evidence": true,
+      "same": true
+    },
+    {
+      "seq": "IICZ",
+      "evidence": true,
+      "same": true
+    },
+    {
+      "seq": "CII",
+      "evidence": true,
+      "same": true
+    },
+    {
+      "seq": "ZCII",
+      "evidence": true,
+      "same": true
+    },
+    {
+      "seq": "CIIZ",
+      "evidence": true,
+      "same": true
+    },
+    {
+      "seq": "CC",
+      "evidence": true,
+      "same": true
+    },
+    {
+      "seq": "ZCC",
+      "evidence": true,
+      "same": true
+    },
+    {
+      "seq": "CCZ",
+      "evidence": true,
+      "same": true
+    },
+    {
+      "seq": "II",
+      "evidence": true,
+      "same": true
+    },
+    {
+      "seq": "ZII",
+      "evidence": true,
+      "same": true
+    },
+    {
+      "seq": "IIZ",
+      "evidence": true,
+      "same": true
+    },
+    {
+      "seq": "CCI",
+      "evidence": true,
+      "same": true
+    },
+    {
+      "seq": "ZCCI",
+      "evidence": true,
+      "same": true
+    },
+    {
+      "seq": "CCIZ",
+      "evidence": true,
+      "same": true
+    },
+    {
+      "seq": "ICI",
+      "evidence": true,
+      "same": true
+    },
+    {
+      "seq": "ZICI",
+      "evidence": true,
+      "same": true
+    },
+    {
+      "seq": "ICIZ",
+      "evidence": true,
+      "same": true
+    },
+    {
+      "seq": "ICC",
+      "evidence": true,
+      "same": true
+    },
+    {
+      "seq": "ZICC",
+      "evidence": true,
+      "same": true
+    },
+    {
+      "seq": "ICCZ",
+      "evidence": true,
+      "same": true
+    },
+    {
+      "seq": "CIC",
+      "evidence": true,
+      "same": true
+    },
+    {
+      "seq": "ZCIC",
+      "evidence": true,
+      "same": true
+    },
+    {
+      "seq": "CICZ",
+      "evidence": true,
+      "same": true
+    },
+    {
+      "seq": "ZZ",
+      "evidence": true,
+      "same": true
+    },
+    {
+      "seq": "ZZZ",
+      "evidence": true,
+      "same": true
+    }
+  ],
+  "mixedStateDigests": [
+    "1d8f47d6f09099925def27b3ead114b7780e791b94554a9982b50a5d9233ac9e"
+  ]
+}

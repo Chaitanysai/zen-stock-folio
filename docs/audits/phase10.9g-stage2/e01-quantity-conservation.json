@@ -1,0 +1,248 @@
+[
+  {
+    "seq": "C",
+    "conserved": true,
+    "review": 0,
+    "unique": true
+  },
+  {
+    "seq": "I",
+    "conserved": true,
+    "review": 144,
+    "unique": true
+  },
+  {
+    "seq": "Z",
+    "conserved": true,
+    "review": 0,
+    "unique": true
+  },
+  {
+    "seq": "CZ",
+    "conserved": true,
+    "review": 0,
+    "unique": true
+  },
+  {
+    "seq": "ZC",
+    "conserved": true,
+    "review": 0,
+    "unique": true
+  },
+  {
+    "seq": "IZ",
+    "conserved": true,
+    "review": 144,
+    "unique": true
+  },
+  {
+    "seq": "ZI",
+    "conserved": true,
+    "review": 144,
+    "unique": true
+  },
+  {
+    "seq": "ICZ",
+    "conserved": true,
+    "review": 0,
+    "unique": true
+  },
+  {
+    "seq": "IZC",
+    "conserved": true,
+    "review": 0,
+    "unique": true
+  },
+  {
+    "seq": "CIZ",
+    "conserved": true,
+    "review": 0,
+    "unique": true
+  },
+  {
+    "seq": "CZI",
+    "conserved": true,
+    "review": 0,
+    "unique": true
+  },
+  {
+    "seq": "ZIC",
+    "conserved": true,
+    "review": 0,
+    "unique": true
+  },
+  {
+    "seq": "ZCI",
+    "conserved": true,
+    "review": 0,
+    "unique": true
+  },
+  {
+    "seq": "IC",
+    "conserved": true,
+    "review": 0,
+    "unique": true
+  },
+  {
+    "seq": "CI",
+    "conserved": true,
+    "review": 0,
+    "unique": true
+  },
+  {
+    "seq": "IIC",
+    "conserved": true,
+    "review": 0,
+    "unique": true
+  },
+  {
+    "seq": "ZIIC",
+    "conserved": true,
+    "review": 0,
+    "unique": true
+  },
+  {
+    "seq": "IICZ",
+    "conserved": true,
+    "review": 0,
+    "unique": true
+  },
+  {
+    "seq": "CII",
+    "conserved": true,
+    "review": 0,
+    "unique": true
+  },
+  {
+    "seq": "ZCII",
+    "conserved": true,
+    "review": 0,
+    "unique": true
+  },
+  {
+    "seq": "CIIZ",
+    "conserved": true,
+    "review": 0,
+    "unique": true
+  },
+  {
+    "seq": "CC",
+    "conserved": true,
+    "review": 0,
+    "unique": true
+  },
+  {
+    "seq": "ZCC",
+    "conserved": true,
+    "review": 0,
+    "unique": true
+  },
+  {
+    "seq": "CCZ",
+    "conserved": true,
+    "review": 0,
+    "unique": true
+  },
+  {
+    "seq": "II",
+    "conserved": true,
+    "review": 144,
+    "unique": true
+  },
+  {
+    "seq": "ZII",
+    "conserved": true,
+    "review": 144,
+    "unique": true
+  },
+  {
+    "seq": "IIZ",
+    "conserved": true,
+    "review": 144,
+    "unique": true
+  },
+  {
+    "seq": "CCI",
+    "conserved": true,
+    "review": 0,
+    "unique": true
+  },
+  {
+    "seq": "ZCCI",
+    "conserved": true,
+    "review": 0,
+    "unique": true
+  },
+  {
+    "seq": "CCIZ",
+    "conserved": true,
+    "review": 0,
+    "unique": true
+  },
+  {
+    "seq": "ICI",
+    "conserved": true,
+    "review": 0,
+    "unique": true
+  },
+  {
+    "seq": "ZICI",
+    "conserved": true,
+    "review": 0,
+    "unique": true
+  },
+  {
+    "seq": "ICIZ",
+    "conserved": true,
+    "review": 0,
+    "unique": true
+  },
+  {
+    "seq": "ICC",
+    "conserved": true,
+    "review": 0,
+    "unique": true
+  },
+  {
+    "seq": "ZICC",
+    "conserved": true,
+    "review": 0,
+    "unique": true
+  },
+  {
+    "seq": "ICCZ",
+    "conserved": true,
+    "review": 0,
+    "unique": true
+  },
+  {
+    "seq": "CIC",
+    "conserved": true,
+    "review": 0,
+    "unique": true
+  },
+  {
+    "seq": "ZCIC",
+    "conserved": true,
+    "review": 0,
+    "unique": true
+  },
+  {
+    "seq": "CICZ",
+    "conserved": true,
+    "review": 0,
+    "unique": true
+  },
+  {
+    "seq": "ZZ",
+    "conserved": true,
+    "review": 0,
+    "unique": true
+  },
+  {
+    "seq": "ZZZ",
+    "conserved": true,
+    "review": 0,
+    "unique": true
+  }
+]

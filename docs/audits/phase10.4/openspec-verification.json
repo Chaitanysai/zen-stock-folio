@@ -1,0 +1,165 @@
+{
+  "command": "openspec validate --all --strict --no-interactive",
+  "exit": 1,
+  "pass": 4,
+  "fail": 6,
+  "changes": {
+    "c2-production-integration": {
+      "checked": 7,
+      "open": 2,
+      "files": [
+        "proposal.md",
+        "tasks.md"
+      ],
+      "proposalSha": "dd555d9d32cd3fa49a75544504f753453b7e12eea3e3da99cc151eabcf675a80",
+      "tasksSha": "2ded49c99ba2adb71b04aae81f82b825e97bbdc871f986b1c850e908ed00e8fb",
+      "specs": [],
+      "status": "Historical integration. Two owner/reviewer boxes open. Visual baseline superseded by 9.1 and 9.2, no formal archive.",
+      "result": "FAIL",
+      "reason": "No requirement delta. Proposal and task records are not capability specifications."
+    },
+    "fno-direction-costs": {
+      "checked": 4,
+      "open": 1,
+      "files": [
+        "proposal.md",
+        "tasks.md"
+      ],
+      "proposalSha": "0ae9a60fae9b2488d29ff9e3629c35a846b44b98b3cdfa557ba9a95714770ff1",
+      "tasksSha": "fd5a708158629c58695dab5d8908c6a4d5b424601e758c9c02798ba3c16ebec6",
+      "specs": [],
+      "status": "Historical implementation complete, independent acceptance box open. Semantics remain in use.",
+      "result": "FAIL",
+      "reason": "No requirement delta. Proposal and task records are not capability specifications."
+    },
+    "phase6a-integrity": {
+      "checked": 5,
+      "open": 0,
+      "files": [
+        "proposal.md",
+        "tasks.md"
+      ],
+      "proposalSha": "556def499178570d910f2d4ed999b204c74991c13bb2a4918e41349156d928a5",
+      "tasksSha": "aac815f45e16ba248a095aaef47cad8971465e50a2a47d771e66a339535c8eb7",
+      "specs": [],
+      "status": "Historical local tasks complete. Direction and costs continued by fno-direction-costs.",
+      "result": "FAIL",
+      "reason": "No requirement delta. Proposal and task records are not capability specifications."
+    },
+    "phase6b-completeness": {
+      "checked": 9,
+      "open": 3,
+      "files": [
+        "design.md",
+        "proposal.md",
+        "specs",
+        "tasks.md"
+      ],
+      "proposalSha": "2a13664efb1fca96aa421506a90f0e3b78fa37a31cbcb44173b84eb2ba082cf3",
+      "tasksSha": "45b97defb751a86190e5e86ddda7bdd06a8339ae41a109c70aa7207cc2f55a79",
+      "specs": [
+        "integration"
+      ],
+      "status": "Implementation historical with outstanding acceptance and operational dependencies.",
+      "result": "PASS"
+    },
+    "phase7a-remediation": {
+      "checked": 12,
+      "open": 0,
+      "files": [
+        "proposal.md",
+        "tasks.md"
+      ],
+      "proposalSha": "4ac87635499c679bfdd8228e2463eaf492f63e33dc8077280ee96ff4969fd0db",
+      "tasksSha": "95504f4401c427ebf391f4ab631b4ca3e02a760b1b8e61eeb4568255564e28cb",
+      "specs": [],
+      "status": "Historical completed and accepted per task 12. No authored delta available.",
+      "result": "FAIL",
+      "reason": "No requirement delta. Proposal and task records are not capability specifications."
+    },
+    "phase91-visual-corrections": {
+      "checked": 10,
+      "open": 0,
+      "files": [
+        ".openspec.yaml",
+        "design.md",
+        "proposal.md",
+        "specs",
+        "tasks.md"
+      ],
+      "proposalSha": "05a473b1870f00d2664b440a396fe6f2aed7cceea60a6c090dd02444819bf163",
+      "tasksSha": "40f92bf067c23d25ddc41717d60c176c7e9e40ec1308350a46b7507b35e394a6",
+      "specs": [
+        "c2-visual-corrections"
+      ],
+      "status": "Completed visual change. 9.2 succeeded its table styling while preserving Dashboard.",
+      "result": "PASS"
+    },
+    "phase92-table-surfaces": {
+      "checked": 10,
+      "open": 0,
+      "files": [
+        ".openspec.yaml",
+        "design.md",
+        "proposal.md",
+        "specs",
+        "tasks.md"
+      ],
+      "proposalSha": "9cff2bfdb1126b833b12d3434cbca7de39a44f81fd6783de6b522e03a9bb137f",
+      "tasksSha": "4138426069d3e7c948935aea295b828cb5e1a2876b3424fc46445335441bb172",
+      "specs": [
+        "holdings-table-surfaces"
+      ],
+      "status": "Completed tasks. Current governing visual baseline.",
+      "result": "PASS"
+    },
+    "v2-dashboard-restoration": {
+      "checked": 32,
+      "open": 2,
+      "files": [
+        "design.md",
+        "parity.md",
+        "proposal.md",
+        "specs",
+        "tasks.md"
+      ],
+      "proposalSha": "2dca42550122956d917087724ca4cd94575240be2c3ecd4d5c0578578aff8bb6",
+      "tasksSha": "0fc849573b2ef3b84dff3fe7d027e4211032a04bcb1e372173fa11861f90d9d8",
+      "specs": [
+        "financial-integrity",
+        "restored-platform"
+      ],
+      "status": "Current restoration umbrella with open documentation and before-capture tasks.",
+      "result": "PASS"
+    },
+    "zf005-design-governance": {
+      "checked": 22,
+      "open": 8,
+      "files": [
+        "proposal.md",
+        "tasks.md"
+      ],
+      "proposalSha": "aff7564ddd59ca0a4eb68160d299611de29a9be9f550220ac04cd1365798794a",
+      "tasksSha": "7cd1f4c857ad29785d77bdd7b03d8aaeab56781255250bccc24bf420ad82434c",
+      "specs": [],
+      "status": "Historical and partially overtaken by later stages. Phase A UI tasks preclude assuming docs-only scope.",
+      "result": "FAIL",
+      "reason": "No requirement delta. Proposal and task records are not capability specifications."
+    },
+    "zf007b-shell": {
+      "checked": 3,
+      "open": 0,
+      "files": [
+        "proposal.md",
+        "tasks.md"
+      ],
+      "proposalSha": "310f845e0a537dcd1ddc70c772d2972ad0e4836a457a00d092fcd4b6e3481a09",
+      "tasksSha": "c67625a7124342d9ef26ef07cc43f70675ae2a461194385378d9a177c18dbae5",
+      "specs": [],
+      "status": "Historical shell tasks checked, acceptance retained separately. Later dashboard work continues the shell.",
+      "result": "FAIL",
+      "reason": "No requirement delta. Proposal and task records are not capability specifications."
+    }
+  },
+  "owner": "Locate authoritative approved deltas or authorize retrospective review. No waiver, archive, skip flag or invented requirements."
+}

@@ -1,0 +1,47 @@
+{
+  "id": "E03",
+  "severity": "High",
+  "title": "Conflicting transaction identity headers bypass duplicate validation",
+  "epistemicStatus": "INDEPENDENTLY_REPRODUCED_AND_SOURCE_TRACED",
+  "reproduction": {
+    "cases": [
+      {
+        "case": "Template CSV with ['Trade ID', 'Execution ID'] (values 10, 11)",
+        "observed": "parseMatrix returns templateRows: 1, templateErrors: 0, templateTrade: '10'. Dialog accepts stored: 1, tradeId: '10'. (Statement path rejected with errors: 1.)",
+        "evidence": "probes.json headers[4]; negative-dialog.json identity"
+      },
+      {
+        "case": "Statement path with ['Trade ID', 'Trade.ID'] (values 10, 11)",
+        "observed": "parseStatementSheets returns statementRows: 1, statementErrors: 0, statementTrade: '10'. Reversed ['Trade.ID', 'Trade ID'] returns chosen: '11' — column-order-dependent winner! (Template path rejected.)",
+        "evidence": "probes.json headers[7], headerOrder.period; negative-dialog.json punctuation"
+      }
+    ]
+  },
+  "exactRootCause": [
+    {
+      "location": "src/lib/portfolio/csvImport.ts:25-89 (COLUMN_MAP & normalizeHeader)",
+      "defect": "COLUMN_MAP maps only `tradeid`, `trade_id`, `'trade id'` -> `tradeId` and omits `'execution id'`, `'fill id'`, `'transaction id'`, `'trade no'`, `'trade number'`, `'order no'`, `'order number'`, which statementImport.ts:168-169 maps to `tradeId`/`orderId`. Thus 'Execution ID' is silently ignored on the template CSV path."
+    },
+    {
+      "location": "src/lib/statementImport.ts:233-239 (normalizeHeaderCell)",
+      "defect": "`.replace(/[_-]/g, ' ').replace(/[^a-z0-9&/ ]/g, '')` deletes `.` instead of replacing punctuation with spaces, turning `'Trade.ID'` into `'tradeid'` and `'Buy.Value'` into `'buyvalue'`. Because `ALIASES` stores `'trade id'` and `'buy value'` with spaces and has no space-collapsed lookup fallback (unlike csvImport.ts:89), punctuated aliases miss `ALIASES` entirely — letting `['Trade ID', 'Trade.ID']` pass and pick whichever valid column appears first."
+    }
+  ],
+  "identitySemanticsDistinction": {
+    "tradeId_vs_executionId": "On some brokers, Trade ID and Execution ID are interchangeable aliases; on others, they can legitimately coexist alongside Order ID (one Order ID can produce multiple distinct executions). Neither path may silently drop a supplied Execution ID column or pick a winner by column order.",
+    "orderId": "Distinct from Trade ID / Execution ID — multiple fills legitimately share one Order ID.",
+    "recommendedRule": "Share ONE canonical header normalizer (`normalizeCanonicalHeader`: replace NBSP/ZWSP and separators `[._\\-/:]+` with single spaces, strip remaining non-alnum except `&`, collapse spaces) AND ONE shared alias dictionary (`headerSchema.ts`). Reject conflicting/duplicate columns mapping to the same canonical identity field regardless of column order, case, whitespace, or punctuation — including `Trade ID` + `Execution ID` unless an explicit broker schema declares them distinct fields."
+  },
+  "historicalComparison": "cdd1f44 had no tradeId/executionId columns in csvImport.ts or statementImport.ts and silently overwrote duplicate keys via `headerMap[h] = mapped`.",
+  "proposedCorrection": {
+    "sharedModule": "Create a small pure shared module (e.g. `src/lib/portfolio/headerSchema.ts`) exporting `normalizeHeaderToken`, `TEMPLATE_ALIASES`, `STATEMENT_ALIASES`, `IDENTITY_FIELDS`, and `detectHeaderCollisions(rawHeaders, aliasLookup)`.",
+    "punctuatedNormalization": "Convert `[._\\-/:]+` (including `.`) to space before stripping stray symbols, AND perform exact-then-collapsed lookup so `'Trade.ID'`, `'Trade-ID'`, `'Trade_ID'`, `'Trade ID'`, `'TradeID'`, `'TRADE.ID'` all normalize identically.",
+    "templateAndStatementParity": "Both `csvImport.ts` and `statementImport.ts` detect duplicate/conflicting identity columns (including `'execution id'`, `'fill id'`, `'transaction id'`, `'trade no'`, `'trade number'`, `'order no'`, `'order number'`) before row parsing and before picking any column value. Never rely on column order or last-write-wins."
+  },
+  "noteOnBonusObservation": "probes.json headers[5] also shows `['Buy.Value', 'Buy Value']` returned `route: 'ambiguous'` and `templateRows: 1, statementRows: 1, errors: 0` — fixed automatically by converting `.` to space in the shared normalizer!",
+  "proposedFiles": ["src/lib/portfolio/headerSchema.ts (new)", "src/lib/portfolio/csvImport.ts", "src/lib/statementImport.ts", "src/lib/statement109d.test.ts", "src/lib/portfolio/csvImport.test.ts"],
+  "complexity": "LOW-MEDIUM",
+  "dependencies": ["Owner confirms whether `Execution ID` stays aliased to `tradeId` (rejecting coexistence with `Trade ID`, matching `statementImport.ts`) or becomes a separate optional column."],
+  "risks": ["Verify `Note` + `Notes` behavior stays intentional (probes.json headers[8] shows Notes+Notes ignored on duplicate check — decide whether to preserve or tighten)."],
+  "rollback": "Revert shared normalizer wiring back to separate functions."
+}

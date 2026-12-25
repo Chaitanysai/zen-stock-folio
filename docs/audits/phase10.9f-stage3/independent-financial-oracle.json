@@ -1,0 +1,92 @@
+{
+  "method": "Python Decimal parsed directly from protected JSON numbers. Sell minus buy totals across closed legs, open units times mark minus open basis. Groww trade groups compared by ISIN on units, buy, sale and realized. Equity sheet1 raw XML fee cells.",
+  "groww": {
+    "gross": "17546.97",
+    "reported": "17546.97",
+    "buy": "3151307.51",
+    "sell": "3168854.48",
+    "matched": 140,
+    "groups": 140,
+    "largestRawResidual": "2E-11",
+    "salesRows": 367,
+    "charges": "12104.17",
+    "rights": 1,
+    "open": {
+      "units": 144,
+      "cost": "21951.36",
+      "value": "14561.28",
+      "unrealized": "-7390.08"
+    }
+  },
+  "zerodha": {
+    "gross": "-19168.13",
+    "reported": "-19168.13",
+    "buy": "1518011.23",
+    "sell": "1498843.10",
+    "rows": 41,
+    "open": [
+      {
+        "units": 122,
+        "cost": "34497.94",
+        "value": "16756.70",
+        "unrealized": "-17741.24"
+      },
+      {
+        "units": 80,
+        "cost": "45721.8",
+        "value": 48320,
+        "unrealized": "2598.2"
+      }
+    ],
+    "C15": "2384.1786",
+    "C24through33": [
+      "321.0617",
+      "95.6612",
+      "0.0000",
+      "0.0000",
+      "0.0000",
+      "75.9735",
+      "1725.0000",
+      "3.0971",
+      "161.0000",
+      "2.3850"
+    ],
+    "sum": "2384.1785",
+    "delta": "0.0001",
+    "net": "-21552.3086"
+  },
+  "holdings": {
+    "HEROMOTORS": {
+      "units": 144,
+      "cost": "21951.36",
+      "value": "14561.28",
+      "unrealized": "-7390.08"
+    },
+    "SILVERBEES": {
+      "units": 122,
+      "cost": "34497.94",
+      "value": "16756.70",
+      "unrealized": "-17741.24"
+    },
+    "TEMPSENS": {
+      "units": 80,
+      "cost": "45721.8",
+      "value": 48320,
+      "unrealized": "2598.2"
+    }
+  },
+  "original": {
+    "units": "346",
+    "cost": "102171.10",
+    "value": "79637.98",
+    "unrealized": "-22533.12",
+    "gross": "-1621.16"
+  },
+  "missingDetail": {
+    "units": "202",
+    "cost": "80219.74",
+    "value": "65076.70",
+    "unrealized": "-15143.04",
+    "gross": "-1621.16"
+  }
+}

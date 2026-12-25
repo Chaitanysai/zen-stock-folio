@@ -1,0 +1,68 @@
+[
+  {
+    "invariant": "One sale cannot close more shares than its recorded quantity",
+    "previousCdd1f44": "NOT ENFORCED (buildPositions did not allocate sales to openings; fifo.ts enforced it only for INDmoney NSE/INR executions)",
+    "currentV2": "ENFORCED in positions.ts reconcileLots (each sale index allocates to at most one opening via allocations Map; linked sales sum raw quantity); NOT protected from invalid status rows masquerading as sales (F106-03).",
+    "status": "PARTIAL (Upstream status gap)"
+  },
+  {
+    "invariant": "One sale cannot be allocated twice",
+    "previousCdd1f44": "NOT ENFORCED in buildPositions (no allocation concept); ENFORCED in fifo.ts (INDmoney only)",
+    "currentV2": "ENFORCED in positions.ts (allocations Map keyed by sale index; competing candidates flag ambiguous-overlap or conflicting-parent).",
+    "status": "ENFORCED in V2"
+  },
+  {
+    "invariant": "A purchase cannot be closed beyond its opening quantity",
+    "previousCdd1f44": "NOT ENFORCED in buildPositions; fifo.ts warned and ignored excess sell",
+    "currentV2": "ENFORCED in positions.ts (sold > row.quantity flags over-closed and excludes opening without clamping).",
+    "status": "ENFORCED in V2"
+  },
+  {
+    "invariant": "Missing dates remain unknown",
+    "previousCdd1f44": "PARTIAL — statementImport.ts & parseSnapshot.ts preserved absent entryDate?; manual.ts, csvImport.ts, syncPlan.ts & calcHoldingDays fabricated today's date.",
+    "currentV2": "PARTIAL — statementImport.ts & brokers/merge.ts preserve ''; manual.ts, csvImport.ts, syncPlan.ts & calcHoldingDays still fabricate today's date; sampleData.ts reverted entryDate to required string (F106-02).",
+    "status": "VIOLATED (F106-02)"
+  },
+  {
+    "invariant": "Invalid statuses cannot become active purchases or sales",
+    "previousCdd1f44": "NOT ENFORCED — csvImport.parseStatus defaulted unknown to Active; parseSnapshot passed arbitrary strings; positions.ts treated any status !== 'Active' as closed.",
+    "currentV2": "NOT ENFORCED — same three gaps, amplified because positions.ts now subtracts non-'Active' rows with parentLotId from openings (F106-03).",
+    "status": "VIOLATED (F106-03)"
+  },
+  {
+    "invariant": "Repeated imports are idempotent",
+    "previousCdd1f44": "PARTIAL — planBrokerImport replaced broker rows by fingerprint (never import date) and deduped template CSV by coarse statementKey; buildPositions did not dedup stored rows.",
+    "currentV2": "PARTIAL — findDuplicateImports & reconcileLots skip exact replays (tradeId or full recordKey), preserving distinct tradeIds. HOWEVER: if entryDate is fabricated on import date (F106-02), re-importing the same undated template CSV on a DIFFERENT calendar day produces a different entryDate and will duplicate!",
+    "status": "PARTIAL (cross-day undated template replay breaks due to F106-02)"
+  },
+  {
+    "invariant": "Reconciliation does not depend on input order",
+    "previousCdd1f44": "PARTIAL — ImportTradesDialog ran parseStatementSheets first with defval:'' (avoiding sparse header bug); buildPositions was additive so row order didn't change totals; BUT statementImport assignFingerprints #occurrence suffix depended on row order, and legacy csvImport.parseRows still depended on Object.keys(data[0]).",
+    "currentV2": "VIOLATED — ImportTradesDialog.tsx:82 + csvImport.ts:103 fail to read headers across rows when row 0 omits empty Exit columns (F106-01). Also minor tie-break order dependence in reconcileLots for conflicting opening tradeIds (first row kept) and review.set (`kind < old.kind`).",
+    "status": "VIOLATED (F106-01)"
+  },
+  {
+    "invariant": "Broker and account identities remain isolated",
+    "previousCdd1f44": "PARTIAL — positions.ts keyed by source:market:ticker (no connectionId); brokerImport.ts replaced strictly per source ('groww' or 'zerodha').",
+    "currentV2": "ENFORCED — sourceOf includes provider, connectionId, instrumentId, key; cross-broker-parent and cross-account-parent checked explicitly; brokers/merge.ts isolates by connectionId.",
+    "status": "ENFORCED in V2 (stronger than legacy)"
+  },
+  {
+    "invariant": "Unknown acquisition cost never becomes a fabricated gain",
+    "previousCdd1f44": "ENFORCED in positions.ts/valuation.ts/ExportPortfolio.tsx via entryPrice: null + hasKnownCost(); NOT enforced in raw sampleData helpers.",
+    "currentV2": "ENFORCED in valuation.ts/positions.ts/pnlCharts.ts/summaryTiles.ts/ExportPortfolio.tsx via isCostKnown(); NOT enforced in raw sampleData helpers (calcInvestedValue, calcProfitLoss, getTradeAnalytics, getSectorAllocation).",
+    "status": "PARTIAL (raw sampleData helpers remain unguarded)"
+  },
+  {
+    "invariant": "Unknown market price never becomes a fabricated valuation",
+    "previousCdd1f44": "ENFORCED via cmp=0 sentinel and isValidPrice().",
+    "currentV2": "ENFORCED via cmp=0 sentinel, broker.priceKnown===false, and isValidPrice().",
+    "status": "ENFORCED in both"
+  },
+  {
+    "invariant": "Raw transactions remain distinct from effective holdings",
+    "previousCdd1f44": "PARTIAL — buildPositions kept lots[] inside Position objects, but did not distinguish effective remaining quantity on overlapping rows and ExportPortfolio had raw-only mode.",
+    "currentV2": "ENFORCED — stored rows are never mutated; reconcileLots returns effectiveQuantities & allocations; ExportPortfolio provides both Reconciled ledger and Raw stored records with Original vs Effective Counted Quantity.",
+    "status": "ENFORCED in V2 (stronger than legacy)"
+  }
+]

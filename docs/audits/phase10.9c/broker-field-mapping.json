@@ -1,0 +1,47 @@
+{
+  "phase": "10.9C",
+  "verifiedAt": "2026-12-24T11:05:00Z",
+  "fieldClassifications": ["source-provided", "derived-by-broker", "calculated-by-zenfolio", "missing", "unknown"],
+  "growwTradeLevel": [
+    { "sourceHeader": "Stock name", "canonicalField": "name", "classification": "source-provided" },
+    { "sourceHeader": "ISIN", "canonicalField": "isin", "classification": "source-provided" },
+    { "sourceHeader": "Quantity", "canonicalField": "quantity", "classification": "source-provided" },
+    { "sourceHeader": "Buy date", "canonicalField": "buyDate", "classification": "source-provided" },
+    { "sourceHeader": "Buy price", "canonicalField": "buyPrice", "classification": "source-provided" },
+    { "sourceHeader": "Buy value", "canonicalField": "buyValue", "classification": "derived-by-broker" },
+    { "sourceHeader": "Sell date / Closing date", "canonicalField": "sellDate (realised only)", "classification": "source-provided" },
+    { "sourceHeader": "Sell price / Closing price", "canonicalField": "sellPrice / cmp", "classification": "source-provided" },
+    { "sourceHeader": "Sell value / Closing value", "canonicalField": "sellValue (realised only)", "classification": "derived-by-broker" },
+    { "sourceHeader": "Realised P&L", "canonicalField": "realizedPnl", "classification": "derived-by-broker" },
+    { "sourceHeader": "Unrealised P&L", "canonicalField": "realizedPnl (BUG: mis-mapped in statementImport.ts:196-197,467!)", "classification": "derived-by-broker" },
+    { "sourceHeader": "Remark", "canonicalField": "remark", "classification": "source-provided" },
+    { "sourceHeader": "(absent)", "canonicalField": "tradeId / orderId / executionId / exchange / per-trade charges", "classification": "missing" }
+  ],
+  "growwScripLevel": [
+    { "sourceHeader": "Stock name", "canonicalField": "name", "classification": "source-provided" },
+    { "sourceHeader": "ISIN", "canonicalField": "isin", "classification": "source-provided" },
+    { "sourceHeader": "Quantity", "canonicalField": "quantity", "classification": "derived-by-broker (sum across lots)" },
+    { "sourceHeader": "Avg Buy price", "canonicalField": "buyPrice", "classification": "derived-by-broker" },
+    { "sourceHeader": "Buy value", "canonicalField": "buyValue", "classification": "derived-by-broker" },
+    { "sourceHeader": "Avg Sell price / Closing price", "canonicalField": "sellPrice / cmp", "classification": "derived-by-broker" },
+    { "sourceHeader": "Sell value / Closing value", "canonicalField": "sellValue", "classification": "derived-by-broker" },
+    { "sourceHeader": "Realised P&L / Unrealised P&L", "canonicalField": "realizedPnl", "classification": "derived-by-broker" },
+    { "sourceHeader": "Realised P&L % / Unrealised P&L %", "canonicalField": "(unmapped; I49 is literal #NUM! error cell)", "classification": "derived-by-broker" }
+  ],
+  "zerodhaEquity": [
+    { "sourceHeader": "Symbol", "canonicalField": "symbol", "classification": "source-provided" },
+    { "sourceHeader": "ISIN", "canonicalField": "isin", "classification": "source-provided" },
+    { "sourceHeader": "Quantity", "canonicalField": "quantity (closed qty only)", "classification": "derived-by-broker" },
+    { "sourceHeader": "Buy Value", "canonicalField": "buyValue (closed cost only)", "classification": "derived-by-broker" },
+    { "sourceHeader": "Sell Value", "canonicalField": "sellValue (closed proceeds only)", "classification": "derived-by-broker" },
+    { "sourceHeader": "Realized P&L", "canonicalField": "realizedPnl", "classification": "derived-by-broker" },
+    { "sourceHeader": "Realized P&L Pct.", "canonicalField": "(unmapped)", "classification": "derived-by-broker" },
+    { "sourceHeader": "Previous Closing Price", "canonicalField": "(unmapped!)", "classification": "source-provided" },
+    { "sourceHeader": "Open Quantity", "canonicalField": "(unmapped! causes TEMPSENS drop and SILVERBEES 122-share loss)", "classification": "derived-by-broker" },
+    { "sourceHeader": "Open Quantity Type", "canonicalField": "(unmapped; empty on both open rows)", "classification": "unknown" },
+    { "sourceHeader": "Open Value", "canonicalField": "(unmapped!)", "classification": "derived-by-broker" },
+    { "sourceHeader": "Unrealized P&L", "canonicalField": "(unmapped!)", "classification": "derived-by-broker" },
+    { "sourceHeader": "Unrealized P&L Pct.", "canonicalField": "(unmapped!)", "classification": "derived-by-broker" },
+    { "sourceHeader": "(absent)", "canonicalField": "buyDate / sellDate / tradeId / orderId / executionId / unitBuyPrice / unitSellPrice / exchange", "classification": "missing" }
+  ]
+}

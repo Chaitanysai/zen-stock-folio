@@ -1,0 +1,306 @@
+{
+  "currency": "INR",
+  "original": {
+    "groww": {
+      "pending": [],
+      "detected": "groww",
+      "errors": 0,
+      "exclusions": 4,
+      "matched": 140,
+      "rows": 367,
+      "open": 1,
+      "qty": 144,
+      "cost": 21951.36,
+      "reportedCost": 21951.36,
+      "value": 14561.28,
+      "unrealized": -7390.08,
+      "reportedOpen": -7390.08,
+      "gross": 17546.97,
+      "reportedGross": 17546.97,
+      "charges": 12104.17,
+      "net": 5442.8,
+      "undated": 0,
+      "rightsIncluded": false
+    },
+    "zerodha": {
+      "pending": [],
+      "detected": "zerodha",
+      "errors": 0,
+      "exclusions": 0,
+      "matched": 0,
+      "rows": 42,
+      "open": 2,
+      "qty": 202,
+      "cost": 80219.74,
+      "reportedCost": 80219.74,
+      "value": 65076.7,
+      "unrealized": -15143.04,
+      "reportedOpen": -15143.04,
+      "gross": -19168.13,
+      "reportedGross": -19168.13,
+      "charges": 2384.1786,
+      "net": -21552.3086,
+      "adjustments": -1113.8782,
+      "undated": 40,
+      "rightsIncluded": false
+    }
+  },
+  "combined": {
+    "gross": "17546.97 - 19168.13 = -1621.16",
+    "cost": "21951.36 + 80219.74 = 102171.10",
+    "value": "14561.28 + 65076.70 = 79637.98",
+    "unrealized": "79637.98 - 102171.10 = -22533.12",
+    "quantity": "144 + 122 + 80 = 346",
+    "conservation": "19669 = 19323 closed + 346 counted + 0 unresolved",
+    "net": "Groww 17546.97 - 12104.17 = 5442.80. Zerodha -19168.13 - 2384.1786 = -21552.3086 before separate adjustments."
+  },
+  "missingDetail": {
+    "confirmedExecutionDerived": 0,
+    "confirmedBrokerAggregate": 202,
+    "unresolvedSummary": 144,
+    "reportedMarketIncludingUnresolved": 79637.98,
+    "excludedReportedMarket": 14561.28,
+    "excludedReportedCost": 21951.36,
+    "actualAcquisition": "Unknown. Missing supporting detail, summary only.",
+    "readback": [
+      {
+        "mode": "raw",
+        "format": "CSV",
+        "rows": 409,
+        "qty": 202,
+        "reviewQty": 144,
+        "cost": 80219.74,
+        "value": 65076.7,
+        "pnl": -15143.04,
+        "gross": -1621.16,
+        "reportedCost": 21951.36,
+        "reportedValue": 14561.28,
+        "state": "Needs reconciliation",
+        "source": "Scrip Level",
+        "row": 143
+      },
+      {
+        "mode": "raw",
+        "format": "XLSX",
+        "rows": 409,
+        "qty": 202,
+        "reviewQty": 144,
+        "cost": 80219.74,
+        "value": 65076.7,
+        "pnl": -15143.04,
+        "gross": -1621.16,
+        "reportedCost": 21951.36,
+        "reportedValue": 14561.28,
+        "state": "Needs reconciliation",
+        "source": "Scrip Level",
+        "row": 143
+      },
+      {
+        "mode": "reconciled",
+        "format": "CSV",
+        "rows": 409,
+        "qty": 202,
+        "reviewQty": 144,
+        "cost": 80219.74,
+        "value": 65076.7,
+        "pnl": -15143.04,
+        "gross": -1621.16,
+        "reportedCost": 21951.36,
+        "reportedValue": 14561.28,
+        "state": "Needs reconciliation",
+        "source": "Scrip Level",
+        "row": 143
+      },
+      {
+        "mode": "reconciled",
+        "format": "XLSX",
+        "rows": 409,
+        "qty": 202,
+        "reviewQty": 144,
+        "cost": 80219.74,
+        "value": 65076.7,
+        "pnl": -15143.04,
+        "gross": -1621.16,
+        "reportedCost": 21951.36,
+        "reportedValue": 14561.28,
+        "state": "Needs reconciliation",
+        "source": "Scrip Level",
+        "row": 143
+      }
+    ]
+  },
+  "decimalReadback": {
+    "batches": [
+      {
+        "key": "GROWW",
+        "count": 367,
+        "typedError": true
+      },
+      {
+        "key": "ZERODHA",
+        "count": 409,
+        "typedError": false
+      },
+      {
+        "key": "GROWW",
+        "count": 409,
+        "typedError": true
+      },
+      {
+        "key": "ZERODHA",
+        "count": 409,
+        "typedError": false
+      }
+    ],
+    "downloads": [
+      {
+        "mode": "raw",
+        "format": "csv",
+        "rows": 409,
+        "growwMatches": 366,
+        "zerodhaMatches": 40,
+        "historical": 18,
+        "holds": {
+          "HEROMOTORS": [
+            "144",
+            "21951.36",
+            "14561.28",
+            "-7390.08"
+          ],
+          "SILVERBEES": [
+            "122",
+            "34497.94",
+            "16756.7",
+            "-17741.24"
+          ],
+          "TEMPSENS": [
+            "80",
+            "45721.8",
+            "48320",
+            "2598.2"
+          ]
+        },
+        "reported": "-1621.16",
+        "realized": "-1621.16",
+        "unrealized": "-22533.12",
+        "units": "19669",
+        "closed": "19323",
+        "effective": "346",
+        "unresolved": "0",
+        "openRealized": "0",
+        "fabricatedZDates": 0
+      },
+      {
+        "mode": "raw",
+        "format": "xlsx",
+        "rows": 409,
+        "growwMatches": 366,
+        "zerodhaMatches": 40,
+        "historical": 18,
+        "holds": {
+          "HEROMOTORS": [
+            "144",
+            "21951.36",
+            "14561.28",
+            "-7390.08"
+          ],
+          "SILVERBEES": [
+            "122",
+            "34497.94",
+            "16756.7",
+            "-17741.24"
+          ],
+          "TEMPSENS": [
+            "80",
+            "45721.8",
+            "48320",
+            "2598.2"
+          ]
+        },
+        "reported": "-1621.16",
+        "realized": "-1621.16",
+        "unrealized": "-22533.12",
+        "units": "19669",
+        "closed": "19323",
+        "effective": "346",
+        "unresolved": "0",
+        "openRealized": "0",
+        "fabricatedZDates": 0
+      },
+      {
+        "mode": "reconciled",
+        "format": "csv",
+        "rows": 409,
+        "growwMatches": 366,
+        "zerodhaMatches": 40,
+        "historical": 18,
+        "holds": {
+          "HEROMOTORS": [
+            "144",
+            "21951.36",
+            "14561.28",
+            "-7390.08"
+          ],
+          "SILVERBEES": [
+            "122",
+            "34497.94",
+            "16756.7",
+            "-17741.24"
+          ],
+          "TEMPSENS": [
+            "80",
+            "45721.8",
+            "48320",
+            "2598.2"
+          ]
+        },
+        "reported": "-1621.16",
+        "realized": "-1621.16",
+        "unrealized": "-22533.12",
+        "units": "19669",
+        "closed": "19323",
+        "effective": "346",
+        "unresolved": "0",
+        "openRealized": "0",
+        "fabricatedZDates": 0
+      },
+      {
+        "mode": "reconciled",
+        "format": "xlsx",
+        "rows": 409,
+        "growwMatches": 366,
+        "zerodhaMatches": 40,
+        "historical": 18,
+        "holds": {
+          "HEROMOTORS": [
+            "144",
+            "21951.36",
+            "14561.28",
+            "-7390.08"
+          ],
+          "SILVERBEES": [
+            "122",
+            "34497.94",
+            "16756.7",
+            "-17741.24"
+          ],
+          "TEMPSENS": [
+            "80",
+            "45721.8",
+            "48320",
+            "2598.2"
+          ]
+        },
+        "reported": "-1621.16",
+        "realized": "-1621.16",
+        "unrealized": "-22533.12",
+        "units": "19669",
+        "closed": "19323",
+        "effective": "346",
+        "unresolved": "0",
+        "openRealized": "0",
+        "fabricatedZDates": 0
+      }
+    ]
+  }
+}

@@ -1,0 +1,1760 @@
+{
+  "cases": {
+    "4openFirst": {
+      "active": [
+        [
+          "JPL",
+          6
+        ]
+      ],
+      "closed": [
+        [
+          "JPL",
+          4
+        ]
+      ],
+      "issues": [],
+      "unchanged": true,
+      "repeat": [
+        0,
+        2,
+        0
+      ],
+      "totals": {
+        "investedInr": 600,
+        "valueInr": 720,
+        "pricePnlInr": 120,
+        "fxPnlInr": null,
+        "fxEstimated": false,
+        "pricedCount": 1,
+        "unpricedCount": 0,
+        "costKnownCount": 1,
+        "unknownCostCount": 0,
+        "usdExposureInr": 0,
+        "incomplete": false
+      },
+      "unrealised": {
+        "holdings": [
+          {
+            "key": "NSE:JPL",
+            "label": "JPL",
+            "name": "JPL",
+            "value": 120,
+            "lots": 1
+          }
+        ],
+        "total": 120,
+        "excluded": 0
+      },
+      "realised": {
+        "months": [
+          {
+            "key": "2026-02",
+            "label": "Feb '26",
+            "value": 120,
+            "lots": 1
+          }
+        ],
+        "years": [
+          {
+            "key": "2026",
+            "label": "2026",
+            "value": 120,
+            "lots": 1
+          }
+        ],
+        "total": 120,
+        "undated": 0,
+        "unscoreable": 0,
+        "fxExcluded": 0
+      }
+    },
+    "4saleFirst": {
+      "active": [
+        [
+          "JPL",
+          6
+        ]
+      ],
+      "closed": [
+        [
+          "JPL",
+          4
+        ]
+      ],
+      "issues": [],
+      "unchanged": true,
+      "repeat": [
+        0,
+        2,
+        0
+      ],
+      "totals": {
+        "investedInr": 600,
+        "valueInr": 720,
+        "pricePnlInr": 120,
+        "fxPnlInr": null,
+        "fxEstimated": false,
+        "pricedCount": 1,
+        "unpricedCount": 0,
+        "costKnownCount": 1,
+        "unknownCostCount": 0,
+        "usdExposureInr": 0,
+        "incomplete": false
+      },
+      "unrealised": {
+        "holdings": [
+          {
+            "key": "NSE:JPL",
+            "label": "JPL",
+            "name": "JPL",
+            "value": 120,
+            "lots": 1
+          }
+        ],
+        "total": 120,
+        "excluded": 0
+      },
+      "realised": {
+        "months": [
+          {
+            "key": "2026-02",
+            "label": "Feb '26",
+            "value": 120,
+            "lots": 1
+          }
+        ],
+        "years": [
+          {
+            "key": "2026",
+            "label": "2026",
+            "value": 120,
+            "lots": 1
+          }
+        ],
+        "total": 120,
+        "undated": 0,
+        "unscoreable": 0,
+        "fxExcluded": 0
+      }
+    },
+    "10openFirst": {
+      "active": [],
+      "closed": [
+        [
+          "JPL",
+          10
+        ]
+      ],
+      "issues": [
+        {
+          "index": 0,
+          "kind": "superseded",
+          "of": 1,
+          "ticker": "JPL"
+        }
+      ],
+      "unchanged": true,
+      "repeat": [
+        0,
+        2,
+        0
+      ],
+      "totals": {
+        "investedInr": 0,
+        "valueInr": 0,
+        "pricePnlInr": 0,
+        "fxPnlInr": null,
+        "fxEstimated": false,
+        "pricedCount": 0,
+        "unpricedCount": 0,
+        "costKnownCount": 0,
+        "unknownCostCount": 0,
+        "usdExposureInr": 0,
+        "incomplete": false
+      },
+      "unrealised": {
+        "holdings": [],
+        "total": 0,
+        "excluded": 0
+      },
+      "realised": {
+        "months": [
+          {
+            "key": "2026-02",
+            "label": "Feb '26",
+            "value": 300,
+            "lots": 1
+          }
+        ],
+        "years": [
+          {
+            "key": "2026",
+            "label": "2026",
+            "value": 300,
+            "lots": 1
+          }
+        ],
+        "total": 300,
+        "undated": 0,
+        "unscoreable": 0,
+        "fxExcluded": 0
+      }
+    },
+    "10saleFirst": {
+      "active": [],
+      "closed": [
+        [
+          "JPL",
+          10
+        ]
+      ],
+      "issues": [
+        {
+          "index": 1,
+          "kind": "superseded",
+          "of": 0,
+          "ticker": "JPL"
+        }
+      ],
+      "unchanged": true,
+      "repeat": [
+        0,
+        2,
+        0
+      ],
+      "totals": {
+        "investedInr": 0,
+        "valueInr": 0,
+        "pricePnlInr": 0,
+        "fxPnlInr": null,
+        "fxEstimated": false,
+        "pricedCount": 0,
+        "unpricedCount": 0,
+        "costKnownCount": 0,
+        "unknownCostCount": 0,
+        "usdExposureInr": 0,
+        "incomplete": false
+      },
+      "unrealised": {
+        "holdings": [],
+        "total": 0,
+        "excluded": 0
+      },
+      "realised": {
+        "months": [
+          {
+            "key": "2026-02",
+            "label": "Feb '26",
+            "value": 300,
+            "lots": 1
+          }
+        ],
+        "years": [
+          {
+            "key": "2026",
+            "label": "2026",
+            "value": 300,
+            "lots": 1
+          }
+        ],
+        "total": 300,
+        "undated": 0,
+        "unscoreable": 0,
+        "fxExcluded": 0
+      }
+    },
+    "12openFirst": {
+      "active": [],
+      "closed": [
+        [
+          "JPL",
+          12
+        ]
+      ],
+      "issues": [
+        {
+          "index": 0,
+          "kind": "over-closed",
+          "of": 1,
+          "ticker": "JPL"
+        }
+      ],
+      "unchanged": true,
+      "repeat": [
+        0,
+        2,
+        0
+      ],
+      "totals": {
+        "investedInr": 0,
+        "valueInr": 0,
+        "pricePnlInr": 0,
+        "fxPnlInr": null,
+        "fxEstimated": false,
+        "pricedCount": 0,
+        "unpricedCount": 0,
+        "costKnownCount": 0,
+        "unknownCostCount": 0,
+        "usdExposureInr": 0,
+        "incomplete": false
+      },
+      "unrealised": {
+        "holdings": [],
+        "total": 0,
+        "excluded": 0
+      },
+      "realised": {
+        "months": [
+          {
+            "key": "2026-02",
+            "label": "Feb '26",
+            "value": 360,
+            "lots": 1
+          }
+        ],
+        "years": [
+          {
+            "key": "2026",
+            "label": "2026",
+            "value": 360,
+            "lots": 1
+          }
+        ],
+        "total": 360,
+        "undated": 0,
+        "unscoreable": 0,
+        "fxExcluded": 0
+      }
+    },
+    "12saleFirst": {
+      "active": [],
+      "closed": [
+        [
+          "JPL",
+          12
+        ]
+      ],
+      "issues": [
+        {
+          "index": 1,
+          "kind": "over-closed",
+          "of": 0,
+          "ticker": "JPL"
+        }
+      ],
+      "unchanged": true,
+      "repeat": [
+        0,
+        2,
+        0
+      ],
+      "totals": {
+        "investedInr": 0,
+        "valueInr": 0,
+        "pricePnlInr": 0,
+        "fxPnlInr": null,
+        "fxEstimated": false,
+        "pricedCount": 0,
+        "unpricedCount": 0,
+        "costKnownCount": 0,
+        "unknownCostCount": 0,
+        "usdExposureInr": 0,
+        "incomplete": false
+      },
+      "unrealised": {
+        "holdings": [],
+        "total": 0,
+        "excluded": 0
+      },
+      "realised": {
+        "months": [
+          {
+            "key": "2026-02",
+            "label": "Feb '26",
+            "value": 360,
+            "lots": 1
+          }
+        ],
+        "years": [
+          {
+            "key": "2026",
+            "label": "2026",
+            "value": 360,
+            "lots": 1
+          }
+        ],
+        "total": 360,
+        "undated": 0,
+        "unscoreable": 0,
+        "fxExcluded": 0
+      }
+    },
+    "twoFills": {
+      "active": [
+        [
+          "FILL",
+          10
+        ],
+        [
+          "FILL",
+          10
+        ]
+      ],
+      "closed": [],
+      "issues": [],
+      "unchanged": true,
+      "repeat": [
+        0,
+        2,
+        0
+      ],
+      "totals": {
+        "investedInr": 2000,
+        "valueInr": 2400,
+        "pricePnlInr": 400,
+        "fxPnlInr": null,
+        "fxEstimated": false,
+        "pricedCount": 2,
+        "unpricedCount": 0,
+        "costKnownCount": 2,
+        "unknownCostCount": 0,
+        "usdExposureInr": 0,
+        "incomplete": false
+      },
+      "unrealised": {
+        "holdings": [
+          {
+            "key": "NSE:FILL",
+            "label": "FILL",
+            "name": "FILL",
+            "value": 400,
+            "lots": 2
+          }
+        ],
+        "total": 400,
+        "excluded": 0
+      },
+      "realised": {
+        "months": [],
+        "years": [],
+        "total": 0,
+        "undated": 0,
+        "unscoreable": 0,
+        "fxExcluded": 0
+      }
+    },
+    "duplicate": {
+      "active": [
+        [
+          "FILL",
+          10
+        ]
+      ],
+      "closed": [],
+      "issues": [
+        {
+          "index": 1,
+          "kind": "duplicate",
+          "of": 0,
+          "ticker": "FILL"
+        }
+      ],
+      "unchanged": true,
+      "repeat": [
+        0,
+        2,
+        0
+      ],
+      "totals": {
+        "investedInr": 1000,
+        "valueInr": 1200,
+        "pricePnlInr": 200,
+        "fxPnlInr": null,
+        "fxEstimated": false,
+        "pricedCount": 1,
+        "unpricedCount": 0,
+        "costKnownCount": 1,
+        "unknownCostCount": 0,
+        "usdExposureInr": 0,
+        "incomplete": false
+      },
+      "unrealised": {
+        "holdings": [
+          {
+            "key": "NSE:FILL",
+            "label": "FILL",
+            "name": "FILL",
+            "value": 200,
+            "lots": 1
+          }
+        ],
+        "total": 200,
+        "excluded": 0
+      },
+      "realised": {
+        "months": [],
+        "years": [],
+        "total": 0,
+        "undated": 0,
+        "unscoreable": 0,
+        "fxExcluded": 0
+      }
+    },
+    "conflict": {
+      "active": [
+        [
+          "FILL",
+          10
+        ]
+      ],
+      "closed": [],
+      "issues": [
+        {
+          "index": 1,
+          "kind": "conflicting-revision",
+          "of": 0,
+          "ticker": "FILL"
+        }
+      ],
+      "unchanged": true,
+      "repeat": [
+        0,
+        1,
+        1
+      ],
+      "totals": {
+        "investedInr": 1000,
+        "valueInr": 1200,
+        "pricePnlInr": 200,
+        "fxPnlInr": null,
+        "fxEstimated": false,
+        "pricedCount": 1,
+        "unpricedCount": 0,
+        "costKnownCount": 1,
+        "unknownCostCount": 0,
+        "usdExposureInr": 0,
+        "incomplete": false
+      },
+      "unrealised": {
+        "holdings": [
+          {
+            "key": "NSE:FILL",
+            "label": "FILL",
+            "name": "FILL",
+            "value": 200,
+            "lots": 1
+          }
+        ],
+        "total": 200,
+        "excluded": 0
+      },
+      "realised": {
+        "months": [],
+        "years": [],
+        "total": 0,
+        "undated": 0,
+        "unscoreable": 0,
+        "fxExcluded": 0
+      }
+    },
+    "differentAccount": {
+      "active": [
+        [
+          "BROKER",
+          10
+        ]
+      ],
+      "closed": [
+        [
+          "BROKER",
+          10
+        ]
+      ],
+      "issues": [
+        {
+          "index": 1,
+          "kind": "cross-account-parent",
+          "ticker": "BROKER",
+          "historyOnly": true
+        }
+      ],
+      "unchanged": true,
+      "repeat": [
+        0,
+        2,
+        0
+      ],
+      "totals": {
+        "investedInr": 1000,
+        "valueInr": 1200,
+        "pricePnlInr": 200,
+        "fxPnlInr": null,
+        "fxEstimated": false,
+        "pricedCount": 1,
+        "unpricedCount": 0,
+        "costKnownCount": 1,
+        "unknownCostCount": 0,
+        "usdExposureInr": 0,
+        "incomplete": false
+      },
+      "unrealised": {
+        "holdings": [
+          {
+            "key": "NSE:BROKER",
+            "label": "BROKER",
+            "name": "BROKER",
+            "value": 200,
+            "lots": 1
+          }
+        ],
+        "total": 200,
+        "excluded": 0
+      },
+      "realised": {
+        "months": [
+          {
+            "key": "2026-02",
+            "label": "Feb '26",
+            "value": 300,
+            "lots": 1
+          }
+        ],
+        "years": [
+          {
+            "key": "2026",
+            "label": "2026",
+            "value": 300,
+            "lots": 1
+          }
+        ],
+        "total": 300,
+        "undated": 0,
+        "unscoreable": 0,
+        "fxExcluded": 0
+      }
+    },
+    "differentBroker": {
+      "active": [
+        [
+          "BROKER",
+          10
+        ]
+      ],
+      "closed": [
+        [
+          "BROKER",
+          10
+        ]
+      ],
+      "issues": [
+        {
+          "index": 1,
+          "kind": "cross-broker-parent",
+          "ticker": "BROKER",
+          "historyOnly": true
+        }
+      ],
+      "unchanged": true,
+      "repeat": [
+        0,
+        2,
+        0
+      ],
+      "totals": {
+        "investedInr": 1000,
+        "valueInr": 1200,
+        "pricePnlInr": 200,
+        "fxPnlInr": null,
+        "fxEstimated": false,
+        "pricedCount": 1,
+        "unpricedCount": 0,
+        "costKnownCount": 1,
+        "unknownCostCount": 0,
+        "usdExposureInr": 0,
+        "incomplete": false
+      },
+      "unrealised": {
+        "holdings": [
+          {
+            "key": "NSE:BROKER",
+            "label": "BROKER",
+            "name": "BROKER",
+            "value": 200,
+            "lots": 1
+          }
+        ],
+        "total": 200,
+        "excluded": 0
+      },
+      "realised": {
+        "months": [
+          {
+            "key": "2026-02",
+            "label": "Feb '26",
+            "value": 300,
+            "lots": 1
+          }
+        ],
+        "years": [
+          {
+            "key": "2026",
+            "label": "2026",
+            "value": 300,
+            "lots": 1
+          }
+        ],
+        "total": 300,
+        "undated": 0,
+        "unscoreable": 0,
+        "fxExcluded": 0
+      }
+    },
+    "cumulative": {
+      "active": [],
+      "closed": [
+        [
+          "JPL",
+          7
+        ],
+        [
+          "JPL",
+          5
+        ]
+      ],
+      "issues": [
+        {
+          "index": 0,
+          "kind": "over-closed",
+          "of": 1,
+          "ticker": "JPL"
+        }
+      ],
+      "unchanged": true,
+      "repeat": [
+        0,
+        3,
+        0
+      ],
+      "totals": {
+        "investedInr": 0,
+        "valueInr": 0,
+        "pricePnlInr": 0,
+        "fxPnlInr": null,
+        "fxEstimated": false,
+        "pricedCount": 0,
+        "unpricedCount": 0,
+        "costKnownCount": 0,
+        "unknownCostCount": 0,
+        "usdExposureInr": 0,
+        "incomplete": false
+      },
+      "unrealised": {
+        "holdings": [],
+        "total": 0,
+        "excluded": 0
+      },
+      "realised": {
+        "months": [
+          {
+            "key": "2026-02",
+            "label": "Feb '26",
+            "value": 360,
+            "lots": 2
+          }
+        ],
+        "years": [
+          {
+            "key": "2026",
+            "label": "2026",
+            "value": 360,
+            "lots": 2
+          }
+        ],
+        "total": 360,
+        "undated": 0,
+        "unscoreable": 0,
+        "fxExcluded": 0
+      }
+    },
+    "replaySlice": {
+      "active": [
+        [
+          "JPL",
+          6
+        ]
+      ],
+      "closed": [
+        [
+          "JPL",
+          4
+        ]
+      ],
+      "issues": [
+        {
+          "index": 2,
+          "kind": "duplicate",
+          "of": 1,
+          "ticker": "JPL"
+        }
+      ],
+      "unchanged": true,
+      "repeat": [
+        0,
+        3,
+        0
+      ],
+      "totals": {
+        "investedInr": 600,
+        "valueInr": 720,
+        "pricePnlInr": 120,
+        "fxPnlInr": null,
+        "fxEstimated": false,
+        "pricedCount": 1,
+        "unpricedCount": 0,
+        "costKnownCount": 1,
+        "unknownCostCount": 0,
+        "usdExposureInr": 0,
+        "incomplete": false
+      },
+      "unrealised": {
+        "holdings": [
+          {
+            "key": "NSE:JPL",
+            "label": "JPL",
+            "name": "JPL",
+            "value": 120,
+            "lots": 1
+          }
+        ],
+        "total": 120,
+        "excluded": 0
+      },
+      "realised": {
+        "months": [
+          {
+            "key": "2026-02",
+            "label": "Feb '26",
+            "value": 120,
+            "lots": 1
+          }
+        ],
+        "years": [
+          {
+            "key": "2026",
+            "label": "2026",
+            "value": 120,
+            "lots": 1
+          }
+        ],
+        "total": 120,
+        "undated": 0,
+        "unscoreable": 0,
+        "fxExcluded": 0
+      }
+    },
+    "unlinked": {
+      "active": [],
+      "closed": [
+        [
+          "REVIEW",
+          4
+        ]
+      ],
+      "issues": [
+        {
+          "index": 0,
+          "kind": "ambiguous-overlap",
+          "of": 1,
+          "ticker": "REVIEW"
+        }
+      ],
+      "unchanged": true,
+      "repeat": [
+        0,
+        2,
+        0
+      ],
+      "totals": {
+        "investedInr": 0,
+        "valueInr": 0,
+        "pricePnlInr": 0,
+        "fxPnlInr": null,
+        "fxEstimated": false,
+        "pricedCount": 0,
+        "unpricedCount": 0,
+        "costKnownCount": 0,
+        "unknownCostCount": 0,
+        "usdExposureInr": 0,
+        "incomplete": false
+      },
+      "unrealised": {
+        "holdings": [],
+        "total": 0,
+        "excluded": 0
+      },
+      "realised": {
+        "months": [
+          {
+            "key": "2026-02",
+            "label": "Feb '26",
+            "value": 120,
+            "lots": 1
+          }
+        ],
+        "years": [
+          {
+            "key": "2026",
+            "label": "2026",
+            "value": 120,
+            "lots": 1
+          }
+        ],
+        "total": 120,
+        "undated": 0,
+        "unscoreable": 0,
+        "fxExcluded": 0
+      }
+    },
+    "undated": {
+      "active": [],
+      "closed": [
+        [
+          "UNDATED",
+          4
+        ]
+      ],
+      "issues": [
+        {
+          "index": 0,
+          "kind": "ambiguous-overlap",
+          "of": 1,
+          "ticker": "UNDATED"
+        }
+      ],
+      "unchanged": true,
+      "repeat": [
+        0,
+        2,
+        0
+      ],
+      "totals": {
+        "investedInr": 0,
+        "valueInr": 0,
+        "pricePnlInr": 0,
+        "fxPnlInr": null,
+        "fxEstimated": false,
+        "pricedCount": 0,
+        "unpricedCount": 0,
+        "costKnownCount": 0,
+        "unknownCostCount": 0,
+        "usdExposureInr": 0,
+        "incomplete": false
+      },
+      "unrealised": {
+        "holdings": [],
+        "total": 0,
+        "excluded": 0
+      },
+      "realised": {
+        "months": [
+          {
+            "key": "2026-02",
+            "label": "Feb '26",
+            "value": 120,
+            "lots": 1
+          }
+        ],
+        "years": [
+          {
+            "key": "2026",
+            "label": "2026",
+            "value": 120,
+            "lots": 1
+          }
+        ],
+        "total": 120,
+        "undated": 0,
+        "unscoreable": 0,
+        "fxExcluded": 0
+      }
+    },
+    "alias": {
+      "active": [
+        [
+          "HEROMOTORS",
+          10
+        ]
+      ],
+      "closed": [],
+      "issues": [
+        {
+          "index": 1,
+          "kind": "duplicate",
+          "of": 0,
+          "ticker": "HEROMOTORS"
+        }
+      ],
+      "unchanged": true,
+      "repeat": [
+        0,
+        2,
+        0
+      ],
+      "totals": {
+        "investedInr": 1000,
+        "valueInr": 1200,
+        "pricePnlInr": 200,
+        "fxPnlInr": null,
+        "fxEstimated": false,
+        "pricedCount": 1,
+        "unpricedCount": 0,
+        "costKnownCount": 1,
+        "unknownCostCount": 0,
+        "usdExposureInr": 0,
+        "incomplete": false
+      },
+      "unrealised": {
+        "holdings": [
+          {
+            "key": "NSE:HEROMOTORS",
+            "label": "HEROMOTORS",
+            "name": "HEROMOTORS",
+            "value": 200,
+            "lots": 1
+          }
+        ],
+        "total": 200,
+        "excluded": 0
+      },
+      "realised": {
+        "months": [],
+        "years": [],
+        "total": 0,
+        "undated": 0,
+        "unscoreable": 0,
+        "fxExcluded": 0
+      }
+    },
+    "sameBuyIdMultipleSales": {
+      "active": [],
+      "closed": [],
+      "issues": [
+        {
+          "index": 0,
+          "kind": "conflicting-sale",
+          "of": 1,
+          "ticker": "JPL"
+        },
+        {
+          "index": 1,
+          "kind": "conflicting-sale",
+          "ticker": "JPL"
+        },
+        {
+          "index": 2,
+          "kind": "conflicting-sale",
+          "ticker": "JPL"
+        }
+      ],
+      "unchanged": true,
+      "repeat": [
+        0,
+        3,
+        0
+      ],
+      "totals": {
+        "investedInr": 0,
+        "valueInr": 0,
+        "pricePnlInr": 0,
+        "fxPnlInr": null,
+        "fxEstimated": false,
+        "pricedCount": 0,
+        "unpricedCount": 0,
+        "costKnownCount": 0,
+        "unknownCostCount": 0,
+        "usdExposureInr": 0,
+        "incomplete": false
+      },
+      "unrealised": {
+        "holdings": [],
+        "total": 0,
+        "excluded": 0
+      },
+      "realised": {
+        "months": [],
+        "years": [],
+        "total": 0,
+        "undated": 0,
+        "unscoreable": 0,
+        "fxExcluded": 0
+      }
+    },
+    "twoLotIds": {
+      "active": [],
+      "closed": [
+        [
+          "LOT",
+          10
+        ]
+      ],
+      "issues": [
+        {
+          "index": 0,
+          "kind": "ambiguous-overlap",
+          "of": 2,
+          "ticker": "LOT"
+        },
+        {
+          "index": 1,
+          "kind": "ambiguous-overlap",
+          "of": 2,
+          "ticker": "LOT"
+        }
+      ],
+      "unchanged": true,
+      "repeat": [
+        0,
+        3,
+        0
+      ],
+      "totals": {
+        "investedInr": 0,
+        "valueInr": 0,
+        "pricePnlInr": 0,
+        "fxPnlInr": null,
+        "fxEstimated": false,
+        "pricedCount": 0,
+        "unpricedCount": 0,
+        "costKnownCount": 0,
+        "unknownCostCount": 0,
+        "usdExposureInr": 0,
+        "incomplete": false
+      },
+      "unrealised": {
+        "holdings": [],
+        "total": 0,
+        "excluded": 0
+      },
+      "realised": {
+        "months": [
+          {
+            "key": "2026-02",
+            "label": "Feb '26",
+            "value": 300,
+            "lots": 1
+          }
+        ],
+        "years": [
+          {
+            "key": "2026",
+            "label": "2026",
+            "value": 300,
+            "lots": 1
+          }
+        ],
+        "total": 300,
+        "undated": 0,
+        "unscoreable": 0,
+        "fxExcluded": 0
+      }
+    },
+    "missingParent": {
+      "active": [],
+      "closed": [],
+      "issues": [
+        {
+          "index": 0,
+          "kind": "missing-parent",
+          "of": 1,
+          "ticker": "JPL"
+        },
+        {
+          "index": 1,
+          "kind": "missing-parent",
+          "ticker": "JPL"
+        }
+      ],
+      "unchanged": true,
+      "repeat": [
+        0,
+        2,
+        0
+      ],
+      "totals": {
+        "investedInr": 0,
+        "valueInr": 0,
+        "pricePnlInr": 0,
+        "fxPnlInr": null,
+        "fxEstimated": false,
+        "pricedCount": 0,
+        "unpricedCount": 0,
+        "costKnownCount": 0,
+        "unknownCostCount": 0,
+        "usdExposureInr": 0,
+        "incomplete": false
+      },
+      "unrealised": {
+        "holdings": [],
+        "total": 0,
+        "excluded": 0
+      },
+      "realised": {
+        "months": [],
+        "years": [],
+        "total": 0,
+        "undated": 0,
+        "unscoreable": 0,
+        "fxExcluded": 0
+      }
+    }
+  },
+  "main": {
+    "active": [
+      [
+        "JPL",
+        6
+      ],
+      [
+        "HEROMOTORS",
+        10
+      ],
+      [
+        "STALE",
+        10
+      ],
+      [
+        "BASIS",
+        10
+      ],
+      [
+        "COST",
+        10
+      ],
+      [
+        "UPDATED",
+        10
+      ]
+    ],
+    "closed": [
+      [
+        "JPL",
+        4
+      ],
+      [
+        "FULL",
+        10
+      ],
+      [
+        "OVER",
+        12
+      ],
+      [
+        "REVIEW",
+        4
+      ],
+      [
+        "RELIANCE",
+        4
+      ],
+      [
+        "TWIN",
+        10
+      ]
+    ],
+    "issues": [
+      {
+        "index": 2,
+        "kind": "superseded",
+        "of": 3,
+        "ticker": "FULL"
+      },
+      {
+        "index": 4,
+        "kind": "over-closed",
+        "of": 5,
+        "ticker": "OVER"
+      },
+      {
+        "index": 6,
+        "kind": "ambiguous-overlap",
+        "of": 7,
+        "ticker": "REVIEW"
+      },
+      {
+        "index": 9,
+        "kind": "duplicate",
+        "of": 8,
+        "ticker": "HEROMOTORS"
+      },
+      {
+        "index": 14,
+        "kind": "ambiguous-overlap",
+        "of": 15,
+        "ticker": "RELIANCE"
+      },
+      {
+        "index": 16,
+        "kind": "ambiguous-overlap",
+        "of": 18,
+        "ticker": "TWIN"
+      },
+      {
+        "index": 17,
+        "kind": "ambiguous-overlap",
+        "of": 18,
+        "ticker": "TWIN"
+      }
+    ],
+    "unchanged": true,
+    "repeat": [
+      0,
+      19,
+      0
+    ],
+    "totals": {
+      "investedInr": 3600,
+      "valueInr": 5570,
+      "pricePnlInr": 770,
+      "fxPnlInr": null,
+      "fxEstimated": false,
+      "pricedCount": 5,
+      "unpricedCount": 1,
+      "costKnownCount": 4,
+      "unknownCostCount": 1,
+      "usdExposureInr": 0,
+      "incomplete": false
+    },
+    "unrealised": {
+      "holdings": [
+        {
+          "key": "NSE:UPDATED",
+          "label": "UPDATED",
+          "name": "UPDATED",
+          "value": 250,
+          "lots": 1
+        },
+        {
+          "key": "NSE:COST",
+          "label": "COST",
+          "name": "COST",
+          "value": 200,
+          "lots": 1
+        },
+        {
+          "key": "NSE:HEROMOTORS",
+          "label": "HEROMOTORS",
+          "name": "HEROMOTORS",
+          "value": 200,
+          "lots": 1
+        },
+        {
+          "key": "NSE:JPL",
+          "label": "JPL",
+          "name": "JPL",
+          "value": 120,
+          "lots": 1
+        }
+      ],
+      "total": 770,
+      "excluded": 2
+    },
+    "realised": {
+      "months": [
+        {
+          "key": "2026-02",
+          "label": "Feb '26",
+          "value": 1200,
+          "lots": 5
+        }
+      ],
+      "years": [
+        {
+          "key": "2026",
+          "label": "2026",
+          "value": 1200,
+          "lots": 5
+        }
+      ],
+      "total": 1200,
+      "undated": 1,
+      "unscoreable": 0,
+      "fxExcluded": 0
+    }
+  },
+  "extended": {
+    "active": [
+      [
+        "JPL",
+        6
+      ],
+      [
+        "HEROMOTORS",
+        10
+      ],
+      [
+        "STALE",
+        10
+      ],
+      [
+        "BASIS",
+        10
+      ],
+      [
+        "COST",
+        10
+      ],
+      [
+        "UPDATED",
+        10
+      ]
+    ],
+    "closed": [
+      [
+        "JPL",
+        4
+      ],
+      [
+        "FULL",
+        10
+      ],
+      [
+        "OVER",
+        12
+      ],
+      [
+        "REVIEW",
+        4
+      ],
+      [
+        "RELIANCE",
+        4
+      ],
+      [
+        "TWIN",
+        10
+      ]
+    ],
+    "issues": [
+      {
+        "index": 2,
+        "kind": "superseded",
+        "of": 3,
+        "ticker": "FULL"
+      },
+      {
+        "index": 4,
+        "kind": "over-closed",
+        "of": 5,
+        "ticker": "OVER"
+      },
+      {
+        "index": 6,
+        "kind": "ambiguous-overlap",
+        "of": 7,
+        "ticker": "REVIEW"
+      },
+      {
+        "index": 9,
+        "kind": "duplicate",
+        "of": 8,
+        "ticker": "HEROMOTORS"
+      },
+      {
+        "index": 14,
+        "kind": "ambiguous-overlap",
+        "of": 15,
+        "ticker": "RELIANCE"
+      },
+      {
+        "index": 16,
+        "kind": "ambiguous-overlap",
+        "of": 18,
+        "ticker": "TWIN"
+      },
+      {
+        "index": 17,
+        "kind": "ambiguous-overlap",
+        "of": 18,
+        "ticker": "TWIN"
+      },
+      {
+        "index": 19,
+        "kind": "missing-parent",
+        "of": 20,
+        "ticker": "DANGLING"
+      },
+      {
+        "index": 20,
+        "kind": "missing-parent",
+        "ticker": "DANGLING"
+      },
+      {
+        "index": 21,
+        "kind": "conflicting-sale",
+        "of": 22,
+        "ticker": "REVISION"
+      },
+      {
+        "index": 22,
+        "kind": "conflicting-sale",
+        "ticker": "REVISION"
+      },
+      {
+        "index": 23,
+        "kind": "conflicting-sale",
+        "ticker": "REVISION"
+      }
+    ],
+    "unchanged": true,
+    "repeat": [
+      0,
+      24,
+      0
+    ],
+    "totals": {
+      "investedInr": 3600,
+      "valueInr": 5570,
+      "pricePnlInr": 770,
+      "fxPnlInr": null,
+      "fxEstimated": false,
+      "pricedCount": 5,
+      "unpricedCount": 1,
+      "costKnownCount": 4,
+      "unknownCostCount": 1,
+      "usdExposureInr": 0,
+      "incomplete": false
+    },
+    "unrealised": {
+      "holdings": [
+        {
+          "key": "NSE:UPDATED",
+          "label": "UPDATED",
+          "name": "UPDATED",
+          "value": 250,
+          "lots": 1
+        },
+        {
+          "key": "NSE:COST",
+          "label": "COST",
+          "name": "COST",
+          "value": 200,
+          "lots": 1
+        },
+        {
+          "key": "NSE:HEROMOTORS",
+          "label": "HEROMOTORS",
+          "name": "HEROMOTORS",
+          "value": 200,
+          "lots": 1
+        },
+        {
+          "key": "NSE:JPL",
+          "label": "JPL",
+          "name": "JPL",
+          "value": 120,
+          "lots": 1
+        }
+      ],
+      "total": 770,
+      "excluded": 2
+    },
+    "realised": {
+      "months": [
+        {
+          "key": "2026-02",
+          "label": "Feb '26",
+          "value": 1200,
+          "lots": 5
+        }
+      ],
+      "years": [
+        {
+          "key": "2026",
+          "label": "2026",
+          "value": 1200,
+          "lots": 5
+        }
+      ],
+      "total": 1200,
+      "undated": 1,
+      "unscoreable": 0,
+      "fxExcluded": 0
+    }
+  },
+  "costs": {
+    "known": [
+      [
+        "COST",
+        100,
+        true,
+        120,
+        true,
+        "one"
+      ]
+    ],
+    "twiceUnknown": [
+      [
+        "COST",
+        100,
+        true,
+        120,
+        true,
+        "one"
+      ]
+    ],
+    "corrected": [
+      [
+        "COST",
+        91,
+        true,
+        120,
+        true,
+        "one"
+      ]
+    ],
+    "unknownThenVerified": [
+      [
+        "COST",
+        100,
+        true,
+        120,
+        true,
+        "one"
+      ]
+    ],
+    "zeroRetained": [
+      [
+        "COST",
+        0,
+        true,
+        120,
+        true,
+        "one"
+      ]
+    ],
+    "changedQty": [
+      [
+        "COST",
+        0,
+        false,
+        120,
+        true,
+        "one"
+      ]
+    ],
+    "changedDate": [
+      [
+        "COST",
+        0,
+        false,
+        120,
+        true,
+        "one"
+      ]
+    ],
+    "otherAccount": [
+      [
+        "COST",
+        100,
+        true,
+        120,
+        true,
+        "one"
+      ],
+      [
+        "COST",
+        0,
+        false,
+        120,
+        true,
+        "two"
+      ]
+    ],
+    "refreshed": [
+      [
+        "COST",
+        100,
+        true,
+        125,
+        true,
+        "one"
+      ]
+    ]
+  },
+  "fno": [
+    {
+      "gross": -500,
+      "net": -515,
+      "side": "Short",
+      "status": "Closed Loss",
+      "discrepancy": false,
+      "availability": "Complete"
+    },
+    {
+      "gross": 500,
+      "net": 485,
+      "side": "Long",
+      "status": "Closed Profit",
+      "discrepancy": false,
+      "availability": "Complete"
+    },
+    {
+      "gross": null,
+      "net": null,
+      "side": "Unknown",
+      "status": "Closed",
+      "discrepancy": false,
+      "availability": "Confirm direction"
+    }
+  ],
+  "previewResult": {
+    "active": [],
+    "closed": [
+      [
+        "RELIANCE",
+        4
+      ]
+    ],
+    "issues": [
+      {
+        "index": 0,
+        "kind": "ambiguous-overlap",
+        "of": 1,
+        "ticker": "RELIANCE"
+      }
+    ],
+    "unchanged": true,
+    "repeat": [
+      0,
+      2,
+      0
+    ],
+    "totals": {
+      "investedInr": 0,
+      "valueInr": 0,
+      "pricePnlInr": 0,
+      "fxPnlInr": null,
+      "fxEstimated": false,
+      "pricedCount": 0,
+      "unpricedCount": 0,
+      "costKnownCount": 0,
+      "unknownCostCount": 0,
+      "usdExposureInr": 0,
+      "incomplete": false
+    },
+    "unrealised": {
+      "holdings": [],
+      "total": 0,
+      "excluded": 0
+    },
+    "realised": {
+      "months": [],
+      "years": [],
+      "total": 0,
+      "undated": 1,
+      "unscoreable": 0,
+      "fxExcluded": 0
+    }
+  }
+}

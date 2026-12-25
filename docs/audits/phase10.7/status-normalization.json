@@ -1,0 +1,381 @@
+{
+  "testedCount": 25,
+  "results": [
+    {
+      "raw": "Active",
+      "classified": {
+        "ok": true,
+        "status": "Active",
+        "direction": "BUY",
+        "lifecycle": "ACTIVE",
+        "raw": "Active"
+      },
+      "isOpen": true,
+      "isClosed": false,
+      "label": "Open"
+    },
+    {
+      "raw": "  active  ",
+      "classified": {
+        "ok": true,
+        "status": "Active",
+        "direction": "BUY",
+        "lifecycle": "ACTIVE",
+        "raw": "active"
+      },
+      "isOpen": true,
+      "isClosed": false,
+      "label": "Open"
+    },
+    {
+      "raw": "Open",
+      "classified": {
+        "ok": true,
+        "status": "Active",
+        "direction": "BUY",
+        "lifecycle": "ACTIVE",
+        "raw": "Open"
+      },
+      "isOpen": true,
+      "isClosed": false,
+      "label": "Open"
+    },
+    {
+      "raw": "Holding",
+      "classified": {
+        "ok": true,
+        "status": "Active",
+        "direction": "BUY",
+        "lifecycle": "ACTIVE",
+        "raw": "Holding"
+      },
+      "isOpen": true,
+      "isClosed": false,
+      "label": "Open"
+    },
+    {
+      "raw": "Sold Profit",
+      "classified": {
+        "ok": true,
+        "status": "Sold Profit",
+        "direction": "SELL",
+        "lifecycle": "CLOSED",
+        "raw": "Sold Profit"
+      },
+      "isOpen": false,
+      "isClosed": true,
+      "label": "Closed · profit"
+    },
+    {
+      "raw": "Sold Loss",
+      "classified": {
+        "ok": true,
+        "status": "Sold Loss",
+        "direction": "SELL",
+        "lifecycle": "CLOSED",
+        "raw": "Sold Loss"
+      },
+      "isOpen": false,
+      "isClosed": true,
+      "label": "Closed · loss"
+    },
+    {
+      "raw": "Sold",
+      "classified": {
+        "ok": true,
+        "status": "Sold",
+        "direction": "SELL",
+        "lifecycle": "CLOSED",
+        "raw": "Sold"
+      },
+      "isOpen": false,
+      "isClosed": true,
+      "label": "Closed"
+    },
+    {
+      "raw": "Closed",
+      "classified": {
+        "ok": true,
+        "status": "Sold",
+        "direction": "SELL",
+        "lifecycle": "CLOSED",
+        "raw": "Closed"
+      },
+      "isOpen": false,
+      "isClosed": true,
+      "label": "Closed"
+    },
+    {
+      "raw": "Exited",
+      "classified": {
+        "ok": true,
+        "status": "Sold",
+        "direction": "SELL",
+        "lifecycle": "CLOSED",
+        "raw": "Exited"
+      },
+      "isOpen": false,
+      "isClosed": true,
+      "label": "Closed"
+    },
+    {
+      "raw": "Sold Flat",
+      "classified": {
+        "ok": true,
+        "status": "Sold",
+        "direction": "SELL",
+        "lifecycle": "CLOSED",
+        "raw": "Sold Flat"
+      },
+      "isOpen": false,
+      "isClosed": true,
+      "label": "Closed"
+    },
+    {
+      "raw": "VOID",
+      "classified": {
+        "ok": false,
+        "status": null,
+        "direction": "UNKNOWN",
+        "lifecycle": "INVALID",
+        "raw": "VOID",
+        "reason": "Status \"VOID\" is invalid/void and cannot become an active purchase or closed sale."
+      },
+      "isOpen": false,
+      "isClosed": false,
+      "label": "Invalid status"
+    },
+    {
+      "raw": "Cancelled",
+      "classified": {
+        "ok": false,
+        "status": null,
+        "direction": "UNKNOWN",
+        "lifecycle": "CANCELLED",
+        "raw": "Cancelled",
+        "reason": "Status \"Cancelled\" is cancelled and cannot become an active purchase or closed sale."
+      },
+      "isOpen": false,
+      "isClosed": false,
+      "label": "Cancelled"
+    },
+    {
+      "raw": "Canceled",
+      "classified": {
+        "ok": false,
+        "status": null,
+        "direction": "UNKNOWN",
+        "lifecycle": "CANCELLED",
+        "raw": "Canceled",
+        "reason": "Status \"Canceled\" is cancelled and cannot become an active purchase or closed sale."
+      },
+      "isOpen": false,
+      "isClosed": false,
+      "label": "Cancelled"
+    },
+    {
+      "raw": "Rejected",
+      "classified": {
+        "ok": false,
+        "status": null,
+        "direction": "UNKNOWN",
+        "lifecycle": "REJECTED",
+        "raw": "Rejected",
+        "reason": "Status \"Rejected\" is rejected and cannot become an active purchase or closed sale."
+      },
+      "isOpen": false,
+      "isClosed": false,
+      "label": "Rejected"
+    },
+    {
+      "raw": "Reversed",
+      "classified": {
+        "ok": false,
+        "status": null,
+        "direction": "UNKNOWN",
+        "lifecycle": "REVERSED",
+        "raw": "Reversed",
+        "reason": "Status \"Reversed\" is reversed and requires reconciliation instead of becoming a purchase or sale."
+      },
+      "isOpen": false,
+      "isClosed": false,
+      "label": "Reversed"
+    },
+    {
+      "raw": "trade reversal",
+      "classified": {
+        "ok": false,
+        "status": null,
+        "direction": "UNKNOWN",
+        "lifecycle": "REVERSED",
+        "raw": "trade reversal",
+        "reason": "Status \"trade reversal\" is reversed and requires reconciliation instead of becoming a purchase or sale."
+      },
+      "isOpen": false,
+      "isClosed": false,
+      "label": "Reversed"
+    },
+    {
+      "raw": "Pending",
+      "classified": {
+        "ok": false,
+        "status": null,
+        "direction": "UNKNOWN",
+        "lifecycle": "PENDING",
+        "raw": "Pending",
+        "reason": "Status \"Pending\" is pending and cannot affect confirmed holdings or realised P&L."
+      },
+      "isOpen": false,
+      "isClosed": false,
+      "label": "Pending"
+    },
+    {
+      "raw": "Failed",
+      "classified": {
+        "ok": false,
+        "status": null,
+        "direction": "UNKNOWN",
+        "lifecycle": "INVALID",
+        "raw": "Failed",
+        "reason": "Status \"Failed\" is invalid/void and cannot become an active purchase or closed sale."
+      },
+      "isOpen": false,
+      "isClosed": false,
+      "label": "Invalid status"
+    },
+    {
+      "raw": "",
+      "classified": {
+        "ok": false,
+        "status": null,
+        "direction": "UNKNOWN",
+        "lifecycle": "INVALID",
+        "raw": "",
+        "reason": "Blank transaction status. Expected Active, Sold Profit, Sold Loss, or Sold."
+      },
+      "isOpen": false,
+      "isClosed": false,
+      "label": "Invalid status"
+    },
+    {
+      "raw": "   ",
+      "classified": {
+        "ok": false,
+        "status": null,
+        "direction": "UNKNOWN",
+        "lifecycle": "INVALID",
+        "raw": "",
+        "reason": "Blank transaction status. Expected Active, Sold Profit, Sold Loss, or Sold."
+      },
+      "isOpen": false,
+      "isClosed": false,
+      "label": "Invalid status"
+    },
+    {
+      "raw": "not sold",
+      "classified": {
+        "ok": false,
+        "status": null,
+        "direction": "UNKNOWN",
+        "lifecycle": "INVALID",
+        "raw": "not sold",
+        "reason": "Unsupported transaction status \"not sold\". Expected Active, Sold Profit, Sold Loss, or Sold."
+      },
+      "isOpen": false,
+      "isClosed": false,
+      "label": "Invalid status"
+    },
+    {
+      "raw": "profitless",
+      "classified": {
+        "ok": false,
+        "status": null,
+        "direction": "UNKNOWN",
+        "lifecycle": "INVALID",
+        "raw": "profitless",
+        "reason": "Unsupported transaction status \"profitless\". Expected Active, Sold Profit, Sold Loss, or Sold."
+      },
+      "isOpen": false,
+      "isClosed": false,
+      "label": "Invalid status"
+    },
+    {
+      "raw": "sold profitless",
+      "classified": {
+        "ok": false,
+        "status": null,
+        "direction": "UNKNOWN",
+        "lifecycle": "INVALID",
+        "raw": "sold profitless",
+        "reason": "Unsupported transaction status \"sold profitless\". Expected Active, Sold Profit, Sold Loss, or Sold."
+      },
+      "isOpen": false,
+      "isClosed": false,
+      "label": "Invalid status"
+    },
+    {
+      "raw": "active void",
+      "classified": {
+        "ok": false,
+        "status": null,
+        "direction": "UNKNOWN",
+        "lifecycle": "INVALID",
+        "raw": "active void",
+        "reason": "Unsupported transaction status \"active void\". Expected Active, Sold Profit, Sold Loss, or Sold."
+      },
+      "isOpen": false,
+      "isClosed": false,
+      "label": "Invalid status"
+    },
+    {
+      "raw": "UNKNOWN",
+      "classified": {
+        "ok": false,
+        "status": null,
+        "direction": "UNKNOWN",
+        "lifecycle": "INVALID",
+        "raw": "UNKNOWN",
+        "reason": "Unsupported transaction status \"UNKNOWN\". Expected Active, Sold Profit, Sold Loss, or Sold."
+      },
+      "isOpen": false,
+      "isClosed": false,
+      "label": "Invalid status"
+    }
+  ],
+  "storedVoidSurfaces": {
+    "reconcileIssues": [
+      {
+        "index": 3,
+        "kind": "invalid-status",
+        "ticker": "BROKEN",
+        "historyOnly": false
+      }
+    ],
+    "realisedByPeriodTotal": 120,
+    "outcomeDistribution": {
+      "wins": 1,
+      "losses": 0,
+      "breakEven": 0,
+      "unknown": 0,
+      "fxExcluded": 0,
+      "grossProfit": 120,
+      "grossLoss": 0,
+      "net": 120
+    },
+    "sourceBreakdown": [
+      {
+        "source": "manual",
+        "label": "Manual",
+        "lots": 4,
+        "openLots": 2,
+        "invested": 2000,
+        "realised": 120,
+        "unrealised": 400,
+        "excluded": 1
+      }
+    ],
+    "historyBrokenStatus": "review",
+    "historyBrokenHeldQty": 10
+  },
+  "allInvalidExcludedFromOpenAndClosed": true
+}

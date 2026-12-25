@@ -1,0 +1,68 @@
+{
+  "phase": "10.9H-stage1",
+  "finding": "H03",
+  "title": "Realised P&L economic validation is incomplete",
+  "priority": "P2",
+  "status": "CONFIRMED",
+  "summary": "A brokered realised P&L that contradicts the row's own buy and sale prices is admitted whenever the buy-side value is derived from buy price rather than being stated. The consistency check runs before the derived buy value exists, so the contradictory reported figure is stored alongside (and never reconciled against) the calculated figure.",
+  "reproduction": {
+    "input": "Symbol,Exchange,Quantity,Buy Price,SaleValue,Realised P&L\\nRELIANCE,NSE,3,83,291,999 (and the same with -999)",
+    "observed": "No errors; one closed Sold Profit row with entry 83, exit 97, statementPnl 999 (or -999), statementValue 291, statementCost 249",
+    "expected": "Either a reconciliation warning/flag or a distinct reported-vs-calculated reconciliation status",
+    "source": "docs/audits/phase10.9g-stage3/INDEPENDENT-ACCEPTANCE.md P2 'Conflicting reported profit passes admission' and challenge.json seq conflict/loss"
+  },
+  "trace": [
+    { "step": "Original purchase records", "file": "src/lib/statementImport.ts", "function": "lotsFromSheet lines 326-330", "observation": "Buy price parsed; buyValue parsed only if a Buy Value column exists." },
+    { "step": "Purchase quantities", "file": "src/lib/statementImport.ts", "function": "lotsFromSheet line 288", "observation": "Quantity from mapped Quantity; checked equal across quantity/sellQuantity columns at line 315." },
+    { "step": "Purchase prices", "file": "src/lib/statementImport.ts", "function": "lines 326-370", "observation": "derivedBuyPrice = buyPrice ?? buyValue/quantity. An explicit Buy Value column is optional." },
+    { "step": "Acquisition cost", "file": "src/lib/statementImport.ts", "function": "lines 365-369", "observation": "derivedBuyValue = buyValue ?? round4(derivedBuyPrice * quantity). Only after this point does a derived cost exist." },
+    { "step": "Sale quantities", "file": "src/lib/statementImport.ts", "function": "line 315", "observation": "Must equal the row quantity; selling slices split into separate lots." },
+    { "step": "Sale proceeds", "file": "src/lib/statementImport.ts", "function": "lines 328, 368-369", "observation": "derivedSellPrice = sellPrice ?? sellValue/quantity; derivedSellValue = sellValue ?? round4(derivedSellPrice * quantity)." },
+    { "step": "Charges", "file": "src/lib/statementImport.ts", "function": "lines 683-695", "observation": "Charges are parsed at the statement level (prefix banner). They are not allocated to a row, so row-level proceeds and P&L are gross of charges." },
+    { "step": "Realised P&L consistency check", "file": "src/lib/statementImport.ts", "function": "lotsFromSheet lines 342-362", "observation": "Runs only if !options.summary. The check at line 356 tests `buyValue !== null && sellValue !== null` — the RAW variables from the columns, not the derived ones. With Buy Price and SaleValue (and no Buy Value), buyValue is null and the gross-realised check is skipped. With a Buy Value column the same row is rejected." },
+    { "step": "Realised P&L storage", "file": "src/lib/statementImport.ts", "function": "statementPreview lines 819-840", "observation": "statementPnl = lot.realizedPnl (e.g. 999) is stored on PortfolioStock alongside entryPrice 83, exitPrice 97 and statementCost 249." },
+    { "step": "Portfolio totals", "file": "src/lib/portfolio/valuation.ts", "function": "realisedPnlInr line 399", "observation": "Calculates (exitPrice - entryPrice) * quantity = 42. Never reads statementPnl." },
+    { "step": "Persistence", "file": "src/pages/Index.tsx; src/lib/data/firestorePortfolioStore.ts", "function": "saveSnapshot", "observation": "statementPnl persisted unchanged; no reconciliation flag is stored." },
+    { "step": "Exports", "file": "src/components/ExportPortfolio.tsx", "function": "lines 176-180", "observation": "Reported realised P&L and Calculated realised P&L are emitted as two separate columns. They disagree (999 vs 42) with no reconciliation status column." }
+  ],
+  "questions": {
+    "brokerReportedAuthoritative": "NO in calculation, YES in admission: the reported P&L is accepted without consistency proof and is never challenged.",
+    "transactionDerivedIndependentlyCalculated": "YES — valuation.realisedPnlInr and ExportPortfolio both compute from entryPrice/exitPrice/quantity.",
+    "bothValuesRetained": "YES — statementPnl (reported) and the calculated value are separate columns in exports. There is no comparison flag.",
+    "contradictoryValuesGenerateWarning": "PARTIAL — only when a raw Buy Value column is also present (statementImport.ts line 356). Otherwise the row is silently admitted with contradictory reported P&L.",
+    "roundingDistinguishedFromMaterial": "NO — the current check uses withinStatementTolerance 0.011 for a whole-lot check, which is a paisa band; material differences are flagged only in the narrow Buy-Value-present case and never produce a different status.",
+    "chargesAndTaxesConsistent": "NO — charges are statement-level only; row realised P&L is gross; netRealizedPnl is a report aggregate, not propagated to rows or exports.",
+    "partialSalesAllocateCost": "YES via reconcileLots effective quantities for linked closures; but the reported statementPnl is not scaled to the allocated slice.",
+    "overClosuresDetected": "YES — reconcileLots flags over-closed at line 424 and excludes the opening.",
+    "pnlDoubleCounted": "NO confirmed in the tested paths; closed rows count once in closedIndexes and realisedPnlInr runs on counted rows only.",
+    "exportsPreserveSeparate": "YES at the column level; the exports preserve the contradiction but do not compute or report a reconciliation status for it."
+  },
+  "admissionGap": "The gross-realised consistency check (statementImport.ts lines 354-356) is conditional on both raw buyValue and raw sellValue. A row with Buy Price only and a derived cost skips the check entirely. The miss is invisible because statementPreview has no later validation step that compares statementPnl with the derived economics.",
+  "economicReconciliationContractProposal": {
+    "principles": [
+      "A reported figure is a broker assertion, not a calculation result. Keep it verbatim.",
+      "A calculated figure is derived only from quantity, entry price, exit price and, where defined, charges.",
+      "Both are retained on the row and exported separately.",
+      "A reconciliation status compares them: EQUAL, WITHIN_ROUNDING, MATERIAL_DIFFERENCE, NOT_COMPARABLE (missing side), NOT_APPLICABLE (open).",
+      "Unknown stays unknown; missing cost or exit makes the comparison NOT_COMPARABLE, never zero."
+    ],
+    "checks": [
+      { "id": "R1", "rule": "quantity * buyPrice ≈ buyValue within 0.011", "applies": "when buyValue is present" },
+      { "id": "R2", "rule": "quantity * sellPrice ≈ sellValue within 0.011", "applies": "when sellValue is present" },
+      { "id": "R3", "rule": "sellValue - buyValue ≈ reportedRealisedPnl within 0.011", "applies": "ALWAYS when both a sell value and an acquisition cost are derivable — buy price present OR buy value present" },
+      { "id": "R4", "rule": "reportedRealisedPnl is internally consistent with reported buy/sale values and current status", "applies": "always" },
+      { "id": "R5", "rule": "charges, where reported at statement level, are retained separately and never subtracted from a row's reported P&L", "applies": "always" }
+    ],
+    "classification": {
+      "EQUAL": "difference is exact or within the paisa tolerance",
+      "WITHIN_ROUNDING": "difference is explained by per-unit rounding of a derived unit price (documented formula), not by an unexplained gap",
+      "MATERIAL_DIFFERENCE": "difference exceeds tolerance and cannot be explained — admit the row for its calculated economics but flag for review; never silently rewrite the reported value",
+      "NOT_COMPARABLE": "either side missing; keep unknown",
+      "NOT_APPLICABLE": "open row with no sale"
+    },
+    "admissionPolicy": "Do not reject a row solely because a broker's reported figure differs from the calculated one; admit with a MATERIAL_DIFFERENCE status and surface it on the row, in review, and in exports. Reject only when the contradiction is in the row's own arithmetic contract (quantity/price/value mismatch) or where the reported P&L contradicts the entry/exit prices used for closure.",
+    "doesNotChangeExistingTolerances": true,
+    "unknownsRemainUnknown": true
+  },
+  "confidence": "CONFIRMED via direct probe and Stage 3 evidence."
+}

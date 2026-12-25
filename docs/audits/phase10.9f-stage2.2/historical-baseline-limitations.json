@@ -1,0 +1,65 @@
+{
+  "paths": {
+    "src/components/ExportPortfolio.tsx": {
+      "recordedPreStage2Sha256": "6fe164889d709e1af1b612bb3a42362b4d95b58e211b93859e1e55da1d3db18e",
+      "stage2EndingSha256": "08af5dfe16ac9e69eb0c9cfb9ec6e3fc8b3a9b264d55b2bae8cb73d864c5c435",
+      "stage22Entry": "08af5dfe16ac9e69eb0c9cfb9ec6e3fc8b3a9b264d55b2bae8cb73d864c5c435",
+      "currentSha256": "08af5dfe16ac9e69eb0c9cfb9ec6e3fc8b3a9b264d55b2bae8cb73d864c5c435",
+      "available": "Stage 2 starting hash and changed-path manifest, Stage 2.1 implementation-scope-compliance.json, current source and tests.",
+      "currentLandmarks": "53-59, 75-79, 160-165, 185, 227",
+      "missing": "No authenticated pre-Stage 2 file bytes matching recorded digest.",
+      "historicalLineAttribution": false,
+      "functionalVerification": "Existing regression tests remain available. E01 E03",
+      "needed": "Contemporaneous file or independently authenticated snapshot matching the recorded starting SHA-256. Compare to the Stage 2 ending copy, accounting separately for the Stage 2.2 text edit."
+    },
+    "src/components/ImportTradesDialog.tsx": {
+      "recordedPreStage2Sha256": "c5c48639a9d835e9636decc8a64b5f66e86334029a2adeb3dd6d49cb72bfe0d6",
+      "stage2EndingSha256": "8c33eeb0b7c49824bb3a81706dd46d76666ff5a6b768c9ea04b1a8cbaac5e828",
+      "stage22Entry": "8c33eeb0b7c49824bb3a81706dd46d76666ff5a6b768c9ea04b1a8cbaac5e828",
+      "currentSha256": "83fce704e33ede5663448742eb9d7ccf4da3d34366c9a43a987f4938d893e8bd",
+      "available": "Stage 2 starting hash and changed-path manifest, Stage 2.1 implementation-scope-compliance.json, current source and tests.",
+      "currentLandmarks": "131-133, 158-166, 263-270, 331-337",
+      "missing": "No authenticated pre-Stage 2 file bytes matching recorded digest.",
+      "historicalLineAttribution": false,
+      "functionalVerification": "Existing regression tests remain available. E01 E03",
+      "needed": "Contemporaneous file or independently authenticated snapshot matching the recorded starting SHA-256. Compare to the Stage 2 ending copy, accounting separately for the Stage 2.2 text edit."
+    },
+    "src/lib/portfolio/csvImport.ts": {
+      "recordedPreStage2Sha256": "b04293f93c014cc7f5b4462537a8fd60b58ffad34977635317a4015079d17253",
+      "stage2EndingSha256": "db06b702dce16fa449658b0ee033f906f1b5ca7379149a414b5021fe7b6db4d1",
+      "stage22Entry": "db06b702dce16fa449658b0ee033f906f1b5ca7379149a414b5021fe7b6db4d1",
+      "currentSha256": "db06b702dce16fa449658b0ee033f906f1b5ca7379149a414b5021fe7b6db4d1",
+      "available": "Stage 2 starting hash and changed-path manifest, Stage 2.1 implementation-scope-compliance.json, current source and tests.",
+      "currentLandmarks": "25-34, 118-132, 263-277",
+      "missing": "No authenticated pre-Stage 2 file bytes matching recorded digest.",
+      "historicalLineAttribution": false,
+      "functionalVerification": "Existing regression tests remain available. E03 E04",
+      "needed": "Contemporaneous file or independently authenticated snapshot matching the recorded starting SHA-256. Compare to the Stage 2 ending copy, accounting separately for the Stage 2.2 text edit."
+    },
+    "src/lib/portfolio/positions.ts": {
+      "recordedPreStage2Sha256": "033f60ba4478511383eb35bae879914607ad19c639633f13d7acc37bfb137fe1",
+      "stage2EndingSha256": "ba93f37e09033e10de71af369d9dcfe9a7f5de537876d1a3465421936fd11dae",
+      "stage22Entry": "ba93f37e09033e10de71af369d9dcfe9a7f5de537876d1a3465421936fd11dae",
+      "currentSha256": "ba93f37e09033e10de71af369d9dcfe9a7f5de537876d1a3465421936fd11dae",
+      "available": "Stage 2 starting hash and changed-path manifest, Stage 2.1 implementation-scope-compliance.json, current source and tests.",
+      "currentLandmarks": "50, 68, 141-148, 162, 183-186, 221-224, 338, 344, 380-382, 413, 435",
+      "missing": "No authenticated pre-Stage 2 file bytes matching recorded digest.",
+      "historicalLineAttribution": false,
+      "functionalVerification": "Existing regression tests remain available. E01 E03",
+      "needed": "Contemporaneous file or independently authenticated snapshot matching the recorded starting SHA-256. Compare to the Stage 2 ending copy, accounting separately for the Stage 2.2 text edit."
+    },
+    "src/lib/statementImport.ts": {
+      "recordedPreStage2Sha256": "99eeb78db95cb77c6f361671cb3bb666973074f93f683e1172fe03275f22934d",
+      "stage2EndingSha256": "34b8948a96b923f59e088c6c13965c8d694366eb78d69dbcef26defb2c31fc65",
+      "stage22Entry": "34b8948a96b923f59e088c6c13965c8d694366eb78d69dbcef26defb2c31fc65",
+      "currentSha256": "34b8948a96b923f59e088c6c13965c8d694366eb78d69dbcef26defb2c31fc65",
+      "available": "Stage 2 starting hash and changed-path manifest, Stage 2.1 implementation-scope-compliance.json, current source and tests.",
+      "currentLandmarks": "46, 120, 159-201, 249-251, 302-425, 624-683, 714-715, 742-755, 819-822",
+      "missing": "No authenticated pre-Stage 2 file bytes matching recorded digest.",
+      "historicalLineAttribution": false,
+      "functionalVerification": "Existing regression tests remain available. E01 E02 E03 E04",
+      "needed": "Contemporaneous file or independently authenticated snapshot matching the recorded starting SHA-256. Compare to the Stage 2 ending copy, accounting separately for the Stage 2.2 text edit."
+    }
+  },
+  "conclusion": "A missing preimage prevents complete line attribution. It neither disproves functionality nor proves unauthorized activity. No reconstruction or restoration performed."
+}

@@ -1,0 +1,44 @@
+{
+  "phase": "10.9C",
+  "verifiedAt": "2026-12-24T11:05:00Z",
+  "sheet": "Scrip Level",
+  "recordNature": "Broker-derived per-ISIN aggregate summary — NOT individual execution records.",
+  "realisedAggregates": {
+    "rowCount": 140,
+    "totalQty": 9531,
+    "buyValueSum": 3151307.51,
+    "sellValueSum": 3168854.48,
+    "realisedPnlSum": 17546.97,
+    "reportedTotalRow144": {
+      "buyValue": 3151307.51,
+      "sellValue": 3168854.48,
+      "realisedPnl": 17546.97,
+      "realisedPnlPct": 0.005568155422572516
+    },
+    "diffBuyVsTotal": 0,
+    "diffSellVsTotal": 0,
+    "diffPnlVsTotal": 0,
+    "anomalies": [
+      { "row": 49, "cell": "I49", "isin": "INE549A20018", "kind": "literal_excel_error_cell", "value": "#NUM!", "xmlType": "e", "hasFormula": false, "cause": "0/0 percentage on rights-issue row (buyValue=0, sellValue=0, realisedPnl=0)." }
+    ]
+  },
+  "unrealisedAggregates": {
+    "rowCount": 1,
+    "row149": {
+      "stockName": "HERO MOTORS LIMITED",
+      "isin": "INE012G01022",
+      "quantity": 144,
+      "avgBuyPrice": 152.44,
+      "buyValue": 21951.36,
+      "closingPrice": 101.12,
+      "closingValue": 14561.28,
+      "unrealisedPnl": -7390.08,
+      "unrealisedPnlPct": -0.3366570453949095
+    }
+  },
+  "multiIsinSameStockName": [
+    { "stockName": "HINDUSTAN CONSTRUCTION CO", "isins": ["INE549A01026", "INE549A20018"], "reason": "Ordinary shares vs rights-issue credit ISIN." },
+    { "stockName": "MAZAGON DOCK SHIPBUIL LTD", "isins": ["INE249Z01012", "INE249Z01020"], "reason": "Pre-split vs post-split ISIN (corporate action)." }
+  ],
+  "standaloneParserNote": "If a standalone Scrip Level file were imported into V2 statementImport.ts, row 49 (INE549A20018, buy=0, sell=0) is misclassified as open (closed: false) because no sellDate/sellValue/sellPrice evidence exists."
+}

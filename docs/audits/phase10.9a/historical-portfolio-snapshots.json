@@ -1,0 +1,11 @@
+{
+  "phase": "10.9A",
+  "status": "NOT_AVAILABLE",
+  "realPortfolioSnapshotsFound": 0,
+  "syntheticSnapshotsFound": [
+    "E:/Projects/Zen-Stock-Folio/worktrees/ui-ux-refinement/ledger-qa.local/fixture.json (synthetic QA)",
+    "scripts/migration/fixtures/synthetic-fixture.json (synthetic migration fixture, 32 copies)"
+  ],
+  "excludedBackup": "E:/Projects/Zen-Stock-Folio/app/db_cluster-21-10-2026@15-06-23.backup.gz (excluded without opening to protect user data/credentials)",
+  "notes": "No Firestore JSON exports, IndexedDB exports, or unencrypted production portfolio snapshots exist in authorized local project paths."
+}

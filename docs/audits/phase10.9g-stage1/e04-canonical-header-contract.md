@@ -1,0 +1,9 @@
+# Header and lifecycle contract
+
+Preserve raw text, sheet, index and value. Normalize before routing and once for both parsers. Register explicit equivalent keys including spaced, underscore, case and compact forms of Sale Value, Sales Value, Sold Value and Sell Value as gross disposal value in the supported statement schema. Use whole-key matching. Do not classify Wholesale, Reseller or Sales Tax by substring.
+
+Keep proceeds, acquisition amounts, current value, charges and net cash distinct. Buy Value and Purchase Value describe acquisition. Sell Quantity, Sold Quantity, Sale Quantity and Quantity Sold describe disposal. Explicitly review Quantity Sell, Amount Sold, Sale/Sales/Sold Amount and Action against supported layouts. Until semantics are established block these potentially directional fields with their original labels. Do not guess gross versus net. Require a validated Buy or Sell for Side, Trade Type or Transaction Type when supplied.
+
+No sale field may disappear. Reject mixed templates and unsupported, missing or contradictory direction or amount evidence. A supported paired statement may describe both sides with consistent quantities and prices. Pure holding templates may retain their documented default only without conflicting transaction evidence. A sell-only execution needs its own supported linkage, never an inferred purchase. Missing or zero proceeds cannot silently create exposure. Preserve explicit zero-economics exceptions.
+
+Reject duplicate canonical financial fields and mismatched aliases independent of order. Retain the existing Notes exception and distinct identity types. Require valid positive units. Linked partial closes reduce once, full closes leave zero, excess or uncertain links go to review. Reject unsupported unequal paired statement legs without synthesizing remaining acquisitions. Carry source-to-field reasons through preview, history and exports without retaining private workbook contents.

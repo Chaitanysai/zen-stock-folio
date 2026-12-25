@@ -1,0 +1,12 @@
+{
+ "hosts": [
+  "http://127.0.0.1:5197",
+  "http://127.0.0.1:9099"
+ ],
+ "blocked": [],
+ "errors": [
+  "SyntaxError: The requested module '/src/lib/market/nseHolidays.ts' does not provide an export named 'getSpecialSessionNote'",
+  "SyntaxError: The requested module '/src/lib/market/nseHolidays.ts' does not provide an export named 'getSpecialSessionNote'"
+ ],
+ "results": []
+}

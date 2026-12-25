@@ -1,0 +1,152 @@
+{
+  "source": "ImportTradesDialog.tsx lines 158-166, 263-270 and statementImport.ts 744-759",
+  "decision": "No lots or a blocking error prevents admission. A supported summary may remain for review. No guarantee that every invalid row is saved.",
+  "messages": {
+    "path": "src/components/ImportTradesDialog.tsx",
+    "line": 263,
+    "before": "<p>Only confirmed listings with cost and quantity are imported. P&amp;L uses buy and sale prices before fees. Repeated lots are skipped.</p>",
+    "after": "<p>We import confirmed trades. We may also save unverified opening balances for review, outside confirmed totals. Missing trade details, purchase dates and costs remain unknown. P&amp;L uses buy and sale prices before fees. Repeated lots are skipped.</p>",
+    "beforeSha256": "8c33eeb0b7c49824bb3a81706dd46d76666ff5a6b768c9ea04b1a8cbaac5e828",
+    "afterSha256": "83fce704e33ede5663448742eb9d7ccf4da3d34366c9a43a987f4938d893e8bd",
+    "onlyChangedBytes": "First sentence replaced, all other bytes including controls, classes and line endings unchanged."
+  },
+  "observations": {
+    "results": [
+      {
+        "theme": "dark",
+        "copy": "We import confirmed trades. We may also save unverified opening balances for review, outside confirmed totals. Missing trade details, purchase dates and costs remain unknown. P&L uses buy and sale prices before fees. Repeated lots are skipped.",
+        "dialogWidth": 672,
+        "viewport": 1440,
+        "withinViewport": true,
+        "wrapsInside": false,
+        "description": true,
+        "fieldset": "Statement details",
+        "visible": true,
+        "warning": "HEROMOTORS · 144 reported units · Scrip Level row 143. Reported market value ₹14561.28. Excluded from confirmed totals.",
+        "enabled": true,
+        "height": 960
+      },
+      {
+        "theme": "dark",
+        "copy": "We import confirmed trades. We may also save unverified opening balances for review, outside confirmed totals. Missing trade details, purchase dates and costs remain unknown. P&L uses buy and sale prices before fees. Repeated lots are skipped.",
+        "dialogWidth": 672,
+        "viewport": 768,
+        "withinViewport": true,
+        "wrapsInside": false,
+        "description": true,
+        "fieldset": "Statement details",
+        "visible": true,
+        "warning": "HEROMOTORS · 144 reported units · Scrip Level row 143. Reported market value ₹14561.28. Excluded from confirmed totals.",
+        "enabled": true,
+        "height": 1024
+      },
+      {
+        "theme": "dark",
+        "copy": "We import confirmed trades. We may also save unverified opening balances for review, outside confirmed totals. Missing trade details, purchase dates and costs remain unknown. P&L uses buy and sale prices before fees. Repeated lots are skipped.",
+        "dialogWidth": 366,
+        "viewport": 390,
+        "withinViewport": true,
+        "wrapsInside": false,
+        "description": true,
+        "fieldset": "Statement details",
+        "visible": true,
+        "warning": "HEROMOTORS · 144 reported units · Scrip Level row 143. Reported market value ₹14561.28. Excluded from confirmed totals.",
+        "enabled": true,
+        "height": 844
+      },
+      {
+        "theme": "dark",
+        "copy": "We import confirmed trades. We may also save unverified opening balances for review, outside confirmed totals. Missing trade details, purchase dates and costs remain unknown. P&L uses buy and sale prices before fees. Repeated lots are skipped.",
+        "dialogWidth": 296,
+        "viewport": 320,
+        "withinViewport": true,
+        "wrapsInside": false,
+        "description": true,
+        "fieldset": "Statement details",
+        "visible": true,
+        "warning": "HEROMOTORS · 144 reported units · Scrip Level row 143. Reported market value ₹14561.28. Excluded from confirmed totals.",
+        "enabled": true,
+        "height": 720,
+        "saved": {
+          "count": 1,
+          "quantity": 144,
+          "costKnown": false,
+          "entryDate": null,
+          "tradeId": null,
+          "executionId": null,
+          "entryPrice": 0,
+          "reason": true
+        }
+      },
+      {
+        "theme": "light",
+        "copy": "We import confirmed trades. We may also save unverified opening balances for review, outside confirmed totals. Missing trade details, purchase dates and costs remain unknown. P&L uses buy and sale prices before fees. Repeated lots are skipped.",
+        "dialogWidth": 672,
+        "viewport": 1440,
+        "withinViewport": true,
+        "wrapsInside": false,
+        "description": true,
+        "fieldset": "Statement details",
+        "visible": true,
+        "warning": "HEROMOTORS · 144 reported units · Scrip Level row 143. Reported market value ₹14561.28. Excluded from confirmed totals.",
+        "enabled": true,
+        "height": 960
+      },
+      {
+        "theme": "light",
+        "copy": "We import confirmed trades. We may also save unverified opening balances for review, outside confirmed totals. Missing trade details, purchase dates and costs remain unknown. P&L uses buy and sale prices before fees. Repeated lots are skipped.",
+        "dialogWidth": 672,
+        "viewport": 768,
+        "withinViewport": true,
+        "wrapsInside": false,
+        "description": true,
+        "fieldset": "Statement details",
+        "visible": true,
+        "warning": "HEROMOTORS · 144 reported units · Scrip Level row 143. Reported market value ₹14561.28. Excluded from confirmed totals.",
+        "enabled": true,
+        "height": 1024
+      },
+      {
+        "theme": "light",
+        "copy": "We import confirmed trades. We may also save unverified opening balances for review, outside confirmed totals. Missing trade details, purchase dates and costs remain unknown. P&L uses buy and sale prices before fees. Repeated lots are skipped.",
+        "dialogWidth": 366,
+        "viewport": 390,
+        "withinViewport": true,
+        "wrapsInside": false,
+        "description": true,
+        "fieldset": "Statement details",
+        "visible": true,
+        "warning": "HEROMOTORS · 144 reported units · Scrip Level row 143. Reported market value ₹14561.28. Excluded from confirmed totals.",
+        "enabled": true,
+        "height": 844
+      },
+      {
+        "theme": "light",
+        "copy": "We import confirmed trades. We may also save unverified opening balances for review, outside confirmed totals. Missing trade details, purchase dates and costs remain unknown. P&L uses buy and sale prices before fees. Repeated lots are skipped.",
+        "dialogWidth": 296,
+        "viewport": 320,
+        "withinViewport": true,
+        "wrapsInside": false,
+        "description": true,
+        "fieldset": "Statement details",
+        "visible": true,
+        "warning": "HEROMOTORS · 144 reported units · Scrip Level row 143. Reported market value ₹14561.28. Excluded from confirmed totals.",
+        "enabled": true,
+        "height": 720,
+        "saved": {
+          "count": 1,
+          "quantity": 144,
+          "costKnown": false,
+          "entryDate": null,
+          "tradeId": null,
+          "executionId": null,
+          "entryPrice": 0,
+          "reason": true
+        }
+      }
+    ],
+    "issues": []
+  },
+  "admission": "Isolated React dialog, in-memory serialization and snapshot reload. No database writes.",
+  "reviewControls": "Warnings identify source row and reported amount. Summary-only units never contribute to confirmed cost or open P&L."
+}

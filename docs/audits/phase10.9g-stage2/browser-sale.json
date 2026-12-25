@@ -1,0 +1,82 @@
+{
+  "stored": [],
+  "surfaces": [
+    {
+      "seq": "sale",
+      "section": "export",
+      "text": "Export portfolio\n\n1 equity reconciled positions · 0 F&O · 0 open · 1 closed\n\nReconciled ledger\nRaw stored records\nCSV\n\nMatches the reconciled portfolio ledger, with source, exchange and cost/price status.\n\nExport CSV\nExcel (XLSX)\n\nReconciled ledger with 52-week low, invested value, current value, P&L and provenance.\n\nExport XLSX",
+      "inspectors": []
+    },
+    {
+      "seq": "sale",
+      "section": "holdings",
+      "text": "Portfolio-wide\nActive equities in INR. Broker filters apply only to the positions table.\nEquity value\nUnavailable\nPriced capital\nUnavailable\nUnrealised P&L\nUnavailable\nAwaiting quotes\n0 of 0 priced\nHoldings\nAll positions\nPortfolio Holdings\n\n1 positions · INR values · marks may be stored\n\nImport CSV/XLSX\nAll\nActive\nClosed\nOriginal\nSymbol\nQuantity\nAll columns\n\t\tTICKER\tAVG COST\tMARK / EXIT\tQTY\tINVESTED\tDAY %\tSTATUS\tP&L\tVALUE\n\t\n\t\nRELI\nRELIANCE\nNSE · INR\n\t₹100.00\t₹115.00\t2\t₹200\t—\tClosed ↑\t\n+₹30\n\t—",
+      "inspectors": [
+        "RELIANCE · NSE\n\nRELIANCE\n\nStatus\nClosed · profit\nSector\nUnclassified\nQuantity\n2\nEntry price\n₹100.00\nStored price\nUnavailable\nEntry date\nUnknown\nEdit position\nClose"
+      ],
+      "history": "Portfolio-wide\nActive equities in INR. Broker filters apply only to the positions table.\nEquity value\nUnavailable\nPriced capital\nUnavailable\nUnrealised P&L\nUnavailable\nAwaiting quotes\n0 of 0 priced\nHoldings\nAll positions\nAll positions\n\n1 position · 1 lot · open and closed · INR totals, native prices\n\nExport CSV\nDelete all history\nSearch\nStatus\nAll positions\nActive\nPartially sold\nClosed\nHistorical · unvalued\nRealised gain\nRealised loss\nUnrealised gain\nUnrealised loss\nUnknown cost\nBroker / source\nAll sources\nZerodha\nFrom\nFormat YYYY-MM-DD\nTo\nFormat YYYY-MM-DD\nTotal P&L\nAll\nIn gain\nIn loss\n\nDate range matches a position when any lot was entered or exited inside it. Status and gain/loss use counted lots only.\n\n1 of 1 positions shown. Sorted by Status, ascending.\n\nScroll for more columns\nPosition history, one row per position; expand a row to see its lots.\nLOTS\n\tPosition\n↕\n\tSOURCE\tStatus\n↑\n\tHeld\n↕\n\tSOLD\tAvg buy\n↕\n\tCMP\n↕\n\tInvested\n↕\n\tMarket value\n↕\n\tRealised\n↕\n\tUnrealised\n↕\n\tTotal P&L\n↕\n\tEntry\n↕\n\tExit\n↕\n\n\n\tRELIANCENSE · INR\nRELIANCE\n\tZerodha\tClosed\t—\t2\t₹100.00\t—\t₹200\t—\t+₹30\t—\t+₹30\t—\t—\nShowing 1–1 of 1 · 1 lot\nPrevious\nPage 1 of 1\nNext"
+    },
+    {
+      "seq": "sale",
+      "section": "overview",
+      "text": "Awaiting quotes · Values may include stored prices.\n\nPortfolio value\n0 of 0 equities included · Awaiting quotes\nUnavailable\nNo open equity · 0 open F&O excluded · 0 missing LTP\nEquity · INR\n—\nF&O gross · INR (0/0)\n—\nToday\nUnavailable\nToday's P&L\nUnavailable\nAwaiting quotes\n0 of 0 equities with a current-session quote\nUnrealised P&L\nUnavailable\nOn priced positions\nPriced capital\nUnavailable\n0 active · 1 closed equity\n0 priced · 0 unpriced\n0 open F&O\nEquity win rate\n100%\nEquity realised +₹30\nEquity wins 1 · Losses 0\nTop gainer and loser\n\nReturn since purchase · open holdings\n\nTop gainer\nNo holding in gain\nTop loser\nNo holding in loss\nDay movers\n\nNo current-session quote\n\nDay moves appear once a current-session quote is available.\n\nAsset mix\nEquity\n0 holdings\n—\nF&O\n0 open\n—\nWatchlist\n0 symbols\n0\n\nEquity at the current mark · F&O as open gross\n\nSector summary\n\nNo sector exposure yet.\n\nSector details\nHoldings breakdown\nLargest priced equities · Outline = cost · Fill = value\nCompare\nValue\nInvested\nP&L\nNo priced active holdings for this breakdown.\nSector weights\nDetails\nNo sector exposure yet.\nCurrent holdings\nView all\nASSET\nQTY\nAVG\nMARK\nP&L\nNo active holdings. Add a position\nWatchlist\n+ Add\n\nStored prices are historical · Only current quotes can trigger signals\n\nNothing on your watchlist yet. Add a symbol\nAI insights\nAdd holdings to get an AI review of risk and allocation.\nReview observations\nPrice alerts · 0 saved\nPrice chart\n1d\n5d\n1mo\nAdd an active position to view its price chart.",
+      "inspectors": []
+    },
+    {
+      "seq": "sale",
+      "section": "analytics",
+      "text": "Trade Performance\n\nBased on 1 priced equity exits\n\nAnalytics\nWin Rate\n\n100.0%\n\n1 closed trades\n\nAvg Profit / Trade\n\n+₹30\n\nper winning trade\n\nAvg Loss / Trade\n\n—\n\nper losing trade\n\nRisk / Reward\n\n—\n\nreward to risk\n\nLargest Win\n\n+₹30\n\nsingle best trade\n\nLargest Loss\n\n—\n\nsingle worst trade\n\nTotal Trades\n\n1\n\n1 closed\n\nAvg Holding\n\n—\n\ndays per trade\n\nRisk Analysis\nAll values in ₹ INR",
+      "inspectors": []
+    },
+    {
+      "seq": "sale",
+      "section": "history",
+      "text": "Trade History\n\n1 completed trades\n\n7 Days\n30 Days\nAll Time\nTICKER\tSTOCK NAME\tENTRY (₹)\tEXIT (₹)\tQTY\tP&L (₹)\tP&L %\tTRADING DAYS HELD\tRESULT\nRELIANCE\tRELIANCE\t₹100.0\t₹115.00\t2\t+₹30.00\t+15.00%\t—\t✅ Profit",
+      "inspectors": []
+    }
+  ],
+  "exports": [
+    {
+      "seq": "sale",
+      "mode": "Raw stored records",
+      "format": "CSV",
+      "file": "sale-Raw.csv"
+    },
+    {
+      "seq": "sale",
+      "mode": "Raw stored records",
+      "format": "XLSX",
+      "file": "sale-Raw.xlsx"
+    },
+    {
+      "seq": "sale",
+      "mode": "Reconciled ledger",
+      "format": "CSV",
+      "file": "sale-Reconciled.csv"
+    },
+    {
+      "seq": "sale",
+      "mode": "Reconciled ledger",
+      "format": "XLSX",
+      "file": "sale-Reconciled.xlsx"
+    }
+  ],
+  "issues": [],
+  "checks": [
+    {
+      "salePreview": "Import statement file\n\nChoose a Groww or Zerodha equity statement, or use the portfolio template. Review the source, dates, and exchange before importing.\n\nZerodha.csv\n\nSupports .csv and .xlsx files\n\nDownload template CSV\nStatement details\nBroker\nChoose broker\nGroww\nZerodha\n\nThe file does not identify its broker. Confirm the source.\n\nExchange for ambiguous listings\nSkip unresolved\nNSE\nBSE\n\nWe import confirmed trades. We may also save unverified opening balances for review, outside confirmed totals. Missing trade details, purchase dates and costs remain unknown. P&L uses buy and sale prices before fees. Repeated lots are skipped.\n\n1 row have no purchase date; missing dates remain unknown and are never replaced with today's import date.\n\n1 trade ready to import\nTicker\tName\tMarket\tEntry date\tEntry\tCMP\tQty\tStatus\tSale price\nRELIANCE\tRELIANCE\tNSE · INR\tUnknown\t₹100.00\t—\t2\tClosed · profit\t₹115.00\nImport 1 Trade\nClose"
+    },
+    {
+      "seq": "sale",
+      "reloaded": {
+        "rows": 1,
+        "controls": 0,
+        "sale": [
+          "Sold Profit",
+          230,
+          115
+        ]
+      }
+    }
+  ]
+}

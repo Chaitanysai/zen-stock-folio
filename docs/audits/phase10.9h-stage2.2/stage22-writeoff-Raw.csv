@@ -1,0 +1,2 @@
+﻿Source,Source section,Source row,Source observations,Quarantine evidence,Exclusion Reason,Counted,Reconciliation Status,Effective Counted Quantity
+zerodha,Sheet1,2,"[""909c4262f2aa86ba228145fa5efd475e8842655b05b228f2359d4e823ab7bd5b"",""zerodha"","""",""quarantine""]","[[""Symbol"",""RELIANCE""],[""Exchange"",""NSE""],[""Quantity"",""3""],[""Buy Price"",""83""],[""Buy Value"",""249""],[""SaleValue"",""0""],[""Realised P&L"",""-249""]]",Row 2 RELIANCE: Zero sale proceeds with reported realised P&L -249 requires write-off review. Saved as quarantine evidence.,No,Quarantined,0

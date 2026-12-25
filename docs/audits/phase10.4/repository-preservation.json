@@ -1,0 +1,89 @@
+{
+  "cwd": "E:\\workspace\\ZenFolio-V2-Release",
+  "branch": "release/zenfolio-c2",
+  "head": "d884a58729435e906b24c9399b264dc665ff2c46",
+  "staged": "",
+  "statusSameOutsideEvidence": true,
+  "pathsCompared": 2267,
+  "drift": [],
+  "baseline": {
+    "count": 2127,
+    "missing": []
+  },
+  "recovered": {
+    "count": 220,
+    "missing": [],
+    "changedSince10": [
+      "src/components/PortfolioTable.test.tsx",
+      "src/components/PortfolioTable.tsx",
+      "src/pages/Index.test.tsx",
+      "src/pages/Index.tsx",
+      "src/styles/c2.css",
+      "functions/api/assistant/_lib/context.ts",
+      "functions/api/assistant/_lib/tools/portfolio.ts",
+      "functions/api/brokers/_lib/providers/groww.test.ts",
+      "functions/api/brokers/_lib/providers/groww.ts",
+      "functions/api/brokers/_lib/providers/upstox.ts",
+      "functions/api/brokers/_lib/providers/zerodha.ts",
+      "src/components/history/PositionHistoryTable.tsx",
+      "src/components/history/positionHistory.ts",
+      "src/lib/brokers/contracts.ts",
+      "src/lib/brokers/merge.test.ts",
+      "src/lib/brokers/merge.ts",
+      "src/lib/portfolio/pnlCharts.ts",
+      "src/lib/portfolio/positions.test.ts",
+      "src/lib/portfolio/positions.ts",
+      "src/lib/portfolio/summaryTiles.ts"
+    ]
+  },
+  "start103": 2219,
+  "changed103": 20,
+  "mismatch103": [],
+  "other103": [],
+  "extra": [],
+  "historicalExclusionManifest": false,
+  "archives": [
+    {
+      "name": "zf103.zip",
+      "count": 35,
+      "hash": "AA21DB2928902474D5092BB80059BD5E363FCC3FA02C0EB9C63F529608E5332A",
+      "bad": 0
+    },
+    {
+      "name": "phase10.3-evidence.zip",
+      "count": 49,
+      "hash": "6917AC86667430529FF103EC0CFCBA6DAF32979AC888EAE42288A72D354F3D1A",
+      "bad": 0
+    }
+  ],
+  "reports": [
+    {
+      "f": "docs/audits/phase10/INDEPENDENT-ACCEPTANCE.md",
+      "lines": 178,
+      "sha256": "d936f90b77341976b8474c23f2274f1a1c1dd8ad0487e08c6b0b1cf0c582b316"
+    },
+    {
+      "f": "docs/audits/phase10.1/REMEDIATION-REPORT.md",
+      "lines": 197,
+      "sha256": "c29a34aa6ed8a4ff291a9c26d96418a9827da8bf97558fd1826b6fc125a37f34"
+    },
+    {
+      "f": "docs/audits/phase10.2/INDEPENDENT-ACCEPTANCE.md",
+      "lines": 194,
+      "sha256": "66b148877be6b40b2118f9e22a3a261792130168416e8d4d093063b2bf88a6be"
+    },
+    {
+      "f": "docs/audits/phase10.3/REMEDIATION-REPORT.md",
+      "lines": 80,
+      "sha256": "5fd9ea5581fd354b6b12601feeb34ec47c2d745073186aaa05626609c85e91a6"
+    }
+  ],
+  "absent103": [
+    "docs/audits/phase10.3/cross-surface-reconciliation.json",
+    "docs/audits/phase10.3/export-verification.json",
+    "docs/audits/phase10.3/security-regression.json",
+    "docs/audits/phase10.3/npm-audit-fresh.json",
+    "docs/audits/phase10.3/openspec-investigation.md",
+    "docs/audits/phase10.3/remaining-blockers.json"
+  ]
+}

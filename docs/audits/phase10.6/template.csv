@@ -1,0 +1,4 @@
+Ticker,Stock Name,Market,Currency,Entry Date,Entry Price,CMP,Quantity,Exit Price,Exit Date,Status
+NODATE,Test,NSE,INR,,100,120,10,130,2026-01-04,Sold Profit
+NODATE,Test,NSE,INR,,100,120,10,,,Active
+BADSTATE,Test,NSE,INR,,100,120,10,,,VOID

@@ -1,0 +1,33 @@
+{
+  "phase": "10.9H-stage1",
+  "generatedAt": "2026-12-25T00:00:00+05:30",
+  "status": "INVESTIGATION COMPLETE - OWNER REVIEW PENDING",
+  "financialDefectsConfirmed": {
+    "P1": [
+      "H01 SaleProceeds (and the wider unregistered compact sale header family) is admitted as an open acquisition; value discarded",
+      "H02 duplicate summary / order-dependent reconciliation flips 144-unit HEROMOTORS between confirmed and unresolved"
+    ],
+    "P2": [
+      "H03 contradictory broker-reported realised P&L admitted without a reconciliation status when Buy Value is absent",
+      "H04 Dashboard KPI row shifted by one grid row (~548–568 px) whenever a lot notice renders; orphaned 'Review them in Holdings' wording"
+    ]
+  },
+  "notFinancialDefects": [
+    "Firebase production configuration unavailable (release/build limitation)"
+  ],
+  "governanceHistorical": [
+    "c2-production-integration",
+    "fno-direction-costs",
+    "phase6a-integrity",
+    "phase7a-remediation",
+    "zf005-design-governance",
+    "zf007b-shell"
+  ],
+  "unresolvedUncertainties": [
+    "Exact pixel delta (548 in this probe vs 568 in Stage 3) differs by probe data state; mechanism confirmed for both",
+    "Whether the owner wants unregistered sale-side headers to be quarantined (preferred) or mapped; behaviour proposal only",
+    "Whether evidence persistence needs a schema extension or can be reconstructed deterministically from stored fields in every case",
+    "Whether the original 10.9A archive inventory hash discrepancy for stage2.patch was ever a copy error or a later edit; not created by this stage and not repaired"
+  ],
+  "nextStep": "Owner review of this Stage 1 package. No Stage 2, no Phase 10.10, no implementation without explicit authorization."
+}

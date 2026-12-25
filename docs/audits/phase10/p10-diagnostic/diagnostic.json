@@ -1,0 +1,19 @@
+{
+ "counts": {
+  "error Failed to load resource access": 1,
+  "error Failed to load resource connections": 1,
+  "error Failed to load resource quotes": 2,
+  "error Failed to load resource candles": 4,
+  "warning width recharts.js": 2,
+  "error Failed to load resource indexhistory": 2,
+  "error 503 indexHistoryApi.ts": 2,
+  "error Failed to load resource news": 1,
+  "error Failed to load resource ai": 1,
+  "error 503 api.ts": 1,
+  "error Failed to load resource providers": 1
+ },
+ "animation": "none",
+ "tabEscape": true,
+ "errors": [],
+ "blocked": []
+}

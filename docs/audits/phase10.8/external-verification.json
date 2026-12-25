@@ -1,0 +1,8 @@
+{
+  "items": [
+    { "id": "X01", "name": "Imported-password staging rehearsal", "status": "OWNER ACTION REQUIRED", "evidence": "authImport.emulator.test.ts skips client sign-in check due to documented firebase-tools auth emulator importUsers limitation (reproduced on 13.29.2, 14.11.0, 15.34.1)." },
+    { "id": "X02", "name": "Authorized broker sandbox and licensing", "status": "OWNER ACTION REQUIRED", "evidence": "No live broker credentials or real Upstox/Dhan statement fixtures available." },
+    { "id": "X03", "name": "Physical iOS/Android and screen-reader testing", "status": "NOT VERIFIED", "evidence": "Tested on headless desktop Chromium viewports and 200% tab zoom only." },
+    { "id": "X04", "name": "Full colour-vision and high-contrast certification", "status": "NOT VERIFIED", "evidence": "No full CVD/forced-colors certification suite run." }
+  ]
+}

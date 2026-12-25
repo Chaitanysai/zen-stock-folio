@@ -1,0 +1,42 @@
+{
+  "cwd": "E:\\workspace\\ZenFolio-V2-Release",
+  "branch": "release/zenfolio-c2",
+  "head": "d884a58729435e906b24c9399b264dc665ff2c46",
+  "staged": "",
+  "statusMatch": true,
+  "count": 3511,
+  "changes": [],
+  "priorDelta": [],
+  "inputsMatch": true,
+  "inputs": {
+    "ZERODHA": "ea4734bf7733056b21fa67281faf345a79bad5d9d356d1cf411160271cbdbad8",
+    "GROWW": "e9369c82cbab3bea175495cb15256aa1d6b2e8fde161b6a92156e59158875fce",
+    "SAN-GROWW-TL-109C": "96e57e4a41d004446bf8ea34e30f57a6690be75d37f66091b1fba9439fd43ced",
+    "SAN-GROWW-SL-109C": "502ee0e8cdec1a6f4866dbe90ff8ea80140371dddfbbe2912a4e8547a52ec2da",
+    "SAN-ZERODHA-EQ-109C": "0160e53ebb512d59782791945110cd83361944bdc80865db361a1ed55705f750",
+    "MAP-SOURCE-ROWS-109C": "6722329c61b9ee8afafadb6b1b9d0ec434985a88a10887a4af731f148eb05d5a"
+  },
+  "phases": {
+    "phase10.9e": 19,
+    "phase10.9f": 19,
+    "phase10.9f-stage2": 59,
+    "phase10.9f-stage2.1": 24,
+    "phase10.9f-stage2.2": 30,
+    "phase10.9f-stage3": 47
+  },
+  "archivePaths": [
+    [
+      "docs/audits/phase10.3/phase10.3-evidence.zip",
+      "6917ac86667430529ff103ec0cfcba6daf32979ac888eae42288a72d354f3d1a"
+    ],
+    [
+      "docs/audits/phase10.4/phase10.4-evidence.zip",
+      "77d228b2893a8d955ef570e70caf28ebcfec98c92224795bbcbe9d9e29d28a16"
+    ]
+  ],
+  "existingInvestigation": {
+    "repository-checkpoint.json": "e50605315b8b4d242b7691fe7b39422692d573cac3b37c98d4e458916cb7ca3d",
+    "run.json": "913cb9715ac4320f01dd1e7d5ba2c3828b1a862c20fc1b9c816211ac09cb8a26",
+    "focused.log": "8e87de5af4093bb191498451170c338c5fee91247c44b55c88bc3ac9358331d7"
+  }
+}

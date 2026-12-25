@@ -1,0 +1,480 @@
+{
+  "customSummary": {
+    "active": [
+      [
+        "JPL",
+        6
+      ],
+      [
+        "BASIS",
+        3
+      ],
+      [
+        "UNPRICED",
+        2
+      ],
+      [
+        "USDONE",
+        2
+      ],
+      [
+        "HERO",
+        5
+      ],
+      [
+        "KEPT",
+        9
+      ]
+    ],
+    "sales": [
+      [
+        "JPL",
+        4
+      ],
+      [
+        "RELIANCE",
+        4
+      ],
+      [
+        "TWIN",
+        10
+      ],
+      [
+        "OVER",
+        13
+      ],
+      [
+        "LOSS",
+        2
+      ],
+      [
+        "FULL",
+        10
+      ]
+    ],
+    "allocations": [
+      [
+        1,
+        0
+      ],
+      [
+        21,
+        20
+      ]
+    ],
+    "issues": [
+      {
+        "index": 2,
+        "kind": "ambiguous-overlap",
+        "ticker": "RELIANCE",
+        "historyOnly": false
+      },
+      {
+        "index": 4,
+        "kind": "ambiguous-overlap",
+        "ticker": "TWIN",
+        "historyOnly": false
+      },
+      {
+        "index": 5,
+        "kind": "ambiguous-overlap",
+        "ticker": "TWIN",
+        "historyOnly": false
+      },
+      {
+        "index": 7,
+        "kind": "missing-parent",
+        "ticker": "DANGLING",
+        "historyOnly": false
+      },
+      {
+        "index": 8,
+        "kind": "missing-parent",
+        "ticker": "DANGLING",
+        "historyOnly": false
+      },
+      {
+        "index": 9,
+        "kind": "conflicting-sale",
+        "ticker": "REVISION",
+        "historyOnly": false
+      },
+      {
+        "index": 10,
+        "kind": "conflicting-sale",
+        "ticker": "REVISION",
+        "historyOnly": false
+      },
+      {
+        "index": 11,
+        "kind": "conflicting-sale",
+        "ticker": "REVISION",
+        "historyOnly": false
+      },
+      {
+        "index": 12,
+        "kind": "over-closed",
+        "ticker": "OVER",
+        "historyOnly": false
+      },
+      {
+        "index": 19,
+        "kind": "duplicate",
+        "ticker": "HERO",
+        "historyOnly": false
+      },
+      {
+        "index": 20,
+        "kind": "superseded",
+        "ticker": "FULL",
+        "historyOnly": false
+      }
+    ],
+    "confirmedValueInr": 2580,
+    "pricedCapitalInr": 1748,
+    "unrealisedInr": 472,
+    "realisedInr": 1190,
+    "combinedInr": 1662
+  },
+  "phase105HistorySummary": {
+    "active": [
+      [
+        "JPL",
+        6
+      ],
+      [
+        "HEROMOTORS",
+        10
+      ],
+      [
+        "STALE",
+        10
+      ],
+      [
+        "BASIS",
+        10
+      ],
+      [
+        "COST",
+        10
+      ],
+      [
+        "UPDATED",
+        10
+      ]
+    ],
+    "sales": [
+      [
+        "JPL",
+        4
+      ],
+      [
+        "FULL",
+        10
+      ],
+      [
+        "OVER",
+        12
+      ],
+      [
+        "REVIEW",
+        4
+      ],
+      [
+        "RELIANCE",
+        4
+      ],
+      [
+        "TWIN",
+        10
+      ]
+    ],
+    "allocations": [
+      [
+        1,
+        0
+      ],
+      [
+        3,
+        2
+      ]
+    ],
+    "issues": [
+      {
+        "index": 2,
+        "kind": "superseded",
+        "ticker": "FULL",
+        "historyOnly": false
+      },
+      {
+        "index": 4,
+        "kind": "over-closed",
+        "ticker": "OVER",
+        "historyOnly": false
+      },
+      {
+        "index": 6,
+        "kind": "ambiguous-overlap",
+        "ticker": "REVIEW",
+        "historyOnly": false
+      },
+      {
+        "index": 9,
+        "kind": "duplicate",
+        "ticker": "HEROMOTORS",
+        "historyOnly": false
+      },
+      {
+        "index": 14,
+        "kind": "ambiguous-overlap",
+        "ticker": "RELIANCE",
+        "historyOnly": false
+      },
+      {
+        "index": 16,
+        "kind": "ambiguous-overlap",
+        "ticker": "TWIN",
+        "historyOnly": false
+      },
+      {
+        "index": 17,
+        "kind": "ambiguous-overlap",
+        "ticker": "TWIN",
+        "historyOnly": false
+      },
+      {
+        "index": 19,
+        "kind": "missing-parent",
+        "ticker": "DANGLING",
+        "historyOnly": false
+      },
+      {
+        "index": 20,
+        "kind": "missing-parent",
+        "ticker": "DANGLING",
+        "historyOnly": false
+      },
+      {
+        "index": 21,
+        "kind": "conflicting-sale",
+        "ticker": "REVISION",
+        "historyOnly": false
+      },
+      {
+        "index": 22,
+        "kind": "conflicting-sale",
+        "ticker": "REVISION",
+        "historyOnly": false
+      },
+      {
+        "index": 23,
+        "kind": "conflicting-sale",
+        "ticker": "REVISION",
+        "historyOnly": false
+      }
+    ],
+    "confirmedValueInr": 5570,
+    "pricedCapitalInr": 3600,
+    "unrealisedInr": 770,
+    "realisedInr": 1320,
+    "combinedInr": 2090
+  },
+  "heroDuplicate": {
+    "active": [
+      [
+        "HEROMOTOCO",
+        5
+      ]
+    ],
+    "sales": [],
+    "allocations": [],
+    "issues": [
+      {
+        "index": 1,
+        "kind": "duplicate",
+        "ticker": "HEROMOTOCO",
+        "historyOnly": false
+      }
+    ],
+    "confirmedValueInr": 600,
+    "pricedCapitalInr": 500,
+    "unrealisedInr": 100,
+    "realisedInr": 0,
+    "combinedInr": 100
+  },
+  "jplPartial": {
+    "active": [
+      [
+        "JPL",
+        6
+      ]
+    ],
+    "sales": [
+      [
+        "JPL",
+        4
+      ]
+    ],
+    "allocations": [
+      [
+        1,
+        0
+      ]
+    ],
+    "issues": [],
+    "confirmedValueInr": 720,
+    "pricedCapitalInr": 600,
+    "unrealisedInr": 120,
+    "realisedInr": 120,
+    "combinedInr": 240
+  },
+  "jplComplete": {
+    "active": [],
+    "sales": [
+      [
+        "JPL",
+        10
+      ]
+    ],
+    "allocations": [
+      [
+        1,
+        0
+      ]
+    ],
+    "issues": [
+      {
+        "index": 0,
+        "kind": "superseded",
+        "ticker": "JPL",
+        "historyOnly": false
+      }
+    ],
+    "confirmedValueInr": 0,
+    "pricedCapitalInr": 0,
+    "unrealisedInr": 0,
+    "realisedInr": 300,
+    "combinedInr": 300
+  },
+  "overClosed": {
+    "active": [],
+    "sales": [
+      [
+        "OVER",
+        13
+      ]
+    ],
+    "allocations": [],
+    "issues": [
+      {
+        "index": 0,
+        "kind": "over-closed",
+        "ticker": "OVER",
+        "historyOnly": false
+      }
+    ],
+    "confirmedValueInr": 0,
+    "pricedCapitalInr": 0,
+    "unrealisedInr": 0,
+    "realisedInr": 390,
+    "combinedInr": 390
+  },
+  "twinAmbiguous": {
+    "active": [],
+    "sales": [
+      [
+        "TWIN",
+        10
+      ]
+    ],
+    "allocations": [],
+    "issues": [
+      {
+        "index": 0,
+        "kind": "ambiguous-overlap",
+        "ticker": "TWIN",
+        "historyOnly": false
+      },
+      {
+        "index": 1,
+        "kind": "ambiguous-overlap",
+        "ticker": "TWIN",
+        "historyOnly": false
+      }
+    ],
+    "confirmedValueInr": 0,
+    "pricedCapitalInr": 0,
+    "unrealisedInr": 0,
+    "realisedInr": 300,
+    "combinedInr": 300
+  },
+  "undatedZerodha": {
+    "active": [],
+    "sales": [
+      [
+        "RELIANCE",
+        4
+      ]
+    ],
+    "allocations": [],
+    "issues": [
+      {
+        "index": 0,
+        "kind": "ambiguous-overlap",
+        "ticker": "RELIANCE",
+        "historyOnly": false
+      }
+    ],
+    "confirmedValueInr": 0,
+    "pricedCapitalInr": 0,
+    "unrealisedInr": 0,
+    "realisedInr": 120,
+    "combinedInr": 120
+  },
+  "unknownCost": {
+    "investedInr": null,
+    "valueInr": 360,
+    "pricePnlInr": null,
+    "fxPnlInr": null,
+    "fxEstimated": false,
+    "pricedCount": 1,
+    "unpricedCount": 0,
+    "costKnownCount": 0,
+    "unknownCostCount": 1,
+    "usdExposureInr": 0,
+    "incomplete": false
+  },
+  "unknownPrice": {
+    "investedInr": 0,
+    "valueInr": 0,
+    "pricePnlInr": 0,
+    "fxPnlInr": null,
+    "fxEstimated": false,
+    "pricedCount": 0,
+    "unpricedCount": 1,
+    "costKnownCount": 0,
+    "unknownCostCount": 0,
+    "usdExposureInr": 0,
+    "incomplete": false
+  },
+  "fno": [
+    {
+      "side": "short",
+      "gross": 324,
+      "net": 307,
+      "status": "Closed Profit"
+    },
+    {
+      "side": "long",
+      "gross": -324,
+      "net": -341,
+      "status": "Closed Loss"
+    },
+    {
+      "side": null,
+      "gross": null,
+      "net": null,
+      "status": "Closed"
+    }
+  ]
+}

@@ -1,0 +1,278 @@
+﻿{
+    "phase":  "10.7A",
+    "verifiedAt":  "2026-12-24T14:18:32.7478916+05:30",
+    "repository":  "E:/workspace/ZenFolio-V2-Release",
+    "branch":  "release/zenfolio-c2",
+    "expectedBranch":  "release/zenfolio-c2",
+    "branchMatches":  true,
+    "head":  "d884a58729435e906b24c9399b264dc665ff2c46",
+    "expectedHead":  "d884a58729435e906b24c9399b264dc665ff2c46",
+    "headMatches":  true,
+    "stagedFiles":  [
+
+                    ],
+    "indexEmpty":  true,
+    "sourceAndTestFilesChecked":  33,
+    "mismatches":  [
+
+                   ],
+    "allCheckedFilesUnchanged":  true,
+    "authorizedAdditionsOnly":  "docs/audits/phase10.7a/",
+    "tempHarnessOutsideRepo":  "%TEMP%/zf107a/ (not inside tracked repository)",
+    "previousAuditsModified":  false,
+    "gitHistoryModified":  false,
+    "deliverablesBeforePreservationFile":  [
+                                               {
+                                                   "name":  "component-comparison.json",
+                                                   "bytes":  27334
+                                               },
+                                               {
+                                                   "name":  "date-normalization-comparison.json",
+                                                   "bytes":  5699
+                                               },
+                                               {
+                                                   "name":  "f106-reproduction.json",
+                                                   "bytes":  8727
+                                               },
+                                               {
+                                                   "name":  "financial-invariants-comparison.json",
+                                                   "bytes":  5561
+                                               },
+                                               {
+                                                   "name":  "git-history-analysis.md",
+                                                   "bytes":  7607
+                                               },
+                                               {
+                                                   "name":  "LEGACY-ARCHITECTURE-INVESTIGATION.md",
+                                                   "bytes":  21444
+                                               },
+                                               {
+                                                   "name":  "legacy-source-inventory.json",
+                                                   "bytes":  8867
+                                               },
+                                               {
+                                                   "name":  "legacy-v2-results.json",
+                                                   "bytes":  7893
+                                               },
+                                               {
+                                                   "name":  "reconciliation-algorithm-comparison.json",
+                                                   "bytes":  7214
+                                               },
+                                               {
+                                                   "name":  "recovery-recommendations.json",
+                                                   "bytes":  12945
+                                               },
+                                               {
+                                                   "name":  "remaining-unknowns.json",
+                                                   "bytes":  3285
+                                               },
+                                               {
+                                                   "name":  "status-normalization-comparison.json",
+                                                   "bytes":  5366
+                                               },
+                                               {
+                                                   "name":  "transaction-model-comparison.json",
+                                                   "bytes":  6055
+                                               }
+                                           ],
+    "checkedFiles":  [
+                         {
+                             "path":  "src/lib/portfolio/positions.ts",
+                             "sha256":  "2AE4D29C74E639743FC5067DC9410B3655CF0323C37C1FBDA8ACD3DB3FF333CD",
+                             "bytes":  17332,
+                             "unchanged":  true
+                         },
+                         {
+                             "path":  "src/lib/statementImport.ts",
+                             "sha256":  "78C976524041B627CC414FE82BD7908E51B4AF2AC2F969C7E49FD289A544F2A4",
+                             "bytes":  28184,
+                             "unchanged":  true
+                         },
+                         {
+                             "path":  "src/lib/portfolio/csvImport.ts",
+                             "sha256":  "77DA766CA0872F48875B2B039D62055350DCEA9F2663E0D6FB573BAA976847D1",
+                             "bytes":  7367,
+                             "unchanged":  true
+                         },
+                         {
+                             "path":  "src/lib/portfolio/manual.ts",
+                             "sha256":  "FDD0EFE0C589FCDAF1C8A74BFCAB99EF6318F0326954B7DDEFFCD468C3B7BBAC",
+                             "bytes":  2885,
+                             "unchanged":  true
+                         },
+                         {
+                             "path":  "src/lib/portfolio/fifo.ts",
+                             "sha256":  "736BC16093D68072171B4747916050B0F485A30D9D579232319AF541D2C74402",
+                             "bytes":  4775,
+                             "unchanged":  true
+                         },
+                         {
+                             "path":  "src/lib/portfolio/syncPlan.ts",
+                             "sha256":  "35AA6B99FF9F012391E5DD17C34CFDE467E45E5F58CACF4F09D7686D18CA61AE",
+                             "bytes":  17342,
+                             "unchanged":  true
+                         },
+                         {
+                             "path":  "src/lib/portfolio/valuation.ts",
+                             "sha256":  "062BA4E9339EDF76EB4F2EAD6544121BB1540AC5228952FA4FBB13AF1E9F1DBC",
+                             "bytes":  18871,
+                             "unchanged":  true
+                         },
+                         {
+                             "path":  "src/lib/portfolio/calculations.ts",
+                             "sha256":  "CCB591A024F970EB0933FA82E9B09881C64A3B3A307FF572D71B2811B919AB19",
+                             "bytes":  2727,
+                             "unchanged":  true
+                         },
+                         {
+                             "path":  "src/lib/portfolio/pnlCharts.ts",
+                             "sha256":  "C1095F4D77C708BEE5EF662A806F3FC088048C1AC1CCBE8EB689EE5C34EFEF21",
+                             "bytes":  8039,
+                             "unchanged":  true
+                         },
+                         {
+                             "path":  "src/lib/portfolio/summaryTiles.ts",
+                             "sha256":  "F18E30456EA98EC24DAD3076F3BE968939FAAC81BACB2E46FF9087278524A94A",
+                             "bytes":  4761,
+                             "unchanged":  true
+                         },
+                         {
+                             "path":  "src/lib/portfolio/workbookGuard.ts",
+                             "sha256":  "FE700CBCC55141E327162BCC6D493BC282DC58D2899ACB44F705CF92D282741C",
+                             "bytes":  5729,
+                             "unchanged":  true
+                         },
+                         {
+                             "path":  "src/lib/data/parseSnapshot.ts",
+                             "sha256":  "937B40627EEFB7CCE34C9F602471AA5CD6ECF090F7DD59F9A5100BF74FB7A41F",
+                             "bytes":  3112,
+                             "unchanged":  true
+                         },
+                         {
+                             "path":  "src/lib/data/firestorePortfolioStore.ts",
+                             "sha256":  "9E2904DA4758C4A4716D3BB8A786258C7D34CAC904CA10C00F9771A13A7FF9B8",
+                             "bytes":  3265,
+                             "unchanged":  true
+                         },
+                         {
+                             "path":  "src/lib/brokers/merge.ts",
+                             "sha256":  "11B901373DCD5484B7673B59073063EDD57901B27AB90EF2E2342117553FAFA6",
+                             "bytes":  8440,
+                             "unchanged":  true
+                         },
+                         {
+                             "path":  "src/lib/brokers/contracts.ts",
+                             "sha256":  "B17A8078ABC104888569BE7DC026592A3F4AC1BD842DEC0573E26F63C54CD884",
+                             "bytes":  11281,
+                             "unchanged":  true
+                         },
+                         {
+                             "path":  "src/components/ImportTradesDialog.tsx",
+                             "sha256":  "DF90ED3FCC3A34177BE0E7CF14510C4D0CDC3EB21079E8E37D59E0BE854C5E6A",
+                             "bytes":  14227,
+                             "unchanged":  true
+                         },
+                         {
+                             "path":  "src/components/ExportPortfolio.tsx",
+                             "sha256":  "2A3974D25578C0AFDB3FA39982220B02A08C23EECFE5F0EF63B5A24FF028B499",
+                             "bytes":  13610,
+                             "unchanged":  true
+                         },
+                         {
+                             "path":  "src/components/dashboard/PnlCharts.tsx",
+                             "sha256":  "40E22B39DBEFBCD3D63A2BC8D6EB8B209AFB4346B0F7F7BAB1DB5380969BEC55",
+                             "bytes":  15461,
+                             "unchanged":  true
+                         },
+                         {
+                             "path":  "src/components/PortfolioTable.tsx",
+                             "sha256":  "C334EB88FC328B14A5594A191A5820241C59287726012217F627676C44FAB766",
+                             "bytes":  22618,
+                             "unchanged":  true
+                         },
+                         {
+                             "path":  "src/components/TradeHistory.tsx",
+                             "sha256":  "A84A1EC9CE231EF68425B0BE06CDCC4B262CC69405E950DDDF0B615E96774ED4",
+                             "bytes":  8153,
+                             "unchanged":  true
+                         },
+                         {
+                             "path":  "src/components/TradeAnalytics.tsx",
+                             "sha256":  "F5FE4A12E6774C4DB7152F98408C93980BB5EAD849B6175BC7FE1A38F9380319",
+                             "bytes":  5056,
+                             "unchanged":  true
+                         },
+                         {
+                             "path":  "src/components/history/PositionHistoryTable.tsx",
+                             "sha256":  "9DACE604799A1B7BA556F014AACFAD1B394ECFE97E35FEAB8AB16B72105D8BE3",
+                             "bytes":  29661,
+                             "unchanged":  true
+                         },
+                         {
+                             "path":  "src/components/history/positionHistory.ts",
+                             "sha256":  "AB72687E6642DB4A1D000DF93C7C942992AB3902A820FA09F2997AB1C630EC08",
+                             "bytes":  18854,
+                             "unchanged":  true
+                         },
+                         {
+                             "path":  "src/components/transactionForm.ts",
+                             "sha256":  "2AC3C3A30F74A153C48D12BDAD1F24FBF9DF6696A4BAA5DD794814087F702DB5",
+                             "bytes":  2983,
+                             "unchanged":  true
+                         },
+                         {
+                             "path":  "src/data/sampleData.ts",
+                             "sha256":  "4451F81F7C4C5AEA06BB2898C3B54096D7EDD37294468A37D76B0B9FB975E887",
+                             "bytes":  24776,
+                             "unchanged":  true
+                         },
+                         {
+                             "path":  "src/pages/Index.tsx",
+                             "sha256":  "FD47AF5C1167DEDDAD6C92F120DA4F827DEB4E62775974F1BB8A9999B979E151",
+                             "bytes":  97175,
+                             "unchanged":  true
+                         },
+                         {
+                             "path":  "src/lib/portfolio/positions.test.ts",
+                             "sha256":  "0E5E89461F0395DB1FD3DCF5BA1E1E4ADA5D671930F5195D115E6A391B035FD9",
+                             "bytes":  15232,
+                             "unchanged":  true
+                         },
+                         {
+                             "path":  "src/lib/statementImport.test.ts",
+                             "sha256":  "24468C9D42CE101CAE6813CDC158F8F737EE778E55EA0F53C17CF656925C70EE",
+                             "bytes":  4781,
+                             "unchanged":  true
+                         },
+                         {
+                             "path":  "src/lib/portfolio/csvImport.test.ts",
+                             "sha256":  "5B73952956C59B06BDED98D88F907DD2E0AAC510E7579297307922A0682BD91A",
+                             "bytes":  3464,
+                             "unchanged":  true
+                         },
+                         {
+                             "path":  "src/lib/portfolio/manual.test.ts",
+                             "sha256":  "953E4FF51BDC1B537E1611B5017C46DEDE7755D5F8A7C2D8DD4445A0F8A413CA",
+                             "bytes":  3305,
+                             "unchanged":  true
+                         },
+                         {
+                             "path":  "src/lib/data/parseSnapshot.test.ts",
+                             "sha256":  "68ACDFF96687198560508C54819D204C881FE180341E8FEAFD740AC69C725478",
+                             "bytes":  3793,
+                             "unchanged":  true
+                         },
+                         {
+                             "path":  "src/components/ExportPortfolio.test.tsx",
+                             "sha256":  "ECB7112CF807FEC3B737742BCF91C6B0E60E2FB0FC08DEDEBDECCF58CD6FDEDD",
+                             "bytes":  8764,
+                             "unchanged":  true
+                         },
+                         {
+                             "path":  "src/pages/Index.test.tsx",
+                             "sha256":  "B15A836ADDBB6D686615EE2EAB340A2B79D8C8230C989179BCF80CFB0F23082E",
+                             "bytes":  31544,
+                             "unchanged":  true
+                         }
+                     ]
+}

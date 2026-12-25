@@ -1,0 +1,410 @@
+{
+  "heromotorsDup": {
+    "label": "heromotorsDup",
+    "reconciled": {
+      "csv": [
+        "Ticker,Stock Name,Sector,Entry Date,Entry Price,CMP,52W High,52W Low,Quantity,Exit Price,Exit Date,Status,Currency,Invested Value,Current/Final Value,P&L,Open Value INR,Coverage,Market,Source,Trade ID,Counted,Exclusion Reason,Cost Status,Price Status",
+        "HEROMOTORS,Synthetic,,2026-01-01,100,120,,,10,,,Active,INR,1000,1200,200,1200,INR reference value,NSE,Groww,,Yes,,Known,Priced"
+      ],
+      "xlsx": {
+        "name": "portfolio_export_2026-12-23.xlsx",
+        "sheetName": "Portfolio",
+        "rows": [
+          {
+            "Ticker": "HEROMOTORS",
+            "Currency": "INR",
+            "Stock Name": "Synthetic",
+            "Sector": "",
+            "Entry Date": "2026-01-01",
+            "Entry Price": 100,
+            "CMP": 120,
+            "52W High": "",
+            "52W Low": "",
+            "Quantity": 10,
+            "Exit Price": "",
+            "Exit Date": "",
+            "Status": "Active",
+            "Invested Value": 1000,
+            "Current/Final Value": 1200,
+            "P&L": 200,
+            "Open Value INR": 1200,
+            "Coverage": "INR reference value",
+            "Market": "NSE",
+            "Source": "Groww",
+            "Trade ID": "",
+            "Counted": "Yes",
+            "Exclusion Reason": "",
+            "Cost Status": "Known",
+            "Price Status": "Priced"
+          }
+        ]
+      }
+    },
+    "raw": {
+      "csv": [
+        "Ticker,Stock Name,Sector,Entry Date,Entry Price,CMP,52W High,52W Low,Quantity,Exit Price,Exit Date,Status,Currency,Invested Value,Current/Final Value,P&L,Open Value INR,Coverage,Market,Source,Trade ID,Counted,Exclusion Reason,Cost Status,Price Status",
+        "HEROMOTORS,Synthetic,,2026-01-01,100,120,,,10,,,Active,INR,1000,1200,200,1200,INR reference value,NSE,Groww,,Yes,,Known,Priced",
+        " heromotors.NS ,Synthetic,,2026-01-01,100,120,,,10,,,Active,INR,1000,1200,200,1200,Excluded: Duplicate of another stored row,NSE,Groww,,No,Duplicate of another stored row,Known,Priced"
+      ],
+      "xlsx": {
+        "name": "portfolio_export_raw_2026-12-23.xlsx",
+        "sheetName": "RawRecords",
+        "rows": [
+          {
+            "Ticker": "HEROMOTORS",
+            "Currency": "INR",
+            "Stock Name": "Synthetic",
+            "Sector": "",
+            "Entry Date": "2026-01-01",
+            "Entry Price": 100,
+            "CMP": 120,
+            "52W High": "",
+            "52W Low": "",
+            "Quantity": 10,
+            "Exit Price": "",
+            "Exit Date": "",
+            "Status": "Active",
+            "Invested Value": 1000,
+            "Current/Final Value": 1200,
+            "P&L": 200,
+            "Open Value INR": 1200,
+            "Coverage": "INR reference value",
+            "Market": "NSE",
+            "Source": "Groww",
+            "Trade ID": "",
+            "Counted": "Yes",
+            "Exclusion Reason": "",
+            "Cost Status": "Known",
+            "Price Status": "Priced"
+          },
+          {
+            "Ticker": " heromotors.NS ",
+            "Currency": "INR",
+            "Stock Name": "Synthetic",
+            "Sector": "",
+            "Entry Date": "2026-01-01",
+            "Entry Price": 100,
+            "CMP": 120,
+            "52W High": "",
+            "52W Low": "",
+            "Quantity": 10,
+            "Exit Price": "",
+            "Exit Date": "",
+            "Status": "Active",
+            "Invested Value": 1000,
+            "Current/Final Value": 1200,
+            "P&L": 200,
+            "Open Value INR": 1200,
+            "Coverage": "Excluded: Duplicate of another stored row",
+            "Market": "NSE",
+            "Source": "Groww",
+            "Trade ID": "",
+            "Counted": "No",
+            "Exclusion Reason": "Duplicate of another stored row",
+            "Cost Status": "Known",
+            "Price Status": "Priced"
+          }
+        ]
+      }
+    }
+  },
+  "unknownZeroCost": {
+    "label": "unknownZeroCost",
+    "reconciled": {
+      "csv": [
+        "Ticker,Stock Name,Sector,Entry Date,Entry Price,CMP,52W High,52W Low,Quantity,Exit Price,Exit Date,Status,Currency,Invested Value,Current/Final Value,P&L,Open Value INR,Coverage,Market,Source,Trade ID,Counted,Exclusion Reason,Cost Status,Price Status",
+        "X,X,,2026-06-15,,120,,,10,,,Active,INR,,1200,,1200,INR reference value; cost basis unknown,NSE,Groww,,Yes,,Unknown,Priced"
+      ],
+      "xlsx": {
+        "name": "portfolio_export_2026-12-23.xlsx",
+        "sheetName": "Portfolio",
+        "rows": [
+          {
+            "Ticker": "X",
+            "Currency": "INR",
+            "Stock Name": "X",
+            "Sector": "",
+            "Entry Date": "2026-06-15",
+            "Entry Price": "",
+            "CMP": 120,
+            "52W High": "",
+            "52W Low": "",
+            "Quantity": 10,
+            "Exit Price": "",
+            "Exit Date": "",
+            "Status": "Active",
+            "Invested Value": "",
+            "Current/Final Value": 1200,
+            "P&L": "",
+            "Open Value INR": 1200,
+            "Coverage": "INR reference value; cost basis unknown",
+            "Market": "NSE",
+            "Source": "Groww",
+            "Trade ID": "",
+            "Counted": "Yes",
+            "Exclusion Reason": "",
+            "Cost Status": "Unknown",
+            "Price Status": "Priced"
+          }
+        ]
+      }
+    },
+    "raw": {
+      "csv": [
+        "Ticker,Stock Name,Sector,Entry Date,Entry Price,CMP,52W High,52W Low,Quantity,Exit Price,Exit Date,Status,Currency,Invested Value,Current/Final Value,P&L,Open Value INR,Coverage,Market,Source,Trade ID,Counted,Exclusion Reason,Cost Status,Price Status",
+        "X,X,,2026-06-15,,120,,,10,,,Active,INR,,1200,,1200,INR reference value; cost basis unknown,NSE,Groww,,Yes,,Unknown,Priced"
+      ],
+      "xlsx": {
+        "name": "portfolio_export_raw_2026-12-23.xlsx",
+        "sheetName": "RawRecords",
+        "rows": [
+          {
+            "Ticker": "X",
+            "Currency": "INR",
+            "Stock Name": "X",
+            "Sector": "",
+            "Entry Date": "2026-06-15",
+            "Entry Price": "",
+            "CMP": 120,
+            "52W High": "",
+            "52W Low": "",
+            "Quantity": 10,
+            "Exit Price": "",
+            "Exit Date": "",
+            "Status": "Active",
+            "Invested Value": "",
+            "Current/Final Value": 1200,
+            "P&L": "",
+            "Open Value INR": 1200,
+            "Coverage": "INR reference value; cost basis unknown",
+            "Market": "NSE",
+            "Source": "Groww",
+            "Trade ID": "",
+            "Counted": "Yes",
+            "Exclusion Reason": "",
+            "Cost Status": "Unknown",
+            "Price Status": "Priced"
+          }
+        ]
+      }
+    }
+  },
+  "unlinkedAmbiguousOverlap": {
+    "label": "unlinkedAmbiguousOverlap",
+    "reconciled": {
+      "csv": [
+        "Ticker,Stock Name,Sector,Entry Date,Entry Price,CMP,52W High,52W Low,Quantity,Exit Price,Exit Date,Status,Currency,Invested Value,Current/Final Value,P&L,Open Value INR,Coverage,Market,Source,Trade ID,Counted,Exclusion Reason,Cost Status,Price Status",
+        "TCS,TCS,,2026-01-01,100,120,,,10,,,Active,INR,1000,1200,200,1200,INR reference value,NSE,Groww,,Yes,,Known,Priced",
+        "TCS,TCS,,2026-01-01,100,120,,,4,125,2026-01-10,Sold Profit,INR,400,500,100,,\"Historical, native only\",NSE,Groww,,Yes,,Known,Recorded exit"
+      ],
+      "xlsx": {
+        "name": "portfolio_export_2026-12-23.xlsx",
+        "sheetName": "Portfolio",
+        "rows": [
+          {
+            "Ticker": "TCS",
+            "Currency": "INR",
+            "Stock Name": "TCS",
+            "Sector": "",
+            "Entry Date": "2026-01-01",
+            "Entry Price": 100,
+            "CMP": 120,
+            "52W High": "",
+            "52W Low": "",
+            "Quantity": 10,
+            "Exit Price": "",
+            "Exit Date": "",
+            "Status": "Active",
+            "Invested Value": 1000,
+            "Current/Final Value": 1200,
+            "P&L": 200,
+            "Open Value INR": 1200,
+            "Coverage": "INR reference value",
+            "Market": "NSE",
+            "Source": "Groww",
+            "Trade ID": "",
+            "Counted": "Yes",
+            "Exclusion Reason": "",
+            "Cost Status": "Known",
+            "Price Status": "Priced"
+          },
+          {
+            "Ticker": "TCS",
+            "Currency": "INR",
+            "Stock Name": "TCS",
+            "Sector": "",
+            "Entry Date": "2026-01-01",
+            "Entry Price": 100,
+            "CMP": 120,
+            "52W High": "",
+            "52W Low": "",
+            "Quantity": 4,
+            "Exit Price": 125,
+            "Exit Date": "2026-01-10",
+            "Status": "Sold Profit",
+            "Invested Value": 400,
+            "Current/Final Value": 500,
+            "P&L": 100,
+            "Open Value INR": "",
+            "Coverage": "Historical, native only",
+            "Market": "NSE",
+            "Source": "Groww",
+            "Trade ID": "",
+            "Counted": "Yes",
+            "Exclusion Reason": "",
+            "Cost Status": "Known",
+            "Price Status": "Recorded exit"
+          }
+        ]
+      }
+    },
+    "raw": {
+      "csv": [
+        "Ticker,Stock Name,Sector,Entry Date,Entry Price,CMP,52W High,52W Low,Quantity,Exit Price,Exit Date,Status,Currency,Invested Value,Current/Final Value,P&L,Open Value INR,Coverage,Market,Source,Trade ID,Counted,Exclusion Reason,Cost Status,Price Status",
+        "TCS,TCS,,2026-01-01,100,120,,,10,,,Active,INR,1000,1200,200,1200,INR reference value,NSE,Groww,,Yes,,Known,Priced",
+        "TCS,TCS,,2026-01-01,100,120,,,4,125,2026-01-10,Sold Profit,INR,400,500,100,,\"Historical, native only\",NSE,Groww,,Yes,,Known,Recorded exit"
+      ],
+      "xlsx": {
+        "name": "portfolio_export_raw_2026-12-23.xlsx",
+        "sheetName": "RawRecords",
+        "rows": [
+          {
+            "Ticker": "TCS",
+            "Currency": "INR",
+            "Stock Name": "TCS",
+            "Sector": "",
+            "Entry Date": "2026-01-01",
+            "Entry Price": 100,
+            "CMP": 120,
+            "52W High": "",
+            "52W Low": "",
+            "Quantity": 10,
+            "Exit Price": "",
+            "Exit Date": "",
+            "Status": "Active",
+            "Invested Value": 1000,
+            "Current/Final Value": 1200,
+            "P&L": 200,
+            "Open Value INR": 1200,
+            "Coverage": "INR reference value",
+            "Market": "NSE",
+            "Source": "Groww",
+            "Trade ID": "",
+            "Counted": "Yes",
+            "Exclusion Reason": "",
+            "Cost Status": "Known",
+            "Price Status": "Priced"
+          },
+          {
+            "Ticker": "TCS",
+            "Currency": "INR",
+            "Stock Name": "TCS",
+            "Sector": "",
+            "Entry Date": "2026-01-01",
+            "Entry Price": 100,
+            "CMP": 120,
+            "52W High": "",
+            "52W Low": "",
+            "Quantity": 4,
+            "Exit Price": 125,
+            "Exit Date": "2026-01-10",
+            "Status": "Sold Profit",
+            "Invested Value": 400,
+            "Current/Final Value": 500,
+            "P&L": 100,
+            "Open Value INR": "",
+            "Coverage": "Historical, native only",
+            "Market": "NSE",
+            "Source": "Groww",
+            "Trade ID": "",
+            "Counted": "Yes",
+            "Exclusion Reason": "",
+            "Cost Status": "Known",
+            "Price Status": "Recorded exit"
+          }
+        ]
+      }
+    }
+  },
+  "stalePositiveCmpPriceKnownFalse": {
+    "label": "stalePositiveCmpPriceKnownFalse",
+    "reconciled": {
+      "csv": [
+        "Ticker,Stock Name,Sector,Entry Date,Entry Price,CMP,52W High,52W Low,Quantity,Exit Price,Exit Date,Status,Currency,Invested Value,Current/Final Value,P&L,Open Value INR,Coverage,Market,Source,Trade ID,Counted,Exclusion Reason,Cost Status,Price Status",
+        "STALE,STALE,,2026-01-01,100,100,,,10,,,Active,INR,1000,1000,0,1000,INR reference value,NSE,Groww,,Yes,,Known,Unknown"
+      ],
+      "xlsx": {
+        "name": "portfolio_export_2026-12-23.xlsx",
+        "sheetName": "Portfolio",
+        "rows": [
+          {
+            "Ticker": "STALE",
+            "Currency": "INR",
+            "Stock Name": "STALE",
+            "Sector": "",
+            "Entry Date": "2026-01-01",
+            "Entry Price": 100,
+            "CMP": 100,
+            "52W High": "",
+            "52W Low": "",
+            "Quantity": 10,
+            "Exit Price": "",
+            "Exit Date": "",
+            "Status": "Active",
+            "Invested Value": 1000,
+            "Current/Final Value": 1000,
+            "P&L": 0,
+            "Open Value INR": 1000,
+            "Coverage": "INR reference value",
+            "Market": "NSE",
+            "Source": "Groww",
+            "Trade ID": "",
+            "Counted": "Yes",
+            "Exclusion Reason": "",
+            "Cost Status": "Known",
+            "Price Status": "Unknown"
+          }
+        ]
+      }
+    },
+    "raw": {
+      "csv": [
+        "Ticker,Stock Name,Sector,Entry Date,Entry Price,CMP,52W High,52W Low,Quantity,Exit Price,Exit Date,Status,Currency,Invested Value,Current/Final Value,P&L,Open Value INR,Coverage,Market,Source,Trade ID,Counted,Exclusion Reason,Cost Status,Price Status",
+        "STALE,STALE,,2026-01-01,100,100,,,10,,,Active,INR,1000,1000,0,1000,INR reference value,NSE,Groww,,Yes,,Known,Unknown"
+      ],
+      "xlsx": {
+        "name": "portfolio_export_raw_2026-12-23.xlsx",
+        "sheetName": "RawRecords",
+        "rows": [
+          {
+            "Ticker": "STALE",
+            "Currency": "INR",
+            "Stock Name": "STALE",
+            "Sector": "",
+            "Entry Date": "2026-01-01",
+            "Entry Price": 100,
+            "CMP": 100,
+            "52W High": "",
+            "52W Low": "",
+            "Quantity": 10,
+            "Exit Price": "",
+            "Exit Date": "",
+            "Status": "Active",
+            "Invested Value": 1000,
+            "Current/Final Value": 1000,
+            "P&L": 0,
+            "Open Value INR": 1000,
+            "Coverage": "INR reference value",
+            "Market": "NSE",
+            "Source": "Groww",
+            "Trade ID": "",
+            "Counted": "Yes",
+            "Exclusion Reason": "",
+            "Cost Status": "Known",
+            "Price Status": "Unknown"
+          }
+        ]
+      }
+    }
+  }
+}

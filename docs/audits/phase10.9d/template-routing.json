@@ -1,0 +1,42 @@
+{
+  "routes": [
+    {
+      "name": "renamed",
+      "broker": "zerodha",
+      "errors": []
+    },
+    {
+      "name": "single",
+      "broker": "unknown",
+      "errors": []
+    },
+    {
+      "name": "groww",
+      "broker": "groww",
+      "errors": []
+    },
+    {
+      "name": "generic",
+      "broker": "unknown",
+      "errors": [
+        "No statement header found in any sheet. Expected broker P&L columns such as Symbol/Stock name, ISIN, Quantity, Buy price, Sell price."
+      ]
+    },
+    {
+      "name": "lookalike",
+      "broker": "unknown",
+      "errors": []
+    },
+    {
+      "name": "mixed",
+      "broker": "unknown",
+      "errors": [
+        "Ambiguous broker evidence. Separate the statements."
+      ]
+    }
+  ],
+  "templateWithIsin": "template",
+  "mixedTemplate": "ambiguous",
+  "corrupt": "See statement109d and workbookGuard tests",
+  "method": "routing.cjs"
+}

@@ -1,0 +1,73 @@
+{
+  "phase": "10.9H-stage1",
+  "finding": "H04",
+  "title": "Dashboard summary placement regression",
+  "priority": "P2",
+  "status": "CONFIRMED",
+  "summary": "The 568 px downward shift is a genuine conditional layout defect. When a portfolio produces at least one lot reconciliation notice, the notice is rendered as a separate full-width grid row in the overview grid after the overview rail is pinned to the second row. The next grid item (the KPI row) is pushed to the following row, and the rail's stretched height creates a large empty region to its left. On clean data the KPI row returns to its approved position.",
+  "measurement": {
+    "method": "Reused the offline esbuild bundle and Playwright/Chrome harnesses from docs/audits/phase10.9g-stage2/browser.cjs and stage3/chrome.cjs. Reloaded the page between each controlled data state so the stored ledger was loaded. All scenarios at 1440x960, light theme. Probe script: docs/audits/phase10.9h-stage1/geometry-probe.cjs; raw result: geometry-probe.json.",
+    "width": 1440,
+    "height": 960,
+    "theme": "light",
+    "reducedMotion": "not overridden in this probe; Stage 3 visual.json reports reduced: true for the same 1440 overview capture",
+    "positions": {
+      "cleanState": { "firstCoverageTop": 110, "firstCoverageHeight": 18, "kpiRowTop": 152, "tilesTop": 658, "coverageElements": 1, "overviewBody": "Awaiting quotes · Values may include stored prices. | Portfolio value | 1 of 1 equities included ..." },
+      "noticeState": { "firstCoverageTop": 110, "secondCoverageTop": 658, "secondCoverageHeight": 18, "kpiRowTop": 700, "coverageElements": 2, "noticeText": "1 stored row not counted: X (duplicate). Review them in Holdings." }
+    },
+    "delta": { "kpiRowShift": 548, "secondCoverageRowShift": 548, "stage3ReferenceValues": { "secondCoverageOffset": 568, "kpiRowOffset": 610, "approvedPhase92KpiTop": "≈152 in docs/screenshots/phase92/final/light-1440-overview.png (consumer report)" } },
+    "comparisonNote": "My probe produced a 548 px shift, Stage 3 persistence-independent-verification.json reports 568/610. Both are the same mechanism: the second coverage line is a separate grid row placed after the rail row, pushing the KPI row by one row height. The exact pixel difference is attributable to probe data state differences (my synthetic ledger has no stored quote), not to a different component."
+  },
+  "dataStatesProbed": [
+    { "label": "empty", "notice": false, "kpiTop": 152 },
+    { "label": "one-clean", "notice": false, "kpiTop": 152 },
+    { "label": "two-clean", "notice": false, "kpiTop": 152 },
+    { "label": "duplicate", "notice": true, "noticeText": "1 stored row not counted: X (duplicate). Review them in Holdings.", "kpiTop": 700 },
+    { "label": "excluded-only", "notice": true, "kpiTop": 700 },
+    { "label": "possible-dup", "notice": true, "kpiTop": 700 },
+    { "label": "conflicting-revision", "notice": true, "kpiTop": 700 },
+    { "label": "missing-from-snapshot", "notice": true, "kpiTop": 700 },
+    { "label": "summary-only", "notice": true, "kpiTop": 700 },
+    { "label": "summary-review", "notice": true, "kpiTop": 700 },
+    { "label": "overlap", "notice": true, "kpiTop": 700 },
+    { "label": "open-plus-summary", "notice": true, "kpiTop": 700 },
+    { "label": "open-and-summary-independent", "notice": true, "kpiTop": 700 },
+    { "label": "corroborated-only", "notice": true, "kpiTop": 700, "noticeText": "Y: Needs reconciliation: broker summary only. Quantity is reported, cost and value excluded. 1 row not counted. Review them in Holdings." }
+  ],
+  "affectedComponents": [
+    {
+      "file": "src/pages/Index.tsx",
+      "lines": "955-958",
+      "element": "<div className=\"c2-overview\"> contains <p className=\"c2-coverage\">, then {lotNotice}, then <section className=\"zf-kpi-row\">. The rail is a sibling div .c2-overview-rail rendered after the KPI row.",
+      "finding": "The lotNotice <p> is a direct grid item. It has no explicit grid placement, so it joins the auto-placement sequence."
+    },
+    {
+      "file": "src/pages/Index.tsx",
+      "lines": "668-691",
+      "element": "const lotNotice = lotIssues.length ? (<p className=\"c2-coverage\" role=\"status\"> ... Review them in Holdings.</p>) : null;",
+      "finding": "The notice exists whenever lotCheck.issues.length > 0 — including corroborated summaries and possible-duplicates. It is rendered as a second full-width coverage line whenever any issue exists."
+    },
+    {
+      "file": "src/styles/c2.css",
+      "lines": "87-95",
+      "element": "@media(min-width:1320px){ .c2-overview{grid-template-columns:minmax(0,1fr) clamp(280px,20vw,370px)} .c2-overview .zf-kpi-row{grid-column:1} .c2-overview-rail{grid-column:2;grid-row:2} .c2-overview .c2-tiles{grid-column:1/-1} .c2-overview .zf-mid-row>section:last-child{grid-column:2;grid-row:4} }",
+      "finding": "The rail is explicitly fixed to row 2. The first coverage line has no row and is auto-placed into row 1. The second coverage line (lotNotice) has no row/column, so auto-placement puts it in row 2 column 1 — the same row the rail occupies. The rail is taller than the 18 px notice, so row 2's height becomes the rail height, and the KPI row (which only sets grid-column:1) is auto-placed to row 3. That produces the gap and the 548/568 px shift."
+    },
+    {
+      "file": "src/styles/dashboard.css / src/index.css",
+      "lines": "not modified by this investigation",
+      "element": "c2-coverage and grid rules",
+      "finding": "No intrinsic height rule forces the shift; it is the interaction of auto-placement with the pinned rail row."
+    }
+  ],
+  "causeClassification": {
+    "genuineLayoutDefect": "YES — conditional warning-placement defect that becomes a layout defect when a notice renders",
+    "conditionalWarningPlacementDefect": "YES — the false second coverage row is the trigger",
+    "expectedDataStateDifference": "NO — the notice is legitimate data, but its placement should not rearrange the approved summary grid",
+    "browserMeasurementError": "NO — the shift is visible in the DOM geometry and matches the Stage 3 screenshot"
+  },
+  "secondaryNoticeDefect": "When the only issue is 'summary-corroborated' or 'possible-duplicate', the notice still says 'Review them in Holdings' without naming a pending item; Stage 3's 'orphaned review notice' observation. Corroborated summaries are not actually pending review.",
+  "smallestPotentialCorrection": "Do not change the visual direction. Keep the notice, but place both coverage lines inside a single defined grid cell that spans the overview width before the rail (e.g. a wrapper row with `grid-column:1/-1` or insert the notice inside row 1 alongside the first coverage line instead of as a separate auto-placed item), so that the pinned rail row 2 and the KPI row maintain their approved positions. A complementary option is to render only pending issues in the summary notice (exclude summary-corroborated and possible-duplicate that are not unresolved), which also fixes the orphaned 'Review them' wording. Either change is a placement/visibility fix in Index.tsx and, if a wrapper is used, c2.css; no redesign is needed.",
+  "visualBaselineReference": "docs/screenshots/phase92/final/light-1440-overview.png (approved Phase 9.2 baseline) and docs/screenshots/phase92/verification.json (dashboard light sha256 d2e96ae5...). Stage 3 measured the second coverage line at 568 px offset and KPI row at 610 px offset against a first coverage at 0/18.",
+  "confidence": "CONFIRMED for the mechanism. Exact delta (548 vs 568) depends on the data state used by each harness; both match the same grid row placement."
+}

@@ -1,0 +1,73 @@
+{
+  "command": "node node_modules/vitest/vitest.mjs run --no-cache --maxWorkers=3 --reporter=verbose src/lib/statement109d.test.ts src/lib/statementImport.test.ts src/lib/portfolio/positions src/lib/portfolio/csvImport src/lib/portfolio/transactionContract src/lib/portfolio/workbookGuard src/components/ImportTradesDialog src/components/ExportPortfolio",
+  "exit": 0,
+  "passed": 174,
+  "skipped": 0,
+  "failed": 0,
+  "results": [
+    {
+      "id": "R109C-01",
+      "area": "Zerodha structural broker recognition",
+      "testRef": "src/lib/statement109d.test.ts: 'R01 identifies structural evidence only'",
+      "mustPreserve": "Neutral filenames ('neutral.xlsx', 'pnl.xlsx') detect 'zerodha'; single-sheet Equity stays 'unknown'; mixed Groww+Zerodha produces blocking errors; corrupt workbook fails guard.",
+      "actual": "src/lib/statement109d.test.ts > R01 identifies structural evidence only",
+      "result": "PASS"
+    },
+    {
+      "id": "R109C-02",
+      "area": "Zerodha open-position handling",
+      "testRef": "src/lib/statement109d.test.ts: 'R02/03/04 zerodha reconciles after storage'",
+      "mustPreserve": "40 closed undated symbols + SILVERBEES:122 + TEMPSENS:80 (cost ₹80,219.74, MV ₹65,076.70, gross -₹19,168.13, charges ₹2,384.1786, adjustments -₹1,113.8782) survive reload and export with zero invented dates.",
+      "actual": "src/lib/statement109d.test.ts > R02/03/04 zerodha reconciles after storage",
+      "result": "PASS"
+    },
+    {
+      "id": "R109C-04",
+      "area": "Historical/corporate-action unmapped row classification",
+      "testRef": "src/lib/statement109d.test.ts: 'R02/03/04 groww reconciles after storage'",
+      "mustPreserve": "18 valued historical rows (₹2,225.05) preserved as statementBasis:'historical-unmapped' / market:'UNMAPPED' keyed by ISIN; 1 zero-economics rights row excluded.",
+      "actual": "src/lib/statement109d.test.ts > R02/03/04 groww reconciles after storage",
+      "result": "PASS"
+    },
+    {
+      "id": "R109C-06",
+      "area": "Rights-issue & typed Excel error-cell classification",
+      "testRef": "src/lib/statement109d.test.ts: 'typed cells never conflate blanks, errors and cached numbers' & 'R06 exposes the rights exception even on a suppressed summary'",
+      "mustPreserve": "C49 qty 1 / buy 0 / sell 0 quarantined; literal I49 '#NUM!' (type e, no formula) disclosed in warnings; blanks, text, numbers, cached formulas, and formula errors stay distinct.",
+      "actual": "src/lib/statement109d.test.ts > typed cells never conflate blanks, errors and cached numbers",
+      "result": "PASS"
+    },
+    {
+      "id": "F108-03",
+      "area": "Numeric price-based status derivation & flat-sale handling",
+      "testRef": "src/lib/statement109d.test.ts: 'F03 derives labels numerically'",
+      "mustPreserve": "Flat and within-8-epsilon sales resolve to 'Sold'; contradictory explicit 'Sold Profit'/'Sold Loss' labels correct from numeric prices.",
+      "actual": "src/lib/statement109d.test.ts > F03 derives labels numerically",
+      "result": "PASS"
+    },
+    {
+      "id": "F108-05",
+      "area": "Conflicting opening tradeId quarantine (order-invariant)",
+      "testRef": "src/lib/statement109d.test.ts: 'F05 preserves every incompatible revision without a winner'",
+      "mustPreserve": "Conflicting opening prices/quantities retain both versions and confirm neither; distinct fills stay separate; partial/full/over-closure/ambiguous/parentConflict remain order-invariant.",
+      "actual": "src/lib/statement109d.test.ts > F05 preserves every incompatible revision without a winner",
+      "result": "PASS"
+    }
+  ],
+  "permutations": {
+    "method": "Engineering assertions via properties.cjs, seeded Fisher-Yates permutations and staged imports in memory",
+    "seed": 1092026,
+    "scenarios": {
+      "partial": 100,
+      "full": 100,
+      "over": 100,
+      "conflicting": 100
+    },
+    "permutations": 1600,
+    "fixtureRuns": {
+      "groww": 30,
+      "zerodha": 30
+    },
+    "failures": 0
+  }
+}

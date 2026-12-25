@@ -1,0 +1,72 @@
+{
+  "checks": {
+    "openingEqualsSaleRaw": true,
+    "openingEqualsSaleReconciled": true,
+    "openingAndSaleOpen720": true,
+    "openingAndSaleRealised240": true,
+    "templateBadStateBlocked": true,
+    "templatePartialGateWorked": true,
+    "storedVoidQuarantined": true,
+    "storedVoidOmittedReconciled": true,
+    "storedOpen1920Realised120": true,
+    "allReloadsMatched": true
+  },
+  "scenarios": {
+    "opening-first": {
+      "reloadMatches": true,
+      "holdingsRows": 4,
+      "allPositionsRows": 2,
+      "rawExportRows": 4,
+      "reconciledExportRows": 3,
+      "openValueInr": 720,
+      "realisedPnlNative": 240,
+      "dashboardHasOpenValue": true,
+      "importDisabledBeforeConfirm": null,
+      "importDisabledAfterConfirm": null,
+      "overflowDashboard": 0,
+      "overflowHoldings": 0
+    },
+    "sale-first": {
+      "reloadMatches": true,
+      "holdingsRows": 4,
+      "allPositionsRows": 2,
+      "rawExportRows": 4,
+      "reconciledExportRows": 3,
+      "openValueInr": 720,
+      "realisedPnlNative": 240,
+      "dashboardHasOpenValue": true,
+      "importDisabledBeforeConfirm": null,
+      "importDisabledAfterConfirm": null,
+      "overflowDashboard": 0,
+      "overflowHoldings": 0
+    },
+    "template": {
+      "reloadMatches": true,
+      "holdingsRows": 4,
+      "allPositionsRows": 2,
+      "rawExportRows": 4,
+      "reconciledExportRows": 3,
+      "openValueInr": 720,
+      "realisedPnlNative": 420,
+      "dashboardHasOpenValue": true,
+      "importDisabledBeforeConfirm": true,
+      "importDisabledAfterConfirm": false,
+      "overflowDashboard": 0,
+      "overflowHoldings": 0
+    },
+    "stored": {
+      "reloadMatches": true,
+      "holdingsRows": 4,
+      "allPositionsRows": 2,
+      "rawExportRows": 4,
+      "reconciledExportRows": 3,
+      "openValueInr": 1920,
+      "realisedPnlNative": 120,
+      "dashboardHasOpenValue": true,
+      "importDisabledBeforeConfirm": null,
+      "importDisabledAfterConfirm": null,
+      "overflowDashboard": 0,
+      "overflowHoldings": 0
+    }
+  }
+}

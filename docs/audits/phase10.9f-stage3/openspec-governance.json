@@ -1,0 +1,17 @@
+{
+  "result": "FAIL",
+  "command": "openspec.cmd validate --all --strict",
+  "exit": 1,
+  "summary": [
+    "Totals: 7 passed, 6 failed (13 items)"
+  ],
+  "failures": [
+    "c2-production-integration",
+    "fno-direction-costs",
+    "phase6a-integrity",
+    "phase7a-remediation",
+    "zf005-design-governance",
+    "zf007b-shell"
+  ],
+  "assessment": "Historical failures. No cleanup authorized. No explicit disposition accepting these failures for this gate found in the owner instructions. A prohibition on cleanup does not waive the gate."
+}

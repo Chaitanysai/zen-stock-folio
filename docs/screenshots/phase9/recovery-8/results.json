@@ -1,0 +1,49 @@
+{
+ "hosts": [
+  "http://127.0.0.1:5197",
+  "http://127.0.0.1:9099",
+  "http://127.0.0.1:8188"
+ ],
+ "blocked": [],
+ "errors": [],
+ "results": [
+  {
+   "name": "assistant-open",
+   "theme": "initial",
+   "width": 390,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 4,
+   "section": "holdings",
+   "title": "Holdings"
+  },
+  {
+   "name": "light-dpr2-overview",
+   "theme": "light",
+   "deviceScaleFactor": 2,
+   "width": 720,
+   "dpr": 2,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 2,
+   "section": "overview",
+   "title": "Dashboard"
+  },
+  {
+   "name": "light-dpr2-holdings",
+   "theme": "light",
+   "deviceScaleFactor": 2,
+   "width": 720,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 4,
+   "section": "holdings",
+   "title": "Holdings"
+  }
+ ]
+}

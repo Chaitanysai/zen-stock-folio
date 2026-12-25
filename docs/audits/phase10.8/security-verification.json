@@ -1,0 +1,9 @@
+{
+  "verifiedAt": "2026-12-24T09:58:00Z",
+  "runtimeAudit": { "command": "npm audit --omit=dev --json", "exitCode": 0, "vulnerabilities": { "info": 0, "low": 0, "moderate": 0, "high": 0, "critical": 0, "total": 0 } },
+  "fullAudit": { "command": "npm audit --json", "exitCode": 1, "file": "docs/audits/phase10.8/npm-audit-fresh.json", "vulnerabilities": { "info": 0, "low": 0, "moderate": 2, "high": 0, "critical": 0, "total": 2 }, "dependencyChain": "@tailwindcss/typography@0.5.20 -> postcss-selector-parser@6.0.10 (dev-only; tailwindcss@3.4.17 uses 6.1.6)" },
+  "firestoreRules": { "exitCode": 0, "passed": 22, "failed": 0, "skipped": 0, "evidence": ".zf/7a-rules-Iy1e3Z/results.json" },
+  "probes": { "nulCsvRejected": true, "badZipRejected": true, "oversizedRejected": true, "formulaNeutralized": true, "devChunkLeakMarketCalendarQa": false },
+  "browserIsolation": { "blockedExternalOrigins": 0, "pageErrors": 0 },
+  "externalSecurityClearance": "NOT_VERIFIED"
+}

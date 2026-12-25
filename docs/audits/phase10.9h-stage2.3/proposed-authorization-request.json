@@ -1,0 +1,48 @@
+{
+  "phase": "10.9H-stage2.3",
+  "status": "AWAITING_OWNER_AUTHORIZATION",
+  "noSourceOrRuleFilesModified": true,
+  "branch": "release/zenfolio-c2",
+  "expectedHead": "d884a58729435e906b24c9399b264dc665ff2c46",
+  "proposedAdditions": [
+    {
+      "id": "AUTH-23-01",
+      "blocker": "RB-109H22-03",
+      "paths": ["firestore.rules", "src/lib/firestore.rules.test.ts"],
+      "reason": "Add server-side Firestore Rules guard on /portfolios/{uid} updates preventing older/arbitrary owner clients from erasing or mutating resource.data.snapshot.ledger (or downgrading version / shrinking statements), while preserving valid updates and existing non-ledger portfolio flows. Must be authored via firestore-rules-author after owner approval.",
+      "requiresRulesAuthorSubagent": true
+    },
+    {
+      "id": "AUTH-23-02",
+      "blocker": "RB-109H22-08",
+      "paths": [
+        "functions/api/_lib/firestore.ts",
+        "functions/api/_lib/firestore.test.ts",
+        "functions/api/broker/indmoney/sync.ts",
+        "functions/api/broker/indmoney/sync.test.ts"
+      ],
+      "reason": "Harden commitSnapshot so updates ('updateTime' in precondition) default to sync-owned updateMask ['uid', 'snapshot.stocks', 'snapshot.executions'] (never replacing full snapshot wholesale even when ledger is omitted), and reject explicit full-replace updates with ledger omitted unless caller verifies absence. sync.test.ts line 176 currently asserts ['uid', 'snapshot'] and is outside the Stage 2.2 manifest. (firestore.ts and firestore.test.ts are already in the Stage 2.2 manifest.)",
+      "alreadyInStage22Manifest": ["functions/api/_lib/firestore.ts", "functions/api/_lib/firestore.test.ts"],
+      "newPathsRequiringApproval": ["functions/api/broker/indmoney/sync.ts", "functions/api/broker/indmoney/sync.test.ts"]
+    },
+    {
+      "id": "AUTH-23-03",
+      "blocker": "RB-109H22-01",
+      "paths": ["(environment cache only — no repo dependency edits)"],
+      "reason": "Cache firebase-tools@14.11.0 and download cloud-firestore-emulator-v1.19.8.jar into ~/.cache/firebase/emulators (Java 17.0.21.1 is already installed), OR authorize modifying local/test-emulators.mjs to use already-installed firebase-tools@15.34.1 + downloading the emulator JAR.",
+      "currentEnvironment": {
+        "java": "OpenJDK 17.0.21.1 (JAVA_HOME set)",
+        "globalFirebaseTools": "15.34.1",
+        "npxCachedFirebaseTools": "16.0.1",
+        "requiredByScript": "14.11.0",
+        "emulatorJarPresent": false
+      }
+    },
+    {
+      "id": "AUTH-23-04",
+      "blocker": "RB-109H22-02",
+      "paths": ["(authorized non-secret env vars only — never committed)"],
+      "reason": "Provide authorized non-secret VITE_FIREBASE_API_KEY, VITE_FIREBASE_PROJECT_ID, and VITE_FIREBASE_APP_ID in shell or local .env.local so npm run build and dist/ dev-chunk/secret inspection can execute."
+    }
+  ]
+}

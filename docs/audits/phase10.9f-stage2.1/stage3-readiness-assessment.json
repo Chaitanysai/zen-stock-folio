@@ -1,0 +1,8 @@
+{
+  "gate": "C",
+  "decision": "NOT READY - CORRECTIVE IMPLEMENTATION REQUIRED",
+  "basis": "User-facing confirmed-only claim contradicts observed storage of summary rows. Functional dialog admission exceeded messaging-only permission. Separate corrective approval required.",
+  "financial": "Four blocker regressions and six protected families pass. No evidence of an importer-created fee discrepancy.",
+  "limitations": "Five preimages unavailable, standard build configuration unresolved, two moderate development findings. Scope compliance cannot be inferred from passing tests.",
+  "stage3Started": false
+}

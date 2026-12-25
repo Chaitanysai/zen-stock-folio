@@ -1,0 +1,25 @@
+{
+  "phase": "10.9F-Stage1",
+  "sourceAudit": "docs/audits/phase10.9e/INDEPENDENT-ACCEPTANCE.md",
+  "verdict": "HOLD — Phase 10.9D not accepted (6 Pass, 3 Fail, 1 Partial)",
+  "blockers": [
+    { "id": "E01", "severity": "High", "mappedFinding": "R109C-03", "title": "Groww opening balance disappears when trade detail is missing", "evidence": ["docs/audits/phase10.9e/negative-dialog.json (omitTrade)", "docs/audits/phase10.9e/probes.json (missingOpenTrade, zeroOpenTrade, badClosingPrice, missingOpenControl)"] },
+    { "id": "E02", "severity": "High", "mappedFinding": "R109C-05", "title": "Inconsistent unit price changes confirmed P&L by ₹144 without rejection", "evidence": ["docs/audits/phase10.9e/negative-dialog.json (alterPrice)", "docs/audits/phase10.9e/probes.json (pricePlusOne)"] },
+    { "id": "E03", "severity": "High", "mappedFinding": "F108-01", "title": "Conflicting transaction identity headers bypass duplicate validation", "evidence": ["docs/audits/phase10.9e/negative-dialog.json (identity, punctuation)", "docs/audits/phase10.9e/probes.json (headers, headerOrder.period)"] },
+    { "id": "E04", "severity": "High", "mappedFinding": "F108-02", "title": "Equivalent sale-column alias causes a sold transaction to become an active holding", "evidence": ["docs/audits/phase10.9e/negative-dialog.json (sell, sale)"] }
+  ],
+  "passingFindings": ["R109C-01", "R109C-02", "R109C-04", "R109C-06", "F108-03", "F108-05"],
+  "protectedOracle": {
+    "source": "docs/audits/phase10.9e/oracle.json",
+    "growwGrossRealised": "17546.97",
+    "zerodhaGrossRealised": "-19168.13",
+    "combinedGrossRealised": "-1621.16",
+    "combinedOpenCost": "102171.10",
+    "combinedOpenMarketValue": "79637.98",
+    "combinedUnrealisedPnl": "-22533.12",
+    "combinedOpenQty": 346,
+    "growwCrossSheetIsinMatches": "140/140",
+    "openPositions": { "HEROMOTORS": 144, "SILVERBEES": 122, "TEMPSENS": 80 },
+    "note": "Exact reference values apply only to unmodified genuine Groww and Zerodha workbooks under documented gross/statement-mark semantics."
+  }
+}

@@ -1,0 +1,159 @@
+{
+  "keyCases": [
+    "client_secret",
+    "clientSecret",
+    "client-secret",
+    "CLIENT_SECRET",
+    "api_secret",
+    "apiSecret",
+    "API-Secret",
+    "accessToken",
+    "access_token",
+    "ACCESS-TOKEN",
+    "RefreshToken",
+    "refresh-token",
+    "refresh_token",
+    "authorization",
+    "ApiKey",
+    "api_key",
+    "cookie",
+    "password",
+    "idToken"
+  ],
+  "count": 100,
+  "leaks": [],
+  "dropped": [],
+  "cap": 5242880,
+  "lim": 26214400,
+  "workbook": {
+    "impossible": {
+      "ok": false,
+      "reason": "Invalid workbook entry: missing compressed data."
+    },
+    "mix": {
+      "ok": false,
+      "reason": "Invalid workbook entry: missing compressed data."
+    },
+    "emptyPlusData": {
+      "ok": true,
+      "kind": "xlsx"
+    },
+    "onlyEmpty": {
+      "ok": false,
+      "reason": "Workbook archive contains no readable data."
+    },
+    "ratio100": {
+      "ok": true,
+      "kind": "xlsx"
+    },
+    "ratio101": {
+      "ok": false,
+      "reason": "Workbook compression ratio exceeds the safety limit."
+    },
+    "atCap": {
+      "ok": true,
+      "kind": "xlsx"
+    },
+    "above": {
+      "ok": false,
+      "reason": "Workbook uncompressed content exceeds the 25 MB safety limit."
+    },
+    "badSignature": {
+      "ok": false,
+      "reason": "Malformed XLSX central directory entry."
+    },
+    "zip64": {
+      "ok": false,
+      "reason": "ZIP64 XLSX archives are not supported for safety."
+    },
+    "tooMany": {
+      "ok": false,
+      "reason": "Workbook archive has too many entries (129; limit 128)."
+    },
+    "early": {
+      "ok": false,
+      "reason": "File extension is .csv but appears to contain binary data."
+    },
+    "at4096": {
+      "ok": false,
+      "reason": "File extension is .csv but appears to contain binary data."
+    },
+    "last": {
+      "ok": false,
+      "reason": "File extension is .csv but appears to contain binary data."
+    },
+    "clean": {
+      "ok": true,
+      "kind": "csv"
+    }
+  },
+  "brokers": [
+    {
+      "broker": "zerodha",
+      "guard": {
+        "ok": true,
+        "kind": "xlsx"
+      },
+      "parsed": {
+        "rows": [
+          {
+            "ticker": "RELIANCE",
+            "market": "BSE",
+            "isin": "INE002A01018",
+            "currency": "INR",
+            "source": "zerodha",
+            "stockName": "RELIANCE",
+            "entryDate": "2026-03-04",
+            "entryPrice": 1100,
+            "quantity": 10,
+            "cmp": 0,
+            "tradeId": "A",
+            "status": "Active"
+          },
+          {
+            "ticker": "RELIANCE",
+            "market": "BSE",
+            "isin": "INE002A01018",
+            "currency": "INR",
+            "source": "zerodha",
+            "stockName": "RELIANCE",
+            "entryDate": "2026-03-04",
+            "entryPrice": 1100,
+            "quantity": 10,
+            "cmp": 0,
+            "tradeId": "B",
+            "status": "Active"
+          }
+        ],
+        "messages": []
+      }
+    },
+    {
+      "broker": "groww",
+      "guard": {
+        "ok": true,
+        "kind": "xlsx"
+      },
+      "parsed": {
+        "rows": [
+          {
+            "ticker": "RELIANCE",
+            "market": "NSE",
+            "isin": "INE002A01018",
+            "currency": "INR",
+            "source": "groww",
+            "stockName": "Reliance",
+            "entryDate": "2026-02-03",
+            "entryPrice": 1000,
+            "quantity": 2,
+            "cmp": 0,
+            "status": "Active"
+          }
+        ],
+        "messages": [
+          "Scrip Level mirrors Trade Level per scrip; the summary sheet was skipped so holdings are not counted twice."
+        ]
+      }
+    }
+  ]
+}

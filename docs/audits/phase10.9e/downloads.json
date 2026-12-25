@@ -1,0 +1,174 @@
+{
+  "batches": [
+    {
+      "key": "GROWW",
+      "count": 367,
+      "typedError": true
+    },
+    {
+      "key": "ZERODHA",
+      "count": 409,
+      "typedError": false
+    },
+    {
+      "key": "GROWW",
+      "count": 409,
+      "typedError": true
+    },
+    {
+      "key": "ZERODHA",
+      "count": 409,
+      "typedError": false
+    }
+  ],
+  "downloads": [
+    {
+      "mode": "raw",
+      "format": "csv",
+      "rows": 409,
+      "growwMatches": 366,
+      "zerodhaMatches": 40,
+      "historical": 18,
+      "holds": {
+        "HEROMOTORS": [
+          "144",
+          "21951.36",
+          "14561.28",
+          "-7390.08"
+        ],
+        "SILVERBEES": [
+          "122",
+          "34497.94",
+          "16756.7",
+          "-17741.24"
+        ],
+        "TEMPSENS": [
+          "80",
+          "45721.8",
+          "48320",
+          "2598.2"
+        ]
+      },
+      "reported": "-1621.16",
+      "realized": "-1621.16",
+      "unrealized": "-22533.12",
+      "units": "19669",
+      "closed": "19323",
+      "effective": "346",
+      "unresolved": "0",
+      "openRealized": "0",
+      "fabricatedZDates": 0
+    },
+    {
+      "mode": "raw",
+      "format": "xlsx",
+      "rows": 409,
+      "growwMatches": 366,
+      "zerodhaMatches": 40,
+      "historical": 18,
+      "holds": {
+        "HEROMOTORS": [
+          "144",
+          "21951.36",
+          "14561.28",
+          "-7390.08"
+        ],
+        "SILVERBEES": [
+          "122",
+          "34497.94",
+          "16756.7",
+          "-17741.24"
+        ],
+        "TEMPSENS": [
+          "80",
+          "45721.8",
+          "48320",
+          "2598.2"
+        ]
+      },
+      "reported": "-1621.16",
+      "realized": "-1621.16",
+      "unrealized": "-22533.12",
+      "units": "19669",
+      "closed": "19323",
+      "effective": "346",
+      "unresolved": "0",
+      "openRealized": "0",
+      "fabricatedZDates": 0
+    },
+    {
+      "mode": "reconciled",
+      "format": "csv",
+      "rows": 409,
+      "growwMatches": 366,
+      "zerodhaMatches": 40,
+      "historical": 18,
+      "holds": {
+        "HEROMOTORS": [
+          "144",
+          "21951.36",
+          "14561.28",
+          "-7390.08"
+        ],
+        "SILVERBEES": [
+          "122",
+          "34497.94",
+          "16756.7",
+          "-17741.24"
+        ],
+        "TEMPSENS": [
+          "80",
+          "45721.8",
+          "48320",
+          "2598.2"
+        ]
+      },
+      "reported": "-1621.16",
+      "realized": "-1621.16",
+      "unrealized": "-22533.12",
+      "units": "19669",
+      "closed": "19323",
+      "effective": "346",
+      "unresolved": "0",
+      "openRealized": "0",
+      "fabricatedZDates": 0
+    },
+    {
+      "mode": "reconciled",
+      "format": "xlsx",
+      "rows": 409,
+      "growwMatches": 366,
+      "zerodhaMatches": 40,
+      "historical": 18,
+      "holds": {
+        "HEROMOTORS": [
+          "144",
+          "21951.36",
+          "14561.28",
+          "-7390.08"
+        ],
+        "SILVERBEES": [
+          "122",
+          "34497.94",
+          "16756.7",
+          "-17741.24"
+        ],
+        "TEMPSENS": [
+          "80",
+          "45721.8",
+          "48320",
+          "2598.2"
+        ]
+      },
+      "reported": "-1621.16",
+      "realized": "-1621.16",
+      "unrealized": "-22533.12",
+      "units": "19669",
+      "closed": "19323",
+      "effective": "346",
+      "unresolved": "0",
+      "openRealized": "0",
+      "fabricatedZDates": 0
+    }
+  ]
+}

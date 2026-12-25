@@ -1,0 +1,71 @@
+{
+  "visits": 210,
+  "unique": 210,
+  "zoom": 30,
+  "geometryMatches": 28,
+  "failures": 0,
+  "blocked": [],
+  "uncaught": [],
+  "console": {
+    "warning": 43,
+    "info": 1,
+    "error": 208
+  },
+  "offlineResponses": 162,
+  "imports": [
+    {
+      "case": "spoofed-xlsx-rejected",
+      "pass": true
+    },
+    {
+      "case": "groww-xlsx-0.20.3-preview",
+      "pass": true
+    },
+    {
+      "case": "zerodha-xlsx-bse",
+      "pass": true
+    },
+    {
+      "case": "zerodha-csv-distinct-trade-ids-preview",
+      "pass": true
+    }
+  ],
+  "focus": [
+    [
+      "light-holdings-scroller",
+      true
+    ],
+    [
+      "light-holdings-selected-row",
+      true
+    ],
+    [
+      "light-history-sort",
+      true
+    ],
+    [
+      "dark-holdings-scroller",
+      true
+    ],
+    [
+      "dark-holdings-selected-row",
+      true
+    ],
+    [
+      "dark-history-sort",
+      true
+    ]
+  ],
+  "accentInvariance": [
+    [
+      "light",
+      6,
+      1
+    ],
+    [
+      "dark",
+      6,
+      1
+    ]
+  ]
+}

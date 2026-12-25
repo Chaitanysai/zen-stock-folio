@@ -1,0 +1,91 @@
+{
+  "command": "node docs/audits/phase10.9h-stage2/persistence-probe.cjs",
+  "storage": "Map and JSON only. No Firestore, browser profile or real user data.",
+  "tests": {
+    "empty": {
+      "parseSnapshot": {
+        "stocks": 0,
+        "legacyEvidence": 0,
+        "independentObservations": 0,
+        "undeclaredStockObservations": 0
+      },
+      "loadFromLocal": {
+        "stocks": 0,
+        "legacyEvidence": 0,
+        "independentObservations": 0,
+        "undeclaredStockObservations": 0
+      }
+    },
+    "existingEvidence": {
+      "parseSnapshot": {
+        "stocks": 1,
+        "legacyEvidence": 1,
+        "independentObservations": 0,
+        "undeclaredStockObservations": 0
+      },
+      "loadFromLocal": {
+        "stocks": 1,
+        "legacyEvidence": 1,
+        "independentObservations": 0,
+        "undeclaredStockObservations": 0
+      }
+    },
+    "quarantineOnly": {
+      "parseSnapshot": {
+        "stocks": 0,
+        "legacyEvidence": 0,
+        "independentObservations": 0,
+        "undeclaredStockObservations": 0
+      },
+      "loadFromLocal": {
+        "stocks": 0,
+        "legacyEvidence": 0,
+        "independentObservations": 0,
+        "undeclaredStockObservations": 0
+      }
+    },
+    "differentSource": {
+      "parseSnapshot": {
+        "stocks": 0,
+        "legacyEvidence": 0,
+        "independentObservations": 0,
+        "undeclaredStockObservations": 0
+      },
+      "loadFromLocal": {
+        "stocks": 0,
+        "legacyEvidence": 0,
+        "independentObservations": 0,
+        "undeclaredStockObservations": 0
+      }
+    },
+    "stockPlusIndependentObservation": {
+      "parseSnapshot": {
+        "stocks": 1,
+        "legacyEvidence": 1,
+        "independentObservations": 0,
+        "undeclaredStockObservations": 0
+      },
+      "loadFromLocal": {
+        "stocks": 1,
+        "legacyEvidence": 1,
+        "independentObservations": 0,
+        "undeclaredStockObservations": 0
+      }
+    },
+    "untypedAdditionToStock": {
+      "parseSnapshot": {
+        "stocks": 1,
+        "legacyEvidence": 1,
+        "independentObservations": 0,
+        "undeclaredStockObservations": 1
+      },
+      "loadFromLocal": {
+        "stocks": 1,
+        "legacyEvidence": 1,
+        "independentObservations": 0,
+        "undeclaredStockObservations": 1
+      }
+    }
+  },
+  "result": "Two different hypothetical standalone observations reload identically to the empty portfolio in both readers. Existing balance evidence survives. Extra fields on a stock at runtime require a changed storage contract and cannot represent a quarantine-only import without a stock."
+}

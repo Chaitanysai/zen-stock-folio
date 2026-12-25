@@ -1,0 +1,211 @@
+{
+  "phase": "10.9H-stage1",
+  "finding": "H01",
+  "method": "Executed submit_work against the checked-out modules at HEAD d884a58729435e906b24c9399b264dc665ff2c46 and resolved the observed results against multiple files in isolation. submit_work ran under vitest in a temporary test file that was deleted after use. No source was changed.",
+  "target": "src/lib/portfolio/headerSchema.ts",
+  "functions": [
+    "normalizeHeaderCell (lines 126-132)",
+    "fieldFor (line 158)",
+    "inspectHeaders (lines 171-193)",
+    "ALIASES table built by addAliases (lines 38-156)"
+  ],
+  "probeStatementMatrix": ["Symbol", "Exchange", "Quantity", "Buy Price", "<FIELD>"],
+  "probeTemplateHeader": ["Ticker", "Stock Name", "Entry Price", "CMP", "Quantity", "ISIN", "<FIELD>"],
+  "rows": [
+    {
+      "rawHeader": "SaleProceeds",
+      "normalizedKey": "saleproceeds",
+      "canonicalField": null,
+      "statementRoute": { "admitted": true, "status": "Active", "quantity": 3, "entryPrice": 83, "exitPrice": null, "statementValue": null, "errors": [] },
+      "templateRouteClass": "template",
+      "interpretation": "Unrecognised; the row becomes an open acquisition. The value 291 is discarded.",
+      "classification": "AMBIGUOUS_VALUE_UNMAPPED",
+      "requiredPolicy": "The row carries a disposal value and must either map to a defined sale-proceeds field or be rejected/quarantined."
+    },
+    {
+      "rawHeader": "Sale Proceeds",
+      "normalizedKey": "sale proceeds",
+      "canonicalField": null,
+      "statementRoute": { "admitted": false, "status": null, "errors": ["Ambiguous sale fields: Sale Proceeds"] },
+      "templateRouteClass": "not_tested_as_template",
+      "interpretation": "Spaced form is caught by the whole-word regex in inspectHeaders because it contains a word boundary before 'proceeds'.",
+      "classification": "BLOCKED_BY_WHOLE_WORD_GUARD",
+      "requiredPolicy": "Rejected today; the compact spelling escapes the same guard."
+    },
+    {
+      "rawHeader": "SaleValue",
+      "normalizedKey": "salevalue",
+      "canonicalField": "sellValue",
+      "statementRoute": { "admitted": true, "status": "Sold Profit", "quantity": 3, "entryPrice": 83, "exitPrice": 97, "statementValue": 291, "errors": [] },
+      "templateRouteClass": "ambiguous",
+      "interpretation": "Registered compact alias in ALIASES (headerSchema.ts lines 93-97).",
+      "classification": "GROSS_SALE_VALUE"
+    },
+    {
+      "rawHeader": "SalesValue",
+      "normalizedKey": "salesvalue",
+      "canonicalField": "sellValue",
+      "statementRoute": { "admitted": true, "status": "Sold Profit", "quantity": 3, "entryPrice": 83, "exitPrice": 97, "statementValue": 291, "errors": [] },
+      "templateRouteClass": "ambiguous",
+      "interpretation": "Registered compact alias in ALIASES.",
+      "classification": "GROSS_SALE_VALUE"
+    },
+    {
+      "rawHeader": "SoldValue",
+      "normalizedKey": "soldvalue",
+      "canonicalField": "sellValue",
+      "statementRoute": { "admitted": true, "status": "Sold Profit", "quantity": 3, "entryPrice": 83, "exitPrice": 97, "statementValue": 291, "errors": [] },
+      "templateRouteClass": "ambiguous",
+      "interpretation": "Registered compact alias in ALIASES.",
+      "classification": "GROSS_SALE_VALUE"
+    },
+    {
+      "rawHeader": "SellValue",
+      "normalizedKey": "sellvalue",
+      "canonicalField": "sellValue",
+      "statementRoute": { "admitted": true, "status": "Sold Profit", "quantity": 3, "entryPrice": 83, "exitPrice": 97, "statementValue": 291, "errors": [] },
+      "templateRouteClass": "ambiguous",
+      "interpretation": "Registered compact alias in ALIASES.",
+      "classification": "GROSS_SALE_VALUE"
+    },
+    {
+      "rawHeader": "SaleAmount",
+      "normalizedKey": "saleamount",
+      "canonicalField": "sellValue",
+      "statementRoute": { "admitted": true, "status": "Sold Profit", "quantity": 3, "entryPrice": 83, "exitPrice": 97, "statementValue": 291, "errors": [] },
+      "templateRouteClass": "ambiguous",
+      "interpretation": "Registered compact alias.",
+      "classification": "GROSS_SALE_VALUE"
+    },
+    {
+      "rawHeader": "SalesAmount",
+      "normalizedKey": "salesamount",
+      "canonicalField": "sellValue",
+      "statementRoute": { "admitted": true, "status": "Sold Profit", "quantity": 3, "entryPrice": 83, "exitPrice": 97, "statementValue": 291, "errors": [] },
+      "templateRouteClass": "ambiguous",
+      "interpretation": "Registered compact alias.",
+      "classification": "GROSS_SALE_VALUE"
+    },
+    {
+      "rawHeader": "AmountSold",
+      "normalizedKey": "amountsold",
+      "canonicalField": "sellValue",
+      "statementRoute": { "admitted": true, "status": "Sold Profit", "quantity": 3, "entryPrice": 83, "exitPrice": 97, "statementValue": 291, "errors": [] },
+      "templateRouteClass": "ambiguous",
+      "interpretation": "Registered compact alias. 10.9G Stage 1 flag docs list it as 'explicitly review' but current code maps it.",
+      "classification": "GROSS_SALE_VALUE"
+    },
+    {
+      "rawHeader": "SellAmount",
+      "normalizedKey": "sellamount",
+      "canonicalField": "sellValue",
+      "statementRoute": { "admitted": true, "status": "Sold Profit", "quantity": 3, "entryPrice": 83, "exitPrice": 97, "statementValue": 291, "errors": [] },
+      "templateRouteClass": "ambiguous",
+      "interpretation": "Registered compact alias.",
+      "classification": "GROSS_SALE_VALUE"
+    },
+    {
+      "rawHeader": "NetSaleValue",
+      "normalizedKey": "netsalevalue",
+      "canonicalField": null,
+      "statementRoute": { "admitted": true, "status": "Active", "quantity": 3, "entryPrice": 83, "exitPrice": null, "statementValue": null, "errors": [] },
+      "templateRouteClass": "template",
+      "interpretation": "Unrecognised; becomes an open position. Net sale value is not the same as gross proceeds and must not silently map to sellValue.",
+      "classification": "AMBIGUOUS_VALUE_UNMAPPED",
+      "requiredPolicy": "Net proceeds require a defined charges/valuation contract; otherwise quarantine."
+    },
+    {
+      "rawHeader": "GrossSaleValue",
+      "normalizedKey": "grosssalevalue",
+      "canonicalField": null,
+      "statementRoute": { "admitted": true, "status": "Active", "quantity": 3, "entryPrice": 83, "exitPrice": null, "statementValue": null, "errors": [] },
+      "templateRouteClass": "template",
+      "interpretation": "Unrecognised; becomes an open position. Clearly a gross disposal value and should be a defined sale-proceeds field.",
+      "classification": "AMBIGUOUS_VALUE_UNMAPPED",
+      "requiredPolicy": "Map to gross sale value or quarantine."
+    },
+    {
+      "rawHeader": "TotalSaleValue",
+      "normalizedKey": "totalsalevalue",
+      "canonicalField": null,
+      "statementRoute": { "admitted": true, "status": "Active", "quantity": 3, "entryPrice": 83, "exitPrice": null, "statementValue": null, "errors": [] },
+      "templateRouteClass": "template",
+      "interpretation": "Unrecognised; becomes an open position. 'Total' may be an aggregate across rows, not a per-row gross disposal value; semantics differ.",
+      "classification": "AMBIGUOUS_VALUE_UNMAPPED",
+      "requiredPolicy": "Quarantine until semantics are established."
+    },
+    {
+      "rawHeader": "QuantitySold",
+      "normalizedKey": "quantitysold",
+      "canonicalField": "sellQuantity",
+      "statementRoute": { "admitted": false, "status": null, "errors": [], "exclusions": ["invalid-quantity"] },
+      "templateRouteClass": "ambiguous",
+      "interpretation": "Registered disposal quantity. The probe row put 291 in that column, so the quantity-consistency check correctly rejected it.",
+      "classification": "SALE_QUANTITY"
+    },
+    {
+      "rawHeader": "SoldQuantity",
+      "normalizedKey": "soldquantity",
+      "canonicalField": "sellQuantity",
+      "statementRoute": { "admitted": false, "status": null, "errors": [], "exclusions": ["invalid-quantity"] },
+      "templateRouteClass": "ambiguous",
+      "interpretation": "Registered disposal quantity.",
+      "classification": "SALE_QUANTITY"
+    },
+    {
+      "rawHeader": "SaleQuantity",
+      "normalizedKey": "salequantity",
+      "canonicalField": "sellQuantity",
+      "statementRoute": { "admitted": false, "status": null, "errors": [], "exclusions": ["invalid-quantity"] },
+      "templateRouteClass": "ambiguous",
+      "interpretation": "Registered disposal quantity.",
+      "classification": "SALE_QUANTITY"
+    },
+    {
+      "rawHeader": "SellQuantity",
+      "normalizedKey": "sellquantity",
+      "canonicalField": "sellQuantity",
+      "statementRoute": { "admitted": false, "status": null, "errors": [], "exclusions": ["invalid-quantity"] },
+      "templateRouteClass": "ambiguous",
+      "interpretation": "Registered disposal quantity.",
+      "classification": "SALE_QUANTITY"
+    },
+    {
+      "rawHeader": "SalePrice",
+      "normalizedKey": "saleprice",
+      "canonicalField": null,
+      "statementRoute": { "admitted": true, "status": "Active", "quantity": 3, "entryPrice": 83, "exitPrice": null, "statementValue": null, "errors": [] },
+      "templateRouteClass": "template",
+      "interpretation": "Unrecognised; becomes an open position. 291 in a per-unit sale price column is not a valid unit price, and the field is not mapped.",
+      "classification": "AMBIGUOUS_VALUE_UNMAPPED",
+      "requiredPolicy": "Map to sellPrice or quarantine; the compact and spaced forms differ in the spaced dictionary."
+    },
+    {
+      "rawHeader": "SellingPrice",
+      "normalizedKey": "sellingprice",
+      "canonicalField": null,
+      "statementRoute": { "admitted": true, "status": "Active", "quantity": 3, "entryPrice": 83, "exitPrice": null, "statementValue": null, "errors": [] },
+      "templateRouteClass": "template",
+      "interpretation": "Unrecognised compact form; the spaced form 'selling price' is registered, the compact form is not.",
+      "classification": "AMBIGUOUS_VALUE_UNMAPPED",
+      "requiredPolicy": "Map to sellPrice or quarantine."
+    }
+  ],
+  "spacedDictionaryGap": {
+    "registered_spaced": ["sale price", "selling price", "sell quantity", "sold quantity", "sale quantity", "quantity sold", "sell amount", "sold value", "sale value", "sales value", "sale amount"],
+    "registered_compact": ["salevalue", "salesvalue", "soldvalue", "sellvalue", "saleamount", "salesamount", "soldamount", "sellamount", "amountsold", "sellquantity", "soldquantity", "salequantity", "quantitysold"],
+    "not_registered_compact_or_spaced": ["sale proceeds", "sale proceeds (inr)", "sale proceeds", "sale price (only spaced present)", "selling price (only spaced present)"],
+    "normalizerBehaviours": [
+      "Removes non-alphanumeric except '&' (headerSchema.ts line 131)",
+      "No CamelCase split, so SaleProceeds becomes a single token saleproceeds",
+      "Whole-word guard regex (statementImport.ts inspectHeaders line 183-184) requires word boundaries, so a compact token containing 'sale' but not 'sell' or the exact 'sale' word never triggers"
+    ]
+  },
+  "routeDivergence": [
+    "classifyLayout (csvImport.ts lines 27-34) treats a template header as 'template' unless inspectHeaders reports ambiguity. Unmapped sale fields therefore pass as template columns; mapped ones with statement-only meaning are 'ambiguous'.",
+    "The statement parser (statementImport.ts 286-291) reads direction only from a mapped 'direction' field; it does not derive direction from an unknown sale-bearing header.",
+    "statementPreview closure detection (statementImport.ts 387-403) keys off mapped sale columns (sellDate, sellPrice, sellValue) and validated status, so an unmapped header is never detected as closure."
+  ],
+  "conclusion": "Confirmed root cause: the alias registry in src/lib/portfolio/headerSchema.ts (lines 90-98) contains a hand-curated subset of compact tokens but omits SaleProceeds, SaleProceeds variants, NetSaleValue, GrossSaleValue, TotalSaleValue, SalePrice and SellingPrice. Normalization removes separators without splitting CamelCase, and the ambiguous-field guard uses word boundaries, so the unrecognised compact tokens are not surfaced as unsupported sale fields. The statement parser then classifies the row as an open acquisition and discards the value.",
+  "confidence": "CONFIRMED for the mapped reproductions; the full field family is a completeness gap rather than one missing string."
+}

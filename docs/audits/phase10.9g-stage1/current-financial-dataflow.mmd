@@ -1,0 +1,23 @@
+flowchart TD
+  A[File and workbook guard] --> B[Sheets and headerSchema]
+  B --> C[classifyLayout]
+  C --> D[Template parseMatrix]
+  C --> E[Statement lots and controls]
+  C --> Q[Blocked or ambiguous]
+  B -. E04 unknown compact proceeds .-> D
+  E --> F[statementPreview and listing resolution]
+  F --> G[PortfolioStock preview]
+  D --> G
+  G --> H[Confirmation and findDuplicateImports]
+  H -. E01 duplicate control lost .-> I[Append accepted stocks]
+  I --> J[Portfolio snapshot]
+  J --> K[parseSnapshot and live marks]
+  K --> L[reconcileLots]
+  L --> M[Issues and effective quantities]
+  M --> N[Holdings history and inspector]
+  M --> O[positionView and portfolioTotals]
+  O --> P[Dashboard]
+  M --> R[Counted rows and INR analytics]
+  K --> S[ExportPortfolio reconciles again]
+  M --> S
+  S --> T[Raw and reconciled CSV and XLSX]

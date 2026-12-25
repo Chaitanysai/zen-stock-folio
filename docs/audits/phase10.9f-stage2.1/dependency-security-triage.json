@@ -1,0 +1,128 @@
+{
+  "commands": [
+    {
+      "command": "npm.cmd audit --omit=dev --json",
+      "exit": 0,
+      "findings": {
+        "info": 0,
+        "low": 0,
+        "moderate": 0,
+        "high": 0,
+        "critical": 0,
+        "total": 0
+      }
+    },
+    {
+      "command": "npm.cmd audit --json",
+      "exit": 1,
+      "findings": {
+        "info": 0,
+        "low": 0,
+        "moderate": 2,
+        "high": 0,
+        "critical": 0,
+        "total": 2
+      }
+    }
+  ],
+  "registry": {
+    "@tailwindcss/typography": {
+      "name": "@tailwindcss/typography",
+      "severity": "moderate",
+      "isDirect": true,
+      "via": [
+        "postcss-selector-parser"
+      ],
+      "effects": [],
+      "range": "<=0.0.0-insiders.fda8ce5 || >=0.5.5",
+      "nodes": [
+        "node_modules/@tailwindcss/typography"
+      ],
+      "fixAvailable": {
+        "name": "@tailwindcss/typography",
+        "version": "0.5.4",
+        "isSemVerMajor": true
+      }
+    },
+    "postcss-selector-parser": {
+      "name": "postcss-selector-parser",
+      "severity": "moderate",
+      "isDirect": false,
+      "via": [
+        {
+          "source": 1243379,
+          "name": "postcss-selector-parser",
+          "dependency": "postcss-selector-parser",
+          "title": "PostCSS: Quadratic complexity in flat selector parsing allows CPU exhaustion",
+          "url": "https://github.com/advisories/GHSA-rj75-hqrm-r3gf",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-400",
+            "CWE-407"
+          ],
+          "cvss": {
+            "score": 5.9,
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          },
+          "range": "<6.1.5"
+        },
+        {
+          "source": 1254467,
+          "name": "postcss-selector-parser",
+          "dependency": "postcss-selector-parser",
+          "title": "postcss-selector-parser: Quadratic complexity in selector parsing allows CPU exhaustion",
+          "url": "https://github.com/advisories/GHSA-67xj-gfww-g738",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-407",
+            "CWE-1333"
+          ],
+          "cvss": {
+            "score": 5.9,
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          },
+          "range": ">=4.0.0-rc.0 <6.1.6"
+        }
+      ],
+      "effects": [
+        "@tailwindcss/typography"
+      ],
+      "range": "<=6.1.5",
+      "nodes": [
+        "node_modules/@tailwindcss/typography/node_modules/postcss-selector-parser"
+      ],
+      "fixAvailable": {
+        "name": "@tailwindcss/typography",
+        "version": "0.5.4",
+        "isSemVerMajor": true
+      }
+    }
+  },
+  "stage2AdvisoriesUnchanged": true,
+  "findings": [
+    {
+      "package": "@tailwindcss/typography",
+      "version": "0.5.20",
+      "direct": true,
+      "severity": "moderate",
+      "via": "Dev dependency meta-finding. No independent advisory on the plugin. Its src/utils.js imports the nested parser.",
+      "runtime": "No production dependency path",
+      "development": "Installed but Tailwind config line 104 registers animate only. No explicit plugin registration or import found in source, functions or scripts.",
+      "exploitability": "Low under current build and test configuration, no observed untrusted selector path. Static reachability assessment.",
+      "recommendation": "Prefer removal of unused plugin after checking downstream tooling, or a compatible release that no longer pins the affected version. No release compatibility assumed."
+    },
+    {
+      "package": "postcss-selector-parser",
+      "version": "6.0.10",
+      "direct": false,
+      "severity": "moderate",
+      "via": "@tailwindcss/typography/node_modules/postcss-selector-parser",
+      "runtime": "No identified browser or Functions execution path",
+      "development": "Loaded if typography utility invoked. Root parser is a distinct copy at 6.1.6",
+      "exploitability": "Selector parsing can consume excessive CPU on adversarial CSS. No path identified from workbook content to this nested parser. Not a guarantee about arbitrary plugins or CI.",
+      "recommendation": "6.1.6 covers both 6.x advisories. 6.1.5 covers only the earlier advisory. Parent pins 6.0.10, so a scoped override would need compatibility testing. No forced downgrade to suggested 0.5.4."
+    }
+  ],
+  "compatibility": "If separately approved, update manifest and lock together, compare generated CSS and typography screens, run tests, standard build and both audits. No package edits made.",
+  "sources": "GitHub advisory pages in registry.via, checked against installed package manifests and npm audits."
+}

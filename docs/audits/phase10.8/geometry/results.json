@@ -1,0 +1,216 @@
+{
+ "hosts": [
+  "http://127.0.0.1:5197",
+  "http://127.0.0.1:9099",
+  "http://127.0.0.1:8188"
+ ],
+ "blocked": [],
+ "errors": [],
+ "results": [
+  {
+   "name": "light-1440-overview",
+   "theme": "light",
+   "excess": [],
+   "surfaces": [
+    {
+     "type": "zf-kpi",
+     "radius": "20px",
+     "padding": "24px",
+     "shadow": true,
+     "border": "0px",
+     "height": 515,
+     "top": 42
+    },
+    {
+     "type": "zf-kpi",
+     "radius": "16px",
+     "padding": "24px",
+     "shadow": true,
+     "border": "0px",
+     "height": 287,
+     "top": 42
+    },
+    {
+     "type": "zf-kpi",
+     "radius": "16px",
+     "padding": "24px",
+     "shadow": true,
+     "border": "0px",
+     "height": 287,
+     "top": 42
+    },
+    {
+     "type": "zf-kpi",
+     "radius": "16px",
+     "padding": "24px",
+     "shadow": true,
+     "border": "0px",
+     "height": 212,
+     "top": 345
+    },
+    {
+     "type": "zf-kpi",
+     "radius": "16px",
+     "padding": "24px",
+     "shadow": true,
+     "border": "0px",
+     "height": 212,
+     "top": 345
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "24px",
+     "shadow": true,
+     "border": "0px",
+     "height": 318,
+     "top": 581
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "24px",
+     "shadow": true,
+     "border": "0px",
+     "height": 318,
+     "top": 581
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "24px",
+     "shadow": true,
+     "border": "0px",
+     "height": 318,
+     "top": 581
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "24px",
+     "shadow": true,
+     "border": "0px",
+     "height": 318,
+     "top": 581
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 364,
+     "top": 923
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 212,
+     "top": 923
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 387,
+     "top": 1311
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 233,
+     "top": 42
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "24px",
+     "shadow": true,
+     "border": "1px",
+     "height": 166,
+     "top": 291
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "24px",
+     "shadow": true,
+     "border": "1px",
+     "height": 84,
+     "top": 473
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 425,
+     "top": 1714
+    },
+    {
+     "type": "c2-closecard",
+     "radius": "16px",
+     "padding": "24px",
+     "shadow": true,
+     "border": "1px",
+     "height": 286,
+     "top": 1837
+    },
+    {
+     "type": "c2-closecard",
+     "radius": "16px",
+     "padding": "24px",
+     "shadow": true,
+     "border": "1px",
+     "height": 286,
+     "top": 1837
+    },
+    {
+     "type": "c2-closecard",
+     "radius": "16px",
+     "padding": "24px",
+     "shadow": true,
+     "border": "1px",
+     "height": 286,
+     "top": 1837
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 343,
+     "top": 2155
+    }
+   ],
+   "financial": [
+    "₹2,100.00",
+    "Unavailable",
+    "+₹100",
+    "₹2.0K",
+    "100%"
+   ],
+   "missingTokens": [],
+   "dark": false,
+   "width": 1440,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "overview",
+   "title": "Dashboard"
+  }
+ ]
+}

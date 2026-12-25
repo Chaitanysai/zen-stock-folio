@@ -1,0 +1,23 @@
+{
+  "command": "openspec.cmd validate --all --strict --json",
+  "exit": 1,
+  "failures": [
+    "c2-production-integration",
+    "fno-direction-costs",
+    "phase6a-integrity",
+    "phase7a-remediation",
+    "zf005-design-governance",
+    "zf007b-shell"
+  ],
+  "prior": [
+    "c2-production-integration",
+    "fno-direction-costs",
+    "phase6a-integrity",
+    "phase7a-remediation",
+    "zf005-design-governance",
+    "zf007b-shell"
+  ],
+  "same": true,
+  "passed": 7,
+  "assessment": "No dedicated 10.9G change or strict validation artifact located in Stage 1/2. Stage 1 proposal and Stage 2 path manifest establish scope. All six changes match. No new failed item. Formal compliance unproven and six historical missing deltas still block governance."
+}

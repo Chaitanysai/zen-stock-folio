@@ -1,0 +1,52 @@
+{
+  "baseline": "../phase10.4/INDEPENDENT-ACCEPTANCE.md",
+  "original": {
+    "F104-01": "PASS in exact Zerodha path. Original rows retained, undated, no active quantity or valuation. Template cases F106-01 and F106-02 fail.",
+    "F104-02": "PASS in exact two-lot case. Neither superseded, no assignment, historical sale once.",
+    "F104-03": "PASS for historical subtotal and JPL. Both formats agree. Upstream invalid records still reach both.",
+    "F104-04": "PASS for missing parent, seven/five revision and supported identity cases. Invalid status still affects lineage.",
+    "F104-05": "PASS for basis, price, rate and review reasons on valid inputs. Invalid upstream statuses reach charts as valid P&L."
+  },
+  "findings": [
+    {
+      "id": "F106-01",
+      "priority": "P1",
+      "rootCause": "Column discovery depends on which cells the first template row fills.",
+      "observed": "opening-first.csv and sale-first.csv contain the same two records in reverse order. ₹130 is supplied. Opening first yields a missing-exit error and offers only the opening. Accepting that subset gives ₹1,920. Sale first retains both, flags the overlap and gives ₹720.",
+      "source": "src/components/ImportTradesDialog.tsx:82, src/lib/portfolio/csvImport.ts:103",
+      "recommendation": "Use the actual header row or materialize empty cells. Preserve disputed rows for review before confirming any affected balance.",
+      "evidence": [
+        "opening-first/preview.png",
+        "sale-first/preview.png"
+      ],
+      "status": "FAIL"
+    },
+    {
+      "id": "F106-02",
+      "priority": "P1",
+      "rootCause": "Missing dates become the local import date and are then treated as independent evidence of exact closure.",
+      "observed": "The two NODATE records have blank acquisition dates. Both became 24 Dec 2026. The sale has a 4 Jan 2026 exit, earlier than the invented purchase date. All positions reports Closed and the raw opening reports ten confirmed closed.",
+      "source": "src/lib/portfolio/csvImport.ts:170, src/lib/portfolio/manual.ts:55-57, src/lib/portfolio/positions.ts:288",
+      "recommendation": "Preserve unknown dates in imports. Require valid compatible chronology and separate evidence for confirmed closure.",
+      "evidence": [
+        "template.csv",
+        "challenge/raw.csv"
+      ],
+      "status": "FAIL"
+    },
+    {
+      "id": "F106-03",
+      "priority": "P1",
+      "rootCause": "Unrecognized statuses receive opposite economic meanings at two input boundaries.",
+      "observed": "CSV VOID became active ten worth ₹1,200 with +₹200. Stored VOID with a valid parent consumed four shares, leaving six active and booking +₹120. Neither input establishes a direction.",
+      "source": "src/lib/portfolio/csvImport.ts:69-75, src/lib/data/parseSnapshot.ts:11-26, src/lib/portfolio/positions.ts:242,294",
+      "recommendation": "Validate supported transaction states at both boundaries and in reconciliation. Quarantine invalid status and implicated amounts, keep originals visible and flag unknown direction.",
+      "evidence": [
+        "challenge/preview.png",
+        "challenge/stored.png",
+        "challenge/charts.png"
+      ],
+      "status": "FAIL"
+    }
+  ]
+}

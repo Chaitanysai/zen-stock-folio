@@ -1,0 +1,44 @@
+{
+  "phase": "10.9C",
+  "verifiedAt": "2026-12-24T11:05:00Z",
+  "storagePolicy": "Stored OUTSIDE the tracked repository under %TEMP%/zenfolio-phase-10.9c/sanitized-fixtures/ to prevent committing real trading history. Zero original workbooks duplicated.",
+  "piiRemoved": ["clientName", "uniqueClientCode", "zerodhaClientId"],
+  "fabricatedIdsAdded": false,
+  "aggregatesConvertedToFakeExecutions": false,
+  "fixtures": [
+    {
+      "fixtureId": "SAN-GROWW-TL-109C",
+      "file": "groww-trade-level.sanitized.json",
+      "path": "%TEMP%/zenfolio-phase-10.9c/sanitized-fixtures/groww-trade-level.sanitized.json",
+      "bytes": 134629,
+      "sha256": "96e57e4a41d004446bf8ea34e30f57a6690be75d37f66091b1fba9439fd43ced",
+      "recordCounts": { "realisedRows": 367, "unrealisedRows": 1 }
+    },
+    {
+      "fixtureId": "SAN-GROWW-SL-109C",
+      "file": "groww-scrip-level.sanitized.json",
+      "path": "%TEMP%/zenfolio-phase-10.9c/sanitized-fixtures/groww-scrip-level.sanitized.json",
+      "bytes": 47775,
+      "sha256": "502ee0e8cdec1a6f4866dbe90ff8ea80140371dddfbbe2912a4e8547a52ec2da",
+      "recordCounts": { "realisedAggregates": 140, "unrealisedAggregates": 1 },
+      "nature": "Aggregate per-ISIN summary only — NOT execution records."
+    },
+    {
+      "fixtureId": "SAN-ZERODHA-EQ-109C",
+      "file": "zerodha-equity.sanitized.json",
+      "path": "%TEMP%/zenfolio-phase-10.9c/sanitized-fixtures/zerodha-equity.sanitized.json",
+      "bytes": 17434,
+      "sha256": "0160e53ebb512d59782791945110cd83361944bdc80865db361a1ed55705f750",
+      "recordCounts": { "equityAggregates": 41 },
+      "nature": "Aggregate symbol summary only — NOT execution records."
+    },
+    {
+      "fixtureId": "MAP-SOURCE-ROWS-109C",
+      "file": "source-row-mapping.protected.json",
+      "path": "%TEMP%/zenfolio-phase-10.9c/sanitized-fixtures/source-row-mapping.protected.json",
+      "bytes": 41771,
+      "sha256": "6722329c61b9ee8afafadb6b1b9d0ec434985a88a10887a4af731f148eb05d5a",
+      "mappingCount": 409
+    }
+  ]
+}

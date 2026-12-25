@@ -1,0 +1,16 @@
+{
+  "method": "Engineering assertions via properties.cjs, seeded Fisher-Yates permutations and staged imports in memory",
+  "seed": 1092026,
+  "scenarios": {
+    "partial": 100,
+    "full": 100,
+    "over": 100,
+    "conflicting": 100
+  },
+  "permutations": 1600,
+  "fixtureRuns": {
+    "groww": 30,
+    "zerodha": 30
+  },
+  "failures": 0
+}

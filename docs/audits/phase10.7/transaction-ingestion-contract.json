@@ -1,0 +1,54 @@
+{
+  "authoritativeModule": "src/lib/portfolio/transactionContract.ts",
+  "pipeline": [
+    "Format-specific parsing (parseMatrix / parseStatementSheets / manual form / parseSnapshot)",
+    "Canonical field normalization (parseCanonicalDate, classifyTransactionStatus, resolveClosedStatus)",
+    "Strict transaction validation (allowlist status, chronology exitDate >= entryDate, duplicate-header conflict, positive finite numbers)",
+    "Stable transaction identity (tradeId / orderId / lotId / parentLotId / statementId / isin)",
+    "Validated transaction ledger (blocked tickers isolated; partial unrelated import requires explicit confirmation)",
+    "Retained V2 reconciliation engine (src/lib/portfolio/positions.ts)",
+    "Retained V2 valuation engine (src/lib/portfolio/valuation.ts)",
+    "Dashboard / Holdings / All positions / Analytics / Charts / Exports"
+  ],
+  "retainedV2Components": [
+    "src/lib/portfolio/positions.ts",
+    "src/lib/portfolio/valuation.ts",
+    "src/components/ExportPortfolio.tsx",
+    "src/lib/brokers/merge.ts",
+    "functions/api/brokers/*"
+  ],
+  "adaptedComponents": [
+    "src/lib/statementImport.ts",
+    "src/lib/portfolio/manual.ts",
+    "src/lib/data/parseSnapshot.ts",
+    "src/lib/portfolio/syncPlan.ts",
+    "src/data/sampleData.ts"
+  ],
+  "reimplementedComponents": [
+    "src/lib/portfolio/csvImport.ts",
+    "src/components/ImportTradesDialog.tsx"
+  ],
+  "sharedContractConsumers": [
+    "src/components/AddTransactionDialog.tsx",
+    "src/components/EditTransactionDialog.tsx",
+    "src/components/transactionForm.ts",
+    "src/components/PortfolioTable.tsx",
+    "src/components/ExportPortfolio.tsx",
+    "src/components/history/positionHistory.ts",
+    "src/components/history/PositionHistoryTable.tsx",
+    "src/components/TradeHistory.tsx",
+    "src/components/PortfolioCharts.tsx",
+    "src/components/AIInsights.tsx",
+    "src/components/TradeAnalytics.tsx",
+    "src/components/DashboardStats.tsx",
+    "src/components/PortfolioHistoryPanel.tsx",
+    "src/components/StockNewsFeed.tsx",
+    "src/components/dashboard/PnlCharts.tsx",
+    "src/lib/portfolio/pnlCharts.ts",
+    "src/lib/portfolio/summaryTiles.ts",
+    "src/lib/portfolio/calculations.ts",
+    "src/lib/dashboard/presentation.ts",
+    "src/lib/financialIntegrity.ts",
+    "src/pages/Index.tsx"
+  ]
+}

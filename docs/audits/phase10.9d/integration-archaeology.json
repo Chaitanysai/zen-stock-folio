@@ -1,0 +1,32 @@
+{
+  "method": "Engineering inspection via git ls-tree, grep, log and current source, corroborated by 10.9A. No historical runtime replay. First introducing commit unknown for uncommitted changes.",
+  "refs": {
+    "16cd88e": "ImportTradesDialog:49 first sheet sparse objects. csvImport:72-103 permissive status and first row headers. parseSnapshot:27 spreads originals. ExportPortfolio:48 raw rows. No statementImport or positions module.",
+    "adc0233": "Same CSV path at dialog:50 and csvImport:103. ExportPortfolio:77-80 adds derivatives separately. No verified statement balance support.",
+    "7388ae7^ (bffac9c)": "Dialog:192-207 scans sheets before sparse fallback. statementImport:546 parses multiple blocks but mirrors can duplicate. Line 760 treats zero as profit. Occurrence fingerprints at 795 cannot identify executions.",
+    "cdd1f44": "Dialog:192-207 preserves matrix shape. 7388ae7 summary suppression helps avoid duplication. statementImport:806 still uses >=. parseSnapshot:48 spreads unchecked originals. ExportPortfolio:51 raw-only. Historical grouping lacked V2 allocation controls per 10.9A."
+  },
+  "components": [
+    [
+      "Routing and headers",
+      "V2 dialog:28-35 introduced ISIN veto and weak entry-price shortcut. csvImport:373 overwrites keys, statementImport:273 keeps first alias. Recover matrix inspection and validate before mapping."
+    ],
+    [
+      "Statement parsing",
+      "V2 statementImport:196 conflates measures, 372 rejects zero before open component and 650 requires current master. No safe old open parser found. Preserve typed cells, separate aggregate balances and historical ISINs."
+    ],
+    [
+      "Normalization",
+      "V2 parseSnapshot:36 spreads provenance and guards dates. transactionContract:206 trusts explicit contradictions. Correct at shared resolver because manual and both parsers call it. Preserve unknown costs and dates."
+    ],
+    [
+      "Position identity",
+      "V2 positions:230-239 keeps first revision and filter:475 discards alternatives. sameBatch:296 treats independent balances as possible openings. Stored rows bypass importer so fix reconciliation with focused tests. Risk of double count or losing linked sales. Preserve parent caps and limit exceptions to supported balances. brokers/merge is separate connection sync, leave unchanged."
+    ],
+    [
+      "Valuation and exports",
+      "valuation:399 uses numeric native economics. Keep it. V2 ExportPortfolio:137 mixes measures under P&L and omits original statement measures. Extend existing reconciled and raw paths. Do not restore raw-only export."
+    ]
+  ],
+  "excluded": "External stage2.patch has malformed inventory digest. No historical files modified."
+}

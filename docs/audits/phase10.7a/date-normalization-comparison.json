@@ -1,0 +1,82 @@
+{
+  "defect": "F106-02",
+  "summary": "Missing purchase dates become today's local machine import date (24 Dec 2026) in manual.ts:55-57 (called by csvImport.ts:170). V2 positions.ts:288 then accepts two rows sharing that fabricated date as sufficient evidence of exact-quantity closure without checking chronology (exitDate >= entryDate) or date provenance.",
+  "pathsChecked": [
+    {
+      "path": "src/lib/portfolio/csvImport.ts:170",
+      "legacyBehavior": "entryDate: mapped.entryDate ? clampText(mapped.entryDate) : undefined (identical to V2)",
+      "v2Behavior": "entryDate: mapped.entryDate ? clampText(mapped.entryDate) : undefined",
+      "fabricatesDate": false,
+      "notes": "Passes undefined when CSV Entry Date is blank, delegating to buildManualPosition."
+    },
+    {
+      "path": "src/lib/portfolio/manual.ts:55-57",
+      "legacyBehavior": "input.entryDate || new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' })",
+      "v2Behavior": "IDENTICAL — new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' })",
+      "fabricatesDate": true,
+      "exactDefect": "Direct root cause of F106-02. Both opening and sale NODATE rows with empty Entry Date receive '24 Dec 2026' (import date)."
+    },
+    {
+      "path": "src/lib/statementImport.ts",
+      "legacyBehavior": "Returns buyDate: null when missing; omits entryDate key on PortfolioStock (comment line 825: 'never replaced with the import date'). Output format 'dd MMM yyyy'. Had loose Date.parse() fallback (line 262).",
+      "v2Behavior": "Returns buyDate: null when missing; sets entryDate: '' (empty string, line 692). Output format ISO 'YYYY-MM-DD'. Removed Date.parse() fallback. Rejects sellDate < buyDate (line 686) and invalid non-empty dates (line 447).",
+      "fabricatesDate": false,
+      "notes": "Both legacy and V2 statement importers preserved missing dates. Legacy omitted the key; V2 writes ''. V2 parseStatementDate is stricter."
+    },
+    {
+      "path": "src/lib/data/parseSnapshot.ts",
+      "legacyBehavior": "asText(row.entryDate) trimmed whitespace-only strings and omitted the entryDate key when absent.",
+      "v2Behavior": "Spreads ...row directly without normalizing or validating entryDate.",
+      "fabricatesDate": false,
+      "notes": "Legacy prevented blank/whitespace entryDate strings from persisting; V2 lost asText in b37a98a."
+    },
+    {
+      "path": "src/lib/portfolio/positions.ts:250,287-288",
+      "legacyBehavior": "No date-based matching; firstEntryDate/lastExitDate remained null when absent.",
+      "v2Behavior": "Line 250 allows missing dates to match in sameBatch (!sale.entryDate?.trim() || !open.entryDate?.trim() || sale.entryDate === open.entryDate). Line 288 allows unlinked exact-quantity supersession when (identified.length || (sale.entryDate?.trim() && rows[plausible[0]].entryDate?.trim())).",
+      "fabricatesDate": false,
+      "exactDefect": "Downstream amplifier of F106-02: treats matching non-empty entryDate strings ('24 Dec 2026' === '24 Dec 2026') as independent closure proof, even when exitDate ('2026-01-04') is 354 days earlier than entryDate ('24 Dec 2026'). Verified in isolated probe v2ReconcileInvertedDateEqual10 -> superseded + allocated [1,0]."
+    },
+    {
+      "path": "src/lib/brokers/merge.ts:139-142,186,204",
+      "legacyBehavior": "Did not preserve acquisitionDateKnown.",
+      "v2Behavior": "Preserves missing acquiredOn as entryDate: '' and broker.acquisitionDateKnown: false; never copies syncedAt into entryDate.",
+      "fabricatesDate": false
+    },
+    {
+      "path": "src/lib/portfolio/syncPlan.ts:276-282",
+      "legacyBehavior": "previous?.entryDate ?? (firstBuy ? formatTradeDate(firstBuy) : formatTradeDate(now)) with warning.",
+      "v2Behavior": "IDENTICAL — falls back to formatTradeDate(now) when INDmoney holdings lack trade-book BUY executions.",
+      "fabricatesDate": true,
+      "notes": "Secondary date fabrication path outside CSV template import (INDmoney holdings sync only)."
+    },
+    {
+      "path": "src/components/transactionForm.ts:40-44,71",
+      "legacyBehavior": "Blank entryDate passed as undefined to buildManualPosition (documented comment: 'A blank entry date means today to buildManualPosition').",
+      "v2Behavior": "IDENTICAL — also gates fxAtCostAt on isEntryTodayOrBlank(entryDate).",
+      "fabricatesDate": true,
+      "notes": "Manual UI Add Trade dialog delegates blank entryDate to manual.ts today fallback."
+    },
+    {
+      "path": "src/data/sampleData.ts:201-225 (calcHoldingDays)",
+      "legacyBehavior": "Defaulted blank/unparseable entryDate or missing exitDate to new Date().",
+      "v2Behavior": "IDENTICAL — feeds TradeAnalytics avgHoldingDays.",
+      "fabricatesDate": true,
+      "notes": "Analytics holding-day calculation fabricates today's date when entryDate is missing or unparseable."
+    },
+    {
+      "path": "src/lib/data/firestorePortfolioStore.ts",
+      "legacyBehavior": "Stores snapshot verbatim plus separate serverTimestamp() document updatedAt.",
+      "v2Behavior": "IDENTICAL — updatedAt is document-level only, never written into stock.entryDate.",
+      "fabricatesDate": false
+    }
+  ],
+  "dateFormatFragmentation": [
+    "manual.ts / csvImport.ts fallback: 'dd MMM yyyy' (en-IN locale, e.g. '24 Dec 2026')",
+    "statementImport.ts (V2): ISO 'YYYY-MM-DD' (e.g. '2026-01-04')",
+    "statementImport.ts (legacy cdd1f44): 'dd MMM yyyy'",
+    "fifo.ts formatTradeDate: 'd-MMM-yyyy' (single-digit day, e.g. '4-Jan-2026')",
+    "sampleData.ts fixtures: 'd-MMM-yyyy' / 'dd-MMM-yyyy'",
+    "HTML date input / transactionForm: ISO 'YYYY-MM-DD'"
+  ]
+}

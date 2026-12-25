@@ -1,0 +1,13 @@
+{
+  "phase": "10.9F-Stage1",
+  "purpose": "Independent Stage 3 acceptance verification plan using fresh adversarial mutations (separate from Stage 2 unit tests).",
+  "gates": [
+    { "id": "G1-E01", "checks": ["Replay omitTrade, zeroOpenTrade, badClosingPrice via real React ImportTradesDialog", "Generate fresh ISIN deletion, wrong-section swap, duplicate summary snapshot, and reversed-row variants", "Assert zero silent loss of open balances."] },
+    { "id": "G2-E02", "checks": ["Replay pricePlusOne (+₹1 -> ₹144) and test -₹0.50, +₹0.05, sellPrice mismatch, closed realizedPnl mismatch, and open marketValue mismatch", "Verify genuine Groww max residual (1.46e-11) passes cleanly."] },
+    { "id": "G3-E03", "checks": ["Test randomized punctuation/case/whitespace identity collisions in BOTH column orders on BOTH template and statement paths", "Verify Order ID + Trade ID legitimately coexist while Trade ID + Execution ID / Trade.ID / Fill-ID / Transaction/ID fail closed."] },
+    { "id": "G4-E04", "checks": ["Test all 17 sale/buy/direction aliases against template CSV through real React ImportTradesDialog", "Verify zero Active holdings created from sale-aliased CSVs while genuine SAMPLE_CSV continues to succeed."] },
+    { "id": "G5-PROTECTED", "checks": ["Verify all 6 passing Phase 10.9D findings (R109C-01, R109C-02, R109C-04, R109C-06, F108-03, F108-05) remain intact."] },
+    { "id": "G6-ORACLE-AND-EXPORTS", "checks": ["Re-run oracle.py + 4 Chrome downloads (raw/reconciled CSV/XLSX) and assert exact match: 409 rows, 19,669 / 19,323 / 346 units, -₹1,621.16 gross realised, -₹22,533.12 unrealised, 0 fabricated Zerodha dates."] },
+    { "id": "G7-PRESERVATION", "checks": ["Verify branch, HEAD, empty staging, unchanged original workbooks, unchanged protected fixtures, and no out-of-scope file modifications."] }
+  ]
+}

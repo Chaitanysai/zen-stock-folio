@@ -1,0 +1,20 @@
+{
+  "phase": "10.9A",
+  "status": "NOT_AVAILABLE",
+  "realBrokerStatementsFound": 0,
+  "searchCoverage": [
+    "E:/workspace/ZenFolio-V2-Release (excluding node_modules, .git, dist, .wrangler, .zf)",
+    "E:/workspace/ZenFolio-V2-Integration",
+    "E:/workspace/zf-scripts",
+    "E:/Projects/Zen-Stock-Folio (app + 25 worktrees + ZenFolio-V2* + _aw_old)",
+    "E:/Projects/zen-stock-folio-phase1-acceptance"
+  ],
+  "brokerCodeCoverage": {
+    "groww": { "historicalParser": true, "v2Parser": true, "realStatementFilesOnDisk": false, "syntheticUnitFixturesOnly": true },
+    "zerodha": { "historicalParser": true, "v2Parser": true, "realStatementFilesOnDisk": false, "syntheticUnitFixturesOnly": true },
+    "indmoney": { "historicalSyncPlan": true, "v2SyncPlan": true, "livePayloadCaptured": false, "evidence": "ZENFOLIO-INDMONEY-PRODUCTION-MAPPING-AUDIT.md (2026-11-18) confirms only GET /user/profile was exercised live on 2026-11-01; holdings and trade-book payloads were never captured." },
+    "upstox": { "headerAliasesOnly": true, "realStatementFilesOnDisk": false, "syntheticUnitFixturesOnly": false },
+    "dhan": { "headerAliasesOnly": true, "realStatementFilesOnDisk": false, "syntheticUnitFixturesOnly": false }
+  },
+  "reason": "No genuine Groww, Zerodha, INDmoney, Upstox, or Dhan CSV/XLSX statements or captured API responses exist in the authorized local project roots."
+}

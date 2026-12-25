@@ -1,0 +1,48 @@
+{
+  "seed": 1062412,
+  "generator": "LCG 1664525 1013904223 mod 2^32",
+  "propertyRuns": 990,
+  "propertyScenarios": 330,
+  "failures": [],
+  "csvOpeningVsSaleIdentical": true,
+  "sparseXlsxIdentical": true,
+  "allSixThreeRowPermutationsIdentical": true,
+  "storedVoidCase": {
+    "active": [
+      [
+        "JPL",
+        6
+      ],
+      [
+        "BROKEN",
+        10
+      ]
+    ],
+    "sales": [
+      [
+        "JPL",
+        4
+      ]
+    ],
+    "allocations": [
+      [
+        1,
+        0
+      ]
+    ],
+    "issues": [
+      {
+        "index": 3,
+        "kind": "invalid-status",
+        "ticker": "BROKEN",
+        "historyOnly": false
+      }
+    ],
+    "confirmedValueInr": 1920,
+    "pricedCapitalInr": 1600,
+    "unrealisedInr": 320,
+    "realisedInr": 120,
+    "combinedInr": 440
+  },
+  "crossDayImportIdentical": true
+}

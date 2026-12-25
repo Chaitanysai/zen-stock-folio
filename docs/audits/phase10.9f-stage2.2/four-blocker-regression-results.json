@@ -1,0 +1,36 @@
+{
+  "source": "retry.log",
+  "cases": {
+    "E01": [
+      "src/lib/statement109d.test.ts > E01 keeps missing evidence outside valuation",
+      "src/lib/statement109d.test.ts > E01 keeps zero evidence outside valuation",
+      "src/lib/statement109d.test.ts > E01 keeps error evidence outside valuation",
+      "src/lib/statement109d.test.ts > E01 keeps duplicate control evidence outside valuation",
+      "src/lib/statement109d.test.ts > E01 keeps duplicate detail evidence outside valuation",
+      "src/lib/statement109d.test.ts > E01 keeps quantity evidence outside valuation",
+      "src/lib/statement109d.test.ts > E01 keeps cost evidence outside valuation",
+      "src/lib/statement109d.test.ts > E01 keeps date evidence outside valuation",
+      "src/lib/statement109d.test.ts > E01 keeps unknown evidence outside valuation",
+      "src/lib/statement109d.test.ts > E01 keeps missing cost evidence outside valuation",
+      "src/lib/statement109d.test.ts > E01 keeps reversed evidence outside valuation"
+    ],
+    "E02": [
+      "src/lib/statement109d.test.ts > E02 verifies both gross legs, the corroborating average and the separate charges",
+      "src/lib/statement109d.test.ts > E02 distinguishes omitted gross components from invalid prices and non-INR"
+    ],
+    "E03": [
+      "src/lib/statement109d.test.ts > E03 preserves execution scope and rejects true duplicates on both paths"
+    ],
+    "E04": [
+      "src/lib/statement109d.test.ts > E04 handles full sale aliases without treating partial, excess or ambiguous legs as purchases"
+    ]
+  },
+  "status": "All passed",
+  "checks": [
+    "E01 preserved 144 unresolved units and excluded basis after reload and replay",
+    "E02 rejected the 144 INR discrepancy. Gross 0.011 and corroborated unit 0.005 unchanged, above-boundary cases rejected.",
+    "E03 retained separate executions and rejected collisions",
+    "E04 equivalent sale aliases close correctly and ambiguous legs fail closed"
+  ],
+  "engineHashes": "Unchanged, see repository-preservation.json"
+}

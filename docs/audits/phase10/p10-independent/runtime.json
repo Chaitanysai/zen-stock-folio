@@ -1,0 +1,4585 @@
+{
+ "failures": {
+  "/api/access 503": 1,
+  "/api/brokers/connections 503": 1,
+  "/api/quotes 503": 7,
+  "/api/candles 503": 24,
+  "/api/index-history 503": 12,
+  "/api/news 503": 6,
+  "/api/ai 503": 6,
+  "/api/brokers/providers 503": 6
+ },
+ "consoleTypes": {
+  "info": 1,
+  "error": 81,
+  "warning": 12
+ },
+ "results": [
+  {
+   "theme": "light",
+   "id": "overview",
+   "zoom": 1,
+   "excess": [],
+   "surfaces": [
+    {
+     "type": "zf-kpi",
+     "radius": "20px",
+     "padding": "24px",
+     "shadow": true,
+     "border": "0px",
+     "height": 493,
+     "top": 42
+    },
+    {
+     "type": "zf-kpi",
+     "radius": "16px",
+     "padding": "24px",
+     "shadow": true,
+     "border": "0px",
+     "height": 265,
+     "top": 42
+    },
+    {
+     "type": "zf-kpi",
+     "radius": "16px",
+     "padding": "24px",
+     "shadow": true,
+     "border": "0px",
+     "height": 265,
+     "top": 42
+    },
+    {
+     "type": "zf-kpi",
+     "radius": "16px",
+     "padding": "24px",
+     "shadow": true,
+     "border": "0px",
+     "height": 212,
+     "top": 323
+    },
+    {
+     "type": "zf-kpi",
+     "radius": "16px",
+     "padding": "24px",
+     "shadow": true,
+     "border": "0px",
+     "height": 212,
+     "top": 323
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "24px",
+     "shadow": true,
+     "border": "0px",
+     "height": 298,
+     "top": 559
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "24px",
+     "shadow": true,
+     "border": "0px",
+     "height": 298,
+     "top": 559
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "24px",
+     "shadow": true,
+     "border": "0px",
+     "height": 298,
+     "top": 559
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "24px",
+     "shadow": true,
+     "border": "0px",
+     "height": 298,
+     "top": 559
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 364,
+     "top": 881
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 163,
+     "top": 881
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 257,
+     "top": 1269
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 231,
+     "top": 42
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "24px",
+     "shadow": true,
+     "border": "1px",
+     "height": 146,
+     "top": 289
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "24px",
+     "shadow": true,
+     "border": "1px",
+     "height": 84,
+     "top": 451
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 395,
+     "top": 1542
+    },
+    {
+     "type": "c2-closecard",
+     "radius": "16px",
+     "padding": "24px",
+     "shadow": true,
+     "border": "1px",
+     "height": 286,
+     "top": 1635
+    },
+    {
+     "type": "c2-closecard",
+     "radius": "16px",
+     "padding": "24px",
+     "shadow": true,
+     "border": "1px",
+     "height": 286,
+     "top": 1635
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 343,
+     "top": 1953
+    }
+   ],
+   "financial": [
+    "₹2,100.00",
+    "Unavailable",
+    "+₹100",
+    "₹2.0K",
+    "100%"
+   ],
+   "missingTokens": [],
+   "dark": false,
+   "width": 1920,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "overview",
+   "title": "Dashboard"
+  },
+  {
+   "theme": "light",
+   "id": "holdings",
+   "zoom": 1,
+   "excess": [],
+   "surfaces": [
+    {
+     "radius": "16px",
+     "padding": "24px",
+     "shadow": true,
+     "border": "0px",
+     "height": 106,
+     "top": 32
+    },
+    {
+     "radius": "16px",
+     "padding": "24px",
+     "shadow": true,
+     "border": "0px",
+     "height": 106,
+     "top": 32
+    },
+    {
+     "radius": "16px",
+     "padding": "24px",
+     "shadow": true,
+     "border": "0px",
+     "height": 106,
+     "top": 32
+    },
+    {
+     "radius": "16px",
+     "padding": "24px",
+     "shadow": true,
+     "border": "0px",
+     "height": 106,
+     "top": 32
+    },
+    {
+     "type": "glass-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 381,
+     "top": 204
+    }
+   ],
+   "financial": [
+    "₹2,100.00",
+    "₹2,000.00",
+    "₹100.00",
+    "2 of 2 priced"
+   ],
+   "missingTokens": [],
+   "dark": false,
+   "width": 1920,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "holdings",
+   "title": "Holdings"
+  },
+  {
+   "theme": "light",
+   "id": "trades",
+   "zoom": 1,
+   "excess": [],
+   "surfaces": [
+    {
+     "type": "glass-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 309,
+     "top": 53
+    }
+   ],
+   "financial": [],
+   "missingTokens": [],
+   "dark": false,
+   "width": 1920,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "trades",
+   "title": "Trades"
+  },
+  {
+   "theme": "light",
+   "id": "history",
+   "zoom": 1,
+   "excess": [],
+   "surfaces": [
+    {
+     "type": "glass-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 172,
+     "top": 0
+    }
+   ],
+   "financial": [],
+   "missingTokens": [],
+   "dark": false,
+   "width": 1920,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "history",
+   "title": "History"
+  },
+  {
+   "theme": "light",
+   "id": "journal",
+   "zoom": 1,
+   "excess": [],
+   "surfaces": [
+    {
+     "type": "glass-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 284,
+     "top": 0
+    }
+   ],
+   "financial": [],
+   "missingTokens": [],
+   "dark": false,
+   "width": 1920,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "journal",
+   "title": "Journal"
+  },
+  {
+   "theme": "light",
+   "id": "charts",
+   "zoom": 1,
+   "excess": [],
+   "surfaces": [
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 319,
+     "top": 0
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 319,
+     "top": 0
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 207,
+     "top": 335
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 207,
+     "top": 335
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 217,
+     "top": 558
+    },
+    {
+     "type": "glass-card",
+     "radius": "16px",
+     "padding": "20px",
+     "shadow": true,
+     "border": "0px",
+     "height": 374,
+     "top": 815
+    },
+    {
+     "type": "glass-card",
+     "radius": "16px",
+     "padding": "20px",
+     "shadow": true,
+     "border": "0px",
+     "height": 314,
+     "top": 1205
+    },
+    {
+     "type": "glass-card",
+     "radius": "16px",
+     "padding": "20px",
+     "shadow": true,
+     "border": "0px",
+     "height": 314,
+     "top": 1205
+    }
+   ],
+   "financial": [
+    "Realised P&L",
+    "Unrealised P&L",
+    "Combined P&L",
+    "Profit vs loss",
+    "Broker breakdown"
+   ],
+   "missingTokens": [],
+   "dark": false,
+   "width": 1920,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "charts",
+   "title": "Charts"
+  },
+  {
+   "theme": "light",
+   "id": "sector",
+   "zoom": 1,
+   "excess": [],
+   "surfaces": [
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 299,
+     "top": 42
+    }
+   ],
+   "financial": [],
+   "missingTokens": [],
+   "dark": false,
+   "width": 1920,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "sector",
+   "title": "Sectors"
+  },
+  {
+   "theme": "light",
+   "id": "analytics",
+   "zoom": 1,
+   "excess": [],
+   "surfaces": [
+    {
+     "type": "c2-metric",
+     "radius": "16px",
+     "padding": "24px",
+     "shadow": true,
+     "border": "0px",
+     "height": 138,
+     "top": 66
+    },
+    {
+     "type": "c2-metric",
+     "radius": "16px",
+     "padding": "24px",
+     "shadow": true,
+     "border": "0px",
+     "height": 138,
+     "top": 66
+    },
+    {
+     "type": "c2-metric",
+     "radius": "16px",
+     "padding": "24px",
+     "shadow": true,
+     "border": "0px",
+     "height": 138,
+     "top": 66
+    },
+    {
+     "type": "c2-metric",
+     "radius": "16px",
+     "padding": "24px",
+     "shadow": true,
+     "border": "0px",
+     "height": 138,
+     "top": 66
+    },
+    {
+     "type": "c2-metric",
+     "radius": "16px",
+     "padding": "24px",
+     "shadow": true,
+     "border": "0px",
+     "height": 138,
+     "top": 220
+    },
+    {
+     "type": "c2-metric",
+     "radius": "16px",
+     "padding": "24px",
+     "shadow": true,
+     "border": "0px",
+     "height": 138,
+     "top": 220
+    },
+    {
+     "type": "c2-metric",
+     "radius": "16px",
+     "padding": "24px",
+     "shadow": true,
+     "border": "0px",
+     "height": 138,
+     "top": 220
+    },
+    {
+     "type": "c2-metric",
+     "radius": "16px",
+     "padding": "24px",
+     "shadow": true,
+     "border": "0px",
+     "height": 138,
+     "top": 220
+    }
+   ],
+   "financial": [],
+   "missingTokens": [],
+   "dark": false,
+   "width": 1920,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "analytics",
+   "title": "Performance"
+  },
+  {
+   "theme": "light",
+   "id": "calendar",
+   "zoom": 1,
+   "excess": [],
+   "surfaces": [
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 639,
+     "top": 0
+    }
+   ],
+   "financial": [],
+   "missingTokens": [],
+   "dark": false,
+   "width": 1920,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "calendar",
+   "title": "Market Calendar"
+  },
+  {
+   "theme": "light",
+   "id": "watchlist",
+   "zoom": 1,
+   "excess": [],
+   "surfaces": [
+    {
+     "type": "glass-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 402,
+     "top": 0
+    }
+   ],
+   "financial": [],
+   "missingTokens": [],
+   "dark": false,
+   "width": 1920,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "watchlist",
+   "title": "Watchlist"
+  },
+  {
+   "theme": "light",
+   "id": "alerts",
+   "zoom": 1,
+   "excess": [],
+   "surfaces": [
+    {
+     "type": "glass-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 232,
+     "top": 0
+    }
+   ],
+   "financial": [],
+   "missingTokens": [],
+   "dark": false,
+   "width": 1920,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "alerts",
+   "title": "Alerts"
+  },
+  {
+   "theme": "light",
+   "id": "news",
+   "zoom": 1,
+   "excess": [],
+   "surfaces": [],
+   "financial": [],
+   "missingTokens": [],
+   "dark": false,
+   "width": 1920,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "news",
+   "title": "News Feed"
+  },
+  {
+   "theme": "light",
+   "id": "ai",
+   "zoom": 1,
+   "excess": [],
+   "surfaces": [],
+   "financial": [],
+   "missingTokens": [],
+   "dark": false,
+   "width": 1920,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "ai",
+   "title": "AI Insights"
+  },
+  {
+   "theme": "light",
+   "id": "brokers",
+   "zoom": 1,
+   "excess": [],
+   "surfaces": [
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "16px",
+     "shadow": true,
+     "border": "0px",
+     "height": 176,
+     "top": 152
+    },
+    {
+     "type": "glass-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 191,
+     "top": 527
+    }
+   ],
+   "financial": [],
+   "missingTokens": [],
+   "dark": false,
+   "width": 1920,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "brokers",
+   "title": "Brokers"
+  },
+  {
+   "theme": "light",
+   "id": "export",
+   "zoom": 1,
+   "excess": [],
+   "surfaces": [
+    {
+     "type": "glass-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 256,
+     "top": 0
+    }
+   ],
+   "financial": [],
+   "missingTokens": [],
+   "dark": false,
+   "width": 1920,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "export",
+   "title": "Export"
+  },
+  {
+   "theme": "light",
+   "id": "overview",
+   "zoom": 1,
+   "excess": [],
+   "surfaces": [
+    {
+     "type": "zf-kpi",
+     "radius": "20px",
+     "padding": "24px",
+     "shadow": true,
+     "border": "0px",
+     "height": 515,
+     "top": 42
+    },
+    {
+     "type": "zf-kpi",
+     "radius": "16px",
+     "padding": "24px",
+     "shadow": true,
+     "border": "0px",
+     "height": 287,
+     "top": 42
+    },
+    {
+     "type": "zf-kpi",
+     "radius": "16px",
+     "padding": "24px",
+     "shadow": true,
+     "border": "0px",
+     "height": 287,
+     "top": 42
+    },
+    {
+     "type": "zf-kpi",
+     "radius": "16px",
+     "padding": "24px",
+     "shadow": true,
+     "border": "0px",
+     "height": 212,
+     "top": 345
+    },
+    {
+     "type": "zf-kpi",
+     "radius": "16px",
+     "padding": "24px",
+     "shadow": true,
+     "border": "0px",
+     "height": 212,
+     "top": 345
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "24px",
+     "shadow": true,
+     "border": "0px",
+     "height": 318,
+     "top": 581
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "24px",
+     "shadow": true,
+     "border": "0px",
+     "height": 318,
+     "top": 581
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "24px",
+     "shadow": true,
+     "border": "0px",
+     "height": 318,
+     "top": 581
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "24px",
+     "shadow": true,
+     "border": "0px",
+     "height": 318,
+     "top": 581
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 364,
+     "top": 923
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 163,
+     "top": 923
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 257,
+     "top": 1311
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 233,
+     "top": 42
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "24px",
+     "shadow": true,
+     "border": "1px",
+     "height": 166,
+     "top": 291
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "24px",
+     "shadow": true,
+     "border": "1px",
+     "height": 84,
+     "top": 473
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 395,
+     "top": 1584
+    },
+    {
+     "type": "c2-closecard",
+     "radius": "16px",
+     "padding": "24px",
+     "shadow": true,
+     "border": "1px",
+     "height": 286,
+     "top": 1677
+    },
+    {
+     "type": "c2-closecard",
+     "radius": "16px",
+     "padding": "24px",
+     "shadow": true,
+     "border": "1px",
+     "height": 286,
+     "top": 1677
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 343,
+     "top": 1995
+    }
+   ],
+   "financial": [
+    "₹2,100.00",
+    "Unavailable",
+    "+₹100",
+    "₹2.0K",
+    "100%"
+   ],
+   "missingTokens": [],
+   "dark": false,
+   "width": 1440,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "overview",
+   "title": "Dashboard"
+  },
+  {
+   "theme": "light",
+   "id": "holdings",
+   "zoom": 1,
+   "excess": [],
+   "surfaces": [
+    {
+     "radius": "16px",
+     "padding": "24px",
+     "shadow": true,
+     "border": "0px",
+     "height": 106,
+     "top": 32
+    },
+    {
+     "radius": "16px",
+     "padding": "24px",
+     "shadow": true,
+     "border": "0px",
+     "height": 106,
+     "top": 32
+    },
+    {
+     "radius": "16px",
+     "padding": "24px",
+     "shadow": true,
+     "border": "0px",
+     "height": 106,
+     "top": 32
+    },
+    {
+     "radius": "16px",
+     "padding": "24px",
+     "shadow": true,
+     "border": "0px",
+     "height": 106,
+     "top": 32
+    },
+    {
+     "type": "glass-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 381,
+     "top": 204
+    }
+   ],
+   "financial": [
+    "₹2,100.00",
+    "₹2,000.00",
+    "₹100.00",
+    "2 of 2 priced"
+   ],
+   "missingTokens": [],
+   "dark": false,
+   "width": 1440,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "holdings",
+   "title": "Holdings"
+  },
+  {
+   "theme": "light",
+   "id": "trades",
+   "zoom": 1,
+   "excess": [],
+   "surfaces": [
+    {
+     "type": "glass-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 309,
+     "top": 53
+    }
+   ],
+   "financial": [],
+   "missingTokens": [],
+   "dark": false,
+   "width": 1440,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "trades",
+   "title": "Trades"
+  },
+  {
+   "theme": "light",
+   "id": "history",
+   "zoom": 1,
+   "excess": [],
+   "surfaces": [
+    {
+     "type": "glass-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 172,
+     "top": 0
+    }
+   ],
+   "financial": [],
+   "missingTokens": [],
+   "dark": false,
+   "width": 1440,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "history",
+   "title": "History"
+  },
+  {
+   "theme": "light",
+   "id": "journal",
+   "zoom": 1,
+   "excess": [],
+   "surfaces": [
+    {
+     "type": "glass-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 284,
+     "top": 0
+    }
+   ],
+   "financial": [],
+   "missingTokens": [],
+   "dark": false,
+   "width": 1440,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "journal",
+   "title": "Journal"
+  },
+  {
+   "theme": "light",
+   "id": "charts",
+   "zoom": 1,
+   "excess": [],
+   "surfaces": [
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 319,
+     "top": 0
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 319,
+     "top": 0
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 207,
+     "top": 335
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 207,
+     "top": 335
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 217,
+     "top": 558
+    },
+    {
+     "type": "glass-card",
+     "radius": "16px",
+     "padding": "20px",
+     "shadow": true,
+     "border": "0px",
+     "height": 374,
+     "top": 815
+    },
+    {
+     "type": "glass-card",
+     "radius": "16px",
+     "padding": "20px",
+     "shadow": true,
+     "border": "0px",
+     "height": 314,
+     "top": 1205
+    },
+    {
+     "type": "glass-card",
+     "radius": "16px",
+     "padding": "20px",
+     "shadow": true,
+     "border": "0px",
+     "height": 314,
+     "top": 1205
+    }
+   ],
+   "financial": [
+    "Realised P&L",
+    "Unrealised P&L",
+    "Combined P&L",
+    "Profit vs loss",
+    "Broker breakdown"
+   ],
+   "missingTokens": [],
+   "dark": false,
+   "width": 1440,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "charts",
+   "title": "Charts"
+  },
+  {
+   "theme": "light",
+   "id": "sector",
+   "zoom": 1,
+   "excess": [],
+   "surfaces": [
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 299,
+     "top": 42
+    }
+   ],
+   "financial": [],
+   "missingTokens": [],
+   "dark": false,
+   "width": 1440,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "sector",
+   "title": "Sectors"
+  },
+  {
+   "theme": "light",
+   "id": "analytics",
+   "zoom": 1,
+   "excess": [],
+   "surfaces": [
+    {
+     "type": "c2-metric",
+     "radius": "16px",
+     "padding": "24px",
+     "shadow": true,
+     "border": "0px",
+     "height": 138,
+     "top": 66
+    },
+    {
+     "type": "c2-metric",
+     "radius": "16px",
+     "padding": "24px",
+     "shadow": true,
+     "border": "0px",
+     "height": 138,
+     "top": 66
+    },
+    {
+     "type": "c2-metric",
+     "radius": "16px",
+     "padding": "24px",
+     "shadow": true,
+     "border": "0px",
+     "height": 138,
+     "top": 66
+    },
+    {
+     "type": "c2-metric",
+     "radius": "16px",
+     "padding": "24px",
+     "shadow": true,
+     "border": "0px",
+     "height": 138,
+     "top": 66
+    },
+    {
+     "type": "c2-metric",
+     "radius": "16px",
+     "padding": "24px",
+     "shadow": true,
+     "border": "0px",
+     "height": 138,
+     "top": 220
+    },
+    {
+     "type": "c2-metric",
+     "radius": "16px",
+     "padding": "24px",
+     "shadow": true,
+     "border": "0px",
+     "height": 138,
+     "top": 220
+    },
+    {
+     "type": "c2-metric",
+     "radius": "16px",
+     "padding": "24px",
+     "shadow": true,
+     "border": "0px",
+     "height": 138,
+     "top": 220
+    },
+    {
+     "type": "c2-metric",
+     "radius": "16px",
+     "padding": "24px",
+     "shadow": true,
+     "border": "0px",
+     "height": 138,
+     "top": 220
+    }
+   ],
+   "financial": [],
+   "missingTokens": [],
+   "dark": false,
+   "width": 1440,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "analytics",
+   "title": "Performance"
+  },
+  {
+   "theme": "light",
+   "id": "calendar",
+   "zoom": 1,
+   "excess": [],
+   "surfaces": [
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 639,
+     "top": 0
+    }
+   ],
+   "financial": [],
+   "missingTokens": [],
+   "dark": false,
+   "width": 1440,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "calendar",
+   "title": "Market Calendar"
+  },
+  {
+   "theme": "light",
+   "id": "watchlist",
+   "zoom": 1,
+   "excess": [],
+   "surfaces": [
+    {
+     "type": "glass-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 402,
+     "top": 0
+    }
+   ],
+   "financial": [],
+   "missingTokens": [],
+   "dark": false,
+   "width": 1440,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "watchlist",
+   "title": "Watchlist"
+  },
+  {
+   "theme": "light",
+   "id": "alerts",
+   "zoom": 1,
+   "excess": [],
+   "surfaces": [
+    {
+     "type": "glass-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 248,
+     "top": 0
+    }
+   ],
+   "financial": [],
+   "missingTokens": [],
+   "dark": false,
+   "width": 1440,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "alerts",
+   "title": "Alerts"
+  },
+  {
+   "theme": "light",
+   "id": "news",
+   "zoom": 1,
+   "excess": [],
+   "surfaces": [],
+   "financial": [],
+   "missingTokens": [],
+   "dark": false,
+   "width": 1440,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "news",
+   "title": "News Feed"
+  },
+  {
+   "theme": "light",
+   "id": "ai",
+   "zoom": 1,
+   "excess": [],
+   "surfaces": [],
+   "financial": [],
+   "missingTokens": [],
+   "dark": false,
+   "width": 1440,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "ai",
+   "title": "AI Insights"
+  },
+  {
+   "theme": "light",
+   "id": "brokers",
+   "zoom": 1,
+   "excess": [],
+   "surfaces": [
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "16px",
+     "shadow": true,
+     "border": "0px",
+     "height": 176,
+     "top": 152
+    },
+    {
+     "type": "glass-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 191,
+     "top": 527
+    }
+   ],
+   "financial": [],
+   "missingTokens": [],
+   "dark": false,
+   "width": 1440,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "brokers",
+   "title": "Brokers"
+  },
+  {
+   "theme": "light",
+   "id": "export",
+   "zoom": 1,
+   "excess": [],
+   "surfaces": [
+    {
+     "type": "glass-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 256,
+     "top": 0
+    }
+   ],
+   "financial": [],
+   "missingTokens": [],
+   "dark": false,
+   "width": 1440,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "export",
+   "title": "Export"
+  },
+  {
+   "theme": "light",
+   "id": "overview",
+   "zoom": 1,
+   "excess": [],
+   "surfaces": [
+    {
+     "type": "zf-kpi",
+     "radius": "20px",
+     "padding": "16px",
+     "shadow": true,
+     "border": "0px",
+     "height": 468,
+     "top": 34
+    },
+    {
+     "type": "zf-kpi",
+     "radius": "16px",
+     "padding": "16px",
+     "shadow": true,
+     "border": "0px",
+     "height": 263,
+     "top": 34
+    },
+    {
+     "type": "zf-kpi",
+     "radius": "16px",
+     "padding": "16px",
+     "shadow": true,
+     "border": "0px",
+     "height": 263,
+     "top": 34
+    },
+    {
+     "type": "zf-kpi",
+     "radius": "16px",
+     "padding": "16px",
+     "shadow": true,
+     "border": "0px",
+     "height": 189,
+     "top": 313
+    },
+    {
+     "type": "zf-kpi",
+     "radius": "16px",
+     "padding": "16px",
+     "shadow": true,
+     "border": "0px",
+     "height": 189,
+     "top": 313
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "16px",
+     "shadow": true,
+     "border": "0px",
+     "height": 282,
+     "top": 518
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "16px",
+     "shadow": true,
+     "border": "0px",
+     "height": 282,
+     "top": 518
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "16px",
+     "shadow": true,
+     "border": "0px",
+     "height": 282,
+     "top": 816
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "16px",
+     "shadow": true,
+     "border": "0px",
+     "height": 282,
+     "top": 816
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 364,
+     "top": 1114
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 147,
+     "top": 1494
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 249,
+     "top": 1657
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 192,
+     "top": 1922
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "16px",
+     "shadow": true,
+     "border": "1px",
+     "height": 126,
+     "top": 2130
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "16px",
+     "shadow": true,
+     "border": "1px",
+     "height": 84,
+     "top": 2272
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 379,
+     "top": 2372
+    },
+    {
+     "type": "c2-closecard",
+     "radius": "16px",
+     "padding": "16px",
+     "shadow": true,
+     "border": "1px",
+     "height": 270,
+     "top": 2465
+    },
+    {
+     "type": "c2-closecard",
+     "radius": "16px",
+     "padding": "16px",
+     "shadow": true,
+     "border": "1px",
+     "height": 270,
+     "top": 2465
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 343,
+     "top": 2767
+    }
+   ],
+   "financial": [
+    "₹2,100.00",
+    "Unavailable",
+    "+₹100",
+    "₹2.0K",
+    "100%"
+   ],
+   "missingTokens": [],
+   "dark": false,
+   "width": 1024,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "overview",
+   "title": "Dashboard"
+  },
+  {
+   "theme": "light",
+   "id": "holdings",
+   "zoom": 1,
+   "excess": [],
+   "surfaces": [
+    {
+     "radius": "16px",
+     "padding": "16px",
+     "shadow": true,
+     "border": "0px",
+     "height": 83,
+     "top": 32
+    },
+    {
+     "radius": "16px",
+     "padding": "16px",
+     "shadow": true,
+     "border": "0px",
+     "height": 83,
+     "top": 32
+    },
+    {
+     "radius": "16px",
+     "padding": "16px",
+     "shadow": true,
+     "border": "0px",
+     "height": 83,
+     "top": 32
+    },
+    {
+     "radius": "16px",
+     "padding": "16px",
+     "shadow": true,
+     "border": "0px",
+     "height": 83,
+     "top": 32
+    },
+    {
+     "type": "glass-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 381,
+     "top": 181
+    }
+   ],
+   "financial": [
+    "₹2,100.00",
+    "₹2,000.00",
+    "₹100.00",
+    "2 of 2 priced"
+   ],
+   "missingTokens": [],
+   "dark": false,
+   "width": 1024,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "holdings",
+   "title": "Holdings"
+  },
+  {
+   "theme": "light",
+   "id": "trades",
+   "zoom": 1,
+   "excess": [],
+   "surfaces": [
+    {
+     "type": "glass-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 309,
+     "top": 53
+    }
+   ],
+   "financial": [],
+   "missingTokens": [],
+   "dark": false,
+   "width": 1024,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "trades",
+   "title": "Trades"
+  },
+  {
+   "theme": "light",
+   "id": "history",
+   "zoom": 1,
+   "excess": [],
+   "surfaces": [
+    {
+     "type": "glass-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 172,
+     "top": 0
+    }
+   ],
+   "financial": [],
+   "missingTokens": [],
+   "dark": false,
+   "width": 1024,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "history",
+   "title": "History"
+  },
+  {
+   "theme": "light",
+   "id": "journal",
+   "zoom": 1,
+   "excess": [],
+   "surfaces": [
+    {
+     "type": "glass-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 396,
+     "top": 0
+    }
+   ],
+   "financial": [],
+   "missingTokens": [],
+   "dark": false,
+   "width": 1024,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "journal",
+   "title": "Journal"
+  },
+  {
+   "theme": "light",
+   "id": "charts",
+   "zoom": 1,
+   "excess": [],
+   "surfaces": [
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 311,
+     "top": 0
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 311,
+     "top": 0
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 199,
+     "top": 327
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 199,
+     "top": 327
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 209,
+     "top": 542
+    },
+    {
+     "type": "glass-card",
+     "radius": "16px",
+     "padding": "20px",
+     "shadow": true,
+     "border": "0px",
+     "height": 374,
+     "top": 783
+    },
+    {
+     "type": "glass-card",
+     "radius": "16px",
+     "padding": "20px",
+     "shadow": true,
+     "border": "0px",
+     "height": 314,
+     "top": 1173
+    },
+    {
+     "type": "glass-card",
+     "radius": "16px",
+     "padding": "20px",
+     "shadow": true,
+     "border": "0px",
+     "height": 314,
+     "top": 1173
+    }
+   ],
+   "financial": [
+    "Realised P&L",
+    "Unrealised P&L",
+    "Combined P&L",
+    "Profit vs loss",
+    "Broker breakdown"
+   ],
+   "missingTokens": [],
+   "dark": false,
+   "width": 1024,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "charts",
+   "title": "Charts"
+  },
+  {
+   "theme": "light",
+   "id": "sector",
+   "zoom": 1,
+   "excess": [],
+   "surfaces": [
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 299,
+     "top": 34
+    }
+   ],
+   "financial": [],
+   "missingTokens": [],
+   "dark": false,
+   "width": 1024,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "sector",
+   "title": "Sectors"
+  },
+  {
+   "theme": "light",
+   "id": "analytics",
+   "zoom": 1,
+   "excess": [],
+   "surfaces": [
+    {
+     "type": "c2-metric",
+     "radius": "16px",
+     "padding": "16px",
+     "shadow": true,
+     "border": "0px",
+     "height": 113,
+     "top": 58
+    },
+    {
+     "type": "c2-metric",
+     "radius": "16px",
+     "padding": "16px",
+     "shadow": true,
+     "border": "0px",
+     "height": 113,
+     "top": 58
+    },
+    {
+     "type": "c2-metric",
+     "radius": "16px",
+     "padding": "16px",
+     "shadow": true,
+     "border": "0px",
+     "height": 113,
+     "top": 58
+    },
+    {
+     "type": "c2-metric",
+     "radius": "16px",
+     "padding": "16px",
+     "shadow": true,
+     "border": "0px",
+     "height": 113,
+     "top": 58
+    },
+    {
+     "type": "c2-metric",
+     "radius": "16px",
+     "padding": "16px",
+     "shadow": true,
+     "border": "0px",
+     "height": 113,
+     "top": 187
+    },
+    {
+     "type": "c2-metric",
+     "radius": "16px",
+     "padding": "16px",
+     "shadow": true,
+     "border": "0px",
+     "height": 113,
+     "top": 187
+    },
+    {
+     "type": "c2-metric",
+     "radius": "16px",
+     "padding": "16px",
+     "shadow": true,
+     "border": "0px",
+     "height": 113,
+     "top": 187
+    },
+    {
+     "type": "c2-metric",
+     "radius": "16px",
+     "padding": "16px",
+     "shadow": true,
+     "border": "0px",
+     "height": 113,
+     "top": 187
+    }
+   ],
+   "financial": [],
+   "missingTokens": [],
+   "dark": false,
+   "width": 1024,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "analytics",
+   "title": "Performance"
+  },
+  {
+   "theme": "light",
+   "id": "calendar",
+   "zoom": 1,
+   "excess": [],
+   "surfaces": [
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 639,
+     "top": 0
+    }
+   ],
+   "financial": [],
+   "missingTokens": [],
+   "dark": false,
+   "width": 1024,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "calendar",
+   "title": "Market Calendar"
+  },
+  {
+   "theme": "light",
+   "id": "watchlist",
+   "zoom": 1,
+   "excess": [],
+   "surfaces": [
+    {
+     "type": "glass-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 402,
+     "top": 0
+    }
+   ],
+   "financial": [],
+   "missingTokens": [],
+   "dark": false,
+   "width": 1024,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "watchlist",
+   "title": "Watchlist"
+  },
+  {
+   "theme": "light",
+   "id": "alerts",
+   "zoom": 1,
+   "excess": [],
+   "surfaces": [
+    {
+     "type": "glass-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 248,
+     "top": 0
+    }
+   ],
+   "financial": [],
+   "missingTokens": [],
+   "dark": false,
+   "width": 1024,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "alerts",
+   "title": "Alerts"
+  },
+  {
+   "theme": "light",
+   "id": "news",
+   "zoom": 1,
+   "excess": [],
+   "surfaces": [],
+   "financial": [],
+   "missingTokens": [],
+   "dark": false,
+   "width": 1024,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "news",
+   "title": "News Feed"
+  },
+  {
+   "theme": "light",
+   "id": "ai",
+   "zoom": 1,
+   "excess": [],
+   "surfaces": [],
+   "financial": [],
+   "missingTokens": [],
+   "dark": false,
+   "width": 1024,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "ai",
+   "title": "AI Insights"
+  },
+  {
+   "theme": "light",
+   "id": "brokers",
+   "zoom": 1,
+   "excess": [],
+   "surfaces": [
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "16px",
+     "shadow": true,
+     "border": "0px",
+     "height": 176,
+     "top": 152
+    },
+    {
+     "type": "glass-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 207,
+     "top": 519
+    }
+   ],
+   "financial": [],
+   "missingTokens": [],
+   "dark": false,
+   "width": 1024,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "brokers",
+   "title": "Brokers"
+  },
+  {
+   "theme": "light",
+   "id": "export",
+   "zoom": 1,
+   "excess": [],
+   "surfaces": [
+    {
+     "type": "glass-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 256,
+     "top": 0
+    }
+   ],
+   "financial": [],
+   "missingTokens": [],
+   "dark": false,
+   "width": 1024,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "export",
+   "title": "Export"
+  },
+  {
+   "theme": "light",
+   "id": "overview",
+   "zoom": 1,
+   "excess": [],
+   "surfaces": [
+    {
+     "type": "zf-kpi",
+     "radius": "20px",
+     "padding": "16px",
+     "shadow": true,
+     "border": "0px",
+     "height": 373,
+     "top": 34
+    },
+    {
+     "type": "zf-kpi",
+     "radius": "16px",
+     "padding": "16px",
+     "shadow": true,
+     "border": "0px",
+     "height": 220,
+     "top": 423
+    },
+    {
+     "type": "zf-kpi",
+     "radius": "16px",
+     "padding": "16px",
+     "shadow": true,
+     "border": "0px",
+     "height": 220,
+     "top": 423
+    },
+    {
+     "type": "zf-kpi",
+     "radius": "16px",
+     "padding": "16px",
+     "shadow": true,
+     "border": "0px",
+     "height": 189,
+     "top": 659
+    },
+    {
+     "type": "zf-kpi",
+     "radius": "16px",
+     "padding": "16px",
+     "shadow": true,
+     "border": "0px",
+     "height": 189,
+     "top": 659
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "16px",
+     "shadow": true,
+     "border": "0px",
+     "height": 282,
+     "top": 864
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "16px",
+     "shadow": true,
+     "border": "0px",
+     "height": 282,
+     "top": 864
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "16px",
+     "shadow": true,
+     "border": "0px",
+     "height": 282,
+     "top": 1162
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "16px",
+     "shadow": true,
+     "border": "0px",
+     "height": 282,
+     "top": 1162
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 364,
+     "top": 1460
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 147,
+     "top": 1840
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 249,
+     "top": 2003
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 192,
+     "top": 2268
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "16px",
+     "shadow": true,
+     "border": "1px",
+     "height": 126,
+     "top": 2476
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "16px",
+     "shadow": true,
+     "border": "1px",
+     "height": 84,
+     "top": 2618
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 379,
+     "top": 2718
+    },
+    {
+     "type": "c2-closecard",
+     "radius": "16px",
+     "padding": "16px",
+     "shadow": true,
+     "border": "1px",
+     "height": 270,
+     "top": 2811
+    },
+    {
+     "type": "c2-closecard",
+     "radius": "16px",
+     "padding": "16px",
+     "shadow": true,
+     "border": "1px",
+     "height": 270,
+     "top": 2811
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 343,
+     "top": 3113
+    }
+   ],
+   "financial": [
+    "₹2,100.00",
+    "Unavailable",
+    "+₹100",
+    "₹2.0K",
+    "100%"
+   ],
+   "missingTokens": [],
+   "dark": false,
+   "width": 768,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "overview",
+   "title": "Dashboard"
+  },
+  {
+   "theme": "light",
+   "id": "holdings",
+   "zoom": 1,
+   "excess": [],
+   "surfaces": [
+    {
+     "radius": "16px",
+     "padding": "16px",
+     "shadow": true,
+     "border": "0px",
+     "height": 83,
+     "top": 32
+    },
+    {
+     "radius": "16px",
+     "padding": "16px",
+     "shadow": true,
+     "border": "0px",
+     "height": 83,
+     "top": 32
+    },
+    {
+     "radius": "16px",
+     "padding": "16px",
+     "shadow": true,
+     "border": "0px",
+     "height": 83,
+     "top": 131
+    },
+    {
+     "radius": "16px",
+     "padding": "16px",
+     "shadow": true,
+     "border": "0px",
+     "height": 83,
+     "top": 131
+    },
+    {
+     "type": "glass-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 446,
+     "top": 279
+    }
+   ],
+   "financial": [
+    "₹2,100.00",
+    "₹2,000.00",
+    "₹100.00",
+    "2 of 2 priced"
+   ],
+   "missingTokens": [],
+   "dark": false,
+   "width": 768,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "holdings",
+   "title": "Holdings"
+  },
+  {
+   "theme": "light",
+   "id": "trades",
+   "zoom": 1,
+   "excess": [],
+   "surfaces": [
+    {
+     "type": "glass-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 365,
+     "top": 53
+    }
+   ],
+   "financial": [],
+   "missingTokens": [],
+   "dark": false,
+   "width": 768,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "trades",
+   "title": "Trades"
+  },
+  {
+   "theme": "light",
+   "id": "history",
+   "zoom": 1,
+   "excess": [],
+   "surfaces": [
+    {
+     "type": "glass-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 576,
+     "top": 0
+    }
+   ],
+   "financial": [],
+   "missingTokens": [],
+   "dark": false,
+   "width": 768,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "history",
+   "title": "History"
+  },
+  {
+   "theme": "light",
+   "id": "journal",
+   "zoom": 1,
+   "excess": [],
+   "surfaces": [
+    {
+     "type": "glass-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 576,
+     "top": 0
+    }
+   ],
+   "financial": [],
+   "missingTokens": [],
+   "dark": false,
+   "width": 768,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "journal",
+   "title": "Journal"
+  },
+  {
+   "theme": "light",
+   "id": "charts",
+   "zoom": 1,
+   "excess": [],
+   "surfaces": [
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 311,
+     "top": 0
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 251,
+     "top": 327
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 199,
+     "top": 594
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 199,
+     "top": 809
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 209,
+     "top": 1024
+    },
+    {
+     "type": "glass-card",
+     "radius": "16px",
+     "padding": "20px",
+     "shadow": true,
+     "border": "0px",
+     "height": 422,
+     "top": 1265
+    },
+    {
+     "type": "glass-card",
+     "radius": "16px",
+     "padding": "20px",
+     "shadow": true,
+     "border": "0px",
+     "height": 314,
+     "top": 1703
+    },
+    {
+     "type": "glass-card",
+     "radius": "16px",
+     "padding": "20px",
+     "shadow": true,
+     "border": "0px",
+     "height": 224,
+     "top": 2033
+    }
+   ],
+   "financial": [
+    "Realised P&L",
+    "Unrealised P&L",
+    "Combined P&L",
+    "Profit vs loss",
+    "Broker breakdown"
+   ],
+   "missingTokens": [],
+   "dark": false,
+   "width": 768,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "charts",
+   "title": "Charts"
+  },
+  {
+   "theme": "light",
+   "id": "sector",
+   "zoom": 1,
+   "excess": [],
+   "surfaces": [
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 421,
+     "top": 156
+    }
+   ],
+   "financial": [],
+   "missingTokens": [],
+   "dark": false,
+   "width": 768,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "sector",
+   "title": "Sectors"
+  },
+  {
+   "theme": "light",
+   "id": "analytics",
+   "zoom": 1,
+   "excess": [],
+   "surfaces": [
+    {
+     "type": "c2-metric",
+     "radius": "16px",
+     "padding": "16px",
+     "shadow": true,
+     "border": "0px",
+     "height": 133,
+     "top": 58
+    },
+    {
+     "type": "c2-metric",
+     "radius": "16px",
+     "padding": "16px",
+     "shadow": true,
+     "border": "0px",
+     "height": 133,
+     "top": 58
+    },
+    {
+     "type": "c2-metric",
+     "radius": "16px",
+     "padding": "16px",
+     "shadow": true,
+     "border": "0px",
+     "height": 133,
+     "top": 207
+    },
+    {
+     "type": "c2-metric",
+     "radius": "16px",
+     "padding": "16px",
+     "shadow": true,
+     "border": "0px",
+     "height": 133,
+     "top": 207
+    },
+    {
+     "type": "c2-metric",
+     "radius": "16px",
+     "padding": "16px",
+     "shadow": true,
+     "border": "0px",
+     "height": 133,
+     "top": 356
+    },
+    {
+     "type": "c2-metric",
+     "radius": "16px",
+     "padding": "16px",
+     "shadow": true,
+     "border": "0px",
+     "height": 133,
+     "top": 356
+    },
+    {
+     "type": "c2-metric",
+     "radius": "16px",
+     "padding": "16px",
+     "shadow": true,
+     "border": "0px",
+     "height": 133,
+     "top": 506
+    },
+    {
+     "type": "c2-metric",
+     "radius": "16px",
+     "padding": "16px",
+     "shadow": true,
+     "border": "0px",
+     "height": 133,
+     "top": 506
+    }
+   ],
+   "financial": [],
+   "missingTokens": [],
+   "dark": false,
+   "width": 768,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "analytics",
+   "title": "Performance"
+  },
+  {
+   "theme": "light",
+   "id": "calendar",
+   "zoom": 1,
+   "excess": [],
+   "surfaces": [
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 677,
+     "top": 0
+    }
+   ],
+   "financial": [],
+   "missingTokens": [],
+   "dark": false,
+   "width": 768,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "calendar",
+   "title": "Market Calendar"
+  },
+  {
+   "theme": "light",
+   "id": "watchlist",
+   "zoom": 1,
+   "excess": [],
+   "surfaces": [
+    {
+     "type": "glass-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 576,
+     "top": 0
+    }
+   ],
+   "financial": [],
+   "missingTokens": [],
+   "dark": false,
+   "width": 768,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "watchlist",
+   "title": "Watchlist"
+  },
+  {
+   "theme": "light",
+   "id": "alerts",
+   "zoom": 1,
+   "excess": [],
+   "surfaces": [
+    {
+     "type": "glass-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 576,
+     "top": 0
+    }
+   ],
+   "financial": [],
+   "missingTokens": [],
+   "dark": false,
+   "width": 768,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "alerts",
+   "title": "Alerts"
+  },
+  {
+   "theme": "light",
+   "id": "news",
+   "zoom": 1,
+   "excess": [],
+   "surfaces": [],
+   "financial": [],
+   "missingTokens": [],
+   "dark": false,
+   "width": 768,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "news",
+   "title": "News Feed"
+  },
+  {
+   "theme": "light",
+   "id": "ai",
+   "zoom": 1,
+   "excess": [],
+   "surfaces": [],
+   "financial": [],
+   "missingTokens": [],
+   "dark": false,
+   "width": 768,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "ai",
+   "title": "AI Insights"
+  },
+  {
+   "theme": "light",
+   "id": "brokers",
+   "zoom": 1,
+   "excess": [],
+   "surfaces": [
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "16px",
+     "shadow": true,
+     "border": "0px",
+     "height": 176,
+     "top": 152
+    },
+    {
+     "type": "glass-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 207,
+     "top": 540
+    }
+   ],
+   "financial": [],
+   "missingTokens": [],
+   "dark": false,
+   "width": 768,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "brokers",
+   "title": "Brokers"
+  },
+  {
+   "theme": "light",
+   "id": "export",
+   "zoom": 1,
+   "excess": [],
+   "surfaces": [
+    {
+     "type": "glass-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 576,
+     "top": 0
+    }
+   ],
+   "financial": [],
+   "missingTokens": [],
+   "dark": false,
+   "width": 768,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "export",
+   "title": "Export"
+  },
+  {
+   "theme": "light",
+   "id": "overview",
+   "zoom": 1,
+   "excess": [],
+   "surfaces": [
+    {
+     "type": "zf-kpi",
+     "radius": "20px",
+     "padding": "16px",
+     "shadow": true,
+     "border": "0px",
+     "height": 439,
+     "top": 34
+    },
+    {
+     "type": "zf-kpi",
+     "radius": "16px",
+     "padding": "16px",
+     "shadow": true,
+     "border": "0px",
+     "height": 263,
+     "top": 485
+    },
+    {
+     "type": "zf-kpi",
+     "radius": "16px",
+     "padding": "16px",
+     "shadow": true,
+     "border": "0px",
+     "height": 263,
+     "top": 485
+    },
+    {
+     "type": "zf-kpi",
+     "radius": "16px",
+     "padding": "16px",
+     "shadow": true,
+     "border": "0px",
+     "height": 189,
+     "top": 760
+    },
+    {
+     "type": "zf-kpi",
+     "radius": "16px",
+     "padding": "16px",
+     "shadow": true,
+     "border": "0px",
+     "height": 189,
+     "top": 760
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "16px",
+     "shadow": true,
+     "border": "0px",
+     "height": 282,
+     "top": 965
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "16px",
+     "shadow": true,
+     "border": "0px",
+     "height": 282,
+     "top": 1263
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "16px",
+     "shadow": true,
+     "border": "0px",
+     "height": 282,
+     "top": 1561
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "16px",
+     "shadow": true,
+     "border": "0px",
+     "height": 282,
+     "top": 1859
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 406,
+     "top": 2157
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 163,
+     "top": 2579
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 249,
+     "top": 2758
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 208,
+     "top": 3023
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "16px",
+     "shadow": true,
+     "border": "1px",
+     "height": 146,
+     "top": 3247
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "16px",
+     "shadow": true,
+     "border": "1px",
+     "height": 84,
+     "top": 3409
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 673,
+     "top": 3509
+    },
+    {
+     "type": "c2-closecard",
+     "radius": "16px",
+     "padding": "16px",
+     "shadow": true,
+     "border": "1px",
+     "height": 270,
+     "top": 3618
+    },
+    {
+     "type": "c2-closecard",
+     "radius": "16px",
+     "padding": "16px",
+     "shadow": true,
+     "border": "1px",
+     "height": 270,
+     "top": 3900
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 343,
+     "top": 4198
+    }
+   ],
+   "financial": [
+    "₹2,100.00",
+    "Unavailable",
+    "+₹100",
+    "₹2.0K",
+    "100%"
+   ],
+   "missingTokens": [],
+   "dark": false,
+   "width": 390,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "overview",
+   "title": "Dashboard"
+  },
+  {
+   "theme": "light",
+   "id": "holdings",
+   "zoom": 1,
+   "excess": [],
+   "surfaces": [
+    {
+     "radius": "16px",
+     "padding": "16px",
+     "shadow": true,
+     "border": "0px",
+     "height": 83,
+     "top": 68
+    },
+    {
+     "radius": "16px",
+     "padding": "16px",
+     "shadow": true,
+     "border": "0px",
+     "height": 83,
+     "top": 68
+    },
+    {
+     "radius": "16px",
+     "padding": "16px",
+     "shadow": true,
+     "border": "0px",
+     "height": 83,
+     "top": 163
+    },
+    {
+     "radius": "16px",
+     "padding": "16px",
+     "shadow": true,
+     "border": "0px",
+     "height": 83,
+     "top": 163
+    },
+    {
+     "type": "glass-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 521,
+     "top": 311
+    }
+   ],
+   "financial": [
+    "₹2,100.00",
+    "₹2,000.00",
+    "₹100.00",
+    "2 of 2 priced"
+   ],
+   "missingTokens": [],
+   "dark": false,
+   "width": 390,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "holdings",
+   "title": "Holdings"
+  },
+  {
+   "theme": "light",
+   "id": "trades",
+   "zoom": 1,
+   "excess": [],
+   "surfaces": [
+    {
+     "type": "glass-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 381,
+     "top": 53
+    }
+   ],
+   "financial": [],
+   "missingTokens": [],
+   "dark": false,
+   "width": 390,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "trades",
+   "title": "Trades"
+  },
+  {
+   "theme": "light",
+   "id": "history",
+   "zoom": 1,
+   "excess": [],
+   "surfaces": [
+    {
+     "type": "glass-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 506,
+     "top": 0
+    }
+   ],
+   "financial": [],
+   "missingTokens": [],
+   "dark": false,
+   "width": 390,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "history",
+   "title": "History"
+  },
+  {
+   "theme": "light",
+   "id": "journal",
+   "zoom": 1,
+   "excess": [],
+   "surfaces": [
+    {
+     "type": "glass-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 516,
+     "top": 0
+    }
+   ],
+   "financial": [],
+   "missingTokens": [],
+   "dark": false,
+   "width": 390,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "journal",
+   "title": "Journal"
+  },
+  {
+   "theme": "light",
+   "id": "charts",
+   "zoom": 1,
+   "excess": [],
+   "surfaces": [
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 353,
+     "top": 0
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 251,
+     "top": 369
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 199,
+     "top": 636
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 279,
+     "top": 851
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 359,
+     "top": 1146
+    },
+    {
+     "type": "glass-card",
+     "radius": "16px",
+     "padding": "16px",
+     "shadow": true,
+     "border": "0px",
+     "height": 454,
+     "top": 1537
+    },
+    {
+     "type": "glass-card",
+     "radius": "16px",
+     "padding": "16px",
+     "shadow": true,
+     "border": "0px",
+     "height": 306,
+     "top": 2007
+    },
+    {
+     "type": "glass-card",
+     "radius": "16px",
+     "padding": "16px",
+     "shadow": true,
+     "border": "0px",
+     "height": 276,
+     "top": 2329
+    }
+   ],
+   "financial": [
+    "Realised P&L",
+    "Unrealised P&L",
+    "Combined P&L",
+    "Profit vs loss",
+    "Broker breakdown"
+   ],
+   "missingTokens": [],
+   "dark": false,
+   "width": 390,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "charts",
+   "title": "Charts"
+  },
+  {
+   "theme": "light",
+   "id": "sector",
+   "zoom": 1,
+   "excess": [],
+   "surfaces": [
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 401,
+     "top": 105
+    }
+   ],
+   "financial": [],
+   "missingTokens": [],
+   "dark": false,
+   "width": 390,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "sector",
+   "title": "Sectors"
+  },
+  {
+   "theme": "light",
+   "id": "analytics",
+   "zoom": 1,
+   "excess": [],
+   "surfaces": [
+    {
+     "type": "c2-metric",
+     "radius": "16px",
+     "padding": "16px",
+     "shadow": true,
+     "border": "0px",
+     "height": 133,
+     "top": 58
+    },
+    {
+     "type": "c2-metric",
+     "radius": "16px",
+     "padding": "16px",
+     "shadow": true,
+     "border": "0px",
+     "height": 133,
+     "top": 58
+    },
+    {
+     "type": "c2-metric",
+     "radius": "16px",
+     "padding": "16px",
+     "shadow": true,
+     "border": "0px",
+     "height": 133,
+     "top": 207
+    },
+    {
+     "type": "c2-metric",
+     "radius": "16px",
+     "padding": "16px",
+     "shadow": true,
+     "border": "0px",
+     "height": 133,
+     "top": 207
+    },
+    {
+     "type": "c2-metric",
+     "radius": "16px",
+     "padding": "16px",
+     "shadow": true,
+     "border": "0px",
+     "height": 133,
+     "top": 356
+    },
+    {
+     "type": "c2-metric",
+     "radius": "16px",
+     "padding": "16px",
+     "shadow": true,
+     "border": "0px",
+     "height": 133,
+     "top": 356
+    },
+    {
+     "type": "c2-metric",
+     "radius": "16px",
+     "padding": "16px",
+     "shadow": true,
+     "border": "0px",
+     "height": 133,
+     "top": 506
+    },
+    {
+     "type": "c2-metric",
+     "radius": "16px",
+     "padding": "16px",
+     "shadow": true,
+     "border": "0px",
+     "height": 133,
+     "top": 506
+    }
+   ],
+   "financial": [],
+   "missingTokens": [],
+   "dark": false,
+   "width": 390,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "analytics",
+   "title": "Performance"
+  },
+  {
+   "theme": "light",
+   "id": "calendar",
+   "zoom": 1,
+   "excess": [],
+   "surfaces": [
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 589,
+     "top": 0
+    }
+   ],
+   "financial": [],
+   "missingTokens": [],
+   "dark": false,
+   "width": 390,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "calendar",
+   "title": "Market Calendar"
+  },
+  {
+   "theme": "light",
+   "id": "watchlist",
+   "zoom": 1,
+   "excess": [],
+   "surfaces": [
+    {
+     "type": "glass-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 506,
+     "top": 0
+    }
+   ],
+   "financial": [],
+   "missingTokens": [],
+   "dark": false,
+   "width": 390,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "watchlist",
+   "title": "Watchlist"
+  },
+  {
+   "theme": "light",
+   "id": "alerts",
+   "zoom": 1,
+   "excess": [],
+   "surfaces": [
+    {
+     "type": "glass-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 506,
+     "top": 0
+    }
+   ],
+   "financial": [],
+   "missingTokens": [],
+   "dark": false,
+   "width": 390,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "alerts",
+   "title": "Alerts"
+  },
+  {
+   "theme": "light",
+   "id": "news",
+   "zoom": 1,
+   "excess": [],
+   "surfaces": [],
+   "financial": [],
+   "missingTokens": [],
+   "dark": false,
+   "width": 390,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "news",
+   "title": "News Feed"
+  },
+  {
+   "theme": "light",
+   "id": "ai",
+   "zoom": 1,
+   "excess": [],
+   "surfaces": [],
+   "financial": [],
+   "missingTokens": [],
+   "dark": false,
+   "width": 390,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "ai",
+   "title": "AI Insights"
+  },
+  {
+   "theme": "light",
+   "id": "brokers",
+   "zoom": 1,
+   "excess": [],
+   "surfaces": [
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "16px",
+     "shadow": true,
+     "border": "0px",
+     "height": 176,
+     "top": 184
+    },
+    {
+     "type": "glass-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 317,
+     "top": 593
+    }
+   ],
+   "financial": [],
+   "missingTokens": [],
+   "dark": false,
+   "width": 390,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "brokers",
+   "title": "Brokers"
+  },
+  {
+   "theme": "light",
+   "id": "export",
+   "zoom": 1,
+   "excess": [],
+   "surfaces": [
+    {
+     "type": "glass-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 506,
+     "top": 0
+    }
+   ],
+   "financial": [],
+   "missingTokens": [],
+   "dark": false,
+   "width": 390,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "export",
+   "title": "Export"
+  },
+  {
+   "theme": "light",
+   "id": "overview",
+   "zoom": 1,
+   "excess": [],
+   "surfaces": [
+    {
+     "type": "zf-kpi",
+     "radius": "20px",
+     "padding": "16px",
+     "shadow": true,
+     "border": "0px",
+     "height": 439,
+     "top": 34
+    },
+    {
+     "type": "zf-kpi",
+     "radius": "16px",
+     "padding": "16px",
+     "shadow": true,
+     "border": "0px",
+     "height": 242,
+     "top": 485
+    },
+    {
+     "type": "zf-kpi",
+     "radius": "16px",
+     "padding": "16px",
+     "shadow": true,
+     "border": "0px",
+     "height": 189,
+     "top": 739
+    },
+    {
+     "type": "zf-kpi",
+     "radius": "16px",
+     "padding": "16px",
+     "shadow": true,
+     "border": "0px",
+     "height": 189,
+     "top": 939
+    },
+    {
+     "type": "zf-kpi",
+     "radius": "16px",
+     "padding": "16px",
+     "shadow": true,
+     "border": "0px",
+     "height": 159,
+     "top": 1140
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "16px",
+     "shadow": true,
+     "border": "0px",
+     "height": 282,
+     "top": 1316
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "16px",
+     "shadow": true,
+     "border": "0px",
+     "height": 282,
+     "top": 1614
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "16px",
+     "shadow": true,
+     "border": "0px",
+     "height": 282,
+     "top": 1912
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "16px",
+     "shadow": true,
+     "border": "0px",
+     "height": 282,
+     "top": 2210
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 422,
+     "top": 2508
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 163,
+     "top": 2946
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 249,
+     "top": 3125
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 208,
+     "top": 3390
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "16px",
+     "shadow": true,
+     "border": "1px",
+     "height": 146,
+     "top": 3614
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "16px",
+     "shadow": true,
+     "border": "1px",
+     "height": 84,
+     "top": 3776
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 689,
+     "top": 3876
+    },
+    {
+     "type": "c2-closecard",
+     "radius": "16px",
+     "padding": "16px",
+     "shadow": true,
+     "border": "1px",
+     "height": 270,
+     "top": 4001
+    },
+    {
+     "type": "c2-closecard",
+     "radius": "16px",
+     "padding": "16px",
+     "shadow": true,
+     "border": "1px",
+     "height": 270,
+     "top": 4283
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 395,
+     "top": 4581
+    }
+   ],
+   "financial": [
+    "₹2,100.00",
+    "Unavailable",
+    "+₹100",
+    "₹2.0K",
+    "100%"
+   ],
+   "missingTokens": [],
+   "dark": false,
+   "width": 320,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "overview",
+   "title": "Home"
+  },
+  {
+   "theme": "light",
+   "id": "holdings",
+   "zoom": 1,
+   "excess": [],
+   "surfaces": [
+    {
+     "radius": "16px",
+     "padding": "16px",
+     "shadow": true,
+     "border": "0px",
+     "height": 100,
+     "top": 68
+    },
+    {
+     "radius": "16px",
+     "padding": "16px",
+     "shadow": true,
+     "border": "0px",
+     "height": 100,
+     "top": 68
+    },
+    {
+     "radius": "16px",
+     "padding": "16px",
+     "shadow": true,
+     "border": "0px",
+     "height": 100,
+     "top": 180
+    },
+    {
+     "radius": "16px",
+     "padding": "16px",
+     "shadow": true,
+     "border": "0px",
+     "height": 100,
+     "top": 180
+    },
+    {
+     "type": "glass-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 571,
+     "top": 346
+    }
+   ],
+   "financial": [
+    "₹2,100.00",
+    "₹2,000.00",
+    "₹100.00",
+    "2 of 2 priced"
+   ],
+   "missingTokens": [],
+   "dark": false,
+   "width": 320,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "holdings",
+   "title": "Holdings"
+  },
+  {
+   "theme": "light",
+   "id": "trades",
+   "zoom": 1,
+   "excess": [],
+   "surfaces": [
+    {
+     "type": "glass-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 457,
+     "top": 67
+    }
+   ],
+   "financial": [],
+   "missingTokens": [],
+   "dark": false,
+   "width": 320,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "trades",
+   "title": "Trades"
+  },
+  {
+   "theme": "light",
+   "id": "history",
+   "zoom": 1,
+   "excess": [],
+   "surfaces": [
+    {
+     "type": "glass-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 506,
+     "top": 0
+    }
+   ],
+   "financial": [],
+   "missingTokens": [],
+   "dark": false,
+   "width": 320,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "history",
+   "title": "History"
+  },
+  {
+   "theme": "light",
+   "id": "journal",
+   "zoom": 1,
+   "excess": [],
+   "surfaces": [
+    {
+     "type": "glass-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 516,
+     "top": 0
+    }
+   ],
+   "financial": [],
+   "missingTokens": [],
+   "dark": false,
+   "width": 320,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "journal",
+   "title": "Journal"
+  },
+  {
+   "theme": "light",
+   "id": "charts",
+   "zoom": 1,
+   "excess": [],
+   "surfaces": [
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 353,
+     "top": 0
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 251,
+     "top": 369
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 199,
+     "top": 636
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 279,
+     "top": 851
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 455,
+     "top": 1146
+    },
+    {
+     "type": "glass-card",
+     "radius": "16px",
+     "padding": "16px",
+     "shadow": true,
+     "border": "0px",
+     "height": 484,
+     "top": 1633
+    },
+    {
+     "type": "glass-card",
+     "radius": "16px",
+     "padding": "16px",
+     "shadow": true,
+     "border": "0px",
+     "height": 306,
+     "top": 2133
+    },
+    {
+     "type": "glass-card",
+     "radius": "16px",
+     "padding": "16px",
+     "shadow": true,
+     "border": "0px",
+     "height": 276,
+     "top": 2455
+    }
+   ],
+   "financial": [
+    "Realised P&L",
+    "Unrealised P&L",
+    "Combined P&L",
+    "Profit vs loss",
+    "Broker breakdown"
+   ],
+   "missingTokens": [],
+   "dark": false,
+   "width": 320,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "charts",
+   "title": "Charts"
+  },
+  {
+   "theme": "light",
+   "id": "sector",
+   "zoom": 1,
+   "excess": [],
+   "surfaces": [
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 425,
+     "top": 81
+    }
+   ],
+   "financial": [],
+   "missingTokens": [],
+   "dark": false,
+   "width": 320,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "sector",
+   "title": "Sectors"
+  },
+  {
+   "theme": "light",
+   "id": "analytics",
+   "zoom": 1,
+   "excess": [],
+   "surfaces": [
+    {
+     "type": "c2-metric",
+     "radius": "16px",
+     "padding": "16px",
+     "shadow": true,
+     "border": "0px",
+     "height": 133,
+     "top": 58
+    },
+    {
+     "type": "c2-metric",
+     "radius": "16px",
+     "padding": "16px",
+     "shadow": true,
+     "border": "0px",
+     "height": 133,
+     "top": 58
+    },
+    {
+     "type": "c2-metric",
+     "radius": "16px",
+     "padding": "16px",
+     "shadow": true,
+     "border": "0px",
+     "height": 133,
+     "top": 207
+    },
+    {
+     "type": "c2-metric",
+     "radius": "16px",
+     "padding": "16px",
+     "shadow": true,
+     "border": "0px",
+     "height": 133,
+     "top": 207
+    },
+    {
+     "type": "c2-metric",
+     "radius": "16px",
+     "padding": "16px",
+     "shadow": true,
+     "border": "0px",
+     "height": 133,
+     "top": 356
+    },
+    {
+     "type": "c2-metric",
+     "radius": "16px",
+     "padding": "16px",
+     "shadow": true,
+     "border": "0px",
+     "height": 133,
+     "top": 356
+    },
+    {
+     "type": "c2-metric",
+     "radius": "16px",
+     "padding": "16px",
+     "shadow": true,
+     "border": "0px",
+     "height": 133,
+     "top": 506
+    },
+    {
+     "type": "c2-metric",
+     "radius": "16px",
+     "padding": "16px",
+     "shadow": true,
+     "border": "0px",
+     "height": 133,
+     "top": 506
+    }
+   ],
+   "financial": [],
+   "missingTokens": [],
+   "dark": false,
+   "width": 320,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "analytics",
+   "title": "Performance"
+  },
+  {
+   "theme": "light",
+   "id": "calendar",
+   "zoom": 1,
+   "excess": [],
+   "surfaces": [
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 641,
+     "top": 0
+    }
+   ],
+   "financial": [],
+   "missingTokens": [],
+   "dark": false,
+   "width": 320,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "calendar",
+   "title": "Market Calendar"
+  },
+  {
+   "theme": "light",
+   "id": "watchlist",
+   "zoom": 1,
+   "excess": [],
+   "surfaces": [
+    {
+     "type": "glass-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 506,
+     "top": 0
+    }
+   ],
+   "financial": [],
+   "missingTokens": [],
+   "dark": false,
+   "width": 320,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "watchlist",
+   "title": "Watchlist"
+  },
+  {
+   "theme": "light",
+   "id": "alerts",
+   "zoom": 1,
+   "excess": [],
+   "surfaces": [
+    {
+     "type": "glass-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 506,
+     "top": 0
+    }
+   ],
+   "financial": [],
+   "missingTokens": [],
+   "dark": false,
+   "width": 320,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "alerts",
+   "title": "Alerts"
+  },
+  {
+   "theme": "light",
+   "id": "news",
+   "zoom": 1,
+   "excess": [],
+   "surfaces": [],
+   "financial": [],
+   "missingTokens": [],
+   "dark": false,
+   "width": 320,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "news",
+   "title": "News Feed"
+  },
+  {
+   "theme": "light",
+   "id": "ai",
+   "zoom": 1,
+   "excess": [],
+   "surfaces": [],
+   "financial": [],
+   "missingTokens": [],
+   "dark": false,
+   "width": 320,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "ai",
+   "title": "AI Insights"
+  },
+  {
+   "theme": "light",
+   "id": "brokers",
+   "zoom": 1,
+   "excess": [],
+   "surfaces": [
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "16px",
+     "shadow": true,
+     "border": "0px",
+     "height": 195,
+     "top": 230
+    },
+    {
+     "type": "glass-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 333,
+     "top": 658
+    }
+   ],
+   "financial": [],
+   "missingTokens": [],
+   "dark": false,
+   "width": 320,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "brokers",
+   "title": "Brokers"
+  },
+  {
+   "theme": "light",
+   "id": "export",
+   "zoom": 1,
+   "excess": [],
+   "surfaces": [
+    {
+     "type": "glass-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 506,
+     "top": 0
+    }
+   ],
+   "financial": [],
+   "missingTokens": [],
+   "dark": false,
+   "width": 320,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "export",
+   "title": "Export"
+  }
+ ]
+}

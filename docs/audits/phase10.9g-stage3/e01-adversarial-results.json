@@ -1,0 +1,2720 @@
+{
+  "challenges": [
+    {
+      "k": "D",
+      "name": "Duplicate summary",
+      "single": {
+        "seq": "ZD",
+        "actual": {
+          "units": 202,
+          "cost": 80219.74,
+          "market": 65076.7,
+          "unrealised": -15143.04,
+          "gross": -1621.16,
+          "proceeds": 4667697.58,
+          "sold": 19323,
+          "unresolved": 144,
+          "issues": [
+            "summary-unresolved"
+          ],
+          "records": 409,
+          "nine": [
+            [
+              1473.3,
+              1371.96,
+              false
+            ]
+          ],
+          "invented": 0
+        },
+        "added": [
+          42,
+          367,
+          0,
+          0
+        ],
+        "blocked": [],
+        "stable": true,
+        "replay": true,
+        "match": true
+      },
+      "a": {
+        "seq": "ZDC",
+        "actual": {
+          "units": 346,
+          "cost": 102171.1,
+          "market": 79637.98,
+          "unrealised": -22533.12,
+          "gross": -1621.16,
+          "proceeds": 4667697.58,
+          "sold": 19323,
+          "unresolved": 144,
+          "issues": [
+            "summary-unresolved"
+          ],
+          "records": 410,
+          "nine": [
+            [
+              1473.3,
+              1371.96,
+              true
+            ]
+          ],
+          "invented": 0
+        },
+        "added": [
+          42,
+          367,
+          1,
+          0,
+          0,
+          0
+        ],
+        "blocked": [],
+        "stable": true,
+        "replay": true,
+        "match": false
+      },
+      "b": {
+        "seq": "ZCD",
+        "actual": {
+          "units": 346,
+          "cost": 102171.1,
+          "market": 79637.98,
+          "unrealised": -22533.12,
+          "gross": -1621.16,
+          "proceeds": 4667697.58,
+          "sold": 19323,
+          "unresolved": 144,
+          "issues": [
+            "summary-unresolved"
+          ],
+          "records": 410,
+          "nine": [
+            [
+              1473.3,
+              1371.96,
+              true
+            ]
+          ],
+          "invented": 0
+        },
+        "added": [
+          42,
+          367,
+          1,
+          0,
+          0,
+          0
+        ],
+        "blocked": [],
+        "stable": true,
+        "replay": true,
+        "match": false
+      },
+      "invariant": true
+    },
+    {
+      "k": "Q",
+      "name": "Conflicting summary quantity",
+      "single": {
+        "seq": "ZQ",
+        "actual": {
+          "units": 202,
+          "cost": 80219.74,
+          "market": 65076.7,
+          "unrealised": -15143.04,
+          "gross": -1621.16,
+          "proceeds": 4667697.58,
+          "sold": 19323,
+          "unresolved": 139,
+          "issues": [
+            "summary-unresolved"
+          ],
+          "records": 409,
+          "nine": [
+            [
+              1473.3,
+              1371.96,
+              false
+            ]
+          ],
+          "invented": 0
+        },
+        "added": [
+          42,
+          367,
+          0,
+          0
+        ],
+        "blocked": [],
+        "stable": true,
+        "replay": true,
+        "match": false
+      },
+      "a": {
+        "seq": "ZQC",
+        "actual": {
+          "units": 346,
+          "cost": 102171.1,
+          "market": 79637.98,
+          "unrealised": -22533.12,
+          "gross": -1621.16,
+          "proceeds": 4667697.58,
+          "sold": 19323,
+          "unresolved": 139,
+          "issues": [
+            "summary-unresolved"
+          ],
+          "records": 410,
+          "nine": [
+            [
+              1473.3,
+              1371.96,
+              true
+            ]
+          ],
+          "invented": 0
+        },
+        "added": [
+          42,
+          367,
+          1,
+          0,
+          0,
+          0
+        ],
+        "blocked": [],
+        "stable": true,
+        "replay": true,
+        "match": false
+      },
+      "b": {
+        "seq": "ZCQ",
+        "actual": {
+          "units": 346,
+          "cost": 102171.1,
+          "market": 79637.98,
+          "unrealised": -22533.12,
+          "gross": -1621.16,
+          "proceeds": 4667697.58,
+          "sold": 19323,
+          "unresolved": 139,
+          "issues": [
+            "summary-unresolved"
+          ],
+          "records": 410,
+          "nine": [
+            [
+              1473.3,
+              1371.96,
+              true
+            ]
+          ],
+          "invented": 0
+        },
+        "added": [
+          42,
+          367,
+          1,
+          0,
+          0,
+          0
+        ],
+        "blocked": [],
+        "stable": true,
+        "replay": true,
+        "match": false
+      },
+      "invariant": true
+    },
+    {
+      "k": "N",
+      "name": "No acquisition date",
+      "single": {
+        "seq": "ZN",
+        "actual": {
+          "units": 202,
+          "cost": 80219.74,
+          "market": 65076.7,
+          "unrealised": -15143.04,
+          "gross": -1621.16,
+          "proceeds": 4667697.58,
+          "sold": 19323,
+          "unresolved": 144,
+          "issues": [
+            "summary-unresolved"
+          ],
+          "records": 409,
+          "nine": [
+            [
+              1473.3,
+              1371.96,
+              false
+            ]
+          ],
+          "invented": 0
+        },
+        "added": [
+          42,
+          367,
+          0,
+          0
+        ],
+        "blocked": [],
+        "stable": true,
+        "replay": true,
+        "match": true
+      },
+      "a": {
+        "seq": "ZNC",
+        "actual": {
+          "units": 346,
+          "cost": 102171.1,
+          "market": 79637.98,
+          "unrealised": -22533.12,
+          "gross": -1621.16,
+          "proceeds": 4667697.58,
+          "sold": 19323,
+          "unresolved": 144,
+          "issues": [
+            "summary-unresolved"
+          ],
+          "records": 410,
+          "nine": [
+            [
+              1473.3,
+              1371.96,
+              true
+            ]
+          ],
+          "invented": 0
+        },
+        "added": [
+          42,
+          367,
+          1,
+          0,
+          0,
+          0
+        ],
+        "blocked": [],
+        "stable": true,
+        "replay": true,
+        "match": false
+      },
+      "b": {
+        "seq": "ZCN",
+        "actual": {
+          "units": 346,
+          "cost": 102171.1,
+          "market": 79637.98,
+          "unrealised": -22533.12,
+          "gross": -1621.16,
+          "proceeds": 4667697.58,
+          "sold": 19323,
+          "unresolved": 144,
+          "issues": [
+            "summary-unresolved"
+          ],
+          "records": 410,
+          "nine": [
+            [
+              1473.3,
+              1371.96,
+              true
+            ]
+          ],
+          "invented": 0
+        },
+        "added": [
+          42,
+          367,
+          1,
+          0,
+          0,
+          0
+        ],
+        "blocked": [],
+        "stable": true,
+        "replay": true,
+        "match": false
+      },
+      "invariant": true
+    },
+    {
+      "k": "U",
+      "name": "Unknown cost",
+      "single": {
+        "seq": "ZU",
+        "actual": {
+          "units": 202,
+          "cost": 80219.74,
+          "market": 65076.7,
+          "unrealised": -15143.04,
+          "gross": -1621.16,
+          "proceeds": 4667697.58,
+          "sold": 19323,
+          "unresolved": 144,
+          "issues": [
+            "summary-unresolved"
+          ],
+          "records": 409,
+          "nine": [
+            [
+              1473.3,
+              1371.96,
+              false
+            ]
+          ],
+          "invented": 0
+        },
+        "added": [
+          42,
+          367,
+          0,
+          0
+        ],
+        "blocked": [],
+        "stable": true,
+        "replay": true,
+        "match": true
+      },
+      "a": {
+        "seq": "ZUC",
+        "actual": {
+          "units": 346,
+          "cost": 102171.1,
+          "market": 79637.98,
+          "unrealised": -22533.12,
+          "gross": -1621.16,
+          "proceeds": 4667697.58,
+          "sold": 19323,
+          "unresolved": 144,
+          "issues": [
+            "summary-unresolved"
+          ],
+          "records": 410,
+          "nine": [
+            [
+              1473.3,
+              1371.96,
+              true
+            ]
+          ],
+          "invented": 0
+        },
+        "added": [
+          42,
+          367,
+          1,
+          0,
+          0,
+          0
+        ],
+        "blocked": [],
+        "stable": true,
+        "replay": true,
+        "match": false
+      },
+      "b": {
+        "seq": "ZCU",
+        "actual": {
+          "units": 346,
+          "cost": 102171.1,
+          "market": 79637.98,
+          "unrealised": -22533.12,
+          "gross": -1621.16,
+          "proceeds": 4667697.58,
+          "sold": 19323,
+          "unresolved": 144,
+          "issues": [
+            "summary-unresolved"
+          ],
+          "records": 410,
+          "nine": [
+            [
+              1473.3,
+              1371.96,
+              true
+            ]
+          ],
+          "invented": 0
+        },
+        "added": [
+          42,
+          367,
+          1,
+          0,
+          0,
+          0
+        ],
+        "blocked": [],
+        "stable": true,
+        "replay": true,
+        "match": false
+      },
+      "invariant": true
+    },
+    {
+      "k": "X",
+      "name": "Different ISIN",
+      "single": {
+        "seq": "ZX",
+        "actual": {
+          "units": 202,
+          "cost": 80219.74,
+          "market": 65076.7,
+          "unrealised": -15143.04,
+          "gross": -19168.13,
+          "proceeds": 1498843.1,
+          "sold": 9793,
+          "unresolved": 0,
+          "issues": [],
+          "records": 42,
+          "nine": [],
+          "invented": 0
+        },
+        "added": [
+          42,
+          0
+        ],
+        "blocked": [
+          "X",
+          "X"
+        ],
+        "stable": true,
+        "replay": true,
+        "match": false
+      },
+      "a": {
+        "seq": "ZXC",
+        "actual": {
+          "units": 346,
+          "cost": 102171.1,
+          "market": 79637.98,
+          "unrealised": -22533.12,
+          "gross": -1621.16,
+          "proceeds": 4667697.58,
+          "sold": 19323,
+          "unresolved": 0,
+          "issues": [],
+          "records": 409,
+          "nine": [
+            [
+              1473.3,
+              1371.96,
+              true
+            ]
+          ],
+          "invented": 0
+        },
+        "added": [
+          42,
+          367,
+          0,
+          0
+        ],
+        "blocked": [
+          "X",
+          "X"
+        ],
+        "stable": true,
+        "replay": true,
+        "match": true
+      },
+      "b": {
+        "seq": "ZCX",
+        "actual": {
+          "units": 346,
+          "cost": 102171.1,
+          "market": 79637.98,
+          "unrealised": -22533.12,
+          "gross": -1621.16,
+          "proceeds": 4667697.58,
+          "sold": 19323,
+          "unresolved": 0,
+          "issues": [],
+          "records": 409,
+          "nine": [
+            [
+              1473.3,
+              1371.96,
+              true
+            ]
+          ],
+          "invented": 0
+        },
+        "added": [
+          42,
+          367,
+          0,
+          0
+        ],
+        "blocked": [
+          "X",
+          "X"
+        ],
+        "stable": true,
+        "replay": true,
+        "match": true
+      },
+      "invariant": true
+    },
+    {
+      "k": "M",
+      "name": "Incomplete summary",
+      "single": {
+        "seq": "ZM",
+        "actual": {
+          "units": 202,
+          "cost": 80219.74,
+          "market": 65076.7,
+          "unrealised": -15143.04,
+          "gross": -1621.16,
+          "proceeds": 4667697.58,
+          "sold": 19323,
+          "unresolved": 144,
+          "issues": [
+            "summary-unresolved"
+          ],
+          "records": 409,
+          "nine": [
+            [
+              1473.3,
+              1371.96,
+              false
+            ]
+          ],
+          "invented": 0
+        },
+        "added": [
+          42,
+          367,
+          0,
+          0
+        ],
+        "blocked": [],
+        "stable": true,
+        "replay": true,
+        "match": true
+      },
+      "a": {
+        "seq": "ZMC",
+        "actual": {
+          "units": 346,
+          "cost": 102171.1,
+          "market": 79637.98,
+          "unrealised": -22533.12,
+          "gross": -1621.16,
+          "proceeds": 4667697.58,
+          "sold": 19323,
+          "unresolved": 144,
+          "issues": [
+            "summary-unresolved"
+          ],
+          "records": 410,
+          "nine": [
+            [
+              1473.3,
+              1371.96,
+              true
+            ]
+          ],
+          "invented": 0
+        },
+        "added": [
+          42,
+          367,
+          1,
+          0,
+          0,
+          0
+        ],
+        "blocked": [],
+        "stable": true,
+        "replay": true,
+        "match": false
+      },
+      "b": {
+        "seq": "ZCM",
+        "actual": {
+          "units": 346,
+          "cost": 102171.1,
+          "market": 79637.98,
+          "unrealised": -22533.12,
+          "gross": -1621.16,
+          "proceeds": 4667697.58,
+          "sold": 19323,
+          "unresolved": 144,
+          "issues": [
+            "summary-unresolved"
+          ],
+          "records": 410,
+          "nine": [
+            [
+              1473.3,
+              1371.96,
+              true
+            ]
+          ],
+          "invented": 0
+        },
+        "added": [
+          42,
+          367,
+          1,
+          0,
+          0,
+          0
+        ],
+        "blocked": [],
+        "stable": true,
+        "replay": true,
+        "match": false
+      },
+      "invariant": true
+    },
+    {
+      "k": "T",
+      "name": "Repeated detail transaction",
+      "single": {
+        "seq": "ZT",
+        "actual": {
+          "units": 202,
+          "cost": 80219.74,
+          "market": 65076.7,
+          "unrealised": -15143.04,
+          "gross": -19168.13,
+          "proceeds": 1498843.1,
+          "sold": 9793,
+          "unresolved": 0,
+          "issues": [],
+          "records": 42,
+          "nine": [],
+          "invented": 0
+        },
+        "added": [
+          42,
+          0
+        ],
+        "blocked": [
+          "T",
+          "T"
+        ],
+        "stable": true,
+        "replay": true,
+        "match": false
+      },
+      "a": {
+        "seq": "ZTC",
+        "actual": {
+          "units": 346,
+          "cost": 102171.1,
+          "market": 79637.98,
+          "unrealised": -22533.12,
+          "gross": -1621.16,
+          "proceeds": 4667697.58,
+          "sold": 19323,
+          "unresolved": 0,
+          "issues": [],
+          "records": 409,
+          "nine": [
+            [
+              1473.3,
+              1371.96,
+              true
+            ]
+          ],
+          "invented": 0
+        },
+        "added": [
+          42,
+          367,
+          0,
+          0
+        ],
+        "blocked": [
+          "T",
+          "T"
+        ],
+        "stable": true,
+        "replay": true,
+        "match": true
+      },
+      "b": {
+        "seq": "ZCT",
+        "actual": {
+          "units": 346,
+          "cost": 102171.1,
+          "market": 79637.98,
+          "unrealised": -22533.12,
+          "gross": -1621.16,
+          "proceeds": 4667697.58,
+          "sold": 19323,
+          "unresolved": 0,
+          "issues": [],
+          "records": 409,
+          "nine": [
+            [
+              1473.3,
+              1371.96,
+              true
+            ]
+          ],
+          "invented": 0
+        },
+        "added": [
+          42,
+          367,
+          0,
+          0
+        ],
+        "blocked": [
+          "T",
+          "T"
+        ],
+        "stable": true,
+        "replay": true,
+        "match": true
+      },
+      "invariant": true
+    },
+    {
+      "k": "P",
+      "name": "Different closing mark and value",
+      "single": {
+        "seq": "ZP",
+        "actual": {
+          "units": 346,
+          "cost": 102171.1,
+          "market": 79476.7,
+          "unrealised": -22694.4,
+          "gross": -1621.16,
+          "proceeds": 4667697.58,
+          "sold": 19323,
+          "unresolved": 0,
+          "issues": [],
+          "records": 409,
+          "nine": [
+            [
+              1473.3,
+              1371.96,
+              true
+            ]
+          ],
+          "invented": 0
+        },
+        "added": [
+          42,
+          367,
+          0,
+          0
+        ],
+        "blocked": [],
+        "stable": true,
+        "replay": true,
+        "match": false
+      },
+      "a": {
+        "seq": "ZPC",
+        "actual": {
+          "units": 202,
+          "cost": 80219.74,
+          "market": 65076.7,
+          "unrealised": -15143.04,
+          "gross": -1621.16,
+          "proceeds": 4667697.58,
+          "sold": 19323,
+          "unresolved": 0,
+          "issues": [
+            "ambiguous-overlap",
+            "ambiguous-overlap"
+          ],
+          "records": 410,
+          "nine": [
+            [
+              1473.3,
+              1371.96,
+              true
+            ]
+          ],
+          "invented": 0
+        },
+        "added": [
+          42,
+          367,
+          1,
+          0,
+          0,
+          0
+        ],
+        "blocked": [],
+        "stable": true,
+        "replay": true,
+        "match": false
+      },
+      "b": {
+        "seq": "ZCP",
+        "actual": {
+          "units": 202,
+          "cost": 80219.74,
+          "market": 65076.7,
+          "unrealised": -15143.04,
+          "gross": -1621.16,
+          "proceeds": 4667697.58,
+          "sold": 19323,
+          "unresolved": 0,
+          "issues": [
+            "ambiguous-overlap",
+            "ambiguous-overlap"
+          ],
+          "records": 410,
+          "nine": [
+            [
+              1473.3,
+              1371.96,
+              true
+            ]
+          ],
+          "invented": 0
+        },
+        "added": [
+          42,
+          367,
+          1,
+          0,
+          0,
+          0
+        ],
+        "blocked": [],
+        "stable": true,
+        "replay": true,
+        "match": false
+      },
+      "invariant": true
+    },
+    {
+      "k": "R",
+      "name": "Reversed sheets and rows",
+      "single": {
+        "seq": "ZR",
+        "actual": {
+          "units": 346,
+          "cost": 102171.1,
+          "market": 79637.98,
+          "unrealised": -22533.12,
+          "gross": -1621.16,
+          "proceeds": 4667697.58,
+          "sold": 19323,
+          "unresolved": 0,
+          "issues": [],
+          "records": 409,
+          "nine": [
+            [
+              1473.3,
+              1371.96,
+              true
+            ]
+          ],
+          "invented": 0
+        },
+        "added": [
+          42,
+          367,
+          0,
+          0
+        ],
+        "blocked": [],
+        "stable": true,
+        "replay": true,
+        "match": true
+      },
+      "a": {
+        "seq": "ZRC",
+        "actual": {
+          "units": 346,
+          "cost": 102171.1,
+          "market": 79637.98,
+          "unrealised": -22533.12,
+          "gross": -1621.16,
+          "proceeds": 4667697.58,
+          "sold": 19323,
+          "unresolved": 0,
+          "issues": [],
+          "records": 409,
+          "nine": [
+            [
+              1473.3,
+              1371.96,
+              true
+            ]
+          ],
+          "invented": 0
+        },
+        "added": [
+          42,
+          367,
+          0,
+          0,
+          0,
+          0
+        ],
+        "blocked": [],
+        "stable": true,
+        "replay": true,
+        "match": true
+      },
+      "b": {
+        "seq": "ZCR",
+        "actual": {
+          "units": 346,
+          "cost": 102171.1,
+          "market": 79637.98,
+          "unrealised": -22533.12,
+          "gross": -1621.16,
+          "proceeds": 4667697.58,
+          "sold": 19323,
+          "unresolved": 0,
+          "issues": [],
+          "records": 409,
+          "nine": [
+            [
+              1473.3,
+              1371.96,
+              true
+            ]
+          ],
+          "invented": 0
+        },
+        "added": [
+          42,
+          367,
+          0,
+          0,
+          0,
+          0
+        ],
+        "blocked": [],
+        "stable": true,
+        "replay": true,
+        "match": true
+      },
+      "invariant": true
+    }
+  ],
+  "identityChecks": "e02-e03-independent-verification.json",
+  "combinations": [
+    {
+      "key": "N",
+      "result": [
+        {
+          "seq": "ZICN",
+          "actual": {
+            "units": 346,
+            "cost": 102171.1,
+            "market": 79637.98,
+            "unrealised": -22533.12,
+            "gross": -1621.16,
+            "proceeds": 4667697.58,
+            "sold": 19323,
+            "unresolved": 0,
+            "issues": [
+              "summary-corroborated"
+            ],
+            "records": 410,
+            "nine": [
+              [
+                1473.3,
+                1371.96,
+                true
+              ]
+            ],
+            "invented": 0
+          },
+          "added": [
+            42,
+            367,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "blocked": [],
+          "stable": true,
+          "replay": true,
+          "match": true
+        },
+        {
+          "seq": "ZINC",
+          "actual": {
+            "units": 346,
+            "cost": 102171.1,
+            "market": 79637.98,
+            "unrealised": -22533.12,
+            "gross": -1621.16,
+            "proceeds": 4667697.58,
+            "sold": 19323,
+            "unresolved": 0,
+            "issues": [
+              "summary-corroborated"
+            ],
+            "records": 410,
+            "nine": [
+              [
+                1473.3,
+                1371.96,
+                true
+              ]
+            ],
+            "invented": 0
+          },
+          "added": [
+            42,
+            367,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "blocked": [],
+          "stable": true,
+          "replay": true,
+          "match": true
+        },
+        {
+          "seq": "ZCIN",
+          "actual": {
+            "units": 346,
+            "cost": 102171.1,
+            "market": 79637.98,
+            "unrealised": -22533.12,
+            "gross": -1621.16,
+            "proceeds": 4667697.58,
+            "sold": 19323,
+            "unresolved": 0,
+            "issues": [
+              "summary-corroborated"
+            ],
+            "records": 410,
+            "nine": [
+              [
+                1473.3,
+                1371.96,
+                true
+              ]
+            ],
+            "invented": 0
+          },
+          "added": [
+            42,
+            367,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "blocked": [],
+          "stable": true,
+          "replay": true,
+          "match": true
+        },
+        {
+          "seq": "ZCNI",
+          "actual": {
+            "units": 346,
+            "cost": 102171.1,
+            "market": 79637.98,
+            "unrealised": -22533.12,
+            "gross": -1621.16,
+            "proceeds": 4667697.58,
+            "sold": 19323,
+            "unresolved": 144,
+            "issues": [
+              "summary-unresolved"
+            ],
+            "records": 410,
+            "nine": [
+              [
+                1473.3,
+                1371.96,
+                true
+              ]
+            ],
+            "invented": 0
+          },
+          "added": [
+            42,
+            367,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "blocked": [],
+          "stable": true,
+          "replay": true,
+          "match": false
+        },
+        {
+          "seq": "ZNCI",
+          "actual": {
+            "units": 346,
+            "cost": 102171.1,
+            "market": 79637.98,
+            "unrealised": -22533.12,
+            "gross": -1621.16,
+            "proceeds": 4667697.58,
+            "sold": 19323,
+            "unresolved": 144,
+            "issues": [
+              "summary-unresolved"
+            ],
+            "records": 410,
+            "nine": [
+              [
+                1473.3,
+                1371.96,
+                true
+              ]
+            ],
+            "invented": 0
+          },
+          "added": [
+            42,
+            367,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "blocked": [],
+          "stable": true,
+          "replay": true,
+          "match": false
+        },
+        {
+          "seq": "ZNIC",
+          "actual": {
+            "units": 346,
+            "cost": 102171.1,
+            "market": 79637.98,
+            "unrealised": -22533.12,
+            "gross": -1621.16,
+            "proceeds": 4667697.58,
+            "sold": 19323,
+            "unresolved": 144,
+            "issues": [
+              "summary-unresolved"
+            ],
+            "records": 410,
+            "nine": [
+              [
+                1473.3,
+                1371.96,
+                true
+              ]
+            ],
+            "invented": 0
+          },
+          "added": [
+            42,
+            367,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "blocked": [],
+          "stable": true,
+          "replay": true,
+          "match": false
+        }
+      ],
+      "uniqueStates": 2
+    },
+    {
+      "key": "D",
+      "result": [
+        {
+          "seq": "ZICD",
+          "actual": {
+            "units": 346,
+            "cost": 102171.1,
+            "market": 79637.98,
+            "unrealised": -22533.12,
+            "gross": -1621.16,
+            "proceeds": 4667697.58,
+            "sold": 19323,
+            "unresolved": 0,
+            "issues": [
+              "summary-corroborated"
+            ],
+            "records": 410,
+            "nine": [
+              [
+                1473.3,
+                1371.96,
+                true
+              ]
+            ],
+            "invented": 0
+          },
+          "added": [
+            42,
+            367,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "blocked": [],
+          "stable": true,
+          "replay": true,
+          "match": true
+        },
+        {
+          "seq": "ZIDC",
+          "actual": {
+            "units": 346,
+            "cost": 102171.1,
+            "market": 79637.98,
+            "unrealised": -22533.12,
+            "gross": -1621.16,
+            "proceeds": 4667697.58,
+            "sold": 19323,
+            "unresolved": 0,
+            "issues": [
+              "summary-corroborated"
+            ],
+            "records": 410,
+            "nine": [
+              [
+                1473.3,
+                1371.96,
+                true
+              ]
+            ],
+            "invented": 0
+          },
+          "added": [
+            42,
+            367,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "blocked": [],
+          "stable": true,
+          "replay": true,
+          "match": true
+        },
+        {
+          "seq": "ZCID",
+          "actual": {
+            "units": 346,
+            "cost": 102171.1,
+            "market": 79637.98,
+            "unrealised": -22533.12,
+            "gross": -1621.16,
+            "proceeds": 4667697.58,
+            "sold": 19323,
+            "unresolved": 0,
+            "issues": [
+              "summary-corroborated"
+            ],
+            "records": 410,
+            "nine": [
+              [
+                1473.3,
+                1371.96,
+                true
+              ]
+            ],
+            "invented": 0
+          },
+          "added": [
+            42,
+            367,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "blocked": [],
+          "stable": true,
+          "replay": true,
+          "match": true
+        },
+        {
+          "seq": "ZCDI",
+          "actual": {
+            "units": 346,
+            "cost": 102171.1,
+            "market": 79637.98,
+            "unrealised": -22533.12,
+            "gross": -1621.16,
+            "proceeds": 4667697.58,
+            "sold": 19323,
+            "unresolved": 144,
+            "issues": [
+              "summary-unresolved"
+            ],
+            "records": 410,
+            "nine": [
+              [
+                1473.3,
+                1371.96,
+                true
+              ]
+            ],
+            "invented": 0
+          },
+          "added": [
+            42,
+            367,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "blocked": [],
+          "stable": true,
+          "replay": true,
+          "match": false
+        },
+        {
+          "seq": "ZDCI",
+          "actual": {
+            "units": 346,
+            "cost": 102171.1,
+            "market": 79637.98,
+            "unrealised": -22533.12,
+            "gross": -1621.16,
+            "proceeds": 4667697.58,
+            "sold": 19323,
+            "unresolved": 144,
+            "issues": [
+              "summary-unresolved"
+            ],
+            "records": 410,
+            "nine": [
+              [
+                1473.3,
+                1371.96,
+                true
+              ]
+            ],
+            "invented": 0
+          },
+          "added": [
+            42,
+            367,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "blocked": [],
+          "stable": true,
+          "replay": true,
+          "match": false
+        },
+        {
+          "seq": "ZDIC",
+          "actual": {
+            "units": 346,
+            "cost": 102171.1,
+            "market": 79637.98,
+            "unrealised": -22533.12,
+            "gross": -1621.16,
+            "proceeds": 4667697.58,
+            "sold": 19323,
+            "unresolved": 144,
+            "issues": [
+              "summary-unresolved"
+            ],
+            "records": 410,
+            "nine": [
+              [
+                1473.3,
+                1371.96,
+                true
+              ]
+            ],
+            "invented": 0
+          },
+          "added": [
+            42,
+            367,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "blocked": [],
+          "stable": true,
+          "replay": true,
+          "match": false
+        }
+      ],
+      "uniqueStates": 2
+    },
+    {
+      "key": "U",
+      "result": [
+        {
+          "seq": "ZICU",
+          "actual": {
+            "units": 346,
+            "cost": 102171.1,
+            "market": 79637.98,
+            "unrealised": -22533.12,
+            "gross": -1621.16,
+            "proceeds": 4667697.58,
+            "sold": 19323,
+            "unresolved": 144,
+            "issues": [
+              "summary-corroborated",
+              "summary-unresolved"
+            ],
+            "records": 411,
+            "nine": [
+              [
+                1473.3,
+                1371.96,
+                true
+              ]
+            ],
+            "invented": 0
+          },
+          "added": [
+            42,
+            367,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "blocked": [],
+          "stable": true,
+          "replay": true,
+          "match": false
+        },
+        {
+          "seq": "ZIUC",
+          "actual": {
+            "units": 346,
+            "cost": 102171.1,
+            "market": 79637.98,
+            "unrealised": -22533.12,
+            "gross": -1621.16,
+            "proceeds": 4667697.58,
+            "sold": 19323,
+            "unresolved": 144,
+            "issues": [
+              "summary-corroborated",
+              "summary-unresolved"
+            ],
+            "records": 411,
+            "nine": [
+              [
+                1473.3,
+                1371.96,
+                true
+              ]
+            ],
+            "invented": 0
+          },
+          "added": [
+            42,
+            367,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "blocked": [],
+          "stable": true,
+          "replay": true,
+          "match": false
+        },
+        {
+          "seq": "ZCIU",
+          "actual": {
+            "units": 346,
+            "cost": 102171.1,
+            "market": 79637.98,
+            "unrealised": -22533.12,
+            "gross": -1621.16,
+            "proceeds": 4667697.58,
+            "sold": 19323,
+            "unresolved": 144,
+            "issues": [
+              "summary-corroborated",
+              "summary-unresolved"
+            ],
+            "records": 411,
+            "nine": [
+              [
+                1473.3,
+                1371.96,
+                true
+              ]
+            ],
+            "invented": 0
+          },
+          "added": [
+            42,
+            367,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "blocked": [],
+          "stable": true,
+          "replay": true,
+          "match": false
+        },
+        {
+          "seq": "ZCUI",
+          "actual": {
+            "units": 346,
+            "cost": 102171.1,
+            "market": 79637.98,
+            "unrealised": -22533.12,
+            "gross": -1621.16,
+            "proceeds": 4667697.58,
+            "sold": 19323,
+            "unresolved": 144,
+            "issues": [
+              "summary-corroborated",
+              "summary-unresolved"
+            ],
+            "records": 411,
+            "nine": [
+              [
+                1473.3,
+                1371.96,
+                true
+              ]
+            ],
+            "invented": 0
+          },
+          "added": [
+            42,
+            367,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "blocked": [],
+          "stable": true,
+          "replay": true,
+          "match": false
+        },
+        {
+          "seq": "ZUCI",
+          "actual": {
+            "units": 346,
+            "cost": 102171.1,
+            "market": 79637.98,
+            "unrealised": -22533.12,
+            "gross": -1621.16,
+            "proceeds": 4667697.58,
+            "sold": 19323,
+            "unresolved": 144,
+            "issues": [
+              "summary-corroborated",
+              "summary-unresolved"
+            ],
+            "records": 411,
+            "nine": [
+              [
+                1473.3,
+                1371.96,
+                true
+              ]
+            ],
+            "invented": 0
+          },
+          "added": [
+            42,
+            367,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "blocked": [],
+          "stable": true,
+          "replay": true,
+          "match": false
+        },
+        {
+          "seq": "ZUIC",
+          "actual": {
+            "units": 346,
+            "cost": 102171.1,
+            "market": 79637.98,
+            "unrealised": -22533.12,
+            "gross": -1621.16,
+            "proceeds": 4667697.58,
+            "sold": 19323,
+            "unresolved": 144,
+            "issues": [
+              "summary-corroborated",
+              "summary-unresolved"
+            ],
+            "records": 411,
+            "nine": [
+              [
+                1473.3,
+                1371.96,
+                true
+              ]
+            ],
+            "invented": 0
+          },
+          "added": [
+            42,
+            367,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "blocked": [],
+          "stable": true,
+          "replay": true,
+          "match": false
+        }
+      ],
+      "uniqueStates": 1
+    },
+    {
+      "key": "M",
+      "result": [
+        {
+          "seq": "ZICM",
+          "actual": {
+            "units": 346,
+            "cost": 102171.1,
+            "market": 79637.98,
+            "unrealised": -22533.12,
+            "gross": -1621.16,
+            "proceeds": 4667697.58,
+            "sold": 19323,
+            "unresolved": 144,
+            "issues": [
+              "summary-corroborated",
+              "summary-unresolved"
+            ],
+            "records": 411,
+            "nine": [
+              [
+                1473.3,
+                1371.96,
+                true
+              ]
+            ],
+            "invented": 0
+          },
+          "added": [
+            42,
+            367,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "blocked": [],
+          "stable": true,
+          "replay": true,
+          "match": false
+        },
+        {
+          "seq": "ZIMC",
+          "actual": {
+            "units": 346,
+            "cost": 102171.1,
+            "market": 79637.98,
+            "unrealised": -22533.12,
+            "gross": -1621.16,
+            "proceeds": 4667697.58,
+            "sold": 19323,
+            "unresolved": 144,
+            "issues": [
+              "summary-corroborated",
+              "summary-unresolved"
+            ],
+            "records": 411,
+            "nine": [
+              [
+                1473.3,
+                1371.96,
+                true
+              ]
+            ],
+            "invented": 0
+          },
+          "added": [
+            42,
+            367,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "blocked": [],
+          "stable": true,
+          "replay": true,
+          "match": false
+        },
+        {
+          "seq": "ZCIM",
+          "actual": {
+            "units": 346,
+            "cost": 102171.1,
+            "market": 79637.98,
+            "unrealised": -22533.12,
+            "gross": -1621.16,
+            "proceeds": 4667697.58,
+            "sold": 19323,
+            "unresolved": 144,
+            "issues": [
+              "summary-corroborated",
+              "summary-unresolved"
+            ],
+            "records": 411,
+            "nine": [
+              [
+                1473.3,
+                1371.96,
+                true
+              ]
+            ],
+            "invented": 0
+          },
+          "added": [
+            42,
+            367,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "blocked": [],
+          "stable": true,
+          "replay": true,
+          "match": false
+        },
+        {
+          "seq": "ZCMI",
+          "actual": {
+            "units": 346,
+            "cost": 102171.1,
+            "market": 79637.98,
+            "unrealised": -22533.12,
+            "gross": -1621.16,
+            "proceeds": 4667697.58,
+            "sold": 19323,
+            "unresolved": 144,
+            "issues": [
+              "summary-corroborated",
+              "summary-unresolved"
+            ],
+            "records": 411,
+            "nine": [
+              [
+                1473.3,
+                1371.96,
+                true
+              ]
+            ],
+            "invented": 0
+          },
+          "added": [
+            42,
+            367,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "blocked": [],
+          "stable": true,
+          "replay": true,
+          "match": false
+        },
+        {
+          "seq": "ZMCI",
+          "actual": {
+            "units": 346,
+            "cost": 102171.1,
+            "market": 79637.98,
+            "unrealised": -22533.12,
+            "gross": -1621.16,
+            "proceeds": 4667697.58,
+            "sold": 19323,
+            "unresolved": 144,
+            "issues": [
+              "summary-corroborated",
+              "summary-unresolved"
+            ],
+            "records": 411,
+            "nine": [
+              [
+                1473.3,
+                1371.96,
+                true
+              ]
+            ],
+            "invented": 0
+          },
+          "added": [
+            42,
+            367,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "blocked": [],
+          "stable": true,
+          "replay": true,
+          "match": false
+        },
+        {
+          "seq": "ZMIC",
+          "actual": {
+            "units": 346,
+            "cost": 102171.1,
+            "market": 79637.98,
+            "unrealised": -22533.12,
+            "gross": -1621.16,
+            "proceeds": 4667697.58,
+            "sold": 19323,
+            "unresolved": 144,
+            "issues": [
+              "summary-corroborated",
+              "summary-unresolved"
+            ],
+            "records": 411,
+            "nine": [
+              [
+                1473.3,
+                1371.96,
+                true
+              ]
+            ],
+            "invented": 0
+          },
+          "added": [
+            42,
+            367,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "blocked": [],
+          "stable": true,
+          "replay": true,
+          "match": false
+        }
+      ],
+      "uniqueStates": 1
+    },
+    {
+      "key": "Q",
+      "result": [
+        {
+          "seq": "ZICQ",
+          "actual": {
+            "units": 346,
+            "cost": 102171.1,
+            "market": 79637.98,
+            "unrealised": -22533.12,
+            "gross": -1621.16,
+            "proceeds": 4667697.58,
+            "sold": 19323,
+            "unresolved": 139,
+            "issues": [
+              "summary-corroborated",
+              "summary-unresolved"
+            ],
+            "records": 411,
+            "nine": [
+              [
+                1473.3,
+                1371.96,
+                true
+              ]
+            ],
+            "invented": 0
+          },
+          "added": [
+            42,
+            367,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "blocked": [],
+          "stable": true,
+          "replay": true,
+          "match": false
+        },
+        {
+          "seq": "ZIQC",
+          "actual": {
+            "units": 346,
+            "cost": 102171.1,
+            "market": 79637.98,
+            "unrealised": -22533.12,
+            "gross": -1621.16,
+            "proceeds": 4667697.58,
+            "sold": 19323,
+            "unresolved": 139,
+            "issues": [
+              "summary-corroborated",
+              "summary-unresolved"
+            ],
+            "records": 411,
+            "nine": [
+              [
+                1473.3,
+                1371.96,
+                true
+              ]
+            ],
+            "invented": 0
+          },
+          "added": [
+            42,
+            367,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "blocked": [],
+          "stable": true,
+          "replay": true,
+          "match": false
+        },
+        {
+          "seq": "ZCIQ",
+          "actual": {
+            "units": 346,
+            "cost": 102171.1,
+            "market": 79637.98,
+            "unrealised": -22533.12,
+            "gross": -1621.16,
+            "proceeds": 4667697.58,
+            "sold": 19323,
+            "unresolved": 139,
+            "issues": [
+              "summary-corroborated",
+              "summary-unresolved"
+            ],
+            "records": 411,
+            "nine": [
+              [
+                1473.3,
+                1371.96,
+                true
+              ]
+            ],
+            "invented": 0
+          },
+          "added": [
+            42,
+            367,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "blocked": [],
+          "stable": true,
+          "replay": true,
+          "match": false
+        },
+        {
+          "seq": "ZCQI",
+          "actual": {
+            "units": 346,
+            "cost": 102171.1,
+            "market": 79637.98,
+            "unrealised": -22533.12,
+            "gross": -1621.16,
+            "proceeds": 4667697.58,
+            "sold": 19323,
+            "unresolved": 139,
+            "issues": [
+              "summary-corroborated",
+              "summary-unresolved"
+            ],
+            "records": 411,
+            "nine": [
+              [
+                1473.3,
+                1371.96,
+                true
+              ]
+            ],
+            "invented": 0
+          },
+          "added": [
+            42,
+            367,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "blocked": [],
+          "stable": true,
+          "replay": true,
+          "match": false
+        },
+        {
+          "seq": "ZQCI",
+          "actual": {
+            "units": 346,
+            "cost": 102171.1,
+            "market": 79637.98,
+            "unrealised": -22533.12,
+            "gross": -1621.16,
+            "proceeds": 4667697.58,
+            "sold": 19323,
+            "unresolved": 139,
+            "issues": [
+              "summary-corroborated",
+              "summary-unresolved"
+            ],
+            "records": 411,
+            "nine": [
+              [
+                1473.3,
+                1371.96,
+                true
+              ]
+            ],
+            "invented": 0
+          },
+          "added": [
+            42,
+            367,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "blocked": [],
+          "stable": true,
+          "replay": true,
+          "match": false
+        },
+        {
+          "seq": "ZQIC",
+          "actual": {
+            "units": 346,
+            "cost": 102171.1,
+            "market": 79637.98,
+            "unrealised": -22533.12,
+            "gross": -1621.16,
+            "proceeds": 4667697.58,
+            "sold": 19323,
+            "unresolved": 139,
+            "issues": [
+              "summary-corroborated",
+              "summary-unresolved"
+            ],
+            "records": 411,
+            "nine": [
+              [
+                1473.3,
+                1371.96,
+                true
+              ]
+            ],
+            "invented": 0
+          },
+          "added": [
+            42,
+            367,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "blocked": [],
+          "stable": true,
+          "replay": true,
+          "match": false
+        }
+      ],
+      "uniqueStates": 1
+    },
+    {
+      "key": "P",
+      "result": [
+        {
+          "seq": "ZICP",
+          "actual": {
+            "units": 202,
+            "cost": 80219.74,
+            "market": 65076.7,
+            "unrealised": -15143.04,
+            "gross": -1621.16,
+            "proceeds": 4667697.58,
+            "sold": 19323,
+            "unresolved": 144,
+            "issues": [
+              "ambiguous-overlap",
+              "ambiguous-overlap",
+              "summary-unresolved"
+            ],
+            "records": 411,
+            "nine": [
+              [
+                1473.3,
+                1371.96,
+                true
+              ]
+            ],
+            "invented": 0
+          },
+          "added": [
+            42,
+            367,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "blocked": [],
+          "stable": true,
+          "replay": true,
+          "match": false
+        },
+        {
+          "seq": "ZIPC",
+          "actual": {
+            "units": 202,
+            "cost": 80219.74,
+            "market": 65076.7,
+            "unrealised": -15143.04,
+            "gross": -1621.16,
+            "proceeds": 4667697.58,
+            "sold": 19323,
+            "unresolved": 144,
+            "issues": [
+              "ambiguous-overlap",
+              "ambiguous-overlap",
+              "summary-unresolved"
+            ],
+            "records": 411,
+            "nine": [
+              [
+                1473.3,
+                1371.96,
+                true
+              ]
+            ],
+            "invented": 0
+          },
+          "added": [
+            42,
+            367,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "blocked": [],
+          "stable": true,
+          "replay": true,
+          "match": false
+        },
+        {
+          "seq": "ZCIP",
+          "actual": {
+            "units": 202,
+            "cost": 80219.74,
+            "market": 65076.7,
+            "unrealised": -15143.04,
+            "gross": -1621.16,
+            "proceeds": 4667697.58,
+            "sold": 19323,
+            "unresolved": 144,
+            "issues": [
+              "ambiguous-overlap",
+              "ambiguous-overlap",
+              "summary-unresolved"
+            ],
+            "records": 411,
+            "nine": [
+              [
+                1473.3,
+                1371.96,
+                true
+              ]
+            ],
+            "invented": 0
+          },
+          "added": [
+            42,
+            367,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "blocked": [],
+          "stable": true,
+          "replay": true,
+          "match": false
+        },
+        {
+          "seq": "ZCPI",
+          "actual": {
+            "units": 202,
+            "cost": 80219.74,
+            "market": 65076.7,
+            "unrealised": -15143.04,
+            "gross": -1621.16,
+            "proceeds": 4667697.58,
+            "sold": 19323,
+            "unresolved": 144,
+            "issues": [
+              "ambiguous-overlap",
+              "ambiguous-overlap",
+              "summary-unresolved"
+            ],
+            "records": 411,
+            "nine": [
+              [
+                1473.3,
+                1371.96,
+                true
+              ]
+            ],
+            "invented": 0
+          },
+          "added": [
+            42,
+            367,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "blocked": [],
+          "stable": true,
+          "replay": true,
+          "match": false
+        },
+        {
+          "seq": "ZPCI",
+          "actual": {
+            "units": 202,
+            "cost": 80219.74,
+            "market": 65076.7,
+            "unrealised": -15143.04,
+            "gross": -1621.16,
+            "proceeds": 4667697.58,
+            "sold": 19323,
+            "unresolved": 144,
+            "issues": [
+              "ambiguous-overlap",
+              "ambiguous-overlap",
+              "summary-unresolved"
+            ],
+            "records": 411,
+            "nine": [
+              [
+                1473.3,
+                1371.96,
+                true
+              ]
+            ],
+            "invented": 0
+          },
+          "added": [
+            42,
+            367,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "blocked": [],
+          "stable": true,
+          "replay": true,
+          "match": false
+        },
+        {
+          "seq": "ZPIC",
+          "actual": {
+            "units": 202,
+            "cost": 80219.74,
+            "market": 65076.7,
+            "unrealised": -15143.04,
+            "gross": -1621.16,
+            "proceeds": 4667697.58,
+            "sold": 19323,
+            "unresolved": 144,
+            "issues": [
+              "ambiguous-overlap",
+              "ambiguous-overlap",
+              "summary-unresolved"
+            ],
+            "records": 411,
+            "nine": [
+              [
+                1473.3,
+                1371.96,
+                true
+              ]
+            ],
+            "invented": 0
+          },
+          "added": [
+            42,
+            367,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "blocked": [],
+          "stable": true,
+          "replay": true,
+          "match": false
+        }
+      ],
+      "uniqueStates": 1
+    },
+    {
+      "key": "R",
+      "result": [
+        {
+          "seq": "ZICR",
+          "actual": {
+            "units": 346,
+            "cost": 102171.1,
+            "market": 79637.98,
+            "unrealised": -22533.12,
+            "gross": -1621.16,
+            "proceeds": 4667697.58,
+            "sold": 19323,
+            "unresolved": 0,
+            "issues": [
+              "summary-corroborated"
+            ],
+            "records": 410,
+            "nine": [
+              [
+                1473.3,
+                1371.96,
+                true
+              ]
+            ],
+            "invented": 0
+          },
+          "added": [
+            42,
+            367,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "blocked": [],
+          "stable": true,
+          "replay": true,
+          "match": true
+        },
+        {
+          "seq": "ZIRC",
+          "actual": {
+            "units": 346,
+            "cost": 102171.1,
+            "market": 79637.98,
+            "unrealised": -22533.12,
+            "gross": -1621.16,
+            "proceeds": 4667697.58,
+            "sold": 19323,
+            "unresolved": 0,
+            "issues": [
+              "summary-corroborated"
+            ],
+            "records": 410,
+            "nine": [
+              [
+                1473.3,
+                1371.96,
+                true
+              ]
+            ],
+            "invented": 0
+          },
+          "added": [
+            42,
+            367,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "blocked": [],
+          "stable": true,
+          "replay": true,
+          "match": true
+        },
+        {
+          "seq": "ZCIR",
+          "actual": {
+            "units": 346,
+            "cost": 102171.1,
+            "market": 79637.98,
+            "unrealised": -22533.12,
+            "gross": -1621.16,
+            "proceeds": 4667697.58,
+            "sold": 19323,
+            "unresolved": 0,
+            "issues": [
+              "summary-corroborated"
+            ],
+            "records": 410,
+            "nine": [
+              [
+                1473.3,
+                1371.96,
+                true
+              ]
+            ],
+            "invented": 0
+          },
+          "added": [
+            42,
+            367,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "blocked": [],
+          "stable": true,
+          "replay": true,
+          "match": true
+        },
+        {
+          "seq": "ZCRI",
+          "actual": {
+            "units": 346,
+            "cost": 102171.1,
+            "market": 79637.98,
+            "unrealised": -22533.12,
+            "gross": -1621.16,
+            "proceeds": 4667697.58,
+            "sold": 19323,
+            "unresolved": 0,
+            "issues": [
+              "summary-corroborated"
+            ],
+            "records": 410,
+            "nine": [
+              [
+                1473.3,
+                1371.96,
+                true
+              ]
+            ],
+            "invented": 0
+          },
+          "added": [
+            42,
+            367,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "blocked": [],
+          "stable": true,
+          "replay": true,
+          "match": true
+        },
+        {
+          "seq": "ZRCI",
+          "actual": {
+            "units": 346,
+            "cost": 102171.1,
+            "market": 79637.98,
+            "unrealised": -22533.12,
+            "gross": -1621.16,
+            "proceeds": 4667697.58,
+            "sold": 19323,
+            "unresolved": 0,
+            "issues": [
+              "summary-corroborated"
+            ],
+            "records": 410,
+            "nine": [
+              [
+                1473.3,
+                1371.96,
+                true
+              ]
+            ],
+            "invented": 0
+          },
+          "added": [
+            42,
+            367,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "blocked": [],
+          "stable": true,
+          "replay": true,
+          "match": true
+        },
+        {
+          "seq": "ZRIC",
+          "actual": {
+            "units": 346,
+            "cost": 102171.1,
+            "market": 79637.98,
+            "unrealised": -22533.12,
+            "gross": -1621.16,
+            "proceeds": 4667697.58,
+            "sold": 19323,
+            "unresolved": 0,
+            "issues": [
+              "summary-corroborated"
+            ],
+            "records": 410,
+            "nine": [
+              [
+                1473.3,
+                1371.96,
+                true
+              ]
+            ],
+            "invented": 0
+          },
+          "added": [
+            42,
+            367,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "blocked": [],
+          "stable": true,
+          "replay": true,
+          "match": true
+        }
+      ],
+      "uniqueStates": 1
+    }
+  ],
+  "browser": "retry.json and all-downloads.json. ZICD and ZDCI show the same money but zero versus 144 unresolved. N and D depend on order. D = exact duplicate summary row, N = blank detail acquisition date."
+}

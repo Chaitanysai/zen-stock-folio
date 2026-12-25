@@ -1,0 +1,13 @@
+﻿Ticker,Stock Name,Sector,Entry Date,Entry Price,CMP,52W High,52W Low,Quantity,Exit Price,Exit Date,Status,Currency,Invested Value,Current/Final Value,P&L,Open Value INR,Coverage,Market,Source,Trade ID,Counted,Exclusion Reason,Cost Status,Price Status,Original Quantity,Effective Counted Quantity,Closed Quantity,Unresolved Quantity,Reconciliation Status,Effective Open Cost (Native),Effective Open P&L (Native),Amount Basis
+JPL,JPL,,2025-03-09,100,120,,,6,,,Active,INR,600,720,120,720,INR reference value,NSE,Manual,E-JPL,Partial,Only the remaining quantity contributes to open value,Known,Priced,10,6,4,0,Partially closed,600,120,Reconciled record
+JPL,JPL,,2025-03-09,100,120,,,4,130,2026-01-04,Sold Profit,INR,400,520,120,,"Historical, native only",NSE,Manual,E-JPL,Historical,,Known,Recorded exit,4,0,4,0,Historical sale,,,Reconciled record
+RELIANCE,RELIANCE,,,100,120,,,4,130,,Sold Profit,INR,400,520,120,,"Historical, native only",NSE,Zerodha,,Historical,,Known,Recorded exit,4,0,4,0,Historical sale,,,Reconciled record
+TWIN,TWIN,,2025-03-09,100,120,,,10,130,2026-01-04,Sold Profit,INR,1000,1300,300,,"Historical, native only",NSE,Manual,,Historical,,Known,Recorded exit,10,0,10,0,Historical sale,,,Reconciled record
+OVER,OVER,,2025-03-09,100,120,,,13,130,2026-01-04,Sold Profit,INR,1300,1690,390,,"Historical, native only",NSE,Manual,E-OVER,Historical,,Known,Recorded exit,13,0,13,0,Historical sale,,,Reconciled record
+BASIS,BASIS,,2025-03-09,,120,,,3,,,Active,INR,,360,,360,INR reference value; cost basis unknown,NSE,Manual,,Yes,,Unknown,Priced,3,3,0,0,Active,,,Reconciled record
+UNPRICED,UNPRICED,,2025-03-09,100,,,,2,,,Active,INR,200,,,,Unpriced,NSE,Manual,,Yes,,Known,Unpriced,2,2,0,0,Active,200,,Reconciled record
+USDONE,USDONE,,2025-03-09,100,120,,,2,,,Active,USD,200,240,40,,"Native only, FX unavailable",US,Manual,,Yes,,Known,Priced,2,2,0,0,Active,200,40,Reconciled record
+LOSS,LOSS,,2025-03-09,100,120,,,2,80,2026-01-04,Sold Loss,INR,200,160,-40,,"Historical, native only",NSE,Manual,loss,Historical,,Known,Recorded exit,2,0,2,0,Historical sale,,,Reconciled record
+HERO,HERO,,2025-03-09,100,120,,,5,,,Active,INR,500,600,100,600,INR reference value,NSE,Manual,,Yes,,Known,Priced,5,5,0,0,Active,500,100,Reconciled record
+FULL,FULL,,2025-03-09,100,120,,,10,130,2026-01-04,Sold Profit,INR,1000,1300,300,,"Historical, native only",NSE,Manual,E-FULL,Historical,,Known,Recorded exit,10,0,10,0,Historical sale,,,Reconciled record
+KEPT,KEPT,,2025-02-03,72,100,,,9,,,Active,INR,648,900,252,900,INR reference value,NSE,Zerodha,,Yes,,Known,Priced,9,9,0,0,Active,648,252,Reconciled record

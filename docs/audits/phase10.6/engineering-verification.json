@@ -1,0 +1,139 @@
+{
+ "commands": {
+  "node node_modules/vitest/vitest.mjs run src/lib/portfolio/positions.test.ts --no-cache": [
+   0,
+   "focused.log",
+   33
+  ],
+  "node node_modules/vitest/vitest.mjs run --no-cache --maxWorkers=3 --reporter=verbose --reporter=json \"--outputFile.json=$d/integrated.json\"": [
+   0,
+   "integrated.log"
+  ],
+  "node node_modules/typescript/bin/tsc -p tsconfig.app.json --noEmit": [
+   0,
+   "app.log"
+  ],
+  "node node_modules/typescript/bin/tsc -p tsconfig.functions.json --noEmit": [
+   0,
+   "functions.log"
+  ],
+  "npm.cmd run lint": [
+   0,
+   "lint.log"
+  ],
+  "node local/test-emulators.mjs rules": [
+   0,
+   "rules.log",
+   22
+  ],
+  "node local/test-emulators.mjs migration": [
+   0,
+   "migration.log",
+   4
+  ],
+  "node --test local/vite-config.test.mjs": [
+   0,
+   "vite.log",
+   18
+  ],
+  "node \"$d/build.mjs\"": [
+   0,
+   "build.log"
+  ],
+  "npm.cmd audit --json": [
+   1,
+   "npm-audit-fresh.json"
+  ],
+  "npm.cmd audit --omit=dev --json": [
+   0,
+   "npm-runtime.json"
+  ],
+  "npm.cmd ls @tailwindcss/typography postcss-selector-parser --all": [
+   0,
+   "dependency-paths.log"
+  ],
+  "openspec validate --all --strict --no-interactive": [
+   1,
+   "strict.log"
+  ],
+  "openspec validate phase105-financial-reconciliation --strict --no-interactive": [
+   0,
+   "proposal.log"
+  ],
+  "node $d/run.cjs challenge": [
+   0,
+   "properties.log"
+  ],
+  "node $d/run.cjs security": [
+   0,
+   "security.log"
+  ],
+  "node $d/run.cjs order": [
+   0,
+   "order.log"
+  ],
+  "node \"$d/auth-control.cjs\" $cli": [
+   0,
+   "auth-control.json"
+  ],
+  "python readback.py (from root via absolute script path)": [
+   0,
+   "readback.log"
+  ]
+ },
+ "location": "d = absolute docs/audits/phase10.6. TypeScript, Vitest, emulators, Vite tests, build and browser use the byte-checked scratch tree with installed dependencies. Other commands run at repository root. cli = cached firebase-tools 14.11.0 directory. See report for browser commands.",
+ "integrated": {
+  "passed": 1978,
+  "failed": 0,
+  "skipped": {
+   "firestore.rules.test.ts": 22,
+   "authImport.emulator.test.ts": 2,
+   "firestoreImport.emulator.test.ts": 3
+  },
+  "filesPassed": 169,
+  "filesSkipped": 3,
+  "selectedFiles": {
+   "ExportPortfolio.test.tsx": 5,
+   "fno.test.ts": 15,
+   "statementImport.test.ts": 6,
+   "PnlCharts.test.tsx": 5,
+   "merge.test.ts": 11,
+   "csvImport.test.ts": 11,
+   "pnlCharts.test.ts": 7,
+   "positions.test.ts": 33,
+   "valuation.test.ts": 44,
+   "workbookGuard.test.ts": 7,
+   "groww.test.ts": 11,
+   "zerodha.test.ts": 9
+  }
+ },
+ "distinctVitestPassed": 2004,
+ "distinctSkipped": 1,
+ "additional": "Rules 22/22. Migration 4/5, original password test explicitly skipped. Vite 18/18. No rerun or standalone probe added to Vitest totals.",
+ "warnings": {
+  "act": 281,
+  "dialog": 4,
+  "emulators": [
+   "!  Unable to fetch the CLI MOTD and remote config. This is not a fatal error, but may indicate an issue with your network connection.",
+   "!  Firestore Emulator has exited upon receiving signal: SIGINT",
+   "!  Unable to fetch the CLI MOTD and remote config. This is not a fatal error, but may indicate an issue with your network connection.",
+   "!  Firestore Emulator has exited upon receiving signal: SIGINT"
+  ],
+  "build": [
+   "in \"../../../../../../../../../../E:/workspace/ZenFolio-V2-Release/node_modules/zod/v4/core/regexes.js\" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.",
+   "in \"../../../../../../../../../../E:/workspace/ZenFolio-V2-Release/node_modules/zod/v4/core/util.js\" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.",
+   "(!) E:/workspace/ZenFolio-V2-Release/node_modules/lightweight-charts/dist/lightweight-charts.production.mjs is dynamically imported by C:/Users/chait/.codex/visualizations/2026/12/24/01a2a6fd-3e1d-7781-9848-b045050393f5/audit106/src/components/PortfolioCharts.tsx, C:/Users/chait/.codex/visualizations/2026/12/24/01a2a6fd-3e1d-7781-9848-b045050393f5/audit106/src/pages/Index.tsx but also statically imported by C:/Users/chait/.codex/visualizations/2026/12/24/01a2a6fd-3e1d-7781-9848-b045050393f5/audit106/src/components/dashboard/CloseBarCard.tsx, dynamic import will not move module into another chunk.",
+   "(!) Some chunks are larger than 500 kB after minification. Consider:"
+  ],
+  "browser": {
+   "other": 1,
+   "width": 45
+  }
+ },
+ "build": "Synthetic output .zf/p106-build-16840 in scratch only. MarketCalendarQa absent by filename/content scan. No deployment.",
+ "retries": [
+  "First browser startup failed on local worker network loss under the sandbox. Standard temporary path worked.",
+  "Initial isolated auth control used strict single-project mode and failed at a second namespace. Final uses the migration runner multi-project mode.",
+  "See harness-calibration.json and challenge-final.log for superseded generator mistakes."
+ ]
+}

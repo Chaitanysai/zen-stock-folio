@@ -1,0 +1,24 @@
+{
+  "branch": "release/zenfolio-c2",
+  "head": "d884a58729435e906b24c9399b264dc665ff2c46",
+  "staged": [],
+  "matchedPaths": 3464,
+  "entryStatusEntries": 2734,
+  "mismatch": [],
+  "inputs": {
+    "GROWW": "e9369c82cbab3bea175495cb15256aa1d6b2e8fde161b6a92156e59158875fce",
+    "ZERODHA": "ea4734bf7733056b21fa67281faf345a79bad5d9d356d1cf411160271cbdbad8",
+    "SAN-GROWW-TL-109C": "96e57e4a41d004446bf8ea34e30f57a6690be75d37f66091b1fba9439fd43ced",
+    "SAN-GROWW-SL-109C": "502ee0e8cdec1a6f4866dbe90ff8ea80140371dddfbbe2912a4e8547a52ec2da",
+    "SAN-ZERODHA-EQ-109C": "0160e53ebb512d59782791945110cd83361944bdc80865db361a1ed55705f750",
+    "MAP-SOURCE-ROWS-109C": "6722329c61b9ee8afafadb6b1b9d0ec434985a88a10887a4af731f148eb05d5a"
+  },
+  "scope": "Entry status equals ending porcelain -uall excluding Stage 3 evidence. Checked Stage 2.2 manifest and checkpoint, earlier audit hashes and archive paths contained in checkpoint. No unrelated ignored caches covered. Missing external historical patch digest was not used as a baseline.",
+  "historicalCounts": {
+    "phase10.9e": 19,
+    "phase10.9f": 19,
+    "phase10.9f-stage2": 59,
+    "phase10.9f-stage2.1": 24,
+    "phase10.9f-stage2.2": 30
+  }
+}

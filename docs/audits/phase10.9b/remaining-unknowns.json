@@ -1,0 +1,12 @@
+{
+  "phase": "10.9B",
+  "verifiedAt": "2026-12-24T10:35:00Z",
+  "unknowns": [
+    { "id": "U109B-01", "topic": "Pre-Oct-21 deleted rows", "detail": "pg_dumpall captures state at dump time only; no WAL/PITR logs exist to prove whether portfolio_snapshots ever held rows prior to 2026-10-21." },
+    { "id": "U109B-02", "topic": "Client-side localStorage history", "detail": "Pre-Firebase ZenFolio could hold portfolios locally before syncing to Supabase; browser profiles were intentionally not accessed." },
+    { "id": "U109B-03", "topic": "Real broker statements & live INDstocks API payloads (X02)", "detail": "Owner confirmed no original Groww, Zerodha, INDmoney, Upstox, or Dhan statements are currently on hand; live INDstocks holdings/trade-book shapes remain unverified." },
+    { "id": "U109B-04", "topic": "Origin of April 2026 SARDAEN / SILVERBEES cache entries", "detail": "Both appear in sampleData.ts sector map (lines 128–129) and were fetched from yahoo-chart on 2026-04-19 and 2026-04-20, but with 0 portfolio_snapshots rows it cannot be established whether a user held, watched, or tested them." },
+    { "id": "U109B-05", "topic": "Phase 10.8 P2 fixes & owner policy decisions", "detail": "F108-01..F108-05, brokerImport.ts replacement vs incremental policy, OpenSpec 6 historical failures, and X01–X04 remain open pending owner decisions." },
+    { "id": "U109B-06", "topic": "Cleanup of %TEMP%/zenfolio-phase-10.9b/", "detail": "Unencrypted extracted SQL dump contains 1 Supabase email-OTP auth row (hashed password + 1 unrevoked 2026-10-14 refresh token). Remove temp extract after owner review." }
+  ]
+}

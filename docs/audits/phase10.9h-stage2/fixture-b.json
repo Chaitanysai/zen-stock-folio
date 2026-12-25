@@ -1,0 +1,429 @@
+{
+  "oracle": {
+    "method": "Integer paise for currency legs. Statement marks times units. Broker charges kept separate.",
+    "groww": 17546.97,
+    "zerodha": -19168.13,
+    "matches": 140,
+    "complete": {
+      "units": 346,
+      "cost": 102171.1,
+      "market": 79637.98,
+      "unrealised": -22533.12,
+      "unresolved": 0,
+      "gross": -1621.16
+    },
+    "incomplete": {
+      "units": 202,
+      "cost": 80219.74,
+      "market": 65076.7,
+      "unrealised": -15143.04,
+      "unresolved": 144,
+      "gross": -1621.16
+    },
+    "sale": {
+      "quantity": 3,
+      "cost": 249,
+      "exit": 97,
+      "proceeds": 291,
+      "profit": 42
+    },
+    "partial": {
+      "quantity": 7,
+      "cost": 700,
+      "exit": 110,
+      "proceeds": 770,
+      "profit": 70
+    },
+    "full": {
+      "quantity": 10,
+      "cost": 1000,
+      "exit": 110,
+      "proceeds": 1100,
+      "profit": 100
+    }
+  },
+  "results": [
+    {
+      "id": "F-001",
+      "pass": true,
+      "actual": {
+        "units": 144,
+        "cost": 21951.36,
+        "market": 14561.28,
+        "unresolved": 0,
+        "gross": 17546.97,
+        "closed": 366
+      }
+    },
+    {
+      "id": "F-002",
+      "pass": true,
+      "actual": {
+        "units": 202,
+        "cost": 80219.74,
+        "market": 65076.7,
+        "unresolved": 0,
+        "gross": -19168.13,
+        "closed": 40
+      }
+    },
+    {
+      "id": "F-003",
+      "pass": true,
+      "actual": {
+        "units": 144,
+        "cost": 21951.36,
+        "market": 14561.28,
+        "unresolved": 0,
+        "gross": 17546.97,
+        "closed": 366
+      }
+    },
+    {
+      "id": "F-004",
+      "pass": true,
+      "actual": {
+        "units": 0,
+        "cost": 0,
+        "market": 0,
+        "unresolved": 144,
+        "gross": 17546.97,
+        "closed": 366
+      }
+    },
+    {
+      "id": "F-005",
+      "pass": true
+    },
+    {
+      "id": "F-006",
+      "pass": true
+    },
+    {
+      "id": "F-007",
+      "pass": true,
+      "actual": {
+        "rows": [],
+        "blocked": true
+      }
+    },
+    {
+      "id": "F-008",
+      "pass": true
+    },
+    {
+      "id": "F-009",
+      "pass": true,
+      "actual": {
+        "units": 144,
+        "cost": 21951.36,
+        "market": 14561.28,
+        "unresolved": 0,
+        "gross": 17546.97,
+        "closed": 366
+      }
+    },
+    {
+      "id": "F-010",
+      "pass": true
+    },
+    {
+      "id": "F-011",
+      "pass": false
+    },
+    {
+      "id": "F-012",
+      "pass": true
+    },
+    {
+      "id": "F-013",
+      "pass": true
+    },
+    {
+      "id": "F-014",
+      "pass": true,
+      "actual": {
+        "units": 3,
+        "cost": 300,
+        "market": 300,
+        "unresolved": 0,
+        "gross": 70,
+        "closed": 2
+      }
+    },
+    {
+      "id": "F-015",
+      "pass": true,
+      "actual": {
+        "units": 0,
+        "cost": 0,
+        "market": 0,
+        "unresolved": 0,
+        "gross": 100,
+        "closed": 1
+      }
+    },
+    {
+      "id": "F-016",
+      "pass": true
+    },
+    {
+      "id": "F-017",
+      "pass": true
+    },
+    {
+      "id": "F-018",
+      "pass": true
+    },
+    {
+      "id": "F-019",
+      "pass": true
+    },
+    {
+      "id": "F-020",
+      "pass": null,
+      "actual": 0
+    },
+    {
+      "id": "F-021",
+      "pass": null,
+      "actual": 0
+    },
+    {
+      "id": "F-022",
+      "pass": null,
+      "actual": 0
+    },
+    {
+      "id": "F-023",
+      "pass": null,
+      "actual": 0
+    },
+    {
+      "id": "F-024",
+      "pass": true,
+      "actual": [
+        {
+          "seq": "ZCID",
+          "units": 346,
+          "cost": 102171.1,
+          "market": 79637.98,
+          "unresolved": 0,
+          "gross": -1621.16,
+          "closed": 406
+        },
+        {
+          "seq": "ZCDI",
+          "units": 346,
+          "cost": 102171.1,
+          "market": 79637.98,
+          "unresolved": 0,
+          "gross": -1621.16,
+          "closed": 406
+        },
+        {
+          "seq": "ZICD",
+          "units": 346,
+          "cost": 102171.1,
+          "market": 79637.98,
+          "unresolved": 0,
+          "gross": -1621.16,
+          "closed": 406
+        },
+        {
+          "seq": "ZIDC",
+          "units": 346,
+          "cost": 102171.1,
+          "market": 79637.98,
+          "unresolved": 0,
+          "gross": -1621.16,
+          "closed": 406
+        },
+        {
+          "seq": "ZDCI",
+          "units": 346,
+          "cost": 102171.1,
+          "market": 79637.98,
+          "unresolved": 0,
+          "gross": -1621.16,
+          "closed": 406
+        },
+        {
+          "seq": "ZDIC",
+          "units": 346,
+          "cost": 102171.1,
+          "market": 79637.98,
+          "unresolved": 0,
+          "gross": -1621.16,
+          "closed": 406
+        },
+        {
+          "seq": "CZID",
+          "units": 346,
+          "cost": 102171.1,
+          "market": 79637.98,
+          "unresolved": 0,
+          "gross": -1621.16,
+          "closed": 406
+        },
+        {
+          "seq": "CZDI",
+          "units": 346,
+          "cost": 102171.1,
+          "market": 79637.98,
+          "unresolved": 0,
+          "gross": -1621.16,
+          "closed": 406
+        },
+        {
+          "seq": "CIZD",
+          "units": 346,
+          "cost": 102171.1,
+          "market": 79637.98,
+          "unresolved": 0,
+          "gross": -1621.16,
+          "closed": 406
+        },
+        {
+          "seq": "CIDZ",
+          "units": 346,
+          "cost": 102171.1,
+          "market": 79637.98,
+          "unresolved": 0,
+          "gross": -1621.16,
+          "closed": 406
+        },
+        {
+          "seq": "CDZI",
+          "units": 346,
+          "cost": 102171.1,
+          "market": 79637.98,
+          "unresolved": 0,
+          "gross": -1621.16,
+          "closed": 406
+        },
+        {
+          "seq": "CDIZ",
+          "units": 346,
+          "cost": 102171.1,
+          "market": 79637.98,
+          "unresolved": 0,
+          "gross": -1621.16,
+          "closed": 406
+        },
+        {
+          "seq": "IZCD",
+          "units": 346,
+          "cost": 102171.1,
+          "market": 79637.98,
+          "unresolved": 0,
+          "gross": -1621.16,
+          "closed": 406
+        },
+        {
+          "seq": "IZDC",
+          "units": 346,
+          "cost": 102171.1,
+          "market": 79637.98,
+          "unresolved": 0,
+          "gross": -1621.16,
+          "closed": 406
+        },
+        {
+          "seq": "ICZD",
+          "units": 346,
+          "cost": 102171.1,
+          "market": 79637.98,
+          "unresolved": 0,
+          "gross": -1621.16,
+          "closed": 406
+        },
+        {
+          "seq": "ICDZ",
+          "units": 346,
+          "cost": 102171.1,
+          "market": 79637.98,
+          "unresolved": 0,
+          "gross": -1621.16,
+          "closed": 406
+        },
+        {
+          "seq": "IDZC",
+          "units": 346,
+          "cost": 102171.1,
+          "market": 79637.98,
+          "unresolved": 0,
+          "gross": -1621.16,
+          "closed": 406
+        },
+        {
+          "seq": "IDCZ",
+          "units": 346,
+          "cost": 102171.1,
+          "market": 79637.98,
+          "unresolved": 0,
+          "gross": -1621.16,
+          "closed": 406
+        },
+        {
+          "seq": "DZCI",
+          "units": 346,
+          "cost": 102171.1,
+          "market": 79637.98,
+          "unresolved": 0,
+          "gross": -1621.16,
+          "closed": 406
+        },
+        {
+          "seq": "DZIC",
+          "units": 346,
+          "cost": 102171.1,
+          "market": 79637.98,
+          "unresolved": 0,
+          "gross": -1621.16,
+          "closed": 406
+        },
+        {
+          "seq": "DCZI",
+          "units": 346,
+          "cost": 102171.1,
+          "market": 79637.98,
+          "unresolved": 0,
+          "gross": -1621.16,
+          "closed": 406
+        },
+        {
+          "seq": "DCIZ",
+          "units": 346,
+          "cost": 102171.1,
+          "market": 79637.98,
+          "unresolved": 0,
+          "gross": -1621.16,
+          "closed": 406
+        },
+        {
+          "seq": "DIZC",
+          "units": 346,
+          "cost": 102171.1,
+          "market": 79637.98,
+          "unresolved": 0,
+          "gross": -1621.16,
+          "closed": 406
+        },
+        {
+          "seq": "DICZ",
+          "units": 346,
+          "cost": 102171.1,
+          "market": 79637.98,
+          "unresolved": 0,
+          "gross": -1621.16,
+          "closed": 406
+        }
+      ]
+    },
+    {
+      "id": "F-025",
+      "pass": true
+    }
+  ]
+}

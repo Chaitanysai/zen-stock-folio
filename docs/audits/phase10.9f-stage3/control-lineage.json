@@ -1,0 +1,108 @@
+[
+  {
+    "firstMissing": true,
+    "omit": true,
+    "accepted": 367,
+    "skipped": 0,
+    "summary": [
+      {
+        "basis": "trade",
+        "controlled": false,
+        "active": false
+      },
+      {
+        "basis": "trade",
+        "controlled": false,
+        "active": false
+      },
+      {
+        "basis": "summary-open-unresolved",
+        "controlled": false,
+        "active": false,
+        "issue": "summary-unresolved"
+      }
+    ]
+  },
+  {
+    "firstMissing": true,
+    "omit": false,
+    "accepted": 1,
+    "skipped": 366,
+    "summary": [
+      {
+        "basis": "trade",
+        "controlled": false,
+        "active": false
+      },
+      {
+        "basis": "trade",
+        "controlled": false,
+        "active": false
+      },
+      {
+        "basis": "summary-open-unresolved",
+        "controlled": false,
+        "active": false,
+        "issue": "summary-unresolved"
+      },
+      {
+        "basis": "open-balance",
+        "controlled": true,
+        "active": false,
+        "issue": "ambiguous-overlap"
+      }
+    ]
+  },
+  {
+    "firstMissing": false,
+    "omit": false,
+    "accepted": 367,
+    "skipped": 0,
+    "summary": [
+      {
+        "basis": "trade",
+        "controlled": true,
+        "active": false
+      },
+      {
+        "basis": "trade",
+        "controlled": true,
+        "active": false
+      },
+      {
+        "basis": "open-balance",
+        "controlled": true,
+        "active": true
+      }
+    ]
+  },
+  {
+    "firstMissing": false,
+    "omit": true,
+    "accepted": 1,
+    "skipped": 366,
+    "summary": [
+      {
+        "basis": "trade",
+        "controlled": true,
+        "active": false
+      },
+      {
+        "basis": "trade",
+        "controlled": true,
+        "active": false
+      },
+      {
+        "basis": "open-balance",
+        "controlled": true,
+        "active": true
+      },
+      {
+        "basis": "summary-open-unresolved",
+        "controlled": false,
+        "active": false,
+        "issue": "summary-unresolved"
+      }
+    ]
+  }
+]

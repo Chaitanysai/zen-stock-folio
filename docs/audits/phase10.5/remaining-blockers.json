@@ -1,0 +1,13 @@
+{
+  "financialFindingsOpen": [],
+  "historicalOpenSpec": {
+    "status": "OWNER DECISION REQUIRED",
+    "details": "openspec-investigation.md",
+    "failed": 6
+  },
+  "excludedManifest": "Historical 164-path list unavailable and not reconstructed.",
+  "external": "X01–X04 remain separately gated. No production, physical device or external broker tests.",
+  "migration": "Original password round-trip still skipped by existing emulator test.",
+  "dependencies": "Two moderate development findings. No dependency changes authorized.",
+  "next": "Independent acceptance review only after separate authorization."
+}

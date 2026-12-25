@@ -1,0 +1,153 @@
+{
+ "hosts": [
+  "http://127.0.0.1:5197",
+  "http://127.0.0.1:9099",
+  "http://127.0.0.1:8188"
+ ],
+ "blocked": [],
+ "errors": [],
+ "results": [
+  {
+   "name": "assistant-open",
+   "theme": "initial",
+   "width": 390,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 4,
+   "section": "holdings",
+   "title": "Holdings"
+  },
+  {
+   "name": "light-1920-trades",
+   "theme": "light",
+   "zoom": 1,
+   "width": 1920,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "section": "trades",
+   "title": "Trades"
+  },
+  {
+   "name": "light-1920-brokers",
+   "theme": "light",
+   "zoom": 1,
+   "width": 1920,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "section": "brokers",
+   "title": "Brokers"
+  },
+  {
+   "name": "light-1920-holdings",
+   "theme": "light",
+   "zoom": 1,
+   "width": 1920,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 4,
+   "section": "holdings",
+   "title": "Holdings"
+  },
+  {
+   "name": "light-1920-history",
+   "theme": "light",
+   "zoom": 1,
+   "width": 1920,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "section": "history",
+   "title": "History"
+  },
+  {
+   "name": "light-1920-overview",
+   "theme": "light",
+   "zoom": 1,
+   "width": 1920,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 2,
+   "section": "overview",
+   "title": "Dashboard"
+  },
+  {
+   "name": "light-1440-trades",
+   "theme": "light",
+   "zoom": 1,
+   "width": 1440,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "section": "trades",
+   "title": "Trades"
+  },
+  {
+   "name": "light-1440-brokers",
+   "theme": "light",
+   "zoom": 1,
+   "width": 1440,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "section": "brokers",
+   "title": "Brokers"
+  },
+  {
+   "name": "light-1440-holdings",
+   "theme": "light",
+   "zoom": 1,
+   "width": 1440,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 4,
+   "section": "holdings",
+   "title": "Holdings"
+  },
+  {
+   "name": "light-1440-history",
+   "theme": "light",
+   "zoom": 1,
+   "width": 1440,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "section": "history",
+   "title": "History"
+  },
+  {
+   "name": "light-1440-overview",
+   "theme": "light",
+   "zoom": 1,
+   "width": 1440,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 2,
+   "section": "overview",
+   "title": "Dashboard"
+  }
+ ]
+}

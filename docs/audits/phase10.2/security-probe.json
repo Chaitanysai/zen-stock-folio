@@ -1,0 +1,89 @@
+{
+  "executedAt": "2026-12-23T20:59:05.229Z",
+  "workbookGuardChecks": {
+    "realXlsxValid": {
+      "ok": true,
+      "kind": "xlsx"
+    },
+    "unsupportedExt": {
+      "ok": false,
+      "reason": "Unsupported file type. Upload a .csv, .xlsx, or .xls file."
+    },
+    "emptyFile": {
+      "ok": false,
+      "reason": "File is empty."
+    },
+    "csvWithNul": {
+      "ok": false,
+      "reason": "File extension is .csv but appears to contain binary data."
+    },
+    "spoofedXlsx": {
+      "ok": false,
+      "reason": "File extension is .xlsx but the file is not a valid XLSX archive."
+    },
+    "spoofedXls": {
+      "ok": false,
+      "reason": "File extension is .xls but the file is not a valid Excel workbook."
+    },
+    "truncatedZip": {
+      "ok": false,
+      "reason": "Invalid or truncated XLSX archive."
+    },
+    "tooManyEntries129": {
+      "ok": false,
+      "reason": "Workbook archive has too many entries (129; limit 128)."
+    },
+    "uncompressedOver25MB": {
+      "ok": false,
+      "reason": "Workbook uncompressed content exceeds the 25 MB safety limit."
+    },
+    "compressionRatioOver100x": {
+      "ok": false,
+      "reason": "Workbook compression ratio exceeds the safety limit."
+    },
+    "zip64Rejected": {
+      "ok": false,
+      "reason": "ZIP64 XLSX archives are not supported for safety."
+    },
+    "badCdSignature": {
+      "ok": false,
+      "reason": "Malformed XLSX central directory entry."
+    },
+    "adversarialZeroCompressed24MB": {
+      "ok": true,
+      "kind": "xlsx"
+    },
+    "adversarialCsvNulAfter4096": {
+      "ok": true,
+      "kind": "csv"
+    }
+  },
+  "loggingRedactionChecks": {
+    "level": "error",
+    "ts": "2026-12-23T20:59:05.201Z",
+    "event": "probe",
+    "bearer": {
+      "name": "Error",
+      "message": "Failed with Bearer [REDACTED]"
+    },
+    "basic": "Basic [REDACTED]",
+    "query": "https://x.test/cb?token=[REDACTED]&api_key=[REDACTED]",
+    "googleKey": "key=[REDACTED]",
+    "groqKey": "[REDACTED]",
+    "jwt": "[REDACTED]",
+    "detailA": "Upstream said client_secret=TOP_SECRET_VALUE&api_secret=SECOND_SECRET",
+    "detailB": "Upstream said accessToken=CAMEL_SECRET_999"
+  },
+  "loggingBypassesObserved": {
+    "clientSecretRedacted": false,
+    "apiSecretRedacted": false,
+    "accessTokenCamelRedacted": false,
+    "errorMessageClientSecretRedacted": true
+  },
+  "distChecks": {
+    "assetCount": 11,
+    "qaChunkFileHits": 0,
+    "qaContentHits": 0,
+    "postcssSelectorParserInDist": 0
+  }
+}

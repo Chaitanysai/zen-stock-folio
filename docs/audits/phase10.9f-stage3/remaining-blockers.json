@@ -1,0 +1,66 @@
+{
+  "fields": [
+    "severity",
+    "finding",
+    "reproduction",
+    "impact",
+    "component",
+    "required correction",
+    "evidence"
+  ],
+  "blockers": [
+    [
+      "P1",
+      "Corrected opening replay",
+      "Use challenge.cjs. Import Zerodha plus two versions of the same Groww report in both orders, removing only open detail from one.",
+      "202 vs 346 confirmed, market differs by 14561.28. Duplicate unresolved evidence.",
+      "statementImport.ts 730-735,813 and positions.ts 177-197,335-338,519",
+      "Reconcile evidence for one statement balance deterministically. Retain provenance without adding stale quantities. Refresh matching controls when existing sales are skipped. Protect both orders and mixed replays.",
+      "challenge-browser.json, control-lineage.json"
+    ],
+    [
+      "P1",
+      "Compact sale proceeds discarded",
+      "Use challenge.cjs. Supply Ticker, Stock Name, Entry Price, CMP, Quantity, ISIN, SaleValue with RELIANCE, Reliance, 100, 105, 2, INE002A01018, 230. Compare Sale Value.",
+      "Unexpected active exposure 2, cost 200, value 210, unrealized +10. Sale proceeds 230 omitted.",
+      "headerSchema.ts 92-95,123-131,164-183 and csvImport.ts 27-34",
+      "Recognize compact sale names or reject the ambiguous row before routing. Test all four names in both routes with column reversal.",
+      "challenge-browser.json, e04-sale-alias-verification.json"
+    ],
+    [
+      "P2",
+      "Import dialog reflow and confirmation wording",
+      "Upload missing-detail Groww fixture at 320, 390, 1440 and native 200%.",
+      "Users must scroll to read exclusion notice. Trade count includes summary.",
+      "ImportTradesDialog.tsx fieldset, preview and submit",
+      "Constrain intrinsic width to viewport, isolate table scrolling, distinguish trades from review rows. Verify keyboard flow.",
+      "accessibility-verification.json, dialog-light.png"
+    ],
+    [
+      "P2",
+      "Dashboard gap",
+      "At 1440 compare paired with missing-detail statement on overview.",
+      "Summary moves down 568 pixels. No arithmetic change.",
+      "Index.tsx 952-955 and c2.css 88-95",
+      "Prevent the warning from forcing the KPI section below the rail. Preserve notice prominence.",
+      "keyboard-and-geometry.json"
+    ],
+    [
+      "Gate",
+      "OpenSpec strict validation",
+      "openspec.cmd validate --all --strict",
+      "No direct financial effect",
+      "Six historical changes",
+      "Obtain explicit governance disposition or authorize separate cleanup.",
+      "openspec-governance.json"
+    ]
+  ],
+  "otherLimitations": [
+    "Standard build requires legitimate owner-controlled web configuration.",
+    "Two moderate development findings remain.",
+    "No Firestore writes or rules integration in this audit.",
+    "Historical preimages unavailable for five paths. Exact line attribution limited.",
+    "Zerodha fee difference is upstream."
+  ],
+  "recommendation": "Separate owner-approved P1 remediation and independent retest, followed by accessibility and governance review. No implementation started."
+}

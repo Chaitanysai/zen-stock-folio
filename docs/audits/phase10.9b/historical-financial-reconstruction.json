@@ -1,0 +1,20 @@
+{
+  "phase": "10.9B",
+  "verifiedAt": "2026-12-24T10:35:00Z",
+  "status": "NOT_AVAILABLE",
+  "reconstructionExecuted": false,
+  "reason": "Zero transaction, trade, order, execution, holding, or portfolio_snapshots rows exist in the backup. The 13 rows in public.eod_price_cache contain only market-quote snapshots (no quantities, buy/sell sides, entry prices, dates, or ownership), so no position or P&L calculation is mathematically possible.",
+  "computedMetrics": {
+    "originalPurchaseQuantity": null,
+    "totalSoldQuantity": null,
+    "effectiveQuantity": null,
+    "closedQuantity": null,
+    "unresolvedQuantity": null,
+    "acquisitionCost": null,
+    "historicalMarketValue": null,
+    "realisedPnl": null,
+    "unrealisedPnl": null,
+    "combinedPnl": null
+  },
+  "forcedToBalance": false
+}

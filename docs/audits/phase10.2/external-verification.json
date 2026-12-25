@@ -1,0 +1,48 @@
+{
+  "phase": "10.2",
+  "auditDate": "2026-12-24",
+  "items": [
+    {
+      "id": "X01",
+      "title": "Imported-password authentication (bcrypt importUsers -> client sign-in)",
+      "classification": "OWNER ACTION REQUIRED",
+      "evidence": "src/lib/migration/authImport.emulator.test.ts:75 skipped; Admin importUsers shape verified in emulator (4/5 passed).",
+      "requirement": "Run an authorized synthetic-account rehearsal against an isolated Firebase staging project (never production) before relying on migrated passwords; retain password-reset fallback plan B."
+    },
+    {
+      "id": "X02",
+      "title": "Live broker integration verification",
+      "classification": "OWNER ACTION REQUIRED",
+      "evidence": "Providers fail closed (provider_disabled / setup_required); zero live connections initiated.",
+      "requirement": "Obtain authorized broker credentials, registered sandboxes, licensing permissions, and close S03 (atomic OAuth state) before enabling any live broker integration."
+    },
+    {
+      "id": "X03",
+      "title": "Physical mobile devices and screen-reader validation",
+      "classification": "NOT VERIFIED",
+      "evidence": "Browser checks ran solely in headless Chromium (desktop + simulated phone viewports/200% zoom).",
+      "requirement": "Test real iOS Safari and Android Chrome touch scrolling, safe-area dock, keyboard focus, plus NVDA/VoiceOver assistive technologies before device sign-off."
+    },
+    {
+      "id": "X04",
+      "title": "Complete CVD and high-contrast accessibility certification",
+      "classification": "NOT VERIFIED",
+      "evidence": "Dark Holdings CVD simulations captured in Phase 10.1 pass visually via signs/labels. Dark Market Calendar CVD captures in Phase 10.2 show offline loading/error state only (no populated heatmap cells). Chart series and OS High Contrast mode untested.",
+      "requirement": "Test populated Market Calendar heatmap, chart series, and all 6 accents under protan/deutan/tritan and OS High Contrast mode."
+    },
+    {
+      "id": "RESIDUAL-DEPS",
+      "title": "Two moderate build-time npm audit findings (@tailwindcss/typography -> postcss-selector-parser@6.0.10)",
+      "classification": "ACCEPTED RESIDUAL RISK",
+      "evidence": "docs/audits/phase10.2/npm-audit-fresh.json; 0 hits in dist/assets/.",
+      "requirement": "Re-evaluate when @tailwindcss/typography releases an updated postcss-selector-parser range; do not run npm audit fix --force."
+    },
+    {
+      "id": "MANIFEST-164",
+      "title": "Historical 164-path exclusion manifest (.zf/8a-vite-final-approved.json)",
+      "classification": "OWNER ACTION REQUIRED",
+      "evidence": "Confirmed absent from worktree, .zf/, docs/, and Git history.",
+      "requirement": "Locate archival copy if available or document owner sign-off before any future staging/commit."
+    }
+  ]
+}

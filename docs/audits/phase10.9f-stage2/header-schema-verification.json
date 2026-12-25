@@ -1,0 +1,138 @@
+{
+  "cases": [
+    {
+      "add": [
+        "Quantity"
+      ],
+      "route": "template",
+      "templateRows": 0,
+      "templateErrors": 1,
+      "statementRows": 0,
+      "statementErrors": 1
+    },
+    {
+      "add": [
+        " qty "
+      ],
+      "route": "template",
+      "templateRows": 0,
+      "templateErrors": 1,
+      "statementRows": 0,
+      "statementErrors": 1
+    },
+    {
+      "add": [
+        "Buy Price"
+      ],
+      "route": "template",
+      "templateRows": 0,
+      "templateErrors": 1,
+      "statementRows": 0,
+      "statementErrors": 1
+    },
+    {
+      "add": [
+        "Trade ID",
+        "Trade-ID"
+      ],
+      "route": "template",
+      "templateRows": 0,
+      "templateErrors": 1,
+      "statementRows": 0,
+      "statementErrors": 1
+    },
+    {
+      "add": [
+        "Trade ID",
+        "Execution ID"
+      ],
+      "route": "template",
+      "templateRows": 1,
+      "templateErrors": 0,
+      "statementRows": 1,
+      "statementErrors": 0,
+      "templateTrade": "10",
+      "statementTrade": "10"
+    },
+    {
+      "add": [
+        "Buy.Value",
+        "Buy Value"
+      ],
+      "route": "ambiguous",
+      "templateRows": 0,
+      "templateErrors": 2,
+      "statementRows": 0,
+      "statementErrors": 2
+    },
+    {
+      "add": [
+        "Sell Price",
+        "Exit Price"
+      ],
+      "route": "template",
+      "templateRows": 0,
+      "templateErrors": 1,
+      "statementRows": 0,
+      "statementErrors": 1
+    },
+    {
+      "add": [
+        "Trade ID",
+        "Trade.ID"
+      ],
+      "route": "template",
+      "templateRows": 0,
+      "templateErrors": 1,
+      "statementRows": 0,
+      "statementErrors": 1
+    },
+    {
+      "add": [
+        "Notes",
+        "Notes"
+      ],
+      "route": "template",
+      "templateRows": 1,
+      "templateErrors": 0,
+      "statementRows": 1,
+      "statementErrors": 0
+    }
+  ],
+  "layout": {
+    "template": "template",
+    "mixed": "ambiguous",
+    "missingCMP": "statement",
+    "missingTemplateErrors": 1,
+    "afterBrokerSelection": 1
+  },
+  "order": {
+    "alias": [
+      {
+        "errors": 0,
+        "chosen": "10"
+      },
+      {
+        "errors": 0,
+        "chosen": "11"
+      }
+    ],
+    "period": [
+      {
+        "errors": 1
+      },
+      {
+        "errors": 1
+      }
+    ],
+    "normal": [
+      {
+        "errors": 1
+      },
+      {
+        "errors": 1
+      }
+    ]
+  },
+  "policy": "Shared normalization in headerSchema.ts. Nonfinancial Note and Notes may repeat. Same financial field twice fails before mapping."
+}

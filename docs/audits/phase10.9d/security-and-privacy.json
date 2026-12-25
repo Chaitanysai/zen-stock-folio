@@ -1,0 +1,11 @@
+{
+  "method": "Review of executed commands, source inventory, workbook digests and browser interception. No external penetration or independent audit.",
+  "controls": [
+    "Fixtures and private map verified outside worktree. Only masked fixture row keys and aggregate evidence retained.",
+    "Both original workbooks read locally without modification. Secondary check used actual worksheet typing and ranges.",
+    "No workbooks copied into repository. Browser used generated in-memory sheets from sanitized fields, isolated session and intercepted requests.",
+    "No AI integration, live broker requests, database writes, deployment, package modifications or Git publication. Only npm dependency metadata sent for audit.",
+    "No new fixed credentials. No original cell formulas executed."
+  ],
+  "limitations": "Logs are local. Do not publish financial audit evidence or protected input paths."
+}

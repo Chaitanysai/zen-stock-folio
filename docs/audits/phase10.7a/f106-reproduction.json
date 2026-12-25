@@ -1,0 +1,134 @@
+{
+  "phase": "10.7A",
+  "baselineAudit": "docs/audits/phase10.6/INDEPENDENT-ACCEPTANCE.md",
+  "executedAt": "2026-12-24",
+  "executionMethod": "Isolated Vite SSR harness in %TEMP%/zf107a/run_compare.mjs and run_extra.mjs loading extracted legacy cdd1f44 modules and current V2 modules read-only (zero repo modifications).",
+  "findings": {
+    "F106-01": {
+      "title": "Transaction-order-dependent valuation (sparse CSV header loss)",
+      "reproducedInV2": true,
+      "openingFirst": {
+        "input": "docs/audits/phase10.6/opening-first.csv (with JPL=6 base account)",
+        "sparseFirstRowKeys": ["Ticker", "Stock Name", "Market", "Currency", "Entry Price", "CMP", "Quantity", "Status"],
+        "missingColumns": ["Entry Date", "Exit Price", "Exit Date"],
+        "parseErrors": ["Row 3: Missing exit price for closed trade NODATE"],
+        "rowsParsed": 1,
+        "basePlusImportedOpenValueInr": 1920,
+        "nodateContributionInr": 1200,
+        "reconciliationIssues": []
+      },
+      "saleFirst": {
+        "input": "docs/audits/phase10.6/sale-first.csv (with JPL=6 base account)",
+        "sparseFirstRowKeys": ["Ticker", "Stock Name", "Market", "Currency", "Entry Price", "CMP", "Quantity", "Exit Price", "Exit Date", "Status"],
+        "parseErrors": [],
+        "rowsParsed": 2,
+        "basePlusImportedOpenValueInr": 720,
+        "nodateContributionInr": 0,
+        "reconciliationIssues": [{ "index": 3, "kind": "ambiguous-overlap", "of": 2, "ticker": "NODATE" }]
+      },
+      "defvalDenseControl": {
+        "description": "Same opening-first.csv parsed with XLSX.utils.sheet_to_json(sheet, { raw: false, defval: '' })",
+        "parseErrors": [],
+        "rowsParsed": 2,
+        "nodateOpenValueInr": 0,
+        "nodateRealisedInr": 120,
+        "reconciliationIssues": [{ "index": 0, "kind": "ambiguous-overlap", "of": 1, "ticker": "NODATE" }]
+      },
+      "legacyCdd1f44Behavior": {
+        "viaDialogPath": "Did NOT exhibit sparse-header order divergence because ImportTradesDialog.tsx ran parseStatementSheets FIRST using sheet_to_json({ header: 1, raw: false, defval: '' }). Both orders returned 2 rows (MV 1200, realised 0, entryPrice null, status 'Active'/'Sold' because legacy statementImport lacked 'entry price' and 'status' aliases).",
+        "viaDirectParseRows": "IDENTICAL BUG to V2: produced 1 row + 'Row 3: Missing exit price for closed trade NODATE' on opening-first.csv."
+      },
+      "rootCauseChain": [
+        "1. src/components/ImportTradesDialog.tsx:82 calls XLSX.utils.sheet_to_json(sheet, { raw: false }) without defval: '', so SheetJS omits blank Exit Price/Exit Date/Entry Date keys from data[0].",
+        "2. src/lib/portfolio/csvImport.ts:103 derives headerMap exclusively from Object.keys(data[0]) instead of the actual header row or union of all row keys.",
+        "3. ImportTradesDialog.tsx:93 routes template CSVs through parseRows FIRST (reversing cdd1f44's statement-first routing).",
+        "4. ImportTradesDialog.tsx:114 + handleImport still offer the partial parsed subset for acceptance even when parseErrors is non-empty, allowing opening NODATE to be imported without its failed sale row.",
+        "5. Note: secondary order sensitivity also verified inside reconcileLots for pre-stored conflicting opening tradeIds (first index wins in AB vs BA)."
+      ],
+      "additionalShuffledPermutations": [
+        "open-sale10-alpha: 2 rows, openValue 1800, error Row 3",
+        "sale10-open-alpha: 3 rows, openValue 600, realised 300, superseded",
+        "alpha-open-sale10: 2 rows, openValue 1800, error Row 4",
+        "alpha-sale10-open: 2 rows, openValue 1800, error Row 3",
+        "open-sale4-alpha: 2 rows, openValue 1800, error Row 3",
+        "sale4-open-alpha: 3 rows, openValue 600, realised 120, ambiguous-overlap",
+        "alpha-open-sale4: 2 rows, openValue 1800, error Row 4"
+      ]
+    },
+    "F106-02": {
+      "title": "Missing purchase dates become import dates and false closure evidence",
+      "reproducedInV2": true,
+      "equalQuantityTemplateSaleFirst": {
+        "input": "NODATE 10 Sold Profit (exitDate 2026-01-04, blank entryDate) + NODATE 10 Active (blank entryDate)",
+        "generatedEntryDate": "24 Dec 2026",
+        "exitDate": "2026-01-04",
+        "chronologyViolation": "exitDate (2026-01-04) precedes fabricated entryDate (24 Dec 2026) by 354 days",
+        "v2Issues": [{ "index": 1, "kind": "superseded", "of": 0, "ticker": "NODATE" }],
+        "v2Allocations": [[0, 1]],
+        "v2OpenValueInr": 0,
+        "v2RealisedInr": 300
+      },
+      "directBlankDateControl": {
+        "description": "Same equal-quantity 10/10 rows passed to V2 reconcileLots with genuinely blank entryDate: ''",
+        "v2Issues": [{ "index": 0, "kind": "ambiguous-overlap", "of": 1, "ticker": "NODATE" }],
+        "v2Allocations": [],
+        "conclusion": "Proves reconcileLots itself blocks blank-date supersession; fabrication in manual.ts:55-57 causes the false closure."
+      },
+      "directInvertedDateControl": {
+        "description": "Equal-quantity 10/10 rows with entryDate '24 Dec 2026' and exitDate '2026-01-04' passed to V2 reconcileLots",
+        "v2Issues": [{ "index": 0, "kind": "superseded", "of": 1, "ticker": "NODATE" }],
+        "v2Allocations": [[1, 0]],
+        "conclusion": "Proves reconcileLots:288 has NO chronology guard (exitDate >= entryDate)."
+      },
+      "legacyCdd1f44Behavior": {
+        "manualBuildManualPosition": "IDENTICAL defect — produced '24 Dec 2026'.",
+        "statementImport": "Preserved missing date by omitting entryDate key ('entryDate' in stock === false).",
+        "zerodhaStatement": "Kept 10 open (₹1,200 MV + ₹120 realised), no fabricated date, no ambiguous-overlap check."
+      },
+      "rootCauseChain": [
+        "1. src/lib/portfolio/csvImport.ts:170 passes undefined for blank entryDate to buildManualPosition.",
+        "2. src/lib/portfolio/manual.ts:55-57 defaults falsy entryDate to new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }).",
+        "3. src/data/sampleData.ts:5 reverted entryDate to required string in b37a98a; parseSnapshot.ts dropped asText().",
+        "4. src/lib/portfolio/positions.ts:288 accepts two matching non-empty entryDate strings as closure proof with no provenance or chronology check (exitDate >= entryDate)."
+      ]
+    },
+    "F106-03": {
+      "title": "Invalid VOID status becomes an active purchase or closed sale",
+      "reproducedInV2": true,
+      "csvTemplatePath": {
+        "input": "docs/audits/phase10.6/template.csv row BADSTATE status=VOID (no exit price)",
+        "v2ParsedStatus": "Active",
+        "v2Errors": [],
+        "v2OpenValueContributionInr": 1200,
+        "v2UnrealisedContributionInr": 200
+      },
+      "storedSnapshotPath": {
+        "input": "docs/audits/phase10.6/stored.json (JPL 10/4 valid + BROKEN 10 Active / 4 VOID parentLotId P-JPL)",
+        "v2ParseSnapshotRetainedStatus": "VOID",
+        "v2OpenValueInr": 1440,
+        "v2RealisedInr": 240,
+        "brokenEffectiveQty": 6,
+        "brokenRealisedInr": 120,
+        "v2Allocations": [[1, 0], [3, 2]],
+        "v2Issues": []
+      },
+      "otherInvalidStatusesVerifiedInV2": {
+        "tested": ["VOID", "Cancelled", "Canceled", "Rejected", "Reversed", "Pending", "Failed", ""],
+        "csvNoExitResult": "All 8 became Active with zero errors.",
+        "csvWithExitResult": "All 8 became Active with zero errors.",
+        "storedWithParentResult": "All 8 consumed 4 shares from parent (leaving 6 active, ₹720 open) and booked +₹120 realised."
+      },
+      "legacyCdd1f44Behavior": {
+        "csvViaDialog": "statementImport ignored Status column: VOID without exit became Active (entryPrice null); VOID with exit became 'Sold' (closed).",
+        "csvDirectParseRows": "IDENTICAL defect — VOID became Active.",
+        "storedSnapshot": "parseSnapshot retained 'VOID'; buildPositions treated !== 'Active' as closed sale (+₹120 realised on BROKEN, did NOT reduce opening so total MV ₹2,400, realised ₹240)."
+      },
+      "rootCauseChain": [
+        "1. src/lib/portfolio/csvImport.ts:69-75 parseStatus defaults any unrecognized status string to 'Active'.",
+        "2. src/lib/data/parseSnapshot.ts:11-26 spreads ...row with no status allowlist check.",
+        "3. src/lib/portfolio/positions.ts:134,179,235,242,301,373,386 treats every status !== 'Active' as a closed sale.",
+        "4. Downstream UI/export/valuation components share the same binary status === 'Active' / !== 'Active' pattern (with PortfolioTable StatusBadge and positionHistory lotStatus rendering non-Active non-Profit values as 'Closed ↓' / 'Sold · loss')."
+      ]
+    }
+  }
+}

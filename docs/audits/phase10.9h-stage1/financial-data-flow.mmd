@@ -1,0 +1,49 @@
+flowchart TD
+  subgraph INPUT["Ingestion (current state)"]
+    WB["Broker workbook / CSV"] --> DIALOG["ImportTradesDialog.tsx"]
+    DIALOG --> ROUTE{"classifyLayout (csvImport.ts)"}
+    ROUTE -->|template| TPL["parseMatrix / parseEntries (csvImport.ts)"]
+    ROUTE -->|statement| STMT["parseStatementSheets (statementImport.ts)"]
+    TPL --> NORM["normalizeHeaderCell + fieldFor (headerSchema.ts)"]
+    STMT --> NORM
+    NORM --> AMBIG["inspectHeaders whole-word guard"]
+  end
+
+  subgraph PARSE["Classification and construction"]
+    STMT --> LOT["lotsFromSheet: direction / closure / quantities / prices"]
+    LOT --> PREV["statementPreview: PortfolioStock with statementBasis, statementControl, statementEvidence"]
+    TPL --> STOCK["PortfolioStock (template route)"]
+  end
+
+  subgraph STORE["Append model"]
+    PREV --> FILT["findDuplicateImports (positions.ts)"]
+    STOCK --> FILT
+    FILT --> SNAP["PortfolioSnapshot.stocks (mutable, persisted whole-document)"]
+  end
+
+  subgraph RECON["Reconciliation (recomputed each read)"]
+    SNAP --> REC["reconcileLots (positions.ts)"]
+    REC --> ACT["activeIndexes + effectiveQuantities"]
+    REC --> CLS["closedIndexes"]
+    REC --> ISS["issues: summary-unresolved / summary-corroborated / duplicate / ..."]
+  end
+
+  subgraph SURF["Consumers (independent arithmetic)"]
+    ACT --> TOT["valuation.portfolioTotals"]
+    CLS --> RP["valuation.realisedPnlInr"]
+    CLS --> CP["sampleData.calcProfitLoss"]
+    ACT --> EXP["ExportPortfolio.tsx: own investedOf / plOf / reconcileLots"]
+    TOT --> DASH["Dashboard (Index.tsx + lotNotice)"]
+    RP --> DASH
+    ACT --> HOLD["Holdings / PortfolioTable"]
+    CLS --> HIST["TradeHistory / Analytics / pnlCharts"]
+    EXP --> CSVX["CSV / XLSX raw + reconciled"]
+    ISS --> DASH
+  end
+
+  subgraph FUTURE["Proposed canonical pipeline (not implemented)"]
+    INS["Normalised observation (typed, header-traced)"] --> LEDGER["Append-only evidence ledger"]
+    LEDGER --> PROJ["Pure deterministic projection keyed by scoped identity"]
+    PROJ --> MODEL["Canonical counted model (single object)"]
+    MODEL --> ALL["Dashboard / Holdings / Analytics / CSV / XLSX"]
+  end

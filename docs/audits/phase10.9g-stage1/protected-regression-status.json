@@ -1,0 +1,1013 @@
+{
+  "tests": [
+    {
+      "id": "R109C-01",
+      "area": "Zerodha structural broker recognition",
+      "testRef": "src/lib/statement109d.test.ts: 'R01 identifies structural evidence only'",
+      "mustPreserve": "Neutral filenames ('neutral.xlsx', 'pnl.xlsx') detect 'zerodha'; single-sheet Equity stays 'unknown'; mixed Groww+Zerodha produces blocking errors; corrupt workbook fails guard.",
+      "log": [
+        [
+          88,
+          "src/lib/statement109d.test.ts > R01 identifies structural evidence only 77ms"
+        ]
+      ]
+    },
+    {
+      "id": "R109C-02",
+      "area": "Zerodha open-position handling",
+      "testRef": "src/lib/statement109d.test.ts: 'R02/03/04 zerodha reconciles after storage'",
+      "mustPreserve": "40 closed undated symbols + SILVERBEES:122 + TEMPSENS:80 (cost ₹80,219.74, MV ₹65,076.70, gross -₹19,168.13, charges ₹2,384.1786, adjustments -₹1,113.8782) survive reload and export with zero invented dates.",
+      "log": [
+        [
+          91,
+          "src/lib/statement109d.test.ts > R02/03/04 zerodha reconciles after storage 15ms"
+        ]
+      ]
+    },
+    {
+      "id": "R109C-04",
+      "area": "Historical/corporate-action unmapped row classification",
+      "testRef": "src/lib/statement109d.test.ts: 'R02/03/04 groww reconciles after storage'",
+      "mustPreserve": "18 valued historical rows (₹2,225.05) preserved as statementBasis:'historical-unmapped' / market:'UNMAPPED' keyed by ISIN; 1 zero-economics rights row excluded.",
+      "log": [
+        [
+          92,
+          "src/lib/statement109d.test.ts > R02/03/04 groww reconciles after storage 65ms"
+        ]
+      ]
+    },
+    {
+      "id": "R109C-06",
+      "area": "Rights-issue & typed Excel error-cell classification",
+      "testRef": "src/lib/statement109d.test.ts: 'typed cells never conflate blanks, errors and cached numbers' & 'R06 exposes the rights exception even on a suppressed summary'",
+      "mustPreserve": "C49 qty 1 / buy 0 / sell 0 quarantined; literal I49 '#NUM!' (type e, no formula) disclosed in warnings; blanks, text, numbers, cached formulas, and formula errors stay distinct.",
+      "log": [
+        [
+          87,
+          "src/lib/statement109d.test.ts > typed cells never conflate blanks, errors and cached numbers 3ms"
+        ]
+      ]
+    },
+    {
+      "id": "F108-03",
+      "area": "Numeric price-based status derivation & flat-sale handling",
+      "testRef": "src/lib/statement109d.test.ts: 'F03 derives labels numerically'",
+      "mustPreserve": "Flat and within-8-epsilon sales resolve to 'Sold'; contradictory explicit 'Sold Profit'/'Sold Loss' labels correct from numeric prices.",
+      "log": [
+        [
+          95,
+          "src/lib/statement109d.test.ts > F03 derives labels numerically 0ms"
+        ]
+      ]
+    },
+    {
+      "id": "F108-05",
+      "area": "Conflicting opening tradeId quarantine (order-invariant)",
+      "testRef": "src/lib/statement109d.test.ts: 'F05 preserves every incompatible revision without a winner'",
+      "mustPreserve": "Conflicting opening prices/quantities retain both versions and confirm neither; distinct fills stay separate; partial/full/over-closure/ambiguous/parentConflict remain order-invariant.",
+      "log": [
+        [
+          98,
+          "src/lib/statement109d.test.ts > F05 preserves every incompatible revision without a winner 2ms"
+        ]
+      ]
+    }
+  ],
+  "sourceHash": "8613da382e4d3468e28c9657c286619c805febf6667c470b109282f5a5bd8f2a",
+  "rerun": "Unmodified Stage 3 probe executed in memory. Filesystem writes captured as objects. Workbook read only.",
+  "price": {
+    "e2": [
+      {
+        "name": "original 153.44 x 144 minus 21951.36 = 144",
+        "expect": "reject",
+        "verdict": true,
+        "blocked": true,
+        "errors": 1,
+        "grossMismatch": true,
+        "fees": 12104.17,
+        "replay": 0,
+        "rows": 0,
+        "active": 0,
+        "closed": 0,
+        "confirmed": 0,
+        "basis": 0,
+        "review": []
+      },
+      {
+        "name": "exact 152.44 x 144",
+        "expect": "confirmed",
+        "verdict": true,
+        "blocked": false,
+        "errors": 0,
+        "grossMismatch": false,
+        "fees": 12104.17,
+        "gross": 17546.97,
+        "net": 5442.8,
+        "replay": 0,
+        "rows": 367,
+        "active": 1,
+        "closed": 366,
+        "confirmed": 144,
+        "basis": 21951.36,
+        "review": []
+      },
+      {
+        "name": "gross delta -0.011",
+        "expect": "confirmed",
+        "verdict": true,
+        "blocked": false,
+        "errors": 0,
+        "grossMismatch": false,
+        "fees": 12104.17,
+        "gross": 17546.97,
+        "net": 5442.8,
+        "replay": 0,
+        "rows": 367,
+        "active": 1,
+        "closed": 366,
+        "confirmed": 144,
+        "basis": 21951.349000000002,
+        "review": []
+      },
+      {
+        "name": "gross delta 0.011",
+        "expect": "confirmed",
+        "verdict": true,
+        "blocked": false,
+        "errors": 0,
+        "grossMismatch": false,
+        "fees": 12104.17,
+        "gross": 17546.97,
+        "net": 5442.8,
+        "replay": 0,
+        "rows": 367,
+        "active": 1,
+        "closed": 366,
+        "confirmed": 144,
+        "basis": 21951.371,
+        "review": []
+      },
+      {
+        "name": "gross delta 0.0111",
+        "expect": "reject",
+        "verdict": true,
+        "blocked": true,
+        "errors": 1,
+        "grossMismatch": true,
+        "fees": 12104.17,
+        "replay": 0,
+        "rows": 0,
+        "active": 0,
+        "closed": 0,
+        "confirmed": 0,
+        "basis": 0,
+        "review": []
+      },
+      {
+        "name": "gross delta -0.0111",
+        "expect": "reject",
+        "verdict": true,
+        "blocked": true,
+        "errors": 1,
+        "grossMismatch": true,
+        "fees": 12104.17,
+        "replay": 0,
+        "rows": 0,
+        "active": 0,
+        "closed": 0,
+        "confirmed": 0,
+        "basis": 0,
+        "review": []
+      },
+      {
+        "name": "gross delta 0.0093",
+        "expect": "confirmed",
+        "verdict": true,
+        "blocked": false,
+        "errors": 0,
+        "grossMismatch": false,
+        "fees": 12104.17,
+        "gross": 17546.97,
+        "net": 5442.8,
+        "replay": 0,
+        "rows": 367,
+        "active": 1,
+        "closed": 366,
+        "confirmed": 144,
+        "basis": 21951.369300000002,
+        "review": []
+      },
+      {
+        "name": "gross delta 0.015",
+        "expect": "reject",
+        "verdict": true,
+        "blocked": true,
+        "errors": 1,
+        "grossMismatch": true,
+        "fees": 12104.17,
+        "replay": 0,
+        "rows": 0,
+        "active": 0,
+        "closed": 0,
+        "confirmed": 0,
+        "basis": 0,
+        "review": []
+      },
+      {
+        "name": "average delta -0.005",
+        "expect": "confirmed",
+        "verdict": true,
+        "blocked": false,
+        "errors": 0,
+        "grossMismatch": false,
+        "fees": 12104.17,
+        "gross": 17546.97,
+        "net": 5442.8,
+        "replay": 0,
+        "rows": 367,
+        "active": 1,
+        "closed": 366,
+        "confirmed": 144,
+        "basis": 21951.36,
+        "review": []
+      },
+      {
+        "name": "average delta 0.005",
+        "expect": "confirmed",
+        "verdict": true,
+        "blocked": false,
+        "errors": 0,
+        "grossMismatch": false,
+        "fees": 12104.17,
+        "gross": 17546.97,
+        "net": 5442.8,
+        "replay": 0,
+        "rows": 367,
+        "active": 1,
+        "closed": 366,
+        "confirmed": 144,
+        "basis": 21951.36,
+        "review": []
+      },
+      {
+        "name": "average delta -0.0051",
+        "expect": "review",
+        "verdict": true,
+        "blocked": false,
+        "errors": 1,
+        "grossMismatch": false,
+        "fees": 12104.17,
+        "gross": 17546.97,
+        "net": 5442.8,
+        "replay": 0,
+        "rows": 367,
+        "active": 0,
+        "closed": 366,
+        "confirmed": 0,
+        "basis": 0,
+        "review": [
+          {
+            "qty": 144,
+            "reportedCost": 21951.36,
+            "value": 14561.28,
+            "source": "Scrip Level",
+            "row": 149,
+            "costKnown": false,
+            "hasDate": false,
+            "hasFill": false,
+            "price": 0,
+            "warning": true
+          }
+        ]
+      },
+      {
+        "name": "average delta 0.0051",
+        "expect": "review",
+        "verdict": true,
+        "blocked": false,
+        "errors": 1,
+        "grossMismatch": false,
+        "fees": 12104.17,
+        "gross": 17546.97,
+        "net": 5442.8,
+        "replay": 0,
+        "rows": 367,
+        "active": 0,
+        "closed": 366,
+        "confirmed": 0,
+        "basis": 0,
+        "review": [
+          {
+            "qty": 144,
+            "reportedCost": 21951.36,
+            "value": 14561.28,
+            "source": "Scrip Level",
+            "row": 149,
+            "costKnown": false,
+            "hasDate": false,
+            "hasFill": false,
+            "price": 0,
+            "warning": true
+          }
+        ]
+      },
+      {
+        "name": "average delta 0.007",
+        "expect": "review",
+        "verdict": true,
+        "blocked": false,
+        "errors": 1,
+        "grossMismatch": false,
+        "fees": 12104.17,
+        "gross": 17546.97,
+        "net": 5442.8,
+        "replay": 0,
+        "rows": 367,
+        "active": 0,
+        "closed": 366,
+        "confirmed": 0,
+        "basis": 0,
+        "review": [
+          {
+            "qty": 144,
+            "reportedCost": 21951.36,
+            "value": 14561.28,
+            "source": "Scrip Level",
+            "row": 149,
+            "costKnown": false,
+            "hasDate": false,
+            "hasFill": false,
+            "price": 0,
+            "warning": true
+          }
+        ]
+      },
+      {
+        "name": "gross replaced by cost plus 7.25 fee",
+        "expect": "reject",
+        "verdict": true,
+        "blocked": true,
+        "errors": 1,
+        "grossMismatch": true,
+        "fees": 12104.17,
+        "replay": 0,
+        "rows": 0,
+        "active": 0,
+        "closed": 0,
+        "confirmed": 0,
+        "basis": 0,
+        "review": []
+      },
+      {
+        "name": "no charges metadata",
+        "expect": "confirmed",
+        "verdict": true,
+        "blocked": false,
+        "errors": 0,
+        "grossMismatch": false,
+        "gross": 17546.97,
+        "replay": 0,
+        "rows": 367,
+        "active": 1,
+        "closed": 366,
+        "confirmed": 144,
+        "basis": 21951.36,
+        "review": []
+      },
+      {
+        "name": "unit absent, gross and quantity known",
+        "expect": "confirmed",
+        "verdict": true,
+        "blocked": false,
+        "errors": 0,
+        "grossMismatch": false,
+        "fees": 12104.17,
+        "gross": 17546.97,
+        "net": 5442.8,
+        "replay": 0,
+        "rows": 367,
+        "active": 1,
+        "closed": 366,
+        "confirmed": 144,
+        "basis": 21951.36,
+        "review": []
+      },
+      {
+        "name": "total absent, unit and quantity known",
+        "expect": "confirmed",
+        "verdict": true,
+        "blocked": false,
+        "errors": 0,
+        "grossMismatch": false,
+        "fees": 12104.17,
+        "gross": 17546.97,
+        "net": 5442.8,
+        "replay": 0,
+        "rows": 367,
+        "active": 1,
+        "closed": 366,
+        "confirmed": 144,
+        "basis": 21951.36,
+        "review": []
+      },
+      {
+        "name": "zero units",
+        "expect": "review",
+        "verdict": true,
+        "blocked": false,
+        "errors": 0,
+        "grossMismatch": false,
+        "fees": 12104.17,
+        "gross": 17546.97,
+        "net": 5442.8,
+        "replay": 0,
+        "rows": 367,
+        "active": 0,
+        "closed": 366,
+        "confirmed": 0,
+        "basis": 0,
+        "review": [
+          {
+            "qty": 144,
+            "reportedCost": 21951.36,
+            "value": 14561.28,
+            "source": "Scrip Level",
+            "row": 149,
+            "costKnown": false,
+            "hasDate": false,
+            "hasFill": false,
+            "price": 0,
+            "warning": true
+          }
+        ]
+      },
+      {
+        "name": "nonnumeric unit",
+        "expect": "review",
+        "verdict": true,
+        "blocked": false,
+        "errors": 0,
+        "grossMismatch": false,
+        "fees": 12104.17,
+        "gross": 17546.97,
+        "net": 5442.8,
+        "replay": 0,
+        "rows": 367,
+        "active": 0,
+        "closed": 366,
+        "confirmed": 0,
+        "basis": 0,
+        "review": [
+          {
+            "qty": 144,
+            "reportedCost": 21951.36,
+            "value": 14561.28,
+            "source": "Scrip Level",
+            "row": 149,
+            "costKnown": false,
+            "hasDate": false,
+            "hasFill": false,
+            "price": 0,
+            "warning": true
+          }
+        ]
+      },
+      {
+        "name": "order reversed and material price mismatch",
+        "expect": "reject",
+        "verdict": true,
+        "blocked": true,
+        "errors": 1,
+        "grossMismatch": true,
+        "fees": 12104.17,
+        "replay": 0,
+        "rows": 0,
+        "active": 0,
+        "closed": 0,
+        "confirmed": 0,
+        "basis": 0,
+        "review": []
+      }
+    ]
+  },
+  "identity": {
+    "id": [
+      {
+        "pair": [
+          "Trade ID",
+          "Trade.ID"
+        ],
+        "rev": false,
+        "expect": "reject",
+        "route": "template",
+        "csv": 0,
+        "errors": 1,
+        "statementErrors": 1,
+        "status": [],
+        "ids": [],
+        "csvIds": [],
+        "replay": 0,
+        "newRecords": 0,
+        "open": 0
+      },
+      {
+        "pair": [
+          "Trade ID",
+          "Trade.ID"
+        ],
+        "rev": true,
+        "expect": "reject",
+        "route": "template",
+        "csv": 0,
+        "errors": 1,
+        "statementErrors": 1,
+        "status": [],
+        "ids": [],
+        "csvIds": [],
+        "replay": 0,
+        "newRecords": 0,
+        "open": 0
+      },
+      {
+        "pair": [
+          "Trade ID",
+          " tRaDe / Id "
+        ],
+        "rev": false,
+        "expect": "reject",
+        "route": "template",
+        "csv": 0,
+        "errors": 1,
+        "statementErrors": 1,
+        "status": [],
+        "ids": [],
+        "csvIds": [],
+        "replay": 0,
+        "newRecords": 0,
+        "open": 0
+      },
+      {
+        "pair": [
+          "Trade ID",
+          " tRaDe / Id "
+        ],
+        "rev": true,
+        "expect": "reject",
+        "route": "template",
+        "csv": 0,
+        "errors": 1,
+        "statementErrors": 1,
+        "status": [],
+        "ids": [],
+        "csvIds": [],
+        "replay": 0,
+        "newRecords": 0,
+        "open": 0
+      },
+      {
+        "pair": [
+          "Execution ID",
+          "Fill-ID"
+        ],
+        "rev": false,
+        "expect": "reject",
+        "route": "template",
+        "csv": 0,
+        "errors": 1,
+        "statementErrors": 1,
+        "status": [],
+        "ids": [],
+        "csvIds": [],
+        "replay": 0,
+        "newRecords": 0,
+        "open": 0
+      },
+      {
+        "pair": [
+          "Execution ID",
+          "Fill-ID"
+        ],
+        "rev": true,
+        "expect": "reject",
+        "route": "template",
+        "csv": 0,
+        "errors": 1,
+        "statementErrors": 1,
+        "status": [],
+        "ids": [],
+        "csvIds": [],
+        "replay": 0,
+        "newRecords": 0,
+        "open": 0
+      },
+      {
+        "pair": [
+          "Order ID",
+          "ORDER_no"
+        ],
+        "rev": false,
+        "expect": "reject",
+        "route": "template",
+        "csv": 0,
+        "errors": 1,
+        "statementErrors": 1,
+        "status": [],
+        "ids": [],
+        "csvIds": [],
+        "replay": 0,
+        "newRecords": 0,
+        "open": 0
+      },
+      {
+        "pair": [
+          "Order ID",
+          "ORDER_no"
+        ],
+        "rev": true,
+        "expect": "reject",
+        "route": "template",
+        "csv": 0,
+        "errors": 1,
+        "statementErrors": 1,
+        "status": [],
+        "ids": [],
+        "csvIds": [],
+        "replay": 0,
+        "newRecords": 0,
+        "open": 0
+      },
+      {
+        "pair": [
+          "Transaction ID",
+          "transaction:id"
+        ],
+        "rev": false,
+        "expect": "reject",
+        "route": "template",
+        "csv": 0,
+        "errors": 1,
+        "statementErrors": 1,
+        "status": [],
+        "ids": [],
+        "csvIds": [],
+        "replay": 0,
+        "newRecords": 0,
+        "open": 0
+      },
+      {
+        "pair": [
+          "Transaction ID",
+          "transaction:id"
+        ],
+        "rev": true,
+        "expect": "reject",
+        "route": "template",
+        "csv": 0,
+        "errors": 1,
+        "statementErrors": 1,
+        "status": [],
+        "ids": [],
+        "csvIds": [],
+        "replay": 0,
+        "newRecords": 0,
+        "open": 0
+      },
+      {
+        "pair": [
+          "Broker Reference",
+          "Broker.Ref"
+        ],
+        "rev": false,
+        "expect": "reject",
+        "route": "template",
+        "csv": 0,
+        "errors": 1,
+        "statementErrors": 1,
+        "status": [],
+        "ids": [],
+        "csvIds": [],
+        "replay": 0,
+        "newRecords": 0,
+        "open": 0
+      },
+      {
+        "pair": [
+          "Broker Reference",
+          "Broker.Ref"
+        ],
+        "rev": true,
+        "expect": "reject",
+        "route": "template",
+        "csv": 0,
+        "errors": 1,
+        "statementErrors": 1,
+        "status": [],
+        "ids": [],
+        "csvIds": [],
+        "replay": 0,
+        "newRecords": 0,
+        "open": 0
+      },
+      {
+        "pair": [
+          "Note",
+          "NOTES"
+        ],
+        "rev": false,
+        "expect": "accept",
+        "route": "template",
+        "csv": 1,
+        "errors": 0,
+        "statementErrors": 0,
+        "status": [
+          "Active"
+        ],
+        "ids": [
+          [
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        ],
+        "csvIds": [
+          [
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        ],
+        "replay": 0,
+        "newRecords": 1,
+        "open": 1
+      },
+      {
+        "pair": [
+          "Note",
+          "NOTES"
+        ],
+        "rev": true,
+        "expect": "accept",
+        "route": "template",
+        "csv": 1,
+        "errors": 0,
+        "statementErrors": 0,
+        "status": [
+          "Active"
+        ],
+        "ids": [
+          [
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        ],
+        "csvIds": [
+          [
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        ],
+        "replay": 0,
+        "newRecords": 1,
+        "open": 1
+      },
+      {
+        "pair": [
+          "Trade ID",
+          "Execution ID"
+        ],
+        "rev": false,
+        "expect": "accept",
+        "route": "template",
+        "csv": 1,
+        "errors": 0,
+        "statementErrors": 0,
+        "status": [
+          "Active"
+        ],
+        "ids": [
+          [
+            "10",
+            "11",
+            null,
+            null,
+            null
+          ]
+        ],
+        "csvIds": [
+          [
+            "10",
+            "11",
+            null,
+            null,
+            null
+          ]
+        ],
+        "replay": 0,
+        "newRecords": 1,
+        "open": 1
+      },
+      {
+        "pair": [
+          "Trade ID",
+          "Execution ID"
+        ],
+        "rev": true,
+        "expect": "accept",
+        "route": "template",
+        "csv": 1,
+        "errors": 0,
+        "statementErrors": 0,
+        "status": [
+          "Active"
+        ],
+        "ids": [
+          [
+            "10",
+            "11",
+            null,
+            null,
+            null
+          ]
+        ],
+        "csvIds": [
+          [
+            "10",
+            "11",
+            null,
+            null,
+            null
+          ]
+        ],
+        "replay": 0,
+        "newRecords": 1,
+        "open": 1
+      },
+      {
+        "ex": [
+          "F11",
+          "F12"
+        ],
+        "route": "template",
+        "csv": 2,
+        "errors": 0,
+        "statementErrors": 0,
+        "status": [
+          "Active",
+          "Active"
+        ],
+        "ids": [
+          [
+            "T17",
+            "F11",
+            "O3",
+            "X17",
+            "R22"
+          ],
+          [
+            "T17",
+            "F12",
+            "O3",
+            "X17",
+            "R22"
+          ]
+        ],
+        "csvIds": [
+          [
+            "T17",
+            "F11",
+            "O3",
+            "X17",
+            "R22"
+          ],
+          [
+            "T17",
+            "F12",
+            "O3",
+            "X17",
+            "R22"
+          ]
+        ],
+        "replay": 0,
+        "newRecords": 2,
+        "open": 2
+      },
+      {
+        "ex": [
+          "F11",
+          "F11"
+        ],
+        "route": "template",
+        "csv": 2,
+        "errors": 0,
+        "statementErrors": 0,
+        "status": [
+          "Active",
+          "Active"
+        ],
+        "ids": [
+          [
+            "T17",
+            "F11",
+            "O3",
+            "X17",
+            "R22"
+          ],
+          [
+            "T17",
+            "F11",
+            "O3",
+            "X17",
+            "R22"
+          ]
+        ],
+        "csvIds": [
+          [
+            "T17",
+            "F11",
+            "O3",
+            "X17",
+            "R22"
+          ],
+          [
+            "T17",
+            "F11",
+            "O3",
+            "X17",
+            "R22"
+          ]
+        ],
+        "replay": 0,
+        "newRecords": 1,
+        "open": 1
+      },
+      {
+        "ex": [
+          "",
+          ""
+        ],
+        "route": "template",
+        "csv": 2,
+        "errors": 0,
+        "statementErrors": 0,
+        "status": [
+          "Active",
+          "Active"
+        ],
+        "ids": [
+          [
+            "T17",
+            null,
+            "O3",
+            "X17",
+            "R22"
+          ],
+          [
+            "T17",
+            null,
+            "O3",
+            "X17",
+            "R22"
+          ]
+        ],
+        "csvIds": [
+          [
+            "T17",
+            null,
+            "O3",
+            "X17",
+            "R22"
+          ],
+          [
+            "T17",
+            null,
+            "O3",
+            "X17",
+            "R22"
+          ]
+        ],
+        "replay": 0,
+        "newRecords": 1,
+        "open": 1
+      }
+    ],
+    "shuffles": 120,
+    "failures": 0
+  },
+  "summary": {
+    "seed": 93017,
+    "identityPermutations": 120,
+    "failures": 0,
+    "saleMatrix": 96,
+    "saleFailures": 0
+  }
+}

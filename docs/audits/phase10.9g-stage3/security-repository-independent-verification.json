@@ -1,0 +1,37 @@
+{
+  "branch": "release/zenfolio-c2",
+  "head": "d884a58729435e906b24c9399b264dc665ff2c46",
+  "staged": "",
+  "archiveChecks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+  ],
+  "inputChecks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+  ],
+  "unchanged": 3435,
+  "stage2Unchanged": 117,
+  "deltaOutsideStage3": [],
+  "pass": true,
+  "downloads": 48,
+  "exportPatternHits": 0,
+  "credentialPatternHits": 0,
+  "limits": "Pattern and schema inspection, not exhaustive DLP. Sanitized trade records and instrument identifiers present by design. Keep local.",
+  "isolation": "Fresh headless contexts, sessionStorage, provider mocks, abort non-local page requests. No live broker or database operation. No source, dependency or production configuration change."
+}

@@ -1,0 +1,411 @@
+{
+  "scope": "Phase 10.2 independent synthetic probes executed against live TypeScript modules bundled in-memory via esbuild. No repo files edited, no production data accessed.",
+  "executedAt": "2026-12-23T20:59:17.874Z",
+  "F01_brokerReconciliation": {
+    "afterFirstCount": 2,
+    "afterOmissionAddedUpdatedMissing": {
+      "added": 0,
+      "updated": 1,
+      "missing": 1
+    },
+    "afterOmissionRowsPreserved": 2,
+    "omittedRowState": "missing_from_snapshot",
+    "omittedAbsentSince": "2026-06-15T05:30:00Z",
+    "reconciledActiveIndexes": [
+      1
+    ],
+    "reconciledIssues": [
+      {
+        "index": 0,
+        "kind": "missing-from-snapshot",
+        "ticker": "JPL"
+      }
+    ],
+    "activeTotalsAfterOmission": {
+      "investedInr": 1000,
+      "valueInr": 1200,
+      "pricePnlInr": 200,
+      "fxPnlInr": null,
+      "fxEstimated": false,
+      "pricedCount": 1,
+      "unpricedCount": 0,
+      "costKnownCount": 1,
+      "unknownCostCount": 0,
+      "usdExposureInr": 0,
+      "incomplete": false
+    },
+    "idempotentRepeatCount": 2,
+    "idempotentRepeatAbsentSincePreserved": true,
+    "emptyCompleteSnapshotMissing": 2,
+    "emptyCompleteSnapshotActive": 0,
+    "partialSnapshotMissing": 0,
+    "partialSnapshotJplState": "present",
+    "reappearJplState": "present",
+    "reappearAbsentSinceCleared": true,
+    "venueScopedBseUntouched": "present",
+    "venueScopedNseJplFlagged": "missing_from_snapshot"
+  },
+  "F02_missingMarketPricesAndDates": {
+    "insertedCmp": 0,
+    "insertedPriceKnown": false,
+    "insertedEntryDate": "",
+    "insertedAcquisitionDateKnown": false,
+    "totals": {
+      "investedInr": 0,
+      "valueInr": 0,
+      "pricePnlInr": 0,
+      "fxPnlInr": null,
+      "fxEstimated": false,
+      "pricedCount": 0,
+      "unpricedCount": 1,
+      "costKnownCount": 0,
+      "unknownCostCount": 0,
+      "usdExposureInr": 0,
+      "incomplete": false
+    },
+    "updateWithoutPricePreservesPriorValid": {
+      "cmp": 120,
+      "priceKnown": true,
+      "lastPriceAsOf": "2026-06-15T05:00:00Z"
+    },
+    "adversarialPositiveCmpWithPriceKnownFalseTotals": {
+      "investedInr": 1000,
+      "valueInr": 1000,
+      "pricePnlInr": 0,
+      "fxPnlInr": null,
+      "fxEstimated": false,
+      "pricedCount": 1,
+      "unpricedCount": 0,
+      "costKnownCount": 1,
+      "unknownCostCount": 0,
+      "usdExposureInr": 0,
+      "incomplete": false
+    }
+  },
+  "F03_unknownCostBasis": {
+    "unknownZeroRow": {
+      "entryPrice": 0,
+      "costKnown": false,
+      "isCostKnown": false
+    },
+    "unknownZeroTotals": {
+      "investedInr": null,
+      "valueInr": 1200,
+      "pricePnlInr": null,
+      "fxPnlInr": null,
+      "fxEstimated": false,
+      "pricedCount": 1,
+      "unpricedCount": 0,
+      "costKnownCount": 0,
+      "unknownCostCount": 1,
+      "usdExposureInr": 0,
+      "incomplete": false
+    },
+    "unknownZeroPricePnl": null,
+    "unknownZeroHistoryTotalPnl": null,
+    "confirmedZeroRow": {
+      "entryPrice": 0,
+      "costKnown": true,
+      "isCostKnown": true
+    },
+    "confirmedZeroTotals": {
+      "investedInr": 0,
+      "valueInr": 1200,
+      "pricePnlInr": 1200,
+      "fxPnlInr": null,
+      "fxEstimated": false,
+      "pricedCount": 1,
+      "unpricedCount": 0,
+      "costKnownCount": 1,
+      "unknownCostCount": 0,
+      "usdExposureInr": 0,
+      "incomplete": false
+    },
+    "mixedKnownAndUnknownTotals": {
+      "investedInr": 1000,
+      "valueInr": 2400,
+      "pricePnlInr": 200,
+      "fxPnlInr": null,
+      "fxEstimated": false,
+      "pricedCount": 2,
+      "unpricedCount": 0,
+      "costKnownCount": 1,
+      "unknownCostCount": 1,
+      "usdExposureInr": 0,
+      "incomplete": false
+    },
+    "adversarialPriorKnownOverwrittenByUnknown": {
+      "before": 100,
+      "after": 0,
+      "afterCostKnown": false
+    },
+    "adapters": {
+      "groww": {
+        "holdingX": {
+          "instrumentId": "NSE:X",
+          "ticker": "X",
+          "exchange": "NSE",
+          "currency": "INR",
+          "quantity": 10,
+          "averagePrice": null,
+          "costKnown": false,
+          "asOf": "2026-06-15T05:30:00.000Z"
+        },
+        "positionP": {
+          "instrumentId": "NSE:P",
+          "ticker": "P",
+          "exchange": "NSE",
+          "segment": "CASH",
+          "quantity": 5,
+          "averagePrice": null,
+          "costKnown": false,
+          "asOf": "2026-06-15T05:30:00.000Z"
+        }
+      },
+      "zerodha": {
+        "holdingX": {
+          "instrumentId": "NSE:X",
+          "ticker": "X",
+          "exchange": "NSE",
+          "currency": "INR",
+          "quantity": 10,
+          "averagePrice": null,
+          "costKnown": false,
+          "asOf": "2026-06-15T05:30:00.000Z"
+        },
+        "positionP": {
+          "instrumentId": "NSE:P",
+          "ticker": "P",
+          "exchange": "NSE",
+          "segment": "CASH",
+          "quantity": 5,
+          "averagePrice": null,
+          "costKnown": false,
+          "asOf": "2026-06-15T05:30:00.000Z"
+        }
+      },
+      "upstox": {
+        "holdingX": {
+          "instrumentId": "INEX",
+          "ticker": "X",
+          "isin": "INEX",
+          "exchange": "NSE",
+          "currency": "INR",
+          "quantity": 10,
+          "averagePrice": null,
+          "costKnown": false,
+          "asOf": "2026-06-15T05:30:00.000Z"
+        }
+      }
+    }
+  },
+  "F04_transactionIdentity": {
+    "parsedCount": 2,
+    "acceptedDistinctIds": 2,
+    "replaySkipped": 2,
+    "replayAccepted": 0,
+    "conflictCount": 1,
+    "conflictAccepted": 0,
+    "conflictReason": "Trade ID A already exists with different economics.",
+    "adversarialSameTradeIdOpenAndClosed": {
+      "activeIndexes": [
+        0
+      ],
+      "closedIndexes": [],
+      "effectiveQuantities": {},
+      "issues": [
+        {
+          "index": 1,
+          "kind": "conflicting-revision",
+          "of": 0,
+          "ticker": "RELIANCE"
+        }
+      ]
+    }
+  },
+  "F05_partialSales": {
+    "linked10Minus4": {
+      "activeIndexes": [
+        0
+      ],
+      "closedIndexes": [
+        1
+      ],
+      "remainingQty": 6,
+      "issues": []
+    },
+    "linkedFull10Minus4Minus6": {
+      "activeIndexes": [],
+      "closedIndexes": [
+        1,
+        2
+      ],
+      "issues": [
+        {
+          "index": 0,
+          "kind": "superseded",
+          "of": 1,
+          "ticker": "TCS"
+        }
+      ]
+    },
+    "linkedRepeatedIdenticalSale": {
+      "activeIndexes": [
+        0
+      ],
+      "remainingQty": 6,
+      "issues": [
+        {
+          "index": 2,
+          "kind": "duplicate",
+          "of": 1,
+          "ticker": "TCS"
+        }
+      ]
+    },
+    "linkedOverClosed10Minus12": {
+      "activeIndexes": [
+        0
+      ],
+      "closedIndexes": [
+        1
+      ],
+      "activeQtyCounted": 10,
+      "issues": [
+        {
+          "index": 0,
+          "kind": "ambiguous-overlap",
+          "of": 1,
+          "ticker": "TCS"
+        }
+      ]
+    },
+    "unlinked10Plus4": {
+      "activeIndexes": [
+        0
+      ],
+      "closedIndexes": [
+        1
+      ],
+      "activeQtyCounted": 10,
+      "issues": [
+        {
+          "index": 0,
+          "kind": "ambiguous-overlap",
+          "of": 1,
+          "ticker": "TCS"
+        }
+      ]
+    }
+  },
+  "F06_exportReconciliation": {
+    "note": "Also re-verified via ExportPortfolio.test.tsx (Vitest) rendering actual CSV/XLSX button handlers.",
+    "duplicateReconciledActiveCount": 1,
+    "duplicateReconciledValue": 1200,
+    "ambiguousOverlapOmittedFromExportIssueReason": true,
+    "pricedCmpIgnoresBrokerPriceKnownFalse": true,
+    "portfolioTableMissingEffectiveQuantitiesProp": true
+  },
+  "F07_fnoIntegrity": {
+    "unknownDirection": {
+      "gross": null,
+      "net": null,
+      "side": "Unknown",
+      "status": "Closed",
+      "discrepancy": false,
+      "availability": "Confirm direction"
+    },
+    "longResult": {
+      "gross": 500,
+      "net": 485,
+      "side": "Long",
+      "status": "Closed Profit",
+      "discrepancy": false,
+      "availability": "Complete"
+    },
+    "shortResult": {
+      "gross": -500,
+      "net": -515,
+      "side": "Short",
+      "status": "Closed Loss",
+      "discrepancy": false,
+      "availability": "Complete"
+    },
+    "indexUsesContractResultsToday": "Confirmed in src/pages/Index.tsx:766-778 (dayExcluded built after fnoTodayExcluded loop, partialDay includes fnoTodayExcluded.length > 0)."
+  },
+  "G_regressionsPreserved": {
+    "heromotorsDuplicate": {
+      "active": [
+        0
+      ],
+      "closed": [],
+      "issues": [
+        "duplicate"
+      ]
+    },
+    "jplClosure": {
+      "active": [],
+      "closed": [
+        1
+      ],
+      "issues": [
+        "superseded"
+      ]
+    },
+    "heromotorsReimport": {
+      "accepted": [],
+      "skipped": 1,
+      "conflicts": []
+    }
+  },
+  "adversarialProbes": {
+    "usdAt80": {
+      "investedInr": 16000,
+      "valueInr": 19200,
+      "pricePnlInr": 3200,
+      "fxPnlInr": 0,
+      "fxEstimated": false,
+      "pricedCount": 1,
+      "unpricedCount": 0,
+      "costKnownCount": 1,
+      "unknownCostCount": 0,
+      "usdExposureInr": 19200,
+      "incomplete": false
+    },
+    "usdNoFx": {
+      "investedInr": 0,
+      "valueInr": 0,
+      "pricePnlInr": 0,
+      "fxPnlInr": null,
+      "fxEstimated": false,
+      "pricedCount": 0,
+      "unpricedCount": 0,
+      "costKnownCount": 0,
+      "unknownCostCount": 0,
+      "usdExposureInr": null,
+      "incomplete": true
+    },
+    "usdPricePnl": 3200,
+    "usdFxPnl": 0,
+    "usdFxPnlAt85": 1000,
+    "usdValueNoFx": null,
+    "dayMoveDelayed10m": {
+      "ok": false,
+      "reason": "cached"
+    },
+    "dayMoveStale31m": {
+      "ok": false,
+      "reason": "cached"
+    },
+    "roundingCheck": {
+      "rawInvested": 300.375,
+      "rawValue": 361.365,
+      "rawPnl": 60.989999999999995,
+      "roundedInvested": 300.38,
+      "roundedValue": 361.37,
+      "roundedPnl": 60.99,
+      "diffBetweenRoundedDiffAndRoundedPnl": 0
+    },
+    "realisedMissingCost": null
+  }
+}

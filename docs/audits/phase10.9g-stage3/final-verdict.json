@@ -1,0 +1,36 @@
+{
+  "verdict": "B. NOT ACCEPTED — SCORE BELOW 95 OR ONE OR MORE MANDATORY GATES FAIL.",
+  "total": 74,
+  "threshold": 95,
+  "gates": {
+    "Anti-AI-Slop": "PASS within reviewed design language. Existing component hierarchy, surfaces and accent system retained. Geometry scored separately.",
+    "Financial integrity": "FAIL",
+    "Security clearance within tested scope": "PASS",
+    "Repository preservation": "PASS",
+    "OpenSpec governance": "FAIL",
+    "Zero unresolved P0/P1 defects": "FAIL"
+  },
+  "blockers": {
+    "P1": [
+      "SaleProceeds interpreted as active acquisition",
+      "Duplicate summary or missing date changes unresolved quantity by 144 across permutations"
+    ],
+    "P2": [
+      "Conflicting reported P&L admitted",
+      "Desktop Dashboard gap and orphaned review notice"
+    ],
+    "governance": [
+      "c2-production-integration",
+      "fno-direction-costs",
+      "phase6a-integrity",
+      "phase7a-remediation",
+      "zf005-design-governance",
+      "zf007b-shell"
+    ],
+    "external": [
+      "Legitimate Firebase build configuration unavailable"
+    ],
+    "scope": "No fixes authorized. No Phase 10.10 or deployment."
+  },
+  "ownerDecisionPending": true
+}

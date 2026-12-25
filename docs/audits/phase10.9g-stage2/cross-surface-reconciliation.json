@@ -1,0 +1,127 @@
+{
+  "checks": [
+    {
+      "file": "verified-ZIC-Raw.csv",
+      "statuses": true,
+      "differences": 0,
+      "pass": true
+    },
+    {
+      "file": "verified-ZIC-Raw.xlsx",
+      "statuses": true,
+      "differences": 0,
+      "pass": true
+    },
+    {
+      "file": "verified-ZIC-Reconciled.csv",
+      "statuses": true,
+      "differences": 0,
+      "pass": true
+    },
+    {
+      "file": "verified-ZIC-Reconciled.xlsx",
+      "statuses": true,
+      "differences": 0,
+      "pass": true
+    },
+    {
+      "file": "verified-ZCI-Raw.csv",
+      "statuses": true,
+      "differences": 0,
+      "pass": true
+    },
+    {
+      "file": "verified-ZCI-Raw.xlsx",
+      "statuses": true,
+      "differences": 0,
+      "pass": true
+    },
+    {
+      "file": "verified-ZCI-Reconciled.csv",
+      "statuses": true,
+      "differences": 0,
+      "pass": true
+    },
+    {
+      "file": "verified-ZCI-Reconciled.xlsx",
+      "statuses": true,
+      "differences": 0,
+      "pass": true
+    },
+    {
+      "file": "verified-ZI-Raw.csv",
+      "statuses": true,
+      "differences": 0,
+      "pass": true
+    },
+    {
+      "file": "verified-ZI-Raw.xlsx",
+      "statuses": true,
+      "differences": 0,
+      "pass": true
+    },
+    {
+      "file": "verified-ZI-Reconciled.csv",
+      "statuses": true,
+      "differences": 0,
+      "pass": true
+    },
+    {
+      "file": "verified-ZI-Reconciled.xlsx",
+      "statuses": true,
+      "differences": 0,
+      "pass": true
+    },
+    {
+      "file": "sale-Raw.csv",
+      "statuses": true,
+      "differences": 0,
+      "pass": true
+    },
+    {
+      "file": "sale-Raw.xlsx",
+      "statuses": true,
+      "differences": 0,
+      "pass": true
+    },
+    {
+      "file": "sale-Reconciled.csv",
+      "statuses": true,
+      "differences": 0,
+      "pass": true
+    },
+    {
+      "file": "sale-Reconciled.xlsx",
+      "statuses": true,
+      "differences": 0,
+      "pass": true
+    }
+  ],
+  "views": [
+    {
+      "seq": "ZIC",
+      "holdings": true,
+      "overview": true,
+      "history": true,
+      "analytics": true,
+      "review": true
+    },
+    {
+      "seq": "ZCI",
+      "holdings": true,
+      "overview": true,
+      "history": true,
+      "analytics": true,
+      "review": true
+    },
+    {
+      "seq": "ZI",
+      "holdings": true,
+      "overview": true,
+      "history": true,
+      "analytics": true,
+      "review": true
+    }
+  ],
+  "method": "Per-file multiset of broker, ISIN, quantity, cost, proceeds, realised P&L at paise precision and entry/exit dates. Synthetic sale checked separately. See reader.cjs for open lots, summary and totals. Dashboard check covers exact value, Holdings covers exact cost and unrealised too."
+}

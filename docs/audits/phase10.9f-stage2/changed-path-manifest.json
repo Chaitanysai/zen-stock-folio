@@ -1,0 +1,278 @@
+{
+  "algorithm": "SHA256",
+  "scope": "From Stage 2 entry including initial checkpoint and authorization pause. Audit paths include ignored logs. Only self digest omitted, supplied separately.",
+  "paths": {
+    "src/components/ExportPortfolio.tsx": {
+      "before": "6fe164889d709e1af1b612bb3a42362b4d95b58e211b93859e1e55da1d3db18e",
+      "after": "08af5dfe16ac9e69eb0c9cfb9ec6e3fc8b3a9b264d55b2bae8cb73d864c5c435"
+    },
+    "src/components/ImportTradesDialog.tsx": {
+      "before": "c5c48639a9d835e9636decc8a64b5f66e86334029a2adeb3dd6d49cb72bfe0d6",
+      "after": "8c33eeb0b7c49824bb3a81706dd46d76666ff5a6b768c9ea04b1a8cbaac5e828"
+    },
+    "src/data/sampleData.ts": {
+      "before": "de7e77f005a28ce1ab936147da2c9f0f1f2f2991e2af40038bf6380bae8f32f4",
+      "after": "7ca2113fa9b5a84b40874b710612cb0eb204db3e92bf67e195a4eb1b1000bd0d"
+    },
+    "src/lib/portfolio/csvImport.test.ts": {
+      "before": "747f725f196081905abd8ccad799f58f3e5ef4ccef8df0b7ee788599a0c4c7fc",
+      "after": "b6272ac1b9936e2a55e3351fc01fa345f1635e5c7b6de7503c4558b533bbfb18"
+    },
+    "src/lib/portfolio/csvImport.ts": {
+      "before": "b04293f93c014cc7f5b4462537a8fd60b58ffad34977635317a4015079d17253",
+      "after": "db06b702dce16fa449658b0ee033f906f1b5ca7379149a414b5021fe7b6db4d1"
+    },
+    "src/lib/portfolio/positions.ts": {
+      "before": "033f60ba4478511383eb35bae879914607ad19c639633f13d7acc37bfb137fe1",
+      "after": "ba93f37e09033e10de71af369d9dcfe9a7f5de537876d1a3465421936fd11dae"
+    },
+    "src/lib/statementImport.ts": {
+      "before": "99eeb78db95cb77c6f361671cb3bb666973074f93f683e1172fe03275f22934d",
+      "after": "34b8948a96b923f59e088c6c13965c8d694366eb78d69dbcef26defb2c31fc65"
+    },
+    "src/lib/statement109d.test.ts": {
+      "before": "03cd3aa7f6d08078d48fddb448ac7ab154ed4e55403016cac4eafcc0400c07ad",
+      "after": "aeee3d1e793fbfe24f96d4a2d293e249e52fa9a74916ddd98890b03cb7ca4591"
+    },
+    "src/lib/portfolio/headerSchema.ts": {
+      "before": null,
+      "after": "250dce710ef6523acf52686c6eb82fe0b1e6e8a96c2391f1a07ec25c53dfc7eb"
+    },
+    "docs/audits/phase10.9f-stage2/accessibility-verification.json": {
+      "before": null,
+      "after": "e3e99d0af1c2d4dcb1bc291c176db68b9711d984452436d268cd0ab32c55a30e"
+    },
+    "docs/audits/phase10.9f-stage2/adversarial-test-results.json": {
+      "before": null,
+      "after": "12e67293197c4952e374ccc646da50809ff2f6b975e71f64c7a45907040250f6"
+    },
+    "docs/audits/phase10.9f-stage2/app-tests.log": {
+      "before": null,
+      "after": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/audits/phase10.9f-stage2/app.log": {
+      "before": null,
+      "after": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/audits/phase10.9f-stage2/audit-online.log": {
+      "before": null,
+      "after": "d098ddcb533fbc148272ff9f3b9697a7e3a8d8ebb84d23d93ac396aa95659191"
+    },
+    "docs/audits/phase10.9f-stage2/audit.log": {
+      "before": null,
+      "after": "7824fa93e7a351067390d2b67d48bf12fe31fc1c34071c6e2676c96d6d059802"
+    },
+    "docs/audits/phase10.9f-stage2/browser-final.log": {
+      "before": null,
+      "after": "ce193eec0d3a03cb6ea140f3f77b213cadd470495cad65775eb0ffb6ab812642"
+    },
+    "docs/audits/phase10.9f-stage2/browser-inspector.log": {
+      "before": null,
+      "after": "6535367de1ffc92b761f9c0b47d4f6883e77f55688c5dc999569ae800282319d"
+    },
+    "docs/audits/phase10.9f-stage2/browser-verification.json": {
+      "before": null,
+      "after": "faea6ab39a716b5c01cbc48c37deaf897f85766b66379d20d1ba52465338b814"
+    },
+    "docs/audits/phase10.9f-stage2/browser.cjs": {
+      "before": null,
+      "after": "ef452448de01f7d1ad9f708db40d9f9b977b0cd7b9ef1d93d74a1162b3a7e8fe"
+    },
+    "docs/audits/phase10.9f-stage2/browser.log": {
+      "before": null,
+      "after": "193caf6c6e6722c6c0e40d9bd696ac94edce9b0e19d06c4ca6d091883627cb18"
+    },
+    "docs/audits/phase10.9f-stage2/build.log": {
+      "before": null,
+      "after": "e5e38607c5261e716437b16c7853b78998b79c2d1f7bef1ecb17e28f5254b9f7"
+    },
+    "docs/audits/phase10.9f-stage2/commands.tsv": {
+      "before": null,
+      "after": "e2b5a10d290af035bb3c3a2fbdcf98f671ac373edff3ba41c5d1f523eb604366"
+    },
+    "docs/audits/phase10.9f-stage2/csv.log": {
+      "before": null,
+      "after": "b0998360416969c14c8152636826649bb4dcdc0ba6a96e5ace022028acad9da6"
+    },
+    "docs/audits/phase10.9f-stage2/defect-register.json": {
+      "before": null,
+      "after": "de01257a1a22b57bbb11bd19c443fd66164ba2b1d2a8db15f3e20e61788c5337"
+    },
+    "docs/audits/phase10.9f-stage2/downloads.cjs": {
+      "before": null,
+      "after": "7ff444347a52cb724912acb3209d2b4fac0473f2cda2e4d59fafb26dbc03da0c"
+    },
+    "docs/audits/phase10.9f-stage2/downloads.json": {
+      "before": null,
+      "after": "ab2c93e3ddf810146db178a60a56da3281468355aab117ad84f18546837a098c"
+    },
+    "docs/audits/phase10.9f-stage2/downloads.log": {
+      "before": null,
+      "after": "6ae45a81da561cbf8ab37c54cb6829cced3a2780293054c1561fba17694e74b9"
+    },
+    "docs/audits/phase10.9f-stage2/e01-opening-position-verification.json": {
+      "before": null,
+      "after": "09bc511c0945c7db5c106eb90430d3b59e75400e72ac7c2ed0bb94ffda712bb6"
+    },
+    "docs/audits/phase10.9f-stage2/e02-price-consistency-verification.json": {
+      "before": null,
+      "after": "c133a981b97b74a8b81b7987eb938fdb6472d08039ab4b89eaf1749f9bd2e37b"
+    },
+    "docs/audits/phase10.9f-stage2/e03-identity-verification.json": {
+      "before": null,
+      "after": "1dff8d49aca19846cc8c6ed65f2abf635c9ec7785ce5908a52d9f670c8f61fb5"
+    },
+    "docs/audits/phase10.9f-stage2/e04-sale-alias-verification.json": {
+      "before": null,
+      "after": "1a091cfbdab2c2b017108f0f04da7929ab49d1b549b3a0c2168536f16aff23fe"
+    },
+    "docs/audits/phase10.9f-stage2/engineering-verification.json": {
+      "before": null,
+      "after": "c3f5dfaaeb8943330f5baadecd6faf3d5ef52fe72265b7a1a43cad3fe1113dea"
+    },
+    "docs/audits/phase10.9f-stage2/export-verification.json": {
+      "before": null,
+      "after": "6b7dd86a15e2158cbe956e047464be93537b94753ebaffb6e0df7b7e3fadd814"
+    },
+    "docs/audits/phase10.9f-stage2/financial-reconciliation.json": {
+      "before": null,
+      "after": "bcb17646f7c6c6a0c1dc8802e5a6c812edfb37caaba64f195b624db6f7c073d6"
+    },
+    "docs/audits/phase10.9f-stage2/focused-final.log": {
+      "before": null,
+      "after": "e4d0d9cbe5fc3d91a275634d44447cebe902a1dc400f0c731a903070911ee40e"
+    },
+    "docs/audits/phase10.9f-stage2/functions.log": {
+      "before": null,
+      "after": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/audits/phase10.9f-stage2/groww-verification.json": {
+      "before": null,
+      "after": "17546684c5d0b168e9ee51db27edd893ab50877adcdfaa3440da3c4f2587fbf6"
+    },
+    "docs/audits/phase10.9f-stage2/header-schema-verification.json": {
+      "before": null,
+      "after": "8600b1d455d171bbda2b20380f232dec8342970b2185f919a6f9a048bfe01833"
+    },
+    "docs/audits/phase10.9f-stage2/headers.log": {
+      "before": null,
+      "after": "0dc3c976ae7d756de95d997a3da0c03250b3c09546fb65612ee09f4ed4dad1bc"
+    },
+    "docs/audits/phase10.9f-stage2/initial.log": {
+      "before": null,
+      "after": "c4ad595a360959b67058f4078fbac06274cc446a8a9857ce6e3875ce22590fd1"
+    },
+    "docs/audits/phase10.9f-stage2/integrated.log": {
+      "before": null,
+      "after": "6b8548315381b5c5479ee471d10010773605dc8d5ea2291ad0f646d3c676e362"
+    },
+    "docs/audits/phase10.9f-stage2/lint-final.log": {
+      "before": null,
+      "after": "021a092208a0b8ebcdf47063a8f7c4eb6ee137d22e385ce582ecd92cb08427b5"
+    },
+    "docs/audits/phase10.9f-stage2/lint.log": {
+      "before": null,
+      "after": "1546e7946993939ef481d207b65be4f0dd971b6a80f22633045e89ffdcb5b300"
+    },
+    "docs/audits/phase10.9f-stage2/matrix.log": {
+      "before": null,
+      "after": "8873309428db35451783888c179dbc220f5502daead68e013200912b086ca028"
+    },
+    "docs/audits/phase10.9f-stage2/negative-dialog.json": {
+      "before": null,
+      "after": "76d90122f9e5c6702bd2686d4a8799ad18133490d4be35589c89fcd94eb645fa"
+    },
+    "docs/audits/phase10.9f-stage2/negative.log": {
+      "before": null,
+      "after": "aa6b2d169a9338161817572d6c3c42da8e7df73bbc9a53ad205fcea35c7d72f7"
+    },
+    "docs/audits/phase10.9f-stage2/oracle.json": {
+      "before": null,
+      "after": "aff5ed5a6190a6e3f6f114e47779b645d9872ce8ebf5cedb3712af8711e165e4"
+    },
+    "docs/audits/phase10.9f-stage2/oracle.log": {
+      "before": null,
+      "after": "3c471dff49493bf7d2c43447242afb88956ee901df3d5537af2b6619270a38d5"
+    },
+    "docs/audits/phase10.9f-stage2/oracle.py": {
+      "before": null,
+      "after": "5b8fc4d14e57d5068fe77aa2216a25df166a4ca6df4e3e52ca063b27977c464c"
+    },
+    "docs/audits/phase10.9f-stage2/package.py": {
+      "before": null,
+      "after": "3e0e0b3b260d29d9e3231207fdc8aad932eeab9d5bda4ca1c51259dfee4604c2"
+    },
+    "docs/audits/phase10.9f-stage2/preserve.py": {
+      "before": null,
+      "after": "0e432a42fb89391555735b614faedf6671725f3769cf0ed8b8cb35b69f3753ca"
+    },
+    "docs/audits/phase10.9f-stage2/probes.cjs": {
+      "before": null,
+      "after": "928744e027bea2b1e0bb1abba59f6ab1eda24651092bee2ead44ae0d4a9f8199"
+    },
+    "docs/audits/phase10.9f-stage2/probes.json": {
+      "before": null,
+      "after": "9ab2ab261bfe764715854eae52d480523c1bed612c9a3c592e80cb626a7079f9"
+    },
+    "docs/audits/phase10.9f-stage2/probes.log": {
+      "before": null,
+      "after": "b63bc9f684862385fedf9cc414b52bb404632d242791e641e82591c6b0a54355"
+    },
+    "docs/audits/phase10.9f-stage2/properties.cjs": {
+      "before": null,
+      "after": "81e48ceb4e63c1475d7529157bc4ac977bbcc8173a0e26bf1106afb33eab9043"
+    },
+    "docs/audits/phase10.9f-stage2/properties.log": {
+      "before": null,
+      "after": "325dc1d8c420204ddd711b590e5003c0500d7d09ba8df5971827f082d3b23804"
+    },
+    "docs/audits/phase10.9f-stage2/property-test-results.json": {
+      "before": null,
+      "after": "1f5d1573aca7942e93269cf4963eda8bfe6d53a19f356d70ff893f36db58a8d5"
+    },
+    "docs/audits/phase10.9f-stage2/protected-regression-results.json": {
+      "before": null,
+      "after": "dc2a7b9c0e6d414380895582bb56a28fab9716610934d17e744a07353e8583dc"
+    },
+    "docs/audits/phase10.9f-stage2/quantity-conservation.json": {
+      "before": null,
+      "after": "b4c0f2a8d3780775f977ae0c45e1cb8dce4a7814319de85d390e16a22f32a971"
+    },
+    "docs/audits/phase10.9f-stage2/remaining-blockers.json": {
+      "before": null,
+      "after": "6359bd69c368c218421645b5e59cdcd24b47b5ce9b3eac68cc9ffe82cde1ea03"
+    },
+    "docs/audits/phase10.9f-stage2/REMEDIATION-REPORT.md": {
+      "before": null,
+      "after": "fb9e1f275623205e0f272b07a287bf50975476ec72cfe5291dba878ed0181b8b"
+    },
+    "docs/audits/phase10.9f-stage2/repository-preservation.json": {
+      "before": null,
+      "after": "e6fe6203f2811bdf0c1f1208c33c027cddb31767856ef9a630bb04b7c893ebd6"
+    },
+    "docs/audits/phase10.9f-stage2/schema.log": {
+      "before": null,
+      "after": "6f513a38cf5a15ca8e6e2dd0441024bbe51bb48a22358ff8b9ec12f2263ecd10"
+    },
+    "docs/audits/phase10.9f-stage2/starting-state.json": {
+      "before": null,
+      "after": "2c715faf602f5dd101f7ff3e00999ed4d3dd459cbff2e5fd42d79279b9273541"
+    },
+    "docs/audits/phase10.9f-stage2/synthetic.log": {
+      "before": null,
+      "after": "80ccdd7cfd6bcc08cfcb28036ce38e6d0922d39049cf230db3359d8bdf788e65"
+    },
+    "docs/audits/phase10.9f-stage2/transaction-identity-verification.json": {
+      "before": null,
+      "after": "0ed94b21881d0e345c175d24253c9f6979050587d44c55482092a3f54dce387b"
+    },
+    "docs/audits/phase10.9f-stage2/zerodha-verification.json": {
+      "before": null,
+      "after": "b49e90bb83032060ceb1fb675766dea9735ab0e95ea0436d42ceb404457f65f9"
+    },
+    "docs/audits/phase10.9f-stage2/changed-path-manifest.json": {
+      "before": null,
+      "after": null
+    }
+  }
+}

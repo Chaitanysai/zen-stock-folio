@@ -1,0 +1,1450 @@
+{
+  "complete": {
+    "units": 346,
+    "cost": 102171.1,
+    "market": 79637.98,
+    "unrealised": -22533.12,
+    "unresolved": 0,
+    "gross": -1621.16,
+    "proceeds": 4667697.58,
+    "sold": 19323
+  },
+  "incomplete": {
+    "units": 202,
+    "cost": 80219.74,
+    "market": 65076.7,
+    "unrealised": -15143.04,
+    "unresolved": 144,
+    "gross": -1621.16,
+    "proceeds": 4667697.58,
+    "sold": 19323
+  },
+  "holdings": {
+    "SILVERBEES": {
+      "units": 122,
+      "cost": 34497.94,
+      "market": 16756.7
+    },
+    "TEMPSENS": {
+      "units": 80,
+      "cost": 45721.8,
+      "market": 48320
+    },
+    "HEROMOTORS": {
+      "units": 144,
+      "cost": 21951.36,
+      "market": 14561.28
+    }
+  },
+  "groww": 17546.97,
+  "zerodha": -19168.13,
+  "feeResidual": 0.0001,
+  "unique": 140,
+  "matches": 140,
+  "quarantined": [
+    "New shares credit from Right issue"
+  ],
+  "groups": [
+    {
+      "rows": 1,
+      "residuals": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "match": true
+    },
+    {
+      "rows": 3,
+      "residuals": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "match": true
+    },
+    {
+      "rows": 1,
+      "residuals": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "match": true
+    },
+    {
+      "rows": 2,
+      "residuals": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "match": true
+    },
+    {
+      "rows": 1,
+      "residuals": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "match": true
+    },
+    {
+      "rows": 6,
+      "residuals": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "match": true
+    },
+    {
+      "rows": 4,
+      "residuals": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "match": true
+    },
+    {
+      "rows": 2,
+      "residuals": [
+        0,
+        0,
+        0,
+        -1e-14
+      ],
+      "match": true
+    },
+    {
+      "rows": 2,
+      "residuals": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "match": true
+    },
+    {
+      "rows": 5,
+      "residuals": [
+        0,
+        0,
+        0,
+        -1e-13
+      ],
+      "match": true
+    },
+    {
+      "rows": 3,
+      "residuals": [
+        0,
+        -4e-13,
+        0,
+        0
+      ],
+      "match": true
+    },
+    {
+      "rows": 1,
+      "residuals": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "match": true
+    },
+    {
+      "rows": 1,
+      "residuals": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "match": true
+    },
+    {
+      "rows": 3,
+      "residuals": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "match": true
+    },
+    {
+      "rows": 1,
+      "residuals": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "match": true
+    },
+    {
+      "rows": 1,
+      "residuals": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "match": true
+    },
+    {
+      "rows": 2,
+      "residuals": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "match": true
+    },
+    {
+      "rows": 5,
+      "residuals": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "match": true
+    },
+    {
+      "rows": 1,
+      "residuals": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "match": true
+    },
+    {
+      "rows": 1,
+      "residuals": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "match": true
+    },
+    {
+      "rows": 1,
+      "residuals": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "match": true
+    },
+    {
+      "rows": 1,
+      "residuals": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "match": true
+    },
+    {
+      "rows": 12,
+      "residuals": [
+        0,
+        6e-12,
+        -4e-12,
+        0
+      ],
+      "match": true
+    },
+    {
+      "rows": 1,
+      "residuals": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "match": true
+    },
+    {
+      "rows": 4,
+      "residuals": [
+        0,
+        0,
+        0,
+        1e-13
+      ],
+      "match": true
+    },
+    {
+      "rows": 3,
+      "residuals": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "match": true
+    },
+    {
+      "rows": 1,
+      "residuals": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "match": true
+    },
+    {
+      "rows": 2,
+      "residuals": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "match": true
+    },
+    {
+      "rows": 2,
+      "residuals": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "match": true
+    },
+    {
+      "rows": 1,
+      "residuals": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "match": true
+    },
+    {
+      "rows": 2,
+      "residuals": [
+        0,
+        0,
+        -4e-13,
+        1e-13
+      ],
+      "match": true
+    },
+    {
+      "rows": 3,
+      "residuals": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "match": true
+    },
+    {
+      "rows": 1,
+      "residuals": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "match": true
+    },
+    {
+      "rows": 1,
+      "residuals": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "match": true
+    },
+    {
+      "rows": 1,
+      "residuals": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "match": true
+    },
+    {
+      "rows": 1,
+      "residuals": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "match": true
+    },
+    {
+      "rows": 20,
+      "residuals": [
+        0,
+        0,
+        -2e-11,
+        -1e-12
+      ],
+      "match": true
+    },
+    {
+      "rows": 1,
+      "residuals": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "match": true
+    },
+    {
+      "rows": 3,
+      "residuals": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "match": true
+    },
+    {
+      "rows": 1,
+      "residuals": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "match": true
+    },
+    {
+      "rows": 2,
+      "residuals": [
+        0,
+        0,
+        0,
+        -1e-13
+      ],
+      "match": true
+    },
+    {
+      "rows": 2,
+      "residuals": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "match": true
+    },
+    {
+      "rows": 1,
+      "residuals": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "match": true
+    },
+    {
+      "rows": 1,
+      "residuals": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "match": true
+    },
+    {
+      "rows": 5,
+      "residuals": [
+        0,
+        -5e-13,
+        0,
+        -5e-14
+      ],
+      "match": true
+    },
+    {
+      "rows": 1,
+      "residuals": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "match": true
+    },
+    {
+      "rows": 1,
+      "residuals": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "match": true
+    },
+    {
+      "rows": 5,
+      "residuals": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "match": true
+    },
+    {
+      "rows": 2,
+      "residuals": [
+        0,
+        0,
+        0,
+        6e-15
+      ],
+      "match": true
+    },
+    {
+      "rows": 5,
+      "residuals": [
+        0,
+        0,
+        0,
+        3e-14
+      ],
+      "match": true
+    },
+    {
+      "rows": 1,
+      "residuals": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "match": true
+    },
+    {
+      "rows": 3,
+      "residuals": [
+        0,
+        0,
+        1e-13,
+        0
+      ],
+      "match": true
+    },
+    {
+      "rows": 2,
+      "residuals": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "match": true
+    },
+    {
+      "rows": 2,
+      "residuals": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "match": true
+    },
+    {
+      "rows": 4,
+      "residuals": [
+        0,
+        2e-13,
+        -4e-13,
+        -4e-15
+      ],
+      "match": true
+    },
+    {
+      "rows": 1,
+      "residuals": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "match": true
+    },
+    {
+      "rows": 1,
+      "residuals": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "match": true
+    },
+    {
+      "rows": 1,
+      "residuals": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "match": true
+    },
+    {
+      "rows": 1,
+      "residuals": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "match": true
+    },
+    {
+      "rows": 1,
+      "residuals": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "match": true
+    },
+    {
+      "rows": 3,
+      "residuals": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "match": true
+    },
+    {
+      "rows": 1,
+      "residuals": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "match": true
+    },
+    {
+      "rows": 1,
+      "residuals": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "match": true
+    },
+    {
+      "rows": 9,
+      "residuals": [
+        0,
+        0,
+        0,
+        -3e-14
+      ],
+      "match": true
+    },
+    {
+      "rows": 1,
+      "residuals": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "match": true
+    },
+    {
+      "rows": 3,
+      "residuals": [
+        0,
+        0,
+        0,
+        -7e-14
+      ],
+      "match": true
+    },
+    {
+      "rows": 2,
+      "residuals": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "match": true
+    },
+    {
+      "rows": 2,
+      "residuals": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "match": true
+    },
+    {
+      "rows": 1,
+      "residuals": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "match": true
+    },
+    {
+      "rows": 6,
+      "residuals": [
+        0,
+        0,
+        0,
+        1.7e-14
+      ],
+      "match": true
+    },
+    {
+      "rows": 2,
+      "residuals": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "match": true
+    },
+    {
+      "rows": 2,
+      "residuals": [
+        0,
+        0,
+        0,
+        -2e-14
+      ],
+      "match": true
+    },
+    {
+      "rows": 1,
+      "residuals": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "match": true
+    },
+    {
+      "rows": 6,
+      "residuals": [
+        0,
+        0,
+        0,
+        -3e-14
+      ],
+      "match": true
+    },
+    {
+      "rows": 4,
+      "residuals": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "match": true
+    },
+    {
+      "rows": 1,
+      "residuals": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "match": true
+    },
+    {
+      "rows": 3,
+      "residuals": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "match": true
+    },
+    {
+      "rows": 2,
+      "residuals": [
+        0,
+        0,
+        1e-11,
+        0
+      ],
+      "match": true
+    },
+    {
+      "rows": 4,
+      "residuals": [
+        0,
+        0,
+        0,
+        -5e-14
+      ],
+      "match": true
+    },
+    {
+      "rows": 1,
+      "residuals": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "match": true
+    },
+    {
+      "rows": 1,
+      "residuals": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "match": true
+    },
+    {
+      "rows": 2,
+      "residuals": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "match": true
+    },
+    {
+      "rows": 3,
+      "residuals": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "match": true
+    },
+    {
+      "rows": 3,
+      "residuals": [
+        0,
+        0,
+        3e-12,
+        0
+      ],
+      "match": true
+    },
+    {
+      "rows": 3,
+      "residuals": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "match": true
+    },
+    {
+      "rows": 5,
+      "residuals": [
+        0,
+        4e-12,
+        0,
+        0
+      ],
+      "match": true
+    },
+    {
+      "rows": 1,
+      "residuals": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "match": true
+    },
+    {
+      "rows": 1,
+      "residuals": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "match": true
+    },
+    {
+      "rows": 9,
+      "residuals": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "match": true
+    },
+    {
+      "rows": 3,
+      "residuals": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "match": true
+    },
+    {
+      "rows": 1,
+      "residuals": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "match": true
+    },
+    {
+      "rows": 6,
+      "residuals": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "match": true
+    },
+    {
+      "rows": 2,
+      "residuals": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "match": true
+    },
+    {
+      "rows": 7,
+      "residuals": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "match": true
+    },
+    {
+      "rows": 2,
+      "residuals": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "match": true
+    },
+    {
+      "rows": 8,
+      "residuals": [
+        0,
+        0,
+        1e-11,
+        2e-14
+      ],
+      "match": true
+    },
+    {
+      "rows": 1,
+      "residuals": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "match": true
+    },
+    {
+      "rows": 2,
+      "residuals": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "match": true
+    },
+    {
+      "rows": 1,
+      "residuals": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "match": true
+    },
+    {
+      "rows": 2,
+      "residuals": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "match": true
+    },
+    {
+      "rows": 2,
+      "residuals": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "match": true
+    },
+    {
+      "rows": 1,
+      "residuals": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "match": true
+    },
+    {
+      "rows": 14,
+      "residuals": [
+        0,
+        0,
+        -1e-11,
+        -3e-13
+      ],
+      "match": true
+    },
+    {
+      "rows": 1,
+      "residuals": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "match": true
+    },
+    {
+      "rows": 1,
+      "residuals": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "match": true
+    },
+    {
+      "rows": 1,
+      "residuals": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "match": true
+    },
+    {
+      "rows": 3,
+      "residuals": [
+        0,
+        -3e-13,
+        0,
+        -4e-15
+      ],
+      "match": true
+    },
+    {
+      "rows": 8,
+      "residuals": [
+        0,
+        -1e-12,
+        0,
+        1e-13
+      ],
+      "match": true
+    },
+    {
+      "rows": 1,
+      "residuals": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "match": true
+    },
+    {
+      "rows": 8,
+      "residuals": [
+        0,
+        -1e-11,
+        1e-11,
+        3e-14
+      ],
+      "match": true
+    },
+    {
+      "rows": 1,
+      "residuals": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "match": true
+    },
+    {
+      "rows": 3,
+      "residuals": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "match": true
+    },
+    {
+      "rows": 4,
+      "residuals": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "match": true
+    },
+    {
+      "rows": 1,
+      "residuals": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "match": true
+    },
+    {
+      "rows": 1,
+      "residuals": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "match": true
+    },
+    {
+      "rows": 3,
+      "residuals": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "match": true
+    },
+    {
+      "rows": 1,
+      "residuals": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "match": true
+    },
+    {
+      "rows": 4,
+      "residuals": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "match": true
+    },
+    {
+      "rows": 5,
+      "residuals": [
+        0,
+        0,
+        1e-12,
+        0
+      ],
+      "match": true
+    },
+    {
+      "rows": 1,
+      "residuals": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "match": true
+    },
+    {
+      "rows": 2,
+      "residuals": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "match": true
+    },
+    {
+      "rows": 1,
+      "residuals": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "match": true
+    },
+    {
+      "rows": 2,
+      "residuals": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "match": true
+    },
+    {
+      "rows": 2,
+      "residuals": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "match": true
+    },
+    {
+      "rows": 1,
+      "residuals": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "match": true
+    },
+    {
+      "rows": 1,
+      "residuals": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "match": true
+    },
+    {
+      "rows": 1,
+      "residuals": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "match": true
+    },
+    {
+      "rows": 1,
+      "residuals": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "match": true
+    },
+    {
+      "rows": 1,
+      "residuals": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "match": true
+    },
+    {
+      "rows": 2,
+      "residuals": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "match": true
+    },
+    {
+      "rows": 3,
+      "residuals": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "match": true
+    },
+    {
+      "rows": 1,
+      "residuals": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "match": true
+    },
+    {
+      "rows": 1,
+      "residuals": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "match": true
+    },
+    {
+      "rows": 2,
+      "residuals": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "match": true
+    },
+    {
+      "rows": 5,
+      "residuals": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "match": true
+    },
+    {
+      "rows": 4,
+      "residuals": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "match": true
+    },
+    {
+      "rows": 2,
+      "residuals": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "match": true
+    },
+    {
+      "rows": 1,
+      "residuals": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "match": true
+    },
+    {
+      "rows": 1,
+      "residuals": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "match": true
+    },
+    {
+      "rows": 1,
+      "residuals": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "match": true
+    }
+  ],
+  "method": "10.9C sanitized trade, scrip and equity records, exact 18-place fixed point, nearest paisa ties away from zero. Closed proceeds less acquisition. Quantity times statement mark for holdings. Summary alone excluded. Original Zerodha worksheet C15 less C24:C33, unadjusted. ISIN residuals in quantity, cost, proceeds, realised order."
+}

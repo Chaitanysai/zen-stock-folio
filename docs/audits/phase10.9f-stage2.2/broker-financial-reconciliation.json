@@ -1,0 +1,106 @@
+{
+  "reference": "10.9E oracle.json",
+  "oracle": {
+    "method": "ZIP XML cell addresses with decimal arithmetic. No application or SheetJS computations.",
+    "groww": {
+      "rows": 367,
+      "matched": 140,
+      "gross": "17546.97",
+      "charges": "12104.17",
+      "net": "5442.80",
+      "unmapped": 19,
+      "historicalContribution": "2225.05",
+      "rights": {
+        "type": "e",
+        "quantity": "1.0",
+        "formula": false,
+        "error": "#NUM!"
+      },
+      "open": "144.0",
+      "cost": "21951.36",
+      "value": "14561.28",
+      "unrealized": "-7390.08"
+    },
+    "zerodha": {
+      "rows": 41,
+      "closed": 40,
+      "gross": "-19168.1300",
+      "fees": "2384.1785",
+      "reported": "2384.1786",
+      "other": "-1113.8782",
+      "open": {
+        "SILVERBEES": "122.0000",
+        "TEMPSENS": "80.0000"
+      },
+      "cost": "80219.7400",
+      "value": "65076.70000000",
+      "unrealized": "-15143.04000000"
+    }
+  },
+  "combined": {
+    "gross": "-1621.1600",
+    "value": "79637.98000000",
+    "cost": "102171.1000",
+    "unrealized": "-22533.12000000"
+  },
+  "fixtureChecks": "statement109d.test.ts lines 52-91 passed for both protected broker fixtures, including 140 of 140 ISIN groups, HEROMOTORS 144, SILVERBEES 122 and TEMPSENS 80, charges, gross, cost, market and reload.",
+  "actual": [
+    {
+      "mode": "reconciled",
+      "format": "CSV",
+      "count": 409,
+      "units": 346,
+      "cost": 102171.1,
+      "value": 79637.98,
+      "unrealized": -22533.12,
+      "realized": -1621.16,
+      "reported": -1621.16,
+      "unresolved": 0,
+      "closed": 19323,
+      "original": 19669
+    },
+    {
+      "mode": "reconciled",
+      "format": "XLSX",
+      "count": 409,
+      "units": 346,
+      "cost": 102171.1,
+      "value": 79637.98,
+      "unrealized": -22533.12,
+      "realized": -1621.16,
+      "reported": -1621.16,
+      "unresolved": 0,
+      "closed": 19323,
+      "original": 19669
+    },
+    {
+      "mode": "raw",
+      "format": "CSV",
+      "count": 409,
+      "units": 346,
+      "cost": 102171.1,
+      "value": 79637.98,
+      "unrealized": -22533.12,
+      "realized": -1621.16,
+      "reported": -1621.16,
+      "unresolved": 0,
+      "closed": 19323,
+      "original": 19669
+    },
+    {
+      "mode": "raw",
+      "format": "XLSX",
+      "count": 409,
+      "units": 346,
+      "cost": 102171.1,
+      "value": 79637.98,
+      "unrealized": -22533.12,
+      "realized": -1621.16,
+      "reported": -1621.16,
+      "unresolved": 0,
+      "closed": 19323,
+      "original": 19669
+    }
+  ],
+  "precision": "Equity C15 2384.1786 minus C24:C33 total 2384.1785 = 0.0001 INR upstream workbook difference. Prior Stage 2.1 decimal analysis, input hashes unchanged."
+}

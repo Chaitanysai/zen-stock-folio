@@ -1,0 +1,438 @@
+[
+  {
+    "name": "zf103.zip",
+    "hash": "AA21DB2928902474D5092BB80059BD5E363FCC3FA02C0EB9C63F529608E5332A",
+    "count": 35,
+    "bad": 0,
+    "entries": [
+      {
+        "name": "src/lib/portfolio/positions.ts",
+        "match": true,
+        "sha256": "c5f36a24a6edde618b03d3a439ad03a854d89f61ec5b44bb185a8c5f32b32aa0"
+      },
+      {
+        "name": "src/lib/portfolio/positions.test.ts",
+        "match": true,
+        "sha256": "9c185a5c19d5fb34f55a1a8124626cae92abe5ddab14f9c05062a718c9eac467"
+      },
+      {
+        "name": "src/lib/portfolio/valuation.ts",
+        "match": true,
+        "sha256": "b6e89bcbe8a9f0064ade1ecd36c5725e5063c104f27caca8bf44d66e09886df4"
+      },
+      {
+        "name": "src/lib/brokers/merge.ts",
+        "match": true,
+        "sha256": "2b2c94fa0c517c118ef795d7b579d35288a241e64e2624fcb602cbf5696cb790"
+      },
+      {
+        "name": "src/lib/brokers/merge.test.ts",
+        "match": true,
+        "sha256": "b6e6342677ebf08b846e4e65e78a83f5944f1f143dbe4d1320c67c94c97e751b"
+      },
+      {
+        "name": "src/pages/Index.tsx",
+        "match": true,
+        "sha256": "2f277197856d5aa902ff45ed20867b554ededcdd59c2658126cf4f525e7b5e64"
+      },
+      {
+        "name": "src/pages/Index.test.tsx",
+        "match": true,
+        "sha256": "89ae237b8273a5a8f5f91b3dce8fa3371e644e8b55ba236cf804a8d7a139535f"
+      },
+      {
+        "name": "src/components/PortfolioTable.tsx",
+        "match": true,
+        "sha256": "7966bcb89f98185f3e4274b3275bc5acc701d9a21641412cf55622e628bed0e0"
+      },
+      {
+        "name": "src/components/PortfolioTable.test.tsx",
+        "match": true,
+        "sha256": "06aa1e0b826ec9ec563cd1eedae80cb3c30ca3558b11dcaff4ccfdce3e224ee2"
+      },
+      {
+        "name": "src/components/ExportPortfolio.tsx",
+        "match": true,
+        "sha256": "446ba84f89700667f2f68373013b29fdbad009239507584e64a5210745469646"
+      },
+      {
+        "name": "src/components/ExportPortfolio.test.tsx",
+        "match": true,
+        "sha256": "431c8bc612e828449e472fbb9b7318a427f5a225fe78e137b4bfa2ed5d1412c7"
+      },
+      {
+        "name": "functions/api/_lib/log.ts",
+        "match": true,
+        "sha256": "930dc819594d27f4dae4a0e71b6eddad855f2977147ad8d50182daca6e8c349b"
+      },
+      {
+        "name": "functions/api/_lib/log.test.ts",
+        "match": true,
+        "sha256": "74cb9970021c9fe661946c4b0bed55262a81f2f98458ceee3456789f68c80a18"
+      },
+      {
+        "name": "src/lib/portfolio/workbookGuard.ts",
+        "match": true,
+        "sha256": "46f9db0891b02d8eef49e7f5b6cc7c05a1046a314f86ff30e5f5d600833460c4"
+      },
+      {
+        "name": "src/lib/portfolio/workbookGuard.test.ts",
+        "match": true,
+        "sha256": "a318e76c9cbb61d3b2c16dc58c1d92131e3269012e4f813a01e2f1093142ce60"
+      },
+      {
+        "name": "src/components/history/positionHistory.ts",
+        "match": true,
+        "sha256": "4da1ec0d7596f7bd188b34ee20385603f9751e4e7585f52d784dafbdfc7196e1"
+      },
+      {
+        "name": "src/components/history/PositionHistoryTable.tsx",
+        "match": true,
+        "sha256": "a947b2582a7aea8cab2ac39c731233047946664df90ec426cf18a73c93ebeac2"
+      },
+      {
+        "name": "src/components/AIInsights.tsx",
+        "match": true,
+        "sha256": "e1f1c4e54790953cd060eb2334e61a1fbb868e1d284a1d9de88f017ed8027e8e"
+      },
+      {
+        "name": "src/components/DashboardStats.tsx",
+        "match": true,
+        "sha256": "37a856861b887abb543caeb6655468cfb0adcd978eb509e73a1c9f4b44400594"
+      },
+      {
+        "name": "src/components/PortfolioCharts.tsx",
+        "match": true,
+        "sha256": "62da14d7eafe5a648a7e6c11fc97df84634fe055f81500b4ba03fb28b01c55ba"
+      },
+      {
+        "name": "src/components/PortfolioHistoryPanel.tsx",
+        "match": true,
+        "sha256": "aa11ddf6f2bdee85f2f65dfc03cfa4ca89e7431010fcf0307e69869b53c78c3b"
+      },
+      {
+        "name": "functions/api/assistant/_lib/tools/portfolio.ts",
+        "match": true,
+        "sha256": "024fa82e3aae49ee7aff66e406e11ac5501ab6c9aaace3fc8df088263e97309b"
+      },
+      {
+        "name": "functions/api/assistant/_lib/context.ts",
+        "match": true,
+        "sha256": "24f759f4fc7d93b4a9d9916236fd69146f1d4d9ea592c96273aa5028c9ce6c7a"
+      },
+      {
+        "name": "src/data/sampleData.ts",
+        "match": true,
+        "sha256": "4451f81f7c4c5aea06bb2898c3b54096d7edd37294468a37d76b0b9fb975e887"
+      },
+      {
+        "name": "src/lib/dashboard/presentation.ts",
+        "match": true,
+        "sha256": "424f444c46823972dfea0e27c637fad515f9c4a58a5d9e0d46176096882f8125"
+      },
+      {
+        "name": "src/lib/portfolio/pnlCharts.ts",
+        "match": true,
+        "sha256": "c1095f4d77c708bee5ef662a806f3fc088048c1ac1ccbe8eb689ee5c34efef21"
+      },
+      {
+        "name": "src/lib/portfolio/summaryTiles.ts",
+        "match": true,
+        "sha256": "f18e30456ea98ec24dad3076f3be968939faac81bacb2e46ff9087278524a94a"
+      },
+      {
+        "name": "src/lib/statementImport.ts",
+        "match": true,
+        "sha256": "78c976524041b627cc414fe82bd7908e51b4af2ac2f969c7e49fd289a544f2a4"
+      },
+      {
+        "name": "src/lib/brokers/contracts.ts",
+        "match": true,
+        "sha256": "b17a8078abc104888569be7dc026592a3f4ac1bd842dec0573e26f63c54cd884"
+      },
+      {
+        "name": "src/components/RiskAnalysis.tsx",
+        "match": true,
+        "sha256": "28b4156009ffc4140b4d92bf0922bbd78470f4aa0d4e95b39ee38e2a4a9faeba"
+      },
+      {
+        "name": "src/components/SectorDiversification.tsx",
+        "match": true,
+        "sha256": "e5dc32353fc3b9ba36467b148a5040c41f3b761259a99ff91ed0f6dcbae8000e"
+      },
+      {
+        "name": "src/lib/portfolio/calculations.ts",
+        "match": true,
+        "sha256": "ccb591a024f970eb0933fa82e9b09881c64a3b3a307ff572d71b2811b919ab19"
+      },
+      {
+        "name": "local/fixtures.mjs",
+        "match": true,
+        "sha256": "7685d9dfc7ea345c99604cab4d7b53b3c5ee7b94ae6d8eb01630c0a01dc8a650"
+      },
+      {
+        "name": "docs/audits/phase10.2/check.mjs",
+        "match": true,
+        "sha256": "f17286508477ff82548129b3c6d75242d0cbd55c88b0f4876086a8e0f7effd53"
+      },
+      {
+        "name": "package.json",
+        "match": true,
+        "sha256": "3360b5c4e4167ff10d04fb38f9e160990480ecf8b774b8bf3fb9aa384c5b2d21"
+      }
+    ]
+  },
+  {
+    "name": "phase10.3-evidence.zip",
+    "hash": "6917AC86667430529FF103EC0CFCBA6DAF32979AC888EAE42288A72D354F3D1A",
+    "count": 49,
+    "bad": 0,
+    "entries": [
+      {
+        "name": "adjacent.log",
+        "match": true,
+        "sha256": "78a61e7080f6f8b6aef8a4641b483ed8770d398765251bda184c7445e7b49b11"
+      },
+      {
+        "name": "app-final.log",
+        "match": true,
+        "sha256": "5e0e6077065598e0b3b20a5d8bda3cf3d641ee1039780467e49abeed04b6903c"
+      },
+      {
+        "name": "archive-check.json",
+        "match": true,
+        "sha256": "cd059c6dc0cc796f7d8f363ffdec6e8b901f334a53bdb755f2cdcf7ad79bf69a"
+      },
+      {
+        "name": "browser-verification.json",
+        "match": true,
+        "sha256": "be92de9da22c675f1cc7f1716a54da3d3d7547315e2b7cf85a8bd85f753a16e7"
+      },
+      {
+        "name": "build.log",
+        "match": true,
+        "sha256": "01da5af50ba4e8db689c20587389bd7b64ba71d47791a9f54ea67686e33acf64"
+      },
+      {
+        "name": "changed-paths.json",
+        "match": true,
+        "sha256": "42dd0f18856fae789e2a7866b01569417379f5404852d586b531e46c5cdc9215"
+      },
+      {
+        "name": "check.mjs",
+        "match": true,
+        "sha256": "783e20fe03d341a46321b0e0c73bd822a1fe31ea052a12855c6f5d7b6b82082a"
+      },
+      {
+        "name": "cost.log",
+        "match": true,
+        "sha256": "9320a597b80b8bd77604037bb03a6dc0f2b04ef3e3bd03d8ed0575895db54951"
+      },
+      {
+        "name": "cross.log",
+        "match": true,
+        "sha256": "baf1e9912a0645206e5b90e6052bc789e0f0953d91118f38dfe799513464e8ef"
+      },
+      {
+        "name": "engineering-verification.json",
+        "match": true,
+        "sha256": "860e307ade42b1ced0ab845eb0df11eb80d0c0f0160a891bdd59ca0442282b4d"
+      },
+      {
+        "name": "financial-first.log",
+        "match": true,
+        "sha256": "bc92927b33229740d3300a06c26a8396065e7584bfbaa81fadf9fca03bc391b0"
+      },
+      {
+        "name": "financial-probe.ts",
+        "match": true,
+        "sha256": "532e7d31d15dcd8d60a8a51cda4a0e9b2a63a13cabd76d6de2d84558b9cac770"
+      },
+      {
+        "name": "financial-verification.json",
+        "match": true,
+        "sha256": "9dda6f692308ca0777d96718de5db54c07ef19133e75f3eaeaebf2c4a86b29c6"
+      },
+      {
+        "name": "functions-final.log",
+        "match": true,
+        "sha256": "5e0e6077065598e0b3b20a5d8bda3cf3d641ee1039780467e49abeed04b6903c"
+      },
+      {
+        "name": "geometry.jpg",
+        "match": true,
+        "sha256": "5b89b9a1641070fb08caf012469915775a0db8b41b433d521e13df4b2bbc231c"
+      },
+      {
+        "name": "history-fixture.csv",
+        "match": true,
+        "sha256": "b8cddd6ce0bd128b4dfe9f6ebc1df2c99dbb07ed353f5ec945be9bd2429ba526"
+      },
+      {
+        "name": "identity-security.log",
+        "match": true,
+        "sha256": "624506de2ffbe5fc7b61562bcd768450be2c4af9e5c2de272a68b5396faff2b7"
+      },
+      {
+        "name": "lint-final.log",
+        "match": true,
+        "sha256": "edeb5f3001686685b5928962d7cf6329adbc91cfb67005e8ed3ca840bbccfd1d"
+      },
+      {
+        "name": "lint.log",
+        "match": true,
+        "sha256": "edeb5f3001686685b5928962d7cf6329adbc91cfb67005e8ed3ca840bbccfd1d"
+      },
+      {
+        "name": "migration.log",
+        "match": true,
+        "sha256": "bc125cf8b30630d200645345e806129fdfc9d10dedfdb2a6915b957a961ff89c"
+      },
+      {
+        "name": "npm-audit.json",
+        "match": true,
+        "sha256": "9f0169f8607f44a17dfe130204d1e3fb01e35dc669d16529006574a85713328e"
+      },
+      {
+        "name": "npm-audit.log",
+        "match": true,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "positions.log",
+        "match": true,
+        "sha256": "8361984c61b47a95a935557b6b192dec4b04dc5b59a6310e0accf965d5025d7a"
+      },
+      {
+        "name": "probe-lint.log",
+        "match": true,
+        "sha256": "5e0e6077065598e0b3b20a5d8bda3cf3d641ee1039780467e49abeed04b6903c"
+      },
+      {
+        "name": "probe.log",
+        "match": true,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "REMEDIATION-REPORT.md",
+        "match": true,
+        "sha256": "5fd9ea5581fd354b6b12601feeb34ec47c2d745073186aaa05626609c85e91a6"
+      },
+      {
+        "name": "repository-preservation.json",
+        "match": true,
+        "sha256": "d17ea31d6772638e0727c56f9d624599528f0a247cc3819529a01f7680a207dc"
+      },
+      {
+        "name": "resume.json",
+        "match": true,
+        "sha256": "d64f3a0245fb29e57b3635c5f584c06a4eb2ac1b7e47da15cda0af2668e0dfdf"
+      },
+      {
+        "name": "rules.log",
+        "match": true,
+        "sha256": "f01a6242c35441d4625a33e68072ca1b612fb5c67caf666b0ceecc9993e72652"
+      },
+      {
+        "name": "security-verified.log",
+        "match": true,
+        "sha256": "7577d2616a4befc8445bed778bc7dbb66f8b7a8027f9f473642db29f5bb507b6"
+      },
+      {
+        "name": "strict-before.log",
+        "match": true,
+        "sha256": "23398ed3fd2f45f6b517edeb2b79f8a7abba5c4cd9ba1f3af1a4325223039d9b"
+      },
+      {
+        "name": "strict.log",
+        "match": true,
+        "sha256": "b32310ac35e466913c1987d092ea39d0ac531f30227ac27077251d6291374acc"
+      },
+      {
+        "name": "types-functions.log",
+        "match": true,
+        "sha256": "5e0e6077065598e0b3b20a5d8bda3cf3d641ee1039780467e49abeed04b6903c"
+      },
+      {
+        "name": "vite-config.log",
+        "match": true,
+        "sha256": "f29e07ec070f726500356457daab2b7fd119a26b721ee6f97217178fedda5e38"
+      },
+      {
+        "name": "browser-final/cvd-deutan-dark-calendar.png",
+        "match": true,
+        "sha256": "c4de8f6031bd24f6861e95232fb195fddab6b3c54eb08aaa24f496bacfa3aaa0"
+      },
+      {
+        "name": "browser-final/cvd-protan-dark-calendar.png",
+        "match": true,
+        "sha256": "6536cf95b6e036bf2728df18d54e9cb3730d54a48313c71484730fe677c0957d"
+      },
+      {
+        "name": "browser-final/cvd-tritan-dark-calendar.png",
+        "match": true,
+        "sha256": "2b69c0c2ff4abb1684a26489fe083dffd46ee7f3fc38dd1ee91f635b95dc6a48"
+      },
+      {
+        "name": "browser-final/dark-1440-holdings.png",
+        "match": true,
+        "sha256": "5145ff7a79a5b793c0334bfff49ae7ee1cccf9608996fa75be04db3f7a5b7388"
+      },
+      {
+        "name": "browser-final/dark-1440-overview.png",
+        "match": true,
+        "sha256": "d8423a02a6f767ffe7e855f851f72b8ce61747226bbbda22c45a466440d4bd66"
+      },
+      {
+        "name": "browser-final/dark-focus-history-sort.png",
+        "match": true,
+        "sha256": "6ac4494b7aaff4ad94ce51ce2822f7a61d8565414bd0b20c6083350bf7254c80"
+      },
+      {
+        "name": "browser-final/dark-focus-holdings-scroller.png",
+        "match": true,
+        "sha256": "759d780efb55ff4fa6af74ce8d8b5187cba35b40a6f79893b646532461b2a61f"
+      },
+      {
+        "name": "browser-final/dark-focus-selected-row.png",
+        "match": true,
+        "sha256": "a515c4e7e824a36e526e3a90b95ea5d4ab724dc2b10a8ddd883c231633dc1ac9"
+      },
+      {
+        "name": "browser-final/light-1440-holdings.png",
+        "match": true,
+        "sha256": "b39562014dcd8b22854fccc3c6066c7fd81d49974eb21a6322a20ec48c505569"
+      },
+      {
+        "name": "browser-final/light-1440-overview.png",
+        "match": true,
+        "sha256": "d84a196c546061c9718bc611946976f0ea9ccca86f5731eadfa4de4991ba181c"
+      },
+      {
+        "name": "browser-final/light-focus-history-sort.png",
+        "match": true,
+        "sha256": "aeee78b168b97ecb0d05a20820ff366c05a3e447d40e4eee61d5eb1b877015f1"
+      },
+      {
+        "name": "browser-final/light-focus-holdings-scroller.png",
+        "match": true,
+        "sha256": "cd8df23f7ff5a1577f925482260b26ef013f040530af93fece01bf183394fe72"
+      },
+      {
+        "name": "browser-final/light-focus-selected-row.png",
+        "match": true,
+        "sha256": "2d55ac60eeae380eaab0145f86aac002128911ba9cbb0372bfac8109680e9709"
+      },
+      {
+        "name": "browser-final/results.json",
+        "match": true,
+        "sha256": "cbd0137b984968bd436f2656d653b004f67d3ef5cad2f96891dcf1f6b7bb1c4c"
+      },
+      {
+        "name": "browser-final/runtime.json",
+        "match": true,
+        "sha256": "db70025c2492e78ea59b68c69ee779033ab2bd317b6911d0b0f0c518f26eec81"
+      }
+    ]
+  }
+]

@@ -1,0 +1,88 @@
+[
+  {
+    "test": "alterPrice",
+    "accepted": true,
+    "ambiguous": false,
+    "duplicate": false,
+    "stored": 367,
+    "active": [
+      {
+        "units": 144,
+        "cost": 22095.36,
+        "reportedCost": 21951.36,
+        "status": "Active",
+        "market": "NSE"
+      }
+    ]
+  },
+  {
+    "test": "omitTrade",
+    "accepted": true,
+    "ambiguous": false,
+    "duplicate": false,
+    "stored": 366,
+    "active": []
+  },
+  {
+    "test": "identity",
+    "accepted": true,
+    "ambiguous": false,
+    "duplicate": false,
+    "stored": 1,
+    "active": [
+      {
+        "units": 2,
+        "cost": 200,
+        "tradeId": "10",
+        "status": "Active",
+        "market": "NSE"
+      }
+    ]
+  },
+  {
+    "test": "punctuation",
+    "accepted": false,
+    "ambiguous": false,
+    "duplicate": true,
+    "stored": 0,
+    "active": null
+  },
+  {
+    "test": "sell",
+    "accepted": false,
+    "ambiguous": true,
+    "duplicate": false,
+    "stored": 0,
+    "active": null
+  },
+  {
+    "test": "sale",
+    "accepted": true,
+    "ambiguous": false,
+    "duplicate": false,
+    "stored": 1,
+    "active": [
+      {
+        "units": 2,
+        "cost": 200,
+        "status": "Active",
+        "market": "NSE"
+      }
+    ]
+  },
+  {
+    "test": "validTemplate",
+    "accepted": true,
+    "ambiguous": false,
+    "duplicate": false,
+    "stored": 1,
+    "active": [
+      {
+        "units": 2,
+        "cost": 200,
+        "status": "Active",
+        "market": "NSE"
+      }
+    ]
+  }
+]

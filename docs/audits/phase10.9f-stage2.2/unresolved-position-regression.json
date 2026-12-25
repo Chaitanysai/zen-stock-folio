@@ -1,0 +1,162 @@
+{
+  "views": [
+    {
+      "theme": "dark",
+      "zoom": 1,
+      "visible": true,
+      "warning": true,
+      "quantity": true,
+      "overflow": 0,
+      "dpr": 1,
+      "details": {
+        "Status": "Needs reconciliation: broker summary only. Quantity is reported, cost and value excluded",
+        "Sector": "Unclassified",
+        "Quantity": "144",
+        "Entry price": "Unknown",
+        "Stored price": "Unavailable",
+        "Entry date": "Unknown"
+      }
+    },
+    {
+      "theme": "light",
+      "zoom": 1,
+      "visible": true,
+      "warning": true,
+      "quantity": true,
+      "overflow": 0,
+      "dpr": 1,
+      "details": {
+        "Status": "Needs reconciliation: broker summary only. Quantity is reported, cost and value excluded",
+        "Sector": "Unclassified",
+        "Quantity": "144",
+        "Entry price": "Unknown",
+        "Stored price": "Unavailable",
+        "Entry date": "Unknown"
+      }
+    },
+    {
+      "theme": "dark",
+      "zoom": 2,
+      "visible": true,
+      "warning": true,
+      "quantity": false,
+      "overflow": 0,
+      "dpr": 2,
+      "details": {
+        "Status": "Needs reconciliation: broker summary only. Quantity is reported, cost and value excluded",
+        "Sector": "Unclassified",
+        "Quantity": "144",
+        "Entry price": "Unknown",
+        "Stored price": "Unavailable",
+        "Entry date": "Unknown"
+      }
+    },
+    {
+      "theme": "light",
+      "zoom": 2,
+      "visible": true,
+      "warning": true,
+      "quantity": false,
+      "overflow": 0,
+      "dpr": 2,
+      "details": {
+        "Status": "Needs reconciliation: broker summary only. Quantity is reported, cost and value excluded",
+        "Sector": "Unclassified",
+        "Quantity": "144",
+        "Entry price": "Unknown",
+        "Stored price": "Unavailable",
+        "Entry date": "Unknown"
+      }
+    }
+  ],
+  "repeatedImport": "browser.cjs 106-111 imports Zerodha once and the missing-detail Groww workbook twice. Stored row count remains 409. One review row in each of four downloads. Full replay and missing history assertions in statement109d.test.ts 176-193.",
+  "downloads": [
+    {
+      "mode": "raw",
+      "format": "CSV",
+      "rows": 409,
+      "qty": 202,
+      "reviewQty": 144,
+      "cost": 80219.74,
+      "value": 65076.7,
+      "pnl": -15143.04,
+      "gross": -1621.16,
+      "reportedCost": 21951.36,
+      "reportedValue": 14561.28,
+      "state": "Needs reconciliation",
+      "source": "Scrip Level",
+      "row": 143
+    },
+    {
+      "mode": "raw",
+      "format": "XLSX",
+      "rows": 409,
+      "qty": 202,
+      "reviewQty": 144,
+      "cost": 80219.74,
+      "value": 65076.7,
+      "pnl": -15143.04,
+      "gross": -1621.16,
+      "reportedCost": 21951.36,
+      "reportedValue": 14561.28,
+      "state": "Needs reconciliation",
+      "source": "Scrip Level",
+      "row": 143
+    },
+    {
+      "mode": "reconciled",
+      "format": "CSV",
+      "rows": 409,
+      "qty": 202,
+      "reviewQty": 144,
+      "cost": 80219.74,
+      "value": 65076.7,
+      "pnl": -15143.04,
+      "gross": -1621.16,
+      "reportedCost": 21951.36,
+      "reportedValue": 14561.28,
+      "state": "Needs reconciliation",
+      "source": "Scrip Level",
+      "row": 143
+    },
+    {
+      "mode": "reconciled",
+      "format": "XLSX",
+      "rows": 409,
+      "qty": 202,
+      "reviewQty": 144,
+      "cost": 80219.74,
+      "value": 65076.7,
+      "pnl": -15143.04,
+      "gross": -1621.16,
+      "reportedCost": 21951.36,
+      "reportedValue": 14561.28,
+      "state": "Needs reconciliation",
+      "source": "Scrip Level",
+      "row": 143
+    }
+  ],
+  "stored": [
+    {
+      "count": 1,
+      "quantity": 144,
+      "costKnown": false,
+      "entryDate": null,
+      "tradeId": null,
+      "executionId": null,
+      "entryPrice": 0,
+      "reason": true
+    },
+    {
+      "count": 1,
+      "quantity": 144,
+      "costKnown": false,
+      "entryDate": null,
+      "tradeId": null,
+      "executionId": null,
+      "entryPrice": 0,
+      "reason": true
+    }
+  ],
+  "interpretation": "Active storage flag and numeric zero sentinel do not establish a buy. Unknown acquisition date and cost flags, separate summary basis, no trade or execution ID, blank exported price and excluded financial totals."
+}

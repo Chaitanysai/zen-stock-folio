@@ -1,0 +1,92 @@
+{
+  "phase": "10.9H-stage1",
+  "status": "PROPOSAL FOR OWNER AUTHORIZATION - no path was modified by this investigation outside docs/audits/phase10.9h-stage1/",
+  "repository": "E:/workspace/ZenFolio-V2-Release",
+  "branch": "release/zenfolio-c2",
+  "head": "d884a58729435e906b24c9399b264dc665ff2c46",
+  "workstreams": {
+    "A_header_classification": {
+      "source": [
+        "src/lib/portfolio/headerSchema.ts",
+        "src/lib/portfolio/csvImport.ts",
+        "src/lib/statementImport.ts",
+        "src/components/ImportTradesDialog.tsx"
+      ],
+      "tests": [
+        "src/lib/statement109d.test.ts",
+        "src/lib/statementImport.test.ts",
+        "src/lib/portfolio/csvImport.test.ts"
+      ]
+    },
+    "B_deterministic_reconciliation": {
+      "source": [
+        "src/lib/portfolio/positions.ts",
+        "src/lib/statementImport.ts",
+        "src/pages/Index.tsx",
+        "src/data/sampleData.ts",
+        "src/lib/data/parseSnapshot.ts"
+      ],
+      "conditionalSchemaDecision": [
+        "src/lib/data/firestorePortfolioStore.ts"
+      ],
+      "tests": [
+        "src/lib/portfolio/positions.test.ts",
+        "src/lib/statementImport.test.ts",
+        "src/lib/statement109d.test.ts",
+        "src/lib/data/parseSnapshot.test.ts"
+      ]
+    },
+    "C_realised_pnl_reconciliation": {
+      "source": [
+        "src/lib/statementImport.ts",
+        "src/lib/portfolio/valuation.ts",
+        "src/components/ExportPortfolio.tsx",
+        "src/data/sampleData.ts"
+      ],
+      "tests": [
+        "src/lib/statementImport.test.ts",
+        "src/lib/portfolio/valuation.test.ts",
+        "src/components/ExportPortfolio.test.tsx"
+      ]
+    },
+    "D_dashboard_geometry": {
+      "source": [
+        "src/pages/Index.tsx",
+        "src/styles/c2.css"
+      ],
+      "tests": [
+        "src/pages/Index.test.tsx"
+      ]
+    }
+  },
+  "proposedNewPaths": [
+    "docs/audits/financial-acceptance-fixture/",
+    "docs/audits/financial-acceptance-fixture/oracle/",
+    "src/lib/portfolio/headerClassification.ts (proposed new module; exact name owner decision)",
+    "src/lib/portfolio/canonicalProjection.ts (proposed new module; exact name owner decision)"
+  ],
+  "allowedEvidencePaths": [
+    "docs/audits/phase10.9h-stage2/",
+    "docs/audits/phase10.9h-stage1/"
+  ],
+  "protectedNotToModify": [
+    "docs/audits/phase10.4 through phase10.9g-stage3 (all historical evidence)",
+    "docs/audits/phase10.9c/sanitized-fixture-inventory.json",
+    "docs/audits/phase10.9c/source-file-integrity.json",
+    "protected sanitized fixtures under %TEMP%/zenfolio-phase-10.9c/sanitized-fixtures/",
+    "original Groww and Zerodha workbooks outside the repo",
+    "openspec/ (all changes and specs)",
+    "docs/TEST_FIXTURES.md",
+    "functions/api/ (production runtime)",
+    "Firebase rules and configuration",
+    ".dev.vars / any credential",
+    "package.json / package-lock.json (unless a tooling dependency is separately approved)",
+    "docs/HANDOFF.md, docs/UX_ISSUE_REGISTER.md",
+    "approved Phase 9.2 visual assets"
+  ],
+  "notes": [
+    "Several of the source files were already modified in the working tree before this investigation (69 tracked paths). This proposal lists the files expected to change in a later stage; it does not authorize changing any of them now.",
+    "Adding a new module or new PortfolioStock fields is a schema/design decision and needs separate owner approval per AGENTS.md rule 6.",
+    "The permanent fixture proposal suggests a new in-repo synthetic folder; that is a new path, not a modification of protected originals."
+  ]
+}

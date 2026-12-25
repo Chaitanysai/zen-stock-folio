@@ -1,0 +1,86 @@
+[
+  {
+    "field": "SaleValue",
+    "checks": [
+      {
+        "salePreview": "Import statement file\n\nChoose a Groww or Zerodha equity statement, or use the portfolio template. Review the source, dates, and exchange before importing.\n\nZerodha.csv\n\nSupports .csv and .xlsx files\n\nDownload template CSV\nStatement details\nBroker\nChoose broker\nGroww\nZerodha\n\nThe file does not identify its broker. Confirm the source.\n\nExchange for ambiguous listings\nSkip unresolved\nNSE\nBSE\n\nWe import confirmed trades. We may also save unverified opening balances for review, outside confirmed totals. Missing trade details, purchase dates and costs remain unknown. P&L uses buy and sale prices before fees. Repeated lots are skipped.\n\n1 row have no purchase date; missing dates remain unknown and are never replaced with today's import date.\n\n1 trade ready to import\nTicker\tName\tMarket\tEntry date\tEntry\tCMP\tQty\tStatus\tSale price\nRELIANCE\tRELIANCE\tNSE · INR\tUnknown\t₹100.00\t—\t2\tClosed · profit\t₹115.00\nImport 1 Trade\nClose"
+      },
+      {
+        "seq": "sale",
+        "reloaded": {
+          "rows": 1,
+          "controls": 0,
+          "sale": [
+            "Sold Profit",
+            230,
+            115
+          ]
+        }
+      }
+    ],
+    "issues": []
+  },
+  {
+    "field": "SalesValue",
+    "checks": [
+      {
+        "salePreview": "Import statement file\n\nChoose a Groww or Zerodha equity statement, or use the portfolio template. Review the source, dates, and exchange before importing.\n\nZerodha.csv\n\nSupports .csv and .xlsx files\n\nDownload template CSV\nStatement details\nBroker\nChoose broker\nGroww\nZerodha\n\nThe file does not identify its broker. Confirm the source.\n\nExchange for ambiguous listings\nSkip unresolved\nNSE\nBSE\n\nWe import confirmed trades. We may also save unverified opening balances for review, outside confirmed totals. Missing trade details, purchase dates and costs remain unknown. P&L uses buy and sale prices before fees. Repeated lots are skipped.\n\n1 row have no purchase date; missing dates remain unknown and are never replaced with today's import date.\n\n1 trade ready to import\nTicker\tName\tMarket\tEntry date\tEntry\tCMP\tQty\tStatus\tSale price\nRELIANCE\tRELIANCE\tNSE · INR\tUnknown\t₹100.00\t—\t2\tClosed · profit\t₹115.00\nImport 1 Trade\nClose"
+      },
+      {
+        "seq": "sale",
+        "reloaded": {
+          "rows": 1,
+          "controls": 0,
+          "sale": [
+            "Sold Profit",
+            230,
+            115
+          ]
+        }
+      }
+    ],
+    "issues": []
+  },
+  {
+    "field": "SoldValue",
+    "checks": [
+      {
+        "salePreview": "Import statement file\n\nChoose a Groww or Zerodha equity statement, or use the portfolio template. Review the source, dates, and exchange before importing.\n\nZerodha.csv\n\nSupports .csv and .xlsx files\n\nDownload template CSV\nStatement details\nBroker\nChoose broker\nGroww\nZerodha\n\nThe file does not identify its broker. Confirm the source.\n\nExchange for ambiguous listings\nSkip unresolved\nNSE\nBSE\n\nWe import confirmed trades. We may also save unverified opening balances for review, outside confirmed totals. Missing trade details, purchase dates and costs remain unknown. P&L uses buy and sale prices before fees. Repeated lots are skipped.\n\n1 row have no purchase date; missing dates remain unknown and are never replaced with today's import date.\n\n1 trade ready to import\nTicker\tName\tMarket\tEntry date\tEntry\tCMP\tQty\tStatus\tSale price\nRELIANCE\tRELIANCE\tNSE · INR\tUnknown\t₹100.00\t—\t2\tClosed · profit\t₹115.00\nImport 1 Trade\nClose"
+      },
+      {
+        "seq": "sale",
+        "reloaded": {
+          "rows": 1,
+          "controls": 0,
+          "sale": [
+            "Sold Profit",
+            230,
+            115
+          ]
+        }
+      }
+    ],
+    "issues": []
+  },
+  {
+    "field": "SellValue",
+    "checks": [
+      {
+        "salePreview": "Import statement file\n\nChoose a Groww or Zerodha equity statement, or use the portfolio template. Review the source, dates, and exchange before importing.\n\nZerodha.csv\n\nSupports .csv and .xlsx files\n\nDownload template CSV\nStatement details\nBroker\nChoose broker\nGroww\nZerodha\n\nThe file does not identify its broker. Confirm the source.\n\nExchange for ambiguous listings\nSkip unresolved\nNSE\nBSE\n\nWe import confirmed trades. We may also save unverified opening balances for review, outside confirmed totals. Missing trade details, purchase dates and costs remain unknown. P&L uses buy and sale prices before fees. Repeated lots are skipped.\n\n1 row have no purchase date; missing dates remain unknown and are never replaced with today's import date.\n\n1 trade ready to import\nTicker\tName\tMarket\tEntry date\tEntry\tCMP\tQty\tStatus\tSale price\nRELIANCE\tRELIANCE\tNSE · INR\tUnknown\t₹100.00\t—\t2\tClosed · profit\t₹115.00\nImport 1 Trade\nClose"
+      },
+      {
+        "seq": "sale",
+        "reloaded": {
+          "rows": 1,
+          "controls": 0,
+          "sale": [
+            "Sold Profit",
+            230,
+            115
+          ]
+        }
+      }
+    ],
+    "issues": []
+  }
+]

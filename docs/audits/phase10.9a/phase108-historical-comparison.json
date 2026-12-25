@@ -1,0 +1,52 @@
+{
+  "phase": "10.9A",
+  "generatedAt": "2026-12-24T10:15:00Z",
+  "baselineCommit": "cdd1f44a1bd8fb4699920425a70f873f953f5c64",
+  "findings": [
+    {
+      "id": "F108-01",
+      "severity": "P2",
+      "summary": "Duplicate identical CSV headers (e.g., two 'Entry Price' columns) overwrite earlier cell values.",
+      "historicalStatus": "SAME_DEFECT_IN_CDD1F44",
+      "legacyEvidence": "cdd1f44:src/lib/portfolio/csvImport.ts:103-118 maps headerMap[h] = mapped and overwrites mapped[field] inside Object.entries(headerMap).forEach; legacy did not catch distinct alias collisions (e.g., Ticker + Symbol) either.",
+      "v2Evidence": "V2 Phase 10.7 catches distinct alias collisions, but src/lib/portfolio/csvImport.ts:378 executes cells[header] = cellText(row[col]) inside parseMatrix, overwriting identical raw header strings before conflict detection runs (100 overwritten by 999).",
+      "remediationDirection": "Reject duplicate identical normalized headers inside parseMatrix before building row cell maps."
+    },
+    {
+      "id": "F108-02",
+      "severity": "P2",
+      "summary": "Template CSV containing an ISIN column is misrouted to statementImport.ts (broker 'unknown').",
+      "historicalStatus": "DIFFERENT_BUT_UNSAFE_IN_CDD1F44",
+      "legacyEvidence": "cdd1f44:src/components/ImportTradesDialog.tsx:200-225 ran parseStatementSheets first and fell back to template parsing only when result.lots.length === 0 && result.sheets.length === 0, so a template CSV containing ISIN parsed as mode='statement' with source=null and silently ignored Status.",
+      "v2Evidence": "V2 src/components/ImportTradesDialog.tsx:28-34 explicitly returns false from isTemplateHeaderRow when hasIsin is true, causing template CSVs containing ISIN to route to statementImport.ts.",
+      "remediationDirection": "Check explicit ZenFolio template schema signature (or offer explicit format selection) instead of blanket !hasIsin exclusion."
+    },
+    {
+      "id": "F108-03",
+      "severity": "P2",
+      "summary": "Contradictory explicit closed labels ('Sold Profit' with exitPrice < entryPrice or 'Sold Loss' with exitPrice > entryPrice) are accepted.",
+      "historicalStatus": "WORSE_IN_CDD1F44",
+      "legacyEvidence": "cdd1f44:src/lib/portfolio/csvImport.ts:69-75 mapped 'sold'/'closed'/'exit' directly to 'Sold Profit', defaulted unknown/VOID to 'Active', and performed zero price-vs-label consistency checks.",
+      "v2Evidence": "V2 Phase 10.7 enforces a strict status allowlist, but src/lib/portfolio/csvImport.ts:294 and src/lib/portfolio/manual.ts accept contradictory 'Sold Profit'/'Sold Loss' labels without validation error (Phase 10.8 reproduced CONTRAP 100->80 as 'Sold Profit' and CONTRAL 100->120 as 'Sold Loss').",
+      "remediationDirection": "Validate explicit Sold Profit / Sold Loss labels against known entryPrice and exitPrice (or warn/block contradictions; clarify break-even policy)."
+    },
+    {
+      "id": "F108-04",
+      "severity": "P2",
+      "summary": "INDmoney syncPlan groups previously synced VOID rows into previousClosed (!isOpen) and overwrites them; break-even FIFO sales are labeled 'Sold Profit'.",
+      "historicalStatus": "IDENTICAL_DEFECT_IN_CDD1F44",
+      "legacyEvidence": "cdd1f44:src/lib/portfolio/syncPlan.ts:253 runs previousSynced.filter((row) => !isOpen(row)) and line 384 sets status: lot.sellPrice >= lot.averageBuyPrice ? 'Sold Profit' : 'Sold Loss'.",
+      "v2Evidence": "V2 src/lib/portfolio/syncPlan.ts:253 and line 384 contain the exact same logic word-for-word. Additionally, ZENFOLIO-INDMONEY-PRODUCTION-MAPPING-AUDIT.md confirms syncPlan.ts omits ISIN parsed by indstocks.ts.",
+      "remediationDirection": "Filter previousClosed strictly using valid closed lifecycle from transactionContract.ts (preserving invalid rows for review), label break-even sales 'Sold', and persist ISIN in open rows."
+    },
+    {
+      "id": "F108-05",
+      "severity": "P2 (pre-existing V2)",
+      "summary": "Pre-stored conflicting opening rows sharing the same tradeId remain order-dependent ([100,150] keeps ₹1,000; [150,100] keeps ₹1,500).",
+      "historicalStatus": "NOT_EVALUABLE_ABSENT_IN_CDD1F44",
+      "legacyEvidence": "cdd1f44 had no tradeId field, no duplicate/conflict detection in positions.ts, and summed every lot; brokerImport.ts replaced an entire broker source using content fingerprints + order-dependent occurrence suffixes.",
+      "v2Evidence": "New conflicting imports are blocked by findDuplicateImports, but src/lib/portfolio/positions.ts:230-239 keeps seenFill (first index in array order) when conflicting opening tradeIds already exist in stored data.",
+      "remediationDirection": "Requires owner policy: quarantine both conflicting pre-stored opening tradeId rows (matching conflicting-sale behaviour) rather than keeping index 0."
+    }
+  ]
+}

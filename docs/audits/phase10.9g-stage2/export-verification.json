@@ -1,0 +1,621 @@
+{
+  "method": "Read browser download bytes with SheetJS, sum integer paise and compare against independent fixture oracle. Synthetic sale basis 2 x 100, proceeds 230. Broker closed units 9530 + 9793.",
+  "out": [
+    {
+      "file": "verified-ZIC-Raw.csv",
+      "seq": "ZIC",
+      "format": "CSV",
+      "mode": "Raw stored records",
+      "sha256": "9b05259070bb573b64561f9ba989d7a57e5e7469619b689534769f263f505cb2",
+      "expected": {
+        "rows": 410,
+        "units": 346,
+        "unresolved": 0,
+        "soldUnits": 19323,
+        "sales": 406,
+        "proceeds": 4667697.58,
+        "cost": 102171.1,
+        "market": 79637.98,
+        "gross": -1621.16,
+        "unrealised": -22533.12
+      },
+      "actual": {
+        "rows": 410,
+        "units": 346,
+        "unresolved": 0,
+        "soldUnits": 19323,
+        "sales": 406,
+        "proceeds": 4667697.58,
+        "cost": 102171.1,
+        "market": 79637.98,
+        "gross": -1621.16,
+        "unrealised": -22533.12
+      },
+      "evidence": true,
+      "flags": [
+        [
+          "Supporting summary for a confirmed opening. Already counted in the trade balance",
+          "0",
+          "",
+          "",
+          "21951.36",
+          "14561.28"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "file": "verified-ZIC-Raw.xlsx",
+      "seq": "ZIC",
+      "format": "XLSX",
+      "mode": "Raw stored records",
+      "sha256": "a06624181f409edba6a3414f793d4cddf9b0b6b83f9669ec654fc4c895fd4ab2",
+      "expected": {
+        "rows": 410,
+        "units": 346,
+        "unresolved": 0,
+        "soldUnits": 19323,
+        "sales": 406,
+        "proceeds": 4667697.58,
+        "cost": 102171.1,
+        "market": 79637.98,
+        "gross": -1621.16,
+        "unrealised": -22533.12
+      },
+      "actual": {
+        "rows": 410,
+        "units": 346,
+        "unresolved": 0,
+        "soldUnits": 19323,
+        "sales": 406,
+        "proceeds": 4667697.58,
+        "cost": 102171.1,
+        "market": 79637.98,
+        "gross": -1621.16,
+        "unrealised": -22533.12
+      },
+      "evidence": true,
+      "flags": [
+        [
+          "Supporting summary for a confirmed opening. Already counted in the trade balance",
+          0,
+          "",
+          "",
+          21951.36,
+          14561.28
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "file": "verified-ZIC-Reconciled.csv",
+      "seq": "ZIC",
+      "format": "CSV",
+      "mode": "Reconciled ledger",
+      "sha256": "42b70312d8df3304559deb1de5b3bdc06e12bb2698e4268fc89c23cd45b8a5b0",
+      "expected": {
+        "rows": 409,
+        "units": 346,
+        "unresolved": 0,
+        "soldUnits": 19323,
+        "sales": 406,
+        "proceeds": 4667697.58,
+        "cost": 102171.1,
+        "market": 79637.98,
+        "gross": -1621.16,
+        "unrealised": -22533.12
+      },
+      "actual": {
+        "rows": 409,
+        "units": 346,
+        "unresolved": 0,
+        "soldUnits": 19323,
+        "sales": 406,
+        "proceeds": 4667697.58,
+        "cost": 102171.1,
+        "market": 79637.98,
+        "gross": -1621.16,
+        "unrealised": -22533.12
+      },
+      "evidence": true,
+      "flags": [],
+      "pass": true
+    },
+    {
+      "file": "verified-ZIC-Reconciled.xlsx",
+      "seq": "ZIC",
+      "format": "XLSX",
+      "mode": "Reconciled ledger",
+      "sha256": "62d0518020966b1746b4723ecd80e080068717e4b3bffac3d3e1816eb9ac94da",
+      "expected": {
+        "rows": 409,
+        "units": 346,
+        "unresolved": 0,
+        "soldUnits": 19323,
+        "sales": 406,
+        "proceeds": 4667697.58,
+        "cost": 102171.1,
+        "market": 79637.98,
+        "gross": -1621.16,
+        "unrealised": -22533.12
+      },
+      "actual": {
+        "rows": 409,
+        "units": 346,
+        "unresolved": 0,
+        "soldUnits": 19323,
+        "sales": 406,
+        "proceeds": 4667697.58,
+        "cost": 102171.1,
+        "market": 79637.98,
+        "gross": -1621.16,
+        "unrealised": -22533.12
+      },
+      "evidence": true,
+      "flags": [],
+      "pass": true
+    },
+    {
+      "file": "verified-ZCI-Raw.csv",
+      "seq": "ZCI",
+      "format": "CSV",
+      "mode": "Raw stored records",
+      "sha256": "36813b72c1fed0aa2ae155d0d7f55e52fb5dfdfd6cc04c6ce25f2ad953445673",
+      "expected": {
+        "rows": 410,
+        "units": 346,
+        "unresolved": 0,
+        "soldUnits": 19323,
+        "sales": 406,
+        "proceeds": 4667697.58,
+        "cost": 102171.1,
+        "market": 79637.98,
+        "gross": -1621.16,
+        "unrealised": -22533.12
+      },
+      "actual": {
+        "rows": 410,
+        "units": 346,
+        "unresolved": 0,
+        "soldUnits": 19323,
+        "sales": 406,
+        "proceeds": 4667697.58,
+        "cost": 102171.1,
+        "market": 79637.98,
+        "gross": -1621.16,
+        "unrealised": -22533.12
+      },
+      "evidence": true,
+      "flags": [
+        [
+          "Supporting summary for a confirmed opening. Already counted in the trade balance",
+          "0",
+          "",
+          "",
+          "21951.36",
+          "14561.28"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "file": "verified-ZCI-Raw.xlsx",
+      "seq": "ZCI",
+      "format": "XLSX",
+      "mode": "Raw stored records",
+      "sha256": "b2dd96e1554d834680926738608e45ca4d21702dc3bdc80544e2f07299b18ad7",
+      "expected": {
+        "rows": 410,
+        "units": 346,
+        "unresolved": 0,
+        "soldUnits": 19323,
+        "sales": 406,
+        "proceeds": 4667697.58,
+        "cost": 102171.1,
+        "market": 79637.98,
+        "gross": -1621.16,
+        "unrealised": -22533.12
+      },
+      "actual": {
+        "rows": 410,
+        "units": 346,
+        "unresolved": 0,
+        "soldUnits": 19323,
+        "sales": 406,
+        "proceeds": 4667697.58,
+        "cost": 102171.1,
+        "market": 79637.98,
+        "gross": -1621.16,
+        "unrealised": -22533.12
+      },
+      "evidence": true,
+      "flags": [
+        [
+          "Supporting summary for a confirmed opening. Already counted in the trade balance",
+          0,
+          "",
+          "",
+          21951.36,
+          14561.28
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "file": "verified-ZCI-Reconciled.csv",
+      "seq": "ZCI",
+      "format": "CSV",
+      "mode": "Reconciled ledger",
+      "sha256": "42b70312d8df3304559deb1de5b3bdc06e12bb2698e4268fc89c23cd45b8a5b0",
+      "expected": {
+        "rows": 409,
+        "units": 346,
+        "unresolved": 0,
+        "soldUnits": 19323,
+        "sales": 406,
+        "proceeds": 4667697.58,
+        "cost": 102171.1,
+        "market": 79637.98,
+        "gross": -1621.16,
+        "unrealised": -22533.12
+      },
+      "actual": {
+        "rows": 409,
+        "units": 346,
+        "unresolved": 0,
+        "soldUnits": 19323,
+        "sales": 406,
+        "proceeds": 4667697.58,
+        "cost": 102171.1,
+        "market": 79637.98,
+        "gross": -1621.16,
+        "unrealised": -22533.12
+      },
+      "evidence": true,
+      "flags": [],
+      "pass": true
+    },
+    {
+      "file": "verified-ZCI-Reconciled.xlsx",
+      "seq": "ZCI",
+      "format": "XLSX",
+      "mode": "Reconciled ledger",
+      "sha256": "62d0518020966b1746b4723ecd80e080068717e4b3bffac3d3e1816eb9ac94da",
+      "expected": {
+        "rows": 409,
+        "units": 346,
+        "unresolved": 0,
+        "soldUnits": 19323,
+        "sales": 406,
+        "proceeds": 4667697.58,
+        "cost": 102171.1,
+        "market": 79637.98,
+        "gross": -1621.16,
+        "unrealised": -22533.12
+      },
+      "actual": {
+        "rows": 409,
+        "units": 346,
+        "unresolved": 0,
+        "soldUnits": 19323,
+        "sales": 406,
+        "proceeds": 4667697.58,
+        "cost": 102171.1,
+        "market": 79637.98,
+        "gross": -1621.16,
+        "unrealised": -22533.12
+      },
+      "evidence": true,
+      "flags": [],
+      "pass": true
+    },
+    {
+      "file": "verified-ZI-Raw.csv",
+      "seq": "ZI",
+      "format": "CSV",
+      "mode": "Raw stored records",
+      "sha256": "43c907a15f9d2dbecd2edcd0ea370a679617a2d3dc14d6c3c9dd8c0690b0b940",
+      "expected": {
+        "rows": 409,
+        "units": 202,
+        "unresolved": 144,
+        "soldUnits": 19323,
+        "sales": 406,
+        "proceeds": 4667697.58,
+        "cost": 80219.74,
+        "market": 65076.7,
+        "gross": -1621.16,
+        "unrealised": -15143.04
+      },
+      "actual": {
+        "rows": 409,
+        "units": 202,
+        "unresolved": 144,
+        "soldUnits": 19323,
+        "sales": 406,
+        "proceeds": 4667697.58,
+        "cost": 80219.74,
+        "market": 65076.7,
+        "gross": -1621.16,
+        "unrealised": -15143.04
+      },
+      "evidence": true,
+      "flags": [
+        [
+          "Needs reconciliation: isin:INE012G01022 — missing or invalid trade detail. Summary quantity only. Reported values excluded.",
+          "144",
+          "",
+          "",
+          "21951.36",
+          "14561.28"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "file": "verified-ZI-Raw.xlsx",
+      "seq": "ZI",
+      "format": "XLSX",
+      "mode": "Raw stored records",
+      "sha256": "d36693eba5d6be0e2766b775618fd34bb9456d2c05812dec05188affaad12183",
+      "expected": {
+        "rows": 409,
+        "units": 202,
+        "unresolved": 144,
+        "soldUnits": 19323,
+        "sales": 406,
+        "proceeds": 4667697.58,
+        "cost": 80219.74,
+        "market": 65076.7,
+        "gross": -1621.16,
+        "unrealised": -15143.04
+      },
+      "actual": {
+        "rows": 409,
+        "units": 202,
+        "unresolved": 144,
+        "soldUnits": 19323,
+        "sales": 406,
+        "proceeds": 4667697.58,
+        "cost": 80219.74,
+        "market": 65076.7,
+        "gross": -1621.16,
+        "unrealised": -15143.04
+      },
+      "evidence": true,
+      "flags": [
+        [
+          "Needs reconciliation: isin:INE012G01022 — missing or invalid trade detail. Summary quantity only. Reported values excluded.",
+          144,
+          "",
+          "",
+          21951.36,
+          14561.28
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "file": "verified-ZI-Reconciled.csv",
+      "seq": "ZI",
+      "format": "CSV",
+      "mode": "Reconciled ledger",
+      "sha256": "fcad74f4e4425c9e9152e7327d236a9afb170356b12a467e064816c2d74a66f0",
+      "expected": {
+        "rows": 409,
+        "units": 202,
+        "unresolved": 144,
+        "soldUnits": 19323,
+        "sales": 406,
+        "proceeds": 4667697.58,
+        "cost": 80219.74,
+        "market": 65076.7,
+        "gross": -1621.16,
+        "unrealised": -15143.04
+      },
+      "actual": {
+        "rows": 409,
+        "units": 202,
+        "unresolved": 144,
+        "soldUnits": 19323,
+        "sales": 406,
+        "proceeds": 4667697.58,
+        "cost": 80219.74,
+        "market": 65076.7,
+        "gross": -1621.16,
+        "unrealised": -15143.04
+      },
+      "evidence": true,
+      "flags": [
+        [
+          "Needs reconciliation: isin:INE012G01022 — missing or invalid trade detail. Summary quantity only. Reported values excluded.",
+          "144",
+          "",
+          "",
+          "21951.36",
+          "14561.28"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "file": "verified-ZI-Reconciled.xlsx",
+      "seq": "ZI",
+      "format": "XLSX",
+      "mode": "Reconciled ledger",
+      "sha256": "8d2779b8d6482af8a085c732287d2b85305f408134736c8c7a1ccc683d65198d",
+      "expected": {
+        "rows": 409,
+        "units": 202,
+        "unresolved": 144,
+        "soldUnits": 19323,
+        "sales": 406,
+        "proceeds": 4667697.58,
+        "cost": 80219.74,
+        "market": 65076.7,
+        "gross": -1621.16,
+        "unrealised": -15143.04
+      },
+      "actual": {
+        "rows": 409,
+        "units": 202,
+        "unresolved": 144,
+        "soldUnits": 19323,
+        "sales": 406,
+        "proceeds": 4667697.58,
+        "cost": 80219.74,
+        "market": 65076.7,
+        "gross": -1621.16,
+        "unrealised": -15143.04
+      },
+      "evidence": true,
+      "flags": [
+        [
+          "Needs reconciliation: isin:INE012G01022 — missing or invalid trade detail. Summary quantity only. Reported values excluded.",
+          144,
+          "",
+          "",
+          21951.36,
+          14561.28
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "file": "sale-Raw.csv",
+      "seq": "sale",
+      "format": "CSV",
+      "mode": "Raw stored records",
+      "sha256": "c390691976fb5ff0a8090f9660f4528c186a061be266610ce924da5c510351c8",
+      "expected": {
+        "rows": 1,
+        "units": 0,
+        "unresolved": 0,
+        "soldUnits": 2,
+        "sales": 1,
+        "proceeds": 230,
+        "cost": 0,
+        "market": 0,
+        "gross": 30,
+        "unrealised": 0
+      },
+      "actual": {
+        "rows": 1,
+        "units": 0,
+        "unresolved": 0,
+        "soldUnits": 2,
+        "sales": 1,
+        "proceeds": 230,
+        "cost": 0,
+        "market": 0,
+        "gross": 30,
+        "unrealised": 0
+      },
+      "evidence": true,
+      "flags": [],
+      "pass": true
+    },
+    {
+      "file": "sale-Raw.xlsx",
+      "seq": "sale",
+      "format": "XLSX",
+      "mode": "Raw stored records",
+      "sha256": "dd6e6d73639cc71ea01d1a1e5e044e8cdc3263d5b3613d4a34f72b893ed14d04",
+      "expected": {
+        "rows": 1,
+        "units": 0,
+        "unresolved": 0,
+        "soldUnits": 2,
+        "sales": 1,
+        "proceeds": 230,
+        "cost": 0,
+        "market": 0,
+        "gross": 30,
+        "unrealised": 0
+      },
+      "actual": {
+        "rows": 1,
+        "units": 0,
+        "unresolved": 0,
+        "soldUnits": 2,
+        "sales": 1,
+        "proceeds": 230,
+        "cost": 0,
+        "market": 0,
+        "gross": 30,
+        "unrealised": 0
+      },
+      "evidence": true,
+      "flags": [],
+      "pass": true
+    },
+    {
+      "file": "sale-Reconciled.csv",
+      "seq": "sale",
+      "format": "CSV",
+      "mode": "Reconciled ledger",
+      "sha256": "86e6a5de6b4d76988177cd27ce3ca59b36e2ed873796d5b02a79d9a3d2ef34bc",
+      "expected": {
+        "rows": 1,
+        "units": 0,
+        "unresolved": 0,
+        "soldUnits": 2,
+        "sales": 1,
+        "proceeds": 230,
+        "cost": 0,
+        "market": 0,
+        "gross": 30,
+        "unrealised": 0
+      },
+      "actual": {
+        "rows": 1,
+        "units": 0,
+        "unresolved": 0,
+        "soldUnits": 2,
+        "sales": 1,
+        "proceeds": 230,
+        "cost": 0,
+        "market": 0,
+        "gross": 30,
+        "unrealised": 0
+      },
+      "evidence": true,
+      "flags": [],
+      "pass": true
+    },
+    {
+      "file": "sale-Reconciled.xlsx",
+      "seq": "sale",
+      "format": "XLSX",
+      "mode": "Reconciled ledger",
+      "sha256": "8e8dc4ce7749f3b2fe084e210fa3f6dbb088e906d39cb4cca9d1cad880e031f7",
+      "expected": {
+        "rows": 1,
+        "units": 0,
+        "unresolved": 0,
+        "soldUnits": 2,
+        "sales": 1,
+        "proceeds": 230,
+        "cost": 0,
+        "market": 0,
+        "gross": 30,
+        "unrealised": 0
+      },
+      "actual": {
+        "rows": 1,
+        "units": 0,
+        "unresolved": 0,
+        "soldUnits": 2,
+        "sales": 1,
+        "proceeds": 230,
+        "cost": 0,
+        "market": 0,
+        "gross": 30,
+        "unrealised": 0
+      },
+      "evidence": true,
+      "flags": [],
+      "pass": true
+    }
+  ]
+}

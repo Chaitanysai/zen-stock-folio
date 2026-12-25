@@ -1,0 +1,45 @@
+{
+  "pairedCollisions": [
+    {
+      "test": "sale",
+      "grossMismatch": false,
+      "accepted": false,
+      "ambiguous": true,
+      "duplicate": false,
+      "stored": 0,
+      "active": null
+    },
+    {
+      "test": "sell",
+      "grossMismatch": false,
+      "accepted": false,
+      "ambiguous": true,
+      "duplicate": false,
+      "stored": 0,
+      "active": null
+    }
+  ],
+  "template": {
+    "test": "validTemplate",
+    "grossMismatch": false,
+    "accepted": true,
+    "ambiguous": false,
+    "duplicate": false,
+    "stored": 1,
+    "active": [
+      {
+        "units": 2,
+        "cost": 200,
+        "status": "Active",
+        "market": "NSE"
+      }
+    ]
+  },
+  "lifecycle": [
+    "Sold",
+    "Sold Profit",
+    "Sold Loss",
+    "Sold"
+  ],
+  "validAliases": "See E04 in statement109d.test.ts and csvImport.test.ts for single aliases, ambiguous legs and sale quantities."
+}

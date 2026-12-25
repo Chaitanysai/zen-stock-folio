@@ -1,0 +1,31 @@
+{
+  "P1": [
+    "F106-01",
+    "F106-02",
+    "F106-03"
+  ],
+  "historicalSpecFailures": 6,
+  "decision": "Owner disposition of six original requirement gaps. Do not rewrite historical requirements.",
+  "external": {
+    "X01": {
+      "status": "OWNER ACTION REQUIRED",
+      "evidence": "auth-control.json",
+      "reason": "Matching demo project allows native sign-in but not imported password sign-in. Separate authorized synthetic staging rehearsal required."
+    },
+    "X02": {
+      "status": "OWNER ACTION REQUIRED",
+      "reason": "No authorized sandbox, broker credentials, registration or licensing evidence verified. Local adapters and mocks only."
+    },
+    "X03": {
+      "status": "NOT VERIFIED",
+      "reason": "No physical iOS/Android or screen-reader test."
+    },
+    "X04": {
+      "status": "NOT VERIFIED",
+      "reason": "Three dark calendar simulations and accent semantic checks only. No complete colour-vision or high-contrast certification."
+    }
+  },
+  "dependencies": "2 moderate development findings. No runtime findings.",
+  "preservation": "Historical list of 164 exclusions unavailable.",
+  "next": "Obtain an owner decision before any correction or external verification. No release authorization."
+}
