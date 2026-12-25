@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import type { TradeStrategy } from "@/data/sampleData";
 import TradeStrategyTable from "./TradeStrategyTable";
@@ -46,12 +46,13 @@ describe("TradeStrategyTable edit dialog", () => {
   });
 
   it("saves edits through onEdit with the original ticker", async () => {
-    const onEdit = vi.fn();
+    const onEdit = vi.fn().mockResolvedValueOnce(true);
     render(<TradeStrategyTable trades={[trade]} onEdit={onEdit} onDelete={vi.fn()} />);
     const dialog = await openEdit();
 
     fireEvent.change(within(dialog).getByLabelText("Target 1 (₹)"), { target: { value: "2750" } });
     fireEvent.click(within(dialog).getByRole("button", { name: "Save Changes" }));
+    await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
 
     expect(onEdit).toHaveBeenCalledWith("RELIANCE", expect.objectContaining({ target1: 2750, livePrice: 2612.35 }));
   });

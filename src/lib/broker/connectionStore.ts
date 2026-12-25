@@ -91,6 +91,10 @@ const parseConnection = (uid: string, value: unknown): BrokerConnection | null =
 
 export const loadBrokerConnection = async (uid: string): Promise<LoadBrokerConnectionResult> => {
   try {
+    // Broker metadata bypasses the portfolio store. Keep fixture sessions offline here too.
+    if (import.meta.env.DEV && (await import("../../dev/visualTestMode")).isVisualTestFixtureActive()) {
+      return { status: "ok", connection: null };
+    }
     const snap = await getDoc(connectionRef(uid));
     if (!snap.exists()) return { status: "ok", connection: null };
     return { status: "ok", connection: parseConnection(uid, snap.data()) };
@@ -108,6 +112,9 @@ export const saveBrokerConnection = async (
   }
 
   try {
+    if (import.meta.env.DEV && (await import("../../dev/visualTestMode")).isVisualTestFixtureActive()) {
+      return "Broker changes are disabled in visual tests.";
+    }
     await setDoc(connectionRef(uid), {
       uid,
       provider: "indmoney",
@@ -128,6 +135,9 @@ export const markBrokerSynced = async (uid: string, syncedAt: string): Promise<s
   if (!isTimestamp(syncedAt)) return "Invalid sync timestamp.";
 
   try {
+    if (import.meta.env.DEV && (await import("../../dev/visualTestMode")).isVisualTestFixtureActive()) {
+      return "Broker changes are disabled in visual tests.";
+    }
     await updateDoc(connectionRef(uid), { syncedAt, updatedAt: serverTimestamp() });
     return null;
   } catch (error) {
@@ -137,6 +147,9 @@ export const markBrokerSynced = async (uid: string, syncedAt: string): Promise<s
 
 export const clearBrokerConnection = async (uid: string): Promise<string | null> => {
   try {
+    if (import.meta.env.DEV && (await import("../../dev/visualTestMode")).isVisualTestFixtureActive()) {
+      return "Broker changes are disabled in visual tests.";
+    }
     await deleteDoc(connectionRef(uid));
     return null;
   } catch (error) {

@@ -18,9 +18,21 @@ export const activeDataProviderName = "firestore" as const;
 
 let storePromise: Promise<PortfolioDataStore> | null = null;
 
-export const getPortfolioDataStore = (): Promise<PortfolioDataStore> => {
-  if (!storePromise) {
-    storePromise = import("./firestorePortfolioStore").then((m) => m.firestorePortfolioStore);
+const resolveStore = async (): Promise<PortfolioDataStore> => {
+  if (import.meta.env.DEV) {
+    // DEV-only visual-test seam. The harness modules are only imported in DEV, so
+    // the production build drops this whole branch and never references them.
+    const { isVisualTestFixtureActive } = await import("../../dev/visualTestMode");
+    if (isVisualTestFixtureActive()) {
+      const { fixturePortfolioStore } = await import("../../dev/fixtureDataStore");
+      return fixturePortfolioStore;
+    }
   }
+  const { firestorePortfolioStore } = await import("./firestorePortfolioStore");
+  return firestorePortfolioStore;
+};
+
+export const getPortfolioDataStore = (): Promise<PortfolioDataStore> => {
+  if (!storePromise) storePromise = resolveStore();
   return storePromise;
 };

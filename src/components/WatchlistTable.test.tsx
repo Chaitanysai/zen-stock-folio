@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import WatchlistTable from "./WatchlistTable";
 import type { WatchlistStock } from "@/data/sampleData";
@@ -68,12 +68,14 @@ describe("WatchlistTable add flow", () => {
     ).toBeInTheDocument();
   });
 
-  it("adds a normalized stock through onAdd", () => {
+  it("adds a normalized stock through onAdd", async () => {
     const { onAdd } = setup([]);
+    onAdd.mockResolvedValueOnce(true);
 
     openAddDialog();
     fillRequiredFields({ "Ticker Symbol": "  tcs " });
     fireEvent.click(screen.getByRole("button", { name: "Add to Watchlist" }));
+    await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
 
     expect(onAdd).toHaveBeenCalledTimes(1);
     expect(onAdd).toHaveBeenCalledWith({
@@ -123,6 +125,7 @@ describe("WatchlistTable add flow", () => {
 describe("WatchlistTable existing actions", () => {
   it("preserves edit behavior", async () => {
     const { onEdit } = setup([makeStock("RELIANCE")]);
+    onEdit.mockResolvedValueOnce(true);
 
     fireEvent.keyDown(
       screen.getByRole("button", { name: "Actions for RELIANCE" }),
@@ -135,6 +138,7 @@ describe("WatchlistTable existing actions", () => {
       target: { value: "RELIANCE2" },
     });
     fireEvent.click(within(dialog).getByRole("button", { name: "Save Changes" }));
+    await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
 
     expect(onEdit).toHaveBeenCalledTimes(1);
     expect(onEdit).toHaveBeenCalledWith(

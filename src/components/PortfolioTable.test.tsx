@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import type { PortfolioStock } from "@/data/sampleData";
 import PortfolioTable from "./PortfolioTable";
@@ -77,6 +77,7 @@ describe("PortfolioTable accessible controls", () => {
 describe("PortfolioTable position identity", () => {
   it("keeps a U.S. row's market and currency when the edit dialog saves", async () => {
     const { onEdit } = setup([usStock]);
+    onEdit.mockResolvedValueOnce(true);
 
     fireEvent.keyDown(screen.getByRole("button", { name: "Actions for AAPL" }), { key: "Enter" });
     fireEvent.click(await screen.findByRole("menuitem", { name: /edit/i }));
@@ -87,6 +88,7 @@ describe("PortfolioTable position identity", () => {
     expect(within(dialog).getByText("CMP ($) *")).toBeInTheDocument();
     expect(within(dialog).getByText("52W High ($)")).toBeInTheDocument();
     fireEvent.click(within(dialog).getByRole("button", { name: "Save Changes" }));
+    await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
 
     // The row reference names this exact row, and the saved row must not collapse to NSE/INR.
     expect(onEdit).toHaveBeenCalledWith(
@@ -129,11 +131,13 @@ describe("PortfolioTable position identity", () => {
 
   it("saves an active row without any undefined field", async () => {
     const { onEdit } = setup([usStock]);
+    onEdit.mockResolvedValueOnce(true);
 
     fireEvent.keyDown(screen.getByRole("button", { name: "Actions for AAPL" }), { key: "Enter" });
     fireEvent.click(await screen.findByRole("menuitem", { name: /edit/i }));
     const dialog = await screen.findByRole("dialog");
     fireEvent.click(within(dialog).getByRole("button", { name: "Save Changes" }));
+    await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
 
     expect(onEdit).toHaveBeenCalledTimes(1);
     const saved = onEdit.mock.calls[0]?.[1] as PortfolioStock;

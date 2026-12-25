@@ -114,7 +114,7 @@ const TradeHistory = ({ stocks, derivatives=[] }: TradeHistoryProps) => {
                 return (
                   <TableRow key={positionKey(stock)+":"+stock.entryDate+":"+stock.exitDate} className="border-border hover:bg-accent/50">
                     <TableCell className="zf-sticky-col font-mono font-semibold text-primary text-sm"><IssuerIcon market={stock.market ?? "NSE"} ticker={stock.ticker} />{stock.ticker}</TableCell>
-                    <TableCell className="text-sm truncate max-w-[140px]">{stock.stockName}</TableCell>
+                    <TableCell className="text-sm whitespace-normal [overflow-wrap:anywhere] min-w-[120px] max-w-[140px]">{stock.stockName}</TableCell>
                     <TableCell className="text-right font-mono text-sm">{costKnown ? "₹" + stock.entryPrice.toFixed(1) : "No cost basis"}</TableCell>
                     <TableCell className="text-right font-mono text-sm">{priced ? "₹"+stock.exitPrice!.toFixed(2) : "—"}</TableCell>
                     <TableCell className="text-right font-mono text-sm">{stock.quantity}</TableCell>

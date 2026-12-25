@@ -21,7 +21,7 @@ export function useThemeSwitch() {
       root.classList.add("theme-fallback");
       flushSync(apply);
       window.clearTimeout(fallbackTimer);
-      fallbackTimer = window.setTimeout(() => root.classList.remove("theme-fallback"), 340);
+      fallbackTimer = window.setTimeout(() => root.classList.remove("theme-fallback"), 560);
       return;
     }
     pending.current = next;

@@ -7,12 +7,29 @@ import { legacySection } from "@/lib/sections";
 import { ThemeProvider } from "next-themes";
 import { AuthProvider } from "@/contexts/AuthProvider";
 import { useAuth } from "@/contexts/AuthContext";
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, type ReactNode } from "react";
 import { SessionLoading } from "@/components/ProtectedRoute";
 import InvitationRequired from "@/components/InvitationRequired";
 import Landing from "./pages/Landing";
 import Login from "./pages/Login";
 import NotFound from "./pages/NotFound";
+
+// DEV-only visual-test harness. The import is gated (not just the render) so the
+// production bundle never contains it. See src/dev/visualTestMode.ts.
+const DevAuthBoundary = import.meta.env.DEV
+  ? lazy(() => import("./dev/visualTestAuthBoundary"))
+  : null;
+
+const AuthGate = ({ children }: { children: ReactNode }) => {
+  if (import.meta.env.DEV && DevAuthBoundary) {
+    return (
+      <Suspense fallback={null}>
+        <DevAuthBoundary>{children}</DevAuthBoundary>
+      </Suspense>
+    );
+  }
+  return <AuthProvider>{children}</AuthProvider>;
+};
 
 // The dashboard pulls in recharts, lightweight-charts and react-markdown; split it
 // out so signed-out visitors (landing, login) don't download it.
@@ -44,7 +61,7 @@ function DashboardRedirect() {
 const App = () => (
   <ThemeProvider attribute="class" defaultTheme="light" enableSystem>
     <QueryClientProvider client={queryClient}>
-      <AuthProvider>
+      <AuthGate>
         <TooltipProvider>
           <Toaster />
           <Sonner />
@@ -58,7 +75,7 @@ const App = () => (
             </Routes>
           </BrowserRouter>
         </TooltipProvider>
-      </AuthProvider>
+      </AuthGate>
     </QueryClientProvider>
   </ThemeProvider>
 );

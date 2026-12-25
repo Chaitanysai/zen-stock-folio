@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { PortfolioStock } from "@/data/sampleData";
 import PositionHistoryTable, { RESET_PHRASE } from "./PositionHistoryTable";
@@ -267,6 +267,7 @@ describe("PositionHistoryTable", () => {
     fireEvent.click(within(table()).getByRole("button", { name: "Edit RELIANCE lot 2" }));
     const dialog = await screen.findByRole("dialog");
     fireEvent.click(within(dialog).getByRole("button", { name: "Save Changes" }));
+    await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
     await vi.waitFor(() => expect(props.onEdit).toHaveBeenCalledWith(
       "NSE:RELIANCE#1", expect.objectContaining({ ticker: "RELIANCE", quantity: 4 }),
     ));

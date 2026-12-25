@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { render } from "@testing-library/react";
+import { cleanup, render } from "@testing-library/react";
 import { MobileDetailSheet } from "./MobileDetailSheet";
 import { isSheetViewport } from "./useIsSheetViewport";
 
@@ -33,7 +33,10 @@ const DESKTOP = 1440;
 
 describe("MobileDetailSheet (11.1)", () => {
   beforeEach(() => setViewport(PHONE));
-  afterEach(() => setViewport(DESKTOP));
+  afterEach(() => {
+    cleanup();
+    setViewport(DESKTOP);
+  });
 
   it("renders nothing when closed, so no surface is mounted twice", () => {
     const { container } = render(
