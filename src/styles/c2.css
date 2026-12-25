@@ -33,7 +33,7 @@
 }
 .c2-coverage{color:var(--tx-500);font-size:var(--type-body)}
 .shell .zf-kpi-row{grid-template-columns:minmax(0,2.15fr) repeat(2,minmax(0,1fr));gap:var(--space-compact)}
-.shell .zf-hero{grid-row:span 2;grid-column:1;justify-content:space-evenly;padding:var(--space-section)}
+.shell .zf-hero{grid-row:span 2;grid-column:1;justify-content:space-evenly;padding:20px}
 .shell .zf-hero .zf-kpi-val{font-size:clamp(28px,3vw,46px);line-height:1.15;letter-spacing:-.045em}
 .shell .zf-kpi-val{white-space:normal;overflow-wrap:anywhere;line-height:1.25;font-size:clamp(18px,1.6vw,26px)}
 .shell .zf-hero-split-bar{height:14px}
@@ -66,7 +66,6 @@
   .shell .c2-metrics > .c2-metric > :first-child {flex-direction:column;align-items:flex-start}
   .shell .c2-metrics span {text-align:left}
 }
-.shell .zf-hero-split-bar span:first-child{background-image:repeating-linear-gradient(-45deg,transparent 0 6px,#ffffff50 6px 10px)!important}
 .shell .zf-kpi,.shell .zf-card{border:0;border-radius:var(--radius-card)}
 .shell .zf-card-title{font-size:var(--type-body);letter-spacing:-.02em}
 .c2-rule{margin:12px 0;width:100%}
@@ -110,7 +109,7 @@
  .shell .shell-header h1{font-size:clamp(14px,4vw,18px)}
  .shell .shell-account{width:44px}
  .shell .zf-kpi{padding:var(--space-compact)}
- .shell .zf-hero{padding:var(--space-section)}
+ .shell .zf-hero{padding:20px}
  .shell .zf-kpi-row{gap:var(--space-base)}
  .shell .zf-kpi-lbl,.shell .zf-kpi-sub{white-space:normal;overflow-wrap:anywhere}
  .zf.shell{
@@ -194,6 +193,11 @@
 .shell .zf-hero-split-bar [data-change]{flex:1;background:var(--gain-on-hero)}
 .shell .zf-hero-split-bar [data-change=loss]{background:var(--loss-on-hero)}
 .shell .zf-hero-split-legend{flex-wrap:wrap;font-size:var(--type-body);margin-bottom:5px;color:white}
+/* Swatches tie the legend values to the two bar segments: gold = cost, green/red = gain/loss. */
+.shell .zf-hero-split-legend span{display:inline-flex;align-items:center;gap:6px}
+.shell .zf-hero-split-legend span::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--gold-on-hero)}
+.shell .zf-hero-split-legend span:last-child::before{background:var(--gain-on-hero)}
+.shell .zf-hero-split:has(.zf-hero-split-bar [data-change=loss]) .zf-hero-split-legend span:last-child::before{background:var(--loss-on-hero)}
 .c2-assets{display:flex;flex-wrap:wrap;gap:var(--space-intermediate);padding:var(--space-compact);border:1px solid #ffffff38;background:#ffffff12;border-radius:var(--radius-card);font-size:var(--type-label);color:#e1e7ff}
 .c2-assets span{flex:auto}
 .c2-assets b{display:block;margin-top:6px;font-size:var(--type-body);color:white}
@@ -202,10 +206,10 @@
 .c2-facts,.c2-caption{font-size:var(--type-body);color:var(--tx-500);line-height:1.55;overflow-wrap:anywhere}
 .c2-facts{border-top:1px solid var(--bd-100);padding-top:var(--space-intermediate);margin-top:10px}
 .c2-caption{padding:0 var(--space-compact) var(--space-intermediate)}
-.c2-overview .zf-sector-list{gap:var(--space-compact)}
 .c2-overview .zf-sector-bar{height:8px}
 .c2-overview .zf-sector-row{flex-wrap:wrap;gap:var(--space-unit)}
 .c2-overview .zf-card-body{overflow:visible}
+
 .shell .c2-overview .zf-wl-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--space-base);padding:var(--space-intermediate) var(--space-compact);overflow-wrap:anywhere}
 .shell .zf-wl-zone{display:flex;grid-column:1/-1;grid-row:2;justify-content:space-between;flex-wrap:wrap;font-size:var(--type-label)}
 .zf-wl-zone small{font-size:inherit}
@@ -216,6 +220,19 @@
 .c2-column i{background:repeating-linear-gradient(135deg,#ffffff38 0 4px,transparent 4px 9px),var(--action-ink)}
 .c2-column b{outline:1px solid var(--tx-500);outline-offset:2px}
 .c2-overview .zf-card-head,.c2-overview .zf-seg{flex-wrap:wrap;gap:var(--space-base)}
+/* Holdings Breakdown + Sector Weights: shared row, matching outer bottoms, aligned headings */
+@media(min-width:1280px){
+ /* The row becomes display:contents at 1320px. Size the cards' content in either grid. */
+ .c2-overview .zf-mid-row>section.zf-card{align-self:stretch}
+ .c2-overview .zf-mid-row .c2-columns{flex:auto}
+ .c2-overview .zf-mid-row .c2-column{height:auto;min-height:172px}
+ .c2-overview .zf-mid-row .zf-sector-list{flex:auto;justify-content:space-between}
+ .c2-overview .zf-mid-row>section.zf-card>.zf-card-head{align-items:flex-start}
+}
+/* 1024–1279: stack cards so neither leaves an empty column beside the other */
+@media(min-width:1024px) and (max-width:1279px){
+ .c2-overview .zf-mid-row{grid-template-columns:minmax(0,1fr)}
+}
 @media(max-width:767px){
  .shell .zf-hero{padding:var(--space-compact)}
  .c2-overview .zf-kpi:not(.zf-hero){padding:var(--space-compact) var(--space-intermediate);justify-content:flex-start}
@@ -253,7 +270,7 @@
   --shell-ease: cubic-bezier(.28,.12,.24,1);
   --travel-ease: cubic-bezier(.35,.05,.25,1);
   --route-time: var(--motion-segment);
-  --theme-time: var(--motion-segment);
+  --theme-time: 550ms;
 }
 .symbol-panel {
   z-index:95;
@@ -293,7 +310,7 @@
  :is(.zf-nav-item,.shell-shortcut,.c2-mobile button)[aria-current] svg{transform:scale(1.08)}
  ::view-transition-group(root){animation-duration:var(--theme-time)}
  ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
- ::view-transition-new(root){animation:theme-reveal var(--theme-time) cubic-bezier(.3,.08,.36,1)}
+ ::view-transition-new(root){animation:theme-reveal var(--theme-time) ease-in-out}
  ::view-transition{pointer-events:none}
  @keyframes theme-reveal{from{clip-path:circle(0 at 90% 0)}to{clip-path:circle(hypot(90vw,100vh) at 90% 0)}}
 }
@@ -330,7 +347,21 @@
 .shell-drawer .shell-icon,.symbol-field button,.glass-overlay button.h-11.w-11{
   border-radius:var(--radius-circle)
 }
-.zf.shell .shell-header>button:has(.lucide-sun){width:44px;padding:0;border-radius:var(--radius-circle)}
+/* v3 §2 decisions 4–6: 40px toolbar circles; Add Trade and profile are 40px pills. */
+.zf.shell .shell-header>button:has(.lucide-sun),
+.zf.shell .shell-header button[aria-label^="Switch to"],
+.zf.shell .shell-header>.shell-icon:not(.shell-account){width:40px;height:40px;min-width:40px;min-height:40px;padding:0;border-radius:var(--radius-circle)}
+.zf.shell .shell-header button.h-11.font-semibold{height:40px;min-height:40px;border-radius:var(--radius-pill)}
+.zf.shell .shell-header .shell-account{height:40px;min-height:40px;border-radius:var(--radius-pill)}
+/* Header hover: resting and hover backgrounds share --selected, so hover is signalled by border and ink. */
+@media (hover:hover) and (pointer:fine){
+  .zf.shell .shell-header .shell-icon:not(:disabled):hover{border-color:var(--action-ink);color:var(--action-ink)}
+}
+/* Holdings rows are full-width bands, not pills: square ends, selection shown as a flat band with a left rule. */
+.zf.shell button.zf-trow[aria-pressed]{border-radius:0}
+.zf.shell button.zf-trow.selected{background:var(--bg-hover);box-shadow:inset 3px 0 0 var(--action-ink)}
+/* Ticker tile fits four-letter symbols (e.g. SYNM) without clipping. */
+.zf.shell :is(.zf-trow,.c2-holdings-table) .zf-logo-wrap{width:auto;min-width:40px;padding-inline:4px;letter-spacing:var(--tracking-normal)}
 .zf.shell .zf-card-link{padding-inline:var(--space-intermediate)}
 .zf.shell .zf-seg button{padding-inline:var(--space-intermediate)}
 .zf.shell .c2-mobile{border-radius:var(--radius-pill)}
@@ -386,7 +417,7 @@ nav[data-indicator] button:is([aria-current=page],[data-selected=true]){
  @keyframes scrim-enter{from{opacity:0}}
  @keyframes scrim-exit{to{opacity:0}}
  .theme-fallback :is(body,.shell,.shell-sidebar,.shell-header,.zf-card,.zf-kpi,.c2-mobile){
-   transition:background-color var(--theme-time) var(--travel-ease),color var(--theme-time) var(--travel-ease),border-color var(--theme-time)
+   transition:color var(--theme-time) ease-in-out,background-color var(--theme-time) ease-in-out,border-color var(--theme-time) ease-in-out,box-shadow var(--theme-time) ease-in-out
  }
 }
 @media(max-width:767px){.glass-overlay.c2-inspector{--shift:0 22px}}
@@ -452,7 +483,7 @@ nav[data-indicator] button:is([aria-current=page],[data-selected=true]){
 .c2-pchart dd{margin:0;font-weight:650;font-variant-numeric:tabular-nums;color:var(--tx-900)}
 .c2-pchart dt{font-size:var(--type-label);color:var(--tx-500);display:flex;align-items:center;gap:var(--space-base)}
 .c2-combined{display:flex;flex-direction:column;gap:var(--space-compact);padding-top:var(--space-unit)}
-.c2-combined-total{margin:0;font-size:var(--type-page);font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--tx-900)}
+.c2-combined-total{margin:0;font-size:var(--type-page);font-weight:var(--font-weight-bold);letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--tx-900)}
 .c2-combined-bar,.c2-outcome-bar{display:flex;gap:var(--space-hairline);height:12px;border-radius:var(--radius-control);overflow:hidden;background:var(--bg-surface)}
 .c2-combined-bar span,.c2-outcome-bar span{min-width:2px}
 [data-part=realised]{background:hsl(var(--cat-1))}
@@ -571,7 +602,7 @@ nav[data-indicator] button:is([aria-current=page],[data-selected=true]){
 
 /* C2 surface and type roles shared by all destinations. */
 .zf.shell {
-  --card-inset:var(--space-section);
+  --card-inset:var(--space-compact);
   --card-gap:var(--space-compact);
   --section-gap:var(--space-section);
 }
@@ -585,13 +616,14 @@ nav[data-indicator] button:is([aria-current=page],[data-selected=true]){
   box-shadow:none;
   border:1px solid var(--bd-100);
 }
-.zf.shell .zf-kpi.zf-hero {border-radius:var(--radius-hero);padding:var(--card-inset)}
+.zf.shell .zf-kpi.zf-hero {border-radius:var(--radius-hero);padding:20px}
 .zf.shell :is(.c2-metric,.c2-balances article,.zf-kpi:not(.zf-hero),.zf-broker-tile,.c2-closecard,.c2-tile) {
   padding:var(--card-inset);gap:var(--space-base);
 }
 .zf.shell .c2-balances article {display:flex;flex-direction:column;justify-content:space-between}
 .zf.shell .c2-balances strong {margin:0}
 .zf.shell :is(.c2-tiles,.c2-balances,.c2-metrics) {grid-auto-rows:1fr;align-items:stretch}
+.zf.shell .c2-overview .c2-tiles {grid-auto-rows:auto;align-items:start}
 .zf.shell :is(.c2-overview,.zf-tab-panel,.c2-page>.zf-tab-stack) {gap:var(--section-gap)}
 .zf.shell :is(.zf-card-head,.glass-card>.border-b:first-child) {padding:var(--space-compact) var(--card-inset)}
 .zf.shell :is(.zf-card-body,.c2-pchart-body,.c2-pchart-foot) {padding-inline:var(--card-inset);padding-bottom:var(--card-inset)}
@@ -637,7 +669,7 @@ nav[data-indicator] button:is([aria-current=page],[data-selected=true]){
   outline:2px solid var(--action-ink);outline-offset:2px;
 }
 .shell .zf-hero :focus-visible {outline-color:white}
-.shell .shell-market {min-height:2.5rem;border-radius:var(--radius-control)}
+.shell .shell-market {min-height:2.5rem;border-radius:var(--radius-pill)}
 .shell .zf-assistant-trigger {display:inline-flex;align-items:center;justify-content:center}
 @media(max-width:767px) {
   .zf.shell {--card-inset:var(--space-compact);--card-gap:var(--space-compact);--type-metric:1.125rem}
@@ -687,7 +719,13 @@ nav[data-indicator] button:is([aria-current=page],[data-selected=true]){
 .zf.shell .c2-page :is(.zf-history-table,.c2-holdings-table) :is(td,th) {
   padding:var(--space-intermediate) var(--space-base)!important;line-height:var(--leading-body);
 }
-.zf.shell .c2-page table th:not([scope="row"]) {font-size:var(--type-label)!important;line-height:var(--leading-label);letter-spacing:.02em}
+/* Uniform row height: open and closed positions share one height, content centred vertically. */
+.zf.shell .c2-page .c2-holdings-table>tbody>tr>:is(td,th) {vertical-align:middle;height:4rem}
+.zf.shell .c2-page table th:not([scope="row"]) {font-size:var(--type-label)!important;line-height:var(--leading-label);letter-spacing:var(--tracking-label);font-weight:var(--font-weight-semibold)}
+/* Figures in Current Holdings and All positions: one family, tabular digits, right-aligned columns. */
+.zf.shell .c2-page :is(.c2-holdings-table,.zf-history-table) :is(td,th).text-right {font-variant-numeric:tabular-nums lining-nums;text-align:right}
+.c2-holdings-table td.text-right > .font-mono.font-semibold {white-space:nowrap}
+.zf.shell .c2-page :is(.c2-holdings-table,.zf-history-table) :is(td,th) .font-mono {font-family:var(--font-ui);font-variant-numeric:tabular-nums lining-nums}
 .zf.shell .c2-page table td {font-size:var(--type-body)!important}
 .zf.shell .c2-page .zf-history-table :is(td,th) {white-space:nowrap}
 .zf.shell .c2-page .zf-history-table .zf-history-name {max-width:16rem;white-space:normal;overflow-wrap:anywhere}

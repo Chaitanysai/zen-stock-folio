@@ -13,6 +13,12 @@
  */
 export const getApiAuthToken = async (): Promise<string | null> => {
   try {
+    // DEV-only visual-test harness: never initialise Firebase Auth or fetch a token.
+    // The harness module is only imported in DEV, so production never references it.
+    if (import.meta.env.DEV) {
+      const { isVisualTestFixtureActive } = await import("@/dev/visualTestMode");
+      if (isVisualTestFixtureActive()) return null;
+    }
     // Dynamic import keeps the Firebase SDK out of the entry chunk.
     const { getFirebaseAuth } = await import("@/lib/firebase/auth");
     const user = getFirebaseAuth().currentUser;

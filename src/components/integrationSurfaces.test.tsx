@@ -74,7 +74,9 @@ describe("SymbolSearch", () => {
     fireEvent.change(screen.getByRole("combobox"), { target: { value: "nosuch" } });
 
     expect(spy).not.toHaveBeenCalled();
-    await vi.advanceTimersByTimeAsync(300);
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(300);
+    });
     expect(spy).toHaveBeenCalledTimes(1);
   });
 
@@ -157,7 +159,9 @@ describe("HealthPanel", () => {
     globalThis.fetch = spy as unknown as typeof fetch;
 
     render(<HealthPanel />);
-    await vi.advanceTimersByTimeAsync(1);
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(1);
+    });
 
     expect(spy).toHaveBeenCalledTimes(1);
     expect(String(spy.mock.calls[0][0])).toBe("/api/health");
@@ -168,10 +172,14 @@ describe("HealthPanel", () => {
     globalThis.fetch = spy as unknown as typeof fetch;
 
     render(<HealthPanel />);
-    await vi.advanceTimersByTimeAsync(1);
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(1);
+    });
 
     fireEvent.click(screen.getByTitle(/Live upstream probes/i));
-    await vi.advanceTimersByTimeAsync(1);
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(1);
+    });
 
     expect(spy).toHaveBeenCalledTimes(2);
     expect(String(spy.mock.calls[1][0])).toBe("/api/health?deep=1");

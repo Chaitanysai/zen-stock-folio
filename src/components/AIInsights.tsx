@@ -20,6 +20,7 @@ import { isClosedPosition, isOpenPosition } from "@/lib/portfolio/transactionCon
 import { fetchApi, getApiUnavailableMessage } from "@/lib/api";
 
 interface ChatMessage {
+  errorText?: string;
   role: "user" | "assistant";
   content: string;
   ts: number;
@@ -128,7 +129,7 @@ const QUICK = [
 ];
 
 const focusRing = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card";
-const panelClass = "overflow-hidden rounded-[20px] bg-card shadow-sm";
+const panelClass = "overflow-hidden rounded-xl border border-border/60 bg-card";
 
 function TypingDots() {
   return (
@@ -195,7 +196,6 @@ export default function AIInsights({ stocks, trades = [], reportingFx = null }: 
   const [analysis, setAnalysis] = useState<string | null>(null);
   const [analysisLoading, setAnalysisLoading] = useState(false);
   const [analysisError, setAnalysisError] = useState<string | null>(null);
-  const [chatError, setChatError] = useState<string | null>(null);
 
   const chatEndRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
@@ -243,7 +243,6 @@ export default function AIInsights({ stocks, trades = [], reportingFx = null }: 
     setChatHistory(history);
     setInput("");
     setChatLoading(true);
-    setChatError(null);
     if (inputRef.current) inputRef.current.style.height = "auto";
 
     try {
@@ -266,9 +265,9 @@ export default function AIInsights({ stocks, trades = [], reportingFx = null }: 
       const message = error instanceof Error && error.message
         ? error.message
         : getApiUnavailableMessage("AI analysis");
-      setChatError(message);
       setChatHistory((prev) => [...prev, {
         role: "assistant",
+        errorText: message,
         content: `Error: ${message}\n\nCheck that the AI API is reachable and that the required server environment variables are set.`,
         ts: Date.now(),
       }]);
@@ -279,7 +278,7 @@ export default function AIInsights({ stocks, trades = [], reportingFx = null }: 
   }, [input, chatHistory, chatLoading, ctx]);
 
   const handleKey = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
-    if (e.key === "Enter" && !e.shiftKey) {
+    if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
       e.preventDefault();
       sendMessage();
     }
@@ -305,8 +304,9 @@ export default function AIInsights({ stocks, trades = [], reportingFx = null }: 
                 type="button"
                 onClick={fetchAnalysis}
                 aria-label="Refresh portfolio analysis"
+                disabled={analysisLoading}
                 title="Refresh portfolio analysis"
-                className={`flex h-9 w-9 items-center justify-center rounded-lg border border-border/70 bg-background/50 text-primary transition-colors hover:bg-accent disabled:opacity-50 ${focusRing}`}
+                className={`flex h-9 w-9 items-center justify-center rounded-md border border-border/70 bg-background/50 text-primary transition-colors hover:bg-accent disabled:opacity-50 ${focusRing}`}
               >
                 <RefreshCw size={15} className={analysisLoading ? "motion-safe:animate-spin" : ""} aria-hidden="true" />
               </button>
@@ -317,7 +317,7 @@ export default function AIInsights({ stocks, trades = [], reportingFx = null }: 
                 aria-expanded={analysisOpen}
                 aria-controls={analysisId}
                 title={analysisOpen ? "Collapse portfolio analysis" : "Expand portfolio analysis"}
-                className={`flex h-9 w-9 items-center justify-center rounded-lg border border-border/70 bg-background/50 text-muted-foreground transition-colors hover:bg-accent hover:text-foreground ${focusRing}`}
+                className={`flex h-9 w-9 items-center justify-center rounded-md border border-border/70 bg-background/50 text-muted-foreground transition-colors hover:bg-accent hover:text-foreground ${focusRing}`}
               >
                 {analysisOpen
                   ? <ChevronUp size={15} aria-hidden="true" />
@@ -334,7 +334,7 @@ export default function AIInsights({ stocks, trades = [], reportingFx = null }: 
                   <span className="text-sm text-muted-foreground">Analysing your portfolio…</span>
                 </div>
               ) : analysisError ? (
-                <div className="rounded-lg border border-loss/30 bg-loss/10 p-3.5" role="alert">
+                <div className="rounded-xl border border-loss/30 bg-loss/10 p-3.5" role="alert">
                   <p className="text-sm font-semibold text-loss">Analysis failed</p>
                   <p className="mt-1 text-sm leading-5 text-muted-foreground">{analysisError}</p>
                   <button
@@ -364,7 +364,7 @@ export default function AIInsights({ stocks, trades = [], reportingFx = null }: 
                   key={label}
                   onClick={() => sendMessage(prompt)}
                   disabled={chatLoading}
-                  className={`flex min-h-11 items-center gap-2.5 rounded-lg border border-border/60 bg-muted/40 px-3 py-2 text-left text-sm font-medium text-card-foreground transition-colors hover:border-primary/30 hover:bg-accent disabled:cursor-not-allowed disabled:opacity-50 ${focusRing}`}
+                  className={`flex min-h-11 items-center gap-2.5 rounded-md border border-border/60 bg-muted/40 px-3 py-2 text-left text-sm font-medium text-card-foreground transition-colors hover:border-primary/30 hover:bg-accent disabled:cursor-not-allowed disabled:opacity-50 ${focusRing}`}
                 >
                   <Icon size={15} className="shrink-0 text-primary" aria-hidden="true" />
                   <span className="leading-5">{label}</span>
@@ -377,7 +377,7 @@ export default function AIInsights({ stocks, trades = [], reportingFx = null }: 
         <Panel>
           <div className="p-4 sm:px-5">
             <h2 className="mb-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">Context sent to AI</h2>
-            <pre className="max-h-40 overflow-y-auto whitespace-pre-wrap rounded-lg border border-border/60 bg-muted/35 p-3 font-mono text-xs leading-5 text-muted-foreground tabular-nums">
+            <pre className="max-h-40 overflow-y-auto whitespace-pre-wrap [overflow-wrap:anywhere] rounded-xl border border-border/60 bg-muted/35 p-3 font-mono text-xs leading-5 text-muted-foreground tabular-nums">
               {ctx}
             </pre>
           </div>
@@ -392,7 +392,7 @@ export default function AIInsights({ stocks, trades = [], reportingFx = null }: 
               <h2 className="text-sm font-semibold text-card-foreground">Stock AI Chat</h2>
               <div className="mt-1 flex items-center gap-1.5">
                 <span className="inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-profit" aria-hidden="true" />
-                <p className="truncate text-xs text-muted-foreground">Portfolio-aware · Ask anything about stocks</p>
+                <p className="text-xs text-muted-foreground">Portfolio-aware · Ask anything about stocks</p>
               </div>
             </div>
           </div>
@@ -401,10 +401,10 @@ export default function AIInsights({ stocks, trades = [], reportingFx = null }: 
               type="button"
               onClick={() => {
                 setChatHistory([]);
-                setChatError(null);
               }}
               aria-label="Clear chat"
-              className={`flex h-9 shrink-0 items-center gap-1.5 rounded-lg border border-loss/25 bg-loss/10 px-3 text-xs font-semibold text-loss transition-colors hover:bg-loss/15 ${focusRing}`}
+              disabled={chatLoading}
+              className={`flex h-9 shrink-0 items-center gap-1.5 rounded-md border border-loss/25 bg-loss/10 px-3 text-xs font-semibold text-loss transition-colors hover:bg-loss/15 disabled:cursor-not-allowed disabled:opacity-50 ${focusRing}`}
             >
               <Trash2 size={13} aria-hidden="true" /> Clear
             </button>
@@ -419,12 +419,12 @@ export default function AIInsights({ stocks, trades = [], reportingFx = null }: 
           aria-relevant="additions text"
         >
           {chatHistory.length === 0 && !chatLoading && (
-            <div className="flex h-full flex-col items-center justify-center gap-4 px-5 py-10 text-center">
+            <div className="flex h-full flex-col items-center justify-center gap-3 px-4 py-6 text-center">
               <div className="flex h-14 w-14 items-center justify-center rounded-xl border border-primary/20 bg-primary/10 text-primary">
                 <Sparkles size={24} aria-hidden="true" />
               </div>
               <div>
-                <h3 className="text-base font-semibold text-card-foreground">Ask me anything</h3>
+                <h3 className="text-base font-bold text-card-foreground">Ask me anything</h3>
                 <p className="mt-1.5 max-w-md text-sm leading-6 text-muted-foreground">
                   I know your portfolio. Ask about specific stocks,<br className="hidden sm:block" /> market trends, or trading strategies.
                 </p>
@@ -440,8 +440,10 @@ export default function AIInsights({ stocks, trades = [], reportingFx = null }: 
                 <div className={`mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${isUser ? "bg-primary text-primary-foreground" : "border border-primary/20 bg-primary/10 text-primary"}`}>
                   {isUser ? <User size={14} aria-hidden="true" /> : <Bot size={14} aria-hidden="true" />}
                 </div>
-                <div className={`max-w-[85%] rounded-xl px-3.5 py-2.5 sm:max-w-[80%] ${isUser ? "rounded-tr-sm bg-primary text-primary-foreground shadow-sm" : "rounded-tl-sm border border-border/70 bg-popover/80"}`}>
-                  {isUser
+                <div className={`min-w-0 max-w-[85%] [overflow-wrap:anywhere] rounded-xl px-3.5 py-2.5 sm:max-w-[80%] ${isUser ? "rounded-tr-sm bg-primary text-primary-foreground shadow-sm" : "rounded-tl-sm border border-border/70 bg-popover/80"}`}>
+                  {msg.errorText ? (
+                    <p role="alert" className="text-sm font-medium text-loss">{msg.errorText}</p>
+                  ) : isUser
                     ? <p className="whitespace-pre-wrap text-sm leading-6 text-primary-foreground">{msg.content}</p>
                     : <MDContent content={msg.content} />}
                   <time className={`mt-1 block text-xs tabular-nums ${isUser ? "text-right text-primary-foreground/70" : "text-left text-muted-foreground"}`} dateTime={new Date(msg.ts).toISOString()}>
@@ -467,12 +469,7 @@ export default function AIInsights({ stocks, trades = [], reportingFx = null }: 
         </div>
 
         <div className="shrink-0 border-t border-border/60 p-3 sm:px-4">
-          {chatError && (
-            <div className="mb-2 rounded-lg border border-loss/25 bg-loss/10 px-3 py-2 text-sm text-loss" role="alert">
-              {chatError}
-            </div>
-          )}
-          <div className="flex items-end gap-2 rounded-xl border border-border/70 bg-popover/60 p-2 focus-within:ring-2 focus-within:ring-ring/40">
+          <div className="flex items-end gap-2 rounded-xl border border-border/70 bg-popover/60 p-2 transition-colors focus-within:border-primary/50 focus-within:ring-2 focus-within:ring-ring/40">
             <label htmlFor={inputId} className="sr-only">Message Stock AI</label>
             <textarea
               id={inputId}
@@ -480,10 +477,10 @@ export default function AIInsights({ stocks, trades = [], reportingFx = null }: 
               value={input}
               onChange={(e) => setInput(e.target.value)}
               onKeyDown={handleKey}
-              placeholder="Ask about your stocks, market trends, trading ideas…"
+              placeholder="Ask about your portfolio…"
               rows={1}
               disabled={chatLoading}
-              className="max-h-24 min-h-10 flex-1 resize-none self-center overflow-auto border-0 bg-transparent px-2 py-2 font-sans text-sm leading-6 text-foreground outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-60"
+              className="max-h-24 min-h-10 min-w-0 flex-1 resize-none self-center overflow-auto border-0 bg-transparent px-2 py-2 font-sans text-sm leading-6 text-foreground outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-60"
               onInput={(e) => {
                 const target = e.currentTarget;
                 target.style.height = "auto";
@@ -496,7 +493,7 @@ export default function AIInsights({ stocks, trades = [], reportingFx = null }: 
               disabled={!input.trim() || chatLoading}
               aria-label="Send message"
               title="Send message"
-              className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground shadow-sm transition-colors hover:bg-primary/90 disabled:cursor-not-allowed disabled:border disabled:border-border/70 disabled:bg-muted disabled:text-muted-foreground disabled:shadow-none ${focusRing}`}
+              className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-primary text-primary-foreground shadow-sm transition-colors hover:bg-primary/90 disabled:cursor-not-allowed disabled:border disabled:border-border/70 disabled:bg-muted disabled:text-muted-foreground disabled:shadow-none ${focusRing}`}
             >
               <Send size={16} aria-hidden="true" />
             </button>

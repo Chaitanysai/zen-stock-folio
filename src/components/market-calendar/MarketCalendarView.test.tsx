@@ -1,6 +1,6 @@
 import React from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { render, screen, waitFor } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("@/lib/auth/token", () => ({
@@ -204,7 +204,7 @@ describe("MarketCalendarView index switching (9.1)", () => {
     // the Indian reading: the date spelled "3 November 2026", the close grouped
     // Indian-style as 23,43,567.89, the symbol ₹.
     const indianDay = await screen.findByRole("gridcell", { name: /^3 November 2026/ });
-    indianDay.click();
+    fireEvent.click(indianDay);
     await waitFor(() => {
       expect(document.body.textContent).toMatch(/23,43,567\.89/);
     });
@@ -212,7 +212,7 @@ describe("MarketCalendarView index switching (9.1)", () => {
 
     // Now switch to the US index — one click, one act.
     const us = screen.getByRole("radio", { name: /S&P 500/ });
-    us.click();
+    fireEvent.click(us);
 
     await waitFor(() => {
       expect(us.getAttribute("aria-checked")).toBe("true");
@@ -228,7 +228,7 @@ describe("MarketCalendarView index switching (9.1)", () => {
     // is part of what the switch must change, so this lookup is itself an
     // assertion that the locale followed the index.
     const usDay = await screen.findByRole("gridcell", { name: /^November 3, 2026/ });
-    usDay.click();
+    fireEvent.click(usDay);
 
     await waitFor(() => {
       expect(String(fetchMock.mock.calls.at(-1)![0])).toContain("index=SP500");
@@ -247,10 +247,10 @@ describe("MarketCalendarView index switching (9.1)", () => {
   it("drops the open detail when the index changes, so no stale figure survives", async () => {
     renderView();
     const day = await screen.findByRole("gridcell", { name: /^3 November 2026/ });
-    day.click();
+    fireEvent.click(day);
     await waitFor(() => expect(document.body.textContent).toMatch(/23,43,567\.89/));
 
-    screen.getByRole("radio", { name: /S&P 500/ }).click();
+    fireEvent.click(screen.getByRole("radio", { name: /S&P 500/ }));
 
     // A panel describing NIFTY's 4 November under the S&P 500's heading would be
     // the same class of error as a fabricated number.
@@ -267,7 +267,7 @@ describe("MarketCalendarView index switching (9.1)", () => {
     // Re-clicking the already-selected index must not re-report, so the view is
     // not asked to tear down and rebuild a month that has not changed.
     const callsBefore = fetchMock.mock.calls.length;
-    screen.getByRole("radio", { name: /NIFTY 50/ }).click();
+    fireEvent.click(screen.getByRole("radio", { name: /NIFTY 50/ }));
     expect(fetchMock.mock.calls.length).toBe(callsBefore);
   });
 });

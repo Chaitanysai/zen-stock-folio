@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import { beforeEach, describe, expect, it } from "vitest";
 import AccentPicker from "./AccentPicker";
 import { ACCENT_STORAGE_KEY } from "@/lib/theme/accent";
@@ -21,8 +21,10 @@ describe("AccentPicker", () => {
     expect(teal).toHaveAttribute("aria-checked", "true");
     expect(localStorage.getItem(ACCENT_STORAGE_KEY)).toBe("teal");
     expect(document.documentElement.style.getPropertyValue("--primary")).toBe("174 72% 27%");
-    document.documentElement.className = "dark";
-    await new Promise((r) => setTimeout(r, 0));
+    await act(async () => {
+      document.documentElement.className = "dark";
+      await Promise.resolve();
+    });
     expect(document.documentElement.style.getPropertyValue("--primary")).toBe("174 72% 40%");
     stop();
   });

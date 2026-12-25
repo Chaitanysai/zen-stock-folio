@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import PriceAlerts from "./PriceAlerts";
 import type { PriceAlert } from "@/data/sampleData";
@@ -73,12 +73,14 @@ describe("PriceAlerts monitoring limitation", () => {
 });
 
 describe("PriceAlerts creation", () => {
-  it("creates a normalized alert through onAddAlert", () => {
+  it("creates a normalized alert through onAddAlert", async () => {
     const { onAddAlert } = setup([]);
+    onAddAlert.mockResolvedValueOnce(true);
 
     const dialog = openAddDialog();
     fillAlert(dialog, " reliance ", "2700");
     fireEvent.click(within(dialog).getByRole("button", { name: "Create Alert" }));
+    await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
 
     expect(onAddAlert).toHaveBeenCalledTimes(1);
     expect(onAddAlert).toHaveBeenCalledWith(

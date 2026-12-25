@@ -114,7 +114,7 @@ function CloseBarCardBase({ symbol, name, market = "NSE", currency = "INR", lazy
       height: CHART_HEIGHT,
       ...themed,
       layout: { ...themed.layout, background: { type: ColorType.Solid, color: "transparent" }, attributionLogo: false },
-      grid: { horzLines: { color: initial.grid }, vertLines: { visible: false } },
+      grid: { horzLines: { color: chartColorWithAlpha(initial.grid, 0.45) }, vertLines: { visible: false } },
       rightPriceScale: { borderVisible: false },
       timeScale: { ...axis.timeScale, borderVisible: false },
       localization: axis.localization,
@@ -198,7 +198,7 @@ function CloseBarCardBase({ symbol, name, market = "NSE", currency = "INR", lazy
     const volumeSeries = volumeSeriesRef.current;
     if (!visible || !chart || !closeSeries || !volumeSeries || !hostRef.current) return;
 
-    chart.applyOptions({ ...chartThemeOptions(colors), grid: { horzLines: { color: colors.grid }, vertLines: { visible: false } } });
+    chart.applyOptions({ ...chartThemeOptions(colors), grid: { horzLines: { color: chartColorWithAlpha(colors.grid, 0.45) }, vertLines: { visible: false } } });
 
     if (status !== "ready" || !envelope || candles.length === 0) {
       closeSeries.setData([]);

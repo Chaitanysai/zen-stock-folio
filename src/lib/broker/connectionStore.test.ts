@@ -49,6 +49,20 @@ beforeEach(() => {
   firestore.serverTimestamp.mockReturnValue("__serverTimestamp__");
 });
 
+it.each(["fixture", "fixture-loss"])("keeps %s broker reads and writes offline", async variant => {
+  const original = window.location.href;
+  window.history.replaceState({}, "", "/?visualTest=" + variant);
+  try {
+    await expect(loadBrokerConnection(UID)).resolves.toEqual({ status: "ok", connection: null });
+    await expect(saveBrokerConnection(UID, sealed)).resolves.toMatch(/disabled/);
+    await expect(markBrokerSynced(UID, sealed.expiresAt)).resolves.toMatch(/disabled/);
+    await expect(clearBrokerConnection(UID)).resolves.toMatch(/disabled/);
+    expect(firestore.doc).not.toHaveBeenCalled();
+  } finally {
+    window.history.replaceState({}, "", original);
+  }
+});
+
 describe("loadBrokerConnection", () => {
   it("reports a missing document as not connected", async () => {
     firestore.getDoc.mockResolvedValue(missing());

@@ -32,6 +32,18 @@ describe("AIInsights accessibility", () => {
     vi.restoreAllMocks();
   });
 
+  it("announces a failed reply only once and allows another question", async () => {
+    render(<AIInsights stocks={[stock]} />);
+    await screen.findByText("Analysis complete");
+    fetchApiMock.mockRejectedValueOnce(new Error("Service unavailable"));
+    const input = screen.getByLabelText("Message Stock AI");
+    fireEvent.change(input, { target: { value: "Show risks" } });
+    fireEvent.keyDown(input, { key: "Enter" });
+    expect(await screen.findByRole("alert")).toHaveTextContent("Service unavailable");
+    expect(screen.getAllByText(/Service unavailable/)).toHaveLength(1);
+    expect(input).toBeEnabled();
+  });
+
   it("names the analysis and chat controls", () => {
     render(<AIInsights stocks={[]} />);
 
@@ -152,8 +164,10 @@ describe("AIInsights chat", () => {
     const body = JSON.parse(fetchApiMock.mock.calls[0][1].body);
     expect(body.portfolioContext).toBe(text);
     expect(body.portfolioSummary).toBe(text);
+    fetchApiMock.mockResolvedValueOnce({ response: "Coverage checked" });
     fireEvent.change(screen.getByLabelText("Message Stock AI"),{target:{value:"Coverage?"}});
     fireEvent.click(screen.getByRole("button",{name:"Send message"}));
+    await screen.findByText("Coverage checked");
     expect(JSON.parse(fetchApiMock.mock.calls.at(-1)![1].body).portfolioContext).toBe(text);
   });
 });

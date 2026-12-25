@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import type { PortfolioStock } from "@/data/sampleData";
 import TradeJournal from "./TradeJournal";
@@ -23,8 +23,8 @@ describe("TradeJournal empty state", () => {
 });
 
 describe("TradeJournal editor", () => {
-  it("associates each journal field with its visible label and preserves saving", () => {
-    const onUpdateNotes = vi.fn();
+  it("associates each journal field with its visible label and preserves saving", async () => {
+    const onUpdateNotes = vi.fn().mockResolvedValueOnce(true);
     render(<TradeJournal stocks={[stock]} onUpdateNotes={onUpdateNotes} />);
 
     fireEvent.click(screen.getByRole("button", { name: "Add Notes" }));
@@ -38,6 +38,7 @@ describe("TradeJournal editor", () => {
     expect(within(dialog).getAllByRole("textbox")).toHaveLength(4);
 
     fireEvent.click(within(dialog).getByRole("button", { name: "Save Journal Entry" }));
+    await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
     expect(onUpdateNotes).toHaveBeenCalledWith("RELIANCE", {
       tradeReason: "Breakout above resistance",
     });

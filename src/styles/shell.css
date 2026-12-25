@@ -20,7 +20,7 @@ body:has(.shell){overflow:clip}
   margin-bottom:var(--pad);
   overflow-y:auto;
   overscroll-behavior:contain;
-  border-radius:var(--radius-card);
+  border-radius:var(--radius-chrome);
   background:var(--bg-card);
   box-shadow:var(--sh-1);
   scrollbar-width:thin;
@@ -88,7 +88,7 @@ body:has(.shell){overflow:clip}
   padding:0 var(--space-intermediate) 0 var(--space-section);
   background:var(--bg-card);
   box-shadow:var(--sh-1);
-  border-radius:var(--radius-card);
+  border-radius:var(--radius-chrome);
   gap:var(--space-base);
 }
 .shell-header h1 {

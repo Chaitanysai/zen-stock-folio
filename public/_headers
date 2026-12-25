@@ -30,11 +30,11 @@
   #       that matters. TODO: identify the dependency, drop it or patch it,
   #       then remove 'unsafe-eval'.
   #   style-src  'unsafe-inline'   — React inline styles + Tailwind runtime
-  #   fonts      googleapis/gstatic — the two stylesheets in src/index.css
+  #   fonts      'self' only — Manrope is self-hosted from /fonts (src/index.css)
   #   img-src    https:             — news thumbnails come from third-party hosts
   #   connect-src 'self' + Google   — /api/*, Firestore, Identity Toolkit
   #   frame-src  firebaseapp/google  — Firebase auth iframe, reCAPTCHA
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-eval' https://apis.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com https://securetoken.googleapis.com; frame-src 'self' https://*.firebaseapp.com https://accounts.google.com https://www.google.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-eval' https://apis.google.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https:; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com https://securetoken.googleapis.com; frame-src 'self' https://*.firebaseapp.com https://accounts.google.com https://www.google.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
 
 # Vite emits content-hashed filenames, so assets are safe to cache forever.
 /assets/*
