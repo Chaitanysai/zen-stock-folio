@@ -53,7 +53,7 @@ describe("API security middleware", () => {
   });
 
   it("secures a 403 identity denial", async () => {
-    stubIdentity("user-2", { invited: false });
+    stubIdentity("user-2", true, { invited: false });
     const env = makeEnv();
     const request = authedRequest(accessUrl, undefined, "good-token", "GET");
     const res = await run(request, () => accessGet({ request, env, params: {} }), env);

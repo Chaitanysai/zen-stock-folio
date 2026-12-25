@@ -115,7 +115,7 @@ interface YahooChartPayload {
       indicators?: {
         quote?: Array<{ close?: Array<number | null> | null }>;
       };
-    } | null>;
+    } | null> | null;
     error?: { code?: string; description?: string } | null;
   };
 }

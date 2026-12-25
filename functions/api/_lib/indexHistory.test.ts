@@ -40,7 +40,7 @@ const chartBody = (
 });
 
 const stubFetch = (body: unknown, status = 200) => {
-  const mock = vi.fn(async () => upstreamJson(body, status));
+  const mock = vi.fn(async (_input: RequestInfo | URL, _init?: RequestInit) => upstreamJson(body, status));
   vi.stubGlobal("fetch", mock);
   return mock;
 };

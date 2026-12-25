@@ -53,6 +53,10 @@ export type StatementEvidence = Readonly<{
 }>;
 export type EvidenceLedger = { readonly version: 1; readonly statements: readonly StatementEvidence[] };
 
+type ParsedLedgerColumn = { raw?: unknown; key?: unknown; field?: unknown; meaning?: unknown };
+type ParsedLedgerRow = { number?: unknown; links?: unknown; reported?: unknown; values?: unknown; kind?: unknown; errors?: unknown };
+type ParsedLedgerBlock = { sheet?: unknown; header?: unknown; columns?: unknown; rows?: unknown };
+
 export function validLedger(value: unknown): value is EvidenceLedger {
   const ledger = value as Partial<EvidenceLedger> | null;
   if (ledger?.version !== 1 || !Array.isArray(ledger.statements)) return false;
@@ -65,22 +69,23 @@ export function validLedger(value: unknown): value is EvidenceLedger {
           typeof s.payload !== "string" || ![s.charges,s.adjustments].every(n=>n===undefined||Number.isFinite(n))) return false;
       ids.add(s.id);
       const blocks = JSON.parse(s.payload);
-      return Array.isArray(blocks) && blocks.length > 0 && blocks.every(b => {
-        if (!b || typeof b.sheet !== "string" || !Number.isSafeInteger(b.header) || b.header < 1 ||
-            !Array.isArray(b.columns) || b.columns.length === 0 ||
-            !b.columns.every(c => c && typeof c.raw === "string" && typeof c.key === "string" &&
+      return Array.isArray(blocks) && blocks.length > 0 && blocks.every((b: ParsedLedgerBlock | null) => {
+        if (!b || typeof b.sheet !== "string" || !Number.isSafeInteger(b.header) || (b.header as number) < 1) return false;
+        if (!Array.isArray(b.columns) || b.columns.length === 0) return false;
+        if (!b.columns.every((c: ParsedLedgerColumn | null) => c && typeof c.raw === "string" && typeof c.key === "string" &&
               (c.field === null || typeof c.field === "string") &&
-              typeof c.meaning === "string" && c.meaning.length > 0) ||
-            !Array.isArray(b.rows) || b.rows.length === 0) return false;
+              typeof c.meaning === "string" && c.meaning.length > 0)) return false;
+        if (!Array.isArray(b.rows) || b.rows.length === 0) return false;
+        const columns = b.columns;
         const rowNumbers = new Set<number>();
-        return b.rows.every(r => {
-          if (!r || !Number.isSafeInteger(r.number) || r.number < 1 || rowNumbers.has(r.number)) return false;
-          rowNumbers.add(r.number);
-          return (r.links === undefined || Array.isArray(r.links) && r.links.every(l => typeof l === "string")) &&
+        return b.rows.every((r: ParsedLedgerRow | null) => {
+          if (!r || !Number.isSafeInteger(r.number) || (r.number as number) < 1 || rowNumbers.has(r.number as number)) return false;
+          rowNumbers.add(r.number as number);
+          return (r.links === undefined || Array.isArray(r.links) && r.links.every((l: unknown) => typeof l === "string")) &&
             (r.reported === undefined || Number.isFinite(r.reported)) &&
-            Array.isArray(r.values) && r.values.length === b.columns.length &&
-            r.values.every(v => v === null || typeof v === "string" || typeof v === "boolean" || Number.isFinite(v)) &&
-            typeof r.kind === "string" && Array.isArray(r.errors) && r.errors.every(e => typeof e === "string");
+            Array.isArray(r.values) && r.values.length === columns.length &&
+            r.values.every((v: unknown) => v === null || typeof v === "string" || typeof v === "boolean" || Number.isFinite(v)) &&
+            typeof r.kind === "string" && Array.isArray(r.errors) && r.errors.every((e: unknown) => typeof e === "string");
         });
       });
     });
