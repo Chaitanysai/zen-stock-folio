@@ -1,0 +1,70 @@
+{
+  "phase": "10.9C",
+  "verifiedAt": "2026-12-24T11:05:00Z",
+  "workbook": "Stocks_PnL_Report_****6467_01-11-2023_23-12-2026.xlsx",
+  "zipEntryCount": 10,
+  "allCrcOk": true,
+  "generator": "Apache POI",
+  "coreXmlCreated": "2026-12-24T10:49:26Z",
+  "sharedStrings": { "present": true, "countAttr": 2191, "uniqueCountAttr": 466, "parsed": 466 },
+  "customNumFmts": [],
+  "cellXfsCount": 3,
+  "sheets": [
+    {
+      "name": "Trade Level",
+      "sheetId": "1",
+      "xmlPath": "xl/worksheets/sheet1.xml",
+      "declaredDimension": "A1:K403",
+      "actualBounds": "A1:K403",
+      "actualRowSpan": 403,
+      "populatedRowCount": 394,
+      "actualColSpan": 11,
+      "totalCellElements": 4109,
+      "populatedCells": 3839,
+      "emptyCells": 270,
+      "cellTypes": { "s": 1887, "n": 2222 },
+      "formulasCount": 0,
+      "errorCells": [],
+      "mergedCells": [],
+      "hiddenRows": [],
+      "hiddenCols": [],
+      "sections": {
+        "realisedHeaderRow": 27,
+        "realisedDataRows": "28..394 (367 rows)",
+        "unrealisedHeaderRow": 398,
+        "unrealisedDataRows": "399 (1 row)"
+      },
+      "realisedHeaders": ["Stock name", "ISIN", "Quantity", "Buy date", "Buy price", "Buy value", "Sell date", "Sell price", "Sell value", "Realised P&L", "Remark"],
+      "unrealisedHeaders": ["Stock name", "ISIN", "Quantity", "Buy date", "Buy price", "Buy value", "Closing date", "Closing price", "Closing value", "Unrealised P&L", "Remark"]
+    },
+    {
+      "name": "Scrip Level",
+      "sheetId": "2",
+      "xmlPath": "xl/worksheets/sheet2.xml",
+      "declaredDimension": "A1:I150",
+      "actualBounds": "A1:I150",
+      "actualRowSpan": 150,
+      "populatedRowCount": 147,
+      "actualColSpan": 9,
+      "totalCellElements": 1299,
+      "populatedCells": 1299,
+      "emptyCells": 0,
+      "cellTypes": { "s": 304, "n": 994, "e": 1 },
+      "formulasCount": 0,
+      "errorCells": [{ "ref": "I49", "rawXml": "<c r=\"I49\" s=\"2\" t=\"e\"><v>#NUM!</v></c>", "hasFormula": false, "cause": "0/0 percentage on rights-issue row INE549A20018 (buy=0, sell=0, pnl=0)" }],
+      "mergedCells": [],
+      "hiddenRows": [],
+      "hiddenCols": [],
+      "sections": {
+        "realisedHeaderRow": 3,
+        "realisedDataRows": "4..143 (140 rows)",
+        "realisedTotalRow": 144,
+        "unrealisedHeaderRow": 148,
+        "unrealisedDataRows": "149 (1 row)",
+        "unrealisedTotalRow": 150
+      },
+      "realisedHeaders": ["Stock name", "ISIN", "Quantity", "Avg Buy price", "Buy value", "Avg Sell price", "Sell value", "Realised P&L", "Realised P&L %"],
+      "unrealisedHeaders": ["Stock name", "ISIN", "Quantity", "Avg Buy price", "Buy value", "Closing price", "Closing value", "Unrealised P&L", "Unrealised P&L %"]
+    }
+  ]
+}

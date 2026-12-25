@@ -1,0 +1,509 @@
+{
+  "observations": [],
+  "visual": [
+    {
+      "width": 1440,
+      "theme": "light",
+      "section": "overview",
+      "dpr": 1,
+      "actualTheme": "light",
+      "overflow": 0,
+      "main": 0,
+      "heads": 10,
+      "clipped": 0,
+      "gutter": 0,
+      "colors": {
+        "teal": "174 72% 27%",
+        "ember": "24 86% 37%",
+        "emerald": "152 62% 29%",
+        "violet": "262 68% 57%",
+        "rose": "344 74% 46%",
+        "blue": "231.33 68.92% 49.22%"
+      },
+      "reduced": true,
+      "warning": true
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "section": "holdings",
+      "dpr": 1,
+      "actualTheme": "light",
+      "overflow": 0,
+      "main": 0,
+      "heads": 1,
+      "clipped": 0,
+      "gutter": 0,
+      "colors": {
+        "teal": "174 72% 27%",
+        "ember": "24 86% 37%",
+        "emerald": "152 62% 29%",
+        "violet": "262 68% 57%",
+        "rose": "344 74% 46%",
+        "blue": "231.33 68.92% 49.22%"
+      },
+      "reduced": true,
+      "warning": true
+    },
+    {
+      "section": "dialog",
+      "width": 1440,
+      "theme": "light",
+      "warning": true,
+      "overflow": 217,
+      "inside": true,
+      "visible": true,
+      "focus": true,
+      "outline": "2px solid rgba(0, 0, 0, 0)",
+      "shadow": "rgb(232, 236, 244) 0px 0px 0px 2px, rgb(39, 64, 212) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "description": true,
+      "restored": true
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "section": "overview",
+      "dpr": 1,
+      "actualTheme": "dark",
+      "overflow": 0,
+      "main": 0,
+      "heads": 10,
+      "clipped": 0,
+      "gutter": 0,
+      "colors": {
+        "teal": "174 72% 40%",
+        "ember": "24 86% 48%",
+        "emerald": "152 62% 40%",
+        "violet": "262 68% 68%",
+        "rose": "344 74% 62%",
+        "blue": "229.47 100.00% 74.31%"
+      },
+      "reduced": true,
+      "warning": true
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "section": "holdings",
+      "dpr": 1,
+      "actualTheme": "dark",
+      "overflow": 0,
+      "main": 0,
+      "heads": 1,
+      "clipped": 0,
+      "gutter": 0,
+      "colors": {
+        "teal": "174 72% 40%",
+        "ember": "24 86% 48%",
+        "emerald": "152 62% 40%",
+        "violet": "262 68% 68%",
+        "rose": "344 74% 62%",
+        "blue": "229.47 100.00% 74.31%"
+      },
+      "reduced": true,
+      "warning": true
+    },
+    {
+      "section": "dialog",
+      "width": 1440,
+      "theme": "dark",
+      "warning": true,
+      "overflow": 217,
+      "inside": true,
+      "visible": true,
+      "focus": true,
+      "outline": "2px solid rgba(0, 0, 0, 0)",
+      "shadow": "rgb(7, 11, 22) 0px 0px 0px 2px, rgb(124, 147, 255) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "description": true,
+      "restored": true
+    },
+    {
+      "width": 320,
+      "theme": "light",
+      "section": "overview",
+      "dpr": 1,
+      "actualTheme": "light",
+      "overflow": 0,
+      "main": 0,
+      "heads": 10,
+      "clipped": 0,
+      "gutter": 0,
+      "colors": {
+        "teal": "174 72% 27%",
+        "ember": "24 86% 37%",
+        "emerald": "152 62% 29%",
+        "violet": "262 68% 57%",
+        "rose": "344 74% 46%",
+        "blue": "231.33 68.92% 49.22%"
+      },
+      "reduced": true,
+      "warning": true
+    },
+    {
+      "width": 320,
+      "theme": "light",
+      "section": "holdings",
+      "dpr": 1,
+      "actualTheme": "light",
+      "overflow": 0,
+      "main": 0,
+      "heads": 1,
+      "clipped": 0,
+      "gutter": 0,
+      "colors": {
+        "teal": "174 72% 27%",
+        "ember": "24 86% 37%",
+        "emerald": "152 62% 29%",
+        "violet": "262 68% 57%",
+        "rose": "344 74% 46%",
+        "blue": "231.33 68.92% 49.22%"
+      },
+      "reduced": true,
+      "warning": true
+    },
+    {
+      "section": "dialog",
+      "width": 320,
+      "theme": "light",
+      "warning": true,
+      "overflow": 593,
+      "inside": true,
+      "visible": true,
+      "focus": true,
+      "outline": "2px solid rgba(0, 0, 0, 0)",
+      "shadow": "rgb(232, 236, 244) 0px 0px 0px 2px, rgb(39, 64, 212) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "description": true,
+      "restored": true
+    },
+    {
+      "width": 320,
+      "theme": "dark",
+      "section": "overview",
+      "dpr": 1,
+      "actualTheme": "dark",
+      "overflow": 0,
+      "main": 0,
+      "heads": 10,
+      "clipped": 0,
+      "gutter": 0,
+      "colors": {
+        "teal": "174 72% 40%",
+        "ember": "24 86% 48%",
+        "emerald": "152 62% 40%",
+        "violet": "262 68% 68%",
+        "rose": "344 74% 62%",
+        "blue": "229.47 100.00% 74.31%"
+      },
+      "reduced": true,
+      "warning": true
+    },
+    {
+      "width": 320,
+      "theme": "dark",
+      "section": "holdings",
+      "dpr": 1,
+      "actualTheme": "dark",
+      "overflow": 0,
+      "main": 0,
+      "heads": 1,
+      "clipped": 0,
+      "gutter": 0,
+      "colors": {
+        "teal": "174 72% 40%",
+        "ember": "24 86% 48%",
+        "emerald": "152 62% 40%",
+        "violet": "262 68% 68%",
+        "rose": "344 74% 62%",
+        "blue": "229.47 100.00% 74.31%"
+      },
+      "reduced": true,
+      "warning": true
+    },
+    {
+      "section": "dialog",
+      "width": 320,
+      "theme": "dark",
+      "warning": true,
+      "overflow": 593,
+      "inside": true,
+      "visible": true,
+      "focus": true,
+      "outline": "2px solid rgba(0, 0, 0, 0)",
+      "shadow": "rgb(7, 11, 22) 0px 0px 0px 2px, rgb(124, 147, 255) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "description": true,
+      "restored": true
+    }
+  ],
+  "trace": [
+    {
+      "ledgerBefore": "83d7eba2c0a77f06fe2a01ff3bffd63557e1e8d545437e9cf1af3ecb8856aeb0",
+      "ledgerAfter": "83d7eba2c0a77f06fe2a01ff3bffd63557e1e8d545437e9cf1af3ecb8856aeb0",
+      "files": 1,
+      "seq": "visual",
+      "k": "Z",
+      "count": 42,
+      "before": "04410bb6171661b52349d09b96eef4bf86770ba9de4f7f26fdf319f60f7062dc",
+      "after": "04410bb6171661b52349d09b96eef4bf86770ba9de4f7f26fdf319f60f7062dc",
+      "hero": [],
+      "sale": null
+    },
+    {
+      "ledgerBefore": "abb3e898a22d2cba2136c5a81c465344058ba6b0a348dfd001f6b6f543c2eae0",
+      "ledgerAfter": "abb3e898a22d2cba2136c5a81c465344058ba6b0a348dfd001f6b6f543c2eae0",
+      "files": 2,
+      "seq": "visual",
+      "k": "I",
+      "count": 409,
+      "before": "37b40d360ffb172e2cd14680ba1ccd6928f437a85cf71c005d018a3211ce7908",
+      "after": "37b40d360ffb172e2cd14680ba1ccd6928f437a85cf71c005d018a3211ce7908",
+      "hero": [
+        [
+          "HEROMOTORS",
+          144,
+          "Active",
+          "summary-open-unresolved",
+          14561.28,
+          21951.36,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "HEROMOTORS",
+          144,
+          "Sold Loss",
+          "trade",
+          23572.8,
+          24891.84,
+          -1319.04,
+          null,
+          "2026-10-05",
+          163.7
+        ],
+        [
+          "HEROMOTORS",
+          9,
+          "Sold Profit",
+          "trade",
+          1473.3,
+          1371.96,
+          101.34,
+          null,
+          "2026-09-30",
+          163.7
+        ]
+      ],
+      "sale": null
+    },
+    {
+      "ledgerBefore": "83d7eba2c0a77f06fe2a01ff3bffd63557e1e8d545437e9cf1af3ecb8856aeb0",
+      "ledgerAfter": "83d7eba2c0a77f06fe2a01ff3bffd63557e1e8d545437e9cf1af3ecb8856aeb0",
+      "files": 1,
+      "seq": "visual",
+      "k": "Z",
+      "count": 42,
+      "before": "04410bb6171661b52349d09b96eef4bf86770ba9de4f7f26fdf319f60f7062dc",
+      "after": "04410bb6171661b52349d09b96eef4bf86770ba9de4f7f26fdf319f60f7062dc",
+      "hero": [],
+      "sale": null
+    },
+    {
+      "ledgerBefore": "abb3e898a22d2cba2136c5a81c465344058ba6b0a348dfd001f6b6f543c2eae0",
+      "ledgerAfter": "abb3e898a22d2cba2136c5a81c465344058ba6b0a348dfd001f6b6f543c2eae0",
+      "files": 2,
+      "seq": "visual",
+      "k": "I",
+      "count": 409,
+      "before": "37b40d360ffb172e2cd14680ba1ccd6928f437a85cf71c005d018a3211ce7908",
+      "after": "37b40d360ffb172e2cd14680ba1ccd6928f437a85cf71c005d018a3211ce7908",
+      "hero": [
+        [
+          "HEROMOTORS",
+          144,
+          "Active",
+          "summary-open-unresolved",
+          14561.28,
+          21951.36,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "HEROMOTORS",
+          144,
+          "Sold Loss",
+          "trade",
+          23572.8,
+          24891.84,
+          -1319.04,
+          null,
+          "2026-10-05",
+          163.7
+        ],
+        [
+          "HEROMOTORS",
+          9,
+          "Sold Profit",
+          "trade",
+          1473.3,
+          1371.96,
+          101.34,
+          null,
+          "2026-09-30",
+          163.7
+        ]
+      ],
+      "sale": null
+    },
+    {
+      "ledgerBefore": "83d7eba2c0a77f06fe2a01ff3bffd63557e1e8d545437e9cf1af3ecb8856aeb0",
+      "ledgerAfter": "83d7eba2c0a77f06fe2a01ff3bffd63557e1e8d545437e9cf1af3ecb8856aeb0",
+      "files": 1,
+      "seq": "visual",
+      "k": "Z",
+      "count": 42,
+      "before": "04410bb6171661b52349d09b96eef4bf86770ba9de4f7f26fdf319f60f7062dc",
+      "after": "04410bb6171661b52349d09b96eef4bf86770ba9de4f7f26fdf319f60f7062dc",
+      "hero": [],
+      "sale": null
+    }
+  ],
+  "exports": [],
+  "issues": [],
+  "stored": [
+    {
+      "key": "zerodha",
+      "missing": false,
+      "button": "Import 42 Trades",
+      "alert": false,
+      "charges": "Reported charges ₹2384.1786 · Statement gross ₹-19168.13 · After charges ₹-21552.3086 · Other credits less debits ₹-1113.8782",
+      "warning": false,
+      "stored": 42,
+      "summary": 0,
+      "open": [
+        [
+          "SILVERBEES",
+          122,
+          "open-balance",
+          null
+        ],
+        [
+          "TEMPSENS",
+          80,
+          "open-balance",
+          null
+        ]
+      ]
+    },
+    {
+      "key": "groww",
+      "missing": true,
+      "button": "Import 367 Trades",
+      "alert": true,
+      "charges": "Reported charges ₹12104.17 · Statement gross ₹17546.97 · After charges ₹5442.8",
+      "warning": true,
+      "stored": 409,
+      "summary": 1,
+      "open": [
+        [
+          "SILVERBEES",
+          122,
+          "open-balance",
+          null
+        ],
+        [
+          "TEMPSENS",
+          80,
+          "open-balance",
+          null
+        ],
+        [
+          "HEROMOTORS",
+          144,
+          "summary-open-unresolved",
+          false
+        ]
+      ]
+    },
+    {
+      "key": "zerodha",
+      "missing": false,
+      "button": "Import 42 Trades",
+      "alert": false,
+      "charges": "Reported charges ₹2384.1786 · Statement gross ₹-19168.13 · After charges ₹-21552.3086 · Other credits less debits ₹-1113.8782",
+      "warning": false,
+      "stored": 42,
+      "summary": 0,
+      "open": [
+        [
+          "SILVERBEES",
+          122,
+          "open-balance",
+          null
+        ],
+        [
+          "TEMPSENS",
+          80,
+          "open-balance",
+          null
+        ]
+      ]
+    },
+    {
+      "key": "groww",
+      "missing": true,
+      "button": "Import 367 Trades",
+      "alert": true,
+      "charges": "Reported charges ₹12104.17 · Statement gross ₹17546.97 · After charges ₹5442.8",
+      "warning": true,
+      "stored": 409,
+      "summary": 1,
+      "open": [
+        [
+          "SILVERBEES",
+          122,
+          "open-balance",
+          null
+        ],
+        [
+          "TEMPSENS",
+          80,
+          "open-balance",
+          null
+        ],
+        [
+          "HEROMOTORS",
+          144,
+          "summary-open-unresolved",
+          false
+        ]
+      ]
+    },
+    {
+      "key": "zerodha",
+      "missing": false,
+      "button": "Import 42 Trades",
+      "alert": false,
+      "charges": "Reported charges ₹2384.1786 · Statement gross ₹-19168.13 · After charges ₹-21552.3086 · Other credits less debits ₹-1113.8782",
+      "warning": false,
+      "stored": 42,
+      "summary": 0,
+      "open": [
+        [
+          "SILVERBEES",
+          122,
+          "open-balance",
+          null
+        ],
+        [
+          "TEMPSENS",
+          80,
+          "open-balance",
+          null
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "phase": "10.9F-Stage1",
+  "note": "Specification only — NO new tests written or executed in Stage 1.",
+  "E01_missingOpenDetail": [
+    { "id": "T-E01-01", "input": "Genuine Groww dual-sheet (summary + detail present)", "expected": "HEROMOTORS 144 Active (cost ₹21,951.36, MV ₹14,561.28, unrealised -₹7,390.08); 0 errors; enters confirmed valuation." },
+    { "id": "T-E01-02", "input": "Groww summary row 149 present, Trade Level row 399 deleted", "expected": "BLOCKING error (or unresolved bucket if owner chooses Option B); 366 sales NOT silently accepted with 0 open; zero fabricated BUY date/cost." },
+    { "id": "T-E01-03", "input": "Groww summary row 149 present, Trade Level row 399 qty = 0", "expected": "BLOCKING error naming INE012G01022; excluded open detail never causes silent disappearance." },
+    { "id": "T-E01-04", "input": "Groww summary row 149 present, Trade Level row 399 closing price = '#NUM!'", "expected": "BLOCKING error naming INE012G01022 and '#NUM!'; 0 confirmed open loss concealed." },
+    { "id": "T-E01-05", "input": "Groww summary row 149 qty=145 vs Trade Level row 399 qty=144", "expected": "BLOCKING error; 0 rows confirmed." },
+    { "id": "T-E01-06", "input": "Duplicate open summary rows in Scrip Level for same ISIN", "expected": "BLOCKING error (duplicate/ambiguous open summary); 0 rows confirmed." },
+    { "id": "T-E01-07", "input": "Reversed Trade Level and Scrip Level row order with missing/present row 399", "expected": "Identical outcome to forward order." },
+    { "id": "T-E01-08", "input": "Missing acquisition date on summary-only open balance (Zerodha style)", "expected": "Preserved as entryDate: '', acquisitionDateKnown: false; never replaced with import date." },
+    { "id": "T-E01-09", "input": "Missing acquisition cost or unknown ISIN on summary row", "expected": "Quarantined/excluded from confirmed cost/valuation with explicit warning." }
+  ],
+  "E02_unitPriceConsistency": [
+    { "id": "T-E02-01", "input": "Exact consistency (144 × 152.44 = 21951.36)", "expected": "Accepted into confirmed valuation; 0 errors." },
+    { "id": "T-E02-02", "input": "Tiny float noise (<= 1e-9 INR, genuine Groww max 1.46e-11) & <= ₹0.011 rounding", "expected": "Accepted into confirmed valuation." },
+    { "id": "T-E02-03", "input": "Material mismatch: E399 = 153.44 vs F399 = 21951.36 (diff ₹144.00)", "expected": "BLOCKING error naming calculated ₹22,095.36 vs reported ₹21,951.36 (diff ₹144.00); excluded from confirmed valuation." },
+    { "id": "T-E02-04", "input": "Closed row sellPrice * qty != sellValue by ₹10", "expected": "BLOCKING error / row exclusion; excluded from confirmed realised P&L." },
+    { "id": "T-E02-05", "input": "Listed closed row sellValue - buyValue != realizedPnl by ₹5", "expected": "BLOCKING error / row exclusion; gross/net mismatch disclosed." },
+    { "id": "T-E02-06", "input": "Missing unit price with valid total value (Zerodha aggregate)", "expected": "Accepted; unit price derived as buyValue/qty; statementBasis:'aggregate-sale' or 'open-balance'." },
+    { "id": "T-E02-07", "input": "Zero quantity / zero price / negative price", "expected": "Rejected or rights-issue quarantined; never enters confirmed valuation." },
+    { "id": "T-E02-08", "input": "Currency mismatch (USD column on INR statement)", "expected": "Rejected with currency warning." },
+    { "id": "T-E02-09", "input": "Statement-level charges present alongside gross row P&L", "expected": "Gross row check passes (charges excluded from gross leg check); net shown separately." }
+  ],
+  "E03_identityHeaderCollisions": [
+    { "id": "T-E03-01", "input": "Duplicate identical ['Trade ID', 'Trade ID']", "expected": "Rejected (errors > 0) on both template and statement paths." },
+    { "id": "T-E03-02", "input": "['Trade ID', 'Execution ID'] (10, 11) in both column orders", "expected": "Rejected on BOTH template and statement paths; neither 10 nor 11 chosen." },
+    { "id": "T-E03-03", "input": "['Trade ID', 'Trade.ID'] (10, 11) in both column orders", "expected": "Rejected on BOTH template and statement paths; column-order-independent." },
+    { "id": "T-E03-04", "input": "['Trade ID', 'Fill ID', 'Transaction ID', 'Trade No']", "expected": "Rejected as colliding canonical tradeId headers." },
+    { "id": "T-E03-05", "input": "['Order ID', 'Trade ID'] (two rows share Order ID 'O1', Trade IDs 'T1', 'T2')", "expected": "Accepted — 2 distinct fills preserved." },
+    { "id": "T-E03-06", "input": "Case/whitespace/punctuation variants ('TRADE_ID', ' trade-id ', 'Trade.ID', 'Trade/ID', 'Trade:ID')", "expected": "All normalize identically and trigger duplicate collision." },
+    { "id": "T-E03-07", "input": "['Buy.Value', 'Buy Value'] in both column orders", "expected": "Detected as duplicate buyValue column and rejected (not silently accepted)." },
+    { "id": "T-E03-08", "input": "Blank identity columns + duplicate non-identity economics", "expected": "Handled by existing recordKey dedup." }
+  ],
+  "E04_saleAliasRouting": [
+    { "id": "T-E04-01", "input": "Template + 'Sell Value' = 230", "expected": "classifyLayout -> 'ambiguous'; rejected (stored: 0)." },
+    { "id": "T-E04-02", "input": "Template + 'Sale Value' = 230", "expected": "classifyLayout -> 'ambiguous'; rejected (stored: 0, NOT Active ₹200!)." },
+    { "id": "T-E04-03", "input": "Template + each of: 'Exit Value', 'Sell Amount', 'Sold Value', 'Realised Value', 'Redemption Value', 'Sell Quantity', 'Sold Quantity', 'Sale Quantity', 'Quantity Sold', 'Buy Quantity', 'Purchase Quantity', 'Purchase Value', 'Open Value', 'Previous Closing Price', 'Transaction Type', 'Trade Type', 'Direction'", "expected": "classifyLayout -> 'ambiguous'; rejected (stored: 0)." },
+    { "id": "T-E04-04", "input": "Valid SAMPLE_CSV (with Status, Exit Price, Exit Date, Entry Price, CMP, Quantity, Ticker, Stock Name, ISIN)", "expected": "classifyLayout -> 'template'; accepted cleanly." },
+    { "id": "T-E04-05", "input": "Template with 'Sale Price' + 'Sale Date' and no Status", "expected": "Rejected as ambiguous or missing Status; never becomes Active." },
+    { "id": "T-E04-06", "input": "Template with conflicting 'Buy Quantity'=10 and 'Sell Quantity'=4", "expected": "Rejected as ambiguous/conflicting legs." },
+    { "id": "T-E04-07", "input": "Reversed row order for partial, complete, and over-closure CSVs", "expected": "Identical classification and quantities across orders." }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "phase": "10.9A",
+  "applications": [
+    { "id": "app-indmoney-branch", "location": "E:/Projects/Zen-Stock-Folio/app", "branch": "feat/indmoney-sync", "head": "16cd88ea3e268bf002891566ca4b1b517b293bb8", "hasPositionsEngine": false, "hasStatementImport": false, "hasBrokerImport": false, "role": "Pre-merge INDmoney FIFO sync branch" },
+    { "id": "app-obsidian-pre-7388ae7", "location": "E:/Projects/Zen-Stock-Folio/worktrees/obsidian", "hasPositionsEngine": true, "hasStatementImport": true, "hasBrokerImport": true, "role": "Earlier Nov 3 snapshot before Groww Scrip Level dedup (7388ae7)" },
+    { "id": "app-main-cdd1f44", "location": "Git commit cdd1f44a1bd8fb4699920425a70f873f953f5c64 (also in market-calendar-repair, ui-ux-refinement, indmoney-obsidian, zenfolio-enterprise-ui-redesign)", "hasPositionsEngine": true, "hasStatementImport": true, "hasBrokerImport": true, "role": "Last pre-C2 main-lineage ZenFolio application (2026-12-19)" },
+    { "id": "app-c2-integration", "location": "E:/workspace/ZenFolio-V2-Integration", "branch": "integration/zenfolio-c2", "head": "adc0233", "hasPositionsEngine": false, "hasStatementImport": false, "hasBrokerImport": false, "role": "Orphan C2 baseline promoted by b37a98a" },
+    { "id": "app-v2-release-current", "location": "E:/workspace/ZenFolio-V2-Release", "branch": "release/zenfolio-c2", "head": "d884a58 + uncommitted Phase 9/10/10.5/10.7", "hasPositionsEngine": true, "hasStatementImport": true, "hasBrokerImport": false, "role": "Current V2 application with rebuilt lot reconciliation + Phase 10.7 transactionContract.ts" }
+  ]
+}

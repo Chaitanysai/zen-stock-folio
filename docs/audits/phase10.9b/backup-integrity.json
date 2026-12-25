@@ -1,0 +1,34 @@
+{
+  "phase": "10.9B",
+  "verifiedAt": "2026-12-24T10:35:00Z",
+  "originalFile": {
+    "path": "E:/Projects/Zen-Stock-Folio/app/db_cluster-21-10-2026@15-06-23.backup.gz",
+    "exists": true,
+    "bytes": 47823,
+    "birthtimeIso": "2026-10-26T17:43:20.159Z",
+    "mtimeIso": "2026-10-26T17:43:33.452Z",
+    "sha256Before": "4d9468abaa771bb67665468f9f74f1c41eec21948bd81bec69a4c5f5d9401604",
+    "sha256After": "4d9468abaa771bb67665468f9f74f1c41eec21948bd81bec69a4c5f5d9401604",
+    "unchanged": true
+  },
+  "compression": {
+    "format": "gzip (RFC 1952)",
+    "method": "deflate (0x08)",
+    "magicHex": "1f8b0800000000000003ec3d6973db38",
+    "flags": "0x00 (no FNAME/FCOMMENT/FEXTRA/FHCRC)",
+    "osByte": "0x03 (Unix)",
+    "integrityPass": true,
+    "extractedTo": "%TEMP%/zenfolio-phase-10.9b/backup.extracted (outside repository)",
+    "decompressedBytes": 315436,
+    "decompressedLines": 8260,
+    "decompressedSha256": "620654cc1859fed2246fa5a9b455d8bcb05d16bfd088e47e5c542644ba55e4b9",
+    "dumpFooterPresent": true,
+    "dumpFooterLine": 8257,
+    "dumpFooterText": "-- PostgreSQL database cluster dump complete"
+  },
+  "encryption": {
+    "archiveEncrypted": false,
+    "passwordProtected": false,
+    "note": "Standard unencrypted gzip containing plain-text UTF-8 PostgreSQL cluster SQL dump. No password bypass attempted or needed. auth.users contains an encrypted_password column hash (not inspected or emitted)."
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "lockHash": "3c84d2cfa121cba8ac0555af76f0f0826f9944b200689214abfd6203fb2f3c26",
+  "unchanged": true,
+  "xlsx": {
+    "version": "0.20.3",
+    "source": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz",
+    "digest": "sha512-oLDq3jw7AcLqKWH2AhCpVTZl8mf6X2YReP+Neh0SJUzV/BdZYjth94tG5toiMB1PPrYtxOCfaoUCkvtuH+3AJA==",
+    "verified": true,
+    "files": 26,
+    "mismatch": []
+  },
+  "checked": 721,
+  "mismatch": [],
+  "missingRequired": [],
+  "optionalAbsent": 58,
+  "versions": {
+    "node_modules/@tailwindcss/typography": [
+      "0.5.20",
+      true
+    ],
+    "node_modules/@tailwindcss/typography/node_modules/postcss-selector-parser": [
+      "6.0.10",
+      true
+    ],
+    "node_modules/cross-spawn": [
+      "7.1.2",
+      true
+    ],
+    "node_modules/postcss-selector-parser": [
+      "6.1.6",
+      false
+    ],
+    "node_modules/vite": [
+      "6.4.6",
+      true
+    ],
+    "node_modules/vitest": [
+      "4.1.12",
+      true
+    ],
+    "node_modules/websocket-driver": [
+      "0.8.3",
+      false
+    ],
+    "node_modules/xlsx": [
+      "0.20.3",
+      false
+    ]
+  },
+  "npm": {
+    "info": 0,
+    "low": 0,
+    "moderate": 2,
+    "high": 0,
+    "critical": 0,
+    "total": 2
+  },
+  "production": {
+    "info": 0,
+    "low": 0,
+    "moderate": 0,
+    "high": 0,
+    "critical": 0,
+    "total": 0
+  }
+}

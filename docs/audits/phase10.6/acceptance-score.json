@@ -1,0 +1,45 @@
+{
+  "verdict": "FAIL",
+  "minimum": 95,
+  "score": 83,
+  "points": {
+    "visual": [
+      24,
+      25
+    ],
+    "functional": [
+      16,
+      20
+    ],
+    "financial": [
+      13,
+      20
+    ],
+    "accessibility": [
+      13,
+      15
+    ],
+    "engineering": [
+      9,
+      10
+    ],
+    "securityRelease": [
+      8,
+      10
+    ]
+  },
+  "mandatory": {
+    "antiAiSlop": "PASS",
+    "financialIntegrity": "FAIL",
+    "securityClearance": "NOT VERIFIED for release. Tested local security checks passed.",
+    "repositoryPreservation": "PASS for observable paths and archives",
+    "openSpecGovernance": "FAIL",
+    "zeroUnresolvedP0P1": "FAIL"
+  },
+  "unresolvedP1": [
+    "F106-01",
+    "F106-02",
+    "F106-03"
+  ],
+  "releaseAuthorized": false
+}

@@ -1,0 +1,236 @@
+{
+  "scope": "Local implementation engineering runs. No independent acceptance.",
+  "runs": [
+    {
+      "id": "before",
+      "command": "node node_modules/vitest/vitest.mjs run --maxWorkers=3 src/lib/statement109d.test.ts",
+      "exitCode": 1,
+      "log": "before.log",
+      "counts": [
+        "Test Files  1 failed (1)",
+        "Tests  9 failed (9)",
+        "Duration  3.15s (transform 475ms, setup 285ms, import 522ms, tests 111ms, environment 1.74s)"
+      ]
+    },
+    {
+      "id": "second",
+      "command": "node node_modules/vitest/vitest.mjs run --maxWorkers=3 src/lib/statement109d.test.ts",
+      "exitCode": 0,
+      "log": "second.log",
+      "counts": [
+        "Test Files  1 passed (1)",
+        "Tests  9 passed (9)",
+        "Duration  3.44s (transform 303ms, setup 297ms, import 349ms, tests 171ms, environment 1.50s)"
+      ]
+    },
+    {
+      "id": "functions",
+      "command": "node node_modules/typescript/bin/tsc -p tsconfig.functions.json --noEmit",
+      "exitCode": 0,
+      "log": "functions.log",
+      "counts": []
+    },
+    {
+      "id": "focused",
+      "command": "node node_modules/vitest/vitest.mjs run --maxWorkers=3 src/lib/statement109d.test.ts src/lib/statementImport.test.ts src/lib/portfolio/positions src/lib/portfolio/csvImport src/lib/portfolio/transactionContract src/lib/portfolio/workbookGuard src/components/ImportTradesDialog src/components/ExportPortfolio",
+      "exitCode": 1,
+      "log": "focused.log",
+      "counts": [
+        "Test Files  2 failed | 6 passed (8)",
+        "Tests  2 failed | 123 passed (125)",
+        "Duration  14.37s (transform 3.37s, setup 2.81s, import 13.64s, tests 2.35s, environment 19.27s)"
+      ]
+    },
+    {
+      "id": "app",
+      "command": "node node_modules/typescript/bin/tsc -p tsconfig.app.json --noEmit",
+      "exitCode": 2,
+      "log": "app.log",
+      "counts": []
+    },
+    {
+      "id": "lint",
+      "command": "npm.cmd run lint",
+      "exitCode": 0,
+      "log": "lint.log",
+      "counts": []
+    },
+    {
+      "id": "build",
+      "command": "npm.cmd run build",
+      "exitCode": 1,
+      "log": "build.log",
+      "counts": []
+    },
+    {
+      "id": "focused2",
+      "command": "node node_modules/vitest/vitest.mjs run --maxWorkers=3 src/lib/statement109d.test.ts src/lib/statementImport.test.ts src/lib/portfolio/positions src/lib/portfolio/csvImport src/lib/portfolio/transactionContract src/lib/portfolio/workbookGuard src/components/ImportTradesDialog src/components/ExportPortfolio",
+      "exitCode": 0,
+      "log": "focused2.log",
+      "counts": [
+        "Test Files  8 passed (8)",
+        "Tests  126 passed (126)",
+        "Duration  13.04s (transform 1.18s, setup 3.35s, import 2.67s, tests 1.94s, environment 23.16s)"
+      ]
+    },
+    {
+      "id": "app2",
+      "command": "node node_modules/typescript/bin/tsc -p tsconfig.app.json --noEmit",
+      "exitCode": 0,
+      "log": "app2.log",
+      "counts": []
+    },
+    {
+      "id": "dependency",
+      "command": "npm.cmd audit --json",
+      "exitCode": 1,
+      "log": "dependency.log",
+      "counts": []
+    },
+    {
+      "id": "synthetic",
+      "command": "node docs/audits/phase10.8/build.mjs",
+      "exitCode": 0,
+      "log": "synthetic.log",
+      "counts": []
+    },
+    {
+      "id": "browser1",
+      "command": "node docs/audits/phase10.9d/browser.cjs",
+      "exitCode": 0,
+      "log": "browser1.log",
+      "counts": []
+    },
+    {
+      "id": "control-before",
+      "command": "node node_modules/vitest/vitest.mjs run --maxWorkers=3 src/lib/statement109d.test.ts",
+      "exitCode": 1,
+      "log": "control-before.log",
+      "counts": [
+        "Test Files  1 failed (1)",
+        "Tests  1 failed | 11 passed (12)",
+        "Duration  5.47s (transform 423ms, setup 475ms, import 496ms, tests 350ms, environment 3.49s)"
+      ]
+    },
+    {
+      "id": "integrated",
+      "command": "node node_modules/vitest/vitest.mjs run --maxWorkers=3",
+      "exitCode": 0,
+      "log": "integrated.log",
+      "counts": [
+        "Test Files  172 passed | 3 skipped (175)",
+        "Tests  2045 passed | 27 skipped (2072)",
+        "Duration  314.92s (transform 13.78s, setup 82.94s, import 176.78s, tests 67.75s, environment 498.22s)"
+      ]
+    },
+    {
+      "id": "focused-final",
+      "command": "node node_modules/vitest/vitest.mjs run --maxWorkers=3 src/lib/statement109d.test.ts src/lib/statementImport.test.ts src/lib/portfolio/positions src/lib/portfolio/csvImport src/lib/portfolio/transactionContract src/lib/portfolio/workbookGuard src/components/ImportTradesDialog src/components/ExportPortfolio",
+      "exitCode": 0,
+      "log": "focused-final.log",
+      "counts": [
+        "Test Files  8 passed (8)",
+        "Tests  128 passed (128)",
+        "Duration  12.15s (transform 1.15s, setup 2.71s, import 2.80s, tests 2.30s, environment 19.55s)"
+      ]
+    },
+    {
+      "id": "app-final",
+      "command": "node node_modules/typescript/bin/tsc -p tsconfig.app.json --noEmit",
+      "exitCode": 0,
+      "log": "app-final.log",
+      "counts": []
+    },
+    {
+      "id": "synthetic-final",
+      "command": "node docs/audits/phase10.8/build.mjs",
+      "exitCode": 0,
+      "log": "synthetic-final.log",
+      "counts": []
+    },
+    {
+      "id": "browser-final",
+      "command": "node docs/audits/phase10.9d/browser.cjs",
+      "exitCode": 0,
+      "log": "browser-final.log",
+      "counts": []
+    },
+    {
+      "id": "lint-final",
+      "command": "npm.cmd run lint",
+      "exitCode": 0,
+      "log": "lint-final.log",
+      "counts": []
+    },
+    {
+      "id": "browser-conflicts",
+      "command": "node docs/audits/phase10.9d/browser.cjs",
+      "exitCode": 0,
+      "log": "browser-conflicts.log",
+      "counts": []
+    },
+    {
+      "id": "integrated-final",
+      "command": "node node_modules/vitest/vitest.mjs run --maxWorkers=3",
+      "exitCode": 0,
+      "log": "integrated-final.log",
+      "counts": [
+        "Test Files  172 passed | 3 skipped (175)",
+        "Tests  2047 passed | 27 skipped (2074)",
+        "Duration  283.10s (transform 12.32s, setup 83.62s, import 80.49s, tests 69.54s, environment 499.85s)"
+      ]
+    },
+    {
+      "id": "browser-charts",
+      "command": "node docs/audits/phase10.9d/browser.cjs",
+      "exitCode": 0,
+      "log": "browser-charts.log",
+      "counts": []
+    },
+    {
+      "id": "dependency-online",
+      "command": "npm.cmd audit --json",
+      "exitCode": 1
+    },
+    {
+      "id": "spec-final",
+      "command": "openspec validate phase109d-broker-statement-remediation --strict --no-interactive",
+      "exitCode": 0
+    },
+    {
+      "id": "all-final",
+      "command": "openspec validate --all --strict --no-interactive",
+      "exitCode": 1
+    },
+    {
+      "id": "measure",
+      "command": "node docs/audits/phase10.9d/measure.cjs",
+      "exitCode": 0
+    },
+    {
+      "id": "properties",
+      "command": "node docs/audits/phase10.9d/properties.cjs",
+      "exitCode": 0
+    },
+    {
+      "id": "routing",
+      "command": "node docs/audits/phase10.9d/routing.cjs",
+      "exitCode": 0
+    },
+    {
+      "id": "preservation",
+      "command": "python docs/audits/phase10.9d/preservation.py",
+      "exitCode": 0
+    }
+  ],
+  "warnings": [
+    "First nine tests red before correction. Secondary red check for gross/net and control binding. Earlier focused failures covered duplicate diagnostic wording and a Groww single trade sheet. Early app TS1117 duplicate alias removed.",
+    "Initial npm audit DNS failure. Online retry reported two moderate findings.",
+    "Production build stopped at missing Firebase config. Synthetic build used historical local harness without changing config. Mixed static and dynamic lightweight-charts imports. Chunks exceed 500 kB.",
+    "Standard Git diff check flags CRLF as trailing whitespace on the existing mixed-ending worktree. CR-at-EOL aware check returned no diagnostics on selected implementation paths."
+  ],
+  "skips": [
+    "27 integrated skips across firestore.rules, authImport.emulator and firestoreImport.emulator. Rules and migration harnesses include writes. Neither launched. No changes to rules, migrations or providers.",
+    "Existing authenticated full-site regression depends on seeded Firestore. Browser verification used isolated React with original financial functions, mock account, isolated Chrome zoom settings and network interception."
+  ]
+}

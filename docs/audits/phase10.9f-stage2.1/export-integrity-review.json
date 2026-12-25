@@ -1,0 +1,312 @@
+{
+  "fresh": {
+    "scope": "Actual UI downloads read with SheetJS. All source data assembled in memory from verified sanitized fixture fields.",
+    "exports": [
+      {
+        "mode": "reconciled",
+        "format": "CSV",
+        "count": 409,
+        "units": 346,
+        "cost": 102171.1,
+        "value": 79637.98,
+        "unrealized": -22533.12,
+        "realized": -1621.16,
+        "reported": -1621.16,
+        "unresolved": 0,
+        "closed": 19323,
+        "original": 19669
+      },
+      {
+        "mode": "reconciled",
+        "format": "XLSX",
+        "count": 409,
+        "units": 346,
+        "cost": 102171.1,
+        "value": 79637.98,
+        "unrealized": -22533.12,
+        "realized": -1621.16,
+        "reported": -1621.16,
+        "unresolved": 0,
+        "closed": 19323,
+        "original": 19669
+      },
+      {
+        "mode": "raw",
+        "format": "CSV",
+        "count": 409,
+        "units": 346,
+        "cost": 102171.1,
+        "value": 79637.98,
+        "unrealized": -22533.12,
+        "realized": -1621.16,
+        "reported": -1621.16,
+        "unresolved": 0,
+        "closed": 19323,
+        "original": 19669
+      },
+      {
+        "mode": "raw",
+        "format": "XLSX",
+        "count": 409,
+        "units": 346,
+        "cost": 102171.1,
+        "value": 79637.98,
+        "unrealized": -22533.12,
+        "realized": -1621.16,
+        "reported": -1621.16,
+        "unresolved": 0,
+        "closed": 19323,
+        "original": 19669
+      }
+    ],
+    "conflictChecks": [
+      {
+        "mode": "raw",
+        "format": "CSV",
+        "rows": 411,
+        "unresolvedRows": 2,
+        "confirmedConflictUnits": 0
+      },
+      {
+        "mode": "raw",
+        "format": "XLSX",
+        "rows": 411,
+        "unresolvedRows": 2,
+        "confirmedConflictUnits": 0
+      },
+      {
+        "mode": "reconciled",
+        "format": "CSV",
+        "rows": 409,
+        "unresolvedRows": 0,
+        "confirmedConflictUnits": 0
+      },
+      {
+        "mode": "reconciled",
+        "format": "XLSX",
+        "rows": 409,
+        "unresolvedRows": 0,
+        "confirmedConflictUnits": 0
+      }
+    ],
+    "reviewDownloads": [
+      {
+        "mode": "raw",
+        "format": "CSV",
+        "rows": 409,
+        "qty": 202,
+        "reviewQty": 144,
+        "cost": 80219.74,
+        "value": 65076.7,
+        "pnl": -15143.04,
+        "gross": -1621.16,
+        "reportedCost": 21951.36,
+        "reportedValue": 14561.28,
+        "state": "Needs reconciliation",
+        "source": "Scrip Level",
+        "row": 143
+      },
+      {
+        "mode": "raw",
+        "format": "XLSX",
+        "rows": 409,
+        "qty": 202,
+        "reviewQty": 144,
+        "cost": 80219.74,
+        "value": 65076.7,
+        "pnl": -15143.04,
+        "gross": -1621.16,
+        "reportedCost": 21951.36,
+        "reportedValue": 14561.28,
+        "state": "Needs reconciliation",
+        "source": "Scrip Level",
+        "row": 143
+      },
+      {
+        "mode": "reconciled",
+        "format": "CSV",
+        "rows": 409,
+        "qty": 202,
+        "reviewQty": 144,
+        "cost": 80219.74,
+        "value": 65076.7,
+        "pnl": -15143.04,
+        "gross": -1621.16,
+        "reportedCost": 21951.36,
+        "reportedValue": 14561.28,
+        "state": "Needs reconciliation",
+        "source": "Scrip Level",
+        "row": 143
+      },
+      {
+        "mode": "reconciled",
+        "format": "XLSX",
+        "rows": 409,
+        "qty": 202,
+        "reviewQty": 144,
+        "cost": 80219.74,
+        "value": 65076.7,
+        "pnl": -15143.04,
+        "gross": -1621.16,
+        "reportedCost": 21951.36,
+        "reportedValue": 14561.28,
+        "state": "Needs reconciliation",
+        "source": "Scrip Level",
+        "row": 143
+      }
+    ]
+  },
+  "method": "Unmodified Stage 2 browser.cjs, isolated Chrome with existing protected fixtures. Redirected JSON destination to Stage 2.1 in memory. Actual SheetJS read-back equals Stage 2 results.",
+  "checks": "All four missing-detail downloads contain one summary row with 144 original, zero counted, reported basis and value, no entry date, price, trade ID, open value, confirmed cost or unrealized. 202 counted units remain. Original 409 rows = 366 + 40 sales and 3 holdings. No extra fills observed.",
+  "limitations": "Raw means stored rows, not a replica of the source workbook. Excluded rights error and aggregate charges are not equity trades. Original row 149 is row 143 in the condensed fixture. Status alone is not confirmation. Read Counted, Statement basis and Reconciliation Status together.",
+  "previousMultisetChecks": [
+    {
+      "mode": "raw",
+      "format": "csv",
+      "rows": 409,
+      "growwMatches": 366,
+      "zerodhaMatches": 40,
+      "historical": 18,
+      "holds": {
+        "HEROMOTORS": [
+          "144",
+          "21951.36",
+          "14561.28",
+          "-7390.08"
+        ],
+        "SILVERBEES": [
+          "122",
+          "34497.94",
+          "16756.7",
+          "-17741.24"
+        ],
+        "TEMPSENS": [
+          "80",
+          "45721.8",
+          "48320",
+          "2598.2"
+        ]
+      },
+      "reported": "-1621.16",
+      "realized": "-1621.16",
+      "unrealized": "-22533.12",
+      "units": "19669",
+      "closed": "19323",
+      "effective": "346",
+      "unresolved": "0",
+      "openRealized": "0",
+      "fabricatedZDates": 0
+    },
+    {
+      "mode": "raw",
+      "format": "xlsx",
+      "rows": 409,
+      "growwMatches": 366,
+      "zerodhaMatches": 40,
+      "historical": 18,
+      "holds": {
+        "HEROMOTORS": [
+          "144",
+          "21951.36",
+          "14561.28",
+          "-7390.08"
+        ],
+        "SILVERBEES": [
+          "122",
+          "34497.94",
+          "16756.7",
+          "-17741.24"
+        ],
+        "TEMPSENS": [
+          "80",
+          "45721.8",
+          "48320",
+          "2598.2"
+        ]
+      },
+      "reported": "-1621.16",
+      "realized": "-1621.16",
+      "unrealized": "-22533.12",
+      "units": "19669",
+      "closed": "19323",
+      "effective": "346",
+      "unresolved": "0",
+      "openRealized": "0",
+      "fabricatedZDates": 0
+    },
+    {
+      "mode": "reconciled",
+      "format": "csv",
+      "rows": 409,
+      "growwMatches": 366,
+      "zerodhaMatches": 40,
+      "historical": 18,
+      "holds": {
+        "HEROMOTORS": [
+          "144",
+          "21951.36",
+          "14561.28",
+          "-7390.08"
+        ],
+        "SILVERBEES": [
+          "122",
+          "34497.94",
+          "16756.7",
+          "-17741.24"
+        ],
+        "TEMPSENS": [
+          "80",
+          "45721.8",
+          "48320",
+          "2598.2"
+        ]
+      },
+      "reported": "-1621.16",
+      "realized": "-1621.16",
+      "unrealized": "-22533.12",
+      "units": "19669",
+      "closed": "19323",
+      "effective": "346",
+      "unresolved": "0",
+      "openRealized": "0",
+      "fabricatedZDates": 0
+    },
+    {
+      "mode": "reconciled",
+      "format": "xlsx",
+      "rows": 409,
+      "growwMatches": 366,
+      "zerodhaMatches": 40,
+      "historical": 18,
+      "holds": {
+        "HEROMOTORS": [
+          "144",
+          "21951.36",
+          "14561.28",
+          "-7390.08"
+        ],
+        "SILVERBEES": [
+          "122",
+          "34497.94",
+          "16756.7",
+          "-17741.24"
+        ],
+        "TEMPSENS": [
+          "80",
+          "45721.8",
+          "48320",
+          "2598.2"
+        ]
+      },
+      "reported": "-1621.16",
+      "realized": "-1621.16",
+      "unrealized": "-22533.12",
+      "units": "19669",
+      "closed": "19323",
+      "effective": "346",
+      "unresolved": "0",
+      "openRealized": "0",
+      "fabricatedZDates": 0
+    }
+  ]
+}

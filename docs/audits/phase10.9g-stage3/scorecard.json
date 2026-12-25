@@ -1,0 +1,48 @@
+{
+  "total": 74,
+  "threshold": 95,
+  "columns": [
+    "category",
+    "awarded",
+    "maximum",
+    "rationale"
+  ],
+  "scorecard": [
+    [
+      "Visual design and consistency",
+      19,
+      25,
+      "Preserved surfaces and accents. Material 568px Dashboard displacement and uninformative status text."
+    ],
+    [
+      "Functional completeness",
+      15,
+      20,
+      "Core journeys work. Unsupported sale entry and conflicting evidence still admitted."
+    ],
+    [
+      "Financial integrity",
+      11,
+      20,
+      "Original economic controls pass. False open exposure and unresolved quantity depend on input or order."
+    ],
+    [
+      "Accessibility and responsiveness",
+      13,
+      15,
+      "Keyboard, reduced motion, native zoom and viewport checks pass. Dialog overflow and warning placement remain."
+    ],
+    [
+      "Engineering quality",
+      8,
+      10,
+      "Strong regression results. Historical governance gate unresolved and coverage missed overlapping statements."
+    ],
+    [
+      "Security and release readiness",
+      8,
+      10,
+      "No tested leakage or unauthorized change. Production build and production persistence not verified."
+    ]
+  ]
+}

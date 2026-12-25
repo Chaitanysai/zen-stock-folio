@@ -1,5 +1,7 @@
 import type { PortfolioStock } from "@/data/sampleData";
 import { buildManualPosition } from "@/lib/portfolio/manual";
+import { todayLocalIso } from "@/lib/portfolio/transactionContract";
+
 export const EMPTY_FORM = {
   market: "NSE" as "NSE" | "US",
   ticker: "",
@@ -13,6 +15,12 @@ export const EMPTY_FORM = {
 };
 
 export type TransactionForm = typeof EMPTY_FORM;
+
+/** Visible UI default for new manually entered trades (never applied to imports). */
+export const createDefaultForm = (now: Date = new Date()): TransactionForm => ({
+  ...EMPTY_FORM,
+  entryDate: todayLocalIso(now),
+});
 
 export interface QuoteSnapshot {
   cmp: number | null;
@@ -37,16 +45,14 @@ export const isCurrentQuote = (
 const localDateKey = (date: Date): string =>
   `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
 
-/** A blank entry date means "today" to `buildManualPosition`. */
-export const isEntryTodayOrBlank = (entryDate: string, now: Date = new Date()): boolean => {
-  const value = entryDate.trim();
-  return value === "" || value === localDateKey(now);
-};
+/** True only when the entered date explicitly matches today's local calendar day. */
+export const isEntryTodayOrBlank = (entryDate: string, now: Date = new Date()): boolean =>
+  entryDate.trim() === localDateKey(now);
 
 /**
- * The FX rate at cost is only knowable for a lot opened today. A back-dated
- * entry gets no rate rather than today's rate mislabelled as the historical
- * one; the UI then says FX P&L is unavailable.
+ * The FX rate at cost is only knowable for a lot explicitly dated today. A
+ * blank or back-dated entry gets no rate rather than today's rate mislabelled
+ * as historical; the UI then discloses that FX P&L is unavailable.
  */
 export const fxAtCostAt = (
   market: "NSE" | "US",
@@ -68,7 +74,7 @@ export function buildDialogPosition(
     market: form.market,
     ticker: form.ticker,
     stockName: form.stockName,
-    entryDate: form.entryDate || undefined,
+    entryDate: form.entryDate.trim() || undefined,
     entryPrice: parseFloat(form.entryPrice),
     // Number, not parseInt: "1.5" must reach buildManualPosition's integer guard
     // instead of being silently truncated to 1.

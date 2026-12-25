@@ -1,0 +1,4 @@
+E:\workspace\ZenFolio-V2-Release
+release/zenfolio-c2
+d884a58729435e906b24c9399b264dc665ff2c46
+2026-12-24T00:35:01.5027234+05:30

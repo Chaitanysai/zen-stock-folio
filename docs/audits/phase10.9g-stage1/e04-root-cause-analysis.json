@@ -1,0 +1,26 @@
+{
+  "severity": "P1",
+  "matrix": "Use e04-validated-scalar-matrix.json. First e04-header-classification-matrix.json harness supplied arrays instead of scalar template cells and is retained as invalid evidence.",
+  "mechanism": "The first loss occurs in canonical field lookup. Template ambiguity protection independently misses the same compact token. Neither parser sees proceeds. Classification then admits a purchase.",
+  "trace": [
+    "ImportTradesDialog.tsx:130 selects matrix header before layout",
+    "headerSchema.ts:123–132 replaces nonbreaking and zero width spaces, trims",
+    "Lowercases before lookup",
+    "Separates dot, underscore, slash, colon and hyphen, strips other punctuation. Sale(Value) collapses.",
+    "No CamelCase split. SaleValue and SALEVALUE become salevalue.",
+    "92–94 spaced sale, sales, sell and sold value map to sellValue. No compact equivalents.",
+    "152–185 fieldFor uses normalized key. Unknown compact word fails whole-word sale guard too. No canonical collision is raised.",
+    "csvImport.ts:27–34 and 120–125 template route remains eligible. statementImport.ts:286–291 recognizes direction only if mapped.",
+    "Quantity 2 stays generic. No sellQuantity or soldLeg.",
+    "Statement gross sellValue would derive exit per unit at 365. Unmapped amount lost. No net proceeds interpretation.",
+    "csvImport.ts:206 defaults Active. statementImport.ts:387–403 uses nonzero proceeds, date or validated status as closure evidence, not an explicit direction derived from an unknown label.",
+    "No exit contradiction or missing required template field remains. Spaced template control instead blocks as ambiguous.",
+    "PortfolioStock holds 2 at 100 and CMP 105, no exit or original proceeds.",
+    "reconcileLots admits 2 on first import. portfolioTotals values 210, basis 200, spurious gain 10.",
+    "No closed transaction, no sale proceeds or realised P&L retained.",
+    "ExportPortfolio.tsx:139–208 emits Active and blank exit in both modes and formats."
+  ],
+  "paths": "Shared normalized dictionary, different template eligibility and statement economic checks. Template subset and whole-word guard are separate from statement mapping. A recognized nonzero gross value can imply closure on statement route. It is not proof of an independent sell execution.",
+  "controls": "All four compact variants, upper case and Sale(Value) bypass template guard. Action=Sell also missed. Spaced aliases and underscores block mixed templates. Bare statement with compact names can open at unknown mark. Blank spaced proceeds with no direction may also open on statement path. Wholesale and Reseller demonstrate why substring matching is unsafe.",
+  "evidence": "360 corrected cases. Amount 190 for scalar sweep. Stage 3 browser and new export round trips use 230. Both create 210 at fixture mark."
+}

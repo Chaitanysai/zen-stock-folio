@@ -2,6 +2,7 @@ import {
   PortfolioStock,
   getTradeAnalytics,
 } from "@/data/sampleData";
+import { isClosedPosition } from "@/lib/portfolio/transactionContract";
 import {
   TrendingUp, TrendingDown, Target, Trophy,
   Skull, Clock, Zap, BarChart2,
@@ -13,7 +14,7 @@ interface TradeAnalyticsProps {
 
 const TradeAnalytics = ({ stocks }: TradeAnalyticsProps) => {
   const analytics = getTradeAnalytics(stocks);
-  const missing = stocks.filter(s=>s.status!=="Active").length - analytics.closedTrades;
+  const missing = stocks.filter(s=>isClosedPosition(s)).length - analytics.closedTrades;
 
   const metrics = [
     {
@@ -79,7 +80,7 @@ const TradeAnalytics = ({ stocks }: TradeAnalyticsProps) => {
     },
     {
       label: "Avg Holding",
-      value: `${analytics.avgHoldingDays.toFixed(0)}d`,
+      value: analytics.avgHoldingDays !== null ? `${analytics.avgHoldingDays.toFixed(0)}d` : "—",
       icon: Clock,
       color: "text-muted-foreground",
       bg: "bg-secondary",
@@ -92,7 +93,7 @@ const TradeAnalytics = ({ stocks }: TradeAnalyticsProps) => {
       "Avg Loss / Trade": analytics.avgLoss > 0,
       "Largest Win": analytics.largestWin > 0,
       "Largest Loss": analytics.largestLoss < 0,
-      "Avg Holding": analytics.closedTrades > 0,
+      "Avg Holding": analytics.closedTrades > 0 && analytics.avgHoldingDays !== null,
       "Risk / Reward": analytics.riskRewardRatio > 0,
       "Total Trades": true,
     }[metric.label];
@@ -100,31 +101,31 @@ const TradeAnalytics = ({ stocks }: TradeAnalyticsProps) => {
   });
 
   return (
-    <div className="glass-card overflow-hidden">
+    <div className="c2-performance">
       <div className="flex items-center justify-between px-5 py-4 border-b border-border">
         <div>
           <h2 className="text-base font-semibold text-foreground tracking-tight">
             Trade Performance
           </h2>
-          <p className="text-[11px] text-muted-foreground font-mono mt-0.5">
+          <p className="text-xs text-muted-foreground font-mono mt-0.5">
             Based on {analytics.closedTrades} priced equity exits{missing>0 && " · Partial · "+missing+" missing exits"}
           </p>
         </div>
-        <span className="text-[10px] font-mono font-semibold px-2.5 py-1 rounded-full border border-border bg-secondary text-muted-foreground">
+        <span className="text-xs font-mono font-semibold px-2.5 py-1 rounded-full border border-border bg-secondary text-muted-foreground">
           Analytics
         </span>
       </div>
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-px bg-border p-px">
+      <div className="grid c2-metrics">
         {metrics.map((m) => (
           <div
             key={m.label}
-            className="bg-card px-4 py-4 flex flex-col gap-3 hover:bg-accent/40 transition-colors"
+            className="c2-metric flex flex-col"
           >
             <div className="flex items-center justify-between">
               <div className={`h-7 w-7 rounded-lg flex items-center justify-center ${m.bg}`}>
                 <m.icon className={`h-3.5 w-3.5 ${m.color}`} />
               </div>
-              <span className="text-[9.5px] font-mono font-semibold uppercase tracking-widest text-muted-foreground text-right">
+              <span className="text-xs font-semibold text-muted-foreground text-right">
                 {m.label}
               </span>
             </div>
@@ -132,7 +133,7 @@ const TradeAnalytics = ({ stocks }: TradeAnalyticsProps) => {
               <p className={`text-lg font-semibold font-mono tracking-tight leading-none ${m.color}`}>
                 {m.value}
               </p>
-              <p className="text-[10px] text-muted-foreground font-mono mt-1">{m.note}</p>
+              <p className="text-xs text-muted-foreground font-mono mt-1">{m.note}</p>
             </div>
           </div>
         ))}

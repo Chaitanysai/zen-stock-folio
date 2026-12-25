@@ -1,0 +1,65 @@
+{
+  "complete": {
+    "units": 346,
+    "cost": 102171.1,
+    "market": 79637.98,
+    "unrealised": -22533.12,
+    "unresolved": 0,
+    "gross": -1621.16,
+    "proceeds": 4667697.58,
+    "sold": 19323
+  },
+  "incomplete": {
+    "units": 202,
+    "cost": 80219.74,
+    "market": 65076.7,
+    "unrealised": -15143.04,
+    "unresolved": 144,
+    "gross": -1621.16,
+    "proceeds": 4667697.58,
+    "sold": 19323
+  },
+  "holdings": {
+    "SILVERBEES": {
+      "units": 122,
+      "cost": 34497.94,
+      "market": 16756.7
+    },
+    "TEMPSENS": {
+      "units": 80,
+      "cost": 45721.8,
+      "market": 48320
+    },
+    "HEROMOTORS": {
+      "units": 144,
+      "cost": 21951.36,
+      "market": 14561.28
+    }
+  },
+  "groww": 17546.97,
+  "zerodha": -19168.13,
+  "feeResidual": 0.0001,
+  "unique": 140,
+  "matches": 140,
+  "quarantined": [
+    "New shares credit from Right issue"
+  ],
+  "partial": "No complete detail means only Zerodha opens. Historical nine-unit trade is already reflected in reported open balance.",
+  "nine": [
+    [
+      "9",
+      "1371.96",
+      "1473.3"
+    ]
+  ],
+  "sale": {
+    "units": 0,
+    "cost": 0,
+    "market": 0,
+    "unrealised": 0,
+    "unresolved": 0,
+    "gross": 42,
+    "proceeds": 291,
+    "sold": 3
+  }
+}

@@ -1,0 +1,459 @@
+{
+ "hosts": [
+  "http://127.0.0.1:5197",
+  "http://127.0.0.1:9099",
+  "http://127.0.0.1:8188"
+ ],
+ "blocked": [],
+ "errors": [],
+ "results": [
+  {
+   "theme": "light",
+   "id": "overview",
+   "zoom": 1,
+   "excess": [],
+   "surfaces": [
+    {
+     "type": "zf-kpi",
+     "radius": "20px",
+     "padding": "24px",
+     "shadow": true,
+     "border": "0px",
+     "height": 493,
+     "top": 42
+    },
+    {
+     "type": "zf-kpi",
+     "radius": "16px",
+     "padding": "24px",
+     "shadow": true,
+     "border": "0px",
+     "height": 265,
+     "top": 42
+    },
+    {
+     "type": "zf-kpi",
+     "radius": "16px",
+     "padding": "24px",
+     "shadow": true,
+     "border": "0px",
+     "height": 265,
+     "top": 42
+    },
+    {
+     "type": "zf-kpi",
+     "radius": "16px",
+     "padding": "24px",
+     "shadow": true,
+     "border": "0px",
+     "height": 212,
+     "top": 323
+    },
+    {
+     "type": "zf-kpi",
+     "radius": "16px",
+     "padding": "24px",
+     "shadow": true,
+     "border": "0px",
+     "height": 212,
+     "top": 323
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "24px",
+     "shadow": true,
+     "border": "0px",
+     "height": 298,
+     "top": 559
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "24px",
+     "shadow": true,
+     "border": "0px",
+     "height": 298,
+     "top": 559
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "24px",
+     "shadow": true,
+     "border": "0px",
+     "height": 298,
+     "top": 559
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "24px",
+     "shadow": true,
+     "border": "0px",
+     "height": 298,
+     "top": 559
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 364,
+     "top": 881
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 163,
+     "top": 881
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 257,
+     "top": 1269
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 231,
+     "top": 42
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "24px",
+     "shadow": true,
+     "border": "1px",
+     "height": 146,
+     "top": 289
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "24px",
+     "shadow": true,
+     "border": "1px",
+     "height": 84,
+     "top": 451
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 395,
+     "top": 1542
+    },
+    {
+     "type": "c2-closecard",
+     "radius": "16px",
+     "padding": "24px",
+     "shadow": true,
+     "border": "1px",
+     "height": 286,
+     "top": 1635
+    },
+    {
+     "type": "c2-closecard",
+     "radius": "16px",
+     "padding": "24px",
+     "shadow": true,
+     "border": "1px",
+     "height": 286,
+     "top": 1635
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 343,
+     "top": 1953
+    }
+   ],
+   "financial": [
+    "₹2,100.00",
+    "Unavailable",
+    "+₹100",
+    "₹2.0K",
+    "100%"
+   ],
+   "missingTokens": [],
+   "dark": false,
+   "width": 1920,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "overview",
+   "title": "Dashboard"
+  },
+  {
+   "theme": "light",
+   "id": "holdings",
+   "zoom": 1,
+   "excess": [],
+   "surfaces": [
+    {
+     "radius": "16px",
+     "padding": "24px",
+     "shadow": true,
+     "border": "0px",
+     "height": 106,
+     "top": 32
+    },
+    {
+     "radius": "16px",
+     "padding": "24px",
+     "shadow": true,
+     "border": "0px",
+     "height": 106,
+     "top": 32
+    },
+    {
+     "radius": "16px",
+     "padding": "24px",
+     "shadow": true,
+     "border": "0px",
+     "height": 106,
+     "top": 32
+    },
+    {
+     "radius": "16px",
+     "padding": "24px",
+     "shadow": true,
+     "border": "0px",
+     "height": 106,
+     "top": 32
+    },
+    {
+     "type": "glass-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 381,
+     "top": 204
+    }
+   ],
+   "financial": [
+    "₹2,100.00",
+    "₹2,000.00",
+    "₹100.00",
+    "2 of 2 priced"
+   ],
+   "missingTokens": [],
+   "dark": false,
+   "width": 1920,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "holdings",
+   "title": "Holdings"
+  },
+  {
+   "theme": "light",
+   "id": "trades",
+   "zoom": 1,
+   "excess": [],
+   "surfaces": [
+    {
+     "type": "glass-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 309,
+     "top": 53
+    }
+   ],
+   "financial": [],
+   "missingTokens": [],
+   "dark": false,
+   "width": 1920,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "trades",
+   "title": "Trades"
+  },
+  {
+   "theme": "light",
+   "id": "history",
+   "zoom": 1,
+   "excess": [],
+   "surfaces": [
+    {
+     "type": "glass-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 172,
+     "top": 0
+    }
+   ],
+   "financial": [],
+   "missingTokens": [],
+   "dark": false,
+   "width": 1920,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "history",
+   "title": "History"
+  },
+  {
+   "theme": "light",
+   "id": "journal",
+   "zoom": 1,
+   "excess": [],
+   "surfaces": [
+    {
+     "type": "glass-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 284,
+     "top": 0
+    }
+   ],
+   "financial": [],
+   "missingTokens": [],
+   "dark": false,
+   "width": 1920,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "journal",
+   "title": "Journal"
+  },
+  {
+   "theme": "light",
+   "id": "charts",
+   "zoom": 1,
+   "excess": [],
+   "surfaces": [
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 319,
+     "top": 0
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 319,
+     "top": 0
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 207,
+     "top": 335
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 207,
+     "top": 335
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 217,
+     "top": 558
+    },
+    {
+     "type": "glass-card",
+     "radius": "16px",
+     "padding": "20px",
+     "shadow": true,
+     "border": "0px",
+     "height": 374,
+     "top": 815
+    },
+    {
+     "type": "glass-card",
+     "radius": "16px",
+     "padding": "20px",
+     "shadow": true,
+     "border": "0px",
+     "height": 314,
+     "top": 1205
+    },
+    {
+     "type": "glass-card",
+     "radius": "16px",
+     "padding": "20px",
+     "shadow": true,
+     "border": "0px",
+     "height": 314,
+     "top": 1205
+    }
+   ],
+   "financial": [
+    "Realised P&L",
+    "Unrealised P&L",
+    "Combined P&L",
+    "Profit vs loss",
+    "Broker breakdown"
+   ],
+   "missingTokens": [],
+   "dark": false,
+   "width": 1920,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "charts",
+   "title": "Charts"
+  }
+ ]
+}

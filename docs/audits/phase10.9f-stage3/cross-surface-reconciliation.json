@@ -1,0 +1,737 @@
+{
+  "stored": [
+    {
+      "key": "groww",
+      "missing": false,
+      "button": "Import 367 Trades",
+      "alert": false,
+      "charges": "Reported charges ₹12104.17 · Statement gross ₹17546.97 · After charges ₹5442.8",
+      "warning": false,
+      "stored": 367,
+      "summary": 0,
+      "open": [
+        [
+          "HEROMOTORS",
+          144,
+          "open-balance",
+          null
+        ]
+      ]
+    },
+    {
+      "key": "zerodha",
+      "missing": false,
+      "button": "Import 42 Trades",
+      "alert": false,
+      "charges": "Reported charges ₹2384.1786 · Statement gross ₹-19168.13 · After charges ₹-21552.3086 · Other credits less debits ₹-1113.8782",
+      "warning": false,
+      "stored": 409,
+      "summary": 0,
+      "open": [
+        [
+          "HEROMOTORS",
+          144,
+          "open-balance",
+          null
+        ],
+        [
+          "SILVERBEES",
+          122,
+          "open-balance",
+          null
+        ],
+        [
+          "TEMPSENS",
+          80,
+          "open-balance",
+          null
+        ]
+      ]
+    },
+    {
+      "key": "groww",
+      "missing": false,
+      "button": "Import 367 Trades",
+      "alert": false,
+      "charges": "Reported charges ₹12104.17 · Statement gross ₹17546.97 · After charges ₹5442.8",
+      "warning": false,
+      "stored": 409,
+      "summary": 0,
+      "open": [
+        [
+          "HEROMOTORS",
+          144,
+          "open-balance",
+          null
+        ],
+        [
+          "SILVERBEES",
+          122,
+          "open-balance",
+          null
+        ],
+        [
+          "TEMPSENS",
+          80,
+          "open-balance",
+          null
+        ]
+      ]
+    },
+    {
+      "key": "groww",
+      "missing": true,
+      "button": "Import 367 Trades",
+      "alert": true,
+      "charges": "Reported charges ₹12104.17 · Statement gross ₹17546.97 · After charges ₹5442.8",
+      "warning": true,
+      "stored": 367,
+      "summary": 1,
+      "open": [
+        [
+          "HEROMOTORS",
+          144,
+          "summary-open-unresolved",
+          false
+        ]
+      ]
+    },
+    {
+      "key": "zerodha",
+      "missing": false,
+      "button": "Import 42 Trades",
+      "alert": false,
+      "charges": "Reported charges ₹2384.1786 · Statement gross ₹-19168.13 · After charges ₹-21552.3086 · Other credits less debits ₹-1113.8782",
+      "warning": false,
+      "stored": 409,
+      "summary": 1,
+      "open": [
+        [
+          "HEROMOTORS",
+          144,
+          "summary-open-unresolved",
+          false
+        ],
+        [
+          "SILVERBEES",
+          122,
+          "open-balance",
+          null
+        ],
+        [
+          "TEMPSENS",
+          80,
+          "open-balance",
+          null
+        ]
+      ]
+    },
+    {
+      "key": "groww",
+      "missing": true,
+      "button": "Import 367 Trades",
+      "alert": true,
+      "charges": "Reported charges ₹12104.17 · Statement gross ₹17546.97 · After charges ₹5442.8",
+      "warning": true,
+      "stored": 409,
+      "summary": 1,
+      "open": [
+        [
+          "HEROMOTORS",
+          144,
+          "summary-open-unresolved",
+          false
+        ],
+        [
+          "SILVERBEES",
+          122,
+          "open-balance",
+          null
+        ],
+        [
+          "TEMPSENS",
+          80,
+          "open-balance",
+          null
+        ]
+      ]
+    }
+  ],
+  "surfaces": [
+    {
+      "section": "overview",
+      "missing": false,
+      "headings": [
+        "Top gainer and loser",
+        "Day movers",
+        "Asset mix",
+        "Sector summary",
+        "Holdings breakdown",
+        "Sector weights",
+        "Current holdings",
+        "Watchlist",
+        "Daily closes",
+        "HEROMOTORS",
+        "SILVERBEES",
+        "TEMPSENS"
+      ],
+      "summary": [
+        "₹79,637.98",
+        "−₹22.5K (−22.1%)",
+        "Unrealised on ₹1.02L invested · 0 open F&O excluded · 0 missing LTP",
+        "Cost ₹1,02,171",
+        "Loss ₹22,533",
+        "₹79.6K",
+        "Unrealised P&L",
+        "−₹22.5K",
+        "Highest · TEMPSENS 5.7%",
+        "Lowest · SILVERBEES -51.4%",
+        "₹1.02L",
+        "Equity realised −₹1.6K",
+        "TEMPSENS",
+        "+₹2,598",
+        "SILVERBEES",
+        "−₹17,741",
+        "₹79,638",
+        "TEMPSENS",
+        "₹45.7K → ₹48.3K",
+        "SILVERBEES",
+        "₹34.5K → ₹16.8K",
+        "HEROMOTORS",
+        "₹22.0K → ₹14.6K",
+        "Active equity · Invested cost in INR · Includes holdings without quotes. F&O excluded.",
+        "₹67.7K · 66.2%",
+        "₹34.5K · 33.8%",
+        "₹152.44",
+        "₹101.12",
+        "−₹7,390.08",
+        "SILVERBEES",
+        "₹282.77",
+        "₹137.35"
+      ],
+      "namedHoldings": [
+        "HEROMOTORS",
+        "SILVERBEES",
+        "TEMPSENS"
+      ]
+    },
+    {
+      "section": "history",
+      "missing": false,
+      "headings": [
+        "Trade History"
+      ],
+      "summary": [
+        "TICKER\tSTOCK NAME\tENTRY (₹)\tEXIT (₹)\tQTY\tP&L (₹)\tP&L %\tTRADING DAYS HELD\tRESULT",
+        "BLKASHYAP\tB.L.KASHYAP & SON LTD\t₹73.5\t₹75.05\t10\t+₹16.00\t+2.18%\t—\t✅ Profit",
+        "GALLANTT\tGALLANTT ISPAT LIMITED\t₹206.4\t₹206.70\t2\t+₹0.50\t+0.12%\t—\t✅ Profit",
+        "MAHABANK\tBANK OF MAHARASHTRA\t₹57.4\t₹62.15\t20\t+₹96.00\t+8.37%\t—\t✅ Profit",
+        "NATIONALUM\tNATIONAL ALUMINIUM CO LTD\t₹152.8\t₹152.30\t10\t-₹5.00\t-0.33%\t—\t❌ Loss",
+        "NATIONALUM\tNATIONAL ALUMINIUM CO LTD\t₹152.6\t₹152.10\t10\t-₹4.50\t-0.29%\t—\t❌ Loss",
+        "SJVN\tSJVN LTD\t₹117.3\t₹113.85\t13\t-₹44.20\t-2.90%\t—\t❌ Loss",
+        "SUZLON\tSUZLON ENERGY LIMITED\t₹45.0\t₹44.70\t33\t-₹9.90\t-0.67%\t—\t❌ Loss",
+        "MAHABANK\tBANK OF MAHARASHTRA\t₹56.9\t₹62.15\t4\t+₹21.00\t+9.23%\t—\t✅ Profit",
+        "IRB\tIRB INFRA DEV LTD.\t₹68.2\t₹66.80\t9\t-₹12.60\t-2.05%\t—\t❌ Loss",
+        "IRB\tIRB INFRA DEV LTD.\t₹67.0\t₹66.90\t9\t-₹0.90\t-0.15%\t—\t❌ Loss",
+        "SUZLON\tSUZLON ENERGY LIMITED\t₹47.5\t₹44.70\t1\t-₹2.75\t-5.80%\t—\t❌ Loss",
+        "NHPC\tNHPC LTD\t₹96.9\t₹92.55\t20\t-₹87.00\t-4.49%\t—\t❌ Loss",
+        "NHPC\tNHPC LTD\t₹93.7\t₹92.55\t1\t-₹1.10\t-1.17%\t—\t❌ Loss",
+        "HFCL\tHFCL LIMITED\t₹110.8\t₹98.05\t12\t-₹153.60\t-11.55%\t—\t❌ Loss",
+        "TATASTEEL\tTATA STEEL LIMITED\t₹145.4\t₹159.90\t3\t+₹43.35\t+9.93%\t—\t✅ Profit",
+        "NATIONALUM\tNATIONAL ALUMINIUM CO LTD\t₹161.8\t₹181.25\t7\t+₹136.15\t+12.02%\t—\t✅ Profit",
+        "HCC\tHINDUSTAN CONSTRUCTION CO\t₹45.1\t₹39.05\t8\t-₹48.48\t-13.43%\t—\t❌ Loss",
+        "HCC\tHINDUSTAN CONSTRUCTION CO\t₹44.5\t₹39.05\t3\t-₹16.20\t-12.15%\t—\t❌ Loss",
+        "HUDCO\tHSG & URBAN DEV CORPN LTD\t₹201.9\t₹195.75\t7\t-₹43.05\t-3.05%\t—\t❌ Loss",
+        "BEL\tBHARAT ELECTRONICS LTD\t₹203.8\t₹233.00\t5\t+₹146.00\t+14.33%\t—\t✅ Profit",
+        "MUNJALSHOW\tMUNJAL SHOWA LTD\t₹198.4\t₹172.10\t5\t-₹131.50\t-13.26%\t—\t❌ Loss",
+        "RICOAUTO\tRICO AUTO INDUSTRIES LTD\t₹127.5\t₹136.30\t20\t+₹177.00\t+6.94%\t—\t✅ Profit",
+        "HCC\tHINDUSTAN CONSTRUCTION CO\t₹40.7\t₹39.05\t1\t-₹1.65\t-4.05%\t—\t❌ Loss",
+        "STEELXIND\tSTEEL EXCHANGE INDIA LTD\t₹14.3\t₹15.70\t1\t+₹1.40\t+9.79%\t—\t✅ Profit",
+        "MAHABANK\tBANK OF MAHARASHTRA\t₹60.9\t₹62.15\t1\t+₹1.25\t+2.05%\t—\t✅ Profit",
+        "GAIL\tGAIL (INDIA) LTD\t₹193.9\t₹202.00\t15\t+₹120.75\t+4.15%\t—\t✅ Profit",
+        "IOB\tINDIAN OVERSEAS BANK\t₹66.8\t₹61.75\t15\t-₹75.00\t-7.49%\t—\t❌ Loss",
+        "IRFC\tINDIAN RAILWAY FIN CORP L\t₹145.6\t₹141.70\t5\t-₹19.50\t-2.68%\t—\t❌ Loss",
+        "RPOWER\tRELIANCE POWER LTD.\t₹28.1\t₹30.50\t18\t+₹42.66\t+8.43%\t—\t✅ Profit",
+        "STEELXIND\tSTEEL EXCHANGE INDIA LTD\t₹14.4\t₹14.00\t1\t-₹0.45\t-3.11%\t—\t❌ Loss",
+        "SAIL\tSTEEL AUTHORITY OF INDIA\t₹138.4\t₹143.95\t15\t+₹83.25\t+4.01%\t—\t✅ Profit"
+      ],
+      "namedHoldings": [
+        "HEROMOTORS",
+        "SILVERBEES"
+      ]
+    },
+    {
+      "section": "analytics",
+      "missing": false,
+      "headings": [
+        "Trade Performance",
+        "Risk Analysis"
+      ],
+      "summary": [
+        "406 closed trades",
+        "+₹458",
+        "−₹313",
+        "+₹8,640",
+        "−₹3,408",
+        "All values in ₹ INR"
+      ],
+      "namedHoldings": []
+    },
+    {
+      "section": "charts",
+      "missing": false,
+      "headings": [
+        "Realised P&L",
+        "Unrealised P&L",
+        "Combined P&L",
+        "Profit vs loss",
+        "Broker breakdown",
+        "Candlestick — HEROMOTORS (NSE)",
+        "P&L per Stock",
+        "Allocation"
+      ],
+      "summary": [
+        "Realised P&L",
+        "Closed lots by exit month · total +₹17,547",
+        "Realised profit and loss by month",
+        "PERIOD\tREALISED P&L\tSOLD LOTS",
+        "Dec '25\t₹0\t0",
+        "Jan '26\t₹0\t0",
+        "Feb '26\t₹0\t0",
+        "Mar '26\t₹0\t0",
+        "Apr '26\t₹0\t0",
+        "May '26\t₹0\t0",
+        "Jun '26\t+₹8,571\t3",
+        "Jul '26\t₹0\t0",
+        "Aug '26\t+₹4,119\t3",
+        "Sep '26\t−₹38\t2",
+        "Oct '26\t−₹1,218\t2",
+        "Nov '26\t+₹137\t2",
+        "40 sold lots without an exit date",
+        "Unrealised P&L",
+        "Open lots at the current mark · total −₹22,533",
+        "SILVERBEES",
+        "HEROMOTORS",
+        "TEMPSENS",
+        "Unrealised profit and loss by holding",
+        "HOLDING\tUNREALISED P&L",
+        "SILVERBEES\t−₹17,741",
+        "HEROMOTORS\t−₹7,390",
+        "TEMPSENS\t+₹2,598",
+        "Realised plus unrealised, each lot counted once",
+        "−₹24,154",
+        "Realised",
+        "−₹1,621",
+        "Unrealised"
+      ],
+      "namedHoldings": [
+        "HEROMOTORS",
+        "SILVERBEES",
+        "TEMPSENS"
+      ]
+    },
+    {
+      "section": "holdings",
+      "missing": false,
+      "headings": [
+        "Portfolio Holdings"
+      ],
+      "summary": [
+        "₹79,637.98",
+        "₹1,02,171.10",
+        "Unrealised P&L",
+        "−₹22,533.12",
+        "409 positions · INR values · marks may be stored",
+        "\t₹73.45\t₹75.05\t10\t₹735\t—\tClosed ↑\t",
+        "+₹16",
+        "\t₹206.45\t₹206.70\t2\t₹413\t—\tClosed ↑\t",
+        "+₹1",
+        "\t₹57.35\t₹62.15\t20\t₹1,147\t—\tClosed ↑\t",
+        "+₹96",
+        "\t₹152.80\t₹152.30\t10\t₹1,528\t—\tClosed ↓\t",
+        "−₹5",
+        "\t₹152.55\t₹152.10\t10\t₹1,526\t—\tClosed ↓\t",
+        "−₹5",
+        "\t₹117.25\t₹113.85\t13\t₹1,524\t—\tClosed ↓\t",
+        "−₹44",
+        "\t₹45.00\t₹44.70\t33\t₹1,485\t—\tClosed ↓\t",
+        "−₹10",
+        "\t₹56.90\t₹62.15\t4\t₹228\t—\tClosed ↑\t",
+        "+₹21",
+        "\t₹68.20\t₹66.80\t9\t₹614\t—\tClosed ↓\t",
+        "−₹13",
+        "\t₹67.00\t₹66.90\t9\t₹603\t—\tClosed ↓\t",
+        "−₹1",
+        "\t₹47.45\t₹44.70\t1\t₹47\t—\tClosed ↓\t",
+        "−₹3",
+        "\t₹96.90\t₹92.55\t20\t₹1,938\t—\tClosed ↓\t",
+        "−₹87",
+        "\t₹93.65\t₹92.55\t1\t₹94\t—\tClosed ↓\t",
+        "−₹1",
+        "\t₹110.85\t₹98.05\t12\t₹1,330\t—\tClosed ↓\t"
+      ],
+      "namedHoldings": [
+        "HEROMOTORS",
+        "SILVERBEES",
+        "TEMPSENS"
+      ],
+      "inspector": {
+        "Status": "Closed · profit",
+        "Sector": "Unclassified",
+        "Quantity": "9",
+        "Entry price": "₹152.44",
+        "Stored price": "Unavailable",
+        "Entry date": "2026-09-30"
+      }
+    },
+    {
+      "section": "overview",
+      "missing": true,
+      "headings": [
+        "Top gainer and loser",
+        "Day movers",
+        "Asset mix",
+        "Sector summary",
+        "Holdings breakdown",
+        "Sector weights",
+        "Current holdings",
+        "Watchlist",
+        "Daily closes",
+        "SILVERBEES",
+        "TEMPSENS",
+        "SILVERBEES · Price"
+      ],
+      "summary": [
+        "HEROMOTORS: Needs reconciliation: broker summary only. Quantity is reported, cost and value excluded. 1 row not counted. Review them in Holdings.",
+        "₹65,076.70",
+        "−₹15.1K (−18.9%)",
+        "Unrealised on ₹80.2K invested · 0 open F&O excluded · 0 missing LTP",
+        "Cost ₹80,220",
+        "Loss ₹15,143",
+        "₹65.1K",
+        "Unrealised P&L",
+        "−₹15.1K",
+        "Highest · TEMPSENS 5.7%",
+        "Lowest · SILVERBEES -51.4%",
+        "₹80.2K",
+        "Equity realised −₹1.6K",
+        "TEMPSENS",
+        "+₹2,598",
+        "SILVERBEES",
+        "−₹17,741",
+        "₹65,077",
+        "TEMPSENS",
+        "₹45.7K → ₹48.3K",
+        "SILVERBEES",
+        "₹34.5K → ₹16.8K",
+        "Active equity · Invested cost in INR · Includes holdings without quotes. F&O excluded.",
+        "₹45.7K · 57.0%",
+        "₹34.5K · 43.0%",
+        "SILVERBEES",
+        "₹282.77",
+        "₹137.35",
+        "−₹17,741.24",
+        "TEMPSENS",
+        "₹571.52",
+        "₹604.00"
+      ],
+      "namedHoldings": [
+        "HEROMOTORS",
+        "SILVERBEES",
+        "TEMPSENS"
+      ]
+    },
+    {
+      "section": "history",
+      "missing": true,
+      "headings": [
+        "Trade History"
+      ],
+      "summary": [
+        "TICKER\tSTOCK NAME\tENTRY (₹)\tEXIT (₹)\tQTY\tP&L (₹)\tP&L %\tTRADING DAYS HELD\tRESULT",
+        "BLKASHYAP\tB.L.KASHYAP & SON LTD\t₹73.5\t₹75.05\t10\t+₹16.00\t+2.18%\t—\t✅ Profit",
+        "GALLANTT\tGALLANTT ISPAT LIMITED\t₹206.4\t₹206.70\t2\t+₹0.50\t+0.12%\t—\t✅ Profit",
+        "MAHABANK\tBANK OF MAHARASHTRA\t₹57.4\t₹62.15\t20\t+₹96.00\t+8.37%\t—\t✅ Profit",
+        "NATIONALUM\tNATIONAL ALUMINIUM CO LTD\t₹152.8\t₹152.30\t10\t-₹5.00\t-0.33%\t—\t❌ Loss",
+        "NATIONALUM\tNATIONAL ALUMINIUM CO LTD\t₹152.6\t₹152.10\t10\t-₹4.50\t-0.29%\t—\t❌ Loss",
+        "SJVN\tSJVN LTD\t₹117.3\t₹113.85\t13\t-₹44.20\t-2.90%\t—\t❌ Loss",
+        "SUZLON\tSUZLON ENERGY LIMITED\t₹45.0\t₹44.70\t33\t-₹9.90\t-0.67%\t—\t❌ Loss",
+        "MAHABANK\tBANK OF MAHARASHTRA\t₹56.9\t₹62.15\t4\t+₹21.00\t+9.23%\t—\t✅ Profit",
+        "IRB\tIRB INFRA DEV LTD.\t₹68.2\t₹66.80\t9\t-₹12.60\t-2.05%\t—\t❌ Loss",
+        "IRB\tIRB INFRA DEV LTD.\t₹67.0\t₹66.90\t9\t-₹0.90\t-0.15%\t—\t❌ Loss",
+        "SUZLON\tSUZLON ENERGY LIMITED\t₹47.5\t₹44.70\t1\t-₹2.75\t-5.80%\t—\t❌ Loss",
+        "NHPC\tNHPC LTD\t₹96.9\t₹92.55\t20\t-₹87.00\t-4.49%\t—\t❌ Loss",
+        "NHPC\tNHPC LTD\t₹93.7\t₹92.55\t1\t-₹1.10\t-1.17%\t—\t❌ Loss",
+        "HFCL\tHFCL LIMITED\t₹110.8\t₹98.05\t12\t-₹153.60\t-11.55%\t—\t❌ Loss",
+        "TATASTEEL\tTATA STEEL LIMITED\t₹145.4\t₹159.90\t3\t+₹43.35\t+9.93%\t—\t✅ Profit",
+        "NATIONALUM\tNATIONAL ALUMINIUM CO LTD\t₹161.8\t₹181.25\t7\t+₹136.15\t+12.02%\t—\t✅ Profit",
+        "HCC\tHINDUSTAN CONSTRUCTION CO\t₹45.1\t₹39.05\t8\t-₹48.48\t-13.43%\t—\t❌ Loss",
+        "HCC\tHINDUSTAN CONSTRUCTION CO\t₹44.5\t₹39.05\t3\t-₹16.20\t-12.15%\t—\t❌ Loss",
+        "HUDCO\tHSG & URBAN DEV CORPN LTD\t₹201.9\t₹195.75\t7\t-₹43.05\t-3.05%\t—\t❌ Loss",
+        "BEL\tBHARAT ELECTRONICS LTD\t₹203.8\t₹233.00\t5\t+₹146.00\t+14.33%\t—\t✅ Profit",
+        "MUNJALSHOW\tMUNJAL SHOWA LTD\t₹198.4\t₹172.10\t5\t-₹131.50\t-13.26%\t—\t❌ Loss",
+        "RICOAUTO\tRICO AUTO INDUSTRIES LTD\t₹127.5\t₹136.30\t20\t+₹177.00\t+6.94%\t—\t✅ Profit",
+        "HCC\tHINDUSTAN CONSTRUCTION CO\t₹40.7\t₹39.05\t1\t-₹1.65\t-4.05%\t—\t❌ Loss",
+        "STEELXIND\tSTEEL EXCHANGE INDIA LTD\t₹14.3\t₹15.70\t1\t+₹1.40\t+9.79%\t—\t✅ Profit",
+        "MAHABANK\tBANK OF MAHARASHTRA\t₹60.9\t₹62.15\t1\t+₹1.25\t+2.05%\t—\t✅ Profit",
+        "GAIL\tGAIL (INDIA) LTD\t₹193.9\t₹202.00\t15\t+₹120.75\t+4.15%\t—\t✅ Profit",
+        "IOB\tINDIAN OVERSEAS BANK\t₹66.8\t₹61.75\t15\t-₹75.00\t-7.49%\t—\t❌ Loss",
+        "IRFC\tINDIAN RAILWAY FIN CORP L\t₹145.6\t₹141.70\t5\t-₹19.50\t-2.68%\t—\t❌ Loss",
+        "RPOWER\tRELIANCE POWER LTD.\t₹28.1\t₹30.50\t18\t+₹42.66\t+8.43%\t—\t✅ Profit",
+        "STEELXIND\tSTEEL EXCHANGE INDIA LTD\t₹14.4\t₹14.00\t1\t-₹0.45\t-3.11%\t—\t❌ Loss",
+        "SAIL\tSTEEL AUTHORITY OF INDIA\t₹138.4\t₹143.95\t15\t+₹83.25\t+4.01%\t—\t✅ Profit"
+      ],
+      "namedHoldings": [
+        "HEROMOTORS",
+        "SILVERBEES"
+      ]
+    },
+    {
+      "section": "analytics",
+      "missing": true,
+      "headings": [
+        "Trade Performance",
+        "Risk Analysis"
+      ],
+      "summary": [
+        "406 closed trades",
+        "+₹458",
+        "−₹313",
+        "+₹8,640",
+        "−₹3,408",
+        "All values in ₹ INR"
+      ],
+      "namedHoldings": []
+    },
+    {
+      "section": "charts",
+      "missing": true,
+      "headings": [
+        "Realised P&L",
+        "Unrealised P&L",
+        "Combined P&L",
+        "Profit vs loss",
+        "Broker breakdown",
+        "Candlestick — SILVERBEES (NSE)",
+        "P&L per Stock",
+        "Allocation"
+      ],
+      "summary": [
+        "Realised P&L",
+        "Closed lots by exit month · total +₹17,547",
+        "Realised profit and loss by month",
+        "PERIOD\tREALISED P&L\tSOLD LOTS",
+        "Dec '25\t₹0\t0",
+        "Jan '26\t₹0\t0",
+        "Feb '26\t₹0\t0",
+        "Mar '26\t₹0\t0",
+        "Apr '26\t₹0\t0",
+        "May '26\t₹0\t0",
+        "Jun '26\t+₹8,571\t3",
+        "Jul '26\t₹0\t0",
+        "Aug '26\t+₹4,119\t3",
+        "Sep '26\t−₹38\t2",
+        "Oct '26\t−₹1,218\t2",
+        "Nov '26\t+₹137\t2",
+        "40 sold lots without an exit date",
+        "Unrealised P&L",
+        "Open lots at the current mark · total −₹15,143",
+        "SILVERBEES",
+        "TEMPSENS",
+        "Unrealised profit and loss by holding",
+        "HOLDING\tUNREALISED P&L",
+        "SILVERBEES\t−₹17,741",
+        "TEMPSENS\t+₹2,598",
+        "Realised plus unrealised, each lot counted once",
+        "−₹16,764",
+        "Realised",
+        "−₹1,621",
+        "Unrealised",
+        "−₹15,143",
+        "Needs reconciliation: broker summary only. Quantity is reported, cost and value excluded"
+      ],
+      "namedHoldings": [
+        "SILVERBEES",
+        "TEMPSENS"
+      ]
+    },
+    {
+      "section": "holdings",
+      "missing": true,
+      "headings": [
+        "Portfolio Holdings"
+      ],
+      "summary": [
+        "HEROMOTORS: Needs reconciliation: broker summary only. Quantity is reported, cost and value excluded. 1 row not counted. Review them in Holdings.",
+        "₹65,076.70",
+        "₹80,219.74",
+        "Unrealised P&L",
+        "−₹15,143.04",
+        "409 positions · INR values · marks may be stored",
+        "\t₹73.45\t₹75.05\t10\t₹735\t—\tClosed ↑\t",
+        "+₹16",
+        "\t₹206.45\t₹206.70\t2\t₹413\t—\tClosed ↑\t",
+        "+₹1",
+        "\t₹57.35\t₹62.15\t20\t₹1,147\t—\tClosed ↑\t",
+        "+₹96",
+        "\t₹152.80\t₹152.30\t10\t₹1,528\t—\tClosed ↓\t",
+        "−₹5",
+        "\t₹152.55\t₹152.10\t10\t₹1,526\t—\tClosed ↓\t",
+        "−₹5",
+        "\t₹117.25\t₹113.85\t13\t₹1,524\t—\tClosed ↓\t",
+        "−₹44",
+        "\t₹45.00\t₹44.70\t33\t₹1,485\t—\tClosed ↓\t",
+        "−₹10",
+        "\t₹56.90\t₹62.15\t4\t₹228\t—\tClosed ↑\t",
+        "+₹21",
+        "\t₹68.20\t₹66.80\t9\t₹614\t—\tClosed ↓\t",
+        "−₹13",
+        "\t₹67.00\t₹66.90\t9\t₹603\t—\tClosed ↓\t",
+        "−₹1",
+        "\t₹47.45\t₹44.70\t1\t₹47\t—\tClosed ↓\t",
+        "−₹3",
+        "\t₹96.90\t₹92.55\t20\t₹1,938\t—\tClosed ↓\t",
+        "−₹87",
+        "\t₹93.65\t₹92.55\t1\t₹94\t—\tClosed ↓\t",
+        "−₹1"
+      ],
+      "namedHoldings": [
+        "HEROMOTORS",
+        "SILVERBEES",
+        "TEMPSENS"
+      ],
+      "inspector": {
+        "Status": "Needs reconciliation: broker summary only. Quantity is reported, cost and value excluded",
+        "Sector": "Unclassified",
+        "Quantity": "144",
+        "Entry price": "Unknown",
+        "Stored price": "Unavailable",
+        "Entry date": "Unknown"
+      }
+    }
+  ],
+  "notes": "Sanitized fixture projection from the existing test adapter. Production React components and canonical duplicate filter mounted with in-memory snapshot save and JSON reload. No server persistence exercised. First HEROMOTORS inspector selected a historical sale in the original snapshot. See targeted open inspector below.",
+  "openInspectorEvidence": [
+    {
+      "order": [
+        false
+      ],
+      "info": {
+        "Status": "Closed · loss",
+        "Sector": "Unclassified",
+        "Quantity": "144",
+        "Entry price": "₹172.86",
+        "Stored price": "Unavailable",
+        "Entry date": "2026-10-05"
+      }
+    },
+    {
+      "order": [
+        false
+      ],
+      "info": {
+        "Status": "Open",
+        "Sector": "Unclassified",
+        "Quantity": "144",
+        "Entry price": "₹152.44",
+        "Stored price": "₹101.12",
+        "Entry date": "2026-09-30"
+      }
+    },
+    {
+      "order": [
+        true,
+        false
+      ],
+      "info": {
+        "Status": "Closed · loss",
+        "Sector": "Unclassified",
+        "Quantity": "144",
+        "Entry price": "₹172.86",
+        "Stored price": "Unavailable",
+        "Entry date": "2026-10-05"
+      }
+    },
+    {
+      "order": [
+        true,
+        false
+      ],
+      "info": {
+        "Status": "Needs reconciliation: broker summary only. Quantity is reported, cost and value excluded",
+        "Sector": "Unclassified",
+        "Quantity": "144",
+        "Entry price": "Unknown",
+        "Stored price": "Unavailable",
+        "Entry date": "Unknown"
+      }
+    },
+    {
+      "order": [
+        true,
+        false
+      ],
+      "info": {
+        "Status": "Needs reconciliation: unlinked partial sale or uncertain lot match, remaining quantity unknown",
+        "Sector": "Unclassified",
+        "Quantity": "144",
+        "Entry price": "₹152.44",
+        "Stored price": "₹101.12",
+        "Entry date": "2026-09-30"
+      }
+    },
+    {
+      "order": [
+        false,
+        true
+      ],
+      "info": {
+        "Status": "Closed · loss",
+        "Sector": "Unclassified",
+        "Quantity": "144",
+        "Entry price": "₹172.86",
+        "Stored price": "Unavailable",
+        "Entry date": "2026-10-05"
+      }
+    },
+    {
+      "order": [
+        false,
+        true
+      ],
+      "info": {
+        "Status": "Open",
+        "Sector": "Unclassified",
+        "Quantity": "144",
+        "Entry price": "₹152.44",
+        "Stored price": "₹101.12",
+        "Entry date": "2026-09-30"
+      }
+    },
+    {
+      "order": [
+        false,
+        true
+      ],
+      "info": {
+        "Status": "Needs reconciliation: broker summary only. Quantity is reported, cost and value excluded",
+        "Sector": "Unclassified",
+        "Quantity": "144",
+        "Entry price": "Unknown",
+        "Stored price": "Unavailable",
+        "Entry date": "Unknown"
+      }
+    }
+  ],
+  "surfaceMap": {
+    "preview": "Charge, gross, net and reported summary warning shown. Generic 367 trades count includes one review row. Original row 149 maps to condensed fixture row 143.",
+    "confirmation": "Dialog submits to isolated store. 367 Groww then 42 additional Zerodha records. Repeated identical input leaves 409. No independently measured remote save.",
+    "history": "Closed-trade table with prices, quantity and realized results. No open summary expected. Sampled UI only. Export multiset verifies closed amounts.",
+    "holdings": "Both totals and row evidence. 409 positions label includes historical rows. Missing basis excluded from totals with warning.",
+    "inspector": "Quantity, price, date, status. Review 144 and unknown date/price. Normal 144 at 152.44, mark 101.12.",
+    "dashboard": "Full market amount, rounded cost and unrealized values. Pending warning shown.",
+    "analytics": "406 closed trades and aggregate analytics. No confirmation of missing acquisition basis. Monthly chart 17547 rounded represents dated sales only. Combined gross rounds to -1621.",
+    "exports": "See export-verification.json for all eight explicit row sets. Additional corrected statement order fails."
+  },
+  "limitation": "Metric availability differs across surfaces. No inference of numeric equality where there is no corresponding field."
+}

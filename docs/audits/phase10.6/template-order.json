@@ -1,0 +1,265 @@
+[
+ {
+  "text": "Ticker,Stock Name,Market,Currency,Entry Date,Entry Price,CMP,Quantity,Exit Price,Exit Date,Status\r\nNODATE,Test,NSE,INR,,100,120,10,,,Active\r\nNODATE,Test,NSE,INR,,100,120,4,130,2026-01-04,Sold Profit",
+  "saleFirst": false,
+  "q": 4,
+  "rows": [
+   {
+    "Ticker": "NODATE",
+    "Stock Name": "Test",
+    "Market": "NSE",
+    "Currency": "INR",
+    "Entry Price": "100",
+    "CMP": "120",
+    "Quantity": "10",
+    "Status": "Active"
+   },
+   {
+    "Ticker": "NODATE",
+    "Stock Name": "Test",
+    "Market": "NSE",
+    "Currency": "INR",
+    "Entry Price": "100",
+    "CMP": "120",
+    "Quantity": "4",
+    "Exit Price": "130",
+    "Exit Date": "2026-01-04",
+    "Status": "Sold Profit"
+   }
+  ],
+  "parsed": [
+   {
+    "ticker": "NODATE",
+    "stockName": "Test",
+    "entryDate": "24 Dec 2026",
+    "entryPrice": 100,
+    "cmp": 120,
+    "weekHigh52": 120,
+    "weekLow52": 100,
+    "quantity": 10,
+    "status": "Active",
+    "market": "NSE",
+    "currency": "INR",
+    "source": "manual"
+   }
+  ],
+  "errors": [
+   "Row 3: Missing exit price for closed trade NODATE"
+  ],
+  "issues": [],
+  "active": [
+   0
+  ],
+  "closed": [],
+  "allocations": []
+ },
+ {
+  "text": "Ticker,Stock Name,Market,Currency,Entry Date,Entry Price,CMP,Quantity,Exit Price,Exit Date,Status\r\nNODATE,Test,NSE,INR,,100,120,4,130,2026-01-04,Sold Profit\r\nNODATE,Test,NSE,INR,,100,120,10,,,Active",
+  "saleFirst": true,
+  "q": 4,
+  "rows": [
+   {
+    "Ticker": "NODATE",
+    "Stock Name": "Test",
+    "Market": "NSE",
+    "Currency": "INR",
+    "Entry Price": "100",
+    "CMP": "120",
+    "Quantity": "4",
+    "Exit Price": "130",
+    "Exit Date": "2026-01-04",
+    "Status": "Sold Profit"
+   },
+   {
+    "Ticker": "NODATE",
+    "Stock Name": "Test",
+    "Market": "NSE",
+    "Currency": "INR",
+    "Entry Price": "100",
+    "CMP": "120",
+    "Quantity": "10",
+    "Status": "Active"
+   }
+  ],
+  "parsed": [
+   {
+    "ticker": "NODATE",
+    "stockName": "Test",
+    "entryDate": "24 Dec 2026",
+    "entryPrice": 100,
+    "cmp": 120,
+    "weekHigh52": 120,
+    "weekLow52": 100,
+    "quantity": 4,
+    "status": "Sold Profit",
+    "market": "NSE",
+    "currency": "INR",
+    "source": "manual",
+    "exitPrice": 130,
+    "exitDate": "2026-01-04"
+   },
+   {
+    "ticker": "NODATE",
+    "stockName": "Test",
+    "entryDate": "24 Dec 2026",
+    "entryPrice": 100,
+    "cmp": 120,
+    "weekHigh52": 120,
+    "weekLow52": 100,
+    "quantity": 10,
+    "status": "Active",
+    "market": "NSE",
+    "currency": "INR",
+    "source": "manual"
+   }
+  ],
+  "errors": [],
+  "issues": [
+   {
+    "index": 1,
+    "kind": "ambiguous-overlap",
+    "of": 0,
+    "ticker": "NODATE"
+   }
+  ],
+  "active": [],
+  "closed": [
+   0
+  ],
+  "allocations": []
+ },
+ {
+  "text": "Ticker,Stock Name,Market,Currency,Entry Date,Entry Price,CMP,Quantity,Exit Price,Exit Date,Status\r\nNODATE,Test,NSE,INR,,100,120,10,,,Active\r\nNODATE,Test,NSE,INR,,100,120,10,130,2026-01-04,Sold Profit",
+  "saleFirst": false,
+  "q": 10,
+  "rows": [
+   {
+    "Ticker": "NODATE",
+    "Stock Name": "Test",
+    "Market": "NSE",
+    "Currency": "INR",
+    "Entry Price": "100",
+    "CMP": "120",
+    "Quantity": "10",
+    "Status": "Active"
+   },
+   {
+    "Ticker": "NODATE",
+    "Stock Name": "Test",
+    "Market": "NSE",
+    "Currency": "INR",
+    "Entry Price": "100",
+    "CMP": "120",
+    "Quantity": "10",
+    "Exit Price": "130",
+    "Exit Date": "2026-01-04",
+    "Status": "Sold Profit"
+   }
+  ],
+  "parsed": [
+   {
+    "ticker": "NODATE",
+    "stockName": "Test",
+    "entryDate": "24 Dec 2026",
+    "entryPrice": 100,
+    "cmp": 120,
+    "weekHigh52": 120,
+    "weekLow52": 100,
+    "quantity": 10,
+    "status": "Active",
+    "market": "NSE",
+    "currency": "INR",
+    "source": "manual"
+   }
+  ],
+  "errors": [
+   "Row 3: Missing exit price for closed trade NODATE"
+  ],
+  "issues": [],
+  "active": [
+   0
+  ],
+  "closed": [],
+  "allocations": []
+ },
+ {
+  "text": "Ticker,Stock Name,Market,Currency,Entry Date,Entry Price,CMP,Quantity,Exit Price,Exit Date,Status\r\nNODATE,Test,NSE,INR,,100,120,10,130,2026-01-04,Sold Profit\r\nNODATE,Test,NSE,INR,,100,120,10,,,Active",
+  "saleFirst": true,
+  "q": 10,
+  "rows": [
+   {
+    "Ticker": "NODATE",
+    "Stock Name": "Test",
+    "Market": "NSE",
+    "Currency": "INR",
+    "Entry Price": "100",
+    "CMP": "120",
+    "Quantity": "10",
+    "Exit Price": "130",
+    "Exit Date": "2026-01-04",
+    "Status": "Sold Profit"
+   },
+   {
+    "Ticker": "NODATE",
+    "Stock Name": "Test",
+    "Market": "NSE",
+    "Currency": "INR",
+    "Entry Price": "100",
+    "CMP": "120",
+    "Quantity": "10",
+    "Status": "Active"
+   }
+  ],
+  "parsed": [
+   {
+    "ticker": "NODATE",
+    "stockName": "Test",
+    "entryDate": "24 Dec 2026",
+    "entryPrice": 100,
+    "cmp": 120,
+    "weekHigh52": 120,
+    "weekLow52": 100,
+    "quantity": 10,
+    "status": "Sold Profit",
+    "market": "NSE",
+    "currency": "INR",
+    "source": "manual",
+    "exitPrice": 130,
+    "exitDate": "2026-01-04"
+   },
+   {
+    "ticker": "NODATE",
+    "stockName": "Test",
+    "entryDate": "24 Dec 2026",
+    "entryPrice": 100,
+    "cmp": 120,
+    "weekHigh52": 120,
+    "weekLow52": 100,
+    "quantity": 10,
+    "status": "Active",
+    "market": "NSE",
+    "currency": "INR",
+    "source": "manual"
+   }
+  ],
+  "errors": [],
+  "issues": [
+   {
+    "index": 1,
+    "kind": "superseded",
+    "of": 0,
+    "ticker": "NODATE"
+   }
+  ],
+  "active": [],
+  "closed": [
+   0
+  ],
+  "allocations": [
+   [
+    0,
+    1
+   ]
+  ]
+ }
+]

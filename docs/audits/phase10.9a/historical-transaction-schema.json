@@ -1,0 +1,25 @@
+{
+  "phase": "10.9A",
+  "comparison": {
+    "cdd1f44": {
+      "file": "src/data/sampleData.ts",
+      "entryDate": "string | undefined (optional; absent when unknown in statementImport)",
+      "entryPrice": "number | null (null means unknown cost)",
+      "status": "\"Active\" | \"Sold Profit\" | \"Sold Loss\" | \"Sold\"",
+      "sources": ["manual", "indmoney", "groww", "zerodha"],
+      "identityFields": ["statementFingerprint", "brokerRef", "isin"],
+      "reconciliationFields": ["statementPnl"],
+      "missingInLegacy": ["tradeId", "orderId", "lotId", "parentLotId", "statementId", "acquisitionDateKnown", "importedAt", "rawStatus", "runtime status allowlist", "direction/lifecycle separation"]
+    },
+    "v2Phase107": {
+      "file": "src/data/sampleData.ts + src/lib/portfolio/transactionContract.ts",
+      "entryDate": "string | undefined (optional; blank/missing preserved as unknown)",
+      "entryPrice": "number (costKnown flag encodes unknown zero cost)",
+      "status": "\"Active\" | \"Sold Profit\" | \"Sold Loss\" | \"Sold\" (validated via exact token allowlist; invalid stored rows preserved with rawStatus)",
+      "directionLifecycle": "Orthogonal Direction (BUY/SELL/UNKNOWN) and Lifecycle (ACTIVE/CLOSED/CANCELLED/REJECTED/REVERSED/PENDING/INVALID) in transactionContract.ts",
+      "sources": ["manual", "indmoney", "groww", "zerodha", "upstox"],
+      "identityFields": ["tradeId", "orderId", "lotId", "parentLotId", "statementId", "statementFingerprint", "brokerRef", "isin", "broker"],
+      "provenanceFields": ["acquisitionDateKnown", "importedAt", "rawStatus", "statementPnl"]
+    }
+  }
+}

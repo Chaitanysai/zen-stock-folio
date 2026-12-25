@@ -1,0 +1,16 @@
+{
+  "phase": "10.9A",
+  "generatedAt": "2026-12-24T10:15:00Z",
+  "recoverableItems": [
+    { "id": "REC-SRC-01", "category": "historical-source", "location": "Git commit cdd1f44a1bd8fb4699920425a70f873f953f5c64", "status": "RECOVERED", "contents": "11 extracted financial/import modules (SHA-256 hashed in historical-source-inventory.json) representing the last pre-C2 main-lineage app (2026-12-19)." },
+    { "id": "REC-SRC-02", "category": "historical-source", "location": "E:/Projects/Zen-Stock-Folio/worktrees/obsidian", "status": "RECOVERED", "contents": "Earlier Nov 3 pre-7388ae7 snapshot before Groww Scrip Level dedup." },
+    { "id": "REC-SRC-03", "category": "historical-source", "location": "E:/Projects/Zen-Stock-Folio/app (branch feat/indmoney-sync, HEAD 16cd88e)", "status": "RECOVERED", "contents": "Pre-merge INDmoney FIFO sync implementation." },
+    { "id": "REC-SRC-04", "category": "historical-source", "location": "E:/workspace/ZenFolio-V2-Integration (branch integration/zenfolio-c2, HEAD adc0233)", "status": "RECOVERED", "contents": "Orphan C2 baseline promoted by b37a98a." },
+    { "id": "REC-DOC-01", "category": "historical-spec", "location": "cdd1f44:docs/superpowers/specs/2026-11-03-active-vs-historical-portfolio-design.md", "status": "RECOVERED", "contents": "Original design spec explaining active vs historical portfolio handling." },
+    { "id": "REC-DOC-02", "category": "historical-audit", "location": "E:/Projects/Zen-Stock-Folio/ZENFOLIO-INDMONEY-PRODUCTION-MAPPING-AUDIT.md", "status": "RECOVERED", "contents": "2026-11-18 audit proving live INDmoney holdings/trade-book payloads were never captured and documenting missing exchange/symbol/side + omitted ISIN." },
+    { "id": "REC-SYN-01", "category": "synthetic-fixture", "location": "E:/workspace/ZenFolio-V2-Release/scripts/migration/fixtures/synthetic-fixture.json (+31 copies)", "status": "RECOVERED_SYNTHETIC_ONLY", "contents": "Migration test fixture (SHA-256 64ae6b59...)." },
+    { "id": "REC-SYN-02", "category": "synthetic-fixture", "location": "E:/Projects/Zen-Stock-Folio/worktrees/ui-ux-refinement/ledger-qa.local/fixture.json", "status": "RECOVERED_SYNTHETIC_ONLY", "contents": "Synthetic QA fixture (14 equity, 5 F&O, SHA-256 407e73b6...)." },
+    { "id": "REC-ARC-01", "category": "archive", "location": "phase10.3-evidence.zip (49 entries) & phase10.4-evidence.zip (91 entries)", "status": "RECOVERED_AUDIT_EVIDENCE", "contents": "Synthetic prior-phase audit packages (SHA-256 recorded in historical-archive-inventory.json)." }
+  ],
+  "note": "Zero real-broker financial datasets are included in recoverableItems. All recovered datasets are synthetic test/QA fixtures or source code/documentation."
+}

@@ -86,6 +86,41 @@ service cloud.firestore {
         && boundedSnapshot();
     }
 
+    // Evidence ledger rules: `snapshot.ledger` is optional on legacy docs,
+    // must match the v1 shape when created or first added, and once present
+    // cannot be dropped, downgraded, or have existing statement entries
+    // removed or modified. `hasAll` permits sorted inserts where a new
+    // statement precedes an older one while rejecting deletions and
+    // same-length replacements.
+    // Note: `hasAll` checks set inclusion rather than multiset / unique-ID
+    // preservation because CEL cannot iterate lists of up to 1000 maps;
+    // clients enforce statement ID uniqueness via `validLedger`.
+    function validLedgerShape(ledger) {
+      return ledger is map
+        && ledger.keys().hasAll(["version", "statements"])
+        && ledger.keys().hasOnly(["version", "statements"])
+        && ledger.version is int
+        && ledger.statements is list
+        && ledger.statements.size() <= 1000;
+    }
+
+    function validNewLedger(snapshot) {
+      return !("ledger" in snapshot)
+        || (validLedgerShape(snapshot.ledger) && snapshot.ledger.version == 1);
+    }
+
+    function preservesLedger() {
+      let before = resource.data.snapshot;
+      let after = request.resource.data.snapshot;
+      return (!("ledger" in before) && validNewLedger(after))
+        || ("ledger" in before
+          && "ledger" in after
+          && validLedgerShape(after.ledger)
+          && after.ledger.version == before.ledger.version
+          && after.ledger.statements.size() >= before.ledger.statements.size()
+          && after.ledger.statements.hasAll(before.ledger.statements));
+    }
+
     function validProfile(uid) {
       return request.resource.data.uid == uid
         && request.resource.data.keys().hasOnly(["uid", "displayName", "updatedAt"])
@@ -122,10 +157,12 @@ service cloud.firestore {
     match /portfolios/{uid} {
       allow read: if isOwner(uid);
       allow create: if isOwner(uid)
-        && validPortfolio(uid);
+        && validPortfolio(uid)
+        && validNewLedger(request.resource.data.snapshot);
       allow update: if isOwner(uid)
         && validPortfolio(uid)
-        && resource.data.uid == uid;
+        && resource.data.uid == uid
+        && preservesLedger();
       allow delete: if isOwner(uid);
     }
 

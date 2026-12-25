@@ -1,0 +1,69 @@
+{
+  "phase": "10.9C",
+  "verifiedAt": "2026-12-24T11:05:00Z",
+  "sheet": "Trade Level",
+  "summaryReported": {
+    "realisedPnl": 17546.97,
+    "unrealisedPnl": -7390.08,
+    "reportedTotalCharges": 12104.17,
+    "chargesBreakdown": {
+      "Exchange Transaction Charges": 213.73,
+      "SEBI Charges": 6.33,
+      "STT": 3333,
+      "Stamp Duty": 259,
+      "IPFT Charges": 4.37,
+      "Brokerage": 4113.44,
+      "DP Charges": 2675.75,
+      "Pledge Charges": 100,
+      "Unpledge Charges": 100,
+      "Total GST": 1298.55
+    },
+    "recomputedChargesSum": 12104.17,
+    "chargesDiff": 0
+  },
+  "realisedTrades": {
+    "rowCount": 367,
+    "uniqueIsins": 140,
+    "totalQty": 9531,
+    "buyValueSum": 3151307.51,
+    "sellValueSum": 3168854.48,
+    "realisedPnlSum": 17546.97,
+    "diffVsSummaryRealised": 0,
+    "netRealisedAfterCharges": 5442.8,
+    "intradayCount": 97,
+    "deliveryCount": 270,
+    "rightsIssueCount": 1,
+    "sameDayWithoutIntradayRemark": 0,
+    "buyDateAfterSellDate": 0,
+    "breakEvenRows": 3,
+    "breakEvenDetails": [
+      { "row": 55, "isin": "INE549A20018", "buyPrice": 0, "sellPrice": 0, "remark": "New shares credit from Right issue" },
+      { "row": 105, "isin": "INE190H01024", "buyPrice": 28.25, "sellPrice": 28.25, "remark": null },
+      { "row": 186, "isin": "INE039A01010", "buyPrice": 64.6, "sellPrice": 64.6, "remark": "Intraday trade" }
+    ],
+    "zeroBuyRows": 1,
+    "zeroSellRows": 1,
+    "buyDateRange": ["2024-02-01", "2026-11-09"],
+    "sellDateRange": ["2024-02-01", "2026-11-16"],
+    "exactIdenticalRowGroups": [],
+    "rowMathAnomalies": []
+  },
+  "unrealisedTrades": {
+    "rowCount": 1,
+    "record": {
+      "row": 399,
+      "stockName": "HERO MOTORS LIMITED",
+      "isin": "INE012G01022",
+      "quantity": 144,
+      "buyDate": "2026-09-30",
+      "buyPrice": 152.44,
+      "buyValue": 21951.36,
+      "closingDate": "2026-12-23",
+      "closingPrice": 101.12,
+      "closingValue": 14561.28,
+      "unrealisedPnl": -7390.08,
+      "mathExact": true
+    }
+  },
+  "dateStorageFormat": "Strings (t=\"s\") formatted DD-MM-YYYY (not Excel serial numbers)."
+}

@@ -56,7 +56,16 @@ import {
   storageKeyFor,
   userStorageKey,
   usePortfolioSync,
+  loadFromLocal, saveToLocal,
 } from "./usePortfolioSync";
+
+it("round trips evidence and refuses destructive local replacement",()=>{
+  const key="isolated-evidence";
+  const snapshot={stocks:[],trades:[],alerts:[],watchlist:[],fnoTrades:[],ledger:{version:1 as const,statements:[]}};
+  expect(saveToLocal(snapshot,key)).toBe(true);
+  expect(saveToLocal({...snapshot,ledger:undefined},key)).toBe(false);
+  expect(loadFromLocal(key)?.ledger).toEqual(snapshot.ledger);
+});
 
 const USER_A = "11111111-1111-1111-1111-111111111111";
 const USER_B = "22222222-2222-2222-2222-222222222222";

@@ -1,0 +1,45 @@
+{
+  "comparisonBasis": {
+    "legacyRef": "cdd1f44a1bd8fb4699920425a70f873f953f5c64",
+    "currentV2Ref": "d884a58729435e906b24c9399b264dc665ff2c46+uncommitted-working-tree"
+  },
+  "primaryEntity": "PortfolioStock (stored in Firestore portfolios/{uid}.snapshot.stocks[])",
+  "fieldComparison": [
+    { "field": "ticker", "legacy": "string", "currentV2": "string", "impact": "Same" },
+    { "field": "stockName", "legacy": "string", "currentV2": "string", "impact": "Same" },
+    { "field": "entryDate", "legacy": "string | undefined (optional; absent when unknown)", "currentV2": "string (required in TS type; '' on statement import, fabricated today date on manual/csv import)", "impact": "Regression: b37a98a removed optionality; manual.ts/csvImport.ts fabricate today's date (F106-02)." },
+    { "field": "entryPrice", "legacy": "number | null (null = unknown cost)", "currentV2": "number (0 + costKnown:false encodes unknown cost)", "impact": "Weakened type safety; sampleData helpers ignore costKnown." },
+    { "field": "costKnown", "legacy": "absent (encoded by entryPrice === null)", "currentV2": "boolean? (explicit flag allowing confirmed zero)", "impact": "V2 improvement for confirmed zero cost when consistently enforced." },
+    { "field": "cmp", "legacy": "number (0 sentinel = unpriced)", "currentV2": "number (0 sentinel = unpriced; also broker.priceKnown?: boolean)", "impact": "V2 improvement via priceKnown flag." },
+    { "field": "status", "legacy": "\"Active\" | \"Sold Profit\" | \"Sold Loss\" | \"Sold\"", "currentV2": "\"Active\" | \"Sold Profit\" | \"Sold Loss\" (\"Sold\" dropped in b37a98a)", "impact": "Regression (lost unknown-P&L closed state). Neither version has an Invalid/Review/Cancelled/Void state or runtime validation (F106-03)." },
+    { "field": "market", "legacy": "\"NSE\" | \"US\" (parseSnapshot coerced unknown to NSE)", "currentV2": "string? (parseSnapshot retains explicit venues such as BSE, NYSE, NASDAQ, OTHER)", "impact": "V2 improvement preventing wrong currency/feed coercion." },
+    { "field": "currency", "legacy": "\"INR\" | \"USD\" (derived strictly from NSE/US)", "currentV2": "\"INR\" | \"USD\" (optional; valuation.currencyOf returns 'Unknown' for unsupported venues)", "impact": "V2 improvement." },
+    { "field": "source", "legacy": "\"manual\" | \"indmoney\" | \"groww\" | \"zerodha\"", "currentV2": "\"manual\" | \"indmoney\" | \"groww\" | \"zerodha\" (plus broker.provider supports \"upstox\")", "impact": "Note: parseSnapshot.ts:24 resets source 'upstox' to 'manual' if not carrying broker.provider." },
+    { "field": "statementFingerprint", "legacy": "string? (deterministic content key + #occurrence)", "currentV2": "REMOVED in b37a98a", "impact": "Lost broker re-import retention/replacement identity." },
+    { "field": "statementPnl", "legacy": "number? (broker-reported realised P&L for reconciliation)", "currentV2": "REMOVED in b37a98a", "impact": "Lost broker-vs-computed P&L discrepancy check." },
+    { "field": "tradeId", "legacy": "absent", "currentV2": "string? (stable fill/execution ID)", "impact": "V2 improvement enabling exact replay vs distinct-fill separation." },
+    { "field": "orderId", "legacy": "absent", "currentV2": "string? (stable order ID)", "impact": "V2 improvement." },
+    { "field": "statementId", "legacy": "absent", "currentV2": "string? (import batch ID)", "impact": "V2 improvement." },
+    { "field": "lotId / parentLotId", "legacy": "absent", "currentV2": "string? (explicit partial-sale link from closed slice to opening lot)", "impact": "V2 improvement enabling partial-sale quantity conservation." },
+    { "field": "broker", "legacy": "BrokerStockProvenance (basic provider/connectionId/key/instrumentId/source/quantity/averagePrice/lastSyncedAt)", "currentV2": "Extended BrokerStockProvenance (adds isin, exchange, costKnown, priceKnown, lastPriceAsOf, acquisitionDateKnown, snapshotState, absentSinceSyncAt)", "impact": "V2 improvement for live broker API holdings, not yet wired to CSV/statement imports." },
+    { "field": "execution / direction model", "legacy": "Execution has side: BUY|SELL in fifo.ts; PortfolioStock conflates direction and lifecycle into status", "currentV2": "Same: PortfolioStock still conflates direction (open buy vs closed sale) with lifecycle/outcome (Active/Sold Profit/Sold Loss) and lacks independent status/direction fields", "impact": "Structural root cause allowing invalid statuses to turn into buys or sales (F106-03)." }
+  ],
+  "missingSchemaConcepts": [
+    "No separate transactionDirection / side ('BUY' | 'SELL' | 'OPEN' | 'CLOSE' | 'UNKNOWN') field on PortfolioStock.",
+    "No separate transactionState / lifecycle ('ACTIVE' | 'CLOSED' | 'CANCELLED' | 'REJECTED' | 'VOID' | 'REVERSED' | 'UNKNOWN') validation enum.",
+    "No separate importedAt / createdAt timestamp on PortfolioStock distinct from entryDate (transaction execution date).",
+    "No acquisitionDateKnown flag on non-broker (CSV/manual) PortfolioStock rows (only exists inside broker?: BrokerStockProvenance)."
+  ],
+  "parseSnapshotComparison": {
+    "legacyCdd1f44": {
+      "file": "src/lib/data/parseSnapshot.ts (118 lines)",
+      "validates": ["ticker is non-empty string", "market coerced to NSE|US", "currency forced from market", "source validated against SOURCES set", "entryPrice coerced via asCost (>0 finite or null)", "entryDate/statementFingerprint trimmed or omitted"],
+      "doesNotValidate": ["status (spreads ...row)", "quantity", "exitPrice", "exitDate", "lotId/parentLotId"]
+    },
+    "currentV2": {
+      "file": "src/lib/data/parseSnapshot.ts (86 lines)",
+      "validates": ["ticker is non-empty string", "market preserved or 'UNKNOWN'/'NSE'", "currency derived for known venues or preserved", "source checked against indmoney|groww|zerodha else manual"],
+      "doesNotValidate": ["status (spreads ...row — F106-03)", "entryDate (no blank trimming or omission — F106-02)", "entryPrice (removed asCost)", "quantity", "exitPrice", "exitDate", "statementFingerprint", "source 'upstox'"]
+    }
+  }
+}

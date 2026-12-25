@@ -1,0 +1,57 @@
+{
+  "phase": "10.9H-stage2",
+  "implementationStarted": true,
+  "stage2Complete": true,
+  "stage3Authorized": false,
+  "stage3Ready": false,
+  "items": [
+    {
+      "id": "RB-109H-01",
+      "category": "verification-not-run",
+      "status": "NOT RUN",
+      "summary": "Live Firebase emulator tests (firestore.rules.test.ts, firestoreImport.emulator.test.ts, authImport.emulator.test.ts; 27 tests skipped) were not run because emulators were not started."
+    },
+    {
+      "id": "RB-109H-02",
+      "category": "build-env",
+      "status": "BLOCKED",
+      "summary": "vite build fails closed as designed because VITE_FIREBASE_API_KEY, VITE_FIREBASE_PROJECT_ID, and VITE_FIREBASE_APP_ID are absent from the local environment. No fake credentials were supplied."
+    },
+    {
+      "id": "RB-109H-03",
+      "category": "residual-risk",
+      "status": "OPEN",
+      "summary": "In functions/api/_lib/firestore.ts, commitSnapshot preserves snapshot.ledger via updateMask when buildSyncPlan omits ledger from nextSnapshot (tracked by WeakSet on snapshot.trades), so its encoded-payload size check does not include the existing server-side ledger bytes. Firestore's 1 MiB server cap still rejects oversized commits atomically."
+    },
+    {
+      "id": "RB-109H-04",
+      "category": "residual-risk",
+      "status": "OPEN",
+      "summary": "In src/pages/Index.tsx, currentLedger is read from snapshotRef.current.ledger during render. It updates on every import/load because partial.stocks is always reassigned as a new array reference, but it is not standalone React state."
+    },
+    {
+      "id": "RB-109H-05",
+      "category": "residual-risk",
+      "status": "OPEN",
+      "summary": "Older clients/tabs replacing a full Firestore document without field masks could still drop snapshot.ledger. Newer clients use mergeFields on non-ledger saves and a WeakSet-gated updateMask on broker sync."
+    },
+    {
+      "id": "RB-109H-06",
+      "category": "pre-existing-exception",
+      "status": "OPEN",
+      "summary": "Pre-existing archive hash discrepancy for stage2.patch outside this repo (disclosed in Stage 1); untouched here."
+    },
+    {
+      "id": "RB-109H-07",
+      "category": "geometry-note",
+      "status": "ACCEPTED-READABILITY",
+      "summary": "At 1440px desktop width, 14 of 15 geometry states render notices on a single 18px line (KPI top 152px, gap 24px). conflicting-revision wraps naturally to 36px (KPI top 170px, gap 24px) to preserve full diagnostic readability without truncation."
+    },
+    {
+      "id": "RB-109H-08",
+      "category": "historical-test-script",
+      "status": "NOTE",
+      "summary": "The reused Stage 3 matrix script reports [196, 264] in e04-independent-verification.json because it tests Stage 3 expectations: (1) 66 template+alias rows checked against statementPreview despite classifyLayout returning ambiguous, and (2) 2 proceeds-conflict rows expecting reject instead of Phase 10.9H F-011 MATERIAL_DIFFERENCE retention. Paired controls pass 96/96 and F-008/F-011/F-025 pass in fixture-final.json."
+    }
+  ]
+}

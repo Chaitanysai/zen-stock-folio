@@ -1,0 +1,100 @@
+{
+  "tests": {
+    "passed": 1965,
+    "failed": 0,
+    "skipped": 27,
+    "emulatorPasses": {
+      "rules": 22,
+      "migration": 4
+    },
+    "remainingSkip": "src/lib/migration/authImport.emulator.test.ts:75",
+    "uniquePasses": 1991,
+    "p102": [
+      [
+        "P102 reconciles partial sale, review, over-sale and unknown price in both formats",
+        "passed"
+      ],
+      [
+        "P102 renders effective quantity and invested value without changing storage",
+        "passed"
+      ],
+      [
+        "Index dashboard shell P102 uses only confirmed balances across Dashboard, both Holdings views and analytics",
+        "passed"
+      ],
+      [
+        "P102 removes nested and inline credentials before writing while preserving diagnostics",
+        "passed"
+      ],
+      [
+        "P102 broker evidence precedence retains known cost only for unchanged lots and honours corrections and confirmed zero",
+        "passed"
+      ],
+      [
+        "P102 broker evidence precedence excludes positive unknown marks across mixed totals and history until verified",
+        "passed"
+      ],
+      [
+        "P102 execution and sale identity reconciles same-ID sale of 4 in either order without mutating history",
+        "passed"
+      ],
+      [
+        "P102 execution and sale identity reconciles same-ID sale of 10 in either order without mutating history",
+        "passed"
+      ],
+      [
+        "P102 execution and sale identity reconciles same-ID sale of 12 in either order without mutating history",
+        "passed"
+      ],
+      [
+        "P102 execution and sale identity recognises exact unlinked same-trade closure and separate executions",
+        "passed"
+      ],
+      [
+        "P102 execution and sale identity rejects duplicate slices and flags cumulative over-closure without clamping",
+        "passed"
+      ],
+      [
+        "P102 execution and sale identity does not promote a mixed linked and unlinked balance to confirmed",
+        "passed"
+      ],
+      [
+        "P102 execution and sale identity keeps separate accounts, providers and instruments isolated",
+        "passed"
+      ],
+      [
+        "P102 checks all CSV bytes with no 4096-byte cutoff",
+        "passed"
+      ],
+      [
+        "P102 rejects impossible sizes but accepts an empty member alongside data",
+        "passed"
+      ]
+    ]
+  },
+  "checks": {
+    "app-final": "exit 0",
+    "functions-final": "exit 0",
+    "lint-final": "exit 0",
+    "probe-lint": "exit 0",
+    "integrated": "exit 0",
+    "rules": "exit 0",
+    "migration": "exit 0",
+    "vite-config": "exit 0",
+    "build": "exit 0",
+    "strict": "exit 1"
+  },
+  "productionBuild": {
+    "dir": ".zf/p103-build-17388",
+    "qaMatches": 0,
+    "synthetic": true
+  },
+  "audit": {
+    "info": 0,
+    "low": 0,
+    "moderate": 2,
+    "high": 0,
+    "critical": 0,
+    "total": 2
+  }
+}

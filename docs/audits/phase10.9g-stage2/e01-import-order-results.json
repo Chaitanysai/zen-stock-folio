@@ -1,0 +1,3363 @@
+{
+  "cases": [
+    {
+      "seq": "C",
+      "trace": [
+        [
+          "C",
+          367,
+          0,
+          0
+        ]
+      ],
+      "expect": {
+        "units": 144,
+        "market": 14561.28,
+        "cost": 21951.36,
+        "gross": 17546.97,
+        "unresolved": 0
+      },
+      "actual": {
+        "digest": "6edd6f548042467388a51cd226f0f4577b52635b2e671abf4eefeb3f97168b40",
+        "records": 367,
+        "units": 144,
+        "basis": 21951.36,
+        "market": 14561.28,
+        "unrealised": -7390.08,
+        "closed": 366,
+        "closedUnits": 9530,
+        "gross": 17546.97,
+        "issues": [],
+        "controlledSales": 2
+      },
+      "financialMatch": true,
+      "reloadAndReplay": {
+        "digest": "6edd6f548042467388a51cd226f0f4577b52635b2e671abf4eefeb3f97168b40",
+        "records": 367,
+        "units": 144,
+        "basis": 21951.36,
+        "market": 14561.28,
+        "unrealised": -7390.08,
+        "closed": 366,
+        "closedUnits": 9530,
+        "gross": 17546.97,
+        "issues": [],
+        "controlledSales": 2
+      },
+      "stable": true
+    },
+    {
+      "seq": "I",
+      "trace": [
+        [
+          "I",
+          367,
+          0,
+          0
+        ]
+      ],
+      "expect": {
+        "units": 0,
+        "market": 0,
+        "cost": 0,
+        "gross": 17546.97,
+        "unresolved": 144
+      },
+      "actual": {
+        "digest": "97c99158edcd1c4b9d3a2d21fe3132b598637141be8caefbda583a42edf60b64",
+        "records": 367,
+        "units": 0,
+        "basis": 0,
+        "market": 0,
+        "unrealised": 0,
+        "closed": 366,
+        "closedUnits": 9530,
+        "gross": 17546.97,
+        "issues": [
+          [
+            "summary-unresolved",
+            144
+          ]
+        ],
+        "controlledSales": 0
+      },
+      "financialMatch": true,
+      "reloadAndReplay": {
+        "digest": "97c99158edcd1c4b9d3a2d21fe3132b598637141be8caefbda583a42edf60b64",
+        "records": 367,
+        "units": 0,
+        "basis": 0,
+        "market": 0,
+        "unrealised": 0,
+        "closed": 366,
+        "closedUnits": 9530,
+        "gross": 17546.97,
+        "issues": [
+          [
+            "summary-unresolved",
+            144
+          ]
+        ],
+        "controlledSales": 0
+      },
+      "stable": true
+    },
+    {
+      "seq": "Z",
+      "trace": [
+        [
+          "Z",
+          42,
+          0,
+          0
+        ]
+      ],
+      "expect": {
+        "units": 202,
+        "market": 65076.7,
+        "cost": 80219.74,
+        "gross": -19168.13,
+        "unresolved": 0
+      },
+      "actual": {
+        "digest": "4adf016da0947df2943807a3f773818e0e9db677be1dfb1a82c5e4cb6d8e01e3",
+        "records": 42,
+        "units": 202,
+        "basis": 80219.74,
+        "market": 65076.7,
+        "unrealised": -15143.04,
+        "closed": 40,
+        "closedUnits": 9793,
+        "gross": -19168.13,
+        "issues": [],
+        "controlledSales": 0
+      },
+      "financialMatch": true,
+      "reloadAndReplay": {
+        "digest": "bc97b3f7a07eaffbb2e049d915e25e5c699bdf27801dc913086cb9b1b077a881",
+        "records": 42,
+        "units": 202,
+        "basis": 80219.74,
+        "market": 65076.7,
+        "unrealised": -15143.04,
+        "closed": 40,
+        "closedUnits": 9793,
+        "gross": -19168.13,
+        "issues": [],
+        "controlledSales": 0
+      },
+      "stable": false
+    },
+    {
+      "seq": "CZ",
+      "trace": [
+        [
+          "C",
+          367,
+          0,
+          0
+        ],
+        [
+          "Z",
+          42,
+          0,
+          0
+        ]
+      ],
+      "expect": {
+        "units": 346,
+        "market": 79637.98,
+        "cost": 102171.1,
+        "gross": -1621.16,
+        "unresolved": 0
+      },
+      "actual": {
+        "digest": "fb0d9fcf098881a3a2af80c6bba4a8028a98291592cfc805d82df10f84e68975",
+        "records": 409,
+        "units": 346,
+        "basis": 102171.1,
+        "market": 79637.98,
+        "unrealised": -22533.12,
+        "closed": 406,
+        "closedUnits": 19323,
+        "gross": -1621.16,
+        "issues": [],
+        "controlledSales": 2
+      },
+      "financialMatch": true,
+      "reloadAndReplay": {
+        "digest": "920e5dd4e63282797ff87095974747b8253320e6e1198379ed830613b47149c0",
+        "records": 409,
+        "units": 346,
+        "basis": 102171.1,
+        "market": 79637.98,
+        "unrealised": -22533.12,
+        "closed": 406,
+        "closedUnits": 19323,
+        "gross": -1621.16,
+        "issues": [],
+        "controlledSales": 2
+      },
+      "stable": false
+    },
+    {
+      "seq": "ZC",
+      "trace": [
+        [
+          "Z",
+          42,
+          0,
+          0
+        ],
+        [
+          "C",
+          367,
+          0,
+          0
+        ]
+      ],
+      "expect": {
+        "units": 346,
+        "market": 79637.98,
+        "cost": 102171.1,
+        "gross": -1621.16,
+        "unresolved": 0
+      },
+      "actual": {
+        "digest": "fb0d9fcf098881a3a2af80c6bba4a8028a98291592cfc805d82df10f84e68975",
+        "records": 409,
+        "units": 346,
+        "basis": 102171.1,
+        "market": 79637.98,
+        "unrealised": -22533.12,
+        "closed": 406,
+        "closedUnits": 19323,
+        "gross": -1621.16,
+        "issues": [],
+        "controlledSales": 2
+      },
+      "financialMatch": true,
+      "reloadAndReplay": {
+        "digest": "920e5dd4e63282797ff87095974747b8253320e6e1198379ed830613b47149c0",
+        "records": 409,
+        "units": 346,
+        "basis": 102171.1,
+        "market": 79637.98,
+        "unrealised": -22533.12,
+        "closed": 406,
+        "closedUnits": 19323,
+        "gross": -1621.16,
+        "issues": [],
+        "controlledSales": 2
+      },
+      "stable": false
+    },
+    {
+      "seq": "IZ",
+      "trace": [
+        [
+          "I",
+          367,
+          0,
+          0
+        ],
+        [
+          "Z",
+          42,
+          0,
+          0
+        ]
+      ],
+      "expect": {
+        "units": 202,
+        "market": 65076.7,
+        "cost": 80219.74,
+        "gross": -1621.16,
+        "unresolved": 144
+      },
+      "actual": {
+        "digest": "e2f4cab08638a876cf7c0f30328293e40fc930b893ac1881f4bb711b6f245020",
+        "records": 409,
+        "units": 202,
+        "basis": 80219.74,
+        "market": 65076.7,
+        "unrealised": -15143.04,
+        "closed": 406,
+        "closedUnits": 19323,
+        "gross": -1621.16,
+        "issues": [
+          [
+            "summary-unresolved",
+            144
+          ]
+        ],
+        "controlledSales": 0
+      },
+      "financialMatch": true,
+      "reloadAndReplay": {
+        "digest": "e3fdbaec297874eb57e9491478b2299ab50f0ebcaf49f93a78dc895955459f64",
+        "records": 409,
+        "units": 202,
+        "basis": 80219.74,
+        "market": 65076.7,
+        "unrealised": -15143.04,
+        "closed": 406,
+        "closedUnits": 19323,
+        "gross": -1621.16,
+        "issues": [
+          [
+            "summary-unresolved",
+            144
+          ]
+        ],
+        "controlledSales": 0
+      },
+      "stable": false
+    },
+    {
+      "seq": "ZI",
+      "trace": [
+        [
+          "Z",
+          42,
+          0,
+          0
+        ],
+        [
+          "I",
+          367,
+          0,
+          0
+        ]
+      ],
+      "expect": {
+        "units": 202,
+        "market": 65076.7,
+        "cost": 80219.74,
+        "gross": -1621.16,
+        "unresolved": 144
+      },
+      "actual": {
+        "digest": "e2f4cab08638a876cf7c0f30328293e40fc930b893ac1881f4bb711b6f245020",
+        "records": 409,
+        "units": 202,
+        "basis": 80219.74,
+        "market": 65076.7,
+        "unrealised": -15143.04,
+        "closed": 406,
+        "closedUnits": 19323,
+        "gross": -1621.16,
+        "issues": [
+          [
+            "summary-unresolved",
+            144
+          ]
+        ],
+        "controlledSales": 0
+      },
+      "financialMatch": true,
+      "reloadAndReplay": {
+        "digest": "e3fdbaec297874eb57e9491478b2299ab50f0ebcaf49f93a78dc895955459f64",
+        "records": 409,
+        "units": 202,
+        "basis": 80219.74,
+        "market": 65076.7,
+        "unrealised": -15143.04,
+        "closed": 406,
+        "closedUnits": 19323,
+        "gross": -1621.16,
+        "issues": [
+          [
+            "summary-unresolved",
+            144
+          ]
+        ],
+        "controlledSales": 0
+      },
+      "stable": false
+    },
+    {
+      "seq": "ICZ",
+      "trace": [
+        [
+          "I",
+          367,
+          0,
+          0
+        ],
+        [
+          "C",
+          1,
+          366,
+          0
+        ],
+        [
+          "Z",
+          42,
+          0,
+          0
+        ]
+      ],
+      "expect": {
+        "units": 346,
+        "market": 79637.98,
+        "cost": 102171.1,
+        "gross": -1621.16,
+        "unresolved": 0
+      },
+      "actual": {
+        "digest": "315fe221664ac2f631af7270eb953822c3bd2fe8bf87a713c1991ae968a4a59f",
+        "records": 410,
+        "units": 346,
+        "basis": 102171.1,
+        "market": 79637.98,
+        "unrealised": -22533.12,
+        "closed": 406,
+        "closedUnits": 19323,
+        "gross": -1621.16,
+        "issues": [
+          [
+            "summary-corroborated",
+            144
+          ]
+        ],
+        "controlledSales": 2
+      },
+      "financialMatch": true,
+      "reloadAndReplay": {
+        "digest": "1d8f47d6f09099925def27b3ead114b7780e791b94554a9982b50a5d9233ac9e",
+        "records": 410,
+        "units": 346,
+        "basis": 102171.1,
+        "market": 79637.98,
+        "unrealised": -22533.12,
+        "closed": 406,
+        "closedUnits": 19323,
+        "gross": -1621.16,
+        "issues": [
+          [
+            "summary-corroborated",
+            144
+          ]
+        ],
+        "controlledSales": 2
+      },
+      "stable": false
+    },
+    {
+      "seq": "IZC",
+      "trace": [
+        [
+          "I",
+          367,
+          0,
+          0
+        ],
+        [
+          "Z",
+          42,
+          0,
+          0
+        ],
+        [
+          "C",
+          1,
+          366,
+          0
+        ]
+      ],
+      "expect": {
+        "units": 346,
+        "market": 79637.98,
+        "cost": 102171.1,
+        "gross": -1621.16,
+        "unresolved": 0
+      },
+      "actual": {
+        "digest": "315fe221664ac2f631af7270eb953822c3bd2fe8bf87a713c1991ae968a4a59f",
+        "records": 410,
+        "units": 346,
+        "basis": 102171.1,
+        "market": 79637.98,
+        "unrealised": -22533.12,
+        "closed": 406,
+        "closedUnits": 19323,
+        "gross": -1621.16,
+        "issues": [
+          [
+            "summary-corroborated",
+            144
+          ]
+        ],
+        "controlledSales": 2
+      },
+      "financialMatch": true,
+      "reloadAndReplay": {
+        "digest": "1d8f47d6f09099925def27b3ead114b7780e791b94554a9982b50a5d9233ac9e",
+        "records": 410,
+        "units": 346,
+        "basis": 102171.1,
+        "market": 79637.98,
+        "unrealised": -22533.12,
+        "closed": 406,
+        "closedUnits": 19323,
+        "gross": -1621.16,
+        "issues": [
+          [
+            "summary-corroborated",
+            144
+          ]
+        ],
+        "controlledSales": 2
+      },
+      "stable": false
+    },
+    {
+      "seq": "CIZ",
+      "trace": [
+        [
+          "C",
+          367,
+          0,
+          0
+        ],
+        [
+          "I",
+          1,
+          366,
+          0
+        ],
+        [
+          "Z",
+          42,
+          0,
+          0
+        ]
+      ],
+      "expect": {
+        "units": 346,
+        "market": 79637.98,
+        "cost": 102171.1,
+        "gross": -1621.16,
+        "unresolved": 0
+      },
+      "actual": {
+        "digest": "315fe221664ac2f631af7270eb953822c3bd2fe8bf87a713c1991ae968a4a59f",
+        "records": 410,
+        "units": 346,
+        "basis": 102171.1,
+        "market": 79637.98,
+        "unrealised": -22533.12,
+        "closed": 406,
+        "closedUnits": 19323,
+        "gross": -1621.16,
+        "issues": [
+          [
+            "summary-corroborated",
+            144
+          ]
+        ],
+        "controlledSales": 2
+      },
+      "financialMatch": true,
+      "reloadAndReplay": {
+        "digest": "1d8f47d6f09099925def27b3ead114b7780e791b94554a9982b50a5d9233ac9e",
+        "records": 410,
+        "units": 346,
+        "basis": 102171.1,
+        "market": 79637.98,
+        "unrealised": -22533.12,
+        "closed": 406,
+        "closedUnits": 19323,
+        "gross": -1621.16,
+        "issues": [
+          [
+            "summary-corroborated",
+            144
+          ]
+        ],
+        "controlledSales": 2
+      },
+      "stable": false
+    },
+    {
+      "seq": "CZI",
+      "trace": [
+        [
+          "C",
+          367,
+          0,
+          0
+        ],
+        [
+          "Z",
+          42,
+          0,
+          0
+        ],
+        [
+          "I",
+          1,
+          366,
+          0
+        ]
+      ],
+      "expect": {
+        "units": 346,
+        "market": 79637.98,
+        "cost": 102171.1,
+        "gross": -1621.16,
+        "unresolved": 0
+      },
+      "actual": {
+        "digest": "315fe221664ac2f631af7270eb953822c3bd2fe8bf87a713c1991ae968a4a59f",
+        "records": 410,
+        "units": 346,
+        "basis": 102171.1,
+        "market": 79637.98,
+        "unrealised": -22533.12,
+        "closed": 406,
+        "closedUnits": 19323,
+        "gross": -1621.16,
+        "issues": [
+          [
+            "summary-corroborated",
+            144
+          ]
+        ],
+        "controlledSales": 2
+      },
+      "financialMatch": true,
+      "reloadAndReplay": {
+        "digest": "1d8f47d6f09099925def27b3ead114b7780e791b94554a9982b50a5d9233ac9e",
+        "records": 410,
+        "units": 346,
+        "basis": 102171.1,
+        "market": 79637.98,
+        "unrealised": -22533.12,
+        "closed": 406,
+        "closedUnits": 19323,
+        "gross": -1621.16,
+        "issues": [
+          [
+            "summary-corroborated",
+            144
+          ]
+        ],
+        "controlledSales": 2
+      },
+      "stable": false
+    },
+    {
+      "seq": "ZIC",
+      "trace": [
+        [
+          "Z",
+          42,
+          0,
+          0
+        ],
+        [
+          "I",
+          367,
+          0,
+          0
+        ],
+        [
+          "C",
+          1,
+          366,
+          0
+        ]
+      ],
+      "expect": {
+        "units": 346,
+        "market": 79637.98,
+        "cost": 102171.1,
+        "gross": -1621.16,
+        "unresolved": 0
+      },
+      "actual": {
+        "digest": "315fe221664ac2f631af7270eb953822c3bd2fe8bf87a713c1991ae968a4a59f",
+        "records": 410,
+        "units": 346,
+        "basis": 102171.1,
+        "market": 79637.98,
+        "unrealised": -22533.12,
+        "closed": 406,
+        "closedUnits": 19323,
+        "gross": -1621.16,
+        "issues": [
+          [
+            "summary-corroborated",
+            144
+          ]
+        ],
+        "controlledSales": 2
+      },
+      "financialMatch": true,
+      "reloadAndReplay": {
+        "digest": "1d8f47d6f09099925def27b3ead114b7780e791b94554a9982b50a5d9233ac9e",
+        "records": 410,
+        "units": 346,
+        "basis": 102171.1,
+        "market": 79637.98,
+        "unrealised": -22533.12,
+        "closed": 406,
+        "closedUnits": 19323,
+        "gross": -1621.16,
+        "issues": [
+          [
+            "summary-corroborated",
+            144
+          ]
+        ],
+        "controlledSales": 2
+      },
+      "stable": false
+    },
+    {
+      "seq": "ZCI",
+      "trace": [
+        [
+          "Z",
+          42,
+          0,
+          0
+        ],
+        [
+          "C",
+          367,
+          0,
+          0
+        ],
+        [
+          "I",
+          1,
+          366,
+          0
+        ]
+      ],
+      "expect": {
+        "units": 346,
+        "market": 79637.98,
+        "cost": 102171.1,
+        "gross": -1621.16,
+        "unresolved": 0
+      },
+      "actual": {
+        "digest": "315fe221664ac2f631af7270eb953822c3bd2fe8bf87a713c1991ae968a4a59f",
+        "records": 410,
+        "units": 346,
+        "basis": 102171.1,
+        "market": 79637.98,
+        "unrealised": -22533.12,
+        "closed": 406,
+        "closedUnits": 19323,
+        "gross": -1621.16,
+        "issues": [
+          [
+            "summary-corroborated",
+            144
+          ]
+        ],
+        "controlledSales": 2
+      },
+      "financialMatch": true,
+      "reloadAndReplay": {
+        "digest": "1d8f47d6f09099925def27b3ead114b7780e791b94554a9982b50a5d9233ac9e",
+        "records": 410,
+        "units": 346,
+        "basis": 102171.1,
+        "market": 79637.98,
+        "unrealised": -22533.12,
+        "closed": 406,
+        "closedUnits": 19323,
+        "gross": -1621.16,
+        "issues": [
+          [
+            "summary-corroborated",
+            144
+          ]
+        ],
+        "controlledSales": 2
+      },
+      "stable": false
+    },
+    {
+      "seq": "IC",
+      "trace": [
+        [
+          "I",
+          367,
+          0,
+          0
+        ],
+        [
+          "C",
+          1,
+          366,
+          0
+        ]
+      ],
+      "expect": {
+        "units": 144,
+        "market": 14561.28,
+        "cost": 21951.36,
+        "gross": 17546.97,
+        "unresolved": 0
+      },
+      "actual": {
+        "digest": "3071c6e357345956d2529097d83b924d4a088aef626e7051df5bacc791faeea6",
+        "records": 368,
+        "units": 144,
+        "basis": 21951.36,
+        "market": 14561.28,
+        "unrealised": -7390.08,
+        "closed": 366,
+        "closedUnits": 9530,
+        "gross": 17546.97,
+        "issues": [
+          [
+            "summary-corroborated",
+            144
+          ]
+        ],
+        "controlledSales": 2
+      },
+      "financialMatch": true,
+      "reloadAndReplay": {
+        "digest": "3071c6e357345956d2529097d83b924d4a088aef626e7051df5bacc791faeea6",
+        "records": 368,
+        "units": 144,
+        "basis": 21951.36,
+        "market": 14561.28,
+        "unrealised": -7390.08,
+        "closed": 366,
+        "closedUnits": 9530,
+        "gross": 17546.97,
+        "issues": [
+          [
+            "summary-corroborated",
+            144
+          ]
+        ],
+        "controlledSales": 2
+      },
+      "stable": true
+    },
+    {
+      "seq": "CI",
+      "trace": [
+        [
+          "C",
+          367,
+          0,
+          0
+        ],
+        [
+          "I",
+          1,
+          366,
+          0
+        ]
+      ],
+      "expect": {
+        "units": 144,
+        "market": 14561.28,
+        "cost": 21951.36,
+        "gross": 17546.97,
+        "unresolved": 0
+      },
+      "actual": {
+        "digest": "3071c6e357345956d2529097d83b924d4a088aef626e7051df5bacc791faeea6",
+        "records": 368,
+        "units": 144,
+        "basis": 21951.36,
+        "market": 14561.28,
+        "unrealised": -7390.08,
+        "closed": 366,
+        "closedUnits": 9530,
+        "gross": 17546.97,
+        "issues": [
+          [
+            "summary-corroborated",
+            144
+          ]
+        ],
+        "controlledSales": 2
+      },
+      "financialMatch": true,
+      "reloadAndReplay": {
+        "digest": "3071c6e357345956d2529097d83b924d4a088aef626e7051df5bacc791faeea6",
+        "records": 368,
+        "units": 144,
+        "basis": 21951.36,
+        "market": 14561.28,
+        "unrealised": -7390.08,
+        "closed": 366,
+        "closedUnits": 9530,
+        "gross": 17546.97,
+        "issues": [
+          [
+            "summary-corroborated",
+            144
+          ]
+        ],
+        "controlledSales": 2
+      },
+      "stable": true
+    },
+    {
+      "seq": "IIC",
+      "trace": [
+        [
+          "I",
+          367,
+          0,
+          0
+        ],
+        [
+          "I",
+          0,
+          367,
+          0
+        ],
+        [
+          "C",
+          1,
+          366,
+          0
+        ]
+      ],
+      "expect": {
+        "units": 144,
+        "market": 14561.28,
+        "cost": 21951.36,
+        "gross": 17546.97,
+        "unresolved": 0
+      },
+      "actual": {
+        "digest": "3071c6e357345956d2529097d83b924d4a088aef626e7051df5bacc791faeea6",
+        "records": 368,
+        "units": 144,
+        "basis": 21951.36,
+        "market": 14561.28,
+        "unrealised": -7390.08,
+        "closed": 366,
+        "closedUnits": 9530,
+        "gross": 17546.97,
+        "issues": [
+          [
+            "summary-corroborated",
+            144
+          ]
+        ],
+        "controlledSales": 2
+      },
+      "financialMatch": true,
+      "reloadAndReplay": {
+        "digest": "3071c6e357345956d2529097d83b924d4a088aef626e7051df5bacc791faeea6",
+        "records": 368,
+        "units": 144,
+        "basis": 21951.36,
+        "market": 14561.28,
+        "unrealised": -7390.08,
+        "closed": 366,
+        "closedUnits": 9530,
+        "gross": 17546.97,
+        "issues": [
+          [
+            "summary-corroborated",
+            144
+          ]
+        ],
+        "controlledSales": 2
+      },
+      "stable": true
+    },
+    {
+      "seq": "ZIIC",
+      "trace": [
+        [
+          "Z",
+          42,
+          0,
+          0
+        ],
+        [
+          "I",
+          367,
+          0,
+          0
+        ],
+        [
+          "I",
+          0,
+          367,
+          0
+        ],
+        [
+          "C",
+          1,
+          366,
+          0
+        ]
+      ],
+      "expect": {
+        "units": 346,
+        "market": 79637.98,
+        "cost": 102171.1,
+        "gross": -1621.16,
+        "unresolved": 0
+      },
+      "actual": {
+        "digest": "315fe221664ac2f631af7270eb953822c3bd2fe8bf87a713c1991ae968a4a59f",
+        "records": 410,
+        "units": 346,
+        "basis": 102171.1,
+        "market": 79637.98,
+        "unrealised": -22533.12,
+        "closed": 406,
+        "closedUnits": 19323,
+        "gross": -1621.16,
+        "issues": [
+          [
+            "summary-corroborated",
+            144
+          ]
+        ],
+        "controlledSales": 2
+      },
+      "financialMatch": true,
+      "reloadAndReplay": {
+        "digest": "1d8f47d6f09099925def27b3ead114b7780e791b94554a9982b50a5d9233ac9e",
+        "records": 410,
+        "units": 346,
+        "basis": 102171.1,
+        "market": 79637.98,
+        "unrealised": -22533.12,
+        "closed": 406,
+        "closedUnits": 19323,
+        "gross": -1621.16,
+        "issues": [
+          [
+            "summary-corroborated",
+            144
+          ]
+        ],
+        "controlledSales": 2
+      },
+      "stable": false
+    },
+    {
+      "seq": "IICZ",
+      "trace": [
+        [
+          "I",
+          367,
+          0,
+          0
+        ],
+        [
+          "I",
+          0,
+          367,
+          0
+        ],
+        [
+          "C",
+          1,
+          366,
+          0
+        ],
+        [
+          "Z",
+          42,
+          0,
+          0
+        ]
+      ],
+      "expect": {
+        "units": 346,
+        "market": 79637.98,
+        "cost": 102171.1,
+        "gross": -1621.16,
+        "unresolved": 0
+      },
+      "actual": {
+        "digest": "315fe221664ac2f631af7270eb953822c3bd2fe8bf87a713c1991ae968a4a59f",
+        "records": 410,
+        "units": 346,
+        "basis": 102171.1,
+        "market": 79637.98,
+        "unrealised": -22533.12,
+        "closed": 406,
+        "closedUnits": 19323,
+        "gross": -1621.16,
+        "issues": [
+          [
+            "summary-corroborated",
+            144
+          ]
+        ],
+        "controlledSales": 2
+      },
+      "financialMatch": true,
+      "reloadAndReplay": {
+        "digest": "1d8f47d6f09099925def27b3ead114b7780e791b94554a9982b50a5d9233ac9e",
+        "records": 410,
+        "units": 346,
+        "basis": 102171.1,
+        "market": 79637.98,
+        "unrealised": -22533.12,
+        "closed": 406,
+        "closedUnits": 19323,
+        "gross": -1621.16,
+        "issues": [
+          [
+            "summary-corroborated",
+            144
+          ]
+        ],
+        "controlledSales": 2
+      },
+      "stable": false
+    },
+    {
+      "seq": "CII",
+      "trace": [
+        [
+          "C",
+          367,
+          0,
+          0
+        ],
+        [
+          "I",
+          1,
+          366,
+          0
+        ],
+        [
+          "I",
+          0,
+          367,
+          0
+        ]
+      ],
+      "expect": {
+        "units": 144,
+        "market": 14561.28,
+        "cost": 21951.36,
+        "gross": 17546.97,
+        "unresolved": 0
+      },
+      "actual": {
+        "digest": "3071c6e357345956d2529097d83b924d4a088aef626e7051df5bacc791faeea6",
+        "records": 368,
+        "units": 144,
+        "basis": 21951.36,
+        "market": 14561.28,
+        "unrealised": -7390.08,
+        "closed": 366,
+        "closedUnits": 9530,
+        "gross": 17546.97,
+        "issues": [
+          [
+            "summary-corroborated",
+            144
+          ]
+        ],
+        "controlledSales": 2
+      },
+      "financialMatch": true,
+      "reloadAndReplay": {
+        "digest": "3071c6e357345956d2529097d83b924d4a088aef626e7051df5bacc791faeea6",
+        "records": 368,
+        "units": 144,
+        "basis": 21951.36,
+        "market": 14561.28,
+        "unrealised": -7390.08,
+        "closed": 366,
+        "closedUnits": 9530,
+        "gross": 17546.97,
+        "issues": [
+          [
+            "summary-corroborated",
+            144
+          ]
+        ],
+        "controlledSales": 2
+      },
+      "stable": true
+    },
+    {
+      "seq": "ZCII",
+      "trace": [
+        [
+          "Z",
+          42,
+          0,
+          0
+        ],
+        [
+          "C",
+          367,
+          0,
+          0
+        ],
+        [
+          "I",
+          1,
+          366,
+          0
+        ],
+        [
+          "I",
+          0,
+          367,
+          0
+        ]
+      ],
+      "expect": {
+        "units": 346,
+        "market": 79637.98,
+        "cost": 102171.1,
+        "gross": -1621.16,
+        "unresolved": 0
+      },
+      "actual": {
+        "digest": "315fe221664ac2f631af7270eb953822c3bd2fe8bf87a713c1991ae968a4a59f",
+        "records": 410,
+        "units": 346,
+        "basis": 102171.1,
+        "market": 79637.98,
+        "unrealised": -22533.12,
+        "closed": 406,
+        "closedUnits": 19323,
+        "gross": -1621.16,
+        "issues": [
+          [
+            "summary-corroborated",
+            144
+          ]
+        ],
+        "controlledSales": 2
+      },
+      "financialMatch": true,
+      "reloadAndReplay": {
+        "digest": "1d8f47d6f09099925def27b3ead114b7780e791b94554a9982b50a5d9233ac9e",
+        "records": 410,
+        "units": 346,
+        "basis": 102171.1,
+        "market": 79637.98,
+        "unrealised": -22533.12,
+        "closed": 406,
+        "closedUnits": 19323,
+        "gross": -1621.16,
+        "issues": [
+          [
+            "summary-corroborated",
+            144
+          ]
+        ],
+        "controlledSales": 2
+      },
+      "stable": false
+    },
+    {
+      "seq": "CIIZ",
+      "trace": [
+        [
+          "C",
+          367,
+          0,
+          0
+        ],
+        [
+          "I",
+          1,
+          366,
+          0
+        ],
+        [
+          "I",
+          0,
+          367,
+          0
+        ],
+        [
+          "Z",
+          42,
+          0,
+          0
+        ]
+      ],
+      "expect": {
+        "units": 346,
+        "market": 79637.98,
+        "cost": 102171.1,
+        "gross": -1621.16,
+        "unresolved": 0
+      },
+      "actual": {
+        "digest": "315fe221664ac2f631af7270eb953822c3bd2fe8bf87a713c1991ae968a4a59f",
+        "records": 410,
+        "units": 346,
+        "basis": 102171.1,
+        "market": 79637.98,
+        "unrealised": -22533.12,
+        "closed": 406,
+        "closedUnits": 19323,
+        "gross": -1621.16,
+        "issues": [
+          [
+            "summary-corroborated",
+            144
+          ]
+        ],
+        "controlledSales": 2
+      },
+      "financialMatch": true,
+      "reloadAndReplay": {
+        "digest": "1d8f47d6f09099925def27b3ead114b7780e791b94554a9982b50a5d9233ac9e",
+        "records": 410,
+        "units": 346,
+        "basis": 102171.1,
+        "market": 79637.98,
+        "unrealised": -22533.12,
+        "closed": 406,
+        "closedUnits": 19323,
+        "gross": -1621.16,
+        "issues": [
+          [
+            "summary-corroborated",
+            144
+          ]
+        ],
+        "controlledSales": 2
+      },
+      "stable": false
+    },
+    {
+      "seq": "CC",
+      "trace": [
+        [
+          "C",
+          367,
+          0,
+          0
+        ],
+        [
+          "C",
+          0,
+          367,
+          0
+        ]
+      ],
+      "expect": {
+        "units": 144,
+        "market": 14561.28,
+        "cost": 21951.36,
+        "gross": 17546.97,
+        "unresolved": 0
+      },
+      "actual": {
+        "digest": "6edd6f548042467388a51cd226f0f4577b52635b2e671abf4eefeb3f97168b40",
+        "records": 367,
+        "units": 144,
+        "basis": 21951.36,
+        "market": 14561.28,
+        "unrealised": -7390.08,
+        "closed": 366,
+        "closedUnits": 9530,
+        "gross": 17546.97,
+        "issues": [],
+        "controlledSales": 2
+      },
+      "financialMatch": true,
+      "reloadAndReplay": {
+        "digest": "6edd6f548042467388a51cd226f0f4577b52635b2e671abf4eefeb3f97168b40",
+        "records": 367,
+        "units": 144,
+        "basis": 21951.36,
+        "market": 14561.28,
+        "unrealised": -7390.08,
+        "closed": 366,
+        "closedUnits": 9530,
+        "gross": 17546.97,
+        "issues": [],
+        "controlledSales": 2
+      },
+      "stable": true
+    },
+    {
+      "seq": "ZCC",
+      "trace": [
+        [
+          "Z",
+          42,
+          0,
+          0
+        ],
+        [
+          "C",
+          367,
+          0,
+          0
+        ],
+        [
+          "C",
+          0,
+          367,
+          0
+        ]
+      ],
+      "expect": {
+        "units": 346,
+        "market": 79637.98,
+        "cost": 102171.1,
+        "gross": -1621.16,
+        "unresolved": 0
+      },
+      "actual": {
+        "digest": "fb0d9fcf098881a3a2af80c6bba4a8028a98291592cfc805d82df10f84e68975",
+        "records": 409,
+        "units": 346,
+        "basis": 102171.1,
+        "market": 79637.98,
+        "unrealised": -22533.12,
+        "closed": 406,
+        "closedUnits": 19323,
+        "gross": -1621.16,
+        "issues": [],
+        "controlledSales": 2
+      },
+      "financialMatch": true,
+      "reloadAndReplay": {
+        "digest": "920e5dd4e63282797ff87095974747b8253320e6e1198379ed830613b47149c0",
+        "records": 409,
+        "units": 346,
+        "basis": 102171.1,
+        "market": 79637.98,
+        "unrealised": -22533.12,
+        "closed": 406,
+        "closedUnits": 19323,
+        "gross": -1621.16,
+        "issues": [],
+        "controlledSales": 2
+      },
+      "stable": false
+    },
+    {
+      "seq": "CCZ",
+      "trace": [
+        [
+          "C",
+          367,
+          0,
+          0
+        ],
+        [
+          "C",
+          0,
+          367,
+          0
+        ],
+        [
+          "Z",
+          42,
+          0,
+          0
+        ]
+      ],
+      "expect": {
+        "units": 346,
+        "market": 79637.98,
+        "cost": 102171.1,
+        "gross": -1621.16,
+        "unresolved": 0
+      },
+      "actual": {
+        "digest": "fb0d9fcf098881a3a2af80c6bba4a8028a98291592cfc805d82df10f84e68975",
+        "records": 409,
+        "units": 346,
+        "basis": 102171.1,
+        "market": 79637.98,
+        "unrealised": -22533.12,
+        "closed": 406,
+        "closedUnits": 19323,
+        "gross": -1621.16,
+        "issues": [],
+        "controlledSales": 2
+      },
+      "financialMatch": true,
+      "reloadAndReplay": {
+        "digest": "920e5dd4e63282797ff87095974747b8253320e6e1198379ed830613b47149c0",
+        "records": 409,
+        "units": 346,
+        "basis": 102171.1,
+        "market": 79637.98,
+        "unrealised": -22533.12,
+        "closed": 406,
+        "closedUnits": 19323,
+        "gross": -1621.16,
+        "issues": [],
+        "controlledSales": 2
+      },
+      "stable": false
+    },
+    {
+      "seq": "II",
+      "trace": [
+        [
+          "I",
+          367,
+          0,
+          0
+        ],
+        [
+          "I",
+          0,
+          367,
+          0
+        ]
+      ],
+      "expect": {
+        "units": 0,
+        "market": 0,
+        "cost": 0,
+        "gross": 17546.97,
+        "unresolved": 144
+      },
+      "actual": {
+        "digest": "97c99158edcd1c4b9d3a2d21fe3132b598637141be8caefbda583a42edf60b64",
+        "records": 367,
+        "units": 0,
+        "basis": 0,
+        "market": 0,
+        "unrealised": 0,
+        "closed": 366,
+        "closedUnits": 9530,
+        "gross": 17546.97,
+        "issues": [
+          [
+            "summary-unresolved",
+            144
+          ]
+        ],
+        "controlledSales": 0
+      },
+      "financialMatch": true,
+      "reloadAndReplay": {
+        "digest": "97c99158edcd1c4b9d3a2d21fe3132b598637141be8caefbda583a42edf60b64",
+        "records": 367,
+        "units": 0,
+        "basis": 0,
+        "market": 0,
+        "unrealised": 0,
+        "closed": 366,
+        "closedUnits": 9530,
+        "gross": 17546.97,
+        "issues": [
+          [
+            "summary-unresolved",
+            144
+          ]
+        ],
+        "controlledSales": 0
+      },
+      "stable": true
+    },
+    {
+      "seq": "ZII",
+      "trace": [
+        [
+          "Z",
+          42,
+          0,
+          0
+        ],
+        [
+          "I",
+          367,
+          0,
+          0
+        ],
+        [
+          "I",
+          0,
+          367,
+          0
+        ]
+      ],
+      "expect": {
+        "units": 202,
+        "market": 65076.7,
+        "cost": 80219.74,
+        "gross": -1621.16,
+        "unresolved": 144
+      },
+      "actual": {
+        "digest": "e2f4cab08638a876cf7c0f30328293e40fc930b893ac1881f4bb711b6f245020",
+        "records": 409,
+        "units": 202,
+        "basis": 80219.74,
+        "market": 65076.7,
+        "unrealised": -15143.04,
+        "closed": 406,
+        "closedUnits": 19323,
+        "gross": -1621.16,
+        "issues": [
+          [
+            "summary-unresolved",
+            144
+          ]
+        ],
+        "controlledSales": 0
+      },
+      "financialMatch": true,
+      "reloadAndReplay": {
+        "digest": "e3fdbaec297874eb57e9491478b2299ab50f0ebcaf49f93a78dc895955459f64",
+        "records": 409,
+        "units": 202,
+        "basis": 80219.74,
+        "market": 65076.7,
+        "unrealised": -15143.04,
+        "closed": 406,
+        "closedUnits": 19323,
+        "gross": -1621.16,
+        "issues": [
+          [
+            "summary-unresolved",
+            144
+          ]
+        ],
+        "controlledSales": 0
+      },
+      "stable": false
+    },
+    {
+      "seq": "IIZ",
+      "trace": [
+        [
+          "I",
+          367,
+          0,
+          0
+        ],
+        [
+          "I",
+          0,
+          367,
+          0
+        ],
+        [
+          "Z",
+          42,
+          0,
+          0
+        ]
+      ],
+      "expect": {
+        "units": 202,
+        "market": 65076.7,
+        "cost": 80219.74,
+        "gross": -1621.16,
+        "unresolved": 144
+      },
+      "actual": {
+        "digest": "e2f4cab08638a876cf7c0f30328293e40fc930b893ac1881f4bb711b6f245020",
+        "records": 409,
+        "units": 202,
+        "basis": 80219.74,
+        "market": 65076.7,
+        "unrealised": -15143.04,
+        "closed": 406,
+        "closedUnits": 19323,
+        "gross": -1621.16,
+        "issues": [
+          [
+            "summary-unresolved",
+            144
+          ]
+        ],
+        "controlledSales": 0
+      },
+      "financialMatch": true,
+      "reloadAndReplay": {
+        "digest": "e3fdbaec297874eb57e9491478b2299ab50f0ebcaf49f93a78dc895955459f64",
+        "records": 409,
+        "units": 202,
+        "basis": 80219.74,
+        "market": 65076.7,
+        "unrealised": -15143.04,
+        "closed": 406,
+        "closedUnits": 19323,
+        "gross": -1621.16,
+        "issues": [
+          [
+            "summary-unresolved",
+            144
+          ]
+        ],
+        "controlledSales": 0
+      },
+      "stable": false
+    },
+    {
+      "seq": "CCI",
+      "trace": [
+        [
+          "C",
+          367,
+          0,
+          0
+        ],
+        [
+          "C",
+          0,
+          367,
+          0
+        ],
+        [
+          "I",
+          1,
+          366,
+          0
+        ]
+      ],
+      "expect": {
+        "units": 144,
+        "market": 14561.28,
+        "cost": 21951.36,
+        "gross": 17546.97,
+        "unresolved": 0
+      },
+      "actual": {
+        "digest": "3071c6e357345956d2529097d83b924d4a088aef626e7051df5bacc791faeea6",
+        "records": 368,
+        "units": 144,
+        "basis": 21951.36,
+        "market": 14561.28,
+        "unrealised": -7390.08,
+        "closed": 366,
+        "closedUnits": 9530,
+        "gross": 17546.97,
+        "issues": [
+          [
+            "summary-corroborated",
+            144
+          ]
+        ],
+        "controlledSales": 2
+      },
+      "financialMatch": true,
+      "reloadAndReplay": {
+        "digest": "3071c6e357345956d2529097d83b924d4a088aef626e7051df5bacc791faeea6",
+        "records": 368,
+        "units": 144,
+        "basis": 21951.36,
+        "market": 14561.28,
+        "unrealised": -7390.08,
+        "closed": 366,
+        "closedUnits": 9530,
+        "gross": 17546.97,
+        "issues": [
+          [
+            "summary-corroborated",
+            144
+          ]
+        ],
+        "controlledSales": 2
+      },
+      "stable": true
+    },
+    {
+      "seq": "ZCCI",
+      "trace": [
+        [
+          "Z",
+          42,
+          0,
+          0
+        ],
+        [
+          "C",
+          367,
+          0,
+          0
+        ],
+        [
+          "C",
+          0,
+          367,
+          0
+        ],
+        [
+          "I",
+          1,
+          366,
+          0
+        ]
+      ],
+      "expect": {
+        "units": 346,
+        "market": 79637.98,
+        "cost": 102171.1,
+        "gross": -1621.16,
+        "unresolved": 0
+      },
+      "actual": {
+        "digest": "315fe221664ac2f631af7270eb953822c3bd2fe8bf87a713c1991ae968a4a59f",
+        "records": 410,
+        "units": 346,
+        "basis": 102171.1,
+        "market": 79637.98,
+        "unrealised": -22533.12,
+        "closed": 406,
+        "closedUnits": 19323,
+        "gross": -1621.16,
+        "issues": [
+          [
+            "summary-corroborated",
+            144
+          ]
+        ],
+        "controlledSales": 2
+      },
+      "financialMatch": true,
+      "reloadAndReplay": {
+        "digest": "1d8f47d6f09099925def27b3ead114b7780e791b94554a9982b50a5d9233ac9e",
+        "records": 410,
+        "units": 346,
+        "basis": 102171.1,
+        "market": 79637.98,
+        "unrealised": -22533.12,
+        "closed": 406,
+        "closedUnits": 19323,
+        "gross": -1621.16,
+        "issues": [
+          [
+            "summary-corroborated",
+            144
+          ]
+        ],
+        "controlledSales": 2
+      },
+      "stable": false
+    },
+    {
+      "seq": "CCIZ",
+      "trace": [
+        [
+          "C",
+          367,
+          0,
+          0
+        ],
+        [
+          "C",
+          0,
+          367,
+          0
+        ],
+        [
+          "I",
+          1,
+          366,
+          0
+        ],
+        [
+          "Z",
+          42,
+          0,
+          0
+        ]
+      ],
+      "expect": {
+        "units": 346,
+        "market": 79637.98,
+        "cost": 102171.1,
+        "gross": -1621.16,
+        "unresolved": 0
+      },
+      "actual": {
+        "digest": "315fe221664ac2f631af7270eb953822c3bd2fe8bf87a713c1991ae968a4a59f",
+        "records": 410,
+        "units": 346,
+        "basis": 102171.1,
+        "market": 79637.98,
+        "unrealised": -22533.12,
+        "closed": 406,
+        "closedUnits": 19323,
+        "gross": -1621.16,
+        "issues": [
+          [
+            "summary-corroborated",
+            144
+          ]
+        ],
+        "controlledSales": 2
+      },
+      "financialMatch": true,
+      "reloadAndReplay": {
+        "digest": "1d8f47d6f09099925def27b3ead114b7780e791b94554a9982b50a5d9233ac9e",
+        "records": 410,
+        "units": 346,
+        "basis": 102171.1,
+        "market": 79637.98,
+        "unrealised": -22533.12,
+        "closed": 406,
+        "closedUnits": 19323,
+        "gross": -1621.16,
+        "issues": [
+          [
+            "summary-corroborated",
+            144
+          ]
+        ],
+        "controlledSales": 2
+      },
+      "stable": false
+    },
+    {
+      "seq": "ICI",
+      "trace": [
+        [
+          "I",
+          367,
+          0,
+          0
+        ],
+        [
+          "C",
+          1,
+          366,
+          0
+        ],
+        [
+          "I",
+          0,
+          367,
+          0
+        ]
+      ],
+      "expect": {
+        "units": 144,
+        "market": 14561.28,
+        "cost": 21951.36,
+        "gross": 17546.97,
+        "unresolved": 0
+      },
+      "actual": {
+        "digest": "3071c6e357345956d2529097d83b924d4a088aef626e7051df5bacc791faeea6",
+        "records": 368,
+        "units": 144,
+        "basis": 21951.36,
+        "market": 14561.28,
+        "unrealised": -7390.08,
+        "closed": 366,
+        "closedUnits": 9530,
+        "gross": 17546.97,
+        "issues": [
+          [
+            "summary-corroborated",
+            144
+          ]
+        ],
+        "controlledSales": 2
+      },
+      "financialMatch": true,
+      "reloadAndReplay": {
+        "digest": "3071c6e357345956d2529097d83b924d4a088aef626e7051df5bacc791faeea6",
+        "records": 368,
+        "units": 144,
+        "basis": 21951.36,
+        "market": 14561.28,
+        "unrealised": -7390.08,
+        "closed": 366,
+        "closedUnits": 9530,
+        "gross": 17546.97,
+        "issues": [
+          [
+            "summary-corroborated",
+            144
+          ]
+        ],
+        "controlledSales": 2
+      },
+      "stable": true
+    },
+    {
+      "seq": "ZICI",
+      "trace": [
+        [
+          "Z",
+          42,
+          0,
+          0
+        ],
+        [
+          "I",
+          367,
+          0,
+          0
+        ],
+        [
+          "C",
+          1,
+          366,
+          0
+        ],
+        [
+          "I",
+          0,
+          367,
+          0
+        ]
+      ],
+      "expect": {
+        "units": 346,
+        "market": 79637.98,
+        "cost": 102171.1,
+        "gross": -1621.16,
+        "unresolved": 0
+      },
+      "actual": {
+        "digest": "315fe221664ac2f631af7270eb953822c3bd2fe8bf87a713c1991ae968a4a59f",
+        "records": 410,
+        "units": 346,
+        "basis": 102171.1,
+        "market": 79637.98,
+        "unrealised": -22533.12,
+        "closed": 406,
+        "closedUnits": 19323,
+        "gross": -1621.16,
+        "issues": [
+          [
+            "summary-corroborated",
+            144
+          ]
+        ],
+        "controlledSales": 2
+      },
+      "financialMatch": true,
+      "reloadAndReplay": {
+        "digest": "1d8f47d6f09099925def27b3ead114b7780e791b94554a9982b50a5d9233ac9e",
+        "records": 410,
+        "units": 346,
+        "basis": 102171.1,
+        "market": 79637.98,
+        "unrealised": -22533.12,
+        "closed": 406,
+        "closedUnits": 19323,
+        "gross": -1621.16,
+        "issues": [
+          [
+            "summary-corroborated",
+            144
+          ]
+        ],
+        "controlledSales": 2
+      },
+      "stable": false
+    },
+    {
+      "seq": "ICIZ",
+      "trace": [
+        [
+          "I",
+          367,
+          0,
+          0
+        ],
+        [
+          "C",
+          1,
+          366,
+          0
+        ],
+        [
+          "I",
+          0,
+          367,
+          0
+        ],
+        [
+          "Z",
+          42,
+          0,
+          0
+        ]
+      ],
+      "expect": {
+        "units": 346,
+        "market": 79637.98,
+        "cost": 102171.1,
+        "gross": -1621.16,
+        "unresolved": 0
+      },
+      "actual": {
+        "digest": "315fe221664ac2f631af7270eb953822c3bd2fe8bf87a713c1991ae968a4a59f",
+        "records": 410,
+        "units": 346,
+        "basis": 102171.1,
+        "market": 79637.98,
+        "unrealised": -22533.12,
+        "closed": 406,
+        "closedUnits": 19323,
+        "gross": -1621.16,
+        "issues": [
+          [
+            "summary-corroborated",
+            144
+          ]
+        ],
+        "controlledSales": 2
+      },
+      "financialMatch": true,
+      "reloadAndReplay": {
+        "digest": "1d8f47d6f09099925def27b3ead114b7780e791b94554a9982b50a5d9233ac9e",
+        "records": 410,
+        "units": 346,
+        "basis": 102171.1,
+        "market": 79637.98,
+        "unrealised": -22533.12,
+        "closed": 406,
+        "closedUnits": 19323,
+        "gross": -1621.16,
+        "issues": [
+          [
+            "summary-corroborated",
+            144
+          ]
+        ],
+        "controlledSales": 2
+      },
+      "stable": false
+    },
+    {
+      "seq": "ICC",
+      "trace": [
+        [
+          "I",
+          367,
+          0,
+          0
+        ],
+        [
+          "C",
+          1,
+          366,
+          0
+        ],
+        [
+          "C",
+          0,
+          367,
+          0
+        ]
+      ],
+      "expect": {
+        "units": 144,
+        "market": 14561.28,
+        "cost": 21951.36,
+        "gross": 17546.97,
+        "unresolved": 0
+      },
+      "actual": {
+        "digest": "3071c6e357345956d2529097d83b924d4a088aef626e7051df5bacc791faeea6",
+        "records": 368,
+        "units": 144,
+        "basis": 21951.36,
+        "market": 14561.28,
+        "unrealised": -7390.08,
+        "closed": 366,
+        "closedUnits": 9530,
+        "gross": 17546.97,
+        "issues": [
+          [
+            "summary-corroborated",
+            144
+          ]
+        ],
+        "controlledSales": 2
+      },
+      "financialMatch": true,
+      "reloadAndReplay": {
+        "digest": "3071c6e357345956d2529097d83b924d4a088aef626e7051df5bacc791faeea6",
+        "records": 368,
+        "units": 144,
+        "basis": 21951.36,
+        "market": 14561.28,
+        "unrealised": -7390.08,
+        "closed": 366,
+        "closedUnits": 9530,
+        "gross": 17546.97,
+        "issues": [
+          [
+            "summary-corroborated",
+            144
+          ]
+        ],
+        "controlledSales": 2
+      },
+      "stable": true
+    },
+    {
+      "seq": "ZICC",
+      "trace": [
+        [
+          "Z",
+          42,
+          0,
+          0
+        ],
+        [
+          "I",
+          367,
+          0,
+          0
+        ],
+        [
+          "C",
+          1,
+          366,
+          0
+        ],
+        [
+          "C",
+          0,
+          367,
+          0
+        ]
+      ],
+      "expect": {
+        "units": 346,
+        "market": 79637.98,
+        "cost": 102171.1,
+        "gross": -1621.16,
+        "unresolved": 0
+      },
+      "actual": {
+        "digest": "315fe221664ac2f631af7270eb953822c3bd2fe8bf87a713c1991ae968a4a59f",
+        "records": 410,
+        "units": 346,
+        "basis": 102171.1,
+        "market": 79637.98,
+        "unrealised": -22533.12,
+        "closed": 406,
+        "closedUnits": 19323,
+        "gross": -1621.16,
+        "issues": [
+          [
+            "summary-corroborated",
+            144
+          ]
+        ],
+        "controlledSales": 2
+      },
+      "financialMatch": true,
+      "reloadAndReplay": {
+        "digest": "1d8f47d6f09099925def27b3ead114b7780e791b94554a9982b50a5d9233ac9e",
+        "records": 410,
+        "units": 346,
+        "basis": 102171.1,
+        "market": 79637.98,
+        "unrealised": -22533.12,
+        "closed": 406,
+        "closedUnits": 19323,
+        "gross": -1621.16,
+        "issues": [
+          [
+            "summary-corroborated",
+            144
+          ]
+        ],
+        "controlledSales": 2
+      },
+      "stable": false
+    },
+    {
+      "seq": "ICCZ",
+      "trace": [
+        [
+          "I",
+          367,
+          0,
+          0
+        ],
+        [
+          "C",
+          1,
+          366,
+          0
+        ],
+        [
+          "C",
+          0,
+          367,
+          0
+        ],
+        [
+          "Z",
+          42,
+          0,
+          0
+        ]
+      ],
+      "expect": {
+        "units": 346,
+        "market": 79637.98,
+        "cost": 102171.1,
+        "gross": -1621.16,
+        "unresolved": 0
+      },
+      "actual": {
+        "digest": "315fe221664ac2f631af7270eb953822c3bd2fe8bf87a713c1991ae968a4a59f",
+        "records": 410,
+        "units": 346,
+        "basis": 102171.1,
+        "market": 79637.98,
+        "unrealised": -22533.12,
+        "closed": 406,
+        "closedUnits": 19323,
+        "gross": -1621.16,
+        "issues": [
+          [
+            "summary-corroborated",
+            144
+          ]
+        ],
+        "controlledSales": 2
+      },
+      "financialMatch": true,
+      "reloadAndReplay": {
+        "digest": "1d8f47d6f09099925def27b3ead114b7780e791b94554a9982b50a5d9233ac9e",
+        "records": 410,
+        "units": 346,
+        "basis": 102171.1,
+        "market": 79637.98,
+        "unrealised": -22533.12,
+        "closed": 406,
+        "closedUnits": 19323,
+        "gross": -1621.16,
+        "issues": [
+          [
+            "summary-corroborated",
+            144
+          ]
+        ],
+        "controlledSales": 2
+      },
+      "stable": false
+    },
+    {
+      "seq": "CIC",
+      "trace": [
+        [
+          "C",
+          367,
+          0,
+          0
+        ],
+        [
+          "I",
+          1,
+          366,
+          0
+        ],
+        [
+          "C",
+          0,
+          367,
+          0
+        ]
+      ],
+      "expect": {
+        "units": 144,
+        "market": 14561.28,
+        "cost": 21951.36,
+        "gross": 17546.97,
+        "unresolved": 0
+      },
+      "actual": {
+        "digest": "3071c6e357345956d2529097d83b924d4a088aef626e7051df5bacc791faeea6",
+        "records": 368,
+        "units": 144,
+        "basis": 21951.36,
+        "market": 14561.28,
+        "unrealised": -7390.08,
+        "closed": 366,
+        "closedUnits": 9530,
+        "gross": 17546.97,
+        "issues": [
+          [
+            "summary-corroborated",
+            144
+          ]
+        ],
+        "controlledSales": 2
+      },
+      "financialMatch": true,
+      "reloadAndReplay": {
+        "digest": "3071c6e357345956d2529097d83b924d4a088aef626e7051df5bacc791faeea6",
+        "records": 368,
+        "units": 144,
+        "basis": 21951.36,
+        "market": 14561.28,
+        "unrealised": -7390.08,
+        "closed": 366,
+        "closedUnits": 9530,
+        "gross": 17546.97,
+        "issues": [
+          [
+            "summary-corroborated",
+            144
+          ]
+        ],
+        "controlledSales": 2
+      },
+      "stable": true
+    },
+    {
+      "seq": "ZCIC",
+      "trace": [
+        [
+          "Z",
+          42,
+          0,
+          0
+        ],
+        [
+          "C",
+          367,
+          0,
+          0
+        ],
+        [
+          "I",
+          1,
+          366,
+          0
+        ],
+        [
+          "C",
+          0,
+          367,
+          0
+        ]
+      ],
+      "expect": {
+        "units": 346,
+        "market": 79637.98,
+        "cost": 102171.1,
+        "gross": -1621.16,
+        "unresolved": 0
+      },
+      "actual": {
+        "digest": "315fe221664ac2f631af7270eb953822c3bd2fe8bf87a713c1991ae968a4a59f",
+        "records": 410,
+        "units": 346,
+        "basis": 102171.1,
+        "market": 79637.98,
+        "unrealised": -22533.12,
+        "closed": 406,
+        "closedUnits": 19323,
+        "gross": -1621.16,
+        "issues": [
+          [
+            "summary-corroborated",
+            144
+          ]
+        ],
+        "controlledSales": 2
+      },
+      "financialMatch": true,
+      "reloadAndReplay": {
+        "digest": "1d8f47d6f09099925def27b3ead114b7780e791b94554a9982b50a5d9233ac9e",
+        "records": 410,
+        "units": 346,
+        "basis": 102171.1,
+        "market": 79637.98,
+        "unrealised": -22533.12,
+        "closed": 406,
+        "closedUnits": 19323,
+        "gross": -1621.16,
+        "issues": [
+          [
+            "summary-corroborated",
+            144
+          ]
+        ],
+        "controlledSales": 2
+      },
+      "stable": false
+    },
+    {
+      "seq": "CICZ",
+      "trace": [
+        [
+          "C",
+          367,
+          0,
+          0
+        ],
+        [
+          "I",
+          1,
+          366,
+          0
+        ],
+        [
+          "C",
+          0,
+          367,
+          0
+        ],
+        [
+          "Z",
+          42,
+          0,
+          0
+        ]
+      ],
+      "expect": {
+        "units": 346,
+        "market": 79637.98,
+        "cost": 102171.1,
+        "gross": -1621.16,
+        "unresolved": 0
+      },
+      "actual": {
+        "digest": "315fe221664ac2f631af7270eb953822c3bd2fe8bf87a713c1991ae968a4a59f",
+        "records": 410,
+        "units": 346,
+        "basis": 102171.1,
+        "market": 79637.98,
+        "unrealised": -22533.12,
+        "closed": 406,
+        "closedUnits": 19323,
+        "gross": -1621.16,
+        "issues": [
+          [
+            "summary-corroborated",
+            144
+          ]
+        ],
+        "controlledSales": 2
+      },
+      "financialMatch": true,
+      "reloadAndReplay": {
+        "digest": "1d8f47d6f09099925def27b3ead114b7780e791b94554a9982b50a5d9233ac9e",
+        "records": 410,
+        "units": 346,
+        "basis": 102171.1,
+        "market": 79637.98,
+        "unrealised": -22533.12,
+        "closed": 406,
+        "closedUnits": 19323,
+        "gross": -1621.16,
+        "issues": [
+          [
+            "summary-corroborated",
+            144
+          ]
+        ],
+        "controlledSales": 2
+      },
+      "stable": false
+    },
+    {
+      "seq": "ZZ",
+      "trace": [
+        [
+          "Z",
+          42,
+          0,
+          0
+        ],
+        [
+          "Z",
+          0,
+          42,
+          0
+        ]
+      ],
+      "expect": {
+        "units": 202,
+        "market": 65076.7,
+        "cost": 80219.74,
+        "gross": -19168.13,
+        "unresolved": 0
+      },
+      "actual": {
+        "digest": "4adf016da0947df2943807a3f773818e0e9db677be1dfb1a82c5e4cb6d8e01e3",
+        "records": 42,
+        "units": 202,
+        "basis": 80219.74,
+        "market": 65076.7,
+        "unrealised": -15143.04,
+        "closed": 40,
+        "closedUnits": 9793,
+        "gross": -19168.13,
+        "issues": [],
+        "controlledSales": 0
+      },
+      "financialMatch": true,
+      "reloadAndReplay": {
+        "digest": "bc97b3f7a07eaffbb2e049d915e25e5c699bdf27801dc913086cb9b1b077a881",
+        "records": 42,
+        "units": 202,
+        "basis": 80219.74,
+        "market": 65076.7,
+        "unrealised": -15143.04,
+        "closed": 40,
+        "closedUnits": 9793,
+        "gross": -19168.13,
+        "issues": [],
+        "controlledSales": 0
+      },
+      "stable": false
+    },
+    {
+      "seq": "ZZZ",
+      "trace": [
+        [
+          "Z",
+          42,
+          0,
+          0
+        ],
+        [
+          "Z",
+          0,
+          42,
+          0
+        ],
+        [
+          "Z",
+          0,
+          42,
+          0
+        ]
+      ],
+      "expect": {
+        "units": 202,
+        "market": 65076.7,
+        "cost": 80219.74,
+        "gross": -19168.13,
+        "unresolved": 0
+      },
+      "actual": {
+        "digest": "4adf016da0947df2943807a3f773818e0e9db677be1dfb1a82c5e4cb6d8e01e3",
+        "records": 42,
+        "units": 202,
+        "basis": 80219.74,
+        "market": 65076.7,
+        "unrealised": -15143.04,
+        "closed": 40,
+        "closedUnits": 9793,
+        "gross": -19168.13,
+        "issues": [],
+        "controlledSales": 0
+      },
+      "financialMatch": true,
+      "reloadAndReplay": {
+        "digest": "bc97b3f7a07eaffbb2e049d915e25e5c699bdf27801dc913086cb9b1b077a881",
+        "records": 42,
+        "units": 202,
+        "basis": 80219.74,
+        "market": 65076.7,
+        "unrealised": -15143.04,
+        "closed": 40,
+        "closedUnits": 9793,
+        "gross": -19168.13,
+        "issues": [],
+        "controlledSales": 0
+      },
+      "stable": false
+    }
+  ],
+  "checks": [
+    {
+      "seq": "C",
+      "stable": true,
+      "same": true,
+      "unique": true,
+      "evidence": true,
+      "review": 0,
+      "conserved": true,
+      "digest": "6edd6f548042467388a51cd226f0f4577b52635b2e671abf4eefeb3f97168b40",
+      "pass": true
+    },
+    {
+      "seq": "I",
+      "stable": true,
+      "same": true,
+      "unique": true,
+      "evidence": true,
+      "review": 144,
+      "conserved": true,
+      "digest": "97c99158edcd1c4b9d3a2d21fe3132b598637141be8caefbda583a42edf60b64",
+      "pass": true
+    },
+    {
+      "seq": "Z",
+      "stable": true,
+      "same": true,
+      "unique": true,
+      "evidence": true,
+      "review": 0,
+      "conserved": true,
+      "digest": "bc97b3f7a07eaffbb2e049d915e25e5c699bdf27801dc913086cb9b1b077a881",
+      "pass": true
+    },
+    {
+      "seq": "CZ",
+      "stable": true,
+      "same": true,
+      "unique": true,
+      "evidence": true,
+      "review": 0,
+      "conserved": true,
+      "digest": "920e5dd4e63282797ff87095974747b8253320e6e1198379ed830613b47149c0",
+      "pass": true
+    },
+    {
+      "seq": "ZC",
+      "stable": true,
+      "same": true,
+      "unique": true,
+      "evidence": true,
+      "review": 0,
+      "conserved": true,
+      "digest": "920e5dd4e63282797ff87095974747b8253320e6e1198379ed830613b47149c0",
+      "pass": true
+    },
+    {
+      "seq": "IZ",
+      "stable": true,
+      "same": true,
+      "unique": true,
+      "evidence": true,
+      "review": 144,
+      "conserved": true,
+      "digest": "e3fdbaec297874eb57e9491478b2299ab50f0ebcaf49f93a78dc895955459f64",
+      "pass": true
+    },
+    {
+      "seq": "ZI",
+      "stable": true,
+      "same": true,
+      "unique": true,
+      "evidence": true,
+      "review": 144,
+      "conserved": true,
+      "digest": "e3fdbaec297874eb57e9491478b2299ab50f0ebcaf49f93a78dc895955459f64",
+      "pass": true
+    },
+    {
+      "seq": "ICZ",
+      "stable": true,
+      "same": true,
+      "unique": true,
+      "evidence": true,
+      "review": 0,
+      "conserved": true,
+      "digest": "1d8f47d6f09099925def27b3ead114b7780e791b94554a9982b50a5d9233ac9e",
+      "pass": true
+    },
+    {
+      "seq": "IZC",
+      "stable": true,
+      "same": true,
+      "unique": true,
+      "evidence": true,
+      "review": 0,
+      "conserved": true,
+      "digest": "1d8f47d6f09099925def27b3ead114b7780e791b94554a9982b50a5d9233ac9e",
+      "pass": true
+    },
+    {
+      "seq": "CIZ",
+      "stable": true,
+      "same": true,
+      "unique": true,
+      "evidence": true,
+      "review": 0,
+      "conserved": true,
+      "digest": "1d8f47d6f09099925def27b3ead114b7780e791b94554a9982b50a5d9233ac9e",
+      "pass": true
+    },
+    {
+      "seq": "CZI",
+      "stable": true,
+      "same": true,
+      "unique": true,
+      "evidence": true,
+      "review": 0,
+      "conserved": true,
+      "digest": "1d8f47d6f09099925def27b3ead114b7780e791b94554a9982b50a5d9233ac9e",
+      "pass": true
+    },
+    {
+      "seq": "ZIC",
+      "stable": true,
+      "same": true,
+      "unique": true,
+      "evidence": true,
+      "review": 0,
+      "conserved": true,
+      "digest": "1d8f47d6f09099925def27b3ead114b7780e791b94554a9982b50a5d9233ac9e",
+      "pass": true
+    },
+    {
+      "seq": "ZCI",
+      "stable": true,
+      "same": true,
+      "unique": true,
+      "evidence": true,
+      "review": 0,
+      "conserved": true,
+      "digest": "1d8f47d6f09099925def27b3ead114b7780e791b94554a9982b50a5d9233ac9e",
+      "pass": true
+    },
+    {
+      "seq": "IC",
+      "stable": true,
+      "same": true,
+      "unique": true,
+      "evidence": true,
+      "review": 0,
+      "conserved": true,
+      "digest": "3071c6e357345956d2529097d83b924d4a088aef626e7051df5bacc791faeea6",
+      "pass": true
+    },
+    {
+      "seq": "CI",
+      "stable": true,
+      "same": true,
+      "unique": true,
+      "evidence": true,
+      "review": 0,
+      "conserved": true,
+      "digest": "3071c6e357345956d2529097d83b924d4a088aef626e7051df5bacc791faeea6",
+      "pass": true
+    },
+    {
+      "seq": "IIC",
+      "stable": true,
+      "same": true,
+      "unique": true,
+      "evidence": true,
+      "review": 0,
+      "conserved": true,
+      "digest": "3071c6e357345956d2529097d83b924d4a088aef626e7051df5bacc791faeea6",
+      "pass": true
+    },
+    {
+      "seq": "ZIIC",
+      "stable": true,
+      "same": true,
+      "unique": true,
+      "evidence": true,
+      "review": 0,
+      "conserved": true,
+      "digest": "1d8f47d6f09099925def27b3ead114b7780e791b94554a9982b50a5d9233ac9e",
+      "pass": true
+    },
+    {
+      "seq": "IICZ",
+      "stable": true,
+      "same": true,
+      "unique": true,
+      "evidence": true,
+      "review": 0,
+      "conserved": true,
+      "digest": "1d8f47d6f09099925def27b3ead114b7780e791b94554a9982b50a5d9233ac9e",
+      "pass": true
+    },
+    {
+      "seq": "CII",
+      "stable": true,
+      "same": true,
+      "unique": true,
+      "evidence": true,
+      "review": 0,
+      "conserved": true,
+      "digest": "3071c6e357345956d2529097d83b924d4a088aef626e7051df5bacc791faeea6",
+      "pass": true
+    },
+    {
+      "seq": "ZCII",
+      "stable": true,
+      "same": true,
+      "unique": true,
+      "evidence": true,
+      "review": 0,
+      "conserved": true,
+      "digest": "1d8f47d6f09099925def27b3ead114b7780e791b94554a9982b50a5d9233ac9e",
+      "pass": true
+    },
+    {
+      "seq": "CIIZ",
+      "stable": true,
+      "same": true,
+      "unique": true,
+      "evidence": true,
+      "review": 0,
+      "conserved": true,
+      "digest": "1d8f47d6f09099925def27b3ead114b7780e791b94554a9982b50a5d9233ac9e",
+      "pass": true
+    },
+    {
+      "seq": "CC",
+      "stable": true,
+      "same": true,
+      "unique": true,
+      "evidence": true,
+      "review": 0,
+      "conserved": true,
+      "digest": "6edd6f548042467388a51cd226f0f4577b52635b2e671abf4eefeb3f97168b40",
+      "pass": true
+    },
+    {
+      "seq": "ZCC",
+      "stable": true,
+      "same": true,
+      "unique": true,
+      "evidence": true,
+      "review": 0,
+      "conserved": true,
+      "digest": "920e5dd4e63282797ff87095974747b8253320e6e1198379ed830613b47149c0",
+      "pass": true
+    },
+    {
+      "seq": "CCZ",
+      "stable": true,
+      "same": true,
+      "unique": true,
+      "evidence": true,
+      "review": 0,
+      "conserved": true,
+      "digest": "920e5dd4e63282797ff87095974747b8253320e6e1198379ed830613b47149c0",
+      "pass": true
+    },
+    {
+      "seq": "II",
+      "stable": true,
+      "same": true,
+      "unique": true,
+      "evidence": true,
+      "review": 144,
+      "conserved": true,
+      "digest": "97c99158edcd1c4b9d3a2d21fe3132b598637141be8caefbda583a42edf60b64",
+      "pass": true
+    },
+    {
+      "seq": "ZII",
+      "stable": true,
+      "same": true,
+      "unique": true,
+      "evidence": true,
+      "review": 144,
+      "conserved": true,
+      "digest": "e3fdbaec297874eb57e9491478b2299ab50f0ebcaf49f93a78dc895955459f64",
+      "pass": true
+    },
+    {
+      "seq": "IIZ",
+      "stable": true,
+      "same": true,
+      "unique": true,
+      "evidence": true,
+      "review": 144,
+      "conserved": true,
+      "digest": "e3fdbaec297874eb57e9491478b2299ab50f0ebcaf49f93a78dc895955459f64",
+      "pass": true
+    },
+    {
+      "seq": "CCI",
+      "stable": true,
+      "same": true,
+      "unique": true,
+      "evidence": true,
+      "review": 0,
+      "conserved": true,
+      "digest": "3071c6e357345956d2529097d83b924d4a088aef626e7051df5bacc791faeea6",
+      "pass": true
+    },
+    {
+      "seq": "ZCCI",
+      "stable": true,
+      "same": true,
+      "unique": true,
+      "evidence": true,
+      "review": 0,
+      "conserved": true,
+      "digest": "1d8f47d6f09099925def27b3ead114b7780e791b94554a9982b50a5d9233ac9e",
+      "pass": true
+    },
+    {
+      "seq": "CCIZ",
+      "stable": true,
+      "same": true,
+      "unique": true,
+      "evidence": true,
+      "review": 0,
+      "conserved": true,
+      "digest": "1d8f47d6f09099925def27b3ead114b7780e791b94554a9982b50a5d9233ac9e",
+      "pass": true
+    },
+    {
+      "seq": "ICI",
+      "stable": true,
+      "same": true,
+      "unique": true,
+      "evidence": true,
+      "review": 0,
+      "conserved": true,
+      "digest": "3071c6e357345956d2529097d83b924d4a088aef626e7051df5bacc791faeea6",
+      "pass": true
+    },
+    {
+      "seq": "ZICI",
+      "stable": true,
+      "same": true,
+      "unique": true,
+      "evidence": true,
+      "review": 0,
+      "conserved": true,
+      "digest": "1d8f47d6f09099925def27b3ead114b7780e791b94554a9982b50a5d9233ac9e",
+      "pass": true
+    },
+    {
+      "seq": "ICIZ",
+      "stable": true,
+      "same": true,
+      "unique": true,
+      "evidence": true,
+      "review": 0,
+      "conserved": true,
+      "digest": "1d8f47d6f09099925def27b3ead114b7780e791b94554a9982b50a5d9233ac9e",
+      "pass": true
+    },
+    {
+      "seq": "ICC",
+      "stable": true,
+      "same": true,
+      "unique": true,
+      "evidence": true,
+      "review": 0,
+      "conserved": true,
+      "digest": "3071c6e357345956d2529097d83b924d4a088aef626e7051df5bacc791faeea6",
+      "pass": true
+    },
+    {
+      "seq": "ZICC",
+      "stable": true,
+      "same": true,
+      "unique": true,
+      "evidence": true,
+      "review": 0,
+      "conserved": true,
+      "digest": "1d8f47d6f09099925def27b3ead114b7780e791b94554a9982b50a5d9233ac9e",
+      "pass": true
+    },
+    {
+      "seq": "ICCZ",
+      "stable": true,
+      "same": true,
+      "unique": true,
+      "evidence": true,
+      "review": 0,
+      "conserved": true,
+      "digest": "1d8f47d6f09099925def27b3ead114b7780e791b94554a9982b50a5d9233ac9e",
+      "pass": true
+    },
+    {
+      "seq": "CIC",
+      "stable": true,
+      "same": true,
+      "unique": true,
+      "evidence": true,
+      "review": 0,
+      "conserved": true,
+      "digest": "3071c6e357345956d2529097d83b924d4a088aef626e7051df5bacc791faeea6",
+      "pass": true
+    },
+    {
+      "seq": "ZCIC",
+      "stable": true,
+      "same": true,
+      "unique": true,
+      "evidence": true,
+      "review": 0,
+      "conserved": true,
+      "digest": "1d8f47d6f09099925def27b3ead114b7780e791b94554a9982b50a5d9233ac9e",
+      "pass": true
+    },
+    {
+      "seq": "CICZ",
+      "stable": true,
+      "same": true,
+      "unique": true,
+      "evidence": true,
+      "review": 0,
+      "conserved": true,
+      "digest": "1d8f47d6f09099925def27b3ead114b7780e791b94554a9982b50a5d9233ac9e",
+      "pass": true
+    },
+    {
+      "seq": "ZZ",
+      "stable": true,
+      "same": true,
+      "unique": true,
+      "evidence": true,
+      "review": 0,
+      "conserved": true,
+      "digest": "bc97b3f7a07eaffbb2e049d915e25e5c699bdf27801dc913086cb9b1b077a881",
+      "pass": true
+    },
+    {
+      "seq": "ZZZ",
+      "stable": true,
+      "same": true,
+      "unique": true,
+      "evidence": true,
+      "review": 0,
+      "conserved": true,
+      "digest": "bc97b3f7a07eaffbb2e049d915e25e5c699bdf27801dc913086cb9b1b077a881",
+      "pass": true
+    }
+  ],
+  "vtests": [
+    {
+      "name": "reverseTransactions",
+      "expected": "144 confirmed",
+      "blocked": false,
+      "errors": 0,
+      "actual": {
+        "digest": "6edd6f548042467388a51cd226f0f4577b52635b2e671abf4eefeb3f97168b40",
+        "records": 367,
+        "units": 144,
+        "basis": 21951.36,
+        "market": 14561.28,
+        "unrealised": -7390.08,
+        "closed": 366,
+        "closedUnits": 9530,
+        "gross": 17546.97,
+        "issues": [],
+        "controlledSales": 2
+      },
+      "replay": 0,
+      "pass": true
+    },
+    {
+      "name": "reverseSheets",
+      "expected": "144 confirmed",
+      "blocked": false,
+      "errors": 0,
+      "actual": {
+        "digest": "6edd6f548042467388a51cd226f0f4577b52635b2e671abf4eefeb3f97168b40",
+        "records": 367,
+        "units": 144,
+        "basis": 21951.36,
+        "market": 14561.28,
+        "unrealised": -7390.08,
+        "closed": 366,
+        "closedUnits": 9530,
+        "gross": 17546.97,
+        "issues": [],
+        "controlledSales": 2
+      },
+      "replay": 0,
+      "pass": true
+    },
+    {
+      "name": "duplicateSummary",
+      "expected": "no confirmed Groww opening, review or block",
+      "blocked": false,
+      "errors": 1,
+      "actual": {
+        "digest": "8793f8dac2779f4904cfa52b35c7b2487ebe5277e85652ebdf80f2dbba76f0d9",
+        "records": 367,
+        "units": 0,
+        "basis": 0,
+        "market": 0,
+        "unrealised": 0,
+        "closed": 366,
+        "closedUnits": 9530,
+        "gross": 17546.97,
+        "issues": [
+          [
+            "summary-unresolved",
+            144
+          ]
+        ],
+        "controlledSales": 0
+      },
+      "replay": 0,
+      "pass": true
+    },
+    {
+      "name": "missing",
+      "expected": "no confirmed Groww opening, review or block",
+      "blocked": false,
+      "errors": 0,
+      "actual": {
+        "digest": "97c99158edcd1c4b9d3a2d21fe3132b598637141be8caefbda583a42edf60b64",
+        "records": 367,
+        "units": 0,
+        "basis": 0,
+        "market": 0,
+        "unrealised": 0,
+        "closed": 366,
+        "closedUnits": 9530,
+        "gross": 17546.97,
+        "issues": [
+          [
+            "summary-unresolved",
+            144
+          ]
+        ],
+        "controlledSales": 0
+      },
+      "replay": 0,
+      "pass": true
+    },
+    {
+      "name": "quantityConflict",
+      "expected": "no confirmed Groww opening, review or block",
+      "blocked": false,
+      "errors": 1,
+      "actual": {
+        "digest": "236ad37581af4683856c725f0e2cb63d5b0b3259abacdb09f95625a6fa16c543",
+        "records": 367,
+        "units": 0,
+        "basis": 0,
+        "market": 0,
+        "unrealised": 0,
+        "closed": 366,
+        "closedUnits": 9530,
+        "gross": 17546.97,
+        "issues": [
+          [
+            "summary-unresolved",
+            157
+          ]
+        ],
+        "controlledSales": 0
+      },
+      "replay": 0,
+      "pass": true
+    },
+    {
+      "name": "noDate",
+      "expected": "no confirmed Groww opening, review or block",
+      "blocked": false,
+      "errors": 1,
+      "actual": {
+        "digest": "fba4c5c0536cd987d724020b1caeeca0593cb55d851fd7f627c767c8bc064227",
+        "records": 367,
+        "units": 0,
+        "basis": 0,
+        "market": 0,
+        "unrealised": 0,
+        "closed": 366,
+        "closedUnits": 9530,
+        "gross": 17546.97,
+        "issues": [
+          [
+            "summary-unresolved",
+            144
+          ]
+        ],
+        "controlledSales": 0
+      },
+      "replay": 0,
+      "pass": true
+    },
+    {
+      "name": "unknownCost",
+      "expected": "no confirmed Groww opening, review or block",
+      "blocked": false,
+      "errors": 1,
+      "actual": {
+        "digest": "05d5f2382f30bb418f54f3791b1981d4f3a3f48f05b26ace66814eb5e5e9ff10",
+        "records": 367,
+        "units": 0,
+        "basis": 0,
+        "market": 0,
+        "unrealised": 0,
+        "closed": 366,
+        "closedUnits": 9530,
+        "gross": 17546.97,
+        "issues": [
+          [
+            "summary-unresolved",
+            144
+          ]
+        ],
+        "controlledSales": 0
+      },
+      "replay": 0,
+      "pass": true
+    },
+    {
+      "name": "differentISIN",
+      "expected": "no confirmed Groww opening, review or block",
+      "blocked": true,
+      "errors": 1,
+      "actual": {
+        "digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "records": 0,
+        "units": 0,
+        "basis": 0,
+        "market": 0,
+        "unrealised": 0,
+        "closed": 0,
+        "closedUnits": 0,
+        "gross": 0,
+        "issues": [],
+        "controlledSales": 0
+      },
+      "replay": 0,
+      "pass": true
+    },
+    {
+      "name": "twoSummaries",
+      "expected": "no confirmed Groww opening, review or block",
+      "blocked": false,
+      "errors": 1,
+      "actual": {
+        "digest": "c4cf85f21343760e4b457ba492e64d89e6a2cc87ddf05c9ba9abfcdc5f03359c",
+        "records": 368,
+        "units": 0,
+        "basis": 0,
+        "market": 0,
+        "unrealised": 0,
+        "closed": 366,
+        "closedUnits": 9530,
+        "gross": 17546.97,
+        "issues": [
+          [
+            "summary-unresolved",
+            144
+          ],
+          [
+            "summary-unresolved",
+            157
+          ]
+        ],
+        "controlledSales": 0
+      },
+      "replay": 0,
+      "pass": true
+    }
+  ],
+  "source": "Same 41 Stage 1 combinations. Independent expected gross and amounts from decimal broker baseline. Review only when I without C. Digest uses sorted normalized stored rows."
+}

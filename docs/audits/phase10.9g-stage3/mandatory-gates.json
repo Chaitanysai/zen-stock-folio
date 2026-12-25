@@ -1,0 +1,8 @@
+{
+  "Anti-AI-Slop": "PASS within reviewed design language. Existing component hierarchy, surfaces and accent system retained. Geometry scored separately.",
+  "Financial integrity": "FAIL",
+  "Security clearance within tested scope": "PASS",
+  "Repository preservation": "PASS",
+  "OpenSpec governance": "FAIL",
+  "Zero unresolved P0/P1 defects": "FAIL"
+}

@@ -1,0 +1,57 @@
+{
+  "phase": "10.2",
+  "auditDate": "2026-12-24",
+  "source": "docs/audits/phase10.2/browser/runtime.json",
+  "originsObserved": ["http://127.0.0.1:5197", "http://127.0.0.1:9099", "http://127.0.0.1:8188"],
+  "blockedExternalOrigins": [],
+  "uncaughtPageErrors": [],
+  "matrix": {
+    "visits": 210,
+    "destinations": 15,
+    "themes": ["light", "dark"],
+    "widthsCssPx": [320, 390, 768, 1024, 1440, 1920],
+    "zoom200WidthCssPx": 720,
+    "zoom200Dpr": 2,
+    "badPageOverflow": 0,
+    "badMainOverflow": 0,
+    "missingTokens": 0,
+    "clippedCards": 0,
+    "smallControls": 0,
+    "wrongTheme": 0,
+    "wrongZoom": 0
+  },
+  "offlineDisabledResponses503": {
+    "/api/access": 1,
+    "/api/brokers/connections": 1,
+    "/api/quotes": 15,
+    "/api/candles": 63,
+    "/api/index-history": 32,
+    "/api/news": 14,
+    "/api/ai": 14,
+    "/api/brokers/providers": 14
+  },
+  "consoleSummary": {
+    "counts": { "info": 1, "error": 200, "warning": 43 },
+    "errorNote": "Consistent with 154 expected disabled-service HTTP 503 responses plus client-side index-history/AI error logging; 0 uncaught page errors.",
+    "warningGroups": {
+      "deprecated apple-mobile-web-app-capable meta tag": 1,
+      "Recharts fixed width(130)/height(130) inside ResponsiveContainer": 42
+    }
+  },
+  "importPreviewChecks": {
+    "spoofedXlsxRejected": true,
+    "growwXlsx0_20_3Preview": true,
+    "zerodhaCsvDistinctTradeIdsPreview": true
+  },
+  "visualPreservation": {
+    "phase91To92OverviewHashesIdentical": true,
+    "phase101vs92Note": "Phase 10.1/10.2 fresh emulator seed has 2 active equities (ZFALPHA, ZFBETA) whereas Phase 9.2 final PNGs had 2 additional imported unpriced rows; layout, typography, spacing, borders, shadows, opaque pinned cells, and accents visually match the approved Phase 9.2 design with only the authorized A01 dark-mode focus halo added.",
+    "hashSample": {
+      "light-1440-overview.png": { "p91": "d2e96ae53f5a", "p92": "d2e96ae53f5a", "p101": "88ae2e98d493" },
+      "dark-1440-overview.png": { "p91": "1fd160a56660", "p92": "1fd160a56660", "p101": "e9a785992f72" },
+      "light-1440-holdings.png": { "p92": "4451f82f23c4", "p101": "3e93d446e31a" },
+      "dark-1440-holdings.png": { "p92": "5902b76823f3", "p101": "0694d36af2c1" }
+    }
+  },
+  "status": "PASS"
+}

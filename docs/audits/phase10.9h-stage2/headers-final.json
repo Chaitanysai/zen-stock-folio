@@ -1,0 +1,1058 @@
+[
+  {
+    "name": "SaleValue",
+    "extra": [
+      "SaleValue"
+    ],
+    "expected": "sale",
+    "actual": "sale",
+    "pass": true,
+    "template": "ambiguous"
+  },
+  {
+    "name": "SaleValue",
+    "extra": [
+      "SALEVALUE"
+    ],
+    "expected": "sale",
+    "actual": "sale",
+    "pass": true,
+    "template": "ambiguous"
+  },
+  {
+    "name": "SaleValue",
+    "extra": [
+      "salevalue"
+    ],
+    "expected": "sale",
+    "actual": "sale",
+    "pass": true,
+    "template": "ambiguous"
+  },
+  {
+    "name": "SaleValue",
+    "extra": [
+      "  Sale Value  "
+    ],
+    "expected": "sale",
+    "actual": "sale",
+    "pass": true,
+    "template": "ambiguous"
+  },
+  {
+    "name": "SaleValue",
+    "extra": [
+      "Sale_Value"
+    ],
+    "expected": "sale",
+    "actual": "sale",
+    "pass": true,
+    "template": "ambiguous"
+  },
+  {
+    "name": "SalesValue",
+    "extra": [
+      "SalesValue"
+    ],
+    "expected": "sale",
+    "actual": "sale",
+    "pass": true,
+    "template": "ambiguous"
+  },
+  {
+    "name": "SalesValue",
+    "extra": [
+      "SALESVALUE"
+    ],
+    "expected": "sale",
+    "actual": "sale",
+    "pass": true,
+    "template": "ambiguous"
+  },
+  {
+    "name": "SalesValue",
+    "extra": [
+      "salesvalue"
+    ],
+    "expected": "sale",
+    "actual": "sale",
+    "pass": true,
+    "template": "ambiguous"
+  },
+  {
+    "name": "SalesValue",
+    "extra": [
+      "  Sales Value  "
+    ],
+    "expected": "sale",
+    "actual": "sale",
+    "pass": true,
+    "template": "ambiguous"
+  },
+  {
+    "name": "SalesValue",
+    "extra": [
+      "Sales_Value"
+    ],
+    "expected": "sale",
+    "actual": "sale",
+    "pass": true,
+    "template": "ambiguous"
+  },
+  {
+    "name": "SoldValue",
+    "extra": [
+      "SoldValue"
+    ],
+    "expected": "sale",
+    "actual": "sale",
+    "pass": true,
+    "template": "ambiguous"
+  },
+  {
+    "name": "SoldValue",
+    "extra": [
+      "SOLDVALUE"
+    ],
+    "expected": "sale",
+    "actual": "sale",
+    "pass": true,
+    "template": "ambiguous"
+  },
+  {
+    "name": "SoldValue",
+    "extra": [
+      "soldvalue"
+    ],
+    "expected": "sale",
+    "actual": "sale",
+    "pass": true,
+    "template": "ambiguous"
+  },
+  {
+    "name": "SoldValue",
+    "extra": [
+      "  Sold Value  "
+    ],
+    "expected": "sale",
+    "actual": "sale",
+    "pass": true,
+    "template": "ambiguous"
+  },
+  {
+    "name": "SoldValue",
+    "extra": [
+      "Sold_Value"
+    ],
+    "expected": "sale",
+    "actual": "sale",
+    "pass": true,
+    "template": "ambiguous"
+  },
+  {
+    "name": "SellValue",
+    "extra": [
+      "SellValue"
+    ],
+    "expected": "sale",
+    "actual": "sale",
+    "pass": true,
+    "template": "ambiguous"
+  },
+  {
+    "name": "SellValue",
+    "extra": [
+      "SELLVALUE"
+    ],
+    "expected": "sale",
+    "actual": "sale",
+    "pass": true,
+    "template": "ambiguous"
+  },
+  {
+    "name": "SellValue",
+    "extra": [
+      "sellvalue"
+    ],
+    "expected": "sale",
+    "actual": "sale",
+    "pass": true,
+    "template": "ambiguous"
+  },
+  {
+    "name": "SellValue",
+    "extra": [
+      "  Sell Value  "
+    ],
+    "expected": "sale",
+    "actual": "sale",
+    "pass": true,
+    "template": "ambiguous"
+  },
+  {
+    "name": "SellValue",
+    "extra": [
+      "Sell_Value"
+    ],
+    "expected": "sale",
+    "actual": "sale",
+    "pass": true,
+    "template": "ambiguous"
+  },
+  {
+    "name": "SaleAmount",
+    "extra": [
+      "SaleAmount"
+    ],
+    "expected": "sale",
+    "actual": "sale",
+    "pass": true,
+    "template": "ambiguous"
+  },
+  {
+    "name": "SaleAmount",
+    "extra": [
+      "SALEAMOUNT"
+    ],
+    "expected": "sale",
+    "actual": "sale",
+    "pass": true,
+    "template": "ambiguous"
+  },
+  {
+    "name": "SaleAmount",
+    "extra": [
+      "saleamount"
+    ],
+    "expected": "sale",
+    "actual": "sale",
+    "pass": true,
+    "template": "ambiguous"
+  },
+  {
+    "name": "SaleAmount",
+    "extra": [
+      "  Sale Amount  "
+    ],
+    "expected": "sale",
+    "actual": "sale",
+    "pass": true,
+    "template": "ambiguous"
+  },
+  {
+    "name": "SaleAmount",
+    "extra": [
+      "Sale_Amount"
+    ],
+    "expected": "sale",
+    "actual": "sale",
+    "pass": true,
+    "template": "ambiguous"
+  },
+  {
+    "name": "SalesAmount",
+    "extra": [
+      "SalesAmount"
+    ],
+    "expected": "sale",
+    "actual": "sale",
+    "pass": true,
+    "template": "ambiguous"
+  },
+  {
+    "name": "SalesAmount",
+    "extra": [
+      "SALESAMOUNT"
+    ],
+    "expected": "sale",
+    "actual": "sale",
+    "pass": true,
+    "template": "ambiguous"
+  },
+  {
+    "name": "SalesAmount",
+    "extra": [
+      "salesamount"
+    ],
+    "expected": "sale",
+    "actual": "sale",
+    "pass": true,
+    "template": "ambiguous"
+  },
+  {
+    "name": "SalesAmount",
+    "extra": [
+      "  Sales Amount  "
+    ],
+    "expected": "sale",
+    "actual": "sale",
+    "pass": true,
+    "template": "ambiguous"
+  },
+  {
+    "name": "SalesAmount",
+    "extra": [
+      "Sales_Amount"
+    ],
+    "expected": "sale",
+    "actual": "sale",
+    "pass": true,
+    "template": "ambiguous"
+  },
+  {
+    "name": "AmountSold",
+    "extra": [
+      "AmountSold"
+    ],
+    "expected": "sale",
+    "actual": "sale",
+    "pass": true,
+    "template": "ambiguous"
+  },
+  {
+    "name": "AmountSold",
+    "extra": [
+      "AMOUNTSOLD"
+    ],
+    "expected": "sale",
+    "actual": "sale",
+    "pass": true,
+    "template": "ambiguous"
+  },
+  {
+    "name": "AmountSold",
+    "extra": [
+      "amountsold"
+    ],
+    "expected": "sale",
+    "actual": "sale",
+    "pass": true,
+    "template": "ambiguous"
+  },
+  {
+    "name": "AmountSold",
+    "extra": [
+      "  Amount Sold  "
+    ],
+    "expected": "sale",
+    "actual": "sale",
+    "pass": true,
+    "template": "ambiguous"
+  },
+  {
+    "name": "AmountSold",
+    "extra": [
+      "Amount_Sold"
+    ],
+    "expected": "sale",
+    "actual": "sale",
+    "pass": true,
+    "template": "ambiguous"
+  },
+  {
+    "name": "SellAmount",
+    "extra": [
+      "SellAmount"
+    ],
+    "expected": "sale",
+    "actual": "sale",
+    "pass": true,
+    "template": "ambiguous"
+  },
+  {
+    "name": "SellAmount",
+    "extra": [
+      "SELLAMOUNT"
+    ],
+    "expected": "sale",
+    "actual": "sale",
+    "pass": true,
+    "template": "ambiguous"
+  },
+  {
+    "name": "SellAmount",
+    "extra": [
+      "sellamount"
+    ],
+    "expected": "sale",
+    "actual": "sale",
+    "pass": true,
+    "template": "ambiguous"
+  },
+  {
+    "name": "SellAmount",
+    "extra": [
+      "  Sell Amount  "
+    ],
+    "expected": "sale",
+    "actual": "sale",
+    "pass": true,
+    "template": "ambiguous"
+  },
+  {
+    "name": "SellAmount",
+    "extra": [
+      "Sell_Amount"
+    ],
+    "expected": "sale",
+    "actual": "sale",
+    "pass": true,
+    "template": "ambiguous"
+  },
+  {
+    "name": "QuantitySold",
+    "extra": [
+      "QuantitySold",
+      "SaleValue"
+    ],
+    "expected": "sale",
+    "actual": "sale",
+    "pass": true,
+    "template": "ambiguous"
+  },
+  {
+    "name": "QuantitySold",
+    "extra": [
+      "QUANTITYSOLD",
+      "SaleValue"
+    ],
+    "expected": "sale",
+    "actual": "sale",
+    "pass": true,
+    "template": "ambiguous"
+  },
+  {
+    "name": "QuantitySold",
+    "extra": [
+      "quantitysold",
+      "SaleValue"
+    ],
+    "expected": "sale",
+    "actual": "sale",
+    "pass": true,
+    "template": "ambiguous"
+  },
+  {
+    "name": "QuantitySold",
+    "extra": [
+      "  Quantity Sold  ",
+      "SaleValue"
+    ],
+    "expected": "sale",
+    "actual": "sale",
+    "pass": true,
+    "template": "ambiguous"
+  },
+  {
+    "name": "QuantitySold",
+    "extra": [
+      "Quantity_Sold",
+      "SaleValue"
+    ],
+    "expected": "sale",
+    "actual": "sale",
+    "pass": true,
+    "template": "ambiguous"
+  },
+  {
+    "name": "SoldQuantity",
+    "extra": [
+      "SoldQuantity",
+      "SaleValue"
+    ],
+    "expected": "sale",
+    "actual": "sale",
+    "pass": true,
+    "template": "ambiguous"
+  },
+  {
+    "name": "SoldQuantity",
+    "extra": [
+      "SOLDQUANTITY",
+      "SaleValue"
+    ],
+    "expected": "sale",
+    "actual": "sale",
+    "pass": true,
+    "template": "ambiguous"
+  },
+  {
+    "name": "SoldQuantity",
+    "extra": [
+      "soldquantity",
+      "SaleValue"
+    ],
+    "expected": "sale",
+    "actual": "sale",
+    "pass": true,
+    "template": "ambiguous"
+  },
+  {
+    "name": "SoldQuantity",
+    "extra": [
+      "  Sold Quantity  ",
+      "SaleValue"
+    ],
+    "expected": "sale",
+    "actual": "sale",
+    "pass": true,
+    "template": "ambiguous"
+  },
+  {
+    "name": "SoldQuantity",
+    "extra": [
+      "Sold_Quantity",
+      "SaleValue"
+    ],
+    "expected": "sale",
+    "actual": "sale",
+    "pass": true,
+    "template": "ambiguous"
+  },
+  {
+    "name": "SaleQuantity",
+    "extra": [
+      "SaleQuantity",
+      "SaleValue"
+    ],
+    "expected": "sale",
+    "actual": "sale",
+    "pass": true,
+    "template": "ambiguous"
+  },
+  {
+    "name": "SaleQuantity",
+    "extra": [
+      "SALEQUANTITY",
+      "SaleValue"
+    ],
+    "expected": "sale",
+    "actual": "sale",
+    "pass": true,
+    "template": "ambiguous"
+  },
+  {
+    "name": "SaleQuantity",
+    "extra": [
+      "salequantity",
+      "SaleValue"
+    ],
+    "expected": "sale",
+    "actual": "sale",
+    "pass": true,
+    "template": "ambiguous"
+  },
+  {
+    "name": "SaleQuantity",
+    "extra": [
+      "  Sale Quantity  ",
+      "SaleValue"
+    ],
+    "expected": "sale",
+    "actual": "sale",
+    "pass": true,
+    "template": "ambiguous"
+  },
+  {
+    "name": "SaleQuantity",
+    "extra": [
+      "Sale_Quantity",
+      "SaleValue"
+    ],
+    "expected": "sale",
+    "actual": "sale",
+    "pass": true,
+    "template": "ambiguous"
+  },
+  {
+    "name": "SellQuantity",
+    "extra": [
+      "SellQuantity",
+      "SaleValue"
+    ],
+    "expected": "sale",
+    "actual": "sale",
+    "pass": true,
+    "template": "ambiguous"
+  },
+  {
+    "name": "SellQuantity",
+    "extra": [
+      "SELLQUANTITY",
+      "SaleValue"
+    ],
+    "expected": "sale",
+    "actual": "sale",
+    "pass": true,
+    "template": "ambiguous"
+  },
+  {
+    "name": "SellQuantity",
+    "extra": [
+      "sellquantity",
+      "SaleValue"
+    ],
+    "expected": "sale",
+    "actual": "sale",
+    "pass": true,
+    "template": "ambiguous"
+  },
+  {
+    "name": "SellQuantity",
+    "extra": [
+      "  Sell Quantity  ",
+      "SaleValue"
+    ],
+    "expected": "sale",
+    "actual": "sale",
+    "pass": true,
+    "template": "ambiguous"
+  },
+  {
+    "name": "SellQuantity",
+    "extra": [
+      "Sell_Quantity",
+      "SaleValue"
+    ],
+    "expected": "sale",
+    "actual": "sale",
+    "pass": true,
+    "template": "ambiguous"
+  },
+  {
+    "name": "SaleProceeds",
+    "extra": [
+      "SaleProceeds"
+    ],
+    "expected": "blocked",
+    "actual": "blocked",
+    "pass": true,
+    "template": "ambiguous"
+  },
+  {
+    "name": "SaleProceeds",
+    "extra": [
+      "SALEPROCEEDS"
+    ],
+    "expected": "blocked",
+    "actual": "blocked",
+    "pass": true,
+    "template": "ambiguous"
+  },
+  {
+    "name": "SaleProceeds",
+    "extra": [
+      "saleproceeds"
+    ],
+    "expected": "blocked",
+    "actual": "blocked",
+    "pass": true,
+    "template": "ambiguous"
+  },
+  {
+    "name": "SaleProceeds",
+    "extra": [
+      "  Sale Proceeds  "
+    ],
+    "expected": "blocked",
+    "actual": "blocked",
+    "pass": true,
+    "template": "ambiguous"
+  },
+  {
+    "name": "SaleProceeds",
+    "extra": [
+      "Sale_Proceeds"
+    ],
+    "expected": "blocked",
+    "actual": "blocked",
+    "pass": true,
+    "template": "ambiguous"
+  },
+  {
+    "name": "NetSaleValue",
+    "extra": [
+      "NetSaleValue"
+    ],
+    "expected": "blocked",
+    "actual": "blocked",
+    "pass": true,
+    "template": "ambiguous"
+  },
+  {
+    "name": "NetSaleValue",
+    "extra": [
+      "NETSALEVALUE"
+    ],
+    "expected": "blocked",
+    "actual": "blocked",
+    "pass": true,
+    "template": "ambiguous"
+  },
+  {
+    "name": "NetSaleValue",
+    "extra": [
+      "netsalevalue"
+    ],
+    "expected": "blocked",
+    "actual": "blocked",
+    "pass": true,
+    "template": "ambiguous"
+  },
+  {
+    "name": "NetSaleValue",
+    "extra": [
+      "  Net Sale Value  "
+    ],
+    "expected": "blocked",
+    "actual": "blocked",
+    "pass": true,
+    "template": "ambiguous"
+  },
+  {
+    "name": "NetSaleValue",
+    "extra": [
+      "Net_Sale_Value"
+    ],
+    "expected": "blocked",
+    "actual": "blocked",
+    "pass": true,
+    "template": "ambiguous"
+  },
+  {
+    "name": "GrossSaleValue",
+    "extra": [
+      "GrossSaleValue"
+    ],
+    "expected": "sale",
+    "actual": "sale",
+    "pass": true,
+    "template": "ambiguous"
+  },
+  {
+    "name": "GrossSaleValue",
+    "extra": [
+      "GROSSSALEVALUE"
+    ],
+    "expected": "sale",
+    "actual": "sale",
+    "pass": true,
+    "template": "ambiguous"
+  },
+  {
+    "name": "GrossSaleValue",
+    "extra": [
+      "grosssalevalue"
+    ],
+    "expected": "sale",
+    "actual": "sale",
+    "pass": true,
+    "template": "ambiguous"
+  },
+  {
+    "name": "GrossSaleValue",
+    "extra": [
+      "  Gross Sale Value  "
+    ],
+    "expected": "sale",
+    "actual": "sale",
+    "pass": true,
+    "template": "ambiguous"
+  },
+  {
+    "name": "GrossSaleValue",
+    "extra": [
+      "Gross_Sale_Value"
+    ],
+    "expected": "sale",
+    "actual": "sale",
+    "pass": true,
+    "template": "ambiguous"
+  },
+  {
+    "name": "TotalSaleValue",
+    "extra": [
+      "TotalSaleValue"
+    ],
+    "expected": "blocked",
+    "actual": "blocked",
+    "pass": true,
+    "template": "ambiguous"
+  },
+  {
+    "name": "TotalSaleValue",
+    "extra": [
+      "TOTALSALEVALUE"
+    ],
+    "expected": "blocked",
+    "actual": "blocked",
+    "pass": true,
+    "template": "ambiguous"
+  },
+  {
+    "name": "TotalSaleValue",
+    "extra": [
+      "totalsalevalue"
+    ],
+    "expected": "blocked",
+    "actual": "blocked",
+    "pass": true,
+    "template": "ambiguous"
+  },
+  {
+    "name": "TotalSaleValue",
+    "extra": [
+      "  Total Sale Value  "
+    ],
+    "expected": "blocked",
+    "actual": "blocked",
+    "pass": true,
+    "template": "ambiguous"
+  },
+  {
+    "name": "TotalSaleValue",
+    "extra": [
+      "Total_Sale_Value"
+    ],
+    "expected": "blocked",
+    "actual": "blocked",
+    "pass": true,
+    "template": "ambiguous"
+  },
+  {
+    "name": "SalePrice",
+    "extra": [
+      "SalePrice"
+    ],
+    "expected": "sale",
+    "actual": "sale",
+    "pass": true,
+    "template": "ambiguous"
+  },
+  {
+    "name": "SalePrice",
+    "extra": [
+      "SALEPRICE"
+    ],
+    "expected": "sale",
+    "actual": "sale",
+    "pass": true,
+    "template": "ambiguous"
+  },
+  {
+    "name": "SalePrice",
+    "extra": [
+      "saleprice"
+    ],
+    "expected": "sale",
+    "actual": "sale",
+    "pass": true,
+    "template": "ambiguous"
+  },
+  {
+    "name": "SalePrice",
+    "extra": [
+      "  Sale Price  "
+    ],
+    "expected": "sale",
+    "actual": "sale",
+    "pass": true,
+    "template": "ambiguous"
+  },
+  {
+    "name": "SalePrice",
+    "extra": [
+      "Sale_Price"
+    ],
+    "expected": "sale",
+    "actual": "sale",
+    "pass": true,
+    "template": "ambiguous"
+  },
+  {
+    "name": "SellingPrice",
+    "extra": [
+      "SellingPrice"
+    ],
+    "expected": "sale",
+    "actual": "sale",
+    "pass": true,
+    "template": "ambiguous"
+  },
+  {
+    "name": "SellingPrice",
+    "extra": [
+      "SELLINGPRICE"
+    ],
+    "expected": "sale",
+    "actual": "sale",
+    "pass": true,
+    "template": "ambiguous"
+  },
+  {
+    "name": "SellingPrice",
+    "extra": [
+      "sellingprice"
+    ],
+    "expected": "sale",
+    "actual": "sale",
+    "pass": true,
+    "template": "ambiguous"
+  },
+  {
+    "name": "SellingPrice",
+    "extra": [
+      "  Selling Price  "
+    ],
+    "expected": "sale",
+    "actual": "sale",
+    "pass": true,
+    "template": "ambiguous"
+  },
+  {
+    "name": "SellingPrice",
+    "extra": [
+      "Selling_Price"
+    ],
+    "expected": "sale",
+    "actual": "sale",
+    "pass": true,
+    "template": "ambiguous"
+  },
+  {
+    "name": "duplicate",
+    "extra": [
+      "SaleValue",
+      "SellAmount"
+    ],
+    "expected": "blocked",
+    "actual": "blocked",
+    "pass": true
+  },
+  {
+    "name": "price mismatch",
+    "extra": [
+      "SalePrice",
+      "SaleValue"
+    ],
+    "expected": "blocked",
+    "actual": "blocked",
+    "pass": true
+  },
+  {
+    "name": "missing direction",
+    "extra": [
+      "Direction",
+      "SaleValue"
+    ],
+    "expected": "blocked",
+    "actual": "blocked",
+    "pass": true
+  },
+  {
+    "name": "invalid side",
+    "extra": [
+      "Direction",
+      "SaleValue"
+    ],
+    "expected": "blocked",
+    "actual": "blocked",
+    "pass": true
+  },
+  {
+    "name": "contradictory side",
+    "extra": [
+      "Direction",
+      "SaleValue"
+    ],
+    "expected": "blocked",
+    "actual": "blocked",
+    "pass": true
+  },
+  {
+    "name": "explicit purchase",
+    "extra": [
+      "Direction",
+      "SaleValue"
+    ],
+    "expected": "purchase",
+    "actual": "purchase",
+    "pass": true
+  },
+  {
+    "name": "explicit purchase with blank sale quantity",
+    "extra": [
+      "Direction",
+      "QuantitySold",
+      "SaleValue"
+    ],
+    "expected": "purchase",
+    "actual": "purchase",
+    "pass": true
+  },
+  {
+    "name": "missing proceeds",
+    "extra": [
+      "Direction",
+      "SaleValue"
+    ],
+    "expected": "blocked",
+    "actual": "blocked",
+    "pass": true
+  },
+  {
+    "name": "missing quantity",
+    "extra": [
+      "SaleValue"
+    ],
+    "expected": "blocked",
+    "actual": "blocked",
+    "pass": true
+  },
+  {
+    "name": "mismatched quantities",
+    "extra": [
+      "QuantitySold",
+      "SaleValue"
+    ],
+    "expected": "blocked",
+    "actual": "blocked",
+    "pass": true
+  },
+  {
+    "name": "zero proceeds",
+    "extra": [
+      "SaleValue"
+    ],
+    "expected": "blocked",
+    "actual": "blocked",
+    "pass": true
+  },
+  {
+    "name": "negative proceeds",
+    "extra": [
+      "SaleValue"
+    ],
+    "expected": "blocked",
+    "actual": "blocked",
+    "pass": true
+  },
+  {
+    "name": "negative quantity",
+    "extra": [
+      "SaleValue"
+    ],
+    "expected": "blocked",
+    "actual": "blocked",
+    "pass": true
+  },
+  {
+    "name": "zero quantity",
+    "extra": [
+      "SaleValue"
+    ],
+    "expected": "blocked",
+    "actual": "blocked",
+    "pass": true
+  }
+]

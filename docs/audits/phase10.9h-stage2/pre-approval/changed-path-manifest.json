@@ -1,0 +1,17 @@
+{
+  "application": [],
+  "tests": [],
+  "configuration": [],
+  "auditFiles": [
+    "docs/audits/phase10.9h-stage2/authorized-path-manifest.json",
+    "docs/audits/phase10.9h-stage2/PERSISTENCE-APPROVAL.md",
+    "docs/audits/phase10.9h-stage2/persistence-probe.cjs",
+    "docs/audits/phase10.9h-stage2/persistence-probe.log",
+    "docs/audits/phase10.9h-stage2/persistence-repeat.log",
+    "docs/audits/phase10.9h-stage2/persistence-verification.json",
+    "docs/audits/phase10.9h-stage2/remaining-blockers.json",
+    "docs/audits/phase10.9h-stage2/repository-checkpoint.json",
+    "docs/audits/phase10.9h-stage2/repository-preservation.json",
+    "docs/audits/phase10.9h-stage2/changed-path-manifest.json"
+  ]
+}

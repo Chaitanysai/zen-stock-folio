@@ -1,0 +1,9 @@
+{
+  "productionBuild": {
+    "command": "node node_modules/vite/bin/vite.js build --outDir docs/audits/phase10.9g-stage2/build-output",
+    "ms": 6699,
+    "exit": 1
+  },
+  "reason": "Firebase configuration unavailable. Only example file and no required shell variables. Guard preserved. No retry.",
+  "sourceDefectsFound": []
+}

@@ -1,0 +1,55 @@
+{
+  "phase": "10.9H-stage1",
+  "finding": "H02",
+  "method": "Two probes, both removed after use. (1) Headless: statementImport.parseStatementSheets + statementPreview + positions.findDuplicateImports + positions.reconcileLots over the protected sanitized Groww Trade Level and Scrip Level fixtures in an isolated mapping attached to this audit; rows were serialized and re-parsed between imports. (2) Browser/replay evidence read from docs/audits/phase10.9g-stage3 and reproduced here against the fresh and retry exports.",
+  "sourceDefinitions": {
+    "capitalLetters": {
+      "Z": "Zerodha equity statement",
+      "C": "complete Groww (Trade Level with all rows plus Scrip Level)",
+      "I": "incomplete Groww (same as C with the final Trade Level open row removed)",
+      "D": "complete Groww with a duplicated final Scrip Level row",
+      "row": "one import step"
+    }
+  },
+  "tests": [
+    { "id": "A", "name": "Incomplete then Complete", "headless": { "stored": 368, "active": 144, "unresolvedQty": 144, "issues": { "summary-corroborated": 1 }, "summaryRows": 1, "openBalance": 1 }, "comment": "First import contributes one unresolved summary; second contributes a matching balance but the stored summary is not merged. 144 is counted AND shown in review." },
+    { "id": "B", "name": "Complete then Incomplete", "headless": { "stored": 368, "active": 144, "unresolvedQty": 144, "issues": { "summary-corroborated": 1 }, "summaryRows": 1, "openBalance": 1 }, "comment": "Same totals, opposite construction order; result mirrors A." },
+    { "id": "C", "name": "Incomplete then Complete then Incomplete", "headless": { "stored": 368, "active": 144, "unresolvedQty": 144, "issues": { "summary-corroborated": 1 } }, "comment": "Repeated incomplete copy adds nothing new in the probe." },
+    { "id": "D", "name": "Complete then Incomplete then Complete", "headless": { "stored": 368, "active": 144, "unresolvedQty": 144, "issues": { "summary-corroborated": 1 } }, "comment": "Idempotent after the first mixed pair." },
+    { "id": "E", "name": "Repeated complete imports", "headless": { "stored": 367, "active": 144, "unresolvedQty": 0, "issues": {}, "summaryRows": 0, "openBalance": 1 }, "comment": "Exact replay is skipped; no double count." },
+    { "id": "F", "name": "Repeated incomplete imports", "headless": { "stored": 367, "active": 0, "unresolvedQty": 144, "issues": { "summary-unresolved": 1 }, "summaryRows": 1, "openBalance": 0 }, "comment": "Correct refusal to admit an unsupported opening." },
+    { "id": "G", "name": "Reversed source-file order", "headless": "same as A/B", "comment": "The parser is order-agnostic within one file; the divergence comes from between-file arrival order." },
+    { "id": "H", "name": "Reversed sheet order", "headless": "not separately probed; statement parsing visits sheets in workbook order but builds the kept list by filter, so Scrip-first vs Trade-first reaches the same per-file report", "comment": "Sheet order matters only if duplicate Scrip sheets are present (D)." },
+    { "id": "I", "name": "Reversed row order", "headless": "not separately probed; row order within a sheet does not alter the per-file report except for the last-row removal semantics of I", "comment": "Original Stage 3 runs included reversed rows among permutations." },
+    { "id": "J", "name": "Reload between imports", "headless": "simulated by serializing the stored array and re-parsing through JSON between imports; persisted from the previous step", "comment": "Same totals as the no-reload probe; reload does not repair the state." },
+    { "id": "K", "name": "Conflicting summary quantities", "headless": "two summaries for the same ISIN with different quantity (144 vs 140) — not probed in the stage-1 safepack", "comment": "Expected by code: both summaries admit as separate unresolved rows because recordKey differs (statementBasis, statementCost, statementValue) and neither is corroborated." },
+    { "id": "L", "name": "Historical nine-unit sale", "headless": "Trades in the protected fixtures include the nine-unit HEROMOTORS sale; it is counted once and is not the source of the 144 discrepancy", "comment": "Stage 3 states the nine-unit sale remains closed." },
+    { "id": "M", "name": "Missing transaction details", "headless": "incomplete Groww alone (F) and the I->C sequence", "comment": "Proves the evidence is missing from the source in I and must not be confirmed." },
+    { "id": "N", "name": "Duplicate summary evidence", "headless": "D style: duplicate Scrip Level row; sequence-specific result varies by first arrival", "comment": "See h02-evidence-lifecycle.md." },
+    { "id": "O", "name": "Distinct legitimate transaction identities", "headless": "not probed; covered by existing statement109d tests for distinct trade/execution IDs", "comment": "fillKey separates distinct fill identities; the order effect is independent of that path." }
+  ],
+  "reproducedOrderOutcomes": [
+    { "order": "I", "storedRows": 367, "activeQty": 0, "unresolvedQty": 144, "summaryIssues": { "summary-unresolved": 1 } },
+    { "order": "C", "storedRows": 367, "activeQty": 144, "unresolvedQty": 0, "summaryIssues": {} },
+    { "order": "I then C", "storedRows": 368, "activeQty": 144, "unresolvedQty": 144, "summaryIssues": { "summary-corroborated": 1 } },
+    { "order": "C then I", "storedRows": 368, "activeQty": 144, "unresolvedQty": 144, "summaryIssues": { "summary-corroborated": 1 } },
+    { "order": "I C I", "storedRows": 368, "activeQty": 144, "unresolvedQty": 144, "summaryIssues": { "summary-corroborated": 1 } },
+    { "order": "C I C", "storedRows": 368, "activeQty": 144, "unresolvedQty": 144, "summaryIssues": { "summary-corroborated": 1 } },
+    { "order": "C C", "storedRows": 367, "activeQty": 144, "unresolvedQty": 0, "summaryIssues": {} },
+    { "order": "I I", "storedRows": 367, "activeQty": 0, "unresolvedQty": 144, "summaryIssues": { "summary-unresolved": 1 } },
+    { "order": "D C I", "storedRows": 368, "activeQty": 144, "unresolvedQty": 144, "summaryIssues": { "summary-unresolved": 1 } },
+    { "order": "C I D", "storedRows": 368, "activeQty": 144, "unresolvedQty": 144, "summaryIssues": { "summary-corroborated": 1 } },
+    { "order": "I D C", "storedRows": 368, "activeQty": 144, "unresolvedQty": 144, "summaryIssues": { "summary-corroborated": 1 } }
+  ],
+  "contradictionObserved": "Test rows A-D list 144 both as confirmed (active) and as unresolved review on the same row set. That is the direct symptom: confirmed and unresolved are not mutually exclusive because the unresolved copy and the confirmed copy are different rows keyed only on partial evidence.",
+  "expectedResultDerivation": "The approved contract (e01-reconciliation-contract.md, item 3 and 6) says observations add neither units nor allocations and unknown evidence remains unknown. With both Groww sheets present the opening is fully observed and must be counted once at its reported economics. With only the summary sheet present it must be shown unresolved at 144 with zero confirmed contribution. Neither order should produce both at once.",
+  "keyFunctions": [
+    "statementImport.parseStatementSheets lines 640-680",
+    "statementImport.statementPreview lines 755-771",
+    "positions.findDuplicateImports lines 499-573",
+    "positions.reconcileLots lines 203-287",
+    "positions.reconcileLots lines 450-469",
+    "positions.recordKey lines 180-199",
+    "Index.tsx handlePortfolioImport lines 487-511"
+  ]
+}

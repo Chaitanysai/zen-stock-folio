@@ -1,0 +1,71 @@
+{
+  "decimal": {
+    "gross": "-19168.13",
+    "reported": "-19168.13",
+    "buy": "1518011.23",
+    "sell": "1498843.10",
+    "rows": 41,
+    "open": [
+      {
+        "units": 122,
+        "cost": "34497.94",
+        "value": "16756.70",
+        "unrealized": "-17741.24"
+      },
+      {
+        "units": 80,
+        "cost": "45721.8",
+        "value": 48320,
+        "unrealized": "2598.2"
+      }
+    ],
+    "C15": "2384.1786",
+    "C24through33": [
+      "321.0617",
+      "95.6612",
+      "0.0000",
+      "0.0000",
+      "0.0000",
+      "75.9735",
+      "1725.0000",
+      "3.0971",
+      "161.0000",
+      "2.3850"
+    ],
+    "sum": "2384.1785",
+    "delta": "0.0001",
+    "net": "-21552.3086"
+  },
+  "preview": {
+    "key": "zerodha",
+    "missing": false,
+    "button": "Import 42 Trades",
+    "alert": false,
+    "charges": "Reported charges ₹2384.1786 · Statement gross ₹-19168.13 · After charges ₹-21552.3086 · Other credits less debits ₹-1113.8782",
+    "warning": false,
+    "stored": 409,
+    "summary": 0,
+    "open": [
+      [
+        "HEROMOTORS",
+        144,
+        "open-balance",
+        null
+      ],
+      [
+        "SILVERBEES",
+        122,
+        "open-balance",
+        null
+      ],
+      [
+        "TEMPSENS",
+        80,
+        "open-balance",
+        null
+      ]
+    ]
+  },
+  "method": "Equity aggregate sell less buy, openValue as cost, previousClosingPrice times openQuantity. Fee difference computed from numeric XML cells. See decimal.py.",
+  "classification": "Upstream source difference. Preview uses reported 2384.1786. Using component sum instead would increase after-charge P&L by 0.0001. No change to gross realized, cost, value or unrealized. Aggregate equity fees and statement net are absent from equity downloads. F&O charges are separate. Underlying broker rounding unknown."
+}

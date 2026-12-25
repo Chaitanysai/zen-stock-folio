@@ -10,6 +10,7 @@ import {
   type FirestoreValue,
 } from "./firestore";
 import { makeEnv } from "./testHelpers";
+import { buildSyncPlan } from "../../../src/lib/portfolio/syncPlan";
 
 const snapshot: PortfolioSnapshot = {
   stocks: [{
@@ -172,7 +173,22 @@ describe("readPortfolio", () => {
 });
 
 describe("commitSnapshot", () => {
-  it("writes only uid/snapshot, stamps updatedAt server-side, and sends the precondition", async () => {
+  it("preserves the independent evidence field across a broker read, plan and commit",async()=>{
+    const ledger = {version:1,statements:[]};
+    const result = await readPortfolio(env,"user-1",TOKEN,async()=>new Response(JSON.stringify({
+      ...documentBody,fields:encodeFields({uid:"user-1",snapshot:{...snapshot,ledger}}),
+    })));
+    if(!result.snapshot || !result.updateTime) throw Error("missing read");
+    expect(result.snapshot.ledger).toEqual(ledger);
+    const plan=buildSyncPlan({snapshot:result.snapshot,snapshotUpdateTime:result.updateTime,holdings:[],unmatched:[],fills:[]});
+    let mask:string[]=[];
+    await commitSnapshot(env,"user-1",TOKEN,plan.nextSnapshot,{updateTime:result.updateTime},async(_,options)=>{
+      mask=JSON.parse(String(options?.body)).writes[0].updateMask.fieldPaths;
+      return new Response(JSON.stringify({writeResults:[{updateTime:documentBody.updateTime}]}));
+    });
+    expect(mask).toEqual(["uid","snapshot.stocks","snapshot.executions"]);
+  });
+  it("updates only sync-owned fields by default, stamps updatedAt server-side, and sends the precondition", async () => {
     const fetchImpl = vi.fn(async () =>
       new Response(JSON.stringify({ writeResults: [{ updateTime: "2026-11-01T01:00:00.000Z" }] }), { status: 200 }));
 
@@ -186,13 +202,37 @@ describe("commitSnapshot", () => {
     const [url, init] = fetchImpl.mock.calls[0] as unknown as [string, RequestInit];
     expect(url).toContain("/documents:commit");
     const body = JSON.parse(String(init.body));
-    expect(body.writes[0].updateMask.fieldPaths).toEqual(["uid", "snapshot"]);
+    expect(body.writes[0].updateMask.fieldPaths).toEqual(["uid", "snapshot.stocks", "snapshot.executions"]);
     expect(body.writes[0].updateTransforms[0]).toEqual({ fieldPath: "updatedAt", setToServerValue: "REQUEST_TIME" });
     expect(body.writes[0].currentDocument).toEqual({ updateTime: "2026-11-01T00:00:00.123456Z" });
     // The caller token belongs in the Authorization header only.
     expect((init.headers as Record<string, string>).Authorization).toBe(`Bearer ${TOKEN}`);
     expect(url).not.toContain(TOKEN);
     expect(String(init.body)).not.toContain(TOKEN);
+  });
+
+  it("uses full snapshot mask on create (exists:false) and rejects replace-snapshot update without ledger", async () => {
+    const fetchImpl = vi.fn(async () =>
+      new Response(JSON.stringify({ writeResults: [{ updateTime: "t2" }] }), { status: 200 }));
+
+    const created = await commitSnapshot(env, "user-1", TOKEN, snapshot, { exists: false }, fetchImpl);
+    expect(created.ok).toBe(true);
+    const createBody = JSON.parse(String((fetchImpl.mock.calls[0] as unknown as [string, RequestInit])[1].body));
+    expect(createBody.writes[0].updateMask.fieldPaths).toEqual(["uid", "snapshot"]);
+
+    const unsafeReplace = await commitSnapshot(
+      env, "user-1", TOKEN, snapshot, { updateTime: "t1" }, fetchImpl, { mode: "replace-snapshot" },
+    );
+    expect(unsafeReplace).toMatchObject({ ok: false, code: "invalid_input" });
+    expect(fetchImpl).toHaveBeenCalledTimes(1);
+
+    const ledger = { version: 1 as const, statements: [] };
+    const safeReplace = await commitSnapshot(
+      env, "user-1", TOKEN, { ...snapshot, ledger }, { updateTime: "t1" }, fetchImpl, { mode: "replace-snapshot" },
+    );
+    expect(safeReplace.ok).toBe(true);
+    const replaceBody = JSON.parse(String((fetchImpl.mock.calls[1] as unknown as [string, RequestInit])[1].body));
+    expect(replaceBody.writes[0].updateMask.fieldPaths).toEqual(["uid", "snapshot"]);
   });
 
   it.each([
@@ -276,6 +316,81 @@ describe("commitSnapshot", () => {
       makeEnv({ FIREBASE_PROJECT_ID: undefined }), "user-1", TOKEN, snapshot, { exists: false }, fetchImpl,
     );
     expect(result.ok).toBe(false);
+    expect(fetchImpl).not.toHaveBeenCalled();
+  });
+
+  it("restricts updateMask without WeakSet when ledger is explicitly present on update", async () => {
+    const ledger = {
+      version: 1 as const,
+      statements: [{
+        id: "S1",
+        broker: "zerodha",
+        venue: "NSE",
+        route: "quarantine" as const,
+        payload: JSON.stringify([{
+          sheet: "Equity",
+          header: 1,
+          columns: [{ raw: "CashOut", key: "cashout", field: null, meaning: "unsupported" }],
+          rows: [{ number: 2, values: [291], kind: "UNKNOWN", errors: ["Unsupported"] }],
+        }]),
+      }],
+    };
+    const fetchImpl = vi.fn(async () =>
+      new Response(JSON.stringify({ writeResults: [{ updateTime: "t2" }] }), { status: 200 }));
+    const result = await commitSnapshot(
+      env, "user-1", TOKEN, { ...snapshot, ledger }, { updateTime: "t1" }, fetchImpl,
+    );
+    expect(result.ok).toBe(true);
+    const body = JSON.parse(String((fetchImpl.mock.calls[0] as unknown as [string, RequestInit])[1].body));
+    expect(body.writes[0].updateMask.fieldPaths).toEqual(["uid", "snapshot.stocks", "snapshot.executions"]);
+    expect(body.writes[0].update.fields.snapshot.mapValue.fields.ledger).toBeDefined();
+  });
+
+  it("rejects invalid ledger structures without issuing a network request", async () => {
+    const fetchImpl = vi.fn(async () => new Response("", { status: 200 }));
+    const badLedger = {
+      version: 1 as const,
+      statements: [{
+        id: "BAD",
+        broker: "zerodha",
+        venue: "NSE",
+        route: "quarantine" as const,
+        payload: JSON.stringify([{
+          sheet: "Equity",
+          header: 0,
+          columns: [{ raw: "CashOut", key: "cashout", field: null, meaning: "unsupported" }],
+          rows: [{ number: 2, values: [291], kind: "UNKNOWN", errors: [] }],
+        }]),
+      }],
+    };
+    const result = await commitSnapshot(
+      env, "user-1", TOKEN, { ...snapshot, ledger: badLedger }, { updateTime: "t1" }, fetchImpl,
+    );
+    expect(result).toMatchObject({ ok: false, code: "invalid_input" });
+    expect(fetchImpl).not.toHaveBeenCalled();
+  });
+
+  it("counts encoded ledger bytes against the 1 MiB document size cap", async () => {
+    const fetchImpl = vi.fn(async () => new Response("", { status: 200 }));
+    const hugeLedger = {
+      version: 1 as const,
+      statements: [{
+        id: "BIG",
+        broker: "zerodha",
+        venue: "NSE",
+        route: "quarantine" as const,
+        payload: JSON.stringify([{
+          sheet: "Equity",
+          header: 1,
+          columns: [{ raw: "CashOut", key: "cashout", field: null, meaning: "unsupported" }],
+          rows: [{ number: 2, values: ["x".repeat(1_060_000)], kind: "UNKNOWN", errors: ["Unsupported"] }],
+        }]),
+      }],
+    };
+    const result = await commitSnapshot(
+      env, "user-1", TOKEN, { ...snapshot, ledger: hugeLedger }, { updateTime: "t1" }, fetchImpl,
+    );
+    expect(result).toMatchObject({ ok: false, code: "too_large" });
     expect(fetchImpl).not.toHaveBeenCalled();
   });
 });

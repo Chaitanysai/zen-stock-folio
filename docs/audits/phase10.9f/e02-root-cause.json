@@ -1,0 +1,53 @@
+{
+  "id": "E02",
+  "severity": "High",
+  "title": "Inconsistent unit price changes confirmed P&L by ₹144 without rejection",
+  "epistemicStatus": "INDEPENDENTLY_REPRODUCED_AND_SOURCE_TRACED",
+  "reproduction": {
+    "input": "pricePlusOne / alterPrice: Trade Level E399 (HEROMOTORS unit buy price) changed from ₹152.44 to ₹153.44 (+₹1.00); quantity remains 144, F399 Buy Value remains ₹21,951.36, I399 Closing Value remains ₹14,561.28, J399 Unrealised P&L remains -₹7,390.08, and Scrip Level remains unchanged.",
+    "expected": "Reject or quarantine row because 144 × ₹153.44 = ₹22,095.36 disagrees with reported Buy Value ₹21,951.36 by ₹144.00.",
+    "observed": { "errors": 0, "cost": 22095.36, "reportedCost": 21951.36, "value": 14561.28, "unrealized": -7534.08, "reportedOpen": -7390.08, "discrepancyInr": 144.00, "dialogAccepted": true }
+  },
+  "exactRootCause": [
+    {
+      "location": "src/lib/statementImport.ts:435-439 (lotsFromSheet)",
+      "defect": "`derivedBuyPrice = buyPrice ?? (buyValue / quantity)` and `derivedBuyValue = buyValue ?? round4(derivedBuyPrice * quantity)` never verify consistency when BOTH unit price and total value are supplied. Same gap for `sellPrice * quantity` vs `sellValue`, `cmp * quantity` vs `marketValue`, and `sellValue - buyValue` vs `realizedPnl` on listed (non-historical) closed rows."
+    },
+    {
+      "location": "src/lib/statementImport.ts:692-699 (parseStatementSheets)",
+      "defect": "Open-position corroboration verifies `quantity`, `marketValue`, `buyValue`, `unrealizedPnl`, `cmp`, `qty * cmp ≈ marketValue`, and `marketValue - buyValue ≈ unrealizedPnl`, but omits `lot.buyPrice * lot.quantity ≈ lot.buyValue` and `control.buyPrice ≈ lot.buyPrice`."
+    },
+    {
+      "location": "src/lib/statementImport.ts:787 (statementPreview)",
+      "defect": "Writes `entryPrice: lot.buyPrice` (153.44) while writing `statementCost: lot.buyValue` (21951.36). Downstream valuation calculates `entryPrice * quantity = 22095.36`, causing silent ₹144 drift from reported cost and P&L."
+    }
+  ],
+  "empiricalGrowwResiduals": {
+    "source": "SAN-GROWW-TL-109C (367 realised + 1 unrealised genuine rows)",
+    "maxBuyPriceTimesQtyMinusBuyValue": 1.4551915228366852e-11,
+    "maxSellPriceTimesQtyMinusSellValue": 1.4551915228366852e-11,
+    "maxSellValueMinusBuyValueMinusRealisedPnl": 6.110667527536862e-12,
+    "openBuyDiff": 0,
+    "openCloseDiff": 0,
+    "openPnlDiff": 0,
+    "implication": "Genuine Groww Trade Level rows are exact to floating-point machine precision (~1e-11). A paisa tolerance (<= 0.011 INR for rounded values, <= 0.005 INR for exact lot checks; or qty * 0.005 only if owner documents rounded 2-dp broker averages) catches the ₹144 discrepancy cleanly with zero false positives on genuine data."
+  },
+  "historicalComparison": "cdd1f44 had zero unit-price vs total-value consistency checks anywhere in statementImport.ts or positions.ts.",
+  "proposedCorrection": {
+    "lotLevelChecks": [
+      "When both buyPrice and buyValue are non-null: require |buyPrice * quantity - buyValue| <= tolerance (default ₹0.011 INR for gross INR totals).",
+      "When both sellPrice and sellValue are non-null: require |sellPrice * quantity - sellValue| <= tolerance.",
+      "When both cmp and marketValue are non-null on open lots: require |cmp * quantity - marketValue| <= tolerance.",
+      "When closed and sellValue, buyValue, realizedPnl are all non-null: require |(sellValue - buyValue) - realizedPnl| <= tolerance (extending existing historical-only check at line 774 to all closed statement rows).",
+      "When open and marketValue, buyValue, unrealizedPnl are all non-null: require |(marketValue - buyValue) - unrealizedPnl| <= tolerance."
+    ],
+    "corroborationCheck": "In parseStatementSheets open corroboration (lines 692-699), also assert `lot.buyPrice !== null && control.buyPrice !== null && Math.abs(lot.buyPrice - control.buyPrice) <= 0.005` AND `Math.abs(lot.buyPrice * lot.quantity - lot.buyValue) <= 0.011`.",
+    "failureBehavior": "Emit blocking error / row exclusion ('Inconsistent unit price vs reported value') naming row, field, calculated value, reported value, and difference. Never silently accept conflicting unit price and aggregate cost into confirmed valuation.",
+    "chargesSemantics": "Note: Groww and Zerodha Trade/Equity P&L columns are gross (before statement-level charges). Checks apply strictly to gross leg economics; statement-level charges stay separate."
+  },
+  "proposedFiles": ["src/lib/statementImport.ts", "src/lib/statement109d.test.ts"],
+  "complexity": "LOW",
+  "dependencies": ["Document whether rounded 2-decimal avg unit prices (e.g., future brokers with qty * 0.005 rounding) get a separate aggregate tolerance vs strict ₹0.011 lot tolerance."],
+  "risks": ["Verify Zerodha aggregate rows pass (Zerodha lacks unit buyPrice/sellPrice, derives buyValue/qty, so buyPrice*qty === buyValue identically)."],
+  "rollback": "Revert added consistency guards in lotsFromSheet and parseStatementSheets."
+}

@@ -1,0 +1,25 @@
+{
+  "phase": "10.9A",
+  "generatedAt": "2026-12-24T10:15:00Z",
+  "status": "UNAVAILABLE_NO_REAL_HISTORICAL_DATA",
+  "realHistoricalReplayExecuted": false,
+  "syntheticSubstitutedAsHistorical": false,
+  "counts": {
+    "realBrokerStatementsRecovered": 0,
+    "realPortfolioSnapshotsRecovered": 0,
+    "capturedLiveBrokerApiPayloads": 0,
+    "liveSyncLogsRecovered": 0,
+    "excludedSensitiveBackups": 1
+  },
+  "reasons": [
+    "No genuine Groww, Zerodha, INDmoney, Upstox, or Dhan CSV/XLSX statements exist anywhere under the authorized local roots searched.",
+    "No Firestore JSON exports, IndexedDB exports, or unencrypted production portfolio snapshots exist under the authorized local roots searched.",
+    "INDmoney production mapping audit (2026-11-18) confirms only GET /user/profile was captured live on 2026-11-01; holdings and trade-book payloads were never captured.",
+    "E:/Projects/Zen-Stock-Folio/app/db_cluster-21-10-2026@15-06-23.backup.gz predates the Nov 1–3, 2026 positions.ts/statementImport.ts lineage and was intentionally excluded without reading or hashing to respect data-security boundaries."
+  ],
+  "requirementsToEnableRealReplay": [
+    "Owner provides redacted/authorized historical Groww, Zerodha, INDmoney, Upstox, or Dhan statement exports (CSV/XLSX) from a real period.",
+    "Owner provides redacted historical portfolio outcome or runs an authorized INDstocks read-only holdings + trade-book payload capture (X02).",
+    "Separately, owner decides whether to inspect db_cluster-21-10-2026@15-06-23.backup.gz in an isolated offline environment."
+  ]
+}

@@ -1,0 +1,93 @@
+[
+  {
+    "path": "src/lib/statementImport.ts",
+    "revision": "7388ae7",
+    "evidence": "Trade detail gave 144 and 17546.97",
+    "equivalent": "src/lib/statementImport.ts",
+    "difference": "Summary suppression loses unresolved evidence",
+    "compatibility": "Lots lack present controls",
+    "security": "Retain workbook guards",
+    "migration": "Never discard old summaries",
+    "risk": "high",
+    "reuse": "B",
+    "legend": "B concept only, C reject, D insufficient evidence. No direct reuse."
+  },
+  {
+    "path": "src/lib/portfolio/brokerImport.ts",
+    "revision": "7388ae7",
+    "evidence": "CC retains 363, CI loses opening",
+    "equivalent": "src/lib/portfolio/positions.ts",
+    "difference": "Whole-source replacement vs append",
+    "compatibility": "Fingerprint cannot replace fill scopes",
+    "security": "Source alone cannot isolate accounts",
+    "migration": "Risk of record loss",
+    "risk": "critical",
+    "reuse": "C",
+    "legend": "B concept only, C reject, D insufficient evidence. No direct reuse."
+  },
+  {
+    "path": "src/lib/statementImport.ts#assignFingerprints",
+    "revision": "7388ae7",
+    "evidence": "CC stable, CI unstable",
+    "equivalent": "src/lib/portfolio/positions.ts#recordKey",
+    "difference": "Occurrence identity vs evidence membership",
+    "compatibility": "Useful for source tracing only",
+    "security": "Keep provenance within owner scope",
+    "migration": "No retrospective ID inference",
+    "risk": "high",
+    "reuse": "B",
+    "legend": "B concept only, C reject, D insufficient evidence. No direct reuse."
+  },
+  {
+    "path": "src/lib/portfolio/positions.ts",
+    "revision": "cdd1f44",
+    "evidence": "10.9a S1 retains 10 after sale of 4",
+    "equivalent": "src/lib/portfolio/positions.ts",
+    "difference": "Grouping lacks effective netting",
+    "compatibility": "Incompatible with parent allocations",
+    "security": "Preserve account checks",
+    "migration": "Would revalue existing history",
+    "risk": "critical",
+    "reuse": "C",
+    "legend": "B concept only, C reject, D insufficient evidence. No direct reuse."
+  },
+  {
+    "path": "src/lib/portfolio/csvImport.ts",
+    "revision": "d884a58",
+    "evidence": "Five sale controls admitted",
+    "equivalent": "src/lib/portfolio/headerSchema.ts",
+    "difference": "Old COLUMN_MAP lacks shared guard",
+    "compatibility": "No directional provenance",
+    "security": "Do not bypass collision checks",
+    "migration": "Cannot recover lost headers",
+    "risk": "high",
+    "reuse": "C",
+    "legend": "B concept only, C reject, D insufficient evidence. No direct reuse."
+  },
+  {
+    "path": "src/components/ExportPortfolio.tsx",
+    "revision": "7388ae7",
+    "evidence": "Writer source only for original broker pair",
+    "equivalent": "src/components/ExportPortfolio.tsx",
+    "difference": "Single projection",
+    "compatibility": "No current review quantities",
+    "security": "Preserve cell escaping",
+    "migration": "Column compatibility unknown",
+    "risk": "high",
+    "reuse": "D",
+    "legend": "B concept only, C reject, D insufficient evidence. No direct reuse."
+  },
+  {
+    "path": "src/lib/data/parseSnapshot.ts",
+    "revision": "7388ae7",
+    "evidence": "Stock normalization found, no mixed historical replay",
+    "equivalent": "src/lib/data/parseSnapshot.ts",
+    "difference": "Earlier field coverage unverified",
+    "compatibility": "Same container only",
+    "security": "Retain owner isolation",
+    "migration": "No downgrade",
+    "risk": "high",
+    "reuse": "D",
+    "legend": "B concept only, C reject, D insufficient evidence. No direct reuse."
+  }
+]

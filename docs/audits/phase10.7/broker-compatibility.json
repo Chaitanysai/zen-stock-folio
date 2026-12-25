@@ -1,0 +1,44 @@
+{
+  "groww": {
+    "broker": "groww",
+    "accepted": 3,
+    "statuses": [
+      "Sold Profit",
+      "Sold",
+      "Active"
+    ],
+    "messages": [
+      "Scrip Level mirrors Trade Level per scrip; the summary sheet was skipped so holdings are not counted twice.",
+      "Row 4 skipped. Status \"VOID\" is invalid/void and cannot become an active purchase or closed sale.",
+      "Row 5 skipped. Status \"Active\" contradicts sale details."
+    ],
+    "statementPnlPreserved": true
+  },
+  "zerodha": {
+    "broker": "zerodha",
+    "accepted": 2,
+    "tradeIds": [
+      "Z1",
+      "Z2"
+    ],
+    "entryDates": [
+      "",
+      ""
+    ],
+    "acquisitionDateKnown": [
+      false,
+      false
+    ]
+  },
+  "indmoneySync": {
+    "missingBuyEntryDate": "",
+    "acquisitionDateKnown": false
+  },
+  "brokerIsolation": {
+    "crossBrokerAcceptedAll": true
+  },
+  "mergeCostPreservation": {
+    "entryPriceAfterUnknownCostSync": 72
+  },
+  "otherAdaptersNote": "No Upstox/Dhan real statement fixture exists in the repository; header aliases and parseSnapshot source support (\"upstox\") are preserved."
+}

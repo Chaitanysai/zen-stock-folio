@@ -166,7 +166,7 @@ export function SymbolSearch({
               onMouseLeave={(event) => { event.currentTarget.style.background = "transparent"; }}
             >
               <div style={{ display: "flex", justifyContent: "space-between", gap: 8 }}>
-                <span style={{ fontSize: 12, fontWeight: 700, fontFamily: "var(--ff-mono)", color: "var(--tx-900)" }}>
+                <span style={{ fontSize: "var(--type-label)", fontWeight: 700, fontFamily: "var(--ff-mono)", color: "var(--tx-900)" }}>
                   {hit.symbol}
                 </span>
                 <span style={{ fontSize: 9.5, fontFamily: "var(--ff-mono)", color: "var(--tx-300)" }}>

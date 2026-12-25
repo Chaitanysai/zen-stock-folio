@@ -1,0 +1,23 @@
+{
+  "head": "d884a58729435e906b24c9399b264dc665ff2c46",
+  "branch": "release/zenfolio-c2",
+  "staging": "",
+  "trackedAndUntrackedStatusPreserved": true,
+  "inputsMatch": true,
+  "archiveMatch": true,
+  "auditFilesCompared": 1389,
+  "priorAuditsUnchanged": true,
+  "delta": [
+    "src/components/ExportPortfolio.tsx",
+    "src/lib/portfolio/positions.ts",
+    "src/lib/statementImport.ts",
+    "src/pages/Index.tsx",
+    "src/lib/statement109d.test.ts",
+    "src/lib/portfolio/headerSchema.ts"
+  ],
+  "unexpected": [],
+  "manifestMatches": true,
+  "preserved": 3538,
+  "scope": "Git-visible path hashes plus inherited investigation, original workbooks, protected fixtures, external archive digests and status. No production connections permitted. 10.9a malformed 65-character reference compared only to measured Stage 1 digest.",
+  "pass": true
+}

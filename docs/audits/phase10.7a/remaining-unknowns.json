@@ -1,0 +1,47 @@
+[
+  {
+    "id": "U01",
+    "topic": "Exact authorship/intent behind orphan C2 root f714ed3",
+    "detail": "f714ed3 (2026-12-19) has no Git parent and omitted Nov 2–3 commits (becc8c9..7388ae7). Docs (ZF007A_RECOVERY_REPORT.md) describe recovering an interrupted Phase A baseline, but do not record why Nov 2–3 statementImport/positions/brokerImport work was excluded."
+  },
+  {
+    "id": "U02",
+    "topic": "Owner policy for invalid CSV statuses",
+    "detail": "Should CSV rows with invalid/unsupported statuses (VOID, Cancelled, Rejected, Reversed, Pending, Failed) be (a) rejected with blocking row error, or (b) imported into a quarantined review state excluded from holdings/P&L?"
+  },
+  {
+    "id": "U03",
+    "topic": "Owner policy for partial CSV import acceptance",
+    "detail": "When a CSV contains valid rows AND parse errors (like opening-first.csv dropping Row 3), should ImportTradesDialog block import entirely until fixed, or allow importing unrelated valid rows while blocking openings whose ticker has a failed row?"
+  },
+  {
+    "id": "U04",
+    "topic": "Owner policy for blank entryDate in manual Add Trade dialog vs CSV import",
+    "detail": "transactionForm.ts explicitly documents blank entryDate as 'today' in the manual Add Trade dialog (and gates fxAtCostAt on it). Confirm whether manual UI keeps defaulting blank entryDate to today (clearly shown to the user before save) while CSV import preserves blank as unknown, OR both preserve unknown."
+  },
+  {
+    "id": "U05",
+    "topic": "Owner policy for INDmoney syncPlan missing-BUY entryDate fallback",
+    "detail": "syncPlan.ts:276 falls back to formatTradeDate(now) when INDmoney holdings have no matching trade-book BUY execution (with a warning). Confirm whether that fallback should also become unknown/absent."
+  },
+  {
+    "id": "U06",
+    "topic": "Owner policy for legacy broker statement replacement (planBrokerImport)",
+    "detail": "Legacy cdd1f44 replaced all existing rows for a broker source on confirmed re-import (planBrokerImport). V2 only appends/dedups via findDuplicateImports. Confirm whether full-source replacement is desired or append-only with conflict blocking should remain."
+  },
+  {
+    "id": "U07",
+    "topic": "Historical 164-path exclusion list and live broker API payloads",
+    "detail": "The 164-path exclusion list referenced in prior audits is unavailable here. Live Groww/Zerodha/Upstox/INDstocks API responses and real user statement exports were not inspected (X02)."
+  },
+  {
+    "id": "U08",
+    "topic": "Whether an earlier pre-Nov-1 implementation exists outside this machine",
+    "detail": "No local repository, worktree, or archive contained a reconciliation engine older than 21a9251 (2026-11-01). If the owner refers to an external repo or earlier cloud deployment not cloned under E:/workspace or E:/Projects, its path was not available."
+  },
+  {
+    "id": "U09",
+    "topic": "Whether to restore 'Sold' (closed, P&L unavailable) status vs explicit review/unknown state",
+    "detail": "Legacy cdd1f44 had a 4th status 'Sold' for closed lots whose P&L could not be computed. V2 removed it in b37a98a. Confirm whether to restore 'Sold' and add explicit 'Invalid' / quarantined handling or introduce separate direction + lifecycle fields."
+  }
+]

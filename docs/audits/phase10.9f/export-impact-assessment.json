@@ -1,0 +1,28 @@
+{
+  "phase": "10.9F-Stage1",
+  "phase109eExportBaseline": {
+    "source": "docs/audits/phase10.9e/downloads.json",
+    "verifiedDownloads": 4,
+    "formats": ["raw CSV", "raw XLSX", "reconciled CSV", "reconciled XLSX"],
+    "rowsEach": 409,
+    "growwSalesMatched": 366,
+    "zerodhaClosedMatched": 40,
+    "historicalUnmapped": 18,
+    "openPositions": { "HEROMOTORS": [144, 21951.36, 14561.28, -7390.08], "SILVERBEES": [122, 34497.94, 16756.7, -17741.24], "TEMPSENS": [80, 45721.8, 48320, 2598.2] },
+    "quantities": { "original": 19669, "closed": 19323, "effectiveActive": 346, "unresolved": 0 },
+    "grossRealised": -1621.16,
+    "unrealised": -22533.12,
+    "fabricatedZerodhaDates": 0
+  },
+  "downstreamImpactOfBlockers": [
+    { "blocker": "E01", "surfaces": ["Holdings (144 units missing)", "Dashboard KPIs (MV -₹14,561.28, cost -₹21,951.36)", "Analytics", "Raw & Reconciled CSV/XLSX (0 open HEROMOTORS rows)"] },
+    { "blocker": "E02", "surfaces": ["Holdings (cost +₹144, unrealised -₹144)", "Dashboard KPIs (cost +₹144, unrealised -₹144)", "ExportPortfolio (Calculated unrealised P&L -₹7,534.08 disagrees with Reported unrealised P&L -₹7,390.08)"] },
+    { "blocker": "E03", "surfaces": ["Transaction history (dropped Execution ID / Trade.ID)", "positions.ts dedup & conflict detection", "Exports ('Trade ID' reflects column order)"] },
+    { "blocker": "E04", "surfaces": ["Holdings (sold row appears as Active ₹200 holding)", "Dashboard KPIs (inflated open value +₹200)", "Exports (wrong Status='Active' and missing exit evidence)"] }
+  ],
+  "stage2ExportRequirements": [
+    "No ExportPortfolio.tsx change is required under Option A (fail-closed) for E01–E04.",
+    "If owner chooses Option B (summary-only unresolved open balance for E01), ExportPortfolio.tsx must distinguish 'summary-open-unresolved' from confirmed trade-derived open rows and mark it 'Needs reconciliation'.",
+    "Re-run all 4 export read-backs (raw/reconciled CSV/XLSX) on genuine workbooks to confirm exact 409 rows / 19,669 / 19,323 / 346 / -1,621.16 / -22,533.12 preservation."
+  ]
+}

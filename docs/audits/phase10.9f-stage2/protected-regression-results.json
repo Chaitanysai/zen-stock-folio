@@ -1,0 +1,378 @@
+{
+  "reference": "../phase10.9f/protected-regression-matrix.json",
+  "passed": {
+    "R109C-01": {
+      "reversedZ": {
+        "pending": [],
+        "detected": "zerodha",
+        "errors": 0,
+        "exclusions": 0,
+        "matched": 0,
+        "rows": 42,
+        "open": 2,
+        "qty": 202,
+        "cost": 80219.74,
+        "reportedCost": 80219.74,
+        "value": 65076.7,
+        "unrealized": -15143.04,
+        "reportedOpen": -15143.04,
+        "gross": -19168.13,
+        "reportedGross": -19168.13,
+        "charges": 2384.1786,
+        "net": -21552.3086,
+        "adjustments": -1113.8782,
+        "undated": 40,
+        "rightsIncluded": false
+      },
+      "unknown": {
+        "pending": [],
+        "detected": "unknown",
+        "errors": 0,
+        "exclusions": 0,
+        "matched": 0,
+        "rows": 0,
+        "open": 0,
+        "qty": 0,
+        "cost": 0,
+        "reportedCost": 0,
+        "value": 0,
+        "unrealized": 0,
+        "reportedOpen": 0,
+        "gross": 0,
+        "reportedGross": 0,
+        "undated": 0,
+        "rightsIncluded": false
+      },
+      "lookalike": {
+        "pending": [],
+        "detected": "unknown",
+        "errors": 0,
+        "exclusions": 0,
+        "matched": 0,
+        "rows": 0,
+        "open": 0,
+        "qty": 0,
+        "cost": 0,
+        "reportedCost": 0,
+        "value": 0,
+        "unrealized": 0,
+        "reportedOpen": 0,
+        "gross": 0,
+        "reportedGross": 0,
+        "undated": 0,
+        "rightsIncluded": false
+      },
+      "single": {
+        "pending": [],
+        "detected": "unknown",
+        "errors": 0,
+        "exclusions": 0,
+        "matched": 0,
+        "rows": 0,
+        "open": 0,
+        "qty": 0,
+        "cost": 0,
+        "reportedCost": 0,
+        "value": 0,
+        "unrealized": 0,
+        "reportedOpen": 0,
+        "gross": 0,
+        "reportedGross": 0,
+        "undated": 0,
+        "rightsIncluded": false
+      },
+      "mixed": {
+        "pending": [],
+        "detected": "unknown",
+        "errors": 1,
+        "exclusions": 4,
+        "matched": 140,
+        "rows": 0,
+        "open": 0,
+        "qty": 0,
+        "cost": 0,
+        "reportedCost": 0,
+        "value": 0,
+        "unrealized": 0,
+        "reportedOpen": 0,
+        "gross": 0,
+        "reportedGross": 0,
+        "charges": 2384.1786,
+        "adjustments": -1113.8782,
+        "undated": 0,
+        "rightsIncluded": false
+      },
+      "corrupt": false
+    },
+    "R109C-02": {
+      "pending": [],
+      "detected": "zerodha",
+      "errors": 0,
+      "exclusions": 0,
+      "matched": 0,
+      "rows": 42,
+      "open": 2,
+      "qty": 202,
+      "cost": 80219.74,
+      "reportedCost": 80219.74,
+      "value": 65076.7,
+      "unrealized": -15143.04,
+      "reportedOpen": -15143.04,
+      "gross": -19168.13,
+      "reportedGross": -19168.13,
+      "charges": 2384.1786,
+      "net": -21552.3086,
+      "adjustments": -1113.8782,
+      "undated": 40,
+      "rightsIncluded": false
+    },
+    "R109C-04": {
+      "mode": "raw",
+      "format": "csv",
+      "rows": 409,
+      "growwMatches": 366,
+      "zerodhaMatches": 40,
+      "historical": 18,
+      "holds": {
+        "HEROMOTORS": [
+          "144",
+          "21951.36",
+          "14561.28",
+          "-7390.08"
+        ],
+        "SILVERBEES": [
+          "122",
+          "34497.94",
+          "16756.7",
+          "-17741.24"
+        ],
+        "TEMPSENS": [
+          "80",
+          "45721.8",
+          "48320",
+          "2598.2"
+        ]
+      },
+      "reported": "-1621.16",
+      "realized": "-1621.16",
+      "unrealized": "-22533.12",
+      "units": "19669",
+      "closed": "19323",
+      "effective": "346",
+      "unresolved": "0",
+      "openRealized": "0",
+      "fabricatedZDates": 0
+    },
+    "R109C-06": {
+      "type": "e",
+      "quantity": "1.0",
+      "formula": false,
+      "error": "#NUM!"
+    },
+    "F108-03": [
+      "Sold",
+      "Sold Profit",
+      "Sold Loss",
+      "Sold"
+    ],
+    "F108-05": {
+      "price": [
+        {
+          "stored": 2,
+          "open": 0,
+          "units": 0,
+          "sales": 0,
+          "issues": [
+            "conflicting-revision",
+            "conflicting-revision"
+          ],
+          "replayed": 0
+        },
+        {
+          "stored": 2,
+          "open": 0,
+          "units": 0,
+          "sales": 0,
+          "issues": [
+            "conflicting-revision",
+            "conflicting-revision"
+          ],
+          "replayed": 0
+        }
+      ],
+      "quantity": [
+        {
+          "stored": 2,
+          "open": 0,
+          "units": 0,
+          "sales": 0,
+          "issues": [
+            "conflicting-revision",
+            "conflicting-revision"
+          ],
+          "replayed": 0
+        },
+        {
+          "stored": 2,
+          "open": 0,
+          "units": 0,
+          "sales": 0,
+          "issues": [
+            "conflicting-revision",
+            "conflicting-revision"
+          ],
+          "replayed": 0
+        }
+      ],
+      "fills": [
+        {
+          "stored": 2,
+          "open": 2,
+          "units": 20,
+          "sales": 0,
+          "issues": [],
+          "replayed": 0
+        },
+        {
+          "stored": 2,
+          "open": 2,
+          "units": 20,
+          "sales": 0,
+          "issues": [],
+          "replayed": 0
+        }
+      ],
+      "duplicate": [
+        {
+          "stored": 1,
+          "open": 1,
+          "units": 10,
+          "sales": 0,
+          "issues": [],
+          "replayed": 0
+        },
+        {
+          "stored": 1,
+          "open": 1,
+          "units": 10,
+          "sales": 0,
+          "issues": [],
+          "replayed": 0
+        }
+      ],
+      "partial": [
+        {
+          "stored": 2,
+          "open": 1,
+          "units": 6,
+          "sales": 1,
+          "issues": [],
+          "replayed": 0
+        },
+        {
+          "stored": 2,
+          "open": 1,
+          "units": 6,
+          "sales": 1,
+          "issues": [],
+          "replayed": 0
+        }
+      ],
+      "full": [
+        {
+          "stored": 2,
+          "open": 0,
+          "units": 0,
+          "sales": 1,
+          "issues": [
+            "superseded"
+          ],
+          "replayed": 0
+        },
+        {
+          "stored": 2,
+          "open": 0,
+          "units": 0,
+          "sales": 1,
+          "issues": [
+            "superseded"
+          ],
+          "replayed": 0
+        }
+      ],
+      "excess": [
+        {
+          "stored": 2,
+          "open": 0,
+          "units": 0,
+          "sales": 1,
+          "issues": [
+            "over-closed"
+          ],
+          "replayed": 0
+        },
+        {
+          "stored": 2,
+          "open": 0,
+          "units": 0,
+          "sales": 1,
+          "issues": [
+            "over-closed"
+          ],
+          "replayed": 0
+        }
+      ],
+      "parentConflict": [
+        {
+          "stored": 3,
+          "open": 0,
+          "units": 0,
+          "sales": 0,
+          "issues": [
+            "conflicting-revision",
+            "conflicting-revision",
+            "missing-parent"
+          ],
+          "replayed": 0
+        },
+        {
+          "stored": 3,
+          "open": 0,
+          "units": 0,
+          "sales": 0,
+          "issues": [
+            "conflicting-revision",
+            "conflicting-revision",
+            "missing-parent"
+          ],
+          "replayed": 0
+        }
+      ],
+      "unlinked": [
+        {
+          "stored": 3,
+          "open": 0,
+          "units": 0,
+          "sales": 1,
+          "issues": [
+            "ambiguous-overlap",
+            "ambiguous-overlap"
+          ],
+          "replayed": 0
+        },
+        {
+          "stored": 3,
+          "open": 0,
+          "units": 0,
+          "sales": 1,
+          "issues": [
+            "ambiguous-overlap",
+            "ambiguous-overlap"
+          ],
+          "replayed": 0
+        }
+      ]
+    }
+  },
+  "tests": "focused-final.log and integrated.log"
+}

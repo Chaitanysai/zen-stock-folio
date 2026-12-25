@@ -52,9 +52,20 @@ describe("PortfolioTable accessible controls", () => {
     setup();
 
     fireEvent.click(screen.getByRole("checkbox", { name: "Select all positions" }));
-    expect(screen.getByRole("checkbox", { name: "Select RELIANCE" })).toBeChecked();
-    fireEvent.click(screen.getByRole("checkbox", { name: "Select RELIANCE" }));
+    const checkbox = screen.getByRole("checkbox", { name: "Select RELIANCE" });
+    expect(checkbox).toBeChecked();
+    expect(checkbox.closest("tr")).toHaveAttribute("aria-selected", "true");
+    fireEvent.click(checkbox);
+    expect(checkbox.closest("tr")).toHaveAttribute("aria-selected", "false");
     expect(screen.getByRole("checkbox", { name: "Select all positions" })).not.toBeChecked();
+  });
+
+  it("assigns semantic colours to status labels only", () => {
+    setup([stock, { ...usStock, status: "Sold Profit" }, { ...stock, ticker: "TEST", status: "Sold Loss" }]);
+    expect(screen.getByText("Open")).toHaveAttribute("data-status", "open");
+    expect(screen.getByText("Closed ↑")).toHaveAttribute("data-status", "profit");
+    expect(screen.getByText("Closed ↓")).toHaveAttribute("data-status", "loss");
+    expect(screen.getByRole("button", { name: "Inspect RELIANCE" }).closest("[data-status]")).toBeNull();
   });
 
   it("names the row action menu with its ticker", () => {
@@ -77,11 +88,31 @@ describe("PortfolioTable position identity", () => {
     expect(within(dialog).getByText("52W High ($)")).toBeInTheDocument();
     fireEvent.click(within(dialog).getByRole("button", { name: "Save Changes" }));
 
-    // The key stays `US:AAPL` and the saved row must not collapse to NSE/INR.
+    // The row reference names this exact row, and the saved row must not collapse to NSE/INR.
     expect(onEdit).toHaveBeenCalledWith(
-      "US:AAPL",
+      "US:AAPL#0",
       expect.objectContaining({ market: "US", currency: "USD" }),
     );
+  });
+
+  it("addresses the chosen lot when two rows share an instrument", async () => {
+    const second = { ...stock, quantity: 4, entryDate: "02-Feb-2026" } as PortfolioStock;
+    const { onDelete } = setup([stock, second]);
+
+    const menus = screen.getAllByRole("button", { name: "Actions for RELIANCE" });
+    fireEvent.keyDown(menus[1], { key: "Enter" });
+    fireEvent.click(await screen.findByRole("menuitem", { name: /delete/i }));
+    fireEvent.click(await screen.findByRole("button", { name: "Delete" }));
+    expect(onDelete).toHaveBeenCalledWith("NSE:RELIANCE#1");
+  });
+
+  it("marks rows that are not counted and leaves them out of the weight", () => {
+    render(<PortfolioTable stocks={[stock, stock]} onImport={vi.fn()} onEdit={vi.fn()} onDelete={vi.fn()}
+      usdInr={85} excluded={new Map([["NSE:RELIANCE#1", "Duplicate of another stored row"]])} />);
+    expect(screen.getAllByText("Not counted")).toHaveLength(1);
+    // Only the counted row carries a share of priced equity, and it is 100%.
+    expect(screen.getAllByLabelText("RELIANCE share of priced equity")).toHaveLength(1);
+    expect(screen.getByText("100.0%")).toBeInTheDocument();
   });
 
   it("keeps rupee labels and title for an Indian row", async () => {
@@ -157,4 +188,13 @@ describe("PortfolioTable unpriced rows", () => {
     expect(within(unpricedRow).queryByText("₹0.00")).toBeNull();
     expect(within(unpricedRow).getByTitle("No market price")).toBeInTheDocument();
   });
+});
+
+it("P102 renders effective quantity and invested value without changing storage", () => {
+  const props = { onImport: vi.fn(), onEdit: vi.fn(), onDelete: vi.fn() };
+  render(<PortfolioTable stocks={[stock]} effectiveQuantities={new Map([[0, 6]])} {...props} />);
+  const row = screen.getByRole("button", { name: "Inspect RELIANCE" }).closest("tr")!;
+  expect(within(row).getByText("6")).toBeVisible();
+  expect(row).toHaveTextContent("600");
+  expect(stock.quantity).toBe(10);
 });

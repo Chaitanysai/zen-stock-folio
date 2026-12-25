@@ -1,0 +1,62 @@
+[
+ {
+  "ticker": "JPL",
+  "stockName": "JPL",
+  "market": "NSE",
+  "source": "manual",
+  "currency": "INR",
+  "entryDate": "2025-03-09",
+  "quantity": 10,
+  "entryPrice": 100,
+  "cmp": 120,
+  "status": "Active",
+  "lotId": "P-JPL",
+  "tradeId": "E-JPL"
+ },
+ {
+  "ticker": "JPL",
+  "stockName": "JPL",
+  "market": "NSE",
+  "source": "manual",
+  "currency": "INR",
+  "entryDate": "2025-03-09",
+  "quantity": 4,
+  "entryPrice": 100,
+  "cmp": 120,
+  "status": "Sold Profit",
+  "exitDate": "2026-01-04",
+  "exitPrice": 130,
+  "parentLotId": "P-JPL",
+  "tradeId": "E-JPL"
+ },
+ {
+  "ticker": "BROKEN",
+  "stockName": "BROKEN",
+  "market": "NSE",
+  "source": "manual",
+  "currency": "INR",
+  "entryDate": "2025-03-09",
+  "quantity": 10,
+  "entryPrice": 100,
+  "cmp": 120,
+  "status": "Active",
+  "lotId": "P-JPL",
+  "tradeId": "E-JPL"
+ },
+ {
+  "ticker": "BROKEN",
+  "stockName": "BROKEN",
+  "market": "NSE",
+  "source": "manual",
+  "currency": "INR",
+  "entryDate": "2025-03-09",
+  "quantity": 4,
+  "entryPrice": 100,
+  "cmp": 120,
+  "status": "VOID",
+  "exitDate": "2026-01-04",
+  "exitPrice": 130,
+  "parentLotId": "P-JPL",
+  "tradeId": "E-JPL"
+ }
+]

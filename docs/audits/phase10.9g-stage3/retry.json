@@ -1,0 +1,764 @@
+{
+  "observations": [
+    {
+      "seq": "ZICD",
+      "section": "holdings",
+      "text": "Review them in Holdings.\n\nPortfolio-wide\nActive equities in INR. Broker filters apply only to the positions table.\nEquity value\n₹79,637.98\nPriced capital\n₹1,02,171.10\nUnrealised P&L\n−₹22,533.12\nAwaiting quotes\n3 of 3 priced\nHoldings\nAll positions\nPortfolio Holdings\n\n410 positions · INR values · marks may be stored\n\nImport CSV/XLSX\nAll\nActive\nClosed\nOriginal\nSymbol\nQuantity\nAll columns\n\t\tTICKER\tAVG COST\tMARK / EXIT\tQTY\tINVESTED\tDAY %\tSTATUS\tP&L\tVALUE\n\t\n\t\n63MO\n63MOONS\nNSE · INR\n\t₹1,076.00\t₹1,026.22\t21\t₹22,596\t—\tClosed ↓\t\n−₹1,045\n\t—\n\t\n\t\nADAN\nADANIENSOL\nNSE · INR\n\t₹951.35\t₹942.05\t31\t₹29,492\t—\tClosed ↓\t\n−₹288\n\t—\n\t\n\t\nADAN\nADANIGREEN\nNSE · INR\n\t₹1,174.50\t₹1,150.20\t19\t₹22,316\t—\tClosed ↓\t\n−₹462\n\t—\n\t\n\t\nANAN\nANANTRAJ\nNSE · INR\n\t₹728.68\t₹690.45\t20\t₹14,574\t—\tClosed ↓\t\n−₹765\n\t—\n\t\n\t\nARSS\nARSSBL\nNSE · INR"
+    },
+    {
+      "seq": "ZICD",
+      "geometry": [
+        [
+          "c2-coverage",
+          0,
+          18
+        ],
+        [
+          "c2-coverage",
+          568,
+          18
+        ],
+        [
+          "zf-kpi-row",
+          610,
+          531
+        ],
+        [
+          "c2-tiles",
+          1165,
+          318
+        ],
+        [
+          "zf-mid-row zf-a5",
+          0,
+          0
+        ],
+        [
+          "zf-bot-row zf-a6",
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "seq": "ZICD",
+      "section": "overview",
+      "text": "Awaiting quotes · Values may include stored prices.\n\nReview them in Holdings.\n\nPortfolio value\n3 of 3 equities included · Awaiting quotes\n₹79,637.98\n−₹22.5K (−22.1%)\nUnrealised on ₹1.02L invested · 0 open F&O excluded · 0 missing LTP\nPriced positions · Cost vs current value\nCost ₹1,02,171\nLoss ₹22,533\nFull bar = cost before loss\nEquity · INR\n₹79.6K\nF&O gross · INR (0/0)\n—\nToday\nUnavailable\nToday's P&L\nUnavailable\nAwaiting quotes\n0 of 3 equities with a current-session quote\nNot included: 3 no quote\nUnrealised P&L\n−₹22.5K\nOn priced positions\nHighest · TEMPSENS 5.7%\nLowest · SILVERBEES -51.4%\nPriced capital\n₹1.02L\n3 active · 406 closed equity\n3 priced · 0 unpriced\n0 open F&O\nEquity win rate\n40%\nEquity realised −₹1.6K\nEquity wins 162 · Losses 242\nTop gainer and loser\n\nReturn since purchase · o"
+    },
+    {
+      "seq": "ZICD",
+      "section": "history",
+      "text": "Trade History\n\n406 completed trades\n\n7 Days\n30 Days\nAll Time\nTICKER\tSTOCK NAME\tENTRY (₹)\tEXIT (₹)\tQTY\tP&L (₹)\tP&L %\tTRADING DAYS HELD\tRESULT\n63MOONS\t63MOONS\t₹1076.0\t₹1026.22\t21\t-₹1,045.40\t-4.63%\t—\t❌ Loss\nADANIENSOL\tADANIENSOL\t₹951.3\t₹942.05\t31\t-₹288.30\t-0.98%\t—\t❌ Loss\nADANIGREEN\tADANIGREEN\t₹1174.5\t₹1150.20\t19\t-₹461.70\t-2.07%\t—\t❌ Loss\nANANTRAJ\tANANTRAJ\t₹728.7\t₹690.45\t20\t-₹764.65\t-5.25%\t—\t❌ Loss\nARSSBL\tARSSBL\t₹521.4\t₹496.23\t39\t-₹981.55\t-4.83%\t—\t❌ Loss\nASHAPURMIN\tASHAPURMIN\t₹659.1\t₹666.26\t29\t+₹207.10\t+1.08%\t—\t✅ Profit\nASTERDM\tASTERDM\t₹608.8\t₹674.25\t38\t+₹2,487.20\t+10.75%\t—\t✅ Profit\nBEML\tBEML\t₹4475.6\t₹4416.47\t9\t-₹532.35\t-1.32%\t—\t❌ Loss\nBLACKBUCK\tBLACKBUCK\t₹672.0\t₹679.78\t42\t+₹325.60\t+1.15%\t—\t✅ Profit\nBLISSGVS\tBLISSGVS\t₹184.0\t₹172.81\t135\t-₹1,510.65\t-6.08%\t—\t❌ Loss\nCARTRADE\tCARTRADE\t₹2120.0\t₹2136."
+    },
+    {
+      "seq": "ZICD",
+      "section": "export",
+      "text": "Export portfolio\n\n409 equity reconciled positions · 0 F&O · 3 open · 406 closed · 1 excluded row omitted\n\nReconciled ledger\nRaw stored records\nCSV\n\nMatches the reconciled portfolio ledger, with source, exchange and cost/price status.\n\nExport CSV\nExcel (XLSX)\n\nReconciled ledger with 52-week low, invested value, current value, P&L and provenance.\n\nExport XLSX"
+    },
+    {
+      "seq": "ZDCI",
+      "section": "holdings",
+      "text": "HEROMOTORS: Needs reconciliation: broker summary only. Quantity is reported, cost and value excluded. 1 row not counted. Review them in Holdings.\n\nPortfolio-wide\nActive equities in INR. Broker filters apply only to the positions table.\nEquity value\n₹79,637.98\nPriced capital\n₹1,02,171.10\nUnrealised P&L\n−₹22,533.12\nAwaiting quotes\n3 of 3 priced\nHoldings\nAll positions\nPortfolio Holdings\n\n410 positions · INR values · marks may be stored\n\nImport CSV/XLSX\nAll\nActive\nClosed\nOriginal\nSymbol\nQuantity\nAll columns\n\t\tTICKER\tAVG COST\tMARK / EXIT\tQTY\tINVESTED\tDAY %\tSTATUS\tP&L\tVALUE\n\t\n\t\n63MO\n63MOONS\nNSE · INR\n\t₹1,076.00\t₹1,026.22\t21\t₹22,596\t—\tClosed ↓\t\n−₹1,045\n\t—\n\t\n\t\nADAN\nADANIENSOL\nNSE · INR\n\t₹951.35\t₹942.05\t31\t₹29,492\t—\tClosed ↓\t\n−₹288\n\t—\n\t\n\t\nADAN\nADANIGREEN\nNSE · INR\n\t₹1,174.50\t₹1,150.20\t19\t₹22,316\t—\t"
+    },
+    {
+      "seq": "ZDCI",
+      "geometry": [
+        [
+          "c2-coverage",
+          0,
+          18
+        ],
+        [
+          "c2-coverage",
+          568,
+          18
+        ],
+        [
+          "zf-kpi-row",
+          610,
+          531
+        ],
+        [
+          "c2-tiles",
+          1165,
+          318
+        ],
+        [
+          "zf-mid-row zf-a5",
+          0,
+          0
+        ],
+        [
+          "zf-bot-row zf-a6",
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "seq": "ZDCI",
+      "section": "overview",
+      "text": "Awaiting quotes · Values may include stored prices.\n\nHEROMOTORS: Needs reconciliation: broker summary only. Quantity is reported, cost and value excluded. 1 row not counted. Review them in Holdings.\n\nPortfolio value\n3 of 3 equities included · Awaiting quotes\n₹79,637.98\n−₹22.5K (−22.1%)\nUnrealised on ₹1.02L invested · 0 open F&O excluded · 0 missing LTP\nPriced positions · Cost vs current value\nCost ₹1,02,171\nLoss ₹22,533\nFull bar = cost before loss\nEquity · INR\n₹79.6K\nF&O gross · INR (0/0)\n—\nToday\nUnavailable\nToday's P&L\nUnavailable\nAwaiting quotes\n0 of 3 equities with a current-session quote\nNot included: 3 no quote\nUnrealised P&L\n−₹22.5K\nOn priced positions\nHighest · TEMPSENS 5.7%\nLowest · SILVERBEES -51.4%\nPriced capital\n₹1.02L\n3 active · 406 closed equity\n3 priced · 0 unpriced\n0 open F&"
+    },
+    {
+      "seq": "ZDCI",
+      "section": "history",
+      "text": "Trade History\n\n406 completed trades\n\n7 Days\n30 Days\nAll Time\nTICKER\tSTOCK NAME\tENTRY (₹)\tEXIT (₹)\tQTY\tP&L (₹)\tP&L %\tTRADING DAYS HELD\tRESULT\n63MOONS\t63MOONS\t₹1076.0\t₹1026.22\t21\t-₹1,045.40\t-4.63%\t—\t❌ Loss\nADANIENSOL\tADANIENSOL\t₹951.3\t₹942.05\t31\t-₹288.30\t-0.98%\t—\t❌ Loss\nADANIGREEN\tADANIGREEN\t₹1174.5\t₹1150.20\t19\t-₹461.70\t-2.07%\t—\t❌ Loss\nANANTRAJ\tANANTRAJ\t₹728.7\t₹690.45\t20\t-₹764.65\t-5.25%\t—\t❌ Loss\nARSSBL\tARSSBL\t₹521.4\t₹496.23\t39\t-₹981.55\t-4.83%\t—\t❌ Loss\nASHAPURMIN\tASHAPURMIN\t₹659.1\t₹666.26\t29\t+₹207.10\t+1.08%\t—\t✅ Profit\nASTERDM\tASTERDM\t₹608.8\t₹674.25\t38\t+₹2,487.20\t+10.75%\t—\t✅ Profit\nBEML\tBEML\t₹4475.6\t₹4416.47\t9\t-₹532.35\t-1.32%\t—\t❌ Loss\nBLACKBUCK\tBLACKBUCK\t₹672.0\t₹679.78\t42\t+₹325.60\t+1.15%\t—\t✅ Profit\nBLISSGVS\tBLISSGVS\t₹184.0\t₹172.81\t135\t-₹1,510.65\t-6.08%\t—\t❌ Loss\nCARTRADE\tCARTRADE\t₹2120.0\t₹2136."
+    },
+    {
+      "seq": "ZDCI",
+      "section": "export",
+      "text": "Export portfolio\n\n410 equity reconciled positions · 0 F&O · 3 open · 1 unresolved · 406 closed\n\nReconciled ledger\nRaw stored records\nCSV\n\nMatches the reconciled portfolio ledger, with source, exchange and cost/price status.\n\nExport CSV\nExcel (XLSX)\n\nReconciled ledger with 52-week low, invested value, current value, P&L and provenance.\n\nExport XLSX"
+    }
+  ],
+  "visual": [],
+  "trace": [
+    {
+      "seq": "ZICD",
+      "k": "Z",
+      "count": 42,
+      "before": "04410bb6171661b52349d09b96eef4bf86770ba9de4f7f26fdf319f60f7062dc",
+      "after": "04410bb6171661b52349d09b96eef4bf86770ba9de4f7f26fdf319f60f7062dc",
+      "hero": [],
+      "sale": null
+    },
+    {
+      "seq": "ZICD",
+      "k": "I",
+      "count": 409,
+      "before": "37b40d360ffb172e2cd14680ba1ccd6928f437a85cf71c005d018a3211ce7908",
+      "after": "37b40d360ffb172e2cd14680ba1ccd6928f437a85cf71c005d018a3211ce7908",
+      "hero": [
+        [
+          "HEROMOTORS",
+          144,
+          "Active",
+          "summary-open-unresolved",
+          14561.28,
+          21951.36,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "HEROMOTORS",
+          144,
+          "Sold Loss",
+          "trade",
+          23572.8,
+          24891.84,
+          -1319.04,
+          null,
+          "2026-10-05",
+          163.7
+        ],
+        [
+          "HEROMOTORS",
+          9,
+          "Sold Profit",
+          "trade",
+          1473.3,
+          1371.96,
+          101.34,
+          null,
+          "2026-09-30",
+          163.7
+        ]
+      ],
+      "sale": null
+    },
+    {
+      "seq": "ZICD",
+      "k": "C",
+      "count": 410,
+      "before": "5048db6694cf7ff4f41aab5c29376b130e8f24b563c151cb1f8bed25e6bddac9",
+      "after": "5048db6694cf7ff4f41aab5c29376b130e8f24b563c151cb1f8bed25e6bddac9",
+      "hero": [
+        [
+          "HEROMOTORS",
+          144,
+          "Active",
+          "open-balance",
+          14561.28,
+          21951.36,
+          null,
+          "[\"2026-12-23\",144,21951.36,14561.28,2,153,26263.8,25046.1]",
+          "2026-09-30",
+          null
+        ],
+        [
+          "HEROMOTORS",
+          144,
+          "Active",
+          "summary-open-unresolved",
+          14561.28,
+          21951.36,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "HEROMOTORS",
+          144,
+          "Sold Loss",
+          "trade",
+          23572.8,
+          24891.84,
+          -1319.04,
+          "[\"2026-12-23\",144,21951.36,14561.28,2,153,26263.8,25046.1]",
+          "2026-10-05",
+          163.7
+        ],
+        [
+          "HEROMOTORS",
+          9,
+          "Sold Profit",
+          "trade",
+          1473.3,
+          1371.96,
+          101.34,
+          "[\"2026-12-23\",144,21951.36,14561.28,2,153,26263.8,25046.1]",
+          "2026-09-30",
+          163.7
+        ]
+      ],
+      "sale": null
+    },
+    {
+      "seq": "ZICD",
+      "k": "D",
+      "count": 410,
+      "before": "5048db6694cf7ff4f41aab5c29376b130e8f24b563c151cb1f8bed25e6bddac9",
+      "after": "5048db6694cf7ff4f41aab5c29376b130e8f24b563c151cb1f8bed25e6bddac9",
+      "hero": [
+        [
+          "HEROMOTORS",
+          144,
+          "Active",
+          "open-balance",
+          14561.28,
+          21951.36,
+          null,
+          "[\"2026-12-23\",144,21951.36,14561.28,2,153,26263.8,25046.1]",
+          "2026-09-30",
+          null
+        ],
+        [
+          "HEROMOTORS",
+          144,
+          "Active",
+          "summary-open-unresolved",
+          14561.28,
+          21951.36,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "HEROMOTORS",
+          144,
+          "Sold Loss",
+          "trade",
+          23572.8,
+          24891.84,
+          -1319.04,
+          "[\"2026-12-23\",144,21951.36,14561.28,2,153,26263.8,25046.1]",
+          "2026-10-05",
+          163.7
+        ],
+        [
+          "HEROMOTORS",
+          9,
+          "Sold Profit",
+          "trade",
+          1473.3,
+          1371.96,
+          101.34,
+          "[\"2026-12-23\",144,21951.36,14561.28,2,153,26263.8,25046.1]",
+          "2026-09-30",
+          163.7
+        ]
+      ],
+      "sale": null
+    },
+    {
+      "seq": "ZDCI",
+      "k": "Z",
+      "count": 42,
+      "before": "04410bb6171661b52349d09b96eef4bf86770ba9de4f7f26fdf319f60f7062dc",
+      "after": "04410bb6171661b52349d09b96eef4bf86770ba9de4f7f26fdf319f60f7062dc",
+      "hero": [],
+      "sale": null
+    },
+    {
+      "seq": "ZDCI",
+      "k": "D",
+      "count": 409,
+      "before": "37b40d360ffb172e2cd14680ba1ccd6928f437a85cf71c005d018a3211ce7908",
+      "after": "37b40d360ffb172e2cd14680ba1ccd6928f437a85cf71c005d018a3211ce7908",
+      "hero": [
+        [
+          "HEROMOTORS",
+          144,
+          "Active",
+          "summary-open-unresolved",
+          14561.28,
+          21951.36,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "HEROMOTORS",
+          144,
+          "Sold Loss",
+          "trade",
+          23572.8,
+          24891.84,
+          -1319.04,
+          null,
+          "2026-10-05",
+          163.7
+        ],
+        [
+          "HEROMOTORS",
+          9,
+          "Sold Profit",
+          "trade",
+          1473.3,
+          1371.96,
+          101.34,
+          null,
+          "2026-09-30",
+          163.7
+        ]
+      ],
+      "sale": null
+    },
+    {
+      "seq": "ZDCI",
+      "k": "C",
+      "count": 410,
+      "before": "5048db6694cf7ff4f41aab5c29376b130e8f24b563c151cb1f8bed25e6bddac9",
+      "after": "5048db6694cf7ff4f41aab5c29376b130e8f24b563c151cb1f8bed25e6bddac9",
+      "hero": [
+        [
+          "HEROMOTORS",
+          144,
+          "Active",
+          "open-balance",
+          14561.28,
+          21951.36,
+          null,
+          "[\"2026-12-23\",144,21951.36,14561.28,2,153,26263.8,25046.1]",
+          "2026-09-30",
+          null
+        ],
+        [
+          "HEROMOTORS",
+          144,
+          "Active",
+          "summary-open-unresolved",
+          14561.28,
+          21951.36,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "HEROMOTORS",
+          144,
+          "Sold Loss",
+          "trade",
+          23572.8,
+          24891.84,
+          -1319.04,
+          "[\"2026-12-23\",144,21951.36,14561.28,2,153,26263.8,25046.1]",
+          "2026-10-05",
+          163.7
+        ],
+        [
+          "HEROMOTORS",
+          9,
+          "Sold Profit",
+          "trade",
+          1473.3,
+          1371.96,
+          101.34,
+          "[\"2026-12-23\",144,21951.36,14561.28,2,153,26263.8,25046.1]",
+          "2026-09-30",
+          163.7
+        ]
+      ],
+      "sale": null
+    },
+    {
+      "seq": "ZDCI",
+      "k": "I",
+      "count": 410,
+      "before": "5048db6694cf7ff4f41aab5c29376b130e8f24b563c151cb1f8bed25e6bddac9",
+      "after": "5048db6694cf7ff4f41aab5c29376b130e8f24b563c151cb1f8bed25e6bddac9",
+      "hero": [
+        [
+          "HEROMOTORS",
+          144,
+          "Active",
+          "open-balance",
+          14561.28,
+          21951.36,
+          null,
+          "[\"2026-12-23\",144,21951.36,14561.28,2,153,26263.8,25046.1]",
+          "2026-09-30",
+          null
+        ],
+        [
+          "HEROMOTORS",
+          144,
+          "Active",
+          "summary-open-unresolved",
+          14561.28,
+          21951.36,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "HEROMOTORS",
+          144,
+          "Sold Loss",
+          "trade",
+          23572.8,
+          24891.84,
+          -1319.04,
+          "[\"2026-12-23\",144,21951.36,14561.28,2,153,26263.8,25046.1]",
+          "2026-10-05",
+          163.7
+        ],
+        [
+          "HEROMOTORS",
+          9,
+          "Sold Profit",
+          "trade",
+          1473.3,
+          1371.96,
+          101.34,
+          "[\"2026-12-23\",144,21951.36,14561.28,2,153,26263.8,25046.1]",
+          "2026-09-30",
+          163.7
+        ]
+      ],
+      "sale": null
+    }
+  ],
+  "exports": [
+    {
+      "seq": "ZICD",
+      "mode": "Raw stored records",
+      "format": "XLSX",
+      "file": "retry-ZICD-Raw.xlsx"
+    },
+    {
+      "seq": "ZICD",
+      "mode": "Raw stored records",
+      "format": "CSV",
+      "file": "retry-ZICD-Raw.csv"
+    },
+    {
+      "seq": "ZICD",
+      "mode": "Reconciled ledger",
+      "format": "XLSX",
+      "file": "retry-ZICD-Reconciled.xlsx"
+    },
+    {
+      "seq": "ZICD",
+      "mode": "Reconciled ledger",
+      "format": "CSV",
+      "file": "retry-ZICD-Reconciled.csv"
+    },
+    {
+      "seq": "ZDCI",
+      "mode": "Raw stored records",
+      "format": "XLSX",
+      "file": "retry-ZDCI-Raw.xlsx"
+    },
+    {
+      "seq": "ZDCI",
+      "mode": "Raw stored records",
+      "format": "CSV",
+      "file": "retry-ZDCI-Raw.csv"
+    },
+    {
+      "seq": "ZDCI",
+      "mode": "Reconciled ledger",
+      "format": "XLSX",
+      "file": "retry-ZDCI-Reconciled.xlsx"
+    },
+    {
+      "seq": "ZDCI",
+      "mode": "Reconciled ledger",
+      "format": "CSV",
+      "file": "retry-ZDCI-Reconciled.csv"
+    }
+  ],
+  "issues": [],
+  "stored": [
+    {
+      "key": "zerodha",
+      "missing": false,
+      "button": "Import 42 Trades",
+      "alert": false,
+      "charges": "Reported charges ₹2384.1786 · Statement gross ₹-19168.13 · After charges ₹-21552.3086 · Other credits less debits ₹-1113.8782",
+      "warning": false,
+      "stored": 42,
+      "summary": 0,
+      "open": [
+        [
+          "SILVERBEES",
+          122,
+          "open-balance",
+          null
+        ],
+        [
+          "TEMPSENS",
+          80,
+          "open-balance",
+          null
+        ]
+      ]
+    },
+    {
+      "key": "groww",
+      "missing": true,
+      "button": "Import 367 Trades",
+      "alert": true,
+      "charges": "Reported charges ₹12104.17 · Statement gross ₹17546.97 · After charges ₹5442.8",
+      "warning": true,
+      "stored": 409,
+      "summary": 1,
+      "open": [
+        [
+          "SILVERBEES",
+          122,
+          "open-balance",
+          null
+        ],
+        [
+          "TEMPSENS",
+          80,
+          "open-balance",
+          null
+        ],
+        [
+          "HEROMOTORS",
+          144,
+          "summary-open-unresolved",
+          false
+        ]
+      ]
+    },
+    {
+      "key": "groww",
+      "missing": false,
+      "button": "Import 367 Trades",
+      "alert": false,
+      "charges": "Reported charges ₹12104.17 · Statement gross ₹17546.97 · After charges ₹5442.8",
+      "warning": false,
+      "stored": 410,
+      "summary": 1,
+      "open": [
+        [
+          "SILVERBEES",
+          122,
+          "open-balance",
+          null
+        ],
+        [
+          "TEMPSENS",
+          80,
+          "open-balance",
+          null
+        ],
+        [
+          "HEROMOTORS",
+          144,
+          "summary-open-unresolved",
+          false
+        ],
+        [
+          "HEROMOTORS",
+          144,
+          "open-balance",
+          null
+        ]
+      ]
+    },
+    {
+      "key": "groww",
+      "missing": "D",
+      "button": "Import 367 Trades",
+      "alert": true,
+      "charges": "Reported charges ₹12104.17 · Statement gross ₹17546.97 · After charges ₹5442.8",
+      "warning": true,
+      "stored": 410,
+      "summary": 1,
+      "open": [
+        [
+          "SILVERBEES",
+          122,
+          "open-balance",
+          null
+        ],
+        [
+          "TEMPSENS",
+          80,
+          "open-balance",
+          null
+        ],
+        [
+          "HEROMOTORS",
+          144,
+          "summary-open-unresolved",
+          false
+        ],
+        [
+          "HEROMOTORS",
+          144,
+          "open-balance",
+          null
+        ]
+      ]
+    },
+    {
+      "key": "zerodha",
+      "missing": false,
+      "button": "Import 42 Trades",
+      "alert": false,
+      "charges": "Reported charges ₹2384.1786 · Statement gross ₹-19168.13 · After charges ₹-21552.3086 · Other credits less debits ₹-1113.8782",
+      "warning": false,
+      "stored": 42,
+      "summary": 0,
+      "open": [
+        [
+          "SILVERBEES",
+          122,
+          "open-balance",
+          null
+        ],
+        [
+          "TEMPSENS",
+          80,
+          "open-balance",
+          null
+        ]
+      ]
+    },
+    {
+      "key": "groww",
+      "missing": "D",
+      "button": "Import 367 Trades",
+      "alert": true,
+      "charges": "Reported charges ₹12104.17 · Statement gross ₹17546.97 · After charges ₹5442.8",
+      "warning": true,
+      "stored": 409,
+      "summary": 1,
+      "open": [
+        [
+          "SILVERBEES",
+          122,
+          "open-balance",
+          null
+        ],
+        [
+          "TEMPSENS",
+          80,
+          "open-balance",
+          null
+        ],
+        [
+          "HEROMOTORS",
+          144,
+          "summary-open-unresolved",
+          false
+        ]
+      ]
+    },
+    {
+      "key": "groww",
+      "missing": false,
+      "button": "Import 367 Trades",
+      "alert": false,
+      "charges": "Reported charges ₹12104.17 · Statement gross ₹17546.97 · After charges ₹5442.8",
+      "warning": false,
+      "stored": 410,
+      "summary": 1,
+      "open": [
+        [
+          "SILVERBEES",
+          122,
+          "open-balance",
+          null
+        ],
+        [
+          "TEMPSENS",
+          80,
+          "open-balance",
+          null
+        ],
+        [
+          "HEROMOTORS",
+          144,
+          "summary-open-unresolved",
+          false
+        ],
+        [
+          "HEROMOTORS",
+          144,
+          "open-balance",
+          null
+        ]
+      ]
+    },
+    {
+      "key": "groww",
+      "missing": true,
+      "button": "Import 367 Trades",
+      "alert": true,
+      "charges": "Reported charges ₹12104.17 · Statement gross ₹17546.97 · After charges ₹5442.8",
+      "warning": true,
+      "stored": 410,
+      "summary": 1,
+      "open": [
+        [
+          "SILVERBEES",
+          122,
+          "open-balance",
+          null
+        ],
+        [
+          "TEMPSENS",
+          80,
+          "open-balance",
+          null
+        ],
+        [
+          "HEROMOTORS",
+          144,
+          "summary-open-unresolved",
+          false
+        ],
+        [
+          "HEROMOTORS",
+          144,
+          "open-balance",
+          null
+        ]
+      ]
+    }
+  ]
+}

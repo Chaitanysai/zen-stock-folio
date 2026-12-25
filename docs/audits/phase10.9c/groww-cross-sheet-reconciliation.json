@@ -1,0 +1,32 @@
+{
+  "phase": "10.9C",
+  "verifiedAt": "2026-12-24T11:05:00Z",
+  "groupingKey": "ISIN (not Stock name, because 2 stock names map to 2 distinct ISINs each)",
+  "totalUniqueIsins": 140,
+  "matchedExact": 140,
+  "matchedRoundingOnly": 0,
+  "mismatched": 0,
+  "onlyInTradeLevel": 0,
+  "onlyInScripLevel": 0,
+  "diffs": [],
+  "totalsComparison": {
+    "tradeLevelQty": 9531,
+    "scripLevelQty": 9531,
+    "tradeLevelBuyValue": 3151307.51,
+    "scripLevelBuyValue": 3151307.51,
+    "tradeLevelSellValue": 3168854.48,
+    "scripLevelSellValue": 3168854.48,
+    "tradeLevelRealisedPnl": 17546.97,
+    "scripLevelRealisedPnl": 17546.97,
+    "tradeLevelUnrealisedPnl": -7390.08,
+    "scripLevelUnrealisedPnl": -7390.08
+  },
+  "semanticDifferences": [
+    "Trade Level carries Buy date, Sell date, per-lot prices, and Remark ('Intraday trade' / rights issue); Scrip Level drops dates and remarks and reports weighted Avg Buy / Avg Sell and Realised P&L %.",
+    "V2 statementImport.ts properly skips Scrip Level when Trade Level is present to avoid double counting."
+  ],
+  "multiIsinSameStockName": [
+    { "stockName": "HINDUSTAN CONSTRUCTION CO", "isins": ["INE549A01026", "INE549A20018"] },
+    { "stockName": "MAZAGON DOCK SHIPBUIL LTD", "isins": ["INE249Z01012", "INE249Z01020"] }
+  ]
+}

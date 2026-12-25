@@ -35,27 +35,3 @@ export function isSameTradingDay(value: string | undefined, target = new Date())
     parsed.getDate() === target.getDate()
   );
 }
-
-export function buildTrendSeries(
-  currentPrice: number,
-  changePercent: number,
-  seed: string,
-  points = 24
-) {
-  const safeCurrent = currentPrice > 0 ? currentPrice : 1;
-  const startPrice = safeCurrent / (1 + changePercent / 100 || 1);
-  const seedValue = seed.split("").reduce((sum, char) => sum + char.charCodeAt(0), 0);
-
-  return Array.from({ length: points }, (_, index) => {
-    const progress = points === 1 ? 1 : index / (points - 1);
-    const drift = startPrice + (safeCurrent - startPrice) * progress;
-    const wave = Math.sin(progress * Math.PI * 2 + seedValue * 0.07) * safeCurrent * 0.01;
-    const micro = Math.cos(progress * Math.PI * 5 + seedValue * 0.03) * safeCurrent * 0.0035;
-    const price = index === points - 1 ? safeCurrent : Math.max(0.01, drift + wave + micro);
-
-    return {
-      label: `${Math.round(progress * 100)}%`,
-      price,
-    };
-  });
-}

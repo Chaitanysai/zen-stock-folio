@@ -1,8 +1,12 @@
 import IssuerIcon from "./IssuerIcon";
 import { inPeriod } from "@/lib/financialIntegrity";
-import { positionKey } from "@/lib/portfolio/valuation";
+import { toIsoDay } from "./history/positionHistory";
+import { classifyTradingDay } from "@/lib/market/tradingCalendar";
+import { parseIsoDate } from "@/lib/isoDate";
+import { isCostKnown, isValidPrice, positionKey } from "@/lib/portfolio/valuation";
+import { isClosedPosition } from "@/lib/portfolio/transactionContract";
 import { useState } from "react";
-import { FnOTrade, fnoResult, fnoMoney, PortfolioStock, calcProfitLoss, calcHoldingDays } from "@/data/sampleData";
+import { FnOTrade, fnoResult, fnoMoney, PortfolioStock, calcProfitLoss } from "@/data/sampleData";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -15,10 +19,32 @@ interface TradeHistoryProps {
 
 type FilterPeriod = "7d" | "30d" | "all";
 
+// Exclude entry and include exit. Never extrapolate outside calendar coverage.
+function holdingSessions(stock: PortfolioStock): string {
+  const venue = stock.market === "US" ? "NYSE" : stock.market ?? "NSE";
+  if (venue !== "NSE" && venue !== "BSE" && venue !== "NYSE" && venue !== "NASDAQ") return "—";
+  const first = toIsoDay(stock.entryDate);
+  const last = toIsoDay(stock.exitDate);
+  if (!first || !last || last < first) return "—";
+  for (const date of [stock.entryDate, stock.exitDate]) {
+    if (date && /^\d{4}-\d{2}-\d{2}$/.test(date) && !parseIsoDate(date)) return "—";
+  }
+  let count = 0;
+  let provisional = false;
+  const start = Date.parse(first), end = Date.parse(last);
+  for (let t = start; t <= end; t += 86400000) {
+    const day = classifyTradingDay(venue, new Date(t).toISOString().slice(0, 10));
+    if (day.coverage === "missing") return "—";
+    if (day.coverage === "provisional") provisional = true;
+    if (t !== start && day.trading) count++;
+  }
+  return count + (provisional ? " (provisional)" : "");
+}
+
 const TradeHistory = ({ stocks, derivatives=[] }: TradeHistoryProps) => {
   const [filter, setFilter] = useState<FilterPeriod>("all");
 
-  const closedTrades = stocks.filter(s => s.status !== "Active");
+  const closedTrades = stocks.filter(s => isClosedPosition(s));
 
   const contracts = derivatives.filter(t=>t.status!=="Open" && (filter==="all" || inPeriod(t.exitDate,filter==="7d"?7:30)));
   const filtered = closedTrades.filter(s => filter === "all" || inPeriod(s.exitDate, filter === "7d" ? 7 : 30));
@@ -74,26 +100,27 @@ const TradeHistory = ({ stocks, derivatives=[] }: TradeHistoryProps) => {
               <TableHead className="table-header text-right">Qty</TableHead>
               <TableHead className="table-header text-right">P&L (₹)</TableHead>
               <TableHead className="table-header text-right">P&L %</TableHead>
-              <TableHead className="table-header text-right">Holding Days</TableHead>
+              <TableHead className="table-header text-right">Trading days held</TableHead>
               <TableHead className="table-header">Result</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
             {filtered.map(stock => {
                 const priced = Number.isFinite(stock.exitPrice) && stock.exitPrice! > 0;
-                const pl = priced ? calcProfitLoss(stock) : NaN;
-                const plPct = !priced || stock.entryPrice<=0 ? NaN : ((stock.exitPrice! - stock.entryPrice) / stock.entryPrice) * 100;
-                const days = calcHoldingDays(stock.entryDate, stock.exitDate);
+                const costKnown = isCostKnown(stock);
+                const pl = priced && costKnown ? calcProfitLoss(stock) : NaN;
+                const plPct = !priced || !costKnown || stock.entryPrice <= 0 ? NaN : ((stock.exitPrice! - stock.entryPrice) / stock.entryPrice) * 100;
+                const days = holdingSessions(stock);
                 return (
                   <TableRow key={positionKey(stock)+":"+stock.entryDate+":"+stock.exitDate} className="border-border hover:bg-accent/50">
                     <TableCell className="zf-sticky-col font-mono font-semibold text-primary text-sm"><IssuerIcon market={stock.market ?? "NSE"} ticker={stock.ticker} />{stock.ticker}</TableCell>
                     <TableCell className="text-sm truncate max-w-[140px]">{stock.stockName}</TableCell>
-                    <TableCell className="text-right font-mono text-sm">₹{stock.entryPrice.toFixed(1)}</TableCell>
+                    <TableCell className="text-right font-mono text-sm">{costKnown ? "₹" + stock.entryPrice.toFixed(1) : "No cost basis"}</TableCell>
                     <TableCell className="text-right font-mono text-sm">{priced ? "₹"+stock.exitPrice!.toFixed(2) : "—"}</TableCell>
                     <TableCell className="text-right font-mono text-sm">{stock.quantity}</TableCell>
                     <TableCell className="text-right">
                       <span className={`font-mono text-sm font-medium ${!pl ? "" : pl > 0 ? "text-profit" : "text-loss"}`}>
-                        {priced ? pl.toLocaleString("en-IN",{style:"currency",currency:"INR",signDisplay:"exceptZero"}) : "Unavailable"}
+                        {Number.isFinite(pl) ? pl.toLocaleString("en-IN",{style:"currency",currency:"INR",signDisplay:"exceptZero"}) : "Unavailable"}
                       </span>
                     </TableCell>
                     <TableCell className="text-right">
@@ -101,10 +128,10 @@ const TradeHistory = ({ stocks, derivatives=[] }: TradeHistoryProps) => {
                         {Number.isFinite(plPct) ? (plPct>0?"+":"")+plPct.toFixed(2)+"%" : "—"}
                       </span>
                     </TableCell>
-                    <TableCell className="text-right font-mono text-sm text-muted-foreground">{stock.exitDate ? days+"d" : "—"}</TableCell>
+                    <TableCell className="text-right font-mono text-sm text-muted-foreground">{days}</TableCell>
                     <TableCell>
                       <Badge variant="outline" className={`text-xs ${!pl ? "" : pl > 0 ? "border-profit text-profit bg-profit/10" : "border-loss text-loss bg-loss/10"}`}>
-                        {!priced ? "Check exit" : pl === 0 ? "Flat" : pl > 0 ? "✅ Profit" : "❌ Loss"}
+                        {!costKnown ? "Unknown" : !priced ? "Check exit" : pl === 0 ? "Flat" : pl > 0 ? "✅ Profit" : "❌ Loss"}
                       </Badge>
                     </TableCell>
                   </TableRow>

@@ -1,0 +1,13 @@
+{
+  "scope": "Engineering limitations and external verification",
+  "items": [
+    "Production credentials absent. Only a synthetic configuration production-mode artifact built. Never served or deployed.",
+    "27 integrated skips in emulator suites. No Firestore writes permitted. No rules or migration changes.",
+    "Two moderate npm findings remain. No dependency changes authorized.",
+    "Six historical OpenSpec failures remain outside this phase.",
+    "External stage2.patch has a 65-character inventory digest. Matching size only. Excluded.",
+    "No broker execution ledgers. Identity conflicts verified synthetically. No authoritative corporate-action chain or current exchange for 18 historical rows. Rights evidence excluded from valuations.",
+    "Browser uses local in-memory persistence, supplied prices and blocked network. No live quote or account integration verification. Native zoom checks cover affected routes, not the historical full-site emulator workflow.",
+    "Independent acceptance awaits separate owner authorization."
+  ]
+}

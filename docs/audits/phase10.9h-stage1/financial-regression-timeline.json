@@ -1,0 +1,116 @@
+{
+  "phase": "10.9H-stage1",
+  "generatedAt": "2026-12-25T00:00:00+05:30",
+  "repository": "E:/workspace/ZenFolio-V2-Release",
+  "branch": "release/zenfolio-c2",
+  "head": "d884a58729435e906b24c9399b264dc665ff2c46",
+  "method": "Read-only summary assembled from docs/audits/phase10.4 through phase10.9g-stage3 acceptance artifacts and git metadata. No historical file was modified or checked out.",
+  "historicalCommit": {
+    "sha": "7388ae78bad61d75a756832e19b35e276d50a674",
+    "date": "2026-11-03",
+    "subject": "fix(portfolio): stop Groww imports duplicating holdings",
+    "files": [
+      "src/lib/portfolio/positions.ts",
+      "src/lib/portfolio/positions.test.ts",
+      "src/lib/statementImport.ts",
+      "src/lib/statementImport.test.ts"
+    ],
+    "blobs": {
+      "src/lib/statementImport.ts": "757f3f7e3ae85bf35daaa9de17c2a91bc8fa44ac",
+      "src/lib/portfolio/positions.ts": "43bb74fe97ceb642e05572c4b17201238b4bdb38"
+    },
+    "architecture": "Single parser module (781 lines) with an embedded alias dictionary; closure inferred from any sale column; Scrip Level summary skipped when Trade Level covers it; positions.ts is a presentation build layer without reconcileLots; no evidence ledger; statement fingerprints used for replacement."
+  },
+  "events": [
+    {
+      "phase": "10.4",
+      "verdict": "FAIL 85/100",
+      "defects": ["F104-01 unresolved opening enters confirmed value", "F104-02 one sale applied to two purchases"],
+      "evidence": ["docs/audits/phase10.4/INDEPENDENT-ACCEPTANCE.md"],
+      "financialChange": "Reconciliation scaffolding introduced in positions.ts; statement import exists."
+    },
+    {
+      "phase": "10.5",
+      "verdict": "Engineering FIXED for F104-01..05 (independent acceptance pending at the time)",
+      "defects": ["partial closure allocation", "over-closure", "quantity conservation"],
+      "evidence": ["docs/audits/phase10.5/REMEDIATION-REPORT.md", "docs/audits/phase10.5/quantity-conservation.json"],
+      "financialChange": "Lot identity, effective quantities, allocations, exclusion taxonomy."
+    },
+    {
+      "phase": "10.6",
+      "verdict": "FAIL 83/100",
+      "defects": ["F106-01 row order changes confirmed value for NODATE", "F106-02 imported blanks create closure"],
+      "evidence": ["docs/audits/phase10.6/INDEPENDENT-ACCEPTANCE.md"],
+      "financialChange": "csvImport.ts rework (parseRows union of headers); transaction status contract; parseSnapshot."
+    },
+    {
+      "phase": "10.9A",
+      "verdict": "Recovery and comparison phase",
+      "defects": [],
+      "evidence": ["docs/audits/phase10.9a/historical-archive-inventory.json", "docs/audits/phase10.9a/historical-financial-data-inventory.json"],
+      "financialChange": "No production change; recovered sanitized fixtures."
+    },
+    {
+      "phase": "10.9D",
+      "verdict": "Engineering finished; independent acceptance next",
+      "defects": [],
+      "evidence": ["docs/audits/phase10.9d/REMEDIATION-REPORT.md", "docs/audits/phase10.9d/fixtures.cjs"],
+      "financialChange": "statementImport.ts extended: structural broker detection, statementPreview, charges, opening balances, summary control fields, statementEvidence, statementControl, statementBasis; typed workbook cells; Groww scrip rules."
+    },
+    {
+      "phase": "10.9E",
+      "verdict": "HOLD — 6 pass, 3 fail, 1 partial",
+      "defects": ["E01 missing open trade removes 144 units", "E02 altered Trade Level price admitted", "E03 conflicting identity headers", "E04 compact sale headers: Sale Value accepted as Active, Sell Value blocked"],
+      "evidence": ["docs/audits/phase10.9e/INDEPENDENT-ACCEPTANCE.md", "docs/audits/phase10.9e/negative-dialog.json", "docs/audits/phase10.9e/probes.json"],
+      "financialChange": "Next round introduced headerSchema.ts alias registry and stricter statement validation."
+    },
+    {
+      "phase": "10.9F (Stage 1)",
+      "verdict": "BLOCKED continuation",
+      "defects": ["E01..E04 still open"],
+      "evidence": ["docs/audits/phase10.9f/acceptance-findings.json"],
+      "financialChange": "Investigation of E01-E04."
+    },
+    {
+      "phase": "10.9F Stage 2 / 2.1 / 2.2",
+      "verdict": "Engineering remediation",
+      "defects": ["mixed-source order", "compact aliases"],
+      "evidence": ["docs/audits/phase10.9f-stage2/REMEDIATION-REPORT.md", "docs/audits/phase10.9f-stage2.1/", "docs/audits/phase10.9f-stage2.2/"],
+      "financialChange": "summary-corroborated added; statementControl binding; findDuplicateImports enrichment; per-path alias handling."
+    },
+    {
+      "phase": "10.9F Stage 3",
+      "verdict": "NOT ACCEPTED 72/100",
+      "defects": ["P1 — same opening changes value when import order changes (144 units)", "P1 — compact sale headers silently become open purchases"],
+      "evidence": ["docs/audits/phase10.9f-stage3/INDEPENDENT-ACCEPTANCE.md"],
+      "financialChange": "Statement evidence length-1 corroboration; Groww scrip summary preservation."
+    },
+    {
+      "phase": "10.9G Stage 1",
+      "verdict": "Root-cause investigation",
+      "defects": ["E01 evidence merging", "E04 header classification"],
+      "evidence": ["docs/audits/phase10.9g-stage1/e01-root-cause-analysis.json", "docs/audits/phase10.9g-stage1/e04-root-cause-analysis.json", "docs/audits/phase10.9g-stage1/previous-vs-current-architecture.md", "docs/audits/phase10.9g-stage1/historical-implementation-investigation.json"],
+      "financialChange": "No source change."
+    },
+    {
+      "phase": "10.9G Stage 2",
+      "verdict": "Engineering remediation (6 source/test files changed)",
+      "defects": [],
+      "evidence": ["docs/audits/phase10.9g-stage2/changed-path-manifest.json", "docs/audits/phase10.9g-stage2/authorized-path-manifest.json"],
+      "financialChange": "statementImport.ts, positions.ts, Index.tsx, headerSchema.ts, ExportPortfolio.tsx, statement109d.test.ts; compact sale aliases added; corroboration rule refined."
+    },
+    {
+      "phase": "10.9G Stage 3",
+      "verdict": "NOT ACCEPTED 74/100",
+      "defects": ["H01 SaleProceeds misclassification (P1)", "H02 duplicate summary evidence order (P1)", "H03 contradictory realised P&L admitted (P2)", "H04 dashboard geometry regression (P2)"],
+      "evidence": ["docs/audits/phase10.9g-stage3/INDEPENDENT-ACCEPTANCE.md", "docs/audits/phase10.9g-stage3/final-verdict.json", "docs/audits/phase10.9g-stage3/challenge.json", "docs/audits/phase10.9g-stage3/retry.json", "docs/audits/phase10.9g-stage3/persistence-independent-verification.json"],
+      "financialChange": "No source change in Stage 3; investigation follows."
+    }
+  ],
+  "recurringThemes": [
+    "Every remediation adds a new guard or alias; the next acceptance finds a new input shape that the guard does not cover.",
+    "The row model conflates evidence and projection; fixing the projection leaves the evidence path broken.",
+    "Each stage strips or adds information in one function while its consumers keep an older assumption."
+  ],
+  "stillOpenAtStage3": ["H01", "H02", "H03", "H04"]
+}

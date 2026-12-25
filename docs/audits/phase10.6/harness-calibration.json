@@ -1,0 +1,133 @@
+{
+  "originalFailures": [
+    {
+      "id": 153,
+      "name": "competing sales",
+      "errors": [
+        "sales expected 2"
+      ],
+      "limits": [],
+      "observed": {
+        "open": [],
+        "sales": 1,
+        "allocated": 0,
+        "issues": [
+          "ambiguous-overlap",
+          "ambiguous-overlap",
+          "duplicate"
+        ],
+        "realised": 1728
+      }
+    },
+    {
+      "id": 154,
+      "name": "competing sales",
+      "errors": [
+        "sales expected 2"
+      ],
+      "limits": [],
+      "observed": {
+        "open": [],
+        "sales": 1,
+        "allocated": 0,
+        "issues": [
+          "ambiguous-overlap",
+          "ambiguous-overlap",
+          "duplicate"
+        ],
+        "realised": 1728
+      }
+    },
+    {
+      "id": 155,
+      "name": "competing sales",
+      "errors": [
+        "sales expected 2"
+      ],
+      "limits": [],
+      "observed": {
+        "open": [],
+        "sales": 1,
+        "allocated": 0,
+        "issues": [
+          "ambiguous-overlap",
+          "ambiguous-overlap",
+          "duplicate"
+        ],
+        "realised": 1728
+      }
+    },
+    {
+      "id": 984,
+      "name": "invalid stored direction",
+      "errors": [
+        "allocated expected 0",
+        "sales expected 0",
+        "realised expected 0"
+      ],
+      "limits": [],
+      "observed": {
+        "open": [
+          6
+        ],
+        "sales": 1,
+        "allocated": 4,
+        "issues": [],
+        "realised": 120
+      }
+    },
+    {
+      "id": 985,
+      "name": "invalid stored direction",
+      "errors": [
+        "allocated expected 0",
+        "sales expected 0",
+        "realised expected 0"
+      ],
+      "limits": [],
+      "observed": {
+        "open": [
+          6
+        ],
+        "sales": 1,
+        "allocated": 4,
+        "issues": [],
+        "realised": 120
+      }
+    },
+    {
+      "id": 986,
+      "name": "invalid stored direction",
+      "errors": [
+        "allocated expected 0",
+        "sales expected 0",
+        "realised expected 0"
+      ],
+      "limits": [],
+      "observed": {
+        "open": [
+          6
+        ],
+        "sales": 1,
+        "allocated": 4,
+        "issues": [],
+        "realised": 120
+      }
+    },
+    {
+      "name": "derivative undefined"
+    }
+  ],
+  "issues": [
+    "free2 collided with free + 2, fixed with unique prefix",
+    "Template omitted required Stock Name. Rebuilt input and asserted parsed length.",
+    "Unknown F&O direction produces NaN serialized as null. Check nonfinite values directly.",
+    "The first in-memory fixture also omitted blank exit columns from its first object. Rebuilt with explicit empty exit cells to isolate date handling. The real sparse SheetJS path was separately reproduced in both orders using actual browser uploads."
+  ],
+  "originalTemplate": {
+    "parsed": [],
+    "errors": [
+      "Missing required columns: stockName. Found: Ticker, Entry Price, Quantity, CMP, Status"
+    ]
+  }
+}

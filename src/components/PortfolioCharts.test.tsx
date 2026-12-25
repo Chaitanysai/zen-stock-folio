@@ -13,7 +13,7 @@ vi.mock("lightweight-charts", () => ({
   ColorType: { Solid: "solid" },
   CandlestickSeries: {},
   createChart: () => ({
-    addSeries: () => ({ setData: () => {} }),
+    addSeries: () => ({ setData: () => {}, applyOptions: () => {} }),
     applyOptions: () => {},
     timeScale: () => ({ fitContent: () => {} }),
     remove: () => {},

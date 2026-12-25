@@ -1,0 +1,85 @@
+{
+  "phase": "10.9H-stage2.2",
+  "baseManifest": "docs/audits/phase10.9h-stage2/authorized-path-manifest.json",
+  "branch": "release/zenfolio-c2",
+  "expectedHead": "d884a58729435e906b24c9399b264dc665ff2c46",
+  "permittedFromStage2": [
+    "src/lib/data/snapshotTypes.ts",
+    "src/hooks/usePortfolioSync.ts",
+    "src/hooks/usePortfolioSync.test.ts",
+    "functions/api/_lib/firestore.ts",
+    "functions/api/_lib/firestore.test.ts",
+    "src/lib/data/firestorePortfolioStore.ts",
+    "src/lib/data/firestorePortfolioStore.test.ts",
+    "src/lib/portfolio/headerClassification.ts",
+    "src/lib/portfolio/canonicalProjection.ts",
+    "src/lib/portfolio/headerSchema.ts",
+    "src/lib/portfolio/csvImport.ts",
+    "src/lib/statementImport.ts",
+    "src/components/ImportTradesDialog.tsx",
+    "src/lib/statement109d.test.ts",
+    "src/lib/statementImport.test.ts",
+    "src/lib/portfolio/csvImport.test.ts",
+    "src/lib/portfolio/positions.ts",
+    "src/pages/Index.tsx",
+    "src/data/sampleData.ts",
+    "src/lib/data/parseSnapshot.ts",
+    "src/lib/portfolio/positions.test.ts",
+    "src/lib/data/parseSnapshot.test.ts",
+    "src/lib/portfolio/valuation.ts",
+    "src/components/ExportPortfolio.tsx",
+    "src/lib/portfolio/valuation.test.ts",
+    "src/components/ExportPortfolio.test.tsx",
+    "src/styles/c2.css",
+    "src/pages/Index.test.tsx",
+    "docs/audits/financial-acceptance-fixture/oracle/index.cjs",
+    "docs/audits/financial-acceptance-fixture/run.cjs",
+    "docs/audits/financial-acceptance-fixture/downloads.cjs"
+  ],
+  "addedInStage22": [
+    {
+      "path": "functions/api/assistant/_lib/tools/portfolio.ts",
+      "reason": "Priority 1: consume canonicalProjection.project directly so server-side assistant shares the exact canonical financial model (evidence ledger, invalid-status/quarantine exclusion, partial sales, conflicting P&L disclosures)."
+    },
+    {
+      "path": "functions/api/assistant/_lib/context.ts",
+      "reason": "Priority 1 supporting file: return broker-filtered raw stocks plus ledger from loadSnapshot instead of pre-stripping to reconcileLots active/closed indexes, allowing portfolio.ts to invoke canonicalProjection.project once with full ledger context."
+    },
+    {
+      "path": "functions/api/assistant/_lib/tools/portfolio.positionCount.test.ts",
+      "reason": "Priority 1 regression tests comparing assistant outputs to canonicalProjection.project across VOID, duplicates, superseded, partial sales, unresolved summaries, conflicting P&L, and quarantine evidence."
+    },
+    {
+      "path": "src/lib/portfolio/syncPlan.ts",
+      "reason": "Priority 3A: explicitly carry snapshot.ledger through buildSyncPlan.nextSnapshot instead of dropping it and relying on WeakSet reference identity on snapshot.trades."
+    },
+    {
+      "path": "src/lib/portfolio/syncPlan.test.ts",
+      "reason": "Priority 3A regression tests verifying ledger preservation through buildSyncPlan (including when snapshot.trades is inspected or empty)."
+    },
+    {
+      "path": "src/hooks/useConfirmedSave.ts",
+      "reason": "Priority 3G: distinguish evidence/ledger conflicts from connection/permission errors and show accurate user-facing messages."
+    },
+    {
+      "path": "src/components/ImportTradesDialog.test.tsx",
+      "reason": "Priority 3E/3G tests for formula-error template quarantine saving and accurate conflict error messaging."
+    }
+  ],
+  "protected": [
+    "docs/audits/phase10.4 through phase10.9h-stage1 (all historical evidence)",
+    "docs/audits/phase10.9h-stage2/pre-approval/ (preserved Stage 2 pre-approval evidence)",
+    "docs/audits/phase10.9c/sanitized-fixture-inventory.json",
+    "docs/audits/phase10.9c/source-file-integrity.json",
+    "protected sanitized fixtures under %TEMP%/zenfolio-phase-10.9c/sanitized-fixtures/",
+    "original Groww and Zerodha workbooks outside the repo",
+    "openspec/",
+    "Firebase rules and configuration",
+    ".dev.vars / any credential",
+    "package.json / package-lock.json",
+    "docs/HANDOFF.md, docs/UX_ISSUE_REGISTER.md"
+  ],
+  "evidence": "docs/audits/phase10.9h-stage2.2/",
+  "productionSchemaChangesAuthorized": false,
+  "externalAiIntegrationAuthorized": false
+}

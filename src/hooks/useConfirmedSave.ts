@@ -12,7 +12,16 @@ export function useConfirmedSave() {
     setError("");
     try {
       if (await write()) return true;
-    } catch {
+    } catch (caught) {
+      if (
+        caught instanceof Error &&
+        "code" in caught &&
+        (caught as { code?: unknown }).code === "evidence_conflict" &&
+        caught.message
+      ) {
+        setError(caught.message);
+        return false;
+      }
       // Preserve the draft for both rejected promises and declined writes.
     } finally {
       pending.current = false;

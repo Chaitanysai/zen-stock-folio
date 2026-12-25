@@ -1,0 +1,16 @@
+{
+  "phase": "10.9F-Stage1",
+  "invariants": [
+    { "id": "INV-01", "rule": "An independently supported open summary row must never silently disappear when trade detail is missing, zeroed, or excluded." },
+    { "id": "INV-02", "rule": "Missing BUY executions, dates, and acquisition costs are never fabricated." },
+    { "id": "INV-03", "rule": "When both unit price and aggregate leg value are present, |price * quantity - value| must reconcile within explicit tolerance (gross INR lot tolerance <= ₹0.011) or fail/quarantine." },
+    { "id": "INV-04", "rule": "Gross closed P&L must reconcile with sellValue - buyValue (<= ₹0.011) when all three are present; open unrealised P&L must reconcile with marketValue - buyValue." },
+    { "id": "INV-05", "rule": "Statement-level charges and Other Debits & Credits stay separate from gross per-lot amounts." },
+    { "id": "INV-06", "rule": "Header normalization converts punctuation separators ('.', '_', '-', '/', ':') identically across template and statement paths; column order never chooses a winner among conflicting identity columns." },
+    { "id": "INV-07", "rule": "Equivalent sale/buy/statement column aliases cannot bypass layout classification or silently turn a sold transaction into an Active holding." },
+    { "id": "INV-08", "rule": "Conflicting opening revisions under the same tradeId retain both versions and confirm neither (order-invariant)." },
+    { "id": "INV-09", "rule": "Quantity conservation: originalQuantity = closedQuantity + effectiveActiveQuantity + unresolvedQuantity." },
+    { "id": "INV-10", "rule": "Exact oracle values on unmodified genuine workbooks remain intact: Groww gross ₹17,546.97, Zerodha gross -₹19,168.13, open cost ₹102,171.10, MV ₹79,637.98, unrealised -₹22,533.12, open qty 346 (HEROMOTORS 144, SILVERBEES 122, TEMPSENS 80), 140/140 Groww ISIN matches." },
+    { "id": "INV-11", "rule": "Raw exports preserve source evidence verbatim; reconciled exports clearly distinguish confirmed, excluded, unresolved, aggregate/open-balance, and trade-derived rows." }
+  ]
+}

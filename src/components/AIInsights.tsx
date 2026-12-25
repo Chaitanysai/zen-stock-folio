@@ -15,7 +15,8 @@ import {
 } from "lucide-react";
 import ReactMarkdown from "react-markdown";
 import type { PortfolioStock, TradeStrategy } from "@/data/sampleData";
-import { currencyOf, isValidPrice, portfolioTotals } from "@/lib/portfolio/valuation";
+import { currencyOf, isCostKnown, isValidPrice, portfolioTotals } from "@/lib/portfolio/valuation";
+import { isClosedPosition, isOpenPosition } from "@/lib/portfolio/transactionContract";
 import { fetchApi, getApiUnavailableMessage } from "@/lib/api";
 
 interface ChatMessage {
@@ -34,21 +35,24 @@ function buildCtx(rows: PortfolioStock[], trades: TradeStrategy[], reportingFx: 
   const stocks = rows.filter(s => currencyOf(s) === "INR");
   const excluded = rows.filter(s => currencyOf(s) === "USD").length;
   const unknown = rows.length - stocks.length - excluded;
-  const active = stocks.filter((s) => s.status === "Active");
+  const active = stocks.filter((s) => isOpenPosition(s));
   const soldProfit = stocks.filter((s) => s.status === "Sold Profit");
   const soldLoss = stocks.filter((s) => s.status === "Sold Loss");
 
   const priced = (s: PortfolioStock) => isValidPrice(s.cmp);
   const totals = portfolioTotals(active.map(stock => ({stock,cmp:stock.cmp})), null);
   const {investedInr:pricedCost, valueInr:current, pricePnlInr:unrealPnl, unpricedCount:unpriced} = totals;
-  const unpricedCost = active.reduce((sum,s) => priced(s) ? sum : sum + s.entryPrice*s.quantity, 0);
-  const money = (n:number) => "₹" + Number(n.toFixed(2));
+  const unpricedCost = active.reduce((sum,s) => priced(s) || !isCostKnown(s) ? sum : sum + s.entryPrice*s.quantity, 0);
+  const money = (n:number|null) => n === null ? "N/A" : "₹" + Number(n.toFixed(2));
   const realPnl = stocks
-    .filter((s) => s.status!=="Active" && isValidPrice(s.exitPrice))
+    .filter((s) => isClosedPosition(s) && isValidPrice(s.exitPrice) && isCostKnown(s))
     .reduce((s, x) => s + (x.exitPrice! - x.entryPrice) * x.quantity, 0);
 
   const positions = active
     .map((s) => {
+      if (!isCostKnown(s)) {
+        return `  • ${s.ticker} (${s.sector ?? "—"}): ${s.quantity} qty @ cost unknown | CMP ${priced(s) ? `₹${s.cmp}` : "N/A"} | P&L unavailable (unknown cost basis)`;
+      }
       if (!priced(s)) {
         return `  • ${s.ticker} (${s.sector ?? "—"}): ${s.quantity} qty @ ₹${s.entryPrice} | CMP N/A | P&L unavailable (no market price)`;
       }
@@ -62,27 +66,29 @@ function buildCtx(rows: PortfolioStock[], trades: TradeStrategy[], reportingFx: 
 
   const closed = [...soldProfit, ...soldLoss]
     .map((s) => {
-      if (!isValidPrice(s.exitPrice)) return "";
+      if (!isValidPrice(s.exitPrice) || !isCostKnown(s)) return "";
       const pnl = (s.exitPrice - s.entryPrice) * s.quantity;
       return `  ${s.ticker}: ${money(pnl)} (${s.status})`;
     })
+    .filter(Boolean)
     .join("\n");
 
   const sectors = [...new Set(active.map((s) => s.sector).filter(Boolean))];
 
   const hasMark = totals.pricedCount > 0;
-  const completeExits = soldProfit.length + soldLoss.length > 0 && [...soldProfit, ...soldLoss].every(s=>isValidPrice(s.exitPrice))
+  const hasCost = pricedCost !== null && unrealPnl !== null;
+  const completeExits = soldProfit.length + soldLoss.length > 0 && [...soldProfit, ...soldLoss].every(s=>isValidPrice(s.exitPrice) && isCostKnown(s))
   let ctx = `=== PORTFOLIO SNAPSHOT ===
 Prices can be stored or delayed. Do not treat them as live. Provide historical analysis only. Do not issue entry, exit, stop or current trading instructions.
 INR equities only. F&O excluded, including unpriced contracts and unknown historical directions.
 ${excluded ? "USD records excluded: "+excluded+". "+(isValidPrice(reportingFx) ? "Reporting FX available but not applied here." : "FX unavailable or stale.") : "No USD records."}
 ${unknown ? "Unknown currency excluded: "+unknown+"\n" : ""}Valuation coverage: ${totals.pricedCount} of ${active.length} active INR positions priced
-Total invested capital: ${money(pricedCost+unpricedCost)}
-Priced invested capital: ${money(pricedCost)}
+${totals.unknownCostCount > 0 ? `Unknown cost basis: ${totals.unknownCostCount} priced position${totals.unknownCostCount === 1 ? "" : "s"} excluded from cost and P&L\n` : ""}Total invested capital: ${pricedCost === null ? "Unavailable" : money(pricedCost+unpricedCost)}
+Priced invested capital: ${pricedCost === null ? "Unavailable" : money(pricedCost)}
 Unpriced invested capital: ${money(unpricedCost)}
 Current priced value: ${hasMark ? money(current) : "Unavailable"}
-Unrealised P&L on priced positions: ${hasMark ? money(unrealPnl) : "Unavailable"}
-Return on priced capital: ${hasMark && pricedCost > 0 ? (100*unrealPnl/pricedCost).toFixed(2)+"%" : "Unavailable"}
+Unrealised P&L on priced positions: ${hasMark && unrealPnl !== null ? money(unrealPnl) : "Unavailable"}
+Return on priced capital: ${hasMark && hasCost && pricedCost > 0 ? (100*unrealPnl/pricedCost).toFixed(2)+"%" : "Unavailable"}
 ${unpriced > 0 ? `Unpriced: ${unpriced} position${unpriced === 1 ? "" : "s"} with no market price (excluded from Current and Unrealised P&L)\n` : ""}Realised P&L:   ${completeExits ? money(realPnl) : "Unavailable"} (${soldProfit.length} ${soldProfit.length===1?"win":"wins"}, ${soldLoss.length} ${soldLoss.length===1?"loss":"losses"})
 Sectors: ${sectors.join(", ") || "N/A"}
 

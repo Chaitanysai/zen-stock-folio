@@ -1,0 +1,8 @@
+dialog	0	node node_modules/vitest/vitest.mjs run --no-cache --reporter=verbose src/components/ImportTradesDialog
+integrated	1	node node_modules/vitest/vitest.mjs run --no-cache --maxWorkers=3 --reporter=verbose src/lib/statement109d.test.ts src/lib/statementImport.test.ts src/lib/portfolio/positions src/lib/portfolio/csvImport src/lib/portfolio/transactionContract src/lib/portfolio/workbookGuard src/components/ImportTradesDialog src/components/ExportPortfolio
+app	0	node node_modules/typescript/bin/tsc -p tsconfig.app.json --noEmit
+observations	1	node docs/audits/phase10.9f-stage2.2/observe-dialog.cjs
+compare	0	node docs/audits/phase10.9f-stage2.2/compare-dialog.cjs
+browser	0	node -e "const fs=require('fs'),path=require('path'),write=fs.writeFileSync,dir=path.resolve('docs/audits/phase10.9f-stage2');fs.writeFileSync=function(f,...rest){if(typeof f==='string'&&path.dirname(path.resolve(f))===dir)f=path.join(dir+'.2',path.basename(f));return write.call(fs,f,...rest)};require(path.join(dir,process.argv[1]+'.cjs'))" browser
+lint	0	npm.cmd run lint
+retry	0	node node_modules/vitest/vitest.mjs run --no-cache --maxWorkers=3 --reporter=verbose src/lib/statement109d.test.ts src/lib/statementImport.test.ts src/lib/portfolio/positions src/lib/portfolio/csvImport src/lib/portfolio/transactionContract src/lib/portfolio/workbookGuard src/components/ImportTradesDialog src/components/ExportPortfolio

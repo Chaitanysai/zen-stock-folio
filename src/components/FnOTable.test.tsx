@@ -35,6 +35,27 @@ beforeEach(() => {
 });
 
 describe("FnOTable accessibility", () => {
+  it("reconciles a recorded premium loss without counting a winning trade", () => {
+    setup([{
+      id:"review",side:"long",chargesInr:0,settlementKind:"trade",symbol:"DEMO",instrumentType:"PE",lots:2,lotSize:25,entryPrice:18,exitPrice:12,
+      entryDate:"2026-12-01",exitDate:"2026-12-15",expiry:"28-Jan-2027",status:"Closed Loss",
+    }]);
+    expect(screen.getAllByText("−₹300").length).toBeGreaterThan(0);
+    expect(screen.getByText("0/1 profitable, 0 flat")).toBeInTheDocument();
+    expect(screen.queryByText("+₹300")).toBeNull();
+    expect(screen.queryByText(/Closed F&O results unavailable/)).toBeNull();
+  });
+
+  it("withholds conflicting closed results and renders named expiry months", () => {
+    const trade = {id:"test",instrumentType:"PE" as const,symbol:"DEMO",strike:350,expiry:"28-Jan-2027",lotSize:25,lots:2,entryPrice:18,entryDate:"2026-12-01"};
+    setup([
+      {...trade,status:"Closed Loss",exitPrice:24,exitDate:"2026-12-15"},
+      {...trade,id:"open",instrumentType:"CE",status:"Open",ltp:21},
+    ]);
+    expect(screen.getByRole("status")).toHaveTextContent("Closed F&O results unavailable");
+    expect(screen.getAllByText("28 Jan '27").length).toBeGreaterThan(0);
+  });
+
   it("exposes pressed state on filters and descriptive names on row actions", () => {
     setup();
 

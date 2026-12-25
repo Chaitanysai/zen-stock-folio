@@ -1,0 +1,39 @@
+{
+  "phase": "10.9B",
+  "verifiedAt": "2026-12-24T10:35:00Z",
+  "sensitiveMaterialEncountered": [
+    {
+      "table": "auth.users (1 row)",
+      "fieldsWithheld": ["id", "email", "encrypted_password", "confirmation_token", "recovery_token", "email_change*", "raw_user_meta_data values"],
+      "handling": "Inspected boolean presence flags, timestamps, provider name ('email'), and JSON key names only. Zero PII, hashes, UUIDs, or tokens printed or written to any report."
+    },
+    {
+      "table": "auth.identities (1 row)",
+      "fieldsWithheld": ["id", "user_id", "provider_id", "identity_data"],
+      "handling": "Inspected provider ('email') and timestamps only."
+    },
+    {
+      "table": "auth.sessions (1 row) & auth.mfa_amr_claims (1 row)",
+      "fieldsWithheld": ["id", "user_id", "session_id", "ip", "user_agent"],
+      "handling": "Inspected aal ('aal1'), authentication_method ('otp'), and timestamps only."
+    },
+    {
+      "table": "auth.refresh_tokens (4 rows)",
+      "fieldsWithheld": ["id", "token", "user_id", "session_id", "parent"],
+      "handling": "Inspected revoked flag and timestamps only."
+    },
+    {
+      "table": "vault schema",
+      "fieldsWithheld": [],
+      "handling": "0 tables created in vault schema; 0 secrets stored."
+    }
+  ],
+  "passwordOrCredentialExposure": false,
+  "networkAccessUsed": false,
+  "externalUploadsOrAiCalls": false,
+  "originalBackupModified": false,
+  "extractionLocation": "%TEMP%/zenfolio-phase-10.9b/backup.extracted (outside repository; delete after owner review if desired)",
+  "recommendations": [
+    "Owner should treat the local backup file and %TEMP%/zenfolio-phase-10.9b/backup.extracted as sensitive (it contains 1 email/OTP auth record with password hash and 1 unrevoked refresh token from 2026-10-14) and delete the temp extract once review completes."
+  ]
+}

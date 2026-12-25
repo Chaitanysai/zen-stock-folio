@@ -1,0 +1,512 @@
+[
+  {
+    "label": "corroborated-only",
+    "res": {
+      "head": {
+        "top": 110,
+        "height": 18,
+        "bottom": 128
+      },
+      "coverage": [
+        {
+          "top": 110,
+          "height": 18,
+          "text": "Awaiting quotes · Values may include stored prices."
+        },
+        {
+          "top": 110,
+          "height": 18,
+          "text": "Y: Needs reconciliation: broker summary only. Quantity is reported, cost and val"
+        }
+      ],
+      "kpi": {
+        "top": 152,
+        "height": 515,
+        "bottom": 667
+      },
+      "tiles": {
+        "top": 691,
+        "height": 318,
+        "bottom": 1009
+      },
+      "scrollY": 0,
+      "inner": 960,
+      "body": "Awaiting quotes · Values may include stored prices.\n\nY: Needs reconciliation: broker summary only. Quantity is reported, cost and value excluded. 1 row not counted. Review them in Holdings.\n\nPortfolio value\n1 of 1 equities included · Awaiting quotes\n₹12.00\n+₹2 (+20.0%)\nUnrealised on ₹10 invested · 0"
+    }
+  },
+  {
+    "label": "corroborated-with-missing-date",
+    "res": {
+      "head": {
+        "top": 110,
+        "height": 18,
+        "bottom": 128
+      },
+      "coverage": [
+        {
+          "top": 110,
+          "height": 18,
+          "text": "Awaiting quotes · Values may include stored prices."
+        },
+        {
+          "top": 110,
+          "height": 18,
+          "text": "Y: Needs reconciliation: broker summary only. Quantity is reported, cost and val"
+        }
+      ],
+      "kpi": {
+        "top": 152,
+        "height": 515,
+        "bottom": 667
+      },
+      "tiles": {
+        "top": 691,
+        "height": 318,
+        "bottom": 1009
+      },
+      "scrollY": 0,
+      "inner": 960,
+      "body": "Awaiting quotes · Values may include stored prices.\n\nY: Needs reconciliation: broker summary only. Quantity is reported, cost and value excluded. 1 row not counted. Review them in Holdings.\n\nPortfolio value\n2 of 2 equities included · Awaiting quotes\n₹24.00\n+₹4 (+20.0%)\nUnrealised on ₹20 invested · 0"
+    }
+  },
+  {
+    "label": "empty",
+    "res": {
+      "head": {
+        "top": 110,
+        "height": 18,
+        "bottom": 128
+      },
+      "coverage": [
+        {
+          "top": 110,
+          "height": 18,
+          "text": "Awaiting quotes · Values may include stored prices."
+        }
+      ],
+      "kpi": {
+        "top": 152,
+        "height": 482,
+        "bottom": 634
+      },
+      "tiles": {
+        "top": 658,
+        "height": 318,
+        "bottom": 976
+      },
+      "scrollY": 0,
+      "inner": 960,
+      "body": "Awaiting quotes · Values may include stored prices.\n\nPortfolio value\n0 of 0 equities included · Awaiting quotes\nUnavailable\nNo open equity · 0 open F&O excluded · 0 missing LTP\nEquity · INR\n—\nF&O gross · INR (0/0)\n—\nToday\nUnavailable\nToday's P&L\nUnavailable\nAwaiting quotes\n0 of 0 equities with a cur"
+    }
+  },
+  {
+    "label": "one-clean",
+    "res": {
+      "head": {
+        "top": 110,
+        "height": 18,
+        "bottom": 128
+      },
+      "coverage": [
+        {
+          "top": 110,
+          "height": 18,
+          "text": "Awaiting quotes · Values may include stored prices."
+        }
+      ],
+      "kpi": {
+        "top": 152,
+        "height": 515,
+        "bottom": 667
+      },
+      "tiles": {
+        "top": 691,
+        "height": 318,
+        "bottom": 1009
+      },
+      "scrollY": 0,
+      "inner": 960,
+      "body": "Awaiting quotes · Values may include stored prices.\n\nPortfolio value\n1 of 1 equities included · Awaiting quotes\n₹12.00\n+₹2 (+20.0%)\nUnrealised on ₹10 invested · 0 open F&O excluded · 0 missing LTP\nPriced positions · Cost vs current value\nCost ₹10\nGain ₹2\nFull bar = current value\nEquity · INR\n₹12\nF&O"
+    }
+  },
+  {
+    "label": "two-clean",
+    "res": {
+      "head": {
+        "top": 110,
+        "height": 18,
+        "bottom": 128
+      },
+      "coverage": [
+        {
+          "top": 110,
+          "height": 18,
+          "text": "Awaiting quotes · Values may include stored prices."
+        }
+      ],
+      "kpi": {
+        "top": 152,
+        "height": 515,
+        "bottom": 667
+      },
+      "tiles": {
+        "top": 691,
+        "height": 318,
+        "bottom": 1009
+      },
+      "scrollY": 0,
+      "inner": 960,
+      "body": "Awaiting quotes · Values may include stored prices.\n\nPortfolio value\n2 of 2 equities included · Awaiting quotes\n₹24.00\n+₹4 (+20.0%)\nUnrealised on ₹20 invested · 0 open F&O excluded · 0 missing LTP\nPriced positions · Cost vs current value\nCost ₹20\nGain ₹4\nFull bar = current value\nEquity · INR\n₹24\nF&O"
+    }
+  },
+  {
+    "label": "excluded-only",
+    "res": {
+      "head": {
+        "top": 110,
+        "height": 18,
+        "bottom": 128
+      },
+      "coverage": [
+        {
+          "top": 110,
+          "height": 18,
+          "text": "Awaiting quotes · Values may include stored prices."
+        },
+        {
+          "top": 110,
+          "height": 18,
+          "text": "1 stored row not counted: X (duplicate). Review them in Holdings."
+        }
+      ],
+      "kpi": {
+        "top": 152,
+        "height": 515,
+        "bottom": 667
+      },
+      "tiles": {
+        "top": 691,
+        "height": 318,
+        "bottom": 1009
+      },
+      "scrollY": 0,
+      "inner": 960,
+      "body": "Awaiting quotes · Values may include stored prices.\n\n1 stored row not counted: X (duplicate). Review them in Holdings.\n\nPortfolio value\n1 of 1 equities included · Awaiting quotes\n₹12.00\n+₹2 (+20.0%)\nUnrealised on ₹10 invested · 0 open F&O excluded · 0 missing LTP\nPriced positions · Cost vs current v"
+    }
+  },
+  {
+    "label": "possible-dup",
+    "res": {
+      "head": {
+        "top": 110,
+        "height": 18,
+        "bottom": 128
+      },
+      "coverage": [
+        {
+          "top": 110,
+          "height": 18,
+          "text": "Awaiting quotes · Values may include stored prices."
+        },
+        {
+          "top": 110,
+          "height": 18,
+          "text": "1 lot also held under another source: X, counted in each. Review them in Holding"
+        }
+      ],
+      "kpi": {
+        "top": 152,
+        "height": 515,
+        "bottom": 667
+      },
+      "tiles": {
+        "top": 691,
+        "height": 318,
+        "bottom": 1009
+      },
+      "scrollY": 0,
+      "inner": 960,
+      "body": "Awaiting quotes · Values may include stored prices.\n\n1 lot also held under another source: X, counted in each. Review them in Holdings.\n\nPortfolio value\n2 of 2 equities included · Awaiting quotes\n₹24.00\n+₹4 (+20.0%)\nUnrealised on ₹20 invested · 0 open F&O excluded · 0 missing LTP\nPriced positions · "
+    }
+  },
+  {
+    "label": "conflicting-revision",
+    "res": {
+      "head": {
+        "top": 110,
+        "height": 36,
+        "bottom": 146
+      },
+      "coverage": [
+        {
+          "top": 110,
+          "height": 18,
+          "text": "Awaiting quotes · Values may include stored prices."
+        },
+        {
+          "top": 128,
+          "height": 18,
+          "text": "2 stored rows not counted: X (conflicting trade ID revision). X: Needs reconcili"
+        }
+      ],
+      "kpi": {
+        "top": 170,
+        "height": 482,
+        "bottom": 652
+      },
+      "tiles": {
+        "top": 676,
+        "height": 318,
+        "bottom": 994
+      },
+      "scrollY": 0,
+      "inner": 960,
+      "body": "Awaiting quotes · Values may include stored prices.\n\n2 stored rows not counted: X (conflicting trade ID revision). X: Needs reconciliation: conflicting revision for existing trade ID. 2 rows not counted. Review them in Holdings.\n\nPortfolio value\n0 of 0 equities included · Awaiting quotes\nUnavailable"
+    }
+  },
+  {
+    "label": "summary-only",
+    "res": {
+      "head": {
+        "top": 110,
+        "height": 18,
+        "bottom": 128
+      },
+      "coverage": [
+        {
+          "top": 110,
+          "height": 18,
+          "text": "Awaiting quotes · Values may include stored prices."
+        },
+        {
+          "top": 110,
+          "height": 18,
+          "text": "Y: Needs reconciliation: broker summary only. Quantity is reported, cost and val"
+        }
+      ],
+      "kpi": {
+        "top": 152,
+        "height": 482,
+        "bottom": 634
+      },
+      "tiles": {
+        "top": 658,
+        "height": 318,
+        "bottom": 976
+      },
+      "scrollY": 0,
+      "inner": 960,
+      "body": "Awaiting quotes · Values may include stored prices.\n\nY: Needs reconciliation: broker summary only. Quantity is reported, cost and value excluded. 1 row not counted. Review them in Holdings.\n\nPortfolio value\n0 of 0 equities included · Awaiting quotes\nUnavailable\nNo open equity · 0 open F&O excluded ·"
+    }
+  },
+  {
+    "label": "overlap",
+    "res": {
+      "head": {
+        "top": 110,
+        "height": 18,
+        "bottom": 128
+      },
+      "coverage": [
+        {
+          "top": 110,
+          "height": 18,
+          "text": "Awaiting quotes · Values may include stored prices."
+        },
+        {
+          "top": 110,
+          "height": 18,
+          "text": "X: Needs reconciliation: unlinked partial sale or uncertain lot match, remaining"
+        }
+      ],
+      "kpi": {
+        "top": 152,
+        "height": 482,
+        "bottom": 634
+      },
+      "tiles": {
+        "top": 658,
+        "height": 318,
+        "bottom": 976
+      },
+      "scrollY": 0,
+      "inner": 960,
+      "body": "Awaiting quotes · Values may include stored prices.\n\nX: Needs reconciliation: unlinked partial sale or uncertain lot match, remaining quantity unknown. 1 row not counted. Review them in Holdings.\n\nPortfolio value\n0 of 0 equities included · Awaiting quotes\nUnavailable\nNo open equity · 0 open F&O excl"
+    }
+  },
+  {
+    "label": "open-plus-summary",
+    "res": {
+      "head": {
+        "top": 110,
+        "height": 18,
+        "bottom": 128
+      },
+      "coverage": [
+        {
+          "top": 110,
+          "height": 18,
+          "text": "Awaiting quotes · Values may include stored prices."
+        },
+        {
+          "top": 110,
+          "height": 18,
+          "text": "Y: Needs reconciliation: broker summary only. Quantity is reported, cost and val"
+        }
+      ],
+      "kpi": {
+        "top": 152,
+        "height": 515,
+        "bottom": 667
+      },
+      "tiles": {
+        "top": 691,
+        "height": 318,
+        "bottom": 1009
+      },
+      "scrollY": 0,
+      "inner": 960,
+      "body": "Awaiting quotes · Values may include stored prices.\n\nY: Needs reconciliation: broker summary only. Quantity is reported, cost and value excluded. 1 row not counted. Review them in Holdings.\n\nPortfolio value\n1 of 1 equities included · Awaiting quotes\n₹12.00\n+₹2 (+20.0%)\nUnrealised on ₹10 invested · 0"
+    }
+  },
+  {
+    "label": "missing-from-snapshot",
+    "res": {
+      "head": {
+        "top": 110,
+        "height": 18,
+        "bottom": 128
+      },
+      "coverage": [
+        {
+          "top": 110,
+          "height": 18,
+          "text": "Awaiting quotes · Values may include stored prices."
+        },
+        {
+          "top": 110,
+          "height": 18,
+          "text": "1 stored row not counted: X (missing from latest broker snapshot). Review them i"
+        }
+      ],
+      "kpi": {
+        "top": 152,
+        "height": 482,
+        "bottom": 634
+      },
+      "tiles": {
+        "top": 658,
+        "height": 318,
+        "bottom": 976
+      },
+      "scrollY": 0,
+      "inner": 960,
+      "body": "Awaiting quotes · Values may include stored prices.\n\n1 stored row not counted: X (missing from latest broker snapshot). Review them in Holdings.\n\nPortfolio value\n0 of 0 equities included · Awaiting quotes\nUnavailable\nNo open equity · 0 open F&O excluded · 0 missing LTP\nEquity · INR\n—\nF&O gross · INR"
+    }
+  },
+  {
+    "label": "summary-review",
+    "res": {
+      "head": {
+        "top": 110,
+        "height": 18,
+        "bottom": 128
+      },
+      "coverage": [
+        {
+          "top": 110,
+          "height": 18,
+          "text": "Awaiting quotes · Values may include stored prices."
+        },
+        {
+          "top": 110,
+          "height": 18,
+          "text": "Y: Needs reconciliation: broker summary only. Quantity is reported, cost and val"
+        }
+      ],
+      "kpi": {
+        "top": 152,
+        "height": 482,
+        "bottom": 634
+      },
+      "tiles": {
+        "top": 658,
+        "height": 318,
+        "bottom": 976
+      },
+      "scrollY": 0,
+      "inner": 960,
+      "body": "Awaiting quotes · Values may include stored prices.\n\nY: Needs reconciliation: broker summary only. Quantity is reported, cost and value excluded. 1 row not counted. Review them in Holdings.\n\nPortfolio value\n0 of 0 equities included · Awaiting quotes\nUnavailable\nNo open equity · 0 open F&O excluded ·"
+    }
+  },
+  {
+    "label": "duplicate",
+    "res": {
+      "head": {
+        "top": 110,
+        "height": 18,
+        "bottom": 128
+      },
+      "coverage": [
+        {
+          "top": 110,
+          "height": 18,
+          "text": "Awaiting quotes · Values may include stored prices."
+        },
+        {
+          "top": 110,
+          "height": 18,
+          "text": "1 stored row not counted: X (duplicate). Review them in Holdings."
+        }
+      ],
+      "kpi": {
+        "top": 152,
+        "height": 515,
+        "bottom": 667
+      },
+      "tiles": {
+        "top": 691,
+        "height": 318,
+        "bottom": 1009
+      },
+      "scrollY": 0,
+      "inner": 960,
+      "body": "Awaiting quotes · Values may include stored prices.\n\n1 stored row not counted: X (duplicate). Review them in Holdings.\n\nPortfolio value\n1 of 1 equities included · Awaiting quotes\n₹12.00\n+₹2 (+20.0%)\nUnrealised on ₹10 invested · 0 open F&O excluded · 0 missing LTP\nPriced positions · Cost vs current v"
+    }
+  },
+  {
+    "label": "open-and-summary-independent",
+    "res": {
+      "head": {
+        "top": 110,
+        "height": 18,
+        "bottom": 128
+      },
+      "coverage": [
+        {
+          "top": 110,
+          "height": 18,
+          "text": "Awaiting quotes · Values may include stored prices."
+        },
+        {
+          "top": 110,
+          "height": 18,
+          "text": "Y: Needs reconciliation: broker summary only. Quantity is reported, cost and val"
+        }
+      ],
+      "kpi": {
+        "top": 152,
+        "height": 515,
+        "bottom": 667
+      },
+      "tiles": {
+        "top": 691,
+        "height": 318,
+        "bottom": 1009
+      },
+      "scrollY": 0,
+      "inner": 960,
+      "body": "Awaiting quotes · Values may include stored prices.\n\nY: Needs reconciliation: broker summary only. Quantity is reported, cost and value excluded. 1 row not counted. Review them in Holdings.\n\nPortfolio value\n1 of 1 equities included · Awaiting quotes\n₹12.00\n+₹2 (+20.0%)\nUnrealised on ₹10 invested · 0"
+    }
+  }
+]

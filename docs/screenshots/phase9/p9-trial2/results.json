@@ -1,0 +1,127 @@
+{
+ "hosts": [
+  "http://127.0.0.1:5197",
+  "http://127.0.0.1:9099",
+  "http://127.0.0.1:8188"
+ ],
+ "blocked": [],
+ "errors": [],
+ "results": [
+  {
+   "name": "assistant-open",
+   "theme": "initial",
+   "width": 390,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "section": "holdings",
+   "title": "Holdings"
+  },
+  {
+   "name": "light-320-overview",
+   "theme": "light",
+   "zoom": 1,
+   "width": 320,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "section": "overview",
+   "title": "Home"
+  },
+  {
+   "name": "light-320-holdings",
+   "theme": "light",
+   "zoom": 1,
+   "width": 320,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "section": "holdings",
+   "title": "Holdings"
+  },
+  {
+   "name": "light-320-charts",
+   "theme": "light",
+   "zoom": 1,
+   "width": 320,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "section": "charts",
+   "title": "Charts"
+  },
+  {
+   "name": "light-320-watchlist",
+   "theme": "light",
+   "zoom": 1,
+   "width": 320,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "section": "watchlist",
+   "title": "Watchlist"
+  },
+  {
+   "name": "light-768-overview",
+   "theme": "light",
+   "zoom": 1,
+   "width": 768,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 1,
+   "section": "overview",
+   "title": "Dashboard"
+  },
+  {
+   "name": "light-768-holdings",
+   "theme": "light",
+   "zoom": 1,
+   "width": 768,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "section": "holdings",
+   "title": "Holdings"
+  },
+  {
+   "name": "light-768-charts",
+   "theme": "light",
+   "zoom": 1,
+   "width": 768,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "section": "charts",
+   "title": "Charts"
+  },
+  {
+   "name": "light-768-watchlist",
+   "theme": "light",
+   "zoom": 1,
+   "width": 768,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "section": "watchlist",
+   "title": "Watchlist"
+  }
+ ]
+}

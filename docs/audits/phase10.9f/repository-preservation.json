@@ -1,0 +1,17 @@
+{
+  "phase": "10.9F-Stage1",
+  "verifiedAt": "2026-12-24T12:00:00Z",
+  "branch": "release/zenfolio-c2",
+  "head": "d884a58729435e906b24c9399b264dc665ff2c46",
+  "stagedCount": 0,
+  "sourceFilesModified": false,
+  "testFilesModified": false,
+  "dependenciesOrConfigsModified": false,
+  "priorAuditsModified": false,
+  "originalWorkbooksUnchanged": true,
+  "sanitizedFixturesUnchanged": true,
+  "phase109dManifestMatched": "77/78 (sole diff is self-referential changed-path-manifest.json)",
+  "phase109eEndHashesRecorded": true,
+  "onlyAuthorizedAdditions": "docs/audits/phase10.9f/",
+  "preservationPass": true
+}

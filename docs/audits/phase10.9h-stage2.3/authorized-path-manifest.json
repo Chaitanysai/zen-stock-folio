@@ -1,0 +1,81 @@
+{
+  "phase": "10.9H-stage2.3",
+  "baseManifest": "docs/audits/phase10.9h-stage2.2/authorized-path-manifest.json",
+  "branch": "release/zenfolio-c2",
+  "expectedHead": "d884a58729435e906b24c9399b264dc665ff2c46",
+  "ownerAuthorization": "STAGE 2.3 COMPLETION (AUTH-23-01, AUTH-23-02, AUTH-23-03, AUTH-23-04)",
+  "permittedFromStage22": [
+    "src/lib/data/snapshotTypes.ts",
+    "src/hooks/usePortfolioSync.ts",
+    "src/hooks/usePortfolioSync.test.ts",
+    "functions/api/_lib/firestore.ts",
+    "functions/api/_lib/firestore.test.ts",
+    "src/lib/data/firestorePortfolioStore.ts",
+    "src/lib/data/firestorePortfolioStore.test.ts",
+    "src/lib/portfolio/headerClassification.ts",
+    "src/lib/portfolio/canonicalProjection.ts",
+    "src/lib/portfolio/headerSchema.ts",
+    "src/lib/portfolio/csvImport.ts",
+    "src/lib/statementImport.ts",
+    "src/components/ImportTradesDialog.tsx",
+    "src/lib/statement109d.test.ts",
+    "src/lib/statementImport.test.ts",
+    "src/lib/portfolio/csvImport.test.ts",
+    "src/lib/portfolio/positions.ts",
+    "src/pages/Index.tsx",
+    "src/data/sampleData.ts",
+    "src/lib/data/parseSnapshot.ts",
+    "src/lib/portfolio/positions.test.ts",
+    "src/lib/data/parseSnapshot.test.ts",
+    "src/lib/portfolio/valuation.ts",
+    "src/components/ExportPortfolio.tsx",
+    "src/lib/portfolio/valuation.test.ts",
+    "src/components/ExportPortfolio.test.tsx",
+    "src/styles/c2.css",
+    "src/pages/Index.test.tsx",
+    "docs/audits/financial-acceptance-fixture/oracle/index.cjs",
+    "docs/audits/financial-acceptance-fixture/run.cjs",
+    "docs/audits/financial-acceptance-fixture/downloads.cjs",
+    "functions/api/assistant/_lib/tools/portfolio.ts",
+    "functions/api/assistant/_lib/context.ts",
+    "functions/api/assistant/_lib/tools/portfolio.positionCount.test.ts",
+    "src/lib/portfolio/syncPlan.ts",
+    "src/lib/portfolio/syncPlan.test.ts",
+    "src/hooks/useConfirmedSave.ts",
+    "src/components/ImportTradesDialog.test.tsx"
+  ],
+  "addedInStage23": [
+    {
+      "path": "firestore.rules",
+      "authorization": "AUTH-23-01",
+      "reason": "Protect existing snapshot.ledger from older clients attempting full snapshot replacement while preserving legitimate owner operations and current-client functionality. Authored via firestore-rules-author."
+    },
+    {
+      "path": "src/lib/firestore.rules.test.ts",
+      "authorization": "AUTH-23-01",
+      "reason": "Add emulator regression tests covering ledger creation, sorted append-only preservation, legacy client omission/erasure rejection, mutation/downgrade rejection, and existing owner operations."
+    },
+    {
+      "path": "local/test-emulators.mjs",
+      "authorization": "AUTH-23-01 / AUTH-23-03",
+      "reason": "Update hardcoded rules expected-test-count assertion (line 55: rules ? 22 : 4) to match the new Stage 2.3 ledger-protection tests added to src/lib/firestore.rules.test.ts; preserve firebase-tools@14.11.0 and emulator v1.19.8 checks."
+    },
+    {
+      "path": "functions/api/broker/indmoney/sync.test.ts",
+      "authorization": "AUTH-23-02",
+      "reason": "Update updateMask expectation (line 176) to ['uid', 'snapshot.stocks', 'snapshot.executions'] after hardening commitSnapshot so updates never default to replacing the full snapshot map when ledger is omitted."
+    }
+  ],
+  "protected": [
+    "docs/audits/phase10.4 through phase10.9h-stage2.2 (all historical evidence)",
+    "protected sanitized fixtures under %TEMP%/zenfolio-phase-10.9c/sanitized-fixtures/",
+    "original Groww and Zerodha workbooks outside the repo",
+    "openspec/",
+    "package.json / package-lock.json",
+    ".dev.vars / any credential",
+    "docs/HANDOFF.md, docs/UX_ISSUE_REGISTER.md"
+  ],
+  "evidence": "docs/audits/phase10.9h-stage2.3/",
+  "productionSchemaChangesAuthorized": false,
+  "externalAiIntegrationAuthorized": false
+}

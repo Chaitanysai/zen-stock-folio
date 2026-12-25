@@ -1,0 +1,29 @@
+{
+  "scope": "Engineering retests of prior findings, acceptance pending",
+  "cases": [
+    {
+      "id": "E01",
+      "prior": "Removing open detail lost 144 units",
+      "correction": "Retain a flagged summary and exclude its financial basis",
+      "retest": "pass"
+    },
+    {
+      "id": "E02",
+      "prior": "A unit buy price increased by INR 1 admitted a 144 discrepancy",
+      "correction": "Reject affected gross mismatch or quarantine inconsistent balance",
+      "retest": "pass"
+    },
+    {
+      "id": "E03",
+      "prior": "Identity aliases selected by order",
+      "correction": "Reject duplicate canonical identities and retain distinct fields",
+      "retest": "pass"
+    },
+    {
+      "id": "E04",
+      "prior": "Sale and Sell could route differently",
+      "correction": "Equivalent alias mapping, block ambiguous legs",
+      "retest": "pass"
+    }
+  ]
+}

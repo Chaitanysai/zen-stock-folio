@@ -1,0 +1,44 @@
+{
+  "phase": "10.9C",
+  "verifiedAt": "2026-12-24T11:05:00Z",
+  "findings": [
+    {
+      "id": "F108-01",
+      "title": "Duplicate identical CSV headers overwrite values",
+      "coverage": "NOT VERIFIABLE",
+      "evidence": "Zero duplicate headers exist in any of the 6 tables across Groww (Trade Level realised/unrealised, Scrip Level realised/unrealised) or Zerodha (Equity, Other Debits and Credits). Remains a confirmed synthetic CSV P2 defect."
+    },
+    {
+      "id": "F108-02",
+      "title": "Incorrect template routing (ISIN causes statement fallback)",
+      "coverage": "PARTIALLY VERIFIABLE",
+      "evidence": "Both real multi-sheet broker workbooks correctly route to statementImport.ts (not template CSV). However, this does not contradict F108-02 for single-sheet ZenFolio template CSVs that happen to include an ISIN column."
+    },
+    {
+      "id": "F108-03",
+      "title": "Contradictory Sold Profit / Sold Loss labels",
+      "coverage": "PARTIALLY VERIFIABLE",
+      "evidence": "Neither workbook contains a Status text column ('Sold Profit'/'Sold Loss'). Instead, statementImport.ts derives status from buy/sell prices via resolveClosedStatus: Groww venue=NSE produced 138 Sold Profit, 208 Sold Loss, 2 Sold (break-even SAKUMA/IFCI), and 1 Active (HEROMOTORS). Real data confirms break-even trades occur in live Groww statements (3 rows including rights issue) and validates preserving 'Sold'."
+    },
+    {
+      "id": "F108-04",
+      "title": "INDmoney synchronization and break-even classification",
+      "coverage": "DEFERRED",
+      "evidence": "Explicitly out of scope for Phase 10.9C. INDmoney deferred; owner intends to manage the single holding manually."
+    },
+    {
+      "id": "F108-05",
+      "title": "Conflicting stored opening trade identities",
+      "coverage": "NOT VERIFIABLE",
+      "evidence": "Neither Groww nor Zerodha P&L workbook contains tradeId, orderId, or executionId columns."
+    }
+  ],
+  "newRealDataFindingsDiscovered": [
+    { "id": "R109C-01", "severity": "P1/P2 (import completeness)", "broker": "zerodha", "summary": "Auto-detect returns 'unknown' on real filename pnl-***099.xlsx (0 preview rows until manual broker selection)." },
+    { "id": "R109C-02", "severity": "P1 (silent holdings loss)", "broker": "zerodha", "summary": "Open positions (TEMPSENS 80 open, SILVERBEES 122 open; ₹80,219.74 cost, ₹65,076.70 MV, -₹15,143.04 unrealised) are completely dropped because 'Open Quantity', 'Open Value', 'Previous Closing Price', and 'Unrealized P&L' are unmapped." },
+    { "id": "R109C-03", "severity": "P1 (false-positive holding exclusion)", "broker": "groww", "summary": "HEROMOTORS (144 open + 9 closed delivery, same buyDate/buyPrice) triggers ambiguous-overlap inside reconcileLots on already-separated P&L sections, dropping the sole open Groww holding (₹21,951.36 cost, ₹14,561.28 MV)." },
+    { "id": "R109C-04", "severity": "P2 (historical/corporate-action ISIN gap)", "broker": "groww", "summary": "19 realised rows across 6 ISINs (₹2,225.05 P&L: rights issue, renamed, pre-split ISINs) skipped even with venue='NSE' because missing from static listing map." },
+    { "id": "R109C-05", "severity": "P2 (semantic mis-mapping)", "broker": "groww", "summary": "'Unrealised P&L' header maps to realizedPnl on closed:false open lots (statementImport.ts:196-197,467)." },
+    { "id": "R109C-06", "severity": "P2 (standalone edge case)", "broker": "groww", "summary": "Standalone Scrip Level row 49 (INE549A20018 rights issue, buy=0, sell=0) contains literal Excel #NUM! error cell (I49) and is misclassified as open (closed=false)." }
+  ]
+}

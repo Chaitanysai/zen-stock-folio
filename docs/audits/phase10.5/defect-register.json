@@ -1,0 +1,107 @@
+[
+  {
+    "id": "F104-01",
+    "priority": "P1",
+    "status": "FIXED — ENGINEERING VERIFIED",
+    "rootCause": "Dated batch guard skipped both parsed Zerodha records.",
+    "before": "RELIANCE 10 counted at 120, gain 200.",
+    "correction": "Check compatible entry evidence without inventing dates. Scope by broker, account, instrument, listing and available ISIN.",
+    "after": "Both rows visible. No confirmed opening. Recorded sale remains history.",
+    "tests": "Undated partial and equal, distinct undated orders, linked sales, reversal, repeated import and isolation.",
+    "files": [
+      "src/lib/portfolio/positions.ts",
+      "src/lib/portfolio/positions.test.ts",
+      "src/pages/Index.tsx"
+    ],
+    "evidence": "financial-regression.json",
+    "rendered": [
+      "final-light/views.json",
+      "final-dark/views.json"
+    ],
+    "limitations": "Synthetic data only. See REMEDIATION-REPORT.md for scope and remaining gates."
+  },
+  {
+    "id": "F104-02",
+    "priority": "P1",
+    "status": "FIXED — ENGINEERING VERIFIED",
+    "rootCause": "Each opening independently selected the same matching sale.",
+    "before": "TWIN opening indexes 16 and 17 both superseded by 18.",
+    "correction": "Evaluate all candidate openings per sale and cumulative capacity per opening. Confirm unique supported allocations only.",
+    "after": "Two review rows, one historical sale of ten, zero allocated, neither opening marked closed.",
+    "tests": "Twin lots, two sales, distinct parents, partial, full, excess, duplicate, replay and permutations.",
+    "files": [
+      "src/lib/portfolio/positions.ts",
+      "src/lib/portfolio/positions.test.ts",
+      "src/pages/Index.tsx"
+    ],
+    "evidence": "quantity-conservation.json",
+    "rendered": [
+      "final-light/views.json",
+      "final-dark/views.json"
+    ],
+    "limitations": "Synthetic data only. See REMEDIATION-REPORT.md for scope and remaining gates."
+  },
+  {
+    "id": "F104-03",
+    "priority": "P2",
+    "status": "FIXED — ENGINEERING VERIFIED",
+    "rootCause": "Raw quantity drove monetary values while a boolean described inclusion.",
+    "before": "JPL 10 marked Yes, open value 1200. Raw Yes subtotal 7250 against 6770.",
+    "correction": "Share typed cells between formats. Preserve original raw fields, derive effective open amounts from the reconciled row and label inclusion.",
+    "after": "JPL original 10, effective 6, closed 4, Partial, open value 720. Both modes total 5570.",
+    "tests": "Both serializers, signed native values, missing price and basis, raw/reconciled read-back over 24 input records.",
+    "files": [
+      "src/components/ExportPortfolio.tsx",
+      "src/components/ExportPortfolio.test.tsx"
+    ],
+    "evidence": "raw-export-verification.json",
+    "rendered": [
+      "final-light/views.json",
+      "final-dark/views.json"
+    ],
+    "limitations": "Synthetic data only. See REMEDIATION-REPORT.md for scope and remaining gates."
+  },
+  {
+    "id": "F104-04",
+    "priority": "P2",
+    "status": "FIXED — ENGINEERING VERIFIED",
+    "rootCause": "Unknown parent keys had no validation and only the first sale revision survived.",
+    "before": "Missing parent confirmed ten. Same execution for seven and five left three.",
+    "correction": "Validate parent existence, scope, uniqueness and conflicting IDs. Retain distinct sale revisions for review, skip exact replays.",
+    "after": "No active balance or realised result for DANGLING or REVISION. Stored originals visible.",
+    "tests": "Invalid, foreign, ambiguous and missing parent, conflicting execution, distinct sales, correction and replay.",
+    "files": [
+      "src/lib/portfolio/positions.ts",
+      "src/lib/portfolio/positions.test.ts",
+      "src/pages/Index.tsx",
+      "src/components/ExportPortfolio.tsx"
+    ],
+    "evidence": "cross-surface-reconciliation.json",
+    "rendered": [
+      "final-light/views.json",
+      "final-dark/views.json"
+    ],
+    "limitations": "Synthetic data only. See REMEDIATION-REPORT.md for scope and remaining gates."
+  },
+  {
+    "id": "F104-05",
+    "priority": "P2",
+    "status": "FIXED — ENGINEERING VERIFIED",
+    "rootCause": "Aggregate omission count had one generic price/rate caption.",
+    "before": "Priced BASIS lot incorrectly described as missing a price or rate.",
+    "correction": "Classify missing cost, quote, exit, rate and quantity from actual inputs. Pass reconciliation exceptions to combined chart.",
+    "after": "One missing price and one unknown basis. Invalid lineage and overlap shown. Eligible computations unchanged.",
+    "tests": "Rendered charts with basis, price and FX omissions, realised wins/losses, empty states, over-closure, lineage and separate F&O checks.",
+    "files": [
+      "src/pages/Index.tsx",
+      "src/components/dashboard/PnlCharts.tsx",
+      "src/components/dashboard/PnlCharts.test.tsx"
+    ],
+    "evidence": "chart-classification.json",
+    "rendered": [
+      "final-light/views.json",
+      "final-dark/views.json"
+    ],
+    "limitations": "Synthetic data only. See REMEDIATION-REPORT.md for scope and remaining gates."
+  }
+]

@@ -1,0 +1,29 @@
+{
+  "gates": {
+    "Anti-AI-Slop": [
+      "PASS",
+      "Qualitative review of existing application-specific UI, labels, controls and actual reconciled values. Visual defects separately deducted. No human sign-off."
+    ],
+    "Financial integrity": [
+      "FAIL",
+      "Two reproducible P1 outcomes across imports."
+    ],
+    "Security clearance within tested scope": [
+      "PASS",
+      "No runtime audit findings or observed secret exposure. Limited to reviewed paths, no live security certification. Development issues and omitted rules integration separately disclosed."
+    ],
+    "Repository preservation": [
+      "PASS",
+      "3464 earlier paths, all 2734 starting status entries and six external inputs verified."
+    ],
+    "OpenSpec governance": [
+      "FAIL",
+      "Seven passed, six failed. No explicit owner waiver for acceptance."
+    ],
+    "Zero unresolved P0/P1": [
+      "FAIL",
+      "Two P1, no P0 observed."
+    ]
+  },
+  "allPassed": false
+}

@@ -1,0 +1,5 @@
+{
+  "ms": 162099,
+  "exit": 0,
+  "command": "node node_modules/eslint/bin/eslint.js ."
+}

@@ -95,8 +95,15 @@ export const stubUpstreamRoutes = (
   return fetchMock;
 };
 
+/**
+ * In-memory KV stub. A batch (array) read returns every stored entry as a
+ * `Map`, as the existing batch-reading handlers expect; a single-string read
+ * returns that entry's value or null, which the per-month index-history cache
+ * relies on.
+ */
 export const kvBinding = (entries: Record<string, unknown> = {}) => ({
-  get: vi.fn(async (_keys: string[], _opts?: unknown) => {
+  get: vi.fn(async (keys: string | string[], _opts?: unknown) => {
+    if (typeof keys === "string") return keys in entries ? entries[keys] : null;
     const map = new Map<string, unknown>();
     for (const [key, value] of Object.entries(entries)) {
       map.set(key, value);

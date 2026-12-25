@@ -1,0 +1,115 @@
+{
+ "runs": 987,
+ "capacityAndSupersessionFailures": [],
+ "invalidEvidence": [
+  {
+   "id": 981,
+   "name": "undated template pair",
+   "errors": [
+    "allocated expected 0"
+   ],
+   "limits": [],
+   "observed": {
+    "open": [],
+    "sales": 1,
+    "allocated": 10,
+    "issues": [
+     "superseded"
+    ],
+    "realised": 300
+   }
+  },
+  {
+   "id": 982,
+   "name": "undated template pair",
+   "errors": [
+    "allocated expected 0"
+   ],
+   "limits": [],
+   "observed": {
+    "open": [],
+    "sales": 1,
+    "allocated": 10,
+    "issues": [
+     "superseded"
+    ],
+    "realised": 300
+   }
+  },
+  {
+   "id": 983,
+   "name": "undated template pair",
+   "errors": [
+    "allocated expected 0"
+   ],
+   "limits": [],
+   "observed": {
+    "open": [],
+    "sales": 1,
+    "allocated": 10,
+    "issues": [
+     "superseded"
+    ],
+    "realised": 300
+   }
+  },
+  {
+   "id": 984,
+   "name": "invalid stored direction",
+   "errors": [
+    "allocated expected 0",
+    "sales expected 0",
+    "realised expected 0"
+   ],
+   "limits": [],
+   "observed": {
+    "open": [
+     6
+    ],
+    "sales": 1,
+    "allocated": 4,
+    "issues": [],
+    "realised": 120
+   }
+  },
+  {
+   "id": 985,
+   "name": "invalid stored direction",
+   "errors": [
+    "allocated expected 0",
+    "sales expected 0",
+    "realised expected 0"
+   ],
+   "limits": [],
+   "observed": {
+    "open": [
+     6
+    ],
+    "sales": 1,
+    "allocated": 4,
+    "issues": [],
+    "realised": 120
+   }
+  },
+  {
+   "id": 986,
+   "name": "invalid stored direction",
+   "errors": [
+    "allocated expected 0",
+    "sales expected 0",
+    "realised expected 0"
+   ],
+   "limits": [],
+   "observed": {
+    "open": [
+     6
+    ],
+    "sales": 1,
+    "allocated": 4,
+    "issues": [],
+    "realised": 120
+   }
+  }
+ ],
+ "note": "Numeric edge capacities are necessary but cannot establish whether an edge represents a genuine sale."
+}

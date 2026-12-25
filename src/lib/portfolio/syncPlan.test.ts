@@ -860,4 +860,49 @@ describe("buildSyncPlan", () => {
     expect(second.nextSnapshot.stocks.find((row) => row.ticker === "INFY")?.notes).toEqual({ tradeReason: "open thesis" });
     expect(second.nextSnapshot.stocks.find((row) => row.ticker === "SBIN")?.notes).toEqual({ tradeReason: "closed thesis" });
   });
+
+  it("leaves entryDate blank with acquisitionDateKnown false when no BUY fill matches (F106-02)", () => {
+    const plan = buildSyncPlan({
+      snapshot: snapshot(),
+      snapshotUpdateTime: "t",
+      holdings: [holding({ ticker: "NODATE", brokerRef: "NSE:NODATE" })],
+      unmatched: [],
+      fills: [],
+      now: NOW,
+    });
+    const row = plan.nextSnapshot.stocks[0];
+    expect(row.entryDate).toBe("");
+    expect(row.acquisitionDateKnown).toBe(false);
+    expect(plan.preview.warnings.join(" ")).toMatch(/unknown/i);
+  });
+
+  it("explicitly preserves snapshot.ledger without relying on WeakSet or trades identity", () => {
+    const evidenceLedger = {
+      version: 1 as const,
+      statements: [{
+        id: JSON.stringify(["hash", "zerodha", "NSE", "quarantine"]),
+        broker: "zerodha",
+        venue: "NSE",
+        route: "quarantine" as const,
+        payload: JSON.stringify([{
+          sheet: "Equity",
+          header: 1,
+          columns: [{ raw: "CashOut", key: "cashout", field: null, meaning: "unsupported" }],
+          rows: [{ number: 2, values: [291], kind: "UNKNOWN", errors: ["Unsupported"] }],
+        }]),
+      }],
+    };
+    const frozen = JSON.stringify(evidenceLedger);
+    const plan = buildSyncPlan({
+      snapshot: snapshot({ ledger: evidenceLedger, trades: [] }),
+      snapshotUpdateTime: "t",
+      holdings: [holding()],
+      unmatched: [],
+      fills: [fill()],
+      now: NOW,
+    });
+    expect(plan.nextSnapshot.ledger).toBe(evidenceLedger);
+    expect(JSON.stringify(evidenceLedger)).toBe(frozen);
+    assertNoUndefined(plan);
+  });
 });

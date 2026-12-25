@@ -1,0 +1,6 @@
+{
+  "nulCsvRejected": true,
+  "badZipRejected": true,
+  "oversizedRejected": true,
+  "formulaNeutralized": true
+}

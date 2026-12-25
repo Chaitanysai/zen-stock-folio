@@ -1,0 +1,51 @@
+{
+  "phase": "10.9F-Stage1",
+  "verifiedAt": "2026-12-24T12:00:00Z",
+  "branch": "release/zenfolio-c2",
+  "expectedBranch": "release/zenfolio-c2",
+  "head": "d884a58729435e906b24c9399b264dc665ff2c46",
+  "expectedHead": "d884a58729435e906b24c9399b264dc665ff2c46",
+  "stagedCount": 0,
+  "gitStatusShortLines": 167,
+  "phase109dSourceAndTestFiles": [
+    "src/components/ExportPortfolio.tsx",
+    "src/components/ImportTradesDialog.tsx",
+    "src/data/sampleData.ts",
+    "src/lib/portfolio/csvImport.ts",
+    "src/lib/portfolio/positions.test.ts",
+    "src/lib/portfolio/positions.ts",
+    "src/lib/portfolio/transactionContract.test.ts",
+    "src/lib/portfolio/transactionContract.ts",
+    "src/lib/portfolio/workbookCells.ts",
+    "src/lib/statement109d.test.ts",
+    "src/lib/statementImport.test.ts",
+    "src/lib/statementImport.ts",
+    "src/pages/Index.tsx"
+  ],
+  "phase109dManifestCheck": {
+    "totalEntries": 78,
+    "matched": 77,
+    "expectedSelfOmittedHashEntry": "docs/audits/phase10.9d/changed-path-manifest.json",
+    "unexpectedDrift": []
+  },
+  "phase109eEndCheck": {
+    "checked": 3312,
+    "drift": [],
+    "branch": "release/zenfolio-c2",
+    "head": "d884a58729435e906b24c9399b264dc665ff2c46",
+    "staged": 0
+  },
+  "originalWorkbooksMatched": {
+    "zerodha_pnl_masked": { "sha256": "ea4734bf7733056b21fa67281faf345a79bad5d9d356d1cf411160271cbdbad8", "match": true },
+    "groww_pnl_masked": { "sha256": "e9369c82cbab3bea175495cb15256aa1d6b2e8fde161b6a92156e59158875fce", "match": true }
+  },
+  "sanitizedFixturesMatched": {
+    "groww-trade-level.sanitized.json": true,
+    "groww-scrip-level.sanitized.json": true,
+    "zerodha-equity.sanitized.json": true,
+    "source-row-mapping.protected.json": true
+  },
+  "recoveredPaths": 220,
+  "baselinePaths": 2127,
+  "checkpointPass": true
+}

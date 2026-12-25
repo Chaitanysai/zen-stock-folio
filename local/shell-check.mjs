@@ -168,8 +168,8 @@ try{
   await dismiss('Add Trade')
   for(const width of [1440,1024,768,390,320]){
     await resize(width,900)
-    for(const name of ['Holdings','Trades','History','Journal','Charts','Sectors','Performance','Watchlist','Alerts','News Feed','AI Insights','Export','Dashboard'])await nav(name)
-    console.log('13 sections',width)
+    for(const name of ['Holdings','Trades','History','Journal','Charts','Sectors','Performance','Market Calendar','Watchlist','Alerts','News Feed','AI Insights','Brokers','Export','Dashboard'])await nav(name)
+    console.log('15 sections',width)
   }
   await p.goto(origin+'/?section=trades&subtab=fno')
   await title('Trades')

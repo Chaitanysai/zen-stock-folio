@@ -1,0 +1,261 @@
+{
+  "phase": "10.9H-stage1",
+  "generatedAt": "2026-12-25T14:52:09.0291793+05:30",
+  "repository": "E:/workspace/ZenFolio-V2-Release",
+  "branch": "release/zenfolio-c2",
+  "head": "d884a58729435e906b24c9399b264dc665ff2c46",
+  "expectedHead": "d884a58729435e906b24c9399b264dc665ff2c46",
+  "headMatches": true,
+  "branchMatches": true,
+  "staged": "",
+  "stagedEmpty": true,
+  "modifiedTrackedCount": 69,
+  "untrackedEntriesBeforeStage1": 99,
+  "untrackedFilesBeforeStage1": 2930,
+  "gitVisibleFilesBeforeStage1": 3435,
+  "stage1NewEvidenceFiles": true,
+  "stage2ArtifactCount": 117,
+  "stage2Unchanged": true,
+  "stage3ArtifactCount": 121,
+  "archiveChecks": [
+    {
+      "index": 0,
+      "path": "E:/workspace/ZenFolio-V2-Release/docs/audits/phase10.3/phase10.3-evidence.zip",
+      "type": "zip",
+      "sha256": "6917ac86667430529ff103ec0cfcba6daf32979ac888eae42288a72d354f3d1a",
+      "expected": "6917ac86667430529ff103ec0cfcba6daf32979ac888eae42288a72d354f3d1a",
+      "matches": true
+    },
+    {
+      "index": 1,
+      "path": "E:/workspace/ZenFolio-V2-Release/docs/audits/phase10.4/phase10.4-evidence.zip",
+      "type": "zip",
+      "sha256": "77d228b2893a8d955ef570e70caf28ebcfec98c92224795bbcbe9d9e29d28a16",
+      "expected": "77d228b2893a8d955ef570e70caf28ebcfec98c92224795bbcbe9d9e29d28a16",
+      "matches": true
+    },
+    {
+      "index": 2,
+      "path": "E:/Projects/Zen-Stock-Folio/assistzf-b1-patch-backup/assistzf-b1-final.patch",
+      "type": "patch",
+      "sha256": "0457cf383668008bdba7c2a89c028f6e53c2c07074aba938c58914e0fad93cff",
+      "expected": "0457cf383668008bdba7c2a89c028f6e53c2c07074aba938c58914e0fad93cff",
+      "matches": true
+    },
+    {
+      "index": 3,
+      "path": "E:/Projects/Zen-Stock-Folio/assistzf-b1-patch-backup/stage1.patch",
+      "type": "patch",
+      "sha256": "d662c28aedcd46ad218aef26d1613c55d7dd3af4925ea9ae7941920f29fb665d",
+      "expected": "d662c28aedcd46ad218aef26d1613c55d7dd3af4925ea9ae7941920f29fb665d",
+      "matches": true
+    },
+    {
+      "index": 4,
+      "path": "E:/Projects/Zen-Stock-Folio/assistzf-b1-patch-backup/stage2.patch",
+      "type": "patch",
+      "sha256": "7fdc88275cf24b1add73cd3adb41f2fb5c9edfc397a2947436f8f0dc6cea2df2",
+      "expected": "7fdc88275cf24b1add73cd3adb41f2fb5c9edfc9397a2947436f8f0dc6cea2df2",
+      "matches": false
+    },
+    {
+      "index": 5,
+      "path": "E:/Projects/Zen-Stock-Folio/assistzf-b1-patch-backup/stage3a.patch",
+      "type": "patch",
+      "sha256": "bcdd03096a21a305ca87392ba3668cd38be949d093d4b995822d2b1b43616cf4",
+      "expected": "bcdd03096a21a305ca87392ba3668cd38be949d093d4b995822d2b1b43616cf4",
+      "matches": true
+    },
+    {
+      "index": 6,
+      "path": "E:/Projects/Zen-Stock-Folio/assistzf-b1-patch-backup/stage3b.patch",
+      "type": "patch",
+      "sha256": "55749689505d3cb391dacff39328ad96e854cefb84ebaeb80348df3f79310394",
+      "expected": "55749689505d3cb391dacff39328ad96e854cefb84ebaeb80348df3f79310394",
+      "matches": true
+    },
+    {
+      "index": 7,
+      "path": "E:/Projects/Zen-Stock-Folio/assistzf-b1-patch-backup/stage4.patch",
+      "type": "patch",
+      "sha256": "678f61e36da04ffc2a563991a140e2712e4f9a8cdc7f5ef81252f90df609b323",
+      "expected": "678f61e36da04ffc2a563991a140e2712e4f9a8cdc7f5ef81252f90df609b323",
+      "matches": true
+    },
+    {
+      "index": 8,
+      "path": "E:/Projects/Zen-Stock-Folio/assistzf-b1-patch-backup/stage5.patch",
+      "type": "patch",
+      "sha256": "42b56bc4de7112b366e205d613f9d6b486ff588989233628bc67bda617476aaf",
+      "expected": "42b56bc4de7112b366e205d613f9d6b486ff588989233628bc67bda617476aaf",
+      "matches": true
+    },
+    {
+      "index": 9,
+      "path": "E:/Projects/Zen-Stock-Folio/assistzf-b1-patch-backup/stage5b.patch",
+      "type": "patch",
+      "sha256": "0457cf383668008bdba7c2a89c028f6e53c2c07074aba938c58914e0fad93cff",
+      "expected": "0457cf383668008bdba7c2a89c028f6e53c2c07074aba938c58914e0fad93cff",
+      "matches": true
+    },
+    {
+      "index": 10,
+      "path": "E:/Projects/Zen-Stock-Folio/worktrees/ui-ux-preserved-20261109-171422-uncommitted.patch",
+      "type": "patch",
+      "sha256": "7e61cff6b365319d4958e9c3ddac7b90214c3d097bfe7f4ef17011a5fbc01fc6",
+      "expected": "7e61cff6b365319d4958e9c3ddac7b90214c3d097bfe7f4ef17011a5fbc01fc6",
+      "matches": true
+    },
+    {
+      "index": 11,
+      "path": "E:/Projects/zen-stock-folio-phase1-acceptance/_worker.bundle",
+      "type": "bundle",
+      "sha256": "88b47698ba662cbf80a7253f5b26326479a5dfcebdeb2d5b6cfa715ec7cc9863",
+      "expected": "88b47698ba662cbf80a7253f5b26326479a5dfcebdeb2d5b6cfa715ec7cc9863",
+      "matches": true
+    }
+  ],
+  "allArchiveHashesMatch": false,
+  "archiveDiscrepancy": {
+    "path": "E:/Projects/Zen-Stock-Folio/assistzf-b1-patch-backup/stage2.patch",
+    "expectedInPhase109aInventory": "7fdc88275cf24b1add73cd3adb41f2fb5c9edfc9397a2947436f8f0dc6cea2df2",
+    "actualSha256": "7fdc88275cf24b1add73cd3adb41f2fb5c9edfc397a2947436f8f0dc6cea2df2",
+    "matchesOwnManifest": true,
+    "matchesStage2Checkpoint": true,
+    "note": "Not modified by this investigation. The 10.9A inventory expected value differs in one hex digit from both the file on disk and the sibling stage2.manifest.sha256. Pre-existing discrepancy in historical audit evidence."
+  },
+  "protectedInputChecks": [
+    {
+      "id": "SAN-GROWW-TL-109C",
+      "path": "C:\\Users\\chait\\AppData\\Local\\Temp\\zenfolio-phase-10.9c\\sanitized-fixtures\\groww-trade-level.sanitized.json",
+      "expected": "96e57e4a41d004446bf8ea34e30f57a6690be75d37f66091b1fba9439fd43ced",
+      "current": "96e57e4a41d004446bf8ea34e30f57a6690be75d37f66091b1fba9439fd43ced",
+      "matches": true
+    },
+    {
+      "id": "SAN-GROWW-SL-109C",
+      "path": "C:\\Users\\chait\\AppData\\Local\\Temp\\zenfolio-phase-10.9c\\sanitized-fixtures\\groww-scrip-level.sanitized.json",
+      "expected": "502ee0e8cdec1a6f4866dbe90ff8ea80140371dddfbbe2912a4e8547a52ec2da",
+      "current": "502ee0e8cdec1a6f4866dbe90ff8ea80140371dddfbbe2912a4e8547a52ec2da",
+      "matches": true
+    },
+    {
+      "id": "SAN-ZERODHA-EQ-109C",
+      "path": "C:\\Users\\chait\\AppData\\Local\\Temp\\zenfolio-phase-10.9c\\sanitized-fixtures\\zerodha-equity.sanitized.json",
+      "expected": "0160e53ebb512d59782791945110cd83361944bdc80865db361a1ed55705f750",
+      "current": "0160e53ebb512d59782791945110cd83361944bdc80865db361a1ed55705f750",
+      "matches": true
+    },
+    {
+      "id": "MAP-SOURCE-ROWS-109C",
+      "path": "C:\\Users\\chait\\AppData\\Local\\Temp\\zenfolio-phase-10.9c\\sanitized-fixtures\\source-row-mapping.protected.json",
+      "expected": "6722329c61b9ee8afafadb6b1b9d0ec434985a88a10887a4af731f148eb05d5a",
+      "current": "6722329c61b9ee8afafadb6b1b9d0ec434985a88a10887a4af731f148eb05d5a",
+      "matches": true
+    },
+    {
+      "id": "GROWW-ORIGINAL",
+      "path": "C:/Users/chait/.gemini/antigravity/brain/25794a57-dfa4-4d2d-ae5c-196dd65fc95a/.user_uploaded/media_1798109848679_cfb27fab.xlsx",
+      "expected": "e9369c82cbab3bea175495cb15256aa1d6b2e8fde161b6a92156e59158875fce",
+      "current": "e9369c82cbab3bea175495cb15256aa1d6b2e8fde161b6a92156e59158875fce",
+      "matches": true
+    },
+    {
+      "id": "ZERODHA-ORIGINAL",
+      "path": "C:/Users/chait/.gemini/antigravity/brain/25794a57-dfa4-4d2d-ae5c-196dd65fc95a/.user_uploaded/media_1798109848679_84100552.xlsx",
+      "expected": "ea4734bf7733056b21fa67281faf345a79bad5d9d356d1cf411160271cbdbad8",
+      "current": "ea4734bf7733056b21fa67281faf345a79bad5d9d356d1cf411160271cbdbad8",
+      "matches": true
+    }
+  ],
+  "allProtectedInputsMatch": true,
+  "originalWorkbookChecks": [
+    {
+      "id": "GROWW-ORIGINAL",
+      "path": "C:/Users/chait/.gemini/antigravity/brain/25794a57-dfa4-4d2d-ae5c-196dd65fc95a/.user_uploaded/media_1798109848679_cfb27fab.xlsx",
+      "expected": "e9369c82cbab3bea175495cb15256aa1d6b2e8fde161b6a92156e59158875fce",
+      "current": "e9369c82cbab3bea175495cb15256aa1d6b2e8fde161b6a92156e59158875fce",
+      "matches": true
+    },
+    {
+      "id": "ZERODHA-ORIGINAL",
+      "path": "C:/Users/chait/.gemini/antigravity/brain/25794a57-dfa4-4d2d-ae5c-196dd65fc95a/.user_uploaded/media_1798109848679_84100552.xlsx",
+      "expected": "ea4734bf7733056b21fa67281faf345a79bad5d9d356d1cf411160271cbdbad8",
+      "current": "ea4734bf7733056b21fa67281faf345a79bad5d9d356d1cf411160271cbdbad8",
+      "matches": true
+    }
+  ],
+  "modifiedTrackedPaths": [
+    "docs/HANDOFF.md",
+    "docs/UX_ISSUE_REGISTER.md",
+    "functions/api/_lib/log.ts",
+    "functions/api/_lib/ratelimit.ts",
+    "functions/api/_lib/testHelpers.ts",
+    "functions/api/_lib/types.ts",
+    "functions/api/ai.ts",
+    "local/seed.mjs",
+    "local/services.mjs",
+    "local/shell-check.mjs",
+    "package-lock.json",
+    "package.json",
+    "scripts/market-data/build-isin-map.ts",
+    "src/App.tsx",
+    "src/components/AIInsights.tsx",
+    "src/components/AddTransactionDialog.test.ts",
+    "src/components/AddTransactionDialog.tsx",
+    "src/components/ApplicationShell.tsx",
+    "src/components/BrokerSyncCard.tsx",
+    "src/components/DashboardStats.tsx",
+    "src/components/EditTransactionDialog.tsx",
+    "src/components/ExportPortfolio.tsx",
+    "src/components/FnOTable.test.tsx",
+    "src/components/FnOTable.tsx",
+    "src/components/ImportTradesDialog.tsx",
+    "src/components/PortfolioCharts.test.tsx",
+    "src/components/PortfolioCharts.tsx",
+    "src/components/PortfolioHistoryPanel.tsx",
+    "src/components/PortfolioTable.test.tsx",
+    "src/components/PortfolioTable.tsx",
+    "src/components/PriceAlerts.test.tsx",
+    "src/components/PriceAlerts.tsx",
+    "src/components/RiskAnalysis.tsx",
+    "src/components/SectorDiversification.tsx",
+    "src/components/StockNewsFeed.tsx",
+    "src/components/SymbolSearch.tsx",
+    "src/components/TradeAnalytics.tsx",
+    "src/components/TradeHistory.tsx",
+    "src/components/TradeStrategyTable.test.tsx",
+    "src/components/TradeStrategyTable.tsx",
+    "src/components/transactionForm.ts",
+    "src/data/sampleData.ts",
+    "src/hooks/useThemeSwitch.ts",
+    "src/index.css",
+    "src/lib/dashboard/presentation.ts",
+    "src/lib/data/firestorePortfolioStore.test.ts",
+    "src/lib/data/parseSnapshot.test.ts",
+    "src/lib/data/parseSnapshot.ts",
+    "src/lib/financialIntegrity.ts",
+    "src/lib/market/marketStatus.test.ts",
+    "src/lib/market/nseHolidays.ts",
+    "src/lib/portfolio/calculations.ts",
+    "src/lib/portfolio/csvImport.test.ts",
+    "src/lib/portfolio/csvImport.ts",
+    "src/lib/portfolio/manual.test.ts",
+    "src/lib/portfolio/manual.ts",
+    "src/lib/portfolio/syncPlan.test.ts",
+    "src/lib/portfolio/syncPlan.ts",
+    "src/lib/portfolio/valuation.test.ts",
+    "src/lib/portfolio/valuation.ts",
+    "src/lib/sections.test.ts",
+    "src/lib/sections.ts",
+    "src/lib/trading.ts",
+    "src/main.tsx",
+    "src/pages/Index.test.tsx",
+    "src/pages/Index.tsx",
+    "src/styles/c2.css",
+    "src/styles/dashboard.css",
+    "src/styles/shell.css"
+  ],
+  "pass": true,
+  "passNote": "All 3435 files recorded by the Stage 3 checkpoint retain identical SHA-256; the 69 modified tracked paths are identical to the Stage 3 snapshot; the only new files are the 102 Stage 3 evidence files and this investigation folder. One pre-existing archive inventory hash discrepancy is disclosed, not repaired."
+}

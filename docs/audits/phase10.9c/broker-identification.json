@@ -1,0 +1,38 @@
+{
+  "phase": "10.9C",
+  "verifiedAt": "2026-12-24T11:05:00Z",
+  "brokers": [
+    {
+      "broker": "zerodha",
+      "maskedClientId": "***099",
+      "statementType": "Equity P&L Statement (aggregate symbol-level + Other Debits and Credits)",
+      "statementPeriod": "2023-12-01 to 2026-12-24",
+      "currency": "INR",
+      "generatorApplication": "Go Excelize (from docProps/app.xml)",
+      "coreXmlTimestamps": "2006-09-16T00:00:00Z (Excelize default template epoch)",
+      "identifyingMarkers": [
+        "Sheet names: 'Equity', 'Other Debits and Credits'",
+        "Banner: 'Client ID' (***099), 'P&L Statement for Equity from ... to ...'",
+        "Charge heads suffixed with ' - Z' (e.g., 'Brokerage - Z', 'Securities Transaction Tax - Z')",
+        "Embedded PNG logo in xl/media/image1.png (12,448 bytes) via drawing1.xml and drawing2.xml"
+      ],
+      "v2AutoDetectResult": "unknown (fails with real filename pnl-***099.xlsx; succeeds only when filename contains 'zerodha')"
+    },
+    {
+      "broker": "groww",
+      "maskedClientName": "[REDACTED_CLIENT_NAME]",
+      "maskedUcc": "****6467",
+      "statementType": "Stocks P&L Report (Trade Level realised/unrealised lots + Scrip Level per-ISIN aggregates)",
+      "statementPeriod": "2023-11-01 to 2026-12-23",
+      "currency": "INR",
+      "generatorApplication": "Apache POI (from docProps/app.xml)",
+      "coreXmlCreated": "2026-12-24T10:49:26Z",
+      "identifyingMarkers": [
+        "Sheet names: 'Trade Level', 'Scrip Level'",
+        "Banner: 'Name', 'Unique Client Code', 'P&L Statement for stocks from ... TO ...'",
+        "Footer disclaimer naming 'Groww Invest Tech Private Limited (Groww)'"
+      ],
+      "v2AutoDetectResult": "groww (detected automatically)"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "verifiedAt": "2026-12-24T10:09:21.507Z",
+  "branch": "release/zenfolio-c2",
+  "expectedBranch": "release/zenfolio-c2",
+  "head": "d884a58729435e906b24c9399b264dc665ff2c46",
+  "expectedHead": "d884a58729435e906b24c9399b264dc665ff2c46",
+  "stagedCount": 0,
+  "gitStatusCount": 164,
+  "recoveredTotal": 220,
+  "recoveredMissing": [],
+  "baselineTotal": 2127,
+  "baselineMissing": [],
+  "phase107ScopedFilesVerified": 39,
+  "unexpectedChangesSincePhase108": [],
+  "phase108TopLevelFileCount": 44,
+  "historical164ExclusionManifestAvailable": false,
+  "preservationPass": true
+}

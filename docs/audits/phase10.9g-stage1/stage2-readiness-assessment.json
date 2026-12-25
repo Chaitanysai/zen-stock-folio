@@ -1,0 +1,14 @@
+{
+  "verdict": "A. ROOT CAUSE IDENTIFIED — READY FOR SEPARATELY AUTHORIZED REMEDIATION.",
+  "basis": "Controlled single-sale toggle and pre-admission compact classification reproduce both P1 failures. Historical behavior is narrower than reported.",
+  "ownerAuthorizationPending": true,
+  "stage2Started": false,
+  "acceptanceGranted": false,
+  "releaseReady": false,
+  "sequence": [
+    "C regression controls",
+    "A deterministic scoped merge",
+    "B explicit classification",
+    "D projection and actual download verification"
+  ]
+}

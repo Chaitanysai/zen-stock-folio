@@ -59,3 +59,9 @@ ZF-AQA-010 | Tooling | 17 duplicate preserved-file lint identities separated in 
 ZF-AQA-011 | ZF-UX-020 | Legacy unavailable marks may signal stops | Open critical C release blocker
 ZF-AQA-012 | ZF-UX-031 | Existing chart aggregation mixes currencies | Open C release blocker
 ZF-AQA-013 | ZF-UX-021 | Repeated signed zero-like axis labels in A2, onset unknown | Open C and D/E
+
+## Phase 9 restoration deferrals · 23 Dec 2026
+
+- H-26 stays deferred. Festival animations need a pause control and a separate accessibility review.
+- H-27 stays deferred. The approved C2 landing page remains in place without the former three.js dependency.
+- H-28 stays deferred. Financial values update immediately. Tilt effects and animated counters remain out of scope.

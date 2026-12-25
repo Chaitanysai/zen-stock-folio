@@ -1,0 +1,67 @@
+{
+  "before": {
+    "digest": "83d6b85b46ba0f521fc066417b798f16db28f8bbefdee3e6947ac96571b56ba5",
+    "records": 410,
+    "units": 202,
+    "basis": 80219.74,
+    "market": 65076.7,
+    "unrealised": -15143.04,
+    "closed": 406,
+    "closedUnits": 19323,
+    "gross": -1621.16,
+    "issues": [
+      [
+        "summary-unresolved",
+        144
+      ],
+      [
+        "ambiguous-overlap",
+        144
+      ]
+    ],
+    "controlledSales": 0
+  },
+  "after": {
+    "digest": "1d8f47d6f09099925def27b3ead114b7780e791b94554a9982b50a5d9233ac9e",
+    "records": 410,
+    "units": 346,
+    "basis": 102171.1,
+    "market": 79637.98,
+    "unrealised": -22533.12,
+    "closed": 406,
+    "closedUnits": 19323,
+    "gross": -1621.16,
+    "issues": [
+      [
+        "summary-corroborated",
+        144
+      ]
+    ],
+    "controlledSales": 2
+  },
+  "untouched": true,
+  "added": 0,
+  "replayAdded": 0,
+  "replayMutation": false,
+  "withoutBalance": false,
+  "otherBrokerEnriches": false,
+  "withoutOpening": {
+    "digest": "8b1d6bbc92385736551fb6151610b1e1303214ce98f421da11a78a2b45c55ea3",
+    "records": 409,
+    "units": 202,
+    "basis": 80219.74,
+    "market": 65076.7,
+    "unrealised": -15143.04,
+    "closed": 406,
+    "closedUnits": 19323,
+    "gross": -1621.16,
+    "issues": [
+      [
+        "summary-unresolved",
+        144
+      ]
+    ],
+    "controlledSales": 2
+  },
+  "pass": true
+}

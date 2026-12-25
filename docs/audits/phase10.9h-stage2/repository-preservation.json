@@ -1,0 +1,34 @@
+{
+  "branch": "release/zenfolio-c2",
+  "head": "d884a58729435e906b24c9399b264dc665ff2c46",
+  "staged": "",
+  "cwd": "E:\\workspace\\ZenFolio-V2-Release",
+  "trackedCount": 69,
+  "trackedEqual": true,
+  "statusCount": 3033,
+  "priorCount": 3435,
+  "priorMismatches": [],
+  "unexpected": [],
+  "historical": [
+    {
+      "stage": 2,
+      "count": 117,
+      "onDisk": 117,
+      "mismatches": []
+    },
+    {
+      "stage": 3,
+      "count": 121,
+      "onDisk": 121,
+      "mismatches": []
+    }
+  ],
+  "inputsMatch": true,
+  "archivesMatch": true,
+  "stage1Count": 27,
+  "baselineFiles": 3564,
+  "stage1Matches": true,
+  "statusUnchangedOutsideEvidence": true,
+  "allBaselineHashesMatch": true,
+  "pass": true
+}

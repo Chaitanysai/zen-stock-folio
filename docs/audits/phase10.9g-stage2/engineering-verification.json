@@ -1,0 +1,180 @@
+{
+  "environment": "Windows, local protected fixture directory supplied as ZF_FIXTURES, offline Chrome with intercepted requests and mocked services",
+  "runs": [
+    {
+      "command": "node node_modules/vitest/vitest.mjs run --no-cache --maxWorkers=2 --reporter=verbose src/lib/statement109d.test.ts -t \"G-E0\"",
+      "exit": 0,
+      "log": "resume-focus.log"
+    },
+    {
+      "command": "node node_modules/vitest/vitest.mjs run --no-cache --maxWorkers=2 --reporter=verbose src/lib/statement109d.test.ts src/lib/statementImport.test.ts src/lib/portfolio/positions src/lib/portfolio/csvImport src/lib/portfolio/transactionContract src/lib/portfolio/workbookGuard src/components/ImportTradesDialog src/components/ExportPortfolio src/lib/data/parseSnapshot.test.ts src/lib/portfolio/valuation.test.ts src/lib/portfolio/pnlCharts.test.ts",
+      "exit": 0,
+      "log": "resume-integrated.log"
+    },
+    {
+      "command": "node docs/audits/phase10.9g-stage2/reader.cjs",
+      "exit": 0,
+      "log": "resume-reader.log"
+    },
+    {
+      "command": "node docs/audits/phase10.9g-stage2/resume.cjs",
+      "exit": 0,
+      "log": "resume-matrices.log"
+    },
+    {
+      "command": "node docs/audits/phase10.9g-stage2/resume.cjs chrome",
+      "exit": 0,
+      "log": "resume-retry.log"
+    },
+    {
+      "command": "node docs/audits/phase10.9g-stage2/resume-records.cjs",
+      "exit": 0,
+      "log": "resume-records-retry.log"
+    },
+    {
+      "command": "node docs/audits/phase10.9g-stage2/resume-sales.cjs",
+      "exit": 0,
+      "log": "resume-sales.log"
+    },
+    {
+      "command": "node node_modules/eslint/bin/eslint.js docs/audits/phase10.9g-stage2/resume.cjs docs/audits/phase10.9g-stage2/resume-records.cjs",
+      "exit": 0,
+      "log": "resume-lint.log"
+    },
+    {
+      "command": "node node_modules/eslint/bin/eslint.js docs/audits/phase10.9g-stage2/resume-sales.cjs",
+      "exit": 0,
+      "log": "resume-sales-lint.log"
+    }
+  ],
+  "integrated": {
+    "passed": 233,
+    "files": 11,
+    "protectedFamiliesMatchedInNewLog": 6
+  },
+  "separate": {
+    "e01": {
+      "total": 41,
+      "passed": 41,
+      "failed": 0
+    },
+    "conservation": {
+      "total": 41,
+      "passed": 41,
+      "failed": 0
+    },
+    "idempotence": {
+      "total": 41,
+      "passed": 41,
+      "failed": 0
+    },
+    "replay": {
+      "total": 41,
+      "passed": 41,
+      "failed": 0
+    },
+    "variants": {
+      "total": 9,
+      "passed": 9,
+      "failed": 0
+    },
+    "e04": {
+      "total": 360,
+      "passed": 360,
+      "failed": 0
+    },
+    "compact": {
+      "total": 24,
+      "passed": 24,
+      "failed": 0
+    },
+    "paired": {
+      "total": 96,
+      "passed": 96,
+      "failed": 0
+    },
+    "e02": {
+      "total": 20,
+      "passed": 20,
+      "failed": 0
+    },
+    "e03": 120,
+    "identityFailures": 0,
+    "collisionRejections": {
+      "total": 12,
+      "passed": 12,
+      "failed": 0
+    },
+    "protected": {
+      "total": 6,
+      "passed": 6,
+      "failed": 0
+    },
+    "oracle": {
+      "units": "346.00",
+      "cost": "102171.10",
+      "market": "79637.98",
+      "unrealised": "-22533.12",
+      "gross": "-1621.16"
+    },
+    "originalSalesComparison": "The Stage 1 scalar control uses 190. Browser and focused compact control use 230. Imported template form must never create 210 exposure."
+  },
+  "matrixComparison": [
+    {
+      "file": "broker-financial-reconciliation.json",
+      "identical": true
+    },
+    {
+      "file": "e01-import-order-results.json",
+      "identical": true
+    },
+    {
+      "file": "persistence-reload-verification.json",
+      "identical": true
+    },
+    {
+      "file": "e01-quantity-conservation.json",
+      "identical": true
+    },
+    {
+      "file": "e01-evidence-preservation.json",
+      "identical": true
+    },
+    {
+      "file": "e04-header-classification-results.json",
+      "identical": true
+    },
+    {
+      "file": "e04-ambiguity-rejection-results.json",
+      "identical": true
+    },
+    {
+      "file": "e02-regression-verification.json",
+      "identical": true
+    },
+    {
+      "file": "e03-regression-verification.json",
+      "identical": true
+    },
+    {
+      "file": "protected-regression-verification.json",
+      "identical": true
+    }
+  ],
+  "downloads": 16,
+  "chromeReloads": 11,
+  "initialFailures": [
+    "resume-browser.log",
+    "resume-records.log"
+  ],
+  "priorBuildOnly": {
+    "command": "node node_modules/vite/bin/vite.js build --outDir docs/audits/phase10.9g-stage2/build-output",
+    "ms": 6699,
+    "exit": 1
+  },
+  "priorLintOnly": {
+    "ms": 162099,
+    "exit": 0,
+    "command": "node node_modules/eslint/bin/eslint.js ."
+  }
+}

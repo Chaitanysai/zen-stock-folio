@@ -1,0 +1,162 @@
+{
+  "generatedAt": "2026-12-24T09:06:01.087Z",
+  "openingFirst": {
+    "sha256": "6cd31911239d8f5b09a9f807a003be83c65d696392e27c65be73596d20063233",
+    "rowsImported": 2,
+    "errors": [],
+    "parsed": [
+      {
+        "ticker": "NODATE",
+        "stockName": "Test",
+        "acquisitionDateKnown": false,
+        "entryPrice": 100,
+        "cmp": 120,
+        "weekHigh52": 120,
+        "weekLow52": 100,
+        "quantity": 10,
+        "status": "Active",
+        "market": "NSE",
+        "currency": "INR",
+        "source": "manual",
+        "importedAt": "2026-12-24T08:00:00.000Z"
+      },
+      {
+        "ticker": "NODATE",
+        "stockName": "Test",
+        "acquisitionDateKnown": false,
+        "entryPrice": 100,
+        "cmp": 120,
+        "weekHigh52": 120,
+        "weekLow52": 100,
+        "quantity": 4,
+        "status": "Sold Profit",
+        "market": "NSE",
+        "currency": "INR",
+        "source": "manual",
+        "exitPrice": 130,
+        "exitDate": "2026-01-04",
+        "importedAt": "2026-12-24T08:00:00.000Z"
+      }
+    ],
+    "summary": {
+      "active": [],
+      "sales": [
+        [
+          "NODATE",
+          4
+        ]
+      ],
+      "allocations": [],
+      "issues": [
+        {
+          "index": 0,
+          "kind": "ambiguous-overlap",
+          "ticker": "NODATE",
+          "historyOnly": false
+        }
+      ],
+      "confirmedValueInr": 0,
+      "pricedCapitalInr": 0,
+      "unrealisedInr": 0,
+      "realisedInr": 120,
+      "combinedInr": 120
+    }
+  },
+  "saleFirst": {
+    "sha256": "8d5637d0c8ad20e585fecffe2702a3f846772ad2730fbb26538539cf65910064",
+    "rowsImported": 2,
+    "errors": [],
+    "parsed": [
+      {
+        "ticker": "NODATE",
+        "stockName": "Test",
+        "acquisitionDateKnown": false,
+        "entryPrice": 100,
+        "cmp": 120,
+        "weekHigh52": 120,
+        "weekLow52": 100,
+        "quantity": 4,
+        "status": "Sold Profit",
+        "market": "NSE",
+        "currency": "INR",
+        "source": "manual",
+        "exitPrice": 130,
+        "exitDate": "2026-01-04",
+        "importedAt": "2026-12-25T08:00:00.000Z"
+      },
+      {
+        "ticker": "NODATE",
+        "stockName": "Test",
+        "acquisitionDateKnown": false,
+        "entryPrice": 100,
+        "cmp": 120,
+        "weekHigh52": 120,
+        "weekLow52": 100,
+        "quantity": 10,
+        "status": "Active",
+        "market": "NSE",
+        "currency": "INR",
+        "source": "manual",
+        "importedAt": "2026-12-25T08:00:00.000Z"
+      }
+    ],
+    "summary": {
+      "active": [],
+      "sales": [
+        [
+          "NODATE",
+          4
+        ]
+      ],
+      "allocations": [],
+      "issues": [
+        {
+          "index": 1,
+          "kind": "ambiguous-overlap",
+          "ticker": "NODATE",
+          "historyOnly": false
+        }
+      ],
+      "confirmedValueInr": 0,
+      "pricedCapitalInr": 0,
+      "unrealisedInr": 0,
+      "realisedInr": 120,
+      "combinedInr": 120
+    }
+  },
+  "sparseXlsx": {
+    "openingFirstRows": 2,
+    "saleFirstRows": 2,
+    "identicalRecords": true
+  },
+  "templateMixed": {
+    "sha256": "6f011827d374da441ad9d87383a76f94d76f73a94ba222fe1a5f75ca7c8563eb",
+    "errors": [
+      "Row 4: Status \"VOID\" is invalid/void and cannot become an active purchase or closed sale. (BADSTATE)"
+    ],
+    "rowIssues": [
+      {
+        "rowNumber": 4,
+        "ticker": "BADSTATE",
+        "rawStatus": "VOID",
+        "reason": "Status \"VOID\" is invalid/void and cannot become an active purchase or closed sale. (BADSTATE)"
+      }
+    ],
+    "blockedTickers": [
+      "BADSTATE"
+    ],
+    "eligibleIsolatedCount": 2,
+    "eligibleIsolatedTickers": [
+      "NODATE",
+      "NODATE"
+    ]
+  },
+  "checks": {
+    "identicalRecords": true,
+    "identicalSummary": true,
+    "xlsxIdentical": true,
+    "noRecordDropped": true,
+    "badStateBlocked": true,
+    "unknownDatesPreserved": true
+  }
+}

@@ -21,6 +21,17 @@ const openEdit = async () => {
 };
 
 describe("TradeStrategyTable edit dialog", () => {
+  it("limits bulk actions to the ticker search results", () => {
+    render(<TradeStrategyTable trades={[trade, { ...trade, ticker: "TCS" }]} onEdit={vi.fn()} onDelete={vi.fn()} />);
+    fireEvent.click(screen.getByLabelText("Select TCS"));
+    fireEvent.change(screen.getByRole("searchbox"), { target: { value: "rel" } });
+    expect(screen.getByText("1 of 2 setups")).toBeInTheDocument();
+    expect(screen.queryByLabelText("Select TCS")).toBeNull();
+    expect(screen.queryByText(/Delete 1 selected/)).toBeNull();
+    fireEvent.click(screen.getByLabelText("Select all"));
+    expect(screen.getByLabelText("Select RELIANCE")).toBeChecked();
+  });
+
   it("associates every field with its visible label", async () => {
     render(<TradeStrategyTable trades={[trade]} onEdit={vi.fn()} onDelete={vi.fn()} />);
     const dialog = await openEdit();

@@ -47,6 +47,7 @@ interface HolidayYear {
   holidays: Record<string, string>;
   /** IST date (YYYY-MM-DD) → special session that overrides a closed day. */
   specialSessions?: Record<string, SpecialSession>;
+  specialSessionNotes?: Record<string, string>;
 }
 
 export const HOLIDAY_CALENDAR: Record<number, HolidayYear> = {
@@ -75,17 +76,32 @@ export const HOLIDAY_CALENDAR: Record<number, HolidayYear> = {
     },
   },
   2026: {
-    // PROVISIONAL: fixed-date national holidays only. The lunar-calendar and
-    // announced holidays (Holi, Id, Mahavir Jayanti, Good Friday, Ganesh
-    // Chaturthi, Dussehra, Diwali, Gurpurb …) are NOT yet listed and must be
-    // added from the official NSE circular when it is published.
-    coverage: "provisional",
+    // NSE capital market circulars CMTR71775 and CMTR72260 (20 dates, including weekends).
+    coverage: "verified",
     holidays: {
+      "2026-01-15": "Municipal Corporation Election - Maharashtra",
       "2026-01-26": "Republic Day",
+      "2026-02-15": "Mahashivratri",
+      "2026-03-03": "Holi",
+      "2026-03-21": "Id-Ul-Fitr (Ramadan Eid)",
+      "2026-03-26": "Shri Ram Navami",
+      "2026-03-31": "Shri Mahavir Jayanti",
+      "2026-04-03": "Good Friday",
+      "2026-04-14": "Dr. Baba Saheb Ambedkar Jayanti",
       "2026-05-01": "Maharashtra Day",
+      "2026-05-28": "Bakri Id",
+      "2026-06-26": "Muharram",
+      "2026-08-15": "Independence Day",
+      "2026-09-14": "Ganesh Chaturthi",
       "2026-10-02": "Mahatma Gandhi Jayanti",
+      "2026-10-20": "Dussehra",
+      "2026-11-08": "Diwali Laxmi Pujan",
+      "2026-11-10": "Diwali-Balipratipada",
+      "2026-11-24": "Prakash Gurpurb Sri Guru Nanak Dev",
       "2026-12-25": "Christmas",
-      // 2026-08-15 (Independence Day) falls on a Saturday — already closed.
+    },
+    specialSessionNotes: {
+      "2026-11-08": "Muhurat Trading scheduled; hours not verified in this calendar.",
     },
   },
 };
@@ -104,4 +120,8 @@ export function getHolidayName(istDate: string): string | null {
 export function getSpecialSession(istDate: string): SpecialSession | null {
   const year = Number(istDate.slice(0, 4));
   return HOLIDAY_CALENDAR[year]?.specialSessions?.[istDate] ?? null;
+}
+
+export function getSpecialSessionNote(istDate: string): string | null {
+  return HOLIDAY_CALENDAR[Number(istDate.slice(0, 4))]?.specialSessionNotes?.[istDate] ?? null;
 }

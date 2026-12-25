@@ -1,0 +1,23 @@
+{
+  "change": {
+    "id": "spec-final",
+    "command": "openspec validate phase109d-broker-statement-remediation --strict --no-interactive",
+    "exitCode": 0
+  },
+  "repository": {
+    "id": "all-final",
+    "command": "openspec validate --all --strict --no-interactive",
+    "exitCode": 1
+  },
+  "passed": 7,
+  "failed": 6,
+  "legacy": [
+    "✗ change/c2-production-integration",
+    "✗ change/fno-direction-costs",
+    "✗ change/phase6a-integrity",
+    "✗ change/phase7a-remediation",
+    "✗ change/zf005-design-governance",
+    "✗ change/zf007b-shell"
+  ],
+  "reason": "Missing historical requirement deltas. Left unchanged."
+}

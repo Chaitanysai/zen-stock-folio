@@ -1,0 +1,165 @@
+{
+  "rows": [
+    {
+      "k": "ICZ",
+      "active": 2,
+      "closed": 406,
+      "units": 202,
+      "gross": -1621.16,
+      "basis": 80219.74,
+      "market": 65076.7,
+      "pnl": -15143.04
+    },
+    {
+      "k": "CIZ",
+      "active": 3,
+      "closed": 406,
+      "units": 346,
+      "gross": -1621.16,
+      "basis": 102171.1,
+      "market": 79637.98,
+      "pnl": -22533.12
+    },
+    {
+      "k": "CZ",
+      "active": 3,
+      "closed": 406,
+      "units": 346,
+      "gross": -1621.16,
+      "basis": 102171.1,
+      "market": 79637.98,
+      "pnl": -22533.12
+    },
+    {
+      "k": "IZ",
+      "active": 2,
+      "closed": 406,
+      "units": 202,
+      "gross": -1621.16,
+      "basis": 80219.74,
+      "market": 65076.7,
+      "pnl": -15143.04
+    },
+    {
+      "k": "SaleValue",
+      "active": 1,
+      "closed": 0,
+      "units": 2,
+      "gross": 0,
+      "basis": 200,
+      "market": 210,
+      "pnl": 10
+    },
+    {
+      "k": "SalesValue",
+      "active": 1,
+      "closed": 0,
+      "units": 2,
+      "gross": 0,
+      "basis": 200,
+      "market": 210,
+      "pnl": 10
+    },
+    {
+      "k": "SoldValue",
+      "active": 1,
+      "closed": 0,
+      "units": 2,
+      "gross": 0,
+      "basis": 200,
+      "market": 210,
+      "pnl": 10
+    },
+    {
+      "k": "SellValue",
+      "active": 1,
+      "closed": 0,
+      "units": 2,
+      "gross": 0,
+      "basis": 200,
+      "market": 210,
+      "pnl": 10
+    }
+  ],
+  "method": "Replayed Index equity selectors on JSON-normalized fixtures using stored CMP and null FX. No quotes fetched. Component behaviour below inferred from source unless explicitly observed. Prior browser evidence from phase10.9f-stage3/challenge-browser.json. No live persistence.",
+  "trace": [
+    [
+      "Import preview",
+      "I alone review, C alone confirms. No ledger comparison yet.",
+      "Template already Active without proceeds. ₹210 implied by 2 x 105.",
+      "ImportTradesDialog.tsx:130–166, corrected matrix"
+    ],
+    [
+      "Confirmation",
+      "Second admission suppresses 366 sales including two differently controlled rows.",
+      "onImport receives Active, no independent sale validation.",
+      "ImportTradesDialog.tsx:178 and Index.tsx:489–492"
+    ],
+    [
+      "Persistence",
+      "Both 410 rows. Two divergent sale controls.",
+      "Wrong Active row persists without original label.",
+      "usePortfolioSync path inferred. Prior challenge local store."
+    ],
+    [
+      "Reload",
+      "Same financial result in all 41 replays, 29 digest changes from empty Zerodha entryDate removed.",
+      "Two active units survive.",
+      "parseSnapshot.ts and matrices"
+    ],
+    [
+      "Transaction history",
+      "Two opening representations. Issues differ for one.",
+      "Incorrect buy remains in equity history, no sale.",
+      "Index.tsx:1333 PositionHistoryTable, not separate journal trades"
+    ],
+    [
+      "Holdings",
+      "144 excluded only when I first. First count divergence in reconcileLots.",
+      "Two extra active units.",
+      "Index.tsx:647–662,1336–1342"
+    ],
+    [
+      "Inspector",
+      "Stage 3 browser confirms summary plus overlap vs open plus summary.",
+      "Active implied, fresh UI not captured.",
+      "PortfolioTable.tsx:198–214"
+    ],
+    [
+      "Dashboard KPIs",
+      "Market differs by 14561.28, gross unchanged.",
+      "200 cost, 210 market, 10 unrealised, no priced exit.",
+      "Index.tsx:707–731, selector replay"
+    ],
+    [
+      "Analytics",
+      "Changed counted holdings and risk inputs, exit-only analytics retain 406 closed.",
+      "Open exposure affects positions, no new priced exit.",
+      "Index.tsx:815,1386–1387 TradeAnalytics.tsx:17"
+    ],
+    [
+      "raw CSV",
+      "410 rows both. Review flags 288 vs 144, not additive.",
+      "Active 2, 210, blank exit across four aliases.",
+      "export-roundtrips.json, browser CSV for E01 only"
+    ],
+    [
+      "reconciled CSV",
+      "409 vs 410 rows. Review 144 both, confirmed 202 vs 346.",
+      "Active 2, 210, blank exit across four aliases.",
+      "export-roundtrips.json, browser CSV for E01 only"
+    ],
+    [
+      "raw XLSX",
+      "410 rows both. Review flags 288 vs 144, not additive.",
+      "Active 2, 210, blank exit across four aliases.",
+      "export-roundtrips.json, browser CSV for E01 only"
+    ],
+    [
+      "reconciled XLSX",
+      "409 vs 410 rows. Review 144 both, confirmed 202 vs 346.",
+      "Active 2, 210, blank exit across four aliases.",
+      "export-roundtrips.json, browser CSV for E01 only"
+    ]
+  ]
+}

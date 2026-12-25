@@ -1,0 +1,222 @@
+{
+  "standard": [
+    {
+      "mode": "raw",
+      "format": "XLSX",
+      "missing": false,
+      "original": "19669",
+      "closed": "19323",
+      "effective": "346",
+      "unresolved": "0"
+    },
+    {
+      "mode": "raw",
+      "format": "CSV",
+      "missing": false,
+      "original": "19669",
+      "closed": "19323",
+      "effective": "346",
+      "unresolved": "0"
+    },
+    {
+      "mode": "reconciled",
+      "format": "XLSX",
+      "missing": false,
+      "original": "19669",
+      "closed": "19323",
+      "effective": "346",
+      "unresolved": "0"
+    },
+    {
+      "mode": "reconciled",
+      "format": "CSV",
+      "missing": false,
+      "original": "19669",
+      "closed": "19323",
+      "effective": "346",
+      "unresolved": "0"
+    },
+    {
+      "mode": "raw",
+      "format": "XLSX",
+      "missing": true,
+      "original": "19669",
+      "closed": "19323",
+      "effective": "202",
+      "unresolved": "144"
+    },
+    {
+      "mode": "raw",
+      "format": "CSV",
+      "missing": true,
+      "original": "19669",
+      "closed": "19323",
+      "effective": "202",
+      "unresolved": "144"
+    },
+    {
+      "mode": "reconciled",
+      "format": "XLSX",
+      "missing": true,
+      "original": "19669",
+      "closed": "19323",
+      "effective": "202",
+      "unresolved": "144"
+    },
+    {
+      "mode": "reconciled",
+      "format": "CSV",
+      "missing": true,
+      "original": "19669",
+      "closed": "19323",
+      "effective": "202",
+      "unresolved": "144"
+    }
+  ],
+  "expected": "19669 = 19323 + 346 or 19323 + 202 + 144. The same 144-unit opening observed twice is one economic balance.",
+  "correctedStatementChallenge": [
+    {
+      "missingFlags": [
+        false
+      ],
+      "mode": "Raw stored records",
+      "rows": 409,
+      "units": 346,
+      "review": 0,
+      "market": 79637.98,
+      "cost": 102171.1,
+      "gross": -1621.16,
+      "hero": [
+        [
+          "open-balance",
+          144,
+          "Active",
+          "Yes"
+        ]
+      ]
+    },
+    {
+      "missingFlags": [
+        false
+      ],
+      "mode": "Reconciled ledger",
+      "rows": 409,
+      "units": 346,
+      "review": 0,
+      "market": 79637.98,
+      "cost": 102171.1,
+      "gross": -1621.16,
+      "hero": [
+        [
+          "open-balance",
+          144,
+          "Active",
+          "Yes"
+        ]
+      ]
+    },
+    {
+      "missingFlags": [
+        true,
+        false
+      ],
+      "mode": "Raw stored records",
+      "rows": 410,
+      "units": 202,
+      "review": 288,
+      "market": 65076.7,
+      "cost": 80219.74,
+      "gross": -1621.16,
+      "hero": [
+        [
+          "summary-open-unresolved",
+          144,
+          "Needs reconciliation",
+          "No"
+        ],
+        [
+          "open-balance",
+          144,
+          "Needs reconciliation",
+          "No"
+        ]
+      ]
+    },
+    {
+      "missingFlags": [
+        true,
+        false
+      ],
+      "mode": "Reconciled ledger",
+      "rows": 409,
+      "units": 202,
+      "review": 144,
+      "market": 65076.7,
+      "cost": 80219.74,
+      "gross": -1621.16,
+      "hero": [
+        [
+          "summary-open-unresolved",
+          144,
+          "Needs reconciliation",
+          "No"
+        ]
+      ]
+    },
+    {
+      "missingFlags": [
+        false,
+        true
+      ],
+      "mode": "Raw stored records",
+      "rows": 410,
+      "units": 346,
+      "review": 144,
+      "market": 79637.98,
+      "cost": 102171.1,
+      "gross": -1621.16,
+      "hero": [
+        [
+          "open-balance",
+          144,
+          "Active",
+          "Yes"
+        ],
+        [
+          "summary-open-unresolved",
+          144,
+          "Needs reconciliation",
+          "No"
+        ]
+      ]
+    },
+    {
+      "missingFlags": [
+        false,
+        true
+      ],
+      "mode": "Reconciled ledger",
+      "rows": 410,
+      "units": 346,
+      "review": 144,
+      "market": 79637.98,
+      "cost": 102171.1,
+      "gross": -1621.16,
+      "hero": [
+        [
+          "open-balance",
+          144,
+          "Active",
+          "Yes"
+        ],
+        [
+          "summary-open-unresolved",
+          144,
+          "Needs reconciliation",
+          "No"
+        ]
+      ]
+    }
+  ],
+  "decision": "Standard controls PASS. Revised statement FAIL. Both orders import the same evidence. Confirmed quantity differs by 144. Raw unresolved and counted quantities cannot be added across stale versions."
+}

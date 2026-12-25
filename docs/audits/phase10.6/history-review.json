@@ -1,0 +1,302 @@
+{
+ "docs/audits/phase10/INDEPENDENT-ACCEPTANCE.md": {
+  "lines": 177,
+  "sections": [
+   "## Prioritised findings",
+   "## Financial reconciliation",
+   "## Visual review of the 15 destinations",
+   "## Historical parity",
+   "## Accessibility and browser evidence",
+   "## Security and release review",
+   "## Engineering evidence and limitations",
+   "## Scope, evidence index and preservation",
+   "## Release checklist in order"
+  ],
+  "counts": {
+   "JPL": 3,
+   "HEROMOTORS": 4,
+   "F104-": 0,
+   "OpenSpec": 2,
+   "P1": 12,
+   "X01": 2,
+   "FAIL": 6,
+   "PASS": 3
+  }
+ },
+ "docs/audits/phase10.1/REMEDIATION-REPORT.md": {
+  "lines": 196,
+  "sections": [
+   "## 1. Executive Summary & Mandatory Gate Status",
+   "## 2. Original Defects, Root Causes, Fixes & Regression Tests",
+   "## 3. Dependency Security Audit (Before \u2192 Mid \u2192 After)",
+   "## 4. Accessibility Measurements & Browser Verification",
+   "## 5. Integrated Test, Emulator & Build Results",
+   "## 6. Repository Preservation Evidence",
+   "## 7. Remaining Risks & Non-Blocking Items Carried Forward",
+   "## 8. Next Step (Decision Point for Project Owner)"
+  ],
+  "counts": {
+   "JPL": 4,
+   "HEROMOTORS": 4,
+   "F104-": 0,
+   "OpenSpec": 2,
+   "P1": 14,
+   "X01": 8,
+   "FAIL": 10,
+   "PASS": 42
+  }
+ },
+ "docs/audits/phase10.2/INDEPENDENT-ACCEPTANCE.md": {
+  "lines": 193,
+  "sections": [
+   "## 1. Executive Verdict",
+   "## 2. Independent Score",
+   "## 3. Mandatory Gates",
+   "## 4. Financial Integrity Audit (F01\u2013F07 & Regressions)",
+   "## 5. Security Audit",
+   "## 6. Accessibility Results",
+   "## 7. Engineering Verification",
+   "## 8. Browser & Visual Preservation Results",
+   "## 9. Repository Preservation",
+   "## 10. External Verification & Owner-Gated Items",
+   "## 11. Residual Risks & Prioritized Recommended Fixes (for Owner-Authorized Phase 10.3)",
+   "## 12. Evidence Index",
+   "## 13. Final Recommendation"
+  ],
+  "counts": {
+   "JPL": 4,
+   "HEROMOTORS": 3,
+   "F104-": 0,
+   "OpenSpec": 3,
+   "P1": 54,
+   "X01": 11,
+   "FAIL": 3,
+   "PASS": 23
+  }
+ },
+ "docs/audits/phase10.3/REMEDIATION-REPORT.md": {
+  "lines": 79,
+  "sections": [
+   "## Recovery",
+   "## Financial policy and implementation",
+   "## Security",
+   "## Engineering and browser verification",
+   "## P102-G1 | Strict OpenSpec",
+   "## Preservation and handoff"
+  ],
+  "counts": {
+   "JPL": 2,
+   "HEROMOTORS": 1,
+   "F104-": 0,
+   "OpenSpec": 1,
+   "P1": 11,
+   "X01": 0,
+   "FAIL": 0,
+   "PASS": 0
+  }
+ },
+ "docs/audits/phase10.4/INDEPENDENT-ACCEPTANCE.md": {
+  "lines": 89,
+  "sections": [
+   "## Decision and scoring",
+   "## Independently reproduced findings",
+   "## Cross-surface ledger",
+   "## Security and dependencies",
+   "## Engineering, accessibility and frozen design",
+   "## Governance, preservation and external gates",
+   "## Evidence and reproducibility"
+  ],
+  "counts": {
+   "JPL": 2,
+   "HEROMOTORS": 1,
+   "F104-": 9,
+   "OpenSpec": 3,
+   "P1": 8,
+   "X01": 1,
+   "FAIL": 4,
+   "PASS": 4
+  }
+ },
+ "docs/audits/phase10.5/REMEDIATION-REPORT.md": {
+  "lines": 100,
+  "sections": [
+   "## Financial results",
+   "## Engineering",
+   "## Source changes and preservation",
+   "## Repeat locally"
+  ],
+  "counts": {
+   "JPL": 2,
+   "HEROMOTORS": 1,
+   "F104-": 8,
+   "OpenSpec": 2,
+   "P1": 2,
+   "X01": 0,
+   "FAIL": 0,
+   "PASS": 0
+  }
+ },
+ "before-financial-verification.json": [
+  "synthetic",
+  "cases",
+  "costs",
+  "fno",
+  "preview",
+  "previewResult",
+  "main",
+  "history"
+ ],
+ "before-ledger.json": 19,
+ "browser-ledger.json": 24,
+ "browser-verification.json": [
+  "light",
+  "dark"
+ ],
+ "chart-classification.json": [
+  "light",
+  "dark"
+ ],
+ "cross-surface-reconciliation.json": [
+  "fixture",
+  "themesEqual",
+  "rows",
+  "headers",
+  "dashboard",
+  "analytics",
+  "chart",
+  "scope"
+ ],
+ "defect-register.json": 5,
+ "engineering-verification.json": [
+  "application",
+  "functions",
+  "lint",
+  "focused",
+  "focusedColumns",
+  "integrated",
+  "rules",
+  "migration",
+  "emulatorWarnings",
+  "viteConfig",
+  "build",
+  "audit",
+  "openspec",
+  "browser"
+ ],
+ "financial-regression.json": [
+  "cases",
+  "main",
+  "extended",
+  "costs",
+  "fno",
+  "previewResult"
+ ],
+ "financial-verification.json": [
+  "synthetic",
+  "cases",
+  "costs",
+  "fno",
+  "preview",
+  "previewResult",
+  "main",
+  "history"
+ ],
+ "integrated.json": [
+  "numTotalTestSuites",
+  "numPassedTestSuites",
+  "numFailedTestSuites",
+  "numPendingTestSuites",
+  "numTotalTests",
+  "numPassedTests",
+  "numFailedTests",
+  "numPendingTests",
+  "numTodoTests",
+  "snapshot",
+  "startTime",
+  "success",
+  "testResults"
+ ],
+ "ledger.json": 19,
+ "npm-audit-fresh.json": [
+  "auditReportVersion",
+  "vulnerabilities",
+  "metadata"
+ ],
+ "npm-audit.json": [
+  "message",
+  "error"
+ ],
+ "npm-production.json": [
+  "message",
+  "error"
+ ],
+ "npm-runtime.json": [
+  "auditReportVersion",
+  "vulnerabilities",
+  "metadata"
+ ],
+ "quantity-conservation.json": [
+  "checks",
+  "permutations",
+  "proofs"
+ ],
+ "raw-export-verification.json": [
+  "method",
+  "csvEqualsXlsx",
+  "rows",
+  "confirmedValue",
+  "pricedKnownCost",
+  "realised",
+  "unrealised",
+  "priorRawYesSubtotal"
+ ],
+ "reconciled-export-verification.json": [
+  "method",
+  "csvEqualsXlsx",
+  "rows",
+  "confirmedValue",
+  "pricedKnownCost",
+  "realised",
+  "unrealised",
+  "priorRawYesSubtotal"
+ ],
+ "remaining-blockers.json": [
+  "financialFindingsOpen",
+  "historicalOpenSpec",
+  "excludedManifest",
+  "external",
+  "migration",
+  "dependencies",
+  "next"
+ ],
+ "repository-preservation.json": [
+  "branch",
+  "head",
+  "staged",
+  "recovered",
+  "baseline",
+  "missing",
+  "historical164",
+  "archives",
+  "priorAuditFilesUnchanged",
+  "modified",
+  "removed",
+  "added",
+  "unchanged",
+  "startingPaths",
+  "initialStatusRetained",
+  "status"
+ ],
+ "starting-state.json": [
+  "branch",
+  "head",
+  "staged",
+  "status",
+  "capturedAt",
+  "baseline",
+  "recovered",
+  "archives",
+  "hashes"
+ ],
+ "governance": "# Phase 10.5 OpenSpec investigation\n\n**OWNER DECISION REQUIRED** for historical disposition. No historical files changed.\n\nThe initial `openspec validate --all --strict --no-interactive` returned exit 1, 4 passed and 6 failed ([log](strict-before.log)). After adding the prospective Phase 10.5 proposal the same command returned exit 1, 5 passed and 6 failed ([log](strict-proposed.log)). The new change alone passed strict validation with exit 0 ([log](proposal-validation.log)). This adds one item without resolving any historical failure.\n\nEach failed folder has proposal and task records but lacks a requirement delta. I inspected those records, the [10.4 inventory](../phase10.4/openspec-verification.json), path histories with `git log --all --oneline -- openspec/changes/<name>` and historical spec paths with `git log --all --name-only --pretty=format: -- 'openspec/**/spec.md'`. No corresponding delta appeared under these six names in locally available refs. Related implementation records and unrelated archived specs cannot establish the original approved wording.\n\n| Change | Historical purpose | Local commits touching folder |\n|---|---|---|\n| c2-production-integration | Integrate C2 presentation and responsive shell across existing workflows while preserving backend contracts | b37a98a, adc0233 |\n| fno-direction-costs | Establish explicit derivative opening direction and treatment of costs and unknowns | b37a98a, adc0233 |\n| phase6a-integrity | Correct 5D-01 through 08 and UX-020/031 under the frozen presentation | b37a98a, adc0233 |\n| phase7a-remediation | Correct ZF-7-01 through 10 including scoped valuation, write acknowledgement and routing | b37a98a, adc0233 |\n| zf005-design-governance | Record design decisions and verify shared foundations, guidance and row visibility in both themes | b37a98a, 63f6fd6, 0c2ca51, 74385fa |\n| zf007b-shell | Introduce validated query navigation, responsive destination groups and shared controls | b37a98a, adc0233 |\n\nFor each change the owner can identify an authenticated approved delta for separate restoration review, authorize a separately labelled retrospective specification review, or leave the failure open. The governance tasks include visible UI work, so a documentation-only classification is unsupported. No waiver, skip flag, deletion, archiving or reconstruction was applied. The prospective financial proposal does not authorize any historical disposition.\n"
+}

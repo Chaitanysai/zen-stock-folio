@@ -1,6 +1,23 @@
 import { openGross, type ContractEvidence } from "@/lib/contractEvidence";
 import CompanyArtwork from "@/components/CompanyArtwork";
-import { currentQuote, eligibleFx } from "@/lib/financialIntegrity";
+import { currentQuote, dayMoveQuote, eligibleFx, type DayMoveReason } from "@/lib/financialIntegrity";
+import { formatExchangeTimestamp } from "@/lib/market-data/freshness";
+
+const DAY_REASON_LABEL: Record<DayMoveReason | "refresh_failed", string> = {
+  refresh_failed: "refresh failed",
+  unsupported_market: "unsupported exchange",
+  missing_quote: "no quote",
+  missing_timestamp: "untimed quote",
+  invalid_timestamp: "untimed quote",
+  session_closed: "market closed",
+  session_unknown: "session calendar unavailable",
+  previous_session: "previous-session quote",
+  future_timestamp: "invalid quote time",
+  stale: "stale quote",
+  cached: "cached quote",
+  not_current_mode: "end-of-day quote",
+  missing_change: "no previous-close change",
+};
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { useState, useEffect, useRef, useCallback, useMemo } from "react";
 import { useTheme } from "next-themes";
@@ -16,7 +33,7 @@ import {
   WatchlistStock,
   PriceAlert, TradeJournalEntry,
   calcInvestedValue, calcFinalValue, calcProfitLoss, getSectorAllocation,
-  FnOTrade, getWatchlistStatus, serializeFnO, fnoResult, fnoSummary, fnoMoney, calcFnOPnL, fmtExpiry,
+  FnOTrade, getWatchlistStatus, serializeFnO, fnoResult, fnoSummary, fnoMoney, fmtExpiry,
 } from "@/data/sampleData";
 import PortfolioTable        from "@/components/PortfolioTable";
 import TradeStrategyTable    from "@/components/TradeStrategyTable";
@@ -32,21 +49,39 @@ import PriceAlerts           from "@/components/PriceAlerts";
 import AIInsights            from "@/components/AIInsights";
 import StockNewsFeed         from "@/components/StockNewsFeed";
 import ExportPortfolio       from "@/components/ExportPortfolio";
+import AssistantRoot from "@/components/assistant/AssistantRoot";
+import Brokers from "@/components/dashboard/Brokers";
+import { useBrokerConnections } from "@/hooks/useBrokerConnections";
+import { visibleStockIndices } from "@/lib/brokers/visibility";
 import BrokerSyncCard        from "@/components/BrokerSyncCard";
 import AuthModal             from "@/components/AuthModal";
 import { useToast }          from "@/hooks/use-toast";
 import { useLivePrices }     from "@/hooks/useLivePrices";
 import { useMarketStatus }   from "@/hooks/useMarketStatus";
+import { isOpenPosition }     from "@/lib/portfolio/transactionContract";
 import { useFxRate }         from "@/hooks/useFxRate";
 import { usePortfolioSync, displayNameKeyFor, loadDisplayNameFromServer, saveDisplayNameToServer, PortfolioSnapshot } from "@/hooks/usePortfolioSync";
 import { fetchCandles } from "@/lib/market-data/client";
 import type { Execution } from "@/lib/data/snapshotTypes";
+import { ledgerSaveError, type EvidenceLedger, type StatementEvidence } from "@/lib/data/snapshotTypes";
+import { EvidenceConflictError, tryAppendStatement } from "@/lib/portfolio/headerClassification";
 import type { UTCTimestamp } from "lightweight-charts";
 import { useAuth }           from "@/contexts/AuthContext";
-import { buildTrendSeries, isSameTradingDay } from "@/lib/trading";
+import { isSameTradingDay } from "@/lib/trading";
 import { journalNotesPatch } from "@/lib/portfolio/snapshotUpdates";
 import { evaluateAlerts } from "@/lib/portfolio/priceAlerts";
-import { currencyOf, dayPnlInr, isValidPrice, portfolioTotals, positionKey, quoteFor, realisedPnlInr, toInrStocks } from "@/lib/portfolio/valuation";
+import { currencyOf, dayPnlInr, isCostKnown, isValidPrice, positionKey, quoteFor, rateFor, realisedPnlInr, toInrStocks } from "@/lib/portfolio/valuation";
+import { exclusionReasons, findDuplicateImports } from "@/lib/portfolio/positions";
+import { project } from "@/lib/portfolio/canonicalProjection";
+import { findRow, rowRef } from "@/lib/portfolio/rowRef";
+import PnlCharts from "@/components/dashboard/PnlCharts";
+import PositionHistoryTable from "@/components/history/PositionHistoryTable";
+import MarketCalendar from "@/components/market-calendar/MarketCalendar";
+import "@/styles/market-calendar.css";
+import SummaryTiles from "@/components/dashboard/SummaryTiles";
+import { assetMix, dayMovers, returnLeaders } from "@/lib/portfolio/summaryTiles";
+import { buildSectorSegments, isConcentrated } from "@/lib/portfolio/sectorMeter";
+import { HoldingCharts } from "@/components/dashboard/HoldingCharts";
 import { formatNative } from "@/lib/portfolio/display";
 import { candleMarket } from "@/lib/portfolio/valuation";
 import type { ListingInstrument } from "@/hooks/useLivePrices";
@@ -76,7 +111,7 @@ type BreakdownMetric = "compare" | "value" | "invested" | "pnl";
 
 function HoldingsBreakdown({ stocks, metric }: { stocks: PortfolioStock[]; metric: BreakdownMetric }) {
   const items = stocks
-    .filter(s => s.status === "Active" && isValidPrice(s.cmp))
+    .filter(s => isOpenPosition(s) && isValidPrice(s.cmp))
     .map(s => {
       const inv = calcInvestedValue(s);
       const cur = calcFinalValue(s);
@@ -105,7 +140,7 @@ function HoldingsBreakdown({ stocks, metric }: { stocks: PortfolioStock[]; metri
   const maxV = Math.max(...items.map(i => Math.abs(i.v))) || 1;
 
   return (
-    <ul className="zf-hbar-list" aria-label="Holdings breakdown" style={{ listStyle: "none", margin: 0 }}>
+    <ul className="zf-hbar-list list-none m-0" aria-label="Holdings breakdown">
       {items.map(i => {
         const pos = metric !== "pnl" || i.v >= 0;
         const fill = metric === "pnl"
@@ -134,6 +169,7 @@ function HoldingsBreakdown({ stocks, metric }: { stocks: PortfolioStock[]; metri
 export default function Index() {
   const [params, setParams] = useSearchParams();
   const { section: { id: tab }, subtab: tradesSubTab } = readSection(params);
+  const [assistantOpen,setAssistantOpen] = useState(false);
   const [tradeSlot, setTradeSlot] = useState<HTMLDivElement | null>(null);
   const goTo = (id: Section, subtab?: TradeTab) => {
     const next = sectionParams(params, id, subtab);
@@ -253,10 +289,12 @@ export default function Index() {
   const [stocks,    setStocks]    = useState<PortfolioStock[]>([]);
   const [trades,    setTrades]    = useState<TradeStrategy[]>([]);
   const [watchlist, setWatchlist] = useState<WatchlistStock[]>([]);
+  const [holdingsView, setHoldingsView] = useState<"holdings" | "all">("holdings");
   const [alerts,    setAlerts]    = useState<PriceAlert[]>([]);
   const [evidence,setEvidence] = useState<ContractEvidence>({});
   const [fnoTrades, setFnoTrades] = useState<FnOTrade[]>([]);
   const [executions, setExecutions] = useState<Execution[]>([]);
+  const [ledger, setLedger] = useState<EvidenceLedger | undefined>(undefined);
   const [selectedChartKey, setSelectedChartKey] = useState<string | null>(null);
   const [dashboardCandleRange, setDashboardCandleRange] = useState<"1d"|"5d"|"1mo">("1d");
 
@@ -297,7 +335,7 @@ export default function Index() {
     () => new Set([...nseTickers, ...alertTickers]),
     [nseTickers, alertTickers],
   );
-  const { prices, envelopes, dataMode, refresh, error: priceError } = useLivePrices(instruments);
+  const { prices, envelopes, dataMode, refresh, loading: pricesLoading, error: priceError } = useLivePrices(instruments);
   // Exchange status: clock + NSE calendar only (Asia/Kolkata). Shared by every
   // market indicator in the app.
   const market = useMarketStatus();
@@ -320,8 +358,16 @@ export default function Index() {
   const loadSeqRef = useRef(0);
 
   useEffect(() => {
-    snapshotRef.current = { stocks, trades, watchlist, alerts, fnoTrades, executions };
-  }, [alerts, executions, fnoTrades, stocks, trades, watchlist]);
+    snapshotRef.current = {
+      stocks,
+      trades,
+      watchlist,
+      alerts,
+      fnoTrades,
+      executions,
+      ...(ledger ? { ledger } : {}),
+    };
+  }, [alerts, executions, fnoTrades, ledger, stocks, trades, watchlist]);
 
   const applyLoadedSnapshot = useCallback((snapshot: PortfolioSnapshot | null) => {
     if (snapshot) {
@@ -332,6 +378,7 @@ export default function Index() {
       setEvidence({});
       setFnoTrades(snapshot.fnoTrades);
       setExecutions(snapshot.executions ?? []);
+      setLedger(snapshot.ledger);
       snapshotRef.current = snapshot;
       return;
     }
@@ -344,6 +391,7 @@ export default function Index() {
     setEvidence({});
     setFnoTrades([]);
     setExecutions([]);
+    setLedger(undefined);
     snapshotRef.current = { stocks: [], trades: [], watchlist: [], alerts: [], fnoTrades: [], executions: [] };
     setSelectedChartKey(null);
   }, [user?.id]);
@@ -378,6 +426,7 @@ export default function Index() {
     setEvidence({});
     setFnoTrades([]);
     setExecutions([]);
+    setLedger(undefined);
     setSelectedChartKey(null);
     snapshotRef.current = empty;
 
@@ -404,6 +453,11 @@ export default function Index() {
       const partial = change(current);
       if (!partial) return false;
       const next = { ...current, ...partial };
+      const capacityError=ledgerSaveError(next);
+      if(capacityError){
+        toast({title:capacityError,variant:"destructive"});
+        return false;
+      }
       const publish = () => {
         snapshotRef.current = next;
         if (partial.stocks) setStocks(partial.stocks);
@@ -412,6 +466,7 @@ export default function Index() {
         if (partial.alerts) setAlerts(partial.alerts);
         if (partial.fnoTrades) setFnoTrades(partial.fnoTrades);
         if (partial.executions) setExecutions(partial.executions);
+        if ("ledger" in partial) setLedger(partial.ledger);
       };
       // Only existing local-first operations (alerts and deletions) opt in.
       if (localAction) publish();
@@ -422,6 +477,7 @@ export default function Index() {
           if (!localAction) publish();
           return true;
         }
+        if(next.ledger)toast({title:"Could not save evidence",description:error,variant:"destructive"});
       } catch {
         // A rejected transport is also an unacknowledged write.
       }
@@ -437,47 +493,114 @@ export default function Index() {
     return result;
   }, [save, toast]);
 
-  const live = useMemo(() => stocks.map((stock) => {
+  const brokerScope = loadSeqRef.current;
+  const brokers = useBrokerConnections(user?.id, authLoading);
+  const visibleIndices = useMemo(() => visibleStockIndices(stocks, brokers.connections), [stocks, brokers.connections]);
+  const live = useMemo(() => visibleIndices.map(index => {
+    const stock = stocks[index];
     const livePrice = quoteFor(prices, stock);
-    return livePrice && isValidPrice(livePrice.price) ? { ...stock, cmp: livePrice.price, weekHigh52: isValidPrice(livePrice.weekHigh52) ? livePrice.weekHigh52 : stock.weekHigh52, weekLow52: isValidPrice(livePrice.weekLow52) ? livePrice.weekLow52 : stock.weekLow52, dailyChange: livePrice.change } : stock;
-  }), [prices, stocks]);
+    return livePrice && isValidPrice(livePrice.price) ? { ...stock, ...(stock.broker && { broker: { ...stock.broker, priceKnown: true } }), cmp: livePrice.price, weekHigh52: isValidPrice(livePrice.weekHigh52) ? livePrice.weekHigh52 : stock.weekHigh52, weekLow52: isValidPrice(livePrice.weekLow52) ? livePrice.weekLow52 : stock.weekLow52, dailyChange: livePrice.change } : stock;
+  }), [prices, stocks, visibleIndices]);
 
   const handlePortfolioAdd = (stock: PortfolioStock) =>
     applySnapshot(current => ({ stocks: [...current.stocks, stock] }));
-  const handlePortfolioImport = (rows: PortfolioStock[]) =>
-    applySnapshot(current => ({ stocks: [...current.stocks, ...rows] }));
-  const handlePortfolioEdit   = useCallback((key: string, updatedStock: PortfolioStock) => applySnapshot(current => {
-    const previous = current.stocks.find((s) => positionKey(s) === key);
-    if (!previous) return null;
-    const nextStocks = current.stocks.map((s) => positionKey(s) === key ? updatedStock : s);
+  const handlePortfolioImport = (rows: PortfolioStock[], observation?:StatementEvidence) => {
+    let skipped = 0;
+    let enriched = false;
+    let conflicts = 0;
+    let evidenceConflict: EvidenceConflictError | null = null;
+    const result = applySnapshot(current => {
+      const filtered = findDuplicateImports(current.stocks, rows);
+      skipped = filtered.skipped;
+      conflicts = filtered.conflicts.length;
+      let nextLedger = current.ledger;
+      if (observation) {
+        const appended = tryAppendStatement(current.ledger, observation);
+        if ("error" in appended) {
+          evidenceConflict = new EvidenceConflictError(appended.error);
+          return null;
+        }
+        nextLedger = appended.ledger;
+      }
+      enriched = !!filtered.updatedStored || nextLedger !== current.ledger;
+      return filtered.accepted.length || enriched
+        ? { ...(nextLedger && { ledger: nextLedger }), stocks: [...(filtered.updatedStored ?? current.stocks), ...filtered.accepted] } : null;
+    });
+    return result.then(saved => {
+      if (evidenceConflict) {
+        toast({ title: "Conflicting source evidence", description: evidenceConflict.message, variant: "destructive" });
+        throw evidenceConflict;
+      }
+      if (skipped > 0) toast({
+        title: `${skipped} duplicate row${skipped === 1 ? "" : "s"} skipped`,
+        description: "Rows already in your portfolio, or repeated in the file, were not added again.",
+      });
+      if (conflicts > 0) toast({
+        title: `${conflicts} conflicting revision${conflicts === 1 ? "" : "s"} need review`,
+        description: "Conflicting trade revisions are retained for review and excluded from confirmed holdings. Invalid statuses are blocked.",
+        variant: "destructive",
+      });
+      // A file made only of duplicates writes nothing but is still a completed import.
+      return saved || (!enriched && rows.length > 0 && skipped === rows.length && conflicts === 0);
+    });
+  };
+  // `ref` names one stored row (see rowRef.ts). Editing or deleting by
+  // instrument key used to reach every lot of that instrument at once.
+  const handlePortfolioEdit   = useCallback((ref: string, updatedStock: PortfolioStock) => applySnapshot(current => {
+    const visible = visibleStockIndices(current.stocks, brokers.connections);
+    const index = visible[findRow(visible.map(i => current.stocks[i]), ref)] ?? -1;
+    if (index < 0) return null;
+    const previous = current.stocks[index];
+    const nextStocks = current.stocks.map((s, i) => i === index ? updatedStock : s);
     // Trades and alerts are NSE-only, so a rename of a U.S. row must not touch
-    // them even when the ticker happens to match an Indian symbol.
-    const isNse = (previous?.market ?? "NSE") === "NSE";
+    // them even when the ticker happens to match an Indian symbol. They follow
+    // a rename only when no other row still uses the old ticker.
+    const renamed = previous.ticker !== updatedStock.ticker &&
+      !nextStocks.some(s => s.ticker === previous.ticker && (s.market ?? "NSE") === "NSE");
+    const isNse = (previous.market ?? "NSE") === "NSE" && renamed;
     const nextTrades = isNse
-      ? current.trades.map((t) => t.ticker === previous?.ticker ? { ...t, ticker: updatedStock.ticker, livePrice: updatedStock.cmp } : t)
+      ? current.trades.map((t) => t.ticker === previous.ticker ? { ...t, ticker: updatedStock.ticker, livePrice: updatedStock.cmp } : t)
       : current.trades;
     const nextAlerts = isNse
-      ? current.alerts.map((a) => a.ticker === previous?.ticker ? { ...a, ticker: updatedStock.ticker } : a)
+      ? current.alerts.map((a) => a.ticker === previous.ticker ? { ...a, ticker: updatedStock.ticker } : a)
       : current.alerts;
     return { stocks: nextStocks, trades: nextTrades, alerts: nextAlerts };
-  }), [applySnapshot]);
-  const handlePortfolioDelete = useCallback((key: string) => applySnapshot(current => {
-    const previous = current.stocks.find((s) => positionKey(s) === key);
-    if (!previous) return null;
-    const nextStocks = current.stocks.filter((s) => positionKey(s) !== key);
-    const isNse = (previous?.market ?? "NSE") === "NSE";
+  }), [brokers.connections, applySnapshot]);
+  const handlePortfolioDelete = useCallback((ref: string) => applySnapshot(current => {
+    const visible = visibleStockIndices(current.stocks, brokers.connections);
+    const index = visible[findRow(visible.map(i => current.stocks[i]), ref)] ?? -1;
+    if (index < 0) return null;
+    const previous = current.stocks[index];
+    const key = positionKey(previous);
+    const nextStocks = current.stocks.filter((_, i) => i !== index);
+    // Setups and alerts belong to the instrument, so they go only with its last row.
+    const lastRow = !nextStocks.some(s => positionKey(s) === key);
+    const isNse = (previous.market ?? "NSE") === "NSE" && lastRow;
     const nextTrades = isNse
-      ? current.trades.filter((t) => t.ticker !== previous?.ticker)
+      ? current.trades.filter((t) => t.ticker !== previous.ticker)
       : current.trades;
     const nextAlerts = isNse
-      ? current.alerts.filter((a) => a.ticker !== previous?.ticker)
+      ? current.alerts.filter((a) => a.ticker !== previous.ticker)
       : current.alerts;
-    if (selectedChartKey === key) {
-      const nextActive = nextStocks.find((s) => s.status === "Active");
+    if (selectedChartKey === key && lastRow) {
+      const nextActive = nextStocks.find((s) => isOpenPosition(s));
       setSelectedChartKey(nextActive ? positionKey(nextActive) : null);
     }
     return { stocks: nextStocks, trades: nextTrades, alerts: nextAlerts };
-  }, "Transaction deletion"), [applySnapshot, selectedChartKey]);
+  }, "Transaction deletion"), [brokers.connections, applySnapshot, selectedChartKey]);
+  // History reset (H-07): every equity lot goes, with the setups and alerts
+  // that delete would remove with an instrument's last row. Watchlist and F&O
+  // are kept. Acknowledged-first: nothing changes on screen unless the save lands.
+  const handleHistoryReset = useCallback(() => applySnapshot(current => {
+    if (current.stocks.length === 0 || visibleStockIndices(current.stocks, brokers.connections).length !== current.stocks.length) return null;
+    const nse = new Set(current.stocks.filter(s => (s.market ?? "NSE") === "NSE").map(s => s.ticker));
+    setSelectedChartKey(null);
+    return {
+      stocks: [],
+      trades: current.trades.filter(t => !nse.has(t.ticker)),
+      alerts: current.alerts.filter(a => !nse.has(a.ticker)),
+    };
+  }), [applySnapshot, brokers.connections]);
   const handleCreateSetup = (setup: TradeStrategy) => applySnapshot(current =>
     current.trades.some(t => t.ticker.toUpperCase() === setup.ticker) ? null : {trades:[...current.trades, setup]});
   const handleTradeEdit = (ticker: string, updated: TradeStrategy) => applySnapshot(current =>
@@ -556,17 +679,53 @@ export default function Index() {
   }, [signals, alerts, applySnapshot, toast, priceError, activeTickers,loadFailed,loadedScope,user?.id]);
 
 
-  const activePos   = live.filter(s => s.status === "Active");
-  const closedPos   = live.filter(s => s.status !== "Active");
+  // Stored rows are never rewritten. Reconciliation decides which rows count:
+  // exact duplicates once, an open copy of a buy recorded as sold not at all,
+  // vanished broker snapshot rows and conflicting trade-ID revisions excluded,
+  // and linked partial sales reduced to their remaining quantity.
+  const unknownCurrency = live.filter(s => currencyOf(s) === "Unknown").length;
+  const hasUsd = live.some((s) => currencyOf(s) === "USD");
+  const { rate: rawRate, stale: fxStale, asOf: fxAsOf, loading: fxLoading } = useFxRate({ enabled: hasUsd });
+  const usdInr = eligibleFx(rawRate,fxStale,fxAsOf,Date.now());
+  const model = useMemo(() => project(live, usdInr, ledger), [live, usdInr, ledger]);
+  const {reconciliation:lotCheck,active:activePos,closed:closedPos,counted,totals,pricedSales:realisedRows,realised:realisedPnl,exclusions:excludedRefs}=model;
+  const lotIssues   = lotCheck.issues.filter(i => i.kind !== "invalid-quantity");
+  const excludedLots = lotIssues.filter(i =>
+    i.kind === "duplicate" || i.kind === "superseded" || i.kind === "missing-from-snapshot" || i.kind === "conflicting-revision");
+  const reviewLots = lotIssues.filter(i => exclusionReasons[i.kind]?.startsWith("Needs reconciliation"));
+  const possibleDupLots = lotIssues.filter(i => i.kind === "possible-duplicate");
+  const differences=model.rows.filter(r=>r.validation.pnlValidation==="MATERIAL_DIFFERENCE");
+  const lotNotice = excludedLots.length || reviewLots.length || possibleDupLots.length || differences.length || model.quarantine.length ? (
+    <p className="c2-coverage" role="status">
+      {differences.length>0 && <>{[...new Set(differences.map(r=>r.stock.ticker))].join(", ")} · Reported realised P&amp;L differs from calculated gross. Only calculated results count. </>}
+      {model.quarantine.length>0 && <>{model.quarantine.length} source rows quarantined. See export for evidence. </>}
+      {excludedLots.length > 0 && <>{excludedLots.length} stored row{excludedLots.length===1?"":"s"} not counted: {
+        [...new Set(excludedLots.map(i => `${i.ticker} (${
+          i.kind === "duplicate" ? "duplicate"
+          : i.kind === "superseded" ? "open copy of a sold lot"
+          : i.kind === "missing-from-snapshot" ? "missing from latest broker snapshot"
+          : "conflicting trade ID revision"
+        })`))].join(", ")
+      }. </>}
+      {[...new Set(reviewLots.map(issue => issue.kind))].map(kind => {
+        const group = reviewLots.filter(issue => issue.kind === kind);
+        const names = [...new Set(group.map(issue => issue.ticker))].join(", ");
+        const omitted = group.filter(issue => !issue.historyOnly).length;
+        return <span key={kind}>{names}: {exclusionReasons[kind]}.
+          {omitted > 0 && ` ${omitted} row${omitted === 1 ? "" : "s"} not counted.`}
+          {omitted < group.length && " Separate sale history retained."} </span>;
+      })}
+      {possibleDupLots.length > 0 && <>{possibleDupLots.length} lot{possibleDupLots.length===1?"":"s"} also held under another source: {
+        [...new Set(possibleDupLots.map(i => i.ticker))].join(", ")
+      }, counted in each. </>}
+      {(excludedLots.length>0||reviewLots.length>0||possibleDupLots.length>0) && "Review them in Holdings."}
+    </p>
+  ) : null;
   const closedStocks = closedPos.filter(s=>isValidPrice(s.exitPrice));
 
   // One USD→INR rate for every U.S. row, fetched only when one exists. The hook
   // sits above the early returns so hook order never changes. A cached rate is
   // flagged so converted totals are never mistaken for live ones.
-  const unknownCurrency = live.filter(s => currencyOf(s) === "Unknown").length;
-  const hasUsd = live.some((s) => currencyOf(s) === "USD");
-  const { rate: rawRate, stale: fxStale, asOf: fxAsOf, loading: fxLoading } = useFxRate({ enabled: hasUsd });
-  const usdInr = eligibleFx(rawRate,fxStale,fxAsOf,Date.now());
   const fxCached = hasUsd && rawRate !== null && fxStale;
   // Only the observation date the server supplied; never invent a timestamp.
   const fxAsOfDate = fxAsOf && /^\d{4}-\d{2}-\d{2}/.test(fxAsOf) ? fxAsOf.slice(0, 10) : null;
@@ -576,16 +735,10 @@ export default function Index() {
 
   // USD rows without a rate are excluded and disclosed; they are never summed
   // in as zero (see `totals.incomplete` below).
-  const totals = portfolioTotals(activePos.map((stock) => ({ stock, cmp: stock.cmp })), usdInr);
 
   const equityInvested   = totals.investedInr;
   const activeCurr       = totals.valueInr;
   const unrealisedPnl    = totals.pricePnlInr;
-  const realisedRows = closedStocks.filter(s=>realisedPnlInr(s,usdInr)!==null);
-  const realisedPnl = realisedRows.reduce((sum, stock) => {
-    const pnl = realisedPnlInr(stock, usdInr);
-    return pnl === null ? sum : sum + pnl;
-  }, 0);
 
   const fnoOpen        = fnoTrades.filter(t => t.status === "Open");
   const fnoClosed      = fnoTrades.filter(t => t.status !== "Open");
@@ -597,35 +750,64 @@ export default function Index() {
   const invested = equityInvested;
   const current = activeCurr;
   const pnl = unrealisedPnl;
-  const pnlPct         = invested > 0 ? pnl / invested * 100 : 0;
+  const hasCostTotals  = invested !== null && pnl !== null;
+  const pnlPct         = hasCostTotals && invested > 0 ? pnl / invested * 100 : 0;
 
   const totalRealised = realisedRows.length ? realisedPnl : null;
 
-
-  const winners  = closedStocks.filter(s => calcProfitLoss(s) > 0);
-  const winRate  = closedStocks.length > 0 ? winners.length / closedStocks.length * 100 : 0;
+  const scoredClosed = closedStocks.filter(s => isCostKnown(s));
+  const winners  = scoredClosed.filter(s => calcProfitLoss(s) > 0);
+  const winRate  = scoredClosed.length > 0 ? winners.length / scoredClosed.length * 100 : 0;
   const today    = new Date();
-  // Only exchange-timed moves and recorded same-day exits contribute.
-  // Keep a partial sum when another asset class or currency is unavailable.
-  const moves = activePos.flatMap(stock=>{
-    const envelope = envelopes?.[positionKey(stock)];
-    if (priceError || !currentQuote(envelope,stock.market ?? "NSE",today.getTime())) return [];
-    const day = dayPnlInr(stock,envelope.quote?.change ?? null,usdInr);
+  // Today's P&L basis (owner decision, 23 Dec 2026): current-session realtime
+  // or delayed quotes against the previous close, with each exclusion counted.
+  const dayChecks = activePos.map(stock => priceError
+    ? { ok: false as const, reason: "refresh_failed" as const }
+    : dayMoveQuote(envelopes?.[positionKey(stock)], stock.market ?? "NSE", today.getTime()));
+  const moves = activePos.flatMap((stock, i)=>{
+    const check = dayChecks[i];
+    if (!check.ok) return [];
+    const day = dayPnlInr(stock,envelopes?.[positionKey(stock)]?.quote?.change ?? null,usdInr);
     return day !== null && Number.isFinite(day) ? [day] : [];
   });
+  const usedChecks = dayChecks.flatMap(c => c.ok ? [c] : []);
+  const dayAsOf = usedChecks.map(c => c.asOf).sort()[0] ?? null;
+  const dayDelayed = usedChecks.some(c => c.mode === "delayed");
+  const dayReasonCount = new Map<string, number>();
+  const countReason = (label: string) => dayReasonCount.set(label, (dayReasonCount.get(label) ?? 0) + 1);
+  dayChecks.forEach((c, i) => {
+    if (!c.ok) countReason(DAY_REASON_LABEL[(c as { reason: DayMoveReason | "refresh_failed" }).reason]);
+    // An eligible quote whose move cannot be stated in INR (no USD→INR rate).
+    else if (rateFor(activePos[i], usdInr) === null) countReason("awaiting USD→INR rate");
+  });
+  const dayBasis = usedChecks.length === 0
+    ? `0 of ${activePos.length} equities with a current-session quote`
+    : `${moves.length} of ${activePos.length} equities · ${dayDelayed ? "Delayed" : "Live"} · as of ${formatExchangeTimestamp(dayAsOf!)} IST`;
   const exitsToday = closedPos.filter(s=>isSameTradingDay(s.exitDate,today));
   const equityToday = exitsToday.flatMap(stock=>{
     const pnl = realisedPnlInr(stock,usdInr);
     return pnl !== null && Number.isFinite(pnl) ? [pnl] : [];
   });
   const todayRealisedExcluded = exitsToday.some(s=>currencyOf(s)==="USD" && usdInr===null);
+  const todayMissingCostOrExit = exitsToday.some(s=>currencyOf(s)!=="USD" && realisedPnlInr(s,usdInr)===null);
+  if (todayMissingCostOrExit) countReason("equity exit (missing cost or exit)");
   const contractsToday = fnoClosed.filter(t=>isSameTradingDay(t.exitDate,today));
-  const components = [...moves,...equityToday,...contractsToday.map(t=>calcFnOPnL(t)).filter(Number.isFinite)];
+  const contractResultsToday = contractsToday.map(t => fnoResult(t));
+  const fnoTodayGross = contractResultsToday.flatMap(r => Number.isFinite(r.gross) ? [r.gross] : []);
+  const fnoTodayExcluded = contractResultsToday.filter(r => !Number.isFinite(r.gross));
+  for (const r of fnoTodayExcluded) {
+    countReason(`F&O exit (${r.availability.toLowerCase()})`);
+  }
+  const dayExcluded = [...dayReasonCount].map(([label, n]) => `${n} ${label}`);
+  const components = [...moves,...equityToday,...fnoTodayGross];
   const dayAvailable = components.length > 0;
-  const partialDay = components.length < activePos.length+exitsToday.length+contractsToday.length+fnoOpen.length;
+  // Open F&O has no day-move source, so it is disclosed separately rather than
+  // forcing every day to read "partial". Unscoreable closed exits DO mark partial.
+  const partialDay = moves.length < activePos.length || equityToday.length < exitsToday.length || fnoTodayExcluded.length > 0;
+  if (fnoOpen.length > 0) dayExcluded.push(`${fnoOpen.length} open F&O (no day-move source)`);
   const todayPnl = components.reduce((sum,value)=>sum+value,0);
 
-  const performers = activePos.filter(s => s.entryPrice > 0 && isValidPrice(s.cmp)).map(s => ({ ticker: s.ticker, pct: (s.cmp - s.entryPrice) / s.entryPrice * 100 })).sort((a, b) => b.pct - a.pct);
+  const performers = activePos.filter(s => isCostKnown(s) && s.entryPrice > 0 && isValidPrice(s.cmp)).map(s => ({ ticker: s.ticker, pct: (s.cmp - s.entryPrice) / s.entryPrice * 100 })).sort((a, b) => b.pct - a.pct);
   const best  = performers[0];
   const worst = performers[performers.length - 1];
 
@@ -639,6 +821,14 @@ export default function Index() {
   }, [activePos, selectedChartKey]);
 
   const selectedChartStock     = activePos.find((s) => positionKey(s) === selectedChartKey) ?? activePos[0] ?? null;
+  // One daily-close chart per active instrument with a candle feed. Several
+  // lots of one instrument share a chart; unsupported venues are counted.
+  const chartable = [...new Map(activePos.flatMap(s => {
+    const market = candleMarket(s, activePos);
+    return market ? [[positionKey(s), { key: positionKey(s), symbol: s.ticker, name: s.stockName || s.ticker, market, currency: currencyOf(s) }] as const] : [];
+  })).values()];
+  const holdingChartSpecs = chartable;
+  const unchartedHoldings = new Set(activePos.filter(s => !candleMarket(s, activePos)).map(positionKey)).size;
   const dashboardMarket = selectedChartStock && candleMarket(selectedChartStock, activePos);
   const selectedChartPrice     = selectedChartStock ? quoteFor(prices, selectedChartStock) : undefined;
   const selectedChartDayPct = selectedChartStock && !priceError &&
@@ -647,7 +837,7 @@ export default function Index() {
   const fnoMarked=fnoOpen.length>0 && Number.isFinite(fnoUnrealised)
   const hasMarkedValue=totals.pricedCount>0
   const partialValue = totals.pricedCount < activePos.length || fnoOpen.length>0;
-  const inrView = toInrStocks(live, usdInr);
+  const inrView = toInrStocks(counted, usdInr);
   // `toInrStocks` drops USD rows when no rate exists, so every view built on it
   // must disclose the exclusion instead of presenting a partial INR picture.
   // Loading is not a failure: wait for the rate to settle null before warning.
@@ -655,7 +845,7 @@ export default function Index() {
   const pricedUsd = activePos.filter(s=>currencyOf(s)==="USD" && isValidPrice(s.cmp));
   const nativeUsd = pricedUsd.reduce((sum,s)=>sum+s.cmp*s.quantity,0);
   const inrViewNote = inrViewIncomplete ? (
-    <p className="zf-kpi-sub" role="status" style={{ color: "var(--amber)", marginTop: 6 }}>
+    <p className="zf-kpi-sub c2-warning" role="status">
       {fxLoading?"Loading FX. ":""}U.S. holdings are excluded from this INR view until the USD→INR rate is available.
     </p>
   ) : hasUsd && usdInr!==null ? <p className="c2-coverage">USD values including closed results translated at reporting FX, not transaction-date FX.</p> : null;
@@ -665,12 +855,28 @@ export default function Index() {
   </p> : null;
   const sectors = getSectorAllocation(inrView).map(s=>({name:s.sector,val:s.value,pct:s.percentage})).sort((a,b)=>b.val-a.val)
   const SECTOR_COLORS = SECTOR_PALETTE;
+  // Summary tiles (H-02/H-03/H-04/H-09). Day movers reuse the Today's P&L gate.
+  const tileLeaders = returnLeaders(activePos, usdInr);
+  const tileMovers = dayMovers(activePos.map((stock, i) => {
+    const quote = envelopes?.[positionKey(stock)]?.quote;
+    return { stock, eligible: dayChecks[i].ok, change: quote?.change ?? null, changePercent: quote?.changePercent ?? null };
+  }), usdInr);
+  const tileMix = assetMix({
+    equityValueInr: totals.valueInr, pricedEquity: totals.pricedCount,
+    activeListings: new Set(activePos.map(positionKey)).size,
+    unpricedEquity: new Set(activePos.filter(s => !isValidPrice(s.cmp)).map(positionKey)).size,
+    fnoOpen: fnoOpen.length, fnoPricedGross: pricedContracts, watchlist: watchlist.length,
+  });
+  const sectorSlices = getSectorAllocation(inrView);
+  const tileSectors = buildSectorSegments(sectorSlices);
+  const tileConcentrated = isConcentrated(sectorSlices);
+  const tileDayBasis = usedChecks.length ? `${dayDelayed ? "Delayed" : "Live"} · as of ${formatExchangeTimestamp(dayAsOf!)} IST` : "";
 
   if (authLoading || (user && loadedScope !== user.id)) return (
-    <div className="zf" style={{ alignItems:"center", justifyContent:"center" }} role="status" aria-live="polite">
-      <div style={{ textAlign:"center" }}>
-        <div className="zf-spin" style={{ width:32, height:32, border:"2.5px solid var(--bd-100)", borderTopColor:"var(--action-ink)", borderRadius:"50%", margin:"0 auto 12px" }} />
-        <div style={{ fontSize:12, color:"var(--tx-400)", fontFamily:"var(--ff-mono)" }}>Loading your portfolio…</div>
+    <div className="zf items-center justify-center"  role="status" aria-live="polite">
+      <div className="text-center">
+        <div className="zf-spin c2-spinner"  />
+        <div className="c2-loading">Loading your portfolio…</div>
       </div>
     </div>
   );
@@ -750,11 +956,11 @@ export default function Index() {
               <label>Display name<input value={nameInput} maxLength={60} required onChange={e=>setNameInput(e.target.value)}/></label>
               <button disabled={nameSaving||!nameInput.trim()}>{nameSaving?"Saving…":"Save name"}</button>
             </form>
-            <button onClick={()=>{setSettingsOpen(false);goTo("holdings")}}>Manage broker connections</button>
+            <button onClick={()=>{setSettingsOpen(false);goTo("brokers")}}>Manage broker connections</button>
           </DialogContent>
         </Dialog>
         <div className="shell-trade-slot" ref={setTradeSlot} />
-        <ApplicationShell active={tab} navigate={goTo} market={market} refresh={refresh}
+        <ApplicationShell assistantOpen={assistantOpen} openAssistant={()=>setAssistantOpen(true)} active={tab} navigate={goTo} market={market} refresh={refresh} refreshing={pricesLoading} refreshError={priceError}
           symbols={[
             ...live.map(s=>({label:s.ticker+" · "+(s.market ?? "NSE")+" · "+(s.stockName||"Equity")+" · Holdings",section:"holdings" as const,market:s.market ?? "NSE",symbol:s.ticker})),
             ...watchlist.map(w=>({label:w.stockName+" · Watchlist",section:"watchlist" as const,market:"NSE",symbol:w.stockName}))
@@ -764,39 +970,42 @@ export default function Index() {
           email={user.email ?? "Account"} signOut={signOut} onAdd={handlePortfolioAdd} triggerTarget={tradeSlot} />
         <main className="zf-content" ref={content} id="portfolio-content" tabIndex={-1}>
           <div className="c2-page" key={tab}>
+            {stocks.length > live.length && <p className="c2-coverage" role="status">{stocks.length - live.length} disconnected broker rows hidden and excluded from totals. History reset is disabled while rows are hidden.</p>}
             {unknownCurrency > 0 && <p className="c2-coverage" role="status">Currency unknown on {unknownCurrency} {unknownCurrency===1?"record":"records"}. Excluded from currency totals and charts.</p>}
             {tab === "overview" && (<>
 
               <div className="c2-overview">
+              <div className="c2-overview-notices">
               <p className="c2-coverage" role="status">{loadFailed?"Cloud load failed · local records only":priceError?"Refresh unavailable":quoteLabel} · Values may include stored prices.</p>
+              {lotNotice}
+              </div>
               <section className="zf-kpi-row" aria-label="Portfolio summary">
                 <article className="zf-kpi zf-hero zf-a1" aria-labelledby="zf-kpi-value">
                   <div className="zf-kpi-lbl" id="zf-kpi-value"><Wallet size={14} aria-hidden="true" /> Portfolio value{fnoOpen.length>0 && <small>Equity only</small>}</div>
                   <div className="zf-kpi-sub">{hasMarkedValue && partialValue && "Partial · "}{totals.pricedCount} of {activePos.length} equities included · {priceError?"Stored prices":quoteLabel}</div>
-                  <div style={{ display:"flex", alignItems:"flex-end", justifyContent:"space-between", gap:12, flexWrap:"wrap" }}>
+                  <div className="flex items-end justify-between gap-2 flex-wrap">
                     <div className="zf-kpi-val">{hasMarkedValue?(current<0?"−":"")+formatNative(current,"INR"):"Unavailable"}</div>
-                    {hasMarkedValue&&invested>0&&<span className="zf-hero-chip" style={!pnl?{color:"inherit",background:"transparent"}:undefined}>
+                    {hasMarkedValue&&hasCostTotals&&invested>0&&<span className="zf-hero-chip" style={!pnl?{color:"inherit",background:"transparent"}:undefined}>
                       {!pnl ? null : pnl > 0 ? <ArrowUpRight size={12} aria-hidden="true" /> : <ArrowDownRight size={12} aria-hidden="true" />}
                       {sign(pnl)}{fmt(Math.abs(pnl))} ({sign(pnlPct)}{Math.abs(pnlPct).toFixed(1)}%)
                     </span>}
                     {totals.fxPnlInr !== null && (
                       <span
-                        className="zf-hero-chip"
+                        className="zf-hero-chip c2-fx"
                         title="Gain or loss from USD→INR moves, separate from price P&L"
-                        style={{ background: "hsl(0 0% 100% / .14)" }}
                       >
                         FX {sign(totals.fxPnlInr)}{fmt(Math.abs(totals.fxPnlInr))}
                         {totals.fxEstimated ? " est." : ""}
                       </span>
                     )}
                   </div>
-                  <div className="zf-kpi-sub">{hasMarkedValue?<>Unrealised on {fmt(invested)} invested</>:loadFailed?"Cloud data unavailable":activePos.length===0?"No open equity":unknownCurrency?"Incomplete currency coverage":totals.incomplete?"Awaiting FX":"Awaiting prices"} · {fnoOpen.length} open F&O excluded · {fnoOpen.length-pricedContracts.length} missing LTP</div>
-                  {hasMarkedValue && invested>0 && current>=0 && (
+                  <div className="zf-kpi-sub">{hasMarkedValue?(hasCostTotals?<>Unrealised on {fmt(invested)} invested{totals.unknownCostCount>0&&<> · {totals.unknownCostCount} missing cost</>}</>:<>Cost basis unavailable · {totals.unknownCostCount} missing cost</>):loadFailed?"Cloud data unavailable":activePos.length===0?"No open equity":unknownCurrency?"Incomplete currency coverage":totals.incomplete?"Awaiting FX":"Awaiting prices"} · {fnoOpen.length} open F&O excluded · {fnoOpen.length-pricedContracts.length} missing LTP</div>
+                  {hasMarkedValue && hasCostTotals && invested>0 && current>=0 && totals.unknownCostCount===0 && (
                     <div className="zf-hero-split">
                       <div>Priced positions · Cost vs current value</div>
                       <div className="zf-hero-split-bar" aria-hidden="true">
                         <span style={{width:100*Math.min(current,invested)/Math.max(current,invested)+"%"}} />
-                        <span style={{flex:1,background:current>=invested?"#56dfa6":"#ff9d99"}} />
+                        <span data-change={current>=invested?"gain":"loss"} />
                       </div>
                       <div className="zf-hero-split-legend">
                         <span>Cost {formatNative(invested,"INR",0)}</span>
@@ -811,20 +1020,27 @@ export default function Index() {
                     <span>Today{dayAvailable&&partialDay?" (partial)":""}<b>{dayAvailable?sign(todayPnl)+fmt(Math.abs(todayPnl)):"Unavailable"}</b></span>
                   </div>
                   {inrViewIncomplete && (
-                    <p className="zf-kpi-sub" role="status" style={{ color: "var(--amber)", marginTop: 6 }}>
+                    <p className="zf-kpi-sub c2-warning" role="status">
                       USD holdings are excluded from INR totals until the USD→INR rate is available.
                       {pricedUsd.length>0 && <span> Priced USD subtotal {formatNative(nativeUsd,"USD")}</span>}
                     </p>
                   )}
                   {totals.unpricedCount > 0 && (
-                    <p className="zf-kpi-sub" role="status" style={{ color: "var(--amber)", marginTop: 6 }}>
+                    <p className="zf-kpi-sub c2-warning" role="status">
                       {totals.unpricedCount} open position{totals.unpricedCount === 1 ? "" : "s"}{" "}
                       {totals.unpricedCount === 1 ? "has" : "have"} no market price and{" "}
                       {totals.unpricedCount === 1 ? "is" : "are"} excluded from value, cost, and P&L totals.
                     </p>
                   )}
+                  {totals.unknownCostCount > 0 && (
+                    <p className="zf-kpi-sub c2-warning" role="status">
+                      {totals.unknownCostCount} open position{totals.unknownCostCount === 1 ? "" : "s"}{" "}
+                      {totals.unknownCostCount === 1 ? "is" : "are"} missing a known cost basis and{" "}
+                      {totals.unknownCostCount === 1 ? "is" : "are"} excluded from cost and P&L totals.
+                    </p>
+                  )}
                   {fxCached && (
-                    <p className="zf-kpi-sub" role="status" style={{ marginTop: 6 }}>
+                    <p className="zf-kpi-sub mt-2" role="status">
                       {fxUntimed
                         ? "Unverified FX excluded. No observation time."
                         : `Excluded cached USD→INR rate (as of ${fxAsOfDate}).`}
@@ -832,8 +1048,8 @@ export default function Index() {
                   )}
                 </article>
 
-                <article className="zf-kpi zf-a2">
-                  <div className="zf-kpi-lbl"><Zap size={14} aria-hidden="true" /> Today's P&amp;L</div>
+                <article className="zf-kpi zf-a2" aria-labelledby="zf-kpi-today">
+                  <div className="zf-kpi-lbl" id="zf-kpi-today"><Zap size={14} aria-hidden="true" /> Today's P&amp;L</div>
                   <div className="zf-kpi-val zf-kpi-val-row" style={{ color: !dayAvailable ? undefined : todayPnl > 0 ? "var(--green)" : todayPnl < 0 ? "var(--red)" : undefined }}>
                     {dayAvailable && todayPnl > 0 && <ArrowUpRight size={18} aria-hidden="true" />}
                     {dayAvailable && todayPnl < 0 && <ArrowDownRight size={18} aria-hidden="true" />}
@@ -841,54 +1057,56 @@ export default function Index() {
                   </div>
                   <div className="zf-kpi-sub">
                     {priceError?"Refresh unavailable":quoteLabel}
-                  </div><div className="c2-facts">{dayAvailable&&partialDay&&"Partial · "}{moves.length} of {activePos.length} equities with daily changes{contractsToday.length>0 && " / F&O before charges"}</div>
+                  </div><div className="c2-facts">{dayAvailable&&partialDay&&"Partial · "}{dayBasis}{contractsToday.length>0 && " · F&O before charges"}</div>
+                  {dayExcluded.length>0 && <div className="c2-facts">Not included: {dayExcluded.join(" · ")}</div>}
                   {todayRealisedExcluded && (
-                    <p className="zf-kpi-sub" role="status" style={{ color: "var(--amber)", marginTop: 6 }}>
+                    <p className="zf-kpi-sub c2-warning" role="status">
                       USD realised P&L excluded until the USD→INR rate is available.
                     </p>
                   )}
                 </article>
 
                 <article className="zf-kpi c2-return"><div className="zf-kpi-lbl"><TrendingUp size={14} aria-hidden="true"/> Unrealised P&amp;L</div>
-                  <div className="zf-kpi-val" style={{color:!hasMarkedValue||!pnl?undefined:pnl>0?"var(--green)":"var(--red)"}}>{hasMarkedValue?sign(pnl)+fmt(Math.abs(pnl)):"Unavailable"}</div>
-                  <div className="zf-kpi-sub">On priced positions</div>
+                  <div className="zf-kpi-val" style={{color:!hasMarkedValue||!hasCostTotals||!pnl?undefined:pnl>0?"var(--green)":"var(--red)"}}>{hasMarkedValue&&pnl!==null?sign(pnl)+fmt(Math.abs(pnl)):"Unavailable"}</div>
+                  <div className="zf-kpi-sub">{totals.unknownCostCount>0?`On ${totals.costKnownCount} of ${totals.pricedCount} with known cost`:"On priced positions"}</div>
                   {best && <div className="c2-facts">Highest · {best.ticker} {best.pct.toFixed(1)}%
                     {performers.length>1 && <div>Lowest · {worst.ticker} {worst.pct.toFixed(1)}%</div>}</div>}
                 </article>
                 <article className="zf-kpi zf-a3">
                   <div className="zf-kpi-lbl"><TrendingUp size={14} aria-hidden="true" /> Priced capital</div>
-                  <div className="zf-kpi-val">{hasMarkedValue?fmt(invested):"Unavailable"}</div>
-                  <div className="zf-kpi-sub">{activePos.length} active · {closedPos.length} closed equity</div><div className="c2-facts">{totals.pricedCount} priced · {totals.unpricedCount} unpriced<br/>{fnoOpen.length} open F&O</div>
+                  <div className="zf-kpi-val">{hasMarkedValue&&invested!==null?fmt(invested):"Unavailable"}</div>
+                  <div className="zf-kpi-sub">{activePos.length} active · {closedPos.length} closed equity</div><div className="c2-facts">{totals.pricedCount} priced · {totals.unpricedCount} unpriced{totals.unknownCostCount>0?` · ${totals.unknownCostCount} unknown cost`:""}<br/>{fnoOpen.length} open F&O</div>
                 </article>
 
                 <article className="zf-kpi zf-a4">
                   <div className="zf-kpi-lbl"><Award size={14} aria-hidden="true" /> Equity win rate</div>
-                  <div className="zf-kpi-val" style={{ color: closedStocks.length === 0 ? "var(--tx-400)" : undefined }}>
-                    {closedStocks.length > 0 ? `${winRate.toFixed(0)}%` : "—"}
+                  <div className="zf-kpi-val" style={{ color: scoredClosed.length === 0 ? "var(--tx-400)" : undefined }}>
+                    {scoredClosed.length > 0 ? `${winRate.toFixed(0)}%` : "—"}
                   </div>
                   <div className="zf-kpi-sub">
                         Equity realised{realisedRows.length<closedPos.length && " (partial)"}{" "}
                     {totalRealised === null ? (
-                      <span style={{ color: "var(--tx-400)", fontFamily: "var(--ff-mono)" }}>—</span>
+                      <span className="text-muted-foreground font-mono">—</span>
                     ) : (
                       <span style={{ color: !totalRealised ? undefined : totalRealised > 0 ? "var(--green)" : "var(--red)", fontWeight:650, fontFamily:"var(--ff-mono)" }}>
                         {sign(totalRealised)}{fmt(Math.abs(totalRealised))}
                       </span>
                     )}
                     {usdInr!==null && realisedRows.some(s=>currencyOf(s)==="USD") && <small> · Reporting FX, not historical FX</small>}
-                    <div className="c2-facts">Equity wins {winners.length} · Losses {closedStocks.filter(s=>calcProfitLoss(s)<0).length}{closedStocks.length<closedPos.length && " · Partial · missing exits"}</div>
+                    <div className="c2-facts">Equity wins {winners.length} · Losses {scoredClosed.filter(s=>calcProfitLoss(s)<0).length}{scoredClosed.length<closedPos.length && " · Partial · missing exits/cost"}</div>
                   </div>
                 </article>
               </section>
 
 
               {/* Mid Row: Holdings breakdown + Sector */}
+              <SummaryTiles leaders={tileLeaders} movers={tileMovers} dayBasis={tileDayBasis} mix={tileMix} sectors={tileSectors} concentrated={tileConcentrated} navigate={goTo} />
               <div className="zf-mid-row zf-a5">
                 <section className="zf-card" aria-labelledby="zf-breakdown-title">
                   <div className="zf-card-head">
                     <div>
                       <h2 className="zf-card-title" id="zf-breakdown-title">Holdings breakdown</h2>
-                      <div style={{ fontSize:11.5, color:"var(--tx-400)", marginTop:3 }}>{breakdownMetric==="compare"?"Largest priced equities · Outline = cost · Fill = value":"Top positions by "+(breakdownMetric === "value" ? "current value" : breakdownMetric === "invested" ? "amount invested" : "unrealised P&L")}</div>
+                      <div className="text-xs text-muted-foreground mt-1">{breakdownMetric==="compare"?"Largest priced equities · Outline = cost · Fill = value":"Top positions by "+(breakdownMetric === "value" ? "current value" : breakdownMetric === "invested" ? "amount invested" : "unrealised P&L")}</div>
                     </div>
                     <div className="zf-seg" role="group" aria-label="Breakdown metric">
                       {([["compare","Compare"],["value","Value"],["invested","Invested"],["pnl","P&L"]] as const).map(([id, label]) => (
@@ -951,8 +1169,9 @@ export default function Index() {
                       </div>
                     ) : activePos.slice(0, 7).map((s) => {
                       const priced = isValidPrice(s.cmp);
-                      const pl    = priced && s.entryPrice > 0 ? (s.cmp - s.entryPrice) / s.entryPrice * 100 : null;
-                      const plAmt = priced ? (s.cmp - s.entryPrice) * s.quantity : null;
+                      const costKnown = isCostKnown(s);
+                      const pl    = priced && costKnown && s.entryPrice > 0 ? (s.cmp - s.entryPrice) / s.entryPrice * 100 : null;
+                      const plAmt = priced && costKnown ? (s.cmp - s.entryPrice) * s.quantity : null;
                       const pos   = (plAmt ?? 0) >= 0;
                       const initials = <CompanyArtwork market={s.market ?? "NSE"} ticker={s.ticker} />;
                       const selected = selectedChartStock !== null && positionKey(selectedChartStock) === positionKey(s);
@@ -961,31 +1180,31 @@ export default function Index() {
                         <button key={positionKey(s)} type="button" className={`zf-trow${selected ? " selected" : ""}`}
                           aria-pressed={selected}
                           aria-label={priceUnavailable
-                            ? `${s.stockName ?? s.ticker}: ${s.quantity} shares, average ${formatNative(s.entryPrice,currencyOf(s),2)}, last price unavailable, P&L unavailable. Show in price chart`
+                            ? `${s.stockName ?? s.ticker}: ${s.quantity} shares, average ${costKnown?formatNative(s.entryPrice,currencyOf(s),2):"unknown"}, ${priced?`last ${formatNative(s.cmp,currencyOf(s),2)}`:"last price unavailable"}, P&L unavailable. Show in price chart`
                             : `${s.stockName ?? s.ticker}: ${s.quantity} shares, average ${formatNative(s.entryPrice,currencyOf(s),2)}, last ${formatNative(s.cmp,currencyOf(s),2)}, ${plAmt===0?"flat":pos ? "gain" : "loss"} ${Math.abs(pl ?? 0).toFixed(1)} percent. Show in price chart`}
                           onClick={() => setSelectedChartKey(positionKey(s))}>
                           <span className="zf-stock-cell">
                             <span className="zf-logo-wrap" aria-hidden="true">
                               {initials}
                             </span>
-                            <span style={{ minWidth:0 }}>
-                              <span className="zf-ticker-name" style={{ display:"block" }}>{s.stockName ?? s.ticker}</span>
+                            <span className="min-w-0">
+                              <span className="zf-ticker-name block">{s.stockName ?? s.ticker}</span>
                               <span className="zf-sector-tag">{s.sector}</span>
                             </span>
                           </span>
                           <span className="zf-td r">{s.quantity}</span>
-                          <span className="zf-td r">{formatNative(s.entryPrice,currencyOf(s),2)}</span>
+                          <span className="zf-td r">{costKnown ? formatNative(s.entryPrice,currencyOf(s),2) : "—"}</span>
                           <span className="zf-td r">{priced ? `${formatNative(s.cmp,currencyOf(s),2)}` : "—"}</span>
-                          <span style={{ textAlign:"right" }}>
+                          <span className="text-right">
                             {plAmt === null ? (
-                              <span className="zf-pl" style={{ display:"block", color:"var(--muted-foreground)" }}>—</span>
+                              <span className="zf-pl block text-muted-foreground">—</span>
                             ) : (
                               <span className="zf-pl" style={{ display:"block", color:!plAmt?undefined:pos?"var(--green)":"var(--red)" }}>
                                 {sign(plAmt)}{formatNative(Math.abs(plAmt),currencyOf(s),2)}
                               </span>
                             )}
                             {pl === null ? (
-                              <span className="zf-pl-sub" style={{ display:"block", color:"var(--muted-foreground)" }}>—</span>
+                              <span className="zf-pl-sub block text-muted-foreground">—</span>
                             ) : (
                               <span className="zf-pl-sub" style={{ display:"block", color:!plAmt?undefined:pos?"var(--green)":"var(--red)" }}>
                                 {sign(pl)}{Math.abs(pl).toFixed(1)}%
@@ -998,182 +1217,88 @@ export default function Index() {
                   </div>
                 </section>
 
-                <section className="zf-card" aria-labelledby="zf-wl-title">
-                  <div className="zf-card-head">
-                    <h2 className="zf-card-title" id="zf-wl-title">Watchlist</h2>
-                    <button type="button" className="zf-card-link" onClick={() => goTo("watchlist")}>
-                      {watchlist.length > 0 ? "Manage" : "+ Add"}
-                    </button>
-                  </div>
-                  <p className="c2-caption">Stored prices are historical · Only current quotes can trigger signals</p>
-                  <div className="zf-card-body" style={{ flex:1 }}>
-                    {watchlist.length === 0 ? (
-                      <div className="zf-empty">
-                        Nothing on your watchlist yet.{" "}
-                        <button type="button" className="zf-link-btn" onClick={() => goTo("watchlist")}>Add a symbol</button>
-                      </div>
-                    ) : watchlist.slice(0, 5).map((w) => {
-                      const {entryZoneLow:low,entryZoneHigh:high}=w
-                      const company=activePos.find(s=>s.ticker===w.stockName && (s.market ?? "NSE")==="NSE")?.stockName
-                      const currentPrice = signals["NSE:"+w.stockName]?.price;
-                      const mark = currentPrice ? formatNative(currentPrice,"INR",2)+" current" : isValidPrice(w.cmp) ? formatNative(w.cmp,"INR",2)+" stored" : "No quote"
-                      const distance=currentPrice ? getWatchlistStatus(w,currentPrice).label : !isValidPrice(w.cmp) ? "Awaiting quote"
-                        : !isValidPrice(low)||!isValidPrice(high)||high<low ? "Zone unavailable"
-                        : w.cmp<low ? formatNative(low-w.cmp,"INR")+" below"
-                        : w.cmp>high ? formatNative(w.cmp-high,"INR")+" above" : "Within zone"
-                      return (
-                        <button key={w.stockName} type="button" className="zf-wl-row"
-                          aria-label={w.stockName+", "+mark+". "+distance+". Open watchlist"}
-                          onClick={()=>goTo("watchlist")}>
-                          <span style={{ display:"flex", alignItems:"center", gap:10, minWidth:0 }}>
-                            <span aria-hidden="true" className="zf-logo-wrap" style={{ width:34, height:34 }}>
-                              <CompanyArtwork market="NSE" ticker={w.stockName} length={3} />
+                <div className="c2-overview-rail">
+                  <section className="zf-card" aria-labelledby="zf-wl-title">
+                    <div className="zf-card-head">
+                      <h2 className="zf-card-title" id="zf-wl-title">Watchlist</h2>
+                      <button type="button" className="zf-card-link" onClick={() => goTo("watchlist")}>
+                        {watchlist.length > 0 ? "Manage" : "+ Add"}
+                      </button>
+                    </div>
+                    <p className="c2-caption">Stored prices are historical · Only current quotes can trigger signals</p>
+                    <div className="zf-card-body flex-1">
+                      {watchlist.length === 0 ? (
+                        <div className="zf-empty">
+                          Nothing on your watchlist yet.{" "}
+                          <button type="button" className="zf-link-btn" onClick={() => goTo("watchlist")}>Add a symbol</button>
+                        </div>
+                      ) : watchlist.slice(0, 5).map((w) => {
+                        const {entryZoneLow:low,entryZoneHigh:high}=w
+                        const company=activePos.find(s=>s.ticker===w.stockName && (s.market ?? "NSE")==="NSE")?.stockName
+                        const currentPrice = signals["NSE:"+w.stockName]?.price;
+                        const mark = currentPrice ? formatNative(currentPrice,"INR",2)+" current" : isValidPrice(w.cmp) ? formatNative(w.cmp,"INR",2)+" stored" : "No quote"
+                        const distance=currentPrice ? getWatchlistStatus(w,currentPrice).label : !isValidPrice(w.cmp) ? "Awaiting quote"
+                          : !isValidPrice(low)||!isValidPrice(high)||high<low ? "Zone unavailable"
+                          : w.cmp<low ? formatNative(low-w.cmp,"INR")+" below"
+                          : w.cmp>high ? formatNative(w.cmp-high,"INR")+" above" : "Within zone"
+                        return (
+                          <button key={w.stockName} type="button" className="zf-wl-row"
+                            aria-label={w.stockName+", "+mark+". "+distance+". Open watchlist"}
+                            onClick={()=>goTo("watchlist")}>
+                            <span className="flex items-center gap-2 min-w-0">
+                              <span aria-hidden="true" className="zf-logo-wrap size-9">
+                                <CompanyArtwork market="NSE" ticker={w.stockName} length={3} />
+                              </span>
+                              <span className="min-w-0">
+                                <strong className="zf-wl-name">{w.stockName}</strong>
+                                <span className="zf-wl-sub block">{company || w.sector || "NSE"}</span>
+                              </span></span>
+                            <span className="zf-wl-zone" data-missing={!isValidPrice(w.cmp)}>
+                              Entry ₹{low.toLocaleString("en-IN")}–{high.toLocaleString("en-IN")}
+                              <small>{distance}</small>
                             </span>
-                            <span style={{ minWidth:0 }}>
-                              <strong className="zf-wl-name">{w.stockName}</strong>
-                              <span className="zf-wl-sub" style={{ display:"block" }}>{company || w.sector || "NSE"}</span>
-                            </span></span>
-                          <span className="zf-wl-zone" data-missing={!isValidPrice(w.cmp)}>
-                            Entry ₹{low.toLocaleString("en-IN")}–{high.toLocaleString("en-IN")}
-                            <small>{distance}</small>
-                          </span>
 
-                          <span style={{ textAlign:"right" }}>
-                            <span className="zf-wl-price" style={{ display:"block" }}>{mark}
+                            <span className="text-right">
+                              <span className="zf-wl-price block">{mark}
+                              </span>
                             </span>
-                          </span>
-                        </button>
-                      );
-                    })}
+                          </button>
+                        );
+                      })}
 
-                    <button type="button" className="zf-ai-teaser" onClick={() => goTo("ai")}>
-                      <span style={{ display:"flex", alignItems:"center", gap:6, marginBottom:6 }}>
-                        <Sparkles size={13} color="var(--action-ink)" aria-hidden="true" />
-                        <span style={{ fontSize:11.5, fontWeight:650, color:"var(--tx-900)" }}>AI insights</span>
-                      </span>
-                      <span style={{ display:"block", fontSize:12, lineHeight:1.55, color:"var(--tx-500)" }}>
-                        {activePos.length > 0 && best
-                          ? <>Ask for a review of your positions. Highest recorded return: <strong style={{ color:"var(--tx-900)", fontFamily:"var(--ff-mono)" }}>{best.ticker} {sign(best.pct)}{Math.abs(best.pct).toFixed(1)}%</strong>.</>
-                          : <>Add holdings to get an AI review of risk and allocation.</>
-                        }
-                      </span>
-                      <span style={{ display:"inline-block", marginTop:8, fontSize:11.5, fontWeight:650, color:"var(--action-ink)" }}>Review observations</span>
-                    </button>
-                    <button className="c2-rule" onClick={()=>goTo("alerts")}>Price alerts · {alerts.length} saved
-                      {alerts.slice(0,2).map(a=><span key={a.id}>{a.ticker} · {a.direction} {formatNative(a.targetPrice,"INR")}</span>)}
-                    </button>
-                  </div>
-                </section>
+                    </div>
+                  </section>
+                  <button type="button" className="zf-card zf-ai-teaser" onClick={() => goTo("ai")}>
+                    <span className="flex items-center gap-2 mb-2">
+                      <Sparkles size={13} color="var(--action-ink)" aria-hidden="true" />
+                      <span className="zf-card-title">AI insights</span>
+                    </span>
+                    <span className="block text-muted-foreground">
+                      {activePos.length > 0 && best
+                        ? <>Ask for a review of your positions. Highest recorded return: <strong className="text-foreground font-mono">{best.ticker} {sign(best.pct)}{Math.abs(best.pct).toFixed(1)}%</strong>.</>
+                        : <>Add holdings to get an AI review of risk and allocation.</>
+                      }
+                    </span>
+                    <span className="inline-block mt-2 text-xs font-semibold text-primary">Review observations</span>
+                  </button>
+                  <button className="zf-card c2-rule" onClick={()=>goTo("alerts")}><span className="zf-card-title">Price alerts · {alerts.length} saved</span>
+                    {alerts.slice(0,2).map(a=><span key={a.id}>{a.ticker} · {a.direction} {formatNative(a.targetPrice,"INR")}</span>)}
+                  </button>
+                </div>
               </div>
 
               </div>
-              {/* F&O Positions */}
-              <section className="zf-card zf-a6" aria-labelledby="zf-fno-title">
-                <div className="zf-card-head">
-                  <div style={{ display:"flex", alignItems:"center", gap:9 }}>
-                    <h2 className="zf-card-title" id="zf-fno-title">F&amp;O positions</h2>
-                    <span className="zf-card-badge">{fnoOpen.length} open</span>
-                    {fnoClosed.length > 0 && <span style={{ fontSize:11.5, color:"var(--tx-400)", fontFamily:"var(--ff-mono)" }}>· {fnoClosed.length} closed</span>}
-                  </div>
-                  <div className="zf-card-meta">
-                    <button type="button" className="zf-card-link" onClick={() => { goTo("trades", "fno"); }}>
-                      {fnoOpen.length > 0 ? "Manage F&O →" : "+ Add F&O trade"}
-                    </button>
-                  </div>
-                </div>
-                  {!summary.grossCount && summary.closed>0 && <p role="status" className="c2-caption">Closed F&amp;O results unavailable. Check direction and settlement.</p>}
-                  {summary.closed>0 && <p className="c2-caption">Net realised {fnoMoney(summary.net)} ({summary.netCount}/{summary.closed}). Net win rate includes flat trades and excludes unknown results.</p>}
-                <div className="zf-fno-metrics">
-                  {([
-                    { lbl:"Open positions", val:String(fnoOpen.length), sub:"Gross before charges", clr:"var(--tx-900)" },
-                    { lbl:"Unrealised P&L", val:fnoMarked?`${sign(fnoUnrealised)}${fmt(Math.abs(fnoUnrealised))}`:"Unavailable", sub:`${pricedContracts.length}/${fnoOpen.length} priced · gross`, clr:!fnoUnrealised?"var(--tx-500)":fnoUnrealised>0?"var(--green)":"var(--red)" },
-                    { lbl:"Gross realised P&L", val:fnoMoney(fnoRealised), sub:summary.grossCount+"/"+summary.closed+" closed", clr:!fnoRealised?"var(--tx-500)":fnoRealised>0?"var(--green)":"var(--red)" },
-                    { lbl:"Net win rate", val:summary.winRate, sub:summary.netCount?summary.wins+"/"+summary.netCount+" profitable":"No verified net", clr:"var(--tx-900)" },
-                  ] as const).map((m) => (
-                    <div key={m.lbl} className="zf-fno-metric">
-                      <div className="zf-fno-lbl">{m.lbl}</div>
-                      <div className="zf-fno-val" style={{ color:m.clr }}>{m.val}</div>
-                      <div className="zf-fno-sub">{m.sub}</div>
-                    </div>
-                  ))}
-                </div>
-                {fnoOpen.length === 0 ? (
-                  <div style={{ padding:"18px 20px", display:"flex", alignItems:"center", justifyContent:"space-between", gap:14, flexWrap:"wrap" }}>
-                    <div>
-                      <div style={{ fontSize:13, fontWeight:600, color:"var(--tx-700)", marginBottom:2 }}>No open F&amp;O positions</div>
-                      <div style={{ fontSize:12, color:"var(--tx-400)" }}>Futures and options you add under Trades → F&amp;O appear here.</div>
-                    </div>
-                    <button type="button" className="zf-btn-primary" onClick={() => { goTo("trades", "fno"); }}>
-                      + Add F&amp;O trade
-                    </button>
-                  </div>
-                ) : (
-                  <div style={{ overflowX:"auto" }}>
-                    <table className="zf-fno-tbl">
-                      <caption className="zf-sr-only">Open F&amp;O positions</caption>
-                      <thead>
-                        <tr>
-                          {(["Instrument","Type","Strike","Expiry","Lots×Size","Entry","LTP","P&L","Status"] as const).map(h => (
-                            <th key={h} scope="col" style={{
-                              textAlign: (["Entry","LTP","P&L"] as string[]).includes(h) ? "right" : (["Type","Status"] as string[]).includes(h) ? "center" : "left",
-                            }}>{h}</th>
-                          ))}
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {fnoOpen.map(t => {
-                          const marked = Number.isFinite(openGross(t,evidence));
-                          const fPnl = openGross(t,evidence);
-                          const pct  = t.entryPrice > 0 ? fPnl/(t.entryPrice*t.lots*t.lotSize)*100 : 0;
-                          const pos  = fPnl >= 0;
-                          const typeTone = t.instrumentType === "CE" ? "green" : t.instrumentType === "PE" ? "red" : "blue";
-                          const ed = fmtExpiry(t.expiry);
-                          return (
-                            <tr key={t.id} tabIndex={0}
-                              aria-label={`${t.symbol} ${t.instrumentType}, open. Manage in Trades`}
-                              onClick={() => { goTo("trades", "fno"); }}
-                              onKeyDown={e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); goTo("trades", "fno"); } }}>
-                              <td>
-                                <div style={{ fontSize:12.5, fontWeight:700, color:"var(--tx-900)" }}>{t.symbol} / {fnoResult(t).side}</div>
-                                {t.notes && <div style={{ fontSize:10.5, color:"var(--tx-400)", marginTop:1, maxWidth:150, overflow:"hidden", textOverflow:"ellipsis", whiteSpace:"nowrap" }}>{t.notes}</div>}
-                              </td>
-                              <td style={{ textAlign:"center" }}>
-                                <span className={`zf-tag zf-chip-${typeTone}`}>{t.instrumentType}</span>
-                              </td>
-                              <td style={{ fontFamily:"var(--ff-mono)", fontSize:12, color:"var(--tx-500)" }}>{t.strike ? `₹${t.strike.toLocaleString("en-IN")}` : "—"}</td>
-                              <td style={{ fontSize:12, fontWeight:600, color:"var(--tx-700)", whiteSpace:"nowrap" }}>{ed}</td>
-                              <td style={{ fontFamily:"var(--ff-mono)", fontSize:12, color:"var(--tx-500)" }}>{t.lots} × {t.lotSize.toLocaleString("en-IN")}</td>
-                              <td style={{ fontFamily:"var(--ff-mono)", fontSize:12, color:"var(--tx-500)", textAlign:"right" }}>₹{t.entryPrice.toFixed(2)}</td>
-                              <td style={{ textAlign:"right" }}>
-                                <div style={{ fontFamily:"var(--ff-mono)", fontSize:12, fontWeight:600, color:"var(--tx-900)", display:"flex", alignItems:"center", justifyContent:"flex-end", gap:4, fontVariantNumeric:"tabular-nums" }}>
-                                  {isValidPrice(t.ltp) ? formatNative(t.ltp, "INR", 2)+" ref." : "Unavailable"}
-                                </div>
-                              </td>
-                              <td style={{ textAlign:"right" }}>
-                                <div style={{ fontFamily:"var(--ff-mono)", fontSize:12.5, fontWeight:700, color:!marked||fPnl===0?undefined:pos?"var(--green)":"var(--red)" }}>{marked ? sign(fPnl)+fmt(Math.abs(fPnl)) : "—"}</div>
-                                <div style={{ fontFamily:"var(--ff-mono)", fontSize:10.5, color:!marked||fPnl===0?undefined:pos?"var(--green)":"var(--red)" }}>{marked && <>{sign(pct)}{Math.abs(pct).toFixed(1)}%</>}</div>
-                              </td>
-                              <td style={{ textAlign:"center" }}>
-                                <span className="zf-tag zf-tag-pill zf-chip-blue">Open</span>
-                              </td>
-                            </tr>
-                          );
-                        })}
-                      </tbody>
-                    </table>
-                  </div>
-                )}
-              </section>
+              <HoldingCharts holdings={holdingChartSpecs} unsupported={unchartedHoldings} />
 
               {/* Price chart */}
               <section className="zf-card zf-a6" aria-labelledby="zf-candle-title">
                 <div className="zf-card-head">
-                  <div style={{ minWidth:0 }}>
+                  <div className="min-w-0">
                     <h2 className="zf-card-title" id="zf-candle-title">
                       {selectedChartStock ? `${selectedChartStock.ticker} · Price` : "Price chart"}
                     </h2>
                     {activePos.length > 0 && (
-                      <div style={{ display:"flex", gap:6, marginTop:8, flexWrap:"wrap" }} role="group" aria-label="Chart symbol">
+                      <div className="flex gap-2 mt-2 flex-wrap" role="group" aria-label="Chart symbol">
                         {activePos.slice(0, 8).map((stock) => (
                           <button key={positionKey(stock)} type="button" className="zf-chip-btn"
                             aria-pressed={selectedChartKey !== null && positionKey(stock) === selectedChartKey}
@@ -1184,11 +1309,11 @@ export default function Index() {
                       </div>
                     )}
                   </div>
-                  <div style={{ display:"flex", alignItems:"center", gap:12, flexWrap:"wrap" }}>
+                  <div className="flex items-center gap-2 flex-wrap">
                     {selectedChartStock && (
-                      <div style={{ textAlign:"right" }}>
-                        <div style={{ fontFamily:"var(--ff-mono)", fontSize:18, fontWeight:600, color:"var(--tx-900)", fontVariantNumeric:"tabular-nums" }}>{isValidPrice(selectedChartStock.cmp) ? formatNative(selectedChartStock.cmp, selectedChartStock.currency, 2) : "—"}</div>
-                        <div style={{ fontSize:11, fontWeight:600, fontFamily:"var(--ff-mono)", color:!selectedChartDayPct ? "var(--muted-foreground)" : selectedChartDayPct >= 0 ? "var(--green)" : "var(--red)" }}>
+                      <div className="text-right">
+                        <div className="font-mono text-lg font-semibold text-foreground tabular-nums">{isValidPrice(selectedChartStock.cmp) ? formatNative(selectedChartStock.cmp, selectedChartStock.currency, 2) : "—"}</div>
+                        <div className="text-xs font-semibold font-mono" style={{ color:!selectedChartDayPct ? "var(--muted-foreground)" : selectedChartDayPct >= 0 ? "var(--green)" : "var(--red)" }}>
                           {selectedChartDayPct === null
                             ? "— today"
                             : `${sign(selectedChartDayPct)}${Math.abs(selectedChartDayPct).toFixed(2)}% today`}
@@ -1202,10 +1327,10 @@ export default function Index() {
                     </div>
                   </div>
                 </div>
-                <div style={{ padding:"10px 16px 14px" }}>
+                <div className="c2-candle-body">
                   {selectedChartStock && !dashboardMarket ? <p>Chart unavailable for this listing.</p> : selectedChartStock && dashboardMarket
                     ? <DashboardCandlestick key={darkMode ? "dark" : "light"} ticker={selectedChartStock.ticker} market={dashboardMarket} range={dashboardCandleRange} />
-                    : <div className="zf-empty" style={{ height:220, display:"flex", alignItems:"center", justifyContent:"center" }}>Add an active position to view its price chart.</div>
+                    : <div className="zf-empty c2-candle-empty">Add an active position to view its price chart.</div>
                   }
                 </div>
               </section>
@@ -1217,26 +1342,40 @@ export default function Index() {
                 {tab === "holdings" && (
                   <div className="zf-tab-stack">
                     {inrViewNote}
-                    <section className="c2-balances" aria-label="Active equity in INR">
+                    {lotNotice}
+                    <div className="c2-scope"><strong>Portfolio-wide</strong><span>Active equities in INR. Broker filters apply only to the positions table.</span></div>
+                    <section className="c2-balances" aria-label="Portfolio-wide active equity in INR">
                       {[
                         ["Equity value",totals.valueInr],
                         ["Priced capital",totals.investedInr],
                         ["Unrealised P&L",totals.pricePnlInr],
-                      ].map(([label,n])=><article key={label}><span>{label}</span><strong>{totals.pricedCount?(Number(n)<0?"−":"")+formatNative(Number(n),"INR",2):"Unavailable"}</strong></article>)}
-                      <article><span>{priceError?"Refresh unavailable":quoteLabel}</span><strong>{totals.pricedCount} of {activePos.length} priced{totals.incomplete && (unknownCurrency ? " · Partial" : " · Partial · USD excluded")}</strong></article>
+                      ].map(([label,n])=><article key={label}><span>{label}</span><strong>{totals.pricedCount&&n!==null?(Number(n)<0?"−":"")+formatNative(Number(n),"INR",2):"Unavailable"}</strong></article>)}
+                      <article><span>{priceError?"Refresh unavailable":quoteLabel}</span><strong>{totals.pricedCount} of {activePos.length} priced{totals.unknownCostCount>0?` · ${totals.unknownCostCount} missing cost`:""}{totals.incomplete && (unknownCurrency ? " · Partial" : " · Partial · USD excluded")}</strong></article>
                     </section>
+                    <div className="zf-seg c2-pills c2-holdings-view" role="group" aria-label="Holdings view">
+                      <button type="button" aria-pressed={holdingsView==="holdings"} onClick={()=>setHoldingsView("holdings")}>Holdings</button>
+                      <button type="button" aria-pressed={holdingsView==="all"} onClick={()=>setHoldingsView("all")}>All positions</button>
+                    </div>
+                    {holdingsView === "all" ? (
+                      <PositionHistoryTable stocks={live} excluded={excludedRefs} effectiveQuantities={lotCheck.effectiveQuantities} usdInr={usdInr}
+                        onEdit={handlePortfolioEdit} onDelete={handlePortfolioDelete} resetBlocked={live.length !== stocks.length} onReset={handleHistoryReset} />
+                    ) : (
                     <PortfolioTable lookup={lookup.section==="holdings"?lookup:undefined}
                       stocks={live}
                       usdInr={usdInr}
+                      quotes={{ prices, envelopes, error: priceError }}
+                      excluded={excludedRefs}
+                      effectiveQuantities={lotCheck.effectiveQuantities}
                       onImport={handlePortfolioImport}
                       onEdit={handlePortfolioEdit}
                       onDelete={handlePortfolioDelete}
                     />
-                    {user && <BrokerSyncCard userId={user.id} onApplied={reloadPortfolio} />}
+                    )}
+
                   </div>
                 )}
                 {tab === "trades" && (
-                  <div style={{ display:"flex", flexDirection:"column", height:"100%" }}>
+                  <div className="flex flex-col h-full">
                     <div className="zf-subtabs" role="tablist" aria-label="Trade type">
                       {([
                         { id:"equity", label:"Equity trades", count: trades.length },
@@ -1261,7 +1400,7 @@ export default function Index() {
                         </button>
                       ))}
                     </div>
-                    <div id="zf-trades-panel" role="tabpanel" aria-labelledby={`zf-subtab-${tradesSubTab}`} style={{ flex:1, overflow:"auto", minHeight:0 }}>
+                    <div id="zf-trades-panel" role="tabpanel" aria-labelledby={`zf-subtab-${tradesSubTab}`} className="flex-1 overflow-auto min-h-0">
                       {tradesSubTab === "equity" && <TradeStrategyTable onCreate={handleCreateSetup} signals={signals} trades={trades} onEdit={handleTradeEdit} onDelete={handleTradeDelete} />}
                       {tradesSubTab === "fno"    && <FnOTable evidence={evidence} onEvidence={setEvidence} trades={fnoTrades} onUpdate={handleFnoTradesUpdate} />}
                     </div>
@@ -1270,12 +1409,20 @@ export default function Index() {
                 {tab === "watchlist" && <WatchlistTable signals={signals} lookup={lookup.section==="watchlist"?lookup:undefined} watchlist={watchlist} onAdd={handleWatchlistAdd} onEdit={handleWatchlistEdit} onDelete={handleWatchlistDelete} />}
                 {tab === "news"      && <StockNewsFeed stocks={live} />}
                 {tab === "charts"    && <>{hasUsd&&<label className="c2-filter">Chart currency <select value={chartCurrency} onChange={e=>setChartCurrency(e.target.value==="USD"?"USD":"INR")}><option>INR</option><option>USD</option></select></label>}
-              <PortfolioCharts key={chartCurrency} stocks={live.filter(s=>currencyOf(s)===(hasUsd?chartCurrency:"INR"))} /></>}
+              <PnlCharts review={reviewLots.filter(i => !i.historyOnly)} active={activePos} closed={closedPos} usdInr={usdInr} />
+                  <PortfolioCharts key={chartCurrency} stocks={counted.filter(s=>currencyOf(s)===(hasUsd?chartCurrency:"INR"))} /></>}
                 {tab === "analytics" && <>{inrViewNote}{derivativeSummary}{fnoOpen.length>0 && <p className="c2-coverage">F&amp;O open gross {fnoMoney(fnoUnrealised)} ({pricedContracts.length}/{fnoOpen.length} priced). Equity risk metrics exclude derivatives.</p>}<TradeAnalytics stocks={inrView} /><RiskAnalysis stocks={inrView} trades={trades} onEditTrade={handleTradeEdit}/></>}
                 {tab === "history"   && <>{inrViewNote}<TradeHistory stocks={inrView} derivatives={fnoClosed} /></>}
                 {tab === "journal"   && <TradeJournal stocks={stocks} onUpdateNotes={handleJournalNotesUpdate} />}
                 {tab === "sector"    && <>{inrViewNote}<p className="c2-coverage">Active equity at invested cost · Other includes unclassified positions · {totals.unpricedCount} without a price</p><SectorDiversification stocks={inrView} /></>}
                 {tab === "alerts"    && <PriceAlerts onEditAlert={handleAlertEdit} alerts={alerts} onAddAlert={handleAlertAdd} onDeleteAlert={handleAlertDelete} onDismissAlert={handleAlertDismiss} />}
+                {tab === "brokers" && user && <>
+                  <Brokers key={user.id} onConnectionsChanged={brokers.refresh}
+                    onImportStocks={merge => applySnapshot(current => loadedScope === user.id && !loadFailed && brokerScope === loadSeqRef.current
+                      ? { stocks: merge(current.stocks) } : null)} />
+                  <BrokerSyncCard userId={user.id} onApplied={reloadPortfolio} />
+                </>}
+                {tab === "calendar"  && <MarketCalendar />}
                 {tab === "ai" && <>
                   <section className="c2-observations">
                     <div><h2>Portfolio observations</h2>
@@ -1284,14 +1431,15 @@ export default function Index() {
                     {inrViewNote}</div>
                     <button type="button" onClick={()=>goTo("sector")}>View exposure</button>
                   </section>
-                  {hasUsd&&<p role="status">Analysis covers INR positions only. USD positions are excluded.</p>}<AIInsights stocks={live} reportingFx={usdInr} /></>}
-                {/* Export keeps native rows so a CSV never mixes currencies silently. */}
-                {tab === "export"    && <ExportPortfolio evidence={evidence} stocks={live} fnoTrades={fnoTrades} usdInr={usdInr} />}
+                  {hasUsd&&<p role="status">Analysis covers INR positions only. USD positions are excluded.</p>}<AIInsights stocks={counted} reportingFx={usdInr} /></>}
+                {/* Export keeps native rows so a CSV never mixes currencies silently; reconciled ledger is default. */}
+                {tab === "export"    && <ExportPortfolio model={model} evidence={evidence} stocks={live} excluded={excludedRefs} fnoTrades={fnoTrades} usdInr={usdInr} />}
               </div>
             )}
         </div></main>
       </div>
 
+      <AssistantRoot open={assistantOpen} onOpenChange={setAssistantOpen} key={user.id} chartEntity={selectedChartStock && dashboardMarket ? { ticker: selectedChartStock.ticker, market: dashboardMarket } : null} />
       <AuthModal open={showAuth} onOpenChange={setShowAuth} />
     </>
   );
@@ -1458,74 +1606,25 @@ function DashboardCandlestick({ ticker, market = "NSE", range }: { ticker: strin
   }, [ticker, market, range, ready]);
 
   return (
-    <div style={{ position:"relative", minHeight:220 }} aria-busy={status === "loading"}>
+    <div className="c2-candle" aria-busy={status === "loading"}>
       {status === "loading" && (
-        <div style={{ position:"absolute", inset:0, display:"flex", flexDirection:"column", justifyContent:"flex-end", gap:8, padding:"12px 4px", zIndex:10 }} role="status">
+        <div className="absolute inset-0 flex flex-col justify-end gap-2 px-1 py-3 z-10" role="status">
           <span className="zf-sr-only">Loading price chart</span>
-          <div style={{ display:"flex", alignItems:"flex-end", gap:6, height:150 }} aria-hidden="true">
+          <div className="c2-placeholder-bars" aria-hidden="true">
             {[52, 68, 44, 80, 62, 90, 74, 58, 84, 70, 96, 66].map((h, i) => (
               <div key={i} className="zf-skeleton" style={{ flex:1, height:`${h}%` }} />
             ))}
           </div>
-          <div className="zf-skeleton" style={{ height:8, width:"100%" }} aria-hidden="true" />
+          <div className="zf-skeleton h-2 w-full"  aria-hidden="true" />
         </div>
       )}
       {status === "error" && (
-        <div style={{ position:"absolute", inset:0, display:"flex", flexDirection:"column", alignItems:"center", justifyContent:"center", gap:6, zIndex:10 }} role="alert">
+        <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 z-10" role="alert">
           <BarChart3 size={20} color="var(--tx-400)" aria-hidden="true" />
-          <span style={{ fontSize:12, color:"var(--tx-400)", fontFamily:"var(--ff-mono)", textAlign:"center", maxWidth:300 }}>{errMsg}</span>
+          <span className="text-xs text-muted-foreground font-mono text-center max-w-xs">{errMsg}</span>
         </div>
       )}
       <div ref={containerRef} style={{ width:"100%", height:220, opacity: status === "ok" ? 1 : 0, transition:"opacity .2s" }} />
     </div>
-  );
-}
-
-
-function StockLineChartWidget({ stock, dayChangePercent }: { stock: PortfolioStock | null; dayChangePercent: number; }) {
-  const W = 500, H = 150;
-  const pad = { l: 16, r: 16, t: 10, b: 24 };
-
-  const series = useMemo(() => {
-    if (!stock) return [];
-    return buildTrendSeries(stock.cmp || stock.entryPrice, dayChangePercent, stock.ticker, 28);
-  }, [dayChangePercent, stock]);
-
-  if (!stock || series.length === 0) {
-    return (<div style={{ height:150, display:"flex", alignItems:"center", justifyContent:"center", color:"var(--tx-300)", fontSize:12 }}>Select a stock to view its chart</div>);
-  }
-
-  const values = series.map((p) => p.price);
-  const minV = Math.min(...values) * 0.995;
-  const maxV = Math.max(...values) * 1.005;
-  const range = maxV - minV || 1;
-  const xStep = (W - pad.l - pad.r) / Math.max(series.length - 1, 1);
-  const yOf = (v: number) => pad.t + (1 - (v - minV) / range) * (H - pad.t - pad.b);
-  const xOf = (i: number) => pad.l + i * xStep;
-  const line = series.map((p, i) => `${xOf(i).toFixed(1)},${yOf(p.price).toFixed(1)}`).join(" ");
-  const area = `M${xOf(0).toFixed(1)},${yOf(series[0].price).toFixed(1)} ` +
-    series.slice(1).map((p, i) => `L${xOf(i + 1).toFixed(1)},${yOf(p.price).toFixed(1)}`).join(" ") +
-    ` L${xOf(series.length - 1).toFixed(1)},${(H - pad.b).toFixed(1)} L${xOf(0).toFixed(1)},${(H - pad.b).toFixed(1)} Z`;
-  const positive = dayChangePercent >= 0;
-  const stroke   = positive ? "var(--green)" : "var(--red)";
-
-  return (
-    <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMid meet" style={{ width:"100%", height:150 }}>
-      <defs>
-        <linearGradient id="zfStockArea" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%"   stopColor={positive ? "hsl(152 70% 38%)" : "hsl(4 84% 52%)"} stopOpacity=".18" />
-          <stop offset="100%" stopColor={positive ? "hsl(152 70% 38%)" : "hsl(4 84% 52%)"} stopOpacity="0" />
-        </linearGradient>
-      </defs>
-      <path d={area} fill="url(#zfStockArea)" />
-      <polyline points={line} fill="none" stroke={stroke} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-      {["Open","Mid","Now"].map((label, index) => {
-        const pointIndex = index === 0 ? 0 : index === 1 ? Math.floor((series.length - 1) / 2) : series.length - 1;
-        return (
-          <text key={label} x={xOf(pointIndex).toFixed(1)} y={H - 7} textAnchor="middle" fontSize="9" fill="var(--tx-400)" fontFamily="var(--ff-mono)">{label}</text>
-        );
-      })}
-      <circle cx={xOf(series.length - 1).toFixed(1)} cy={yOf(series[series.length - 1].price).toFixed(1)} r="3.5" fill="var(--bg-card)" stroke={stroke} strokeWidth="2" />
-    </svg>
   );
 }

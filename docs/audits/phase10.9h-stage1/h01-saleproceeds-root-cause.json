@@ -1,0 +1,82 @@
+{
+  "phase": "10.9H-stage1",
+  "finding": "H01",
+  "title": "SaleProceeds misclassification",
+  "priority": "P1",
+  "status": "CONFIRMED",
+  "summary": "A compact sale-proceeds header in an otherwise well-formed broker statement is not in the canonical alias table. Header normalization deletes the token boundary (SaleProceeds -> saleproceeds) and the whole-word ambiguity guard only fires on word-bounded sale tokens. The statement parser therefore sees a purchase-only row, marks it Active, keeps 3 units at 83 (cost 249), and silently discards 291.",
+  "reproduction": {
+    "input": "Symbol,Exchange,Quantity,Buy Price,SaleProceeds\\nRELIANCE,NSE,3,83,291",
+    "expected": "Closed sale: quantity 3, entry 83, exit 97, sale proceeds 291, realised profit 42",
+    "observed": "Open position: quantity 3, entry 83, cost 249, no exit, no proceeds, status Active",
+    "command": "vitest probe against parseStatementSheets + statementPreview at HEAD",
+    "probeOutput": {
+      "errors": [],
+      "lots": [{ "exchange": "NSE", "ticker": "RELIANCE", "quantity": 3, "buyPrice": 83, "buyValue": 249, "sellPrice": null, "sellValue": null, "closed": false }],
+      "previewRow": { "ticker": "RELIANCE", "market": "NSE", "quantity": 3, "entryPrice": 83, "statementBasis": "trade", "statementCost": 249, "cmp": 0, "status": "Active" }
+    },
+    "corroboration": "Independently reproduced in docs/audits/phase10.9g-stage3/INDEPENDENT-ACCEPTANCE.md P1 'Unrecognized compact sale proceeds create open exposure' and challenge.json seq 'compact'."
+  },
+  "dataPathTrace": [
+    { "stage": "Original spreadsheet header", "file": "original Groww/Zerodha workbooks", "finding": "The genuine Groww workbook has 'Sell value' and 'Sell price' (spaced). The genuine Zerodha workbook is an aggregate with 'Sell Value'. Neither original file contains 'SaleProceeds'. SaleProceeds is an adversarial synthetic header." },
+    { "stage": "Header normalization", "file": "src/lib/portfolio/headerSchema.ts", "function": "normalizeHeaderCell (lines 126-132)", "finding": "Lowercases, strips '.', '_', '/', ':', '-', removes everything except [a-z0-9& ], collapses spaces. 'SaleProceeds' becomes 'saleproceeds'. There is no CamelCase split and no punctuation boundary retained." },
+    { "stage": "Canonical field mapping", "file": "src/lib/portfolio/headerSchema.ts", "function": "fieldFor (line 158), ALIASES (lines 90-98)", "finding": "ALIASES has compact entries for salevalue, salesvalue, soldvalue, sellvalue, saleamount, salesamount, soldamount, sellamount, amountsold, sellquantity, soldquantity, salequantity, quantitysold. 'saleproceeds' is absent, so fieldFor returns undefined." },
+    { "stage": "Ambiguity guard", "file": "src/lib/portfolio/headerSchema.ts", "function": "inspectHeaders (lines 183-185)", "finding": "The guard tests /\\b(sell|sold|sale|sales|exit|direction|proceeds|redemption|debit|credit)\\b/ against the normalized key. 'saleproceeds' has no word boundary inside the joined token, so it is not flagged. The spaced form 'sale proceeds' is flagged and rejected." },
+    { "stage": "Layout routing", "file": "src/lib/portfolio/csvImport.ts", "function": "classifyLayout (lines 27-34)", "finding": "When the file is a template-shaped header the unknown column passes as a normal template column; when the header is statement-shaped the statement path is used. For the H01 reproduction the statement path runs." },
+    { "stage": "Transaction direction inference", "file": "src/lib/statementImport.ts", "function": "lotsFromSheet (lines 286-410)", "finding": "Direction comes only from a mapped 'direction' field. sellQuantity is absent. sellDate, sellPrice and sellValue are absent. hasSaleEvidence is false and purchaseOnly is false; the code reaches closed=false." },
+    { "stage": "Quantity interpretation", "file": "src/lib/statementImport.ts", "function": "lotsFromSheet lines 288-299", "finding": "Quantity 3 is taken from the mapped 'quantity' column (generic Quantity). No sell leg exists." },
+    { "stage": "Price interpretation", "file": "src/lib/statementImport.ts", "function": "lotsFromSheet lines 326-370", "finding": "derivedBuyPrice = buyPrice = 83. Sell price and sell value remain null. The 291 is never parsed because no canonical column holds it." },
+    { "stage": "Transaction construction", "file": "src/lib/statementImport.ts", "function": "lotsFromSheet lines 428-454 and statementPreview lines 819-841", "finding": "A StatementLot with closed=false is constructed. statementPreview sets status Active, entryPrice 83, quantity 3, statementBasis trade, statementCost 249, cmp 0." },
+    { "stage": "Validation / admission", "file": "src/lib/statementImport.ts", "function": "parseStatementSheets lines 506-698, statementPreview lines 730-841", "finding": "No errors or exclusions are raised. hasBlockingErrors is false. The dialog offers 'Import 1 Trade'. Confirmation stores the row." },
+    { "stage": "Portfolio calculations", "file": "src/lib/portfolio/positions.ts", "function": "reconcileLots line 203", "finding": "A single Active trade row is counted in activeIndexes; effectiveQuantities has no entry. PositionView returns the row unchanged." },
+    { "stage": "Persistence", "file": "src/pages/Index.tsx", "function": "handlePortfolioImport lines 487-511, applySnapshot lines 430-455", "finding": "findDuplicateImports accepts the row; it is appended to snapshot.stocks and written through the snapshot store. The persisted object has no record of the discarded 291." },
+    { "stage": "Holdings", "file": "src/pages/Index.tsx", "function": "activePos lines 653-657, PortfolioTable", "finding": "The row appears as an open 3-unit holding at 83 with no exit." },
+    { "stage": "Dashboard", "file": "src/pages/Index.tsx", "function": "totals line 710", "finding": "Counted as 3 active units with unknown cost until a mark arrives; no realised P&L row." },
+    { "stage": "CSV / XLSX export", "file": "src/components/ExportPortfolio.tsx", "function": "reconciled and raw row builders lines 139-208", "finding": "Both modes emit Status Active, Exit Price blank, Reported realised P&L blank, Calculated realised P&L blank. The source value 291 is absent from both exports." }
+  ],
+  "classificationFactors": {
+    "missingCanonicalAlias": "CONFIRMED — 'saleproceeds' absent from ALIASES",
+    "ambiguousSemanticMapping": "CONFIRMED — net/gross/total/proceeds/price forms are not distinguished or rejected",
+    "columnPrecedence": "NOT_CAUSAL — only one sale-like column exists",
+    "incorrectDirectionInference": "CONFIRMED — direction is never inferred from an unmapped sale-bearing header",
+    "buySellQuantityConfusion": "NOT_CAUSAL — no sell quantity column present",
+    "amountVersusPriceConfusion": "CONFIRMED — SalePrice/SellingPrice also fall through to open",
+    "fallbackClassification": "CONFIRMED — unknown sale column -> no sale evidence -> open Active row",
+    "incorrectTransactionConstruction": "CONSEQUENCE — closed=false lot built because inputs were missing",
+    "lossOfOriginalSourceHeaderEvidence": "CONFIRMED — PortfolioStock persists no statement columns, so the presence of the SaleProceeds header and its value is lost before persistence"
+  },
+  "semanticFamilies": {
+    "saleProceeds": ["SaleProceeds", "Sale Proceeds", "Proceeds"],
+    "saleValue": ["SaleValue", "SalesValue", "SoldValue", "SellValue"],
+    "saleAmount": ["SaleAmount", "SalesAmount", "AmountSold", "SellAmount"],
+    "netSaleValue": ["NetSaleValue"],
+    "grossSaleValue": ["GrossSaleValue"],
+    "totalSaleValue": ["TotalSaleValue"],
+    "saleQuantity": ["QuantitySold", "SoldQuantity", "SaleQuantity", "SellQuantity", "Sell Qty", "Sold Qty", "Sale Qty"],
+    "salePrice": ["SalePrice", "SellingPrice"]
+  },
+  "distinctions": {
+    "saleProceeds": "Cash received from the disposal. Gross of or net of charges is not stated by the token 'proceeds' alone; broker convention is gross sale consideration unless net explicitly stated.",
+    "saleQuantity": "Count of units disposed; must be compared against the row quantity and used as the disposal leg, never as a value.",
+    "saleUnitPrice": "Consideration per unit; quantity * unit price must match the gross sale value within the row tolerance.",
+    "grossSaleAmount": "Quantity * unit price before charges. Same semantic family as sale value/sold value/sell amount.",
+    "netSaleAmount": "Proceeds after charges. Cannot be treated as gross without a charge basis; needs its own field or rejection.",
+    "transactionDirection": "BUY vs SELL. Must come from an explicit direction column or from a paired sale leg with consistent economics; never assumed from an unknown header.",
+    "buyAmount": "Acquisition cost. Must never be confused with a sale value.",
+    "purchasePrice": "Per-unit acquisition cost."
+  },
+  "unambiguousCombinations": [
+    "Symbol + Quantity + Buy Price + (SaleValue|SalesValue|SoldValue|SellValue|GrossSaleValue) -> closed sale",
+    "Symbol + Sell Quantity + Buy Price + Sell Price -> paired disposal with unit derivation",
+    "Symbol + Buy Value + Sell Value + Quantity -> closed sale with derived unit prices"
+  ],
+  "mustRejectOrQuarantine": [
+    "Any row containing an unknown sale/sell/sold/proceeds/redemption-like header that does not resolve to a canonical sale field",
+    "NetSaleValue / TotalSaleValue without a defined charges or aggregation contract",
+    "SalePrice/SellingPrice on a statement path where the observed value exceeds a plausible unit price and no proceeds column exists",
+    "Any header family whose token is joined and therefore escapes the whole-word guard"
+  ],
+  "oneCanonicalSchemaQuestion": "No. The application has two competing header vocabularies: headerSchema.ts ALIASES (shared by statement path) and the template-path templateNames/statementOnly classification in the same file, plus the older historical alias table embedded in src/lib/statementImport.ts before it was extracted (the checked-out tree now imports from headerSchema.ts, but the template and statement routes apply different eligibility rules to the same field).",
+  "architecturalCause": "Header classification is a positive allow-list of hand-curated aliases with a word-boundary negative guard. Any morphology not enumerated is treated as a harmless extra column. The statement model then treats 'no recognised sale leg' as 'not a sale'. There is no closed-world rule that an unknown financial-looking column blocks admission, and no traceability of unmapped headers after persistence.",
+  "blockingRecommendation": "See phase109h-remediation-proposal.md Workstream A: adopt a closed-world, tokenising header classifier with an explicit semantic registry (proceeds, value, amount, quantity, price, direction, buyside), a review-required registry for net/total variants, and preservation of the original header + value in the row evidence or quarantine record."
+}

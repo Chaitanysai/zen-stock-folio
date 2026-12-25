@@ -1,0 +1,20 @@
+{
+  "blocking": [
+    {
+      "id": "E01",
+      "severity": "P1",
+      "state": "Open. First admission loses control provenance. Duplicate review flags persist even when totals match."
+    },
+    {
+      "id": "E04",
+      "severity": "P1",
+      "state": "Open. All four original compact fields admit active units. Additional Action and punctuation gaps."
+    }
+  ],
+  "limits": [
+    "No proven historical production ledger or authenticated pre-F Stage 2 bytes for exact line attribution.",
+    "Prior AssistZF stage2.patch digest malformed. Current bytes can be compared only to investigation reading.",
+    "Existing incorrect rows may no longer carry evidence needed for recovery.",
+    "No live persistence, production test, fresh browser acceptance or release certification."
+  ]
+}

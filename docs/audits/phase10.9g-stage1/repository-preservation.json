@@ -1,0 +1,186 @@
+{
+  "cwd": "E:\\workspace\\ZenFolio-V2-Release",
+  "branch": "release/zenfolio-c2",
+  "head": "d884a58729435e906b24c9399b264dc665ff2c46",
+  "staged": "",
+  "statusMatch": true,
+  "count": 3511,
+  "changes": [],
+  "priorDelta": [],
+  "inputsMatch": true,
+  "inputs": {
+    "ZERODHA": "ea4734bf7733056b21fa67281faf345a79bad5d9d356d1cf411160271cbdbad8",
+    "GROWW": "e9369c82cbab3bea175495cb15256aa1d6b2e8fde161b6a92156e59158875fce",
+    "SAN-GROWW-TL-109C": "96e57e4a41d004446bf8ea34e30f57a6690be75d37f66091b1fba9439fd43ced",
+    "SAN-GROWW-SL-109C": "502ee0e8cdec1a6f4866dbe90ff8ea80140371dddfbbe2912a4e8547a52ec2da",
+    "SAN-ZERODHA-EQ-109C": "0160e53ebb512d59782791945110cd83361944bdc80865db361a1ed55705f750",
+    "MAP-SOURCE-ROWS-109C": "6722329c61b9ee8afafadb6b1b9d0ec434985a88a10887a4af731f148eb05d5a"
+  },
+  "phases": {
+    "phase10.9e": 19,
+    "phase10.9f": 19,
+    "phase10.9f-stage2": 59,
+    "phase10.9f-stage2.1": 24,
+    "phase10.9f-stage2.2": 30,
+    "phase10.9f-stage3": 47
+  },
+  "archivePaths": [
+    [
+      "docs/audits/phase10.3/phase10.3-evidence.zip",
+      "6917ac86667430529ff103ec0cfcba6daf32979ac888eae42288a72d354f3d1a"
+    ],
+    [
+      "docs/audits/phase10.4/phase10.4-evidence.zip",
+      "77d228b2893a8d955ef570e70caf28ebcfec98c92224795bbcbe9d9e29d28a16"
+    ]
+  ],
+  "existingInvestigation": {
+    "repository-checkpoint.json": "e50605315b8b4d242b7691fe7b39422692d573cac3b37c98d4e458916cb7ca3d",
+    "run.json": "913cb9715ac4320f01dd1e7d5ba2c3828b1a862c20fc1b9c816211ac09cb8a26",
+    "focused.log": "8e87de5af4093bb191498451170c338c5fee91247c44b55c88bc3ac9358331d7"
+  },
+  "archives": [
+    {
+      "index": 0,
+      "type": "zip",
+      "sha256": "6917ac86667430529ff103ec0cfcba6daf32979ac888eae42288a72d354f3d1a",
+      "current": "6917ac86667430529ff103ec0cfcba6daf32979ac888eae42288a72d354f3d1a"
+    },
+    {
+      "index": 1,
+      "type": "zip",
+      "sha256": "77d228b2893a8d955ef570e70caf28ebcfec98c92224795bbcbe9d9e29d28a16",
+      "current": "77d228b2893a8d955ef570e70caf28ebcfec98c92224795bbcbe9d9e29d28a16"
+    },
+    {
+      "index": 2,
+      "type": "patch",
+      "sha256": "0457cf383668008bdba7c2a89c028f6e53c2c07074aba938c58914e0fad93cff",
+      "current": "0457cf383668008bdba7c2a89c028f6e53c2c07074aba938c58914e0fad93cff"
+    },
+    {
+      "index": 3,
+      "type": "patch",
+      "sha256": "d662c28aedcd46ad218aef26d1613c55d7dd3af4925ea9ae7941920f29fb665d",
+      "current": "d662c28aedcd46ad218aef26d1613c55d7dd3af4925ea9ae7941920f29fb665d"
+    },
+    {
+      "index": 4,
+      "type": "patch",
+      "sha256": "7fdc88275cf24b1add73cd3adb41f2fb5c9edfc9397a2947436f8f0dc6cea2df2",
+      "current": "7fdc88275cf24b1add73cd3adb41f2fb5c9edfc397a2947436f8f0dc6cea2df2"
+    },
+    {
+      "index": 5,
+      "type": "patch",
+      "sha256": "bcdd03096a21a305ca87392ba3668cd38be949d093d4b995822d2b1b43616cf4",
+      "current": "bcdd03096a21a305ca87392ba3668cd38be949d093d4b995822d2b1b43616cf4"
+    },
+    {
+      "index": 6,
+      "type": "patch",
+      "sha256": "55749689505d3cb391dacff39328ad96e854cefb84ebaeb80348df3f79310394",
+      "current": "55749689505d3cb391dacff39328ad96e854cefb84ebaeb80348df3f79310394"
+    },
+    {
+      "index": 7,
+      "type": "patch",
+      "sha256": "678f61e36da04ffc2a563991a140e2712e4f9a8cdc7f5ef81252f90df609b323",
+      "current": "678f61e36da04ffc2a563991a140e2712e4f9a8cdc7f5ef81252f90df609b323"
+    },
+    {
+      "index": 8,
+      "type": "patch",
+      "sha256": "42b56bc4de7112b366e205d613f9d6b486ff588989233628bc67bda617476aaf",
+      "current": "42b56bc4de7112b366e205d613f9d6b486ff588989233628bc67bda617476aaf"
+    },
+    {
+      "index": 9,
+      "type": "patch",
+      "sha256": "0457cf383668008bdba7c2a89c028f6e53c2c07074aba938c58914e0fad93cff",
+      "current": "0457cf383668008bdba7c2a89c028f6e53c2c07074aba938c58914e0fad93cff"
+    },
+    {
+      "index": 10,
+      "type": "patch",
+      "sha256": "7e61cff6b365319d4958e9c3ddac7b90214c3d097bfe7f4ef17011a5fbc01fc6",
+      "current": "7e61cff6b365319d4958e9c3ddac7b90214c3d097bfe7f4ef17011a5fbc01fc6"
+    },
+    {
+      "index": 11,
+      "type": "bundle",
+      "sha256": "88b47698ba662cbf80a7253f5b26326479a5dfcebdeb2d5b6cfa715ec7cc9863",
+      "current": "88b47698ba662cbf80a7253f5b26326479a5dfcebdeb2d5b6cfa715ec7cc9863"
+    },
+    {
+      "index": 12,
+      "type": "protected backup",
+      "sha256": "4d9468abaa771bb67665468f9f74f1c41eec21948bd81bec69a4c5f5d9401604",
+      "current": "4d9468abaa771bb67665468f9f74f1c41eec21948bd81bec69a4c5f5d9401604"
+    }
+  ],
+  "archiveNote": "Index 4 historical 10.9a AssistZF stage2.patch expected hash has 65 characters, unusable. All thirteen measured digests unchanged from archive-validation.json. Index 12 is 10.9b protected backup. No archive modified.",
+  "checkpointStatusEntries": 2781,
+  "allExistingInvestigationMatched": true,
+  "required": [
+    "DIAGNOSTIC-INVESTIGATION-REPORT.md",
+    "repository-checkpoint.json",
+    "historical-implementation-investigation.json",
+    "previous-vs-current-architecture.md",
+    "e01-root-cause-analysis.json",
+    "e01-import-order-matrix.json",
+    "e01-reconciliation-contract.md",
+    "e04-root-cause-analysis.json",
+    "e04-header-classification-matrix.json",
+    "e04-canonical-header-contract.md",
+    "shared-root-cause-analysis.md",
+    "canonical-financial-model-investigation.md",
+    "current-financial-dataflow.mmd",
+    "financial-calculation-map.json",
+    "protected-regression-status.json",
+    "broker-reconciliation-baseline.json",
+    "cross-surface-defect-tracing.json",
+    "historical-reuse-assessment.json",
+    "phase109g-remediation-proposal.md",
+    "test-execution-results.json",
+    "repository-preservation.json",
+    "remaining-blockers.json",
+    "owner-decisions-required.json",
+    "stage2-readiness-assessment.json"
+  ],
+  "scope": "Git-visible checkpoint paths plus explicit protected inputs, archives and inherited Stage 1 files. No source, test, dependency, configuration or existing evidence edits. No backend or production access, no Git writes. Production state not queried.",
+  "evidenceBeforeThisFile": {
+    "adjacent.log": "4286eb35d25d03f93b2063fee87956104d4164da638e65236d0da326967260a2",
+    "archive-validation.json": "b289d45114553daa23e2af0f090103f46374f30b2686c1cf694842c60f2735ec",
+    "broker-reconciliation-baseline.json": "9fe944a627f4169fc92341dacd46b1ac9a1bd6d069a310b59f831b9ad6aab78f",
+    "canonical-financial-model-investigation.md": "f3e45ffa2490dda8aadd90c22dfbc951d4c9c18afbc4955c38c8ae84727be057",
+    "checkpoint-validation.json": "4516700bcabb262b828287f7dbd3325e43c37d1487b72fe1fb7e8be21ab73135",
+    "cross-surface-defect-tracing.json": "527f1077a97ad3ffd7956bb31a9ef2df2639cd3eab3100079b720ecf590110ab",
+    "current-financial-dataflow.mmd": "56a9356e9bd5c5920de8471e3def0bfb1a3cb6cad5c66f18eeacdfb6a7505bec",
+    "DIAGNOSTIC-INVESTIGATION-REPORT.md": "aca75332a7a537bcee9936598043c74d17121ebd33c39c38d85611552b333313",
+    "e01-import-order-matrix.json": "82e67c97ca28321d7eca082f28d6aa71b898ae31361b5c6cd808d5211edc9ea9",
+    "e01-reconciliation-contract.md": "50eae68aebd04b6ed11ec70fa8b7c051f31dd1c46d681a2dc4d214b6b675327f",
+    "e01-root-cause-analysis.json": "058217ce31f18882fe5967367968d88311f4d910548e41cc59298ad4beec1624",
+    "e04-canonical-header-contract.md": "d2ac160d1ee1b12b9173062385967b3e699b9a455dfc58575f7c93b149286e09",
+    "e04-header-classification-matrix.json": "0ee5f9f8bc17b18809bbe6c36c7eef907a4a0d890ac89ca161918784a4c90452",
+    "e04-root-cause-analysis.json": "c6d9745b7378c8c7c301e9f9599658f04147eb7fc0b24a9827de6638f1bc9fca",
+    "e04-validated-scalar-matrix.json": "9b6069fdba90e4228d8ccee7b9418db13d2ba9a3ad818e18d92ecde15458c0fb",
+    "export-roundtrips.json": "3cbc416970ed96fbbc87d77f569db829aac8e60b6546c0444a002a1a1456373e",
+    "financial-calculation-map.json": "142c19a85f94145c5f86184095de2e2021d8fc78ac6bcbcec1dc4b5f1de31764",
+    "focused.log": "8e87de5af4093bb191498451170c338c5fee91247c44b55c88bc3ac9358331d7",
+    "historical-implementation-investigation.json": "032342a8dc88ec19b94f0064e5130c2b77d64f5c0785afaada27519dacbf1323",
+    "historical-reuse-assessment.json": "ffad5948abf1a08290d1f79fdcbc67715be3bdb39f84e2160cdcb6d338742749",
+    "owner-decisions-required.json": "a79a04422870e35dcf8a5591d9cd07b4d06533a7f73a98fa2f6705d7fbccb598",
+    "phase109g-remediation-proposal.md": "b84ea4275aeb50894bcbdfc451fb78562d47f39efcdb6afc2d805e0e616374a6",
+    "previous-vs-current-architecture.md": "b6203bde137f7579440c3cc247fb3b6a4473cc5cec9c385be084307ea41f2471",
+    "probe-methods-a.json": "b2285de71b8562bd3a224fbf078125b1645b58361abda151cffb55734d5b2788",
+    "probe-methods-b.json": "74d4d157f3b8945d28dfeb48414d95711e9f813e5115325641c1acd4768a644a",
+    "protected-regression-status.json": "a35e0a505f0f35578a942ebaf2583a462c42c8403a54a145809d8dc8fa4ccb0f",
+    "remaining-blockers.json": "baf4d246fab193eea2664f47ab1b9154dda895f8d31841dd3612386118884a76",
+    "repository-checkpoint.json": "e50605315b8b4d242b7691fe7b39422692d573cac3b37c98d4e458916cb7ca3d",
+    "run.json": "913cb9715ac4320f01dd1e7d5ba2c3828b1a862c20fc1b9c816211ac09cb8a26",
+    "shared-root-cause-analysis.md": "883795a9233e9d6b1deedf040f9102617e94d0f10481d9ad51546cabcfae0599",
+    "stage2-readiness-assessment.json": "97ec61e8564b09dbf14b48c9853da1624bfb2580c33c4e03f36b1ea420030726",
+    "test-execution-results.json": "a953e588811f00f4ba8d785f6c6b04b7c890186f8695bde7963a855891bd6b13"
+  }
+}

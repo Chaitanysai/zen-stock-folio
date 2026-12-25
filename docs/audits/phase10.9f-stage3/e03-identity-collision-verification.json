@@ -1,0 +1,515 @@
+{
+  "id": [
+    {
+      "pair": [
+        "Trade ID",
+        "Trade.ID"
+      ],
+      "rev": false,
+      "expect": "reject",
+      "route": "template",
+      "csv": 0,
+      "errors": 1,
+      "statementErrors": 1,
+      "status": [],
+      "ids": [],
+      "csvIds": [],
+      "replay": 0,
+      "newRecords": 0,
+      "open": 0
+    },
+    {
+      "pair": [
+        "Trade ID",
+        "Trade.ID"
+      ],
+      "rev": true,
+      "expect": "reject",
+      "route": "template",
+      "csv": 0,
+      "errors": 1,
+      "statementErrors": 1,
+      "status": [],
+      "ids": [],
+      "csvIds": [],
+      "replay": 0,
+      "newRecords": 0,
+      "open": 0
+    },
+    {
+      "pair": [
+        "Trade ID",
+        " tRaDe / Id "
+      ],
+      "rev": false,
+      "expect": "reject",
+      "route": "template",
+      "csv": 0,
+      "errors": 1,
+      "statementErrors": 1,
+      "status": [],
+      "ids": [],
+      "csvIds": [],
+      "replay": 0,
+      "newRecords": 0,
+      "open": 0
+    },
+    {
+      "pair": [
+        "Trade ID",
+        " tRaDe / Id "
+      ],
+      "rev": true,
+      "expect": "reject",
+      "route": "template",
+      "csv": 0,
+      "errors": 1,
+      "statementErrors": 1,
+      "status": [],
+      "ids": [],
+      "csvIds": [],
+      "replay": 0,
+      "newRecords": 0,
+      "open": 0
+    },
+    {
+      "pair": [
+        "Execution ID",
+        "Fill-ID"
+      ],
+      "rev": false,
+      "expect": "reject",
+      "route": "template",
+      "csv": 0,
+      "errors": 1,
+      "statementErrors": 1,
+      "status": [],
+      "ids": [],
+      "csvIds": [],
+      "replay": 0,
+      "newRecords": 0,
+      "open": 0
+    },
+    {
+      "pair": [
+        "Execution ID",
+        "Fill-ID"
+      ],
+      "rev": true,
+      "expect": "reject",
+      "route": "template",
+      "csv": 0,
+      "errors": 1,
+      "statementErrors": 1,
+      "status": [],
+      "ids": [],
+      "csvIds": [],
+      "replay": 0,
+      "newRecords": 0,
+      "open": 0
+    },
+    {
+      "pair": [
+        "Order ID",
+        "ORDER_no"
+      ],
+      "rev": false,
+      "expect": "reject",
+      "route": "template",
+      "csv": 0,
+      "errors": 1,
+      "statementErrors": 1,
+      "status": [],
+      "ids": [],
+      "csvIds": [],
+      "replay": 0,
+      "newRecords": 0,
+      "open": 0
+    },
+    {
+      "pair": [
+        "Order ID",
+        "ORDER_no"
+      ],
+      "rev": true,
+      "expect": "reject",
+      "route": "template",
+      "csv": 0,
+      "errors": 1,
+      "statementErrors": 1,
+      "status": [],
+      "ids": [],
+      "csvIds": [],
+      "replay": 0,
+      "newRecords": 0,
+      "open": 0
+    },
+    {
+      "pair": [
+        "Transaction ID",
+        "transaction:id"
+      ],
+      "rev": false,
+      "expect": "reject",
+      "route": "template",
+      "csv": 0,
+      "errors": 1,
+      "statementErrors": 1,
+      "status": [],
+      "ids": [],
+      "csvIds": [],
+      "replay": 0,
+      "newRecords": 0,
+      "open": 0
+    },
+    {
+      "pair": [
+        "Transaction ID",
+        "transaction:id"
+      ],
+      "rev": true,
+      "expect": "reject",
+      "route": "template",
+      "csv": 0,
+      "errors": 1,
+      "statementErrors": 1,
+      "status": [],
+      "ids": [],
+      "csvIds": [],
+      "replay": 0,
+      "newRecords": 0,
+      "open": 0
+    },
+    {
+      "pair": [
+        "Broker Reference",
+        "Broker.Ref"
+      ],
+      "rev": false,
+      "expect": "reject",
+      "route": "template",
+      "csv": 0,
+      "errors": 1,
+      "statementErrors": 1,
+      "status": [],
+      "ids": [],
+      "csvIds": [],
+      "replay": 0,
+      "newRecords": 0,
+      "open": 0
+    },
+    {
+      "pair": [
+        "Broker Reference",
+        "Broker.Ref"
+      ],
+      "rev": true,
+      "expect": "reject",
+      "route": "template",
+      "csv": 0,
+      "errors": 1,
+      "statementErrors": 1,
+      "status": [],
+      "ids": [],
+      "csvIds": [],
+      "replay": 0,
+      "newRecords": 0,
+      "open": 0
+    },
+    {
+      "pair": [
+        "Note",
+        "NOTES"
+      ],
+      "rev": false,
+      "expect": "accept",
+      "route": "template",
+      "csv": 1,
+      "errors": 0,
+      "statementErrors": 0,
+      "status": [
+        "Active"
+      ],
+      "ids": [
+        [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      ],
+      "csvIds": [
+        [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      ],
+      "replay": 0,
+      "newRecords": 1,
+      "open": 1
+    },
+    {
+      "pair": [
+        "Note",
+        "NOTES"
+      ],
+      "rev": true,
+      "expect": "accept",
+      "route": "template",
+      "csv": 1,
+      "errors": 0,
+      "statementErrors": 0,
+      "status": [
+        "Active"
+      ],
+      "ids": [
+        [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      ],
+      "csvIds": [
+        [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      ],
+      "replay": 0,
+      "newRecords": 1,
+      "open": 1
+    },
+    {
+      "pair": [
+        "Trade ID",
+        "Execution ID"
+      ],
+      "rev": false,
+      "expect": "accept",
+      "route": "template",
+      "csv": 1,
+      "errors": 0,
+      "statementErrors": 0,
+      "status": [
+        "Active"
+      ],
+      "ids": [
+        [
+          "10",
+          "11",
+          null,
+          null,
+          null
+        ]
+      ],
+      "csvIds": [
+        [
+          "10",
+          "11",
+          null,
+          null,
+          null
+        ]
+      ],
+      "replay": 0,
+      "newRecords": 1,
+      "open": 1
+    },
+    {
+      "pair": [
+        "Trade ID",
+        "Execution ID"
+      ],
+      "rev": true,
+      "expect": "accept",
+      "route": "template",
+      "csv": 1,
+      "errors": 0,
+      "statementErrors": 0,
+      "status": [
+        "Active"
+      ],
+      "ids": [
+        [
+          "10",
+          "11",
+          null,
+          null,
+          null
+        ]
+      ],
+      "csvIds": [
+        [
+          "10",
+          "11",
+          null,
+          null,
+          null
+        ]
+      ],
+      "replay": 0,
+      "newRecords": 1,
+      "open": 1
+    },
+    {
+      "ex": [
+        "F11",
+        "F12"
+      ],
+      "route": "template",
+      "csv": 2,
+      "errors": 0,
+      "statementErrors": 0,
+      "status": [
+        "Active",
+        "Active"
+      ],
+      "ids": [
+        [
+          "T17",
+          "F11",
+          "O3",
+          "X17",
+          "R22"
+        ],
+        [
+          "T17",
+          "F12",
+          "O3",
+          "X17",
+          "R22"
+        ]
+      ],
+      "csvIds": [
+        [
+          "T17",
+          "F11",
+          "O3",
+          "X17",
+          "R22"
+        ],
+        [
+          "T17",
+          "F12",
+          "O3",
+          "X17",
+          "R22"
+        ]
+      ],
+      "replay": 0,
+      "newRecords": 2,
+      "open": 2
+    },
+    {
+      "ex": [
+        "F11",
+        "F11"
+      ],
+      "route": "template",
+      "csv": 2,
+      "errors": 0,
+      "statementErrors": 0,
+      "status": [
+        "Active",
+        "Active"
+      ],
+      "ids": [
+        [
+          "T17",
+          "F11",
+          "O3",
+          "X17",
+          "R22"
+        ],
+        [
+          "T17",
+          "F11",
+          "O3",
+          "X17",
+          "R22"
+        ]
+      ],
+      "csvIds": [
+        [
+          "T17",
+          "F11",
+          "O3",
+          "X17",
+          "R22"
+        ],
+        [
+          "T17",
+          "F11",
+          "O3",
+          "X17",
+          "R22"
+        ]
+      ],
+      "replay": 0,
+      "newRecords": 1,
+      "open": 1
+    },
+    {
+      "ex": [
+        "",
+        ""
+      ],
+      "route": "template",
+      "csv": 2,
+      "errors": 0,
+      "statementErrors": 0,
+      "status": [
+        "Active",
+        "Active"
+      ],
+      "ids": [
+        [
+          "T17",
+          null,
+          "O3",
+          "X17",
+          "R22"
+        ],
+        [
+          "T17",
+          null,
+          "O3",
+          "X17",
+          "R22"
+        ]
+      ],
+      "csvIds": [
+        [
+          "T17",
+          null,
+          "O3",
+          "X17",
+          "R22"
+        ],
+        [
+          "T17",
+          null,
+          "O3",
+          "X17",
+          "R22"
+        ]
+      ],
+      "replay": 0,
+      "newRecords": 1,
+      "open": 1
+    }
+  ],
+  "shuffles": 120,
+  "failures": 0,
+  "decision": "PASS for exercised cases. Both column orders, distinct trade/execution and duplicate rejection verified. Blank IDs with identical economics and remaining identifiers collapse to one record. No evidence that two economically indistinguishable blank-ID rows represent different executions. No universal uniqueness guarantee.",
+  "source": "probe.cjs, existing E03 regression and fresh deterministic 120 column permutations. newRecords counts stored fills after filtering. status is before filtering."
+}

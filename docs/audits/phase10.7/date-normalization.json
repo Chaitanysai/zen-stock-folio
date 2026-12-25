@@ -1,0 +1,37 @@
+{
+  "manualBlank": {
+    "entryDate": null,
+    "acquisitionDateKnown": false,
+    "importedAt": "2026-12-24T09:00:00.000Z"
+  },
+  "manualInvertedRejected": true,
+  "manualSameDayAccepted": true,
+  "csvBlankPreservedDay1": true,
+  "csvBlankPreservedDay2": true,
+  "syncPlanMissingBuy": {
+    "entryDate": "",
+    "acquisitionDateKnown": false,
+    "warnings": [
+      "No trade-book BUY was found for NODATE; the acquisition date remains unknown."
+    ]
+  },
+  "parseSnapshotBlank": {
+    "entryDate": null,
+    "acquisitionDateKnown": false
+  },
+  "dateFormats": {
+    "iso": "2026-01-04",
+    "isoTs": "2026-01-04",
+    "dmySlash": "2026-01-04",
+    "dMmmY": "2026-01-04",
+    "excelSerial": "2026-01-04",
+    "invalidFeb30": null,
+    "blank": null
+  },
+  "chronologyChecks": {
+    "sameDay": true,
+    "normal": true,
+    "inverted": false,
+    "unknownEntry": true
+  }
+}

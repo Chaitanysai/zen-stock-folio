@@ -1,0 +1,28 @@
+{
+  "phase": "10.9B",
+  "verifiedAt": "2026-12-24T10:35:00Z",
+  "recoverableCategories": [
+    {
+      "category": "disposable-market-quote-cache",
+      "source": "public.eod_price_cache (13 rows)",
+      "status": "RECOVERABLE_NON_FINANCIAL_REFERENCE_ONLY",
+      "contents": "13 Yahoo Chart EOD quote snapshots fetched 2026-03-27, 2026-04-19/20, and 2026-10-13 for 13 NSE/ETF tickers. Not holdings, not transactions, not usable for portfolio reconciliation."
+    },
+    {
+      "category": "historical-supabase-schema-ddl",
+      "source": "public.{eod_price_cache,portfolio_snapshots,profiles} DDL + 10 RLS policies",
+      "status": "RECOVERED_AS_SCHEMA_EVIDENCE",
+      "contents": "Confirms pre-Firebase ZenFolio persisted portfolios solely as a per-user JSONB blob (portfolio_snapshots)."
+    }
+  ],
+  "zeroRowFinancialCategories": [
+    "recoverableOriginalTransactions: 0",
+    "recoverableNormalizedTransactions: 0",
+    "recoverablePortfolioSnapshots: 0",
+    "recoverableBrokerMappings: 0",
+    "recoverableSynchronizationHistory: 0",
+    "reconstructableFinancialRecords: 0"
+  ],
+  "isolatedExtractsCreated": false,
+  "importedIntoV2": false
+}

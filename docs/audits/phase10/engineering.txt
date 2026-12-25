@@ -1,0 +1,8 @@
+build 0
+QA search 1
+vitest 1
+rules 0
+migration 0
+app 0
+functions 0
+lint 0

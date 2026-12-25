@@ -1,0 +1,38 @@
+{
+  "id": "E04",
+  "severity": "High",
+  "title": "Equivalent sale-column alias causes a sold transaction to become an active holding",
+  "epistemicStatus": "INDEPENDENTLY_REPRODUCED_AND_SOURCE_TRACED",
+  "reproduction": {
+    "inputs": [
+      "sell (control): Ticker,Stock Name,Entry Price,CMP,Quantity,ISIN,Sell Value / RELIANCE,Reliance,100,105,2,INE002A01018,230",
+      "sale (adversarial): identical CSV except header 'Sell Value' changed to 'Sale Value' (recognized synonym in statementImport.ts:202)"
+    ],
+    "observed": {
+      "sell": { "route": "ambiguous", "accepted": false, "ambiguous": true, "stored": 0 },
+      "sale": { "route": "template", "accepted": true, "ambiguous": false, "stored": 1, "active": [{ "units": 2, "cost": 200, "status": "Active", "market": "NSE" }] }
+    },
+    "expected": "Both 'Sell Value' and 'Sale Value' (and every recognized sale/buy/broker alias) must classify identically as ambiguous/rejected rather than accepting an Active ₹200 holding and dropping sale evidence."
+  },
+  "exactRootCause": [
+    {
+      "location": "src/lib/portfolio/csvImport.ts:92-99 (classifyLayout)",
+      "defect": "Uses a third, hard-coded 5-term regex (`/^(buy value|sell value|open quantity|closing value|(?:un)?reali[sz]ed p&l)$/`) independent of `statementImport.ts`'s `ALIASES` dictionary. Recognizes `'sell value'` but misses `'sale value'`, `'exit value'`, `'sell amount'`, `'sold value'`, `'realised value'`, `'realized value'`, `'redemption value'`, `'sell quantity'`, `'sold quantity'`, `'sale quantity'`, `'quantity sold'`, `'sell price'`, `'sale price'`, `'sold price'`, `'sell date'`, `'sale date'`, `'sold date'`, `'buy quantity'`, `'purchase quantity'`, `'purchase value'`, `'invested amount'`, `'open value'`, `'previous closing price'`, `'transaction type'`, `'trade type'`, `'direction'`, `'debit'`, `'credit'`."
+    },
+    {
+      "location": "src/lib/portfolio/csvImport.ts:25-86,283-290 (COLUMN_MAP & parseEntries)",
+      "defect": "Unrecognized sale columns are silently dropped like harmless metadata columns; with no `Status`, `exitPrice`, or `exitDate` mapped, line 289 sets `status = 'Active'`, turning a sold transaction into an active holding."
+    }
+  ],
+  "historicalComparison": "cdd1f44 ImportTradesDialog.tsx:200-225 did not have `classifyLayout`; it ran statement-first and fell back to template only when `lots.length === 0 && sheets.length === 0`, which carried its own misrouting hazard (F108-02 / ignoring Status).",
+  "proposedCorrection": {
+    "singleSourceClassification": "Replace the hard-coded regex in `classifyLayout` with lookup against the shared `STATEMENT_ALIASES` dictionary from `headerSchema.ts`. Any header resolving to a statement-only or sale-evidence field (`buyValue`, `sellValue`, `sellQuantity`, `buyQuantity`, `openQuantity`, `openValue`, `previousClose`, `marketValue`, `closingDate`, `realizedPnl`, `unrealizedPnl`, `sellDate`, `sellPrice`, `direction`/`tradeType`/`transactionType`, etc.) alongside template required fields forces `classifyLayout` to return `'ambiguous'` (or blocks template import unless explicitly resolved!).",
+    "failClosedOnUnrecognizedSaleLikeHeaders": "Additionally, inside `parseEntries` in `csvImport.ts`, reject rows when a template CSV carries any unmapped sale/exit/sold/quantity/direction column (e.g. `sale`, `sold`, `sell`, `exit`, `redemption`, `direction`, `transaction type`, `trade type`) so a synonym can never silently vanish into `status = 'Active'`.",
+    "directionPreservation": "Require explicit buy/sell direction semantics when quantity columns (`Sell Quantity`, `Sold Quantity`, `Sale Quantity`, `Quantity Sold`, `Buy Quantity`, `Purchase Quantity`) differ from single-leg `Quantity`."
+  },
+  "proposedFiles": ["src/lib/portfolio/headerSchema.ts (new)", "src/lib/portfolio/csvImport.ts", "src/components/ImportTradesDialog.tsx (only if UI messaging adjusted)", "src/lib/portfolio/csvImport.test.ts", "src/lib/statement109d.test.ts"],
+  "complexity": "LOW-MEDIUM",
+  "dependencies": ["Shares `headerSchema.ts` with E03."],
+  "risks": ["Verify genuine ZenFolio `SAMPLE_CSV` (which contains `Exit Price` and `Exit Date` WITH a `Status` column!) still classifies strictly as `'template'`! Only *non-template* sale/statement aliases (like `Sale Value`, `Sell Value`, `Sold Quantity`, `Realised P&L`, `Open Quantity`, etc.) trigger `'ambiguous'`."],
+  "rollback": "Revert `classifyLayout` to prior check (not recommended)."
+}

@@ -1,0 +1,67 @@
+{
+  "e01": {
+    "total": 41,
+    "passed": 41,
+    "failed": 0
+  },
+  "conservation": {
+    "total": 41,
+    "passed": 41,
+    "failed": 0
+  },
+  "idempotence": {
+    "total": 41,
+    "passed": 41,
+    "failed": 0
+  },
+  "replay": {
+    "total": 41,
+    "passed": 41,
+    "failed": 0
+  },
+  "variants": {
+    "total": 9,
+    "passed": 9,
+    "failed": 0
+  },
+  "e04": {
+    "total": 360,
+    "passed": 360,
+    "failed": 0
+  },
+  "compact": {
+    "total": 24,
+    "passed": 24,
+    "failed": 0
+  },
+  "paired": {
+    "total": 96,
+    "passed": 96,
+    "failed": 0
+  },
+  "e02": {
+    "total": 20,
+    "passed": 20,
+    "failed": 0
+  },
+  "e03": 120,
+  "identityFailures": 0,
+  "collisionRejections": {
+    "total": 12,
+    "passed": 12,
+    "failed": 0
+  },
+  "protected": {
+    "total": 6,
+    "passed": 6,
+    "failed": 0
+  },
+  "oracle": {
+    "units": "346.00",
+    "cost": "102171.10",
+    "market": "79637.98",
+    "unrealised": "-22533.12",
+    "gross": "-1621.16"
+  },
+  "originalSalesComparison": "The Stage 1 scalar control uses 190. Browser and focused compact control use 230. Imported template form must never create 210 exposure."
+}

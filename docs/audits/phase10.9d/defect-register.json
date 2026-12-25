@@ -1,0 +1,76 @@
+{
+  "scope": "Local engineering assertions supported by before.log, control-before.log, focused-final.log, fixture measurements and browser downloads. No independent acceptance.",
+  "defects": [
+    {
+      "id": "R109C-01",
+      "reproduced": "Unknown broker under a neutral name",
+      "change": "Check Equity fields and companion sheet. Reject mixed evidence.",
+      "test": "R01 and routing.cjs",
+      "status": "implemented"
+    },
+    {
+      "id": "R109C-02",
+      "reproduced": "Single quantity discarded open balances",
+      "change": "Separate aggregate sale and balance. Derive average cost from open cost divided by units. No execution, order ID or date inferred.",
+      "test": "R02/03/04 zerodha",
+      "status": "implemented"
+    },
+    {
+      "id": "R109C-03",
+      "reproduced": "Unlinked matching date and price excluded independent open units",
+      "change": "Validate same-instrument summaries and balance economics. Scope exception to matching controls and quarantine competing openings.",
+      "test": "R02/03/04 groww and cross-statement overlaps",
+      "status": "implemented"
+    },
+    {
+      "id": "R109C-04",
+      "reproduced": "Master lookup discarded historical values",
+      "change": "Use ISIN as historical key with UNMAPPED market only for supported closed history. Quarantine zero economics. Individual outcomes in groww-remediation.json.",
+      "test": "R02/03/04 groww and measure.cjs",
+      "status": "implemented"
+    },
+    {
+      "id": "R109C-05",
+      "reproduced": "Unrealised alias shared realised field",
+      "change": "Separate reported, calculated and gross versus net values. Keep adjustments separate.",
+      "test": "R05 and four export read-backs",
+      "status": "implemented"
+    },
+    {
+      "id": "R109C-06",
+      "reproduced": "Sheet projection and mirror suppression hid #NUM!",
+      "change": "Inspect physical typed cells and caches. Show address and error and exclude zero economics.",
+      "test": "R06 and typed cells",
+      "status": "implemented"
+    },
+    {
+      "id": "F108-01",
+      "reproduced": "Header projection lost colliding labels",
+      "change": "Reject canonical duplicates with labels on both paths.",
+      "test": "F01 and routing.cjs",
+      "status": "implemented"
+    },
+    {
+      "id": "F108-02",
+      "reproduced": "Presence of ISIN diverted valid templates",
+      "change": "Use required fields and structure after extension and byte validation. Ambiguous layouts fail closed.",
+      "test": "F02 and routing.cjs",
+      "status": "implemented"
+    },
+    {
+      "id": "F108-03",
+      "reproduced": "Explicit labels survived contradictory prices",
+      "change": "Normalize known positive prices in shared resolver. Price tolerance 8 times Number.EPSILON times maximum price. No change to numeric economics.",
+      "test": "F03 and transactionContract",
+      "status": "implemented"
+    },
+    {
+      "id": "F108-05",
+      "reproduced": "Incoming revision lost or stored first version counted",
+      "change": "Keep each distinct opening revision, quarantine full conflicting group before allocations, retain separate fills.",
+      "test": "F05 and properties.cjs",
+      "status": "implemented"
+    }
+  ],
+  "protectedGate": "Stored conflicts and balances are reconciled after snapshot reload outside parsing. Both can bypass importer logic. Manual and CSV share status classification. Changed positions and transactionContract after failing tests to avoid diverging results. Existing assertions expecting first-wins or contradictory labels were updated to the approved policy. No changes to valuation or broker merge."
+}

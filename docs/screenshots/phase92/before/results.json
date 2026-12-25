@@ -1,0 +1,4453 @@
+{
+  "results": [
+    {
+      "name": "light-1440-overview",
+      "contrast": [
+        [
+          "Watchlist",
+          18.06
+        ],
+        [
+          "Stored prices are hi",
+          7.85
+        ],
+        [
+          "AI insights",
+          18.06
+        ],
+        [
+          "Review observations",
+          7.58
+        ],
+        [
+          "Price alerts · 1 sav",
+          18.06
+        ]
+      ],
+      "top": 0,
+      "nav": [],
+      "fab": [],
+      "rail": [
+        [
+          1128,
+          152,
+          288,
+          233
+        ],
+        [
+          1128,
+          401,
+          288,
+          166
+        ],
+        [
+          1128,
+          583,
+          288,
+          84
+        ]
+      ],
+      "mainBox": [
+        [
+          248,
+          110,
+          1192,
+          850
+        ]
+      ],
+      "load": false,
+      "excess": [],
+      "surfaces": [
+        {
+          "type": "zf-kpi",
+          "radius": "20px",
+          "padding": "24px",
+          "shadow": true,
+          "border": "0px",
+          "height": 515,
+          "top": 42
+        },
+        {
+          "type": "zf-kpi",
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": true,
+          "border": "0px",
+          "height": 287,
+          "top": 42
+        },
+        {
+          "type": "zf-kpi",
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": true,
+          "border": "0px",
+          "height": 287,
+          "top": 42
+        },
+        {
+          "type": "zf-kpi",
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": true,
+          "border": "0px",
+          "height": 212,
+          "top": 345
+        },
+        {
+          "type": "zf-kpi",
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": true,
+          "border": "0px",
+          "height": 212,
+          "top": 345
+        },
+        {
+          "type": "zf-card",
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": true,
+          "border": "0px",
+          "height": 318,
+          "top": 581
+        },
+        {
+          "type": "zf-card",
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": true,
+          "border": "0px",
+          "height": 318,
+          "top": 581
+        },
+        {
+          "type": "zf-card",
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": true,
+          "border": "0px",
+          "height": 318,
+          "top": 581
+        },
+        {
+          "type": "zf-card",
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": true,
+          "border": "0px",
+          "height": 318,
+          "top": 581
+        },
+        {
+          "type": "zf-card",
+          "radius": "16px",
+          "padding": "0px",
+          "shadow": true,
+          "border": "0px",
+          "height": 364,
+          "top": 923
+        },
+        {
+          "type": "zf-card",
+          "radius": "16px",
+          "padding": "0px",
+          "shadow": true,
+          "border": "0px",
+          "height": 212,
+          "top": 923
+        },
+        {
+          "type": "zf-card",
+          "radius": "16px",
+          "padding": "0px",
+          "shadow": true,
+          "border": "0px",
+          "height": 387,
+          "top": 1311
+        },
+        {
+          "type": "zf-card",
+          "radius": "16px",
+          "padding": "0px",
+          "shadow": true,
+          "border": "0px",
+          "height": 233,
+          "top": 42
+        },
+        {
+          "type": "zf-card",
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": true,
+          "border": "1px",
+          "height": 166,
+          "top": 291
+        },
+        {
+          "type": "zf-card",
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": true,
+          "border": "1px",
+          "height": 84,
+          "top": 473
+        },
+        {
+          "type": "zf-card",
+          "radius": "16px",
+          "padding": "0px",
+          "shadow": true,
+          "border": "0px",
+          "height": 425,
+          "top": 1714
+        },
+        {
+          "type": "c2-closecard",
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": true,
+          "border": "1px",
+          "height": 286,
+          "top": 1837
+        },
+        {
+          "type": "c2-closecard",
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": true,
+          "border": "1px",
+          "height": 286,
+          "top": 1837
+        },
+        {
+          "type": "c2-closecard",
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": true,
+          "border": "1px",
+          "height": 286,
+          "top": 1837
+        },
+        {
+          "type": "zf-card",
+          "radius": "16px",
+          "padding": "0px",
+          "shadow": true,
+          "border": "0px",
+          "height": 343,
+          "top": 2155
+        }
+      ],
+      "financial": [
+        "₹2,100.00",
+        "Unavailable",
+        "+₹100",
+        "₹2.0K",
+        "100%"
+      ],
+      "missingTokens": [],
+      "dark": false,
+      "width": 1440,
+      "dpr": 1,
+      "page": 0,
+      "main": 0,
+      "clipped": [],
+      "small": 0,
+      "targets": [],
+      "section": "overview",
+      "title": "Dashboard"
+    },
+    {
+      "name": "light-1440-holdings",
+      "cells": [
+        [
+          "TABLE",
+          "w-full caption-bottom text-sm c2-holdings-table",
+          "rgba(0, 0, 0, 0)",
+          "none",
+          "static",
+          "none",
+          351
+        ],
+        [
+          "TBODY",
+          "[&_tr:last-child]:border-0",
+          "rgba(0, 0, 0, 0)",
+          "none",
+          "static",
+          "none",
+          301
+        ],
+        [
+          "TR",
+          "border-b data-[state=selected]:bg-muted hover:bg-muted/50 border-border transition-colors",
+          "rgba(0, 0, 0, 0)",
+          "none",
+          "static",
+          "none",
+          57
+        ],
+        [
+          "TD",
+          "p-4 align-middle [&:has([role=checkbox])]:pr-0 w-10 pl-5",
+          "rgba(0, 0, 0, 0)",
+          "none",
+          "static",
+          "none",
+          57
+        ],
+        [
+          "TD",
+          "align-middle [&:has([role=checkbox])]:pr-0 w-8 p-1",
+          "rgba(0, 0, 0, 0)",
+          "none",
+          "static",
+          "none",
+          57
+        ],
+        [
+          "TD",
+          "p-4 align-middle [&:has([role=checkbox])]:pr-0 zf-sticky-col",
+          "rgb(255, 255, 255)",
+          "none",
+          "sticky",
+          "rgb(225, 231, 241) -1px 0px 0px 0px inset",
+          57
+        ],
+        [
+          "TD",
+          "p-4 align-middle [&:has([role=checkbox])]:pr-0",
+          "rgba(0, 0, 0, 0)",
+          "none",
+          "static",
+          "none",
+          57
+        ],
+        [
+          "TD",
+          "p-4 align-middle [&:has([role=checkbox])]:pr-0",
+          "rgba(0, 0, 0, 0)",
+          "none",
+          "static",
+          "none",
+          57
+        ]
+      ],
+      "excess": [],
+      "surfaces": [
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": true,
+          "border": "0px",
+          "height": 106,
+          "top": 32
+        },
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": true,
+          "border": "0px",
+          "height": 106,
+          "top": 32
+        },
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": true,
+          "border": "0px",
+          "height": 106,
+          "top": 32
+        },
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": true,
+          "border": "0px",
+          "height": 106,
+          "top": 32
+        },
+        {
+          "type": "glass-card",
+          "radius": "16px",
+          "padding": "0px",
+          "shadow": true,
+          "border": "0px",
+          "height": 548,
+          "top": 204
+        }
+      ],
+      "financial": [
+        "₹2,100.00",
+        "₹2,000.00",
+        "₹100.00",
+        "2 of 4 priced"
+      ],
+      "missingTokens": [],
+      "dark": false,
+      "width": 1440,
+      "dpr": 1,
+      "page": 0,
+      "main": 0,
+      "clipped": [],
+      "small": 0,
+      "targets": [],
+      "section": "holdings",
+      "title": "Holdings"
+    },
+    {
+      "name": "light-1440-holdings-hover",
+      "cells": [
+        [
+          "TABLE",
+          "w-full caption-bottom text-sm c2-holdings-table",
+          "rgba(0, 0, 0, 0)",
+          "none",
+          "static",
+          "none",
+          351
+        ],
+        [
+          "TBODY",
+          "[&_tr:last-child]:border-0",
+          "rgba(0, 0, 0, 0)",
+          "none",
+          "static",
+          "none",
+          301
+        ],
+        [
+          "TR",
+          "border-b data-[state=selected]:bg-muted hover:bg-muted/50 border-border transition-colors",
+          "rgba(232, 236, 244, 0.5)",
+          "none",
+          "static",
+          "none",
+          57
+        ],
+        [
+          "TD",
+          "p-4 align-middle [&:has([role=checkbox])]:pr-0 w-10 pl-5",
+          "rgb(242, 245, 250)",
+          "none",
+          "static",
+          "none",
+          57
+        ],
+        [
+          "TD",
+          "align-middle [&:has([role=checkbox])]:pr-0 w-8 p-1",
+          "rgb(242, 245, 250)",
+          "none",
+          "static",
+          "none",
+          57
+        ],
+        [
+          "TD",
+          "p-4 align-middle [&:has([role=checkbox])]:pr-0 zf-sticky-col",
+          "rgb(255, 255, 255)",
+          "linear-gradient(rgb(242, 245, 250), rgb(242, 245, 250)), none",
+          "sticky",
+          "rgb(225, 231, 241) -1px 0px 0px 0px inset",
+          57
+        ],
+        [
+          "TD",
+          "p-4 align-middle [&:has([role=checkbox])]:pr-0",
+          "rgb(242, 245, 250)",
+          "none",
+          "static",
+          "none",
+          57
+        ],
+        [
+          "TD",
+          "p-4 align-middle [&:has([role=checkbox])]:pr-0",
+          "rgb(242, 245, 250)",
+          "none",
+          "static",
+          "none",
+          57
+        ]
+      ],
+      "excess": [],
+      "surfaces": [
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": true,
+          "border": "0px",
+          "height": 106,
+          "top": 32
+        },
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": true,
+          "border": "0px",
+          "height": 106,
+          "top": 32
+        },
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": true,
+          "border": "0px",
+          "height": 106,
+          "top": 32
+        },
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": true,
+          "border": "0px",
+          "height": 106,
+          "top": 32
+        },
+        {
+          "type": "glass-card",
+          "radius": "16px",
+          "padding": "0px",
+          "shadow": true,
+          "border": "0px",
+          "height": 548,
+          "top": 204
+        }
+      ],
+      "financial": [
+        "₹2,100.00",
+        "₹2,000.00",
+        "₹100.00",
+        "2 of 4 priced"
+      ],
+      "missingTokens": [],
+      "dark": false,
+      "width": 1440,
+      "dpr": 1,
+      "page": 0,
+      "main": 0,
+      "clipped": [],
+      "small": 0,
+      "targets": [],
+      "section": "holdings",
+      "title": "Holdings"
+    },
+    {
+      "name": "light-1440-holdings-focus",
+      "focus": [
+        "c2-column-scroll",
+        true,
+        "rgb(39, 64, 212) solid 2px",
+        "2px"
+      ],
+      "excess": [],
+      "surfaces": [
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": true,
+          "border": "0px",
+          "height": 106,
+          "top": 32
+        },
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": true,
+          "border": "0px",
+          "height": 106,
+          "top": 32
+        },
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": true,
+          "border": "0px",
+          "height": 106,
+          "top": 32
+        },
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": true,
+          "border": "0px",
+          "height": 106,
+          "top": 32
+        },
+        {
+          "type": "glass-card",
+          "radius": "16px",
+          "padding": "0px",
+          "shadow": true,
+          "border": "0px",
+          "height": 548,
+          "top": 204
+        }
+      ],
+      "financial": [
+        "₹2,100.00",
+        "₹2,000.00",
+        "₹100.00",
+        "2 of 4 priced"
+      ],
+      "missingTokens": [],
+      "dark": false,
+      "width": 1440,
+      "dpr": 1,
+      "page": 0,
+      "main": 0,
+      "clipped": [],
+      "small": 0,
+      "targets": [],
+      "section": "holdings",
+      "title": "Holdings"
+    },
+    {
+      "name": "light-1440-checked",
+      "cells": [
+        [
+          "TABLE",
+          "w-full caption-bottom text-sm c2-holdings-table",
+          "rgba(0, 0, 0, 0)",
+          "none",
+          "static",
+          "none",
+          351
+        ],
+        [
+          "TBODY",
+          "[&_tr:last-child]:border-0",
+          "rgba(0, 0, 0, 0)",
+          "none",
+          "static",
+          "none",
+          301
+        ],
+        [
+          "TR",
+          "border-b data-[state=selected]:bg-muted hover:bg-muted/50 border-border transition-colors bg-accent/50",
+          "rgba(242, 245, 250, 0.5)",
+          "none",
+          "static",
+          "none",
+          57
+        ],
+        [
+          "TD",
+          "p-4 align-middle [&:has([role=checkbox])]:pr-0 w-10 pl-5",
+          "rgba(0, 0, 0, 0)",
+          "none",
+          "static",
+          "none",
+          57
+        ],
+        [
+          "TD",
+          "align-middle [&:has([role=checkbox])]:pr-0 w-8 p-1",
+          "rgba(0, 0, 0, 0)",
+          "none",
+          "static",
+          "none",
+          57
+        ],
+        [
+          "TD",
+          "p-4 align-middle [&:has([role=checkbox])]:pr-0 zf-sticky-col",
+          "rgb(255, 255, 255)",
+          "linear-gradient(rgb(242, 245, 250), rgb(242, 245, 250)), none",
+          "sticky",
+          "rgb(225, 231, 241) -1px 0px 0px 0px inset",
+          57
+        ],
+        [
+          "TD",
+          "p-4 align-middle [&:has([role=checkbox])]:pr-0",
+          "rgba(0, 0, 0, 0)",
+          "none",
+          "static",
+          "none",
+          57
+        ],
+        [
+          "TD",
+          "p-4 align-middle [&:has([role=checkbox])]:pr-0",
+          "rgba(0, 0, 0, 0)",
+          "none",
+          "static",
+          "none",
+          57
+        ]
+      ],
+      "excess": [],
+      "surfaces": [
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": true,
+          "border": "0px",
+          "height": 106,
+          "top": 32
+        },
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": true,
+          "border": "0px",
+          "height": 106,
+          "top": 32
+        },
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": true,
+          "border": "0px",
+          "height": 106,
+          "top": 32
+        },
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": true,
+          "border": "0px",
+          "height": 106,
+          "top": 32
+        },
+        {
+          "type": "glass-card",
+          "radius": "16px",
+          "padding": "0px",
+          "shadow": true,
+          "border": "0px",
+          "height": 548,
+          "top": 204
+        }
+      ],
+      "financial": [
+        "₹2,100.00",
+        "₹2,000.00",
+        "₹100.00",
+        "2 of 4 priced"
+      ],
+      "missingTokens": [],
+      "dark": false,
+      "width": 1440,
+      "dpr": 1,
+      "page": 0,
+      "main": 0,
+      "clipped": [],
+      "small": 0,
+      "targets": [],
+      "section": "holdings",
+      "title": "Holdings"
+    },
+    {
+      "name": "light-1440-selected",
+      "contrast": [],
+      "top": 0,
+      "nav": [],
+      "fab": [],
+      "rail": [],
+      "mainBox": [
+        [
+          248,
+          110,
+          1192,
+          850
+        ]
+      ],
+      "load": false,
+      "excess": [],
+      "surfaces": [
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": true,
+          "border": "0px",
+          "height": 106,
+          "top": 32
+        },
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": true,
+          "border": "0px",
+          "height": 106,
+          "top": 32
+        },
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": true,
+          "border": "0px",
+          "height": 106,
+          "top": 32
+        },
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": true,
+          "border": "0px",
+          "height": 106,
+          "top": 32
+        },
+        {
+          "type": "glass-card",
+          "radius": "16px",
+          "padding": "0px",
+          "shadow": true,
+          "border": "0px",
+          "height": 548,
+          "top": 204
+        }
+      ],
+      "financial": [
+        "₹2,100.00",
+        "₹2,000.00",
+        "₹100.00",
+        "2 of 4 priced"
+      ],
+      "missingTokens": [],
+      "dark": false,
+      "width": 1440,
+      "dpr": 1,
+      "page": 0,
+      "main": 0,
+      "clipped": [],
+      "small": 0,
+      "targets": [],
+      "section": "holdings",
+      "title": "Holdings"
+    },
+    {
+      "name": "light-1440-selected-end",
+      "contrast": [],
+      "top": 0,
+      "nav": [],
+      "fab": [],
+      "rail": [],
+      "mainBox": [
+        [
+          248,
+          110,
+          1192,
+          850
+        ]
+      ],
+      "load": false,
+      "excess": [],
+      "surfaces": [
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": true,
+          "border": "0px",
+          "height": 106,
+          "top": 32
+        },
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": true,
+          "border": "0px",
+          "height": 106,
+          "top": 32
+        },
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": true,
+          "border": "0px",
+          "height": 106,
+          "top": 32
+        },
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": true,
+          "border": "0px",
+          "height": 106,
+          "top": 32
+        },
+        {
+          "type": "glass-card",
+          "radius": "16px",
+          "padding": "0px",
+          "shadow": true,
+          "border": "0px",
+          "height": 548,
+          "top": 204
+        }
+      ],
+      "financial": [
+        "₹2,100.00",
+        "₹2,000.00",
+        "₹100.00",
+        "2 of 4 priced"
+      ],
+      "missingTokens": [],
+      "dark": false,
+      "width": 1440,
+      "dpr": 1,
+      "page": 0,
+      "main": 0,
+      "clipped": [],
+      "small": 0,
+      "targets": [],
+      "section": "holdings",
+      "title": "Holdings",
+      "scroll": [
+        356,
+        268,
+        [
+          172,
+          172
+        ]
+      ],
+      "edge": 268,
+      "home": 0,
+      "end": 172
+    },
+    {
+      "name": "light-1440-position",
+      "cells": [
+        [
+          "TABLE",
+          "zf-history-table",
+          "rgba(0, 0, 0, 0)",
+          "none",
+          "static",
+          "none",
+          110
+        ],
+        [
+          "TBODY",
+          "",
+          "rgba(0, 0, 0, 0)",
+          "none",
+          "static",
+          "none",
+          65
+        ],
+        [
+          "TR",
+          "zf-history-row",
+          "rgba(0, 0, 0, 0)",
+          "none",
+          "static",
+          "none",
+          65
+        ],
+        [
+          "TD",
+          "",
+          "rgba(0, 0, 0, 0)",
+          "none",
+          "static",
+          "none",
+          65
+        ],
+        [
+          "TH",
+          "zf-history-key",
+          "rgb(255, 255, 255)",
+          "none",
+          "sticky",
+          "rgb(225, 231, 241) -1px 0px 0px 0px inset",
+          65
+        ],
+        [
+          "TD",
+          "",
+          "rgba(0, 0, 0, 0)",
+          "none",
+          "static",
+          "none",
+          65
+        ],
+        [
+          "TD",
+          "",
+          "rgba(0, 0, 0, 0)",
+          "none",
+          "static",
+          "none",
+          65
+        ],
+        [
+          "TD",
+          "is-num",
+          "rgba(0, 0, 0, 0)",
+          "none",
+          "static",
+          "none",
+          65
+        ]
+      ],
+      "excess": [],
+      "surfaces": [
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": true,
+          "border": "0px",
+          "height": 106,
+          "top": 32
+        },
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": true,
+          "border": "0px",
+          "height": 106,
+          "top": 32
+        },
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": true,
+          "border": "0px",
+          "height": 106,
+          "top": 32
+        },
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": true,
+          "border": "0px",
+          "height": 106,
+          "top": 32
+        },
+        {
+          "type": "zf-card",
+          "radius": "16px",
+          "padding": "0px",
+          "shadow": true,
+          "border": "0px",
+          "height": 489,
+          "top": 204
+        }
+      ],
+      "financial": [
+        "₹2,100.00",
+        "₹2,000.00",
+        "₹100.00",
+        "2 of 4 priced"
+      ],
+      "missingTokens": [],
+      "dark": false,
+      "width": 1440,
+      "dpr": 1,
+      "page": 0,
+      "main": 0,
+      "clipped": [],
+      "small": 0,
+      "targets": [],
+      "section": "holdings",
+      "title": "Holdings"
+    },
+    {
+      "name": "light-1440-position-hover",
+      "cells": [
+        [
+          "TABLE",
+          "zf-history-table",
+          "rgba(0, 0, 0, 0)",
+          "none",
+          "static",
+          "none",
+          110
+        ],
+        [
+          "TBODY",
+          "",
+          "rgba(0, 0, 0, 0)",
+          "none",
+          "static",
+          "none",
+          65
+        ],
+        [
+          "TR",
+          "zf-history-row",
+          "rgba(0, 0, 0, 0)",
+          "none",
+          "static",
+          "none",
+          65
+        ],
+        [
+          "TD",
+          "",
+          "rgb(242, 245, 250)",
+          "none",
+          "static",
+          "none",
+          65
+        ],
+        [
+          "TH",
+          "zf-history-key",
+          "rgb(255, 255, 255)",
+          "linear-gradient(rgb(242, 245, 250), rgb(242, 245, 250)), none",
+          "sticky",
+          "rgb(225, 231, 241) -1px 0px 0px 0px inset",
+          65
+        ],
+        [
+          "TD",
+          "",
+          "rgb(242, 245, 250)",
+          "none",
+          "static",
+          "none",
+          65
+        ],
+        [
+          "TD",
+          "",
+          "rgb(242, 245, 250)",
+          "none",
+          "static",
+          "none",
+          65
+        ],
+        [
+          "TD",
+          "is-num",
+          "rgb(242, 245, 250)",
+          "none",
+          "static",
+          "none",
+          65
+        ]
+      ],
+      "excess": [],
+      "surfaces": [
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": true,
+          "border": "0px",
+          "height": 106,
+          "top": 32
+        },
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": true,
+          "border": "0px",
+          "height": 106,
+          "top": 32
+        },
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": true,
+          "border": "0px",
+          "height": 106,
+          "top": 32
+        },
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": true,
+          "border": "0px",
+          "height": 106,
+          "top": 32
+        },
+        {
+          "type": "zf-card",
+          "radius": "16px",
+          "padding": "0px",
+          "shadow": true,
+          "border": "0px",
+          "height": 489,
+          "top": 204
+        }
+      ],
+      "financial": [
+        "₹2,100.00",
+        "₹2,000.00",
+        "₹100.00",
+        "2 of 4 priced"
+      ],
+      "missingTokens": [],
+      "dark": false,
+      "width": 1440,
+      "dpr": 1,
+      "page": 0,
+      "main": 0,
+      "clipped": [],
+      "small": 0,
+      "targets": [],
+      "section": "holdings",
+      "title": "Holdings"
+    },
+    {
+      "name": "light-1440-position-focus",
+      "focus": [
+        "c2-column-scroll",
+        true,
+        "rgb(39, 64, 212) solid 2px",
+        "2px"
+      ],
+      "excess": [],
+      "surfaces": [
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": true,
+          "border": "0px",
+          "height": 106,
+          "top": 32
+        },
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": true,
+          "border": "0px",
+          "height": 106,
+          "top": 32
+        },
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": true,
+          "border": "0px",
+          "height": 106,
+          "top": 32
+        },
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": true,
+          "border": "0px",
+          "height": 106,
+          "top": 32
+        },
+        {
+          "type": "zf-card",
+          "radius": "16px",
+          "padding": "0px",
+          "shadow": true,
+          "border": "0px",
+          "height": 489,
+          "top": 204
+        }
+      ],
+      "financial": [
+        "₹2,100.00",
+        "₹2,000.00",
+        "₹100.00",
+        "2 of 4 priced"
+      ],
+      "missingTokens": [],
+      "dark": false,
+      "width": 1440,
+      "dpr": 1,
+      "page": 0,
+      "main": 0,
+      "clipped": [],
+      "small": 0,
+      "targets": [],
+      "section": "holdings",
+      "title": "Holdings"
+    },
+    {
+      "name": "light-1440-position-end",
+      "contrast": [
+        [
+          "RELIANCENSE · INR\nRe",
+          18.06
+        ]
+      ],
+      "top": 0,
+      "nav": [],
+      "fab": [],
+      "rail": [],
+      "mainBox": [
+        [
+          248,
+          110,
+          1192,
+          850
+        ]
+      ],
+      "load": false,
+      "excess": [],
+      "surfaces": [
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": true,
+          "border": "0px",
+          "height": 106,
+          "top": 32
+        },
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": true,
+          "border": "0px",
+          "height": 106,
+          "top": 32
+        },
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": true,
+          "border": "0px",
+          "height": 106,
+          "top": 32
+        },
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": true,
+          "border": "0px",
+          "height": 106,
+          "top": 32
+        },
+        {
+          "type": "zf-card",
+          "radius": "16px",
+          "padding": "0px",
+          "shadow": true,
+          "border": "0px",
+          "height": 489,
+          "top": 204
+        }
+      ],
+      "financial": [
+        "₹2,100.00",
+        "₹2,000.00",
+        "₹100.00",
+        "2 of 4 priced"
+      ],
+      "missingTokens": [],
+      "dark": false,
+      "width": 1440,
+      "dpr": 1,
+      "page": 0,
+      "main": 0,
+      "clipped": [],
+      "small": 0,
+      "targets": [],
+      "section": "holdings",
+      "title": "Holdings",
+      "scroll": [
+        316,
+        268,
+        [
+          54,
+          54
+        ]
+      ],
+      "edge": 268,
+      "home": 0,
+      "end": 54
+    },
+    {
+      "name": "light-1440-hover",
+      "hover": [
+        "rgb(242, 245, 250) none repeat scroll 0% 0% / auto padding-box border-box",
+        "linear-gradient(rgb(242, 245, 250), rgb(242, 245, 250)) repeat scroll 0% 0% / auto padding-box border-box, rgb(255, 255, 255) none repeat scroll 0% 0% / auto padding-box border-box",
+        "rgb(242, 245, 250) none repeat scroll 0% 0% / auto padding-box border-box"
+      ],
+      "excess": [],
+      "surfaces": [
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": true,
+          "border": "0px",
+          "height": 106,
+          "top": 32
+        },
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": true,
+          "border": "0px",
+          "height": 106,
+          "top": 32
+        },
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": true,
+          "border": "0px",
+          "height": 106,
+          "top": 32
+        },
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": true,
+          "border": "0px",
+          "height": 106,
+          "top": 32
+        },
+        {
+          "type": "zf-card",
+          "radius": "16px",
+          "padding": "0px",
+          "shadow": true,
+          "border": "0px",
+          "height": 749,
+          "top": 204
+        }
+      ],
+      "financial": [
+        "₹2,100.00",
+        "₹2,000.00",
+        "₹100.00",
+        "2 of 4 priced"
+      ],
+      "missingTokens": [],
+      "dark": false,
+      "width": 1440,
+      "dpr": 1,
+      "page": 0,
+      "main": 0,
+      "clipped": [],
+      "small": 0,
+      "targets": [],
+      "section": "holdings",
+      "title": "Holdings"
+    },
+    {
+      "name": "light-1440-expanded",
+      "contrast": [
+        [
+          "ZFALPHANSE · INR\nZFA",
+          18.06
+        ],
+        [
+          "ZFBETANSE · INR\nZFBE",
+          18.06
+        ],
+        [
+          "RELIANCENSE · INR\nRe",
+          18.06
+        ],
+        [
+          "RELIANCEBSE · INR\nRE",
+          18.06
+        ],
+        [
+          "ZFGAMMANSE · INR\nZFG",
+          18.06
+        ]
+      ],
+      "top": 0,
+      "nav": [],
+      "fab": [],
+      "rail": [],
+      "mainBox": [
+        [
+          248,
+          110,
+          1192,
+          850
+        ]
+      ],
+      "load": false,
+      "excess": [],
+      "surfaces": [
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": true,
+          "border": "0px",
+          "height": 106,
+          "top": 32
+        },
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": true,
+          "border": "0px",
+          "height": 106,
+          "top": 32
+        },
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": true,
+          "border": "0px",
+          "height": 106,
+          "top": 32
+        },
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": true,
+          "border": "0px",
+          "height": 106,
+          "top": 32
+        },
+        {
+          "type": "zf-card",
+          "radius": "16px",
+          "padding": "0px",
+          "shadow": true,
+          "border": "0px",
+          "height": 866,
+          "top": 204
+        }
+      ],
+      "financial": [
+        "₹2,100.00",
+        "₹2,000.00",
+        "₹100.00",
+        "2 of 4 priced"
+      ],
+      "missingTokens": [],
+      "dark": false,
+      "width": 1440,
+      "dpr": 1,
+      "page": 0,
+      "main": 0,
+      "clipped": [],
+      "small": 0,
+      "targets": [],
+      "section": "holdings",
+      "title": "Holdings"
+    },
+    {
+      "name": "light-320-holdings",
+      "contrast": [
+        [
+          "Home",
+          18.06
+        ],
+        [
+          "Holdings",
+          6.13
+        ],
+        [
+          "Watch",
+          18.06
+        ],
+        [
+          "Assist",
+          18.06
+        ],
+        [
+          "Menu",
+          7.85
+        ]
+      ],
+      "top": 0,
+      "nav": [
+        [
+          12,
+          726,
+          48,
+          52
+        ],
+        [
+          60,
+          726,
+          48,
+          52
+        ],
+        [
+          108,
+          726,
+          48,
+          52
+        ],
+        [
+          156,
+          726,
+          48,
+          52
+        ],
+        [
+          204,
+          726,
+          48,
+          52
+        ]
+      ],
+      "fab": [
+        [
+          264,
+          728,
+          48,
+          48
+        ]
+      ],
+      "rail": [],
+      "mainBox": [
+        [
+          0,
+          80,
+          320,
+          634
+        ]
+      ],
+      "load": false,
+      "excess": [],
+      "surfaces": [
+        {
+          "radius": "16px",
+          "padding": "16px",
+          "shadow": true,
+          "border": "0px",
+          "height": 100,
+          "top": 68
+        },
+        {
+          "radius": "16px",
+          "padding": "16px",
+          "shadow": true,
+          "border": "0px",
+          "height": 100,
+          "top": 68
+        },
+        {
+          "radius": "16px",
+          "padding": "16px",
+          "shadow": true,
+          "border": "0px",
+          "height": 100,
+          "top": 180
+        },
+        {
+          "radius": "16px",
+          "padding": "16px",
+          "shadow": true,
+          "border": "0px",
+          "height": 100,
+          "top": 180
+        },
+        {
+          "type": "glass-card",
+          "radius": "16px",
+          "padding": "0px",
+          "shadow": true,
+          "border": "0px",
+          "height": 725,
+          "top": 346
+        }
+      ],
+      "financial": [
+        "₹2,100.00",
+        "₹2,000.00",
+        "₹100.00",
+        "2 of 4 priced"
+      ],
+      "missingTokens": [],
+      "dark": false,
+      "width": 320,
+      "dpr": 1,
+      "page": 0,
+      "main": 0,
+      "clipped": [],
+      "small": 0,
+      "targets": [],
+      "section": "holdings",
+      "title": "Holdings"
+    },
+    {
+      "name": "light-320-position",
+      "contrast": [
+        [
+          "Home",
+          18.06
+        ],
+        [
+          "Holdings",
+          6.13
+        ],
+        [
+          "Watch",
+          18.06
+        ],
+        [
+          "Assist",
+          18.06
+        ],
+        [
+          "Menu",
+          7.85
+        ]
+      ],
+      "top": 0,
+      "nav": [
+        [
+          12,
+          726,
+          48,
+          52
+        ],
+        [
+          60,
+          726,
+          48,
+          52
+        ],
+        [
+          108,
+          726,
+          48,
+          52
+        ],
+        [
+          156,
+          726,
+          48,
+          52
+        ],
+        [
+          204,
+          726,
+          48,
+          52
+        ]
+      ],
+      "fab": [
+        [
+          264,
+          728,
+          48,
+          48
+        ]
+      ],
+      "rail": [],
+      "mainBox": [
+        [
+          0,
+          80,
+          320,
+          634
+        ]
+      ],
+      "load": false,
+      "excess": [],
+      "surfaces": [
+        {
+          "radius": "16px",
+          "padding": "16px",
+          "shadow": true,
+          "border": "0px",
+          "height": 100,
+          "top": 68
+        },
+        {
+          "radius": "16px",
+          "padding": "16px",
+          "shadow": true,
+          "border": "0px",
+          "height": 100,
+          "top": 68
+        },
+        {
+          "radius": "16px",
+          "padding": "16px",
+          "shadow": true,
+          "border": "0px",
+          "height": 100,
+          "top": 180
+        },
+        {
+          "radius": "16px",
+          "padding": "16px",
+          "shadow": true,
+          "border": "0px",
+          "height": 100,
+          "top": 180
+        },
+        {
+          "type": "zf-card",
+          "radius": "16px",
+          "padding": "0px",
+          "shadow": true,
+          "border": "0px",
+          "height": 2192,
+          "top": 346
+        }
+      ],
+      "financial": [
+        "₹2,100.00",
+        "₹2,000.00",
+        "₹100.00",
+        "2 of 4 priced"
+      ],
+      "missingTokens": [],
+      "dark": false,
+      "width": 320,
+      "dpr": 1,
+      "page": 0,
+      "main": 0,
+      "clipped": [],
+      "small": 0,
+      "targets": [],
+      "section": "holdings",
+      "title": "Holdings"
+    },
+    {
+      "name": "light-390-holdings",
+      "contrast": [
+        [
+          "Home",
+          18.06
+        ],
+        [
+          "Holdings",
+          6.13
+        ],
+        [
+          "Watch",
+          18.06
+        ],
+        [
+          "Assist",
+          18.06
+        ],
+        [
+          "Menu",
+          7.85
+        ]
+      ],
+      "top": 0,
+      "nav": [
+        [
+          20,
+          726,
+          57,
+          52
+        ],
+        [
+          77,
+          726,
+          57,
+          52
+        ],
+        [
+          135,
+          726,
+          57,
+          52
+        ],
+        [
+          192,
+          726,
+          57,
+          52
+        ],
+        [
+          250,
+          726,
+          57,
+          52
+        ]
+      ],
+      "fab": [
+        [
+          319,
+          725,
+          55,
+          55
+        ]
+      ],
+      "rail": [],
+      "mainBox": [
+        [
+          0,
+          80,
+          390,
+          634
+        ]
+      ],
+      "load": false,
+      "excess": [],
+      "surfaces": [
+        {
+          "radius": "16px",
+          "padding": "16px",
+          "shadow": true,
+          "border": "0px",
+          "height": 83,
+          "top": 68
+        },
+        {
+          "radius": "16px",
+          "padding": "16px",
+          "shadow": true,
+          "border": "0px",
+          "height": 83,
+          "top": 68
+        },
+        {
+          "radius": "16px",
+          "padding": "16px",
+          "shadow": true,
+          "border": "0px",
+          "height": 83,
+          "top": 163
+        },
+        {
+          "radius": "16px",
+          "padding": "16px",
+          "shadow": true,
+          "border": "0px",
+          "height": 83,
+          "top": 163
+        },
+        {
+          "type": "glass-card",
+          "radius": "16px",
+          "padding": "0px",
+          "shadow": true,
+          "border": "0px",
+          "height": 675,
+          "top": 311
+        }
+      ],
+      "financial": [
+        "₹2,100.00",
+        "₹2,000.00",
+        "₹100.00",
+        "2 of 4 priced"
+      ],
+      "missingTokens": [],
+      "dark": false,
+      "width": 390,
+      "dpr": 1,
+      "page": 0,
+      "main": 0,
+      "clipped": [],
+      "small": 0,
+      "targets": [],
+      "section": "holdings",
+      "title": "Holdings"
+    },
+    {
+      "name": "light-390-position",
+      "contrast": [
+        [
+          "Home",
+          18.06
+        ],
+        [
+          "Holdings",
+          6.13
+        ],
+        [
+          "Watch",
+          18.06
+        ],
+        [
+          "Assist",
+          18.06
+        ],
+        [
+          "Menu",
+          7.85
+        ]
+      ],
+      "top": 0,
+      "nav": [
+        [
+          20,
+          726,
+          57,
+          52
+        ],
+        [
+          77,
+          726,
+          57,
+          52
+        ],
+        [
+          135,
+          726,
+          57,
+          52
+        ],
+        [
+          192,
+          726,
+          57,
+          52
+        ],
+        [
+          250,
+          726,
+          57,
+          52
+        ]
+      ],
+      "fab": [
+        [
+          319,
+          725,
+          55,
+          55
+        ]
+      ],
+      "rail": [],
+      "mainBox": [
+        [
+          0,
+          80,
+          390,
+          634
+        ]
+      ],
+      "load": false,
+      "excess": [],
+      "surfaces": [
+        {
+          "radius": "16px",
+          "padding": "16px",
+          "shadow": true,
+          "border": "0px",
+          "height": 83,
+          "top": 68
+        },
+        {
+          "radius": "16px",
+          "padding": "16px",
+          "shadow": true,
+          "border": "0px",
+          "height": 83,
+          "top": 68
+        },
+        {
+          "radius": "16px",
+          "padding": "16px",
+          "shadow": true,
+          "border": "0px",
+          "height": 83,
+          "top": 163
+        },
+        {
+          "radius": "16px",
+          "padding": "16px",
+          "shadow": true,
+          "border": "0px",
+          "height": 83,
+          "top": 163
+        },
+        {
+          "type": "zf-card",
+          "radius": "16px",
+          "padding": "0px",
+          "shadow": true,
+          "border": "0px",
+          "height": 2128,
+          "top": 311
+        }
+      ],
+      "financial": [
+        "₹2,100.00",
+        "₹2,000.00",
+        "₹100.00",
+        "2 of 4 priced"
+      ],
+      "missingTokens": [],
+      "dark": false,
+      "width": 390,
+      "dpr": 1,
+      "page": 0,
+      "main": 0,
+      "clipped": [],
+      "small": 0,
+      "targets": [],
+      "section": "holdings",
+      "title": "Holdings"
+    },
+    {
+      "name": "light-768-holdings",
+      "contrast": [],
+      "top": 0,
+      "nav": [],
+      "fab": [],
+      "rail": [],
+      "mainBox": [
+        [
+          92,
+          94,
+          676,
+          866
+        ]
+      ],
+      "load": false,
+      "excess": [],
+      "surfaces": [
+        {
+          "radius": "16px",
+          "padding": "16px",
+          "shadow": true,
+          "border": "0px",
+          "height": 83,
+          "top": 32
+        },
+        {
+          "radius": "16px",
+          "padding": "16px",
+          "shadow": true,
+          "border": "0px",
+          "height": 83,
+          "top": 32
+        },
+        {
+          "radius": "16px",
+          "padding": "16px",
+          "shadow": true,
+          "border": "0px",
+          "height": 83,
+          "top": 131
+        },
+        {
+          "radius": "16px",
+          "padding": "16px",
+          "shadow": true,
+          "border": "0px",
+          "height": 83,
+          "top": 131
+        },
+        {
+          "type": "glass-card",
+          "radius": "16px",
+          "padding": "0px",
+          "shadow": true,
+          "border": "0px",
+          "height": 560,
+          "top": 279
+        }
+      ],
+      "financial": [
+        "₹2,100.00",
+        "₹2,000.00",
+        "₹100.00",
+        "2 of 4 priced"
+      ],
+      "missingTokens": [],
+      "dark": false,
+      "width": 768,
+      "dpr": 1,
+      "page": 0,
+      "main": 0,
+      "clipped": [],
+      "small": 0,
+      "targets": [],
+      "section": "holdings",
+      "title": "Holdings"
+    },
+    {
+      "name": "light-768-position",
+      "contrast": [],
+      "top": 0,
+      "nav": [],
+      "fab": [],
+      "rail": [],
+      "mainBox": [
+        [
+          92,
+          94,
+          676,
+          866
+        ]
+      ],
+      "load": false,
+      "excess": [],
+      "surfaces": [
+        {
+          "radius": "16px",
+          "padding": "16px",
+          "shadow": true,
+          "border": "0px",
+          "height": 83,
+          "top": 32
+        },
+        {
+          "radius": "16px",
+          "padding": "16px",
+          "shadow": true,
+          "border": "0px",
+          "height": 83,
+          "top": 32
+        },
+        {
+          "radius": "16px",
+          "padding": "16px",
+          "shadow": true,
+          "border": "0px",
+          "height": 83,
+          "top": 131
+        },
+        {
+          "radius": "16px",
+          "padding": "16px",
+          "shadow": true,
+          "border": "0px",
+          "height": 83,
+          "top": 131
+        },
+        {
+          "type": "zf-card",
+          "radius": "16px",
+          "padding": "0px",
+          "shadow": true,
+          "border": "0px",
+          "height": 1484,
+          "top": 279
+        }
+      ],
+      "financial": [
+        "₹2,100.00",
+        "₹2,000.00",
+        "₹100.00",
+        "2 of 4 priced"
+      ],
+      "missingTokens": [],
+      "dark": false,
+      "width": 768,
+      "dpr": 1,
+      "page": 0,
+      "main": 0,
+      "clipped": [],
+      "small": 0,
+      "targets": [],
+      "section": "holdings",
+      "title": "Holdings"
+    },
+    {
+      "name": "dark-1440-overview",
+      "contrast": [
+        [
+          "Watchlist",
+          15.91
+        ],
+        [
+          "Stored prices are hi",
+          8.68
+        ],
+        [
+          "AI insights",
+          15.91
+        ],
+        [
+          "Review observations",
+          6.64
+        ],
+        [
+          "Price alerts · 1 sav",
+          15.91
+        ]
+      ],
+      "top": 0,
+      "nav": [],
+      "fab": [],
+      "rail": [
+        [
+          1128,
+          152,
+          288,
+          237
+        ],
+        [
+          1128,
+          405,
+          288,
+          166
+        ],
+        [
+          1128,
+          587,
+          288,
+          84
+        ]
+      ],
+      "mainBox": [
+        [
+          248,
+          110,
+          1192,
+          850
+        ]
+      ],
+      "load": false,
+      "excess": [],
+      "surfaces": [
+        {
+          "type": "zf-kpi",
+          "radius": "20px",
+          "padding": "24px",
+          "shadow": false,
+          "border": "1px",
+          "height": 519,
+          "top": 42
+        },
+        {
+          "type": "zf-kpi",
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": false,
+          "border": "1px",
+          "height": 289,
+          "top": 42
+        },
+        {
+          "type": "zf-kpi",
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": false,
+          "border": "1px",
+          "height": 289,
+          "top": 42
+        },
+        {
+          "type": "zf-kpi",
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": false,
+          "border": "1px",
+          "height": 214,
+          "top": 347
+        },
+        {
+          "type": "zf-kpi",
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": false,
+          "border": "1px",
+          "height": 214,
+          "top": 347
+        },
+        {
+          "type": "zf-card",
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": false,
+          "border": "1px",
+          "height": 320,
+          "top": 585
+        },
+        {
+          "type": "zf-card",
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": false,
+          "border": "1px",
+          "height": 320,
+          "top": 585
+        },
+        {
+          "type": "zf-card",
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": false,
+          "border": "1px",
+          "height": 320,
+          "top": 585
+        },
+        {
+          "type": "zf-card",
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": false,
+          "border": "1px",
+          "height": 320,
+          "top": 585
+        },
+        {
+          "type": "zf-card",
+          "radius": "16px",
+          "padding": "0px",
+          "shadow": false,
+          "border": "1px",
+          "height": 366,
+          "top": 929
+        },
+        {
+          "type": "zf-card",
+          "radius": "16px",
+          "padding": "0px",
+          "shadow": false,
+          "border": "1px",
+          "height": 214,
+          "top": 929
+        },
+        {
+          "type": "zf-card",
+          "radius": "16px",
+          "padding": "0px",
+          "shadow": false,
+          "border": "1px",
+          "height": 389,
+          "top": 1319
+        },
+        {
+          "type": "zf-card",
+          "radius": "16px",
+          "padding": "0px",
+          "shadow": false,
+          "border": "1px",
+          "height": 237,
+          "top": 42
+        },
+        {
+          "type": "zf-card",
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": false,
+          "border": "1px",
+          "height": 166,
+          "top": 295
+        },
+        {
+          "type": "zf-card",
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": false,
+          "border": "1px",
+          "height": 84,
+          "top": 477
+        },
+        {
+          "type": "zf-card",
+          "radius": "16px",
+          "padding": "0px",
+          "shadow": false,
+          "border": "1px",
+          "height": 427,
+          "top": 1724
+        },
+        {
+          "type": "c2-closecard",
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": false,
+          "border": "1px",
+          "height": 286,
+          "top": 1848
+        },
+        {
+          "type": "c2-closecard",
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": false,
+          "border": "1px",
+          "height": 286,
+          "top": 1848
+        },
+        {
+          "type": "c2-closecard",
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": false,
+          "border": "1px",
+          "height": 286,
+          "top": 1848
+        },
+        {
+          "type": "zf-card",
+          "radius": "16px",
+          "padding": "0px",
+          "shadow": false,
+          "border": "1px",
+          "height": 345,
+          "top": 2167
+        }
+      ],
+      "financial": [
+        "₹2,100.00",
+        "Unavailable",
+        "+₹100",
+        "₹2.0K",
+        "100%"
+      ],
+      "missingTokens": [],
+      "dark": true,
+      "width": 1440,
+      "dpr": 1,
+      "page": 0,
+      "main": 0,
+      "clipped": [],
+      "small": 0,
+      "targets": [],
+      "section": "overview",
+      "title": "Dashboard"
+    },
+    {
+      "name": "dark-1440-holdings",
+      "cells": [
+        [
+          "TABLE",
+          "w-full caption-bottom text-sm c2-holdings-table",
+          "rgba(0, 0, 0, 0)",
+          "none",
+          "static",
+          "none",
+          351
+        ],
+        [
+          "TBODY",
+          "[&_tr:last-child]:border-0",
+          "rgba(0, 0, 0, 0)",
+          "none",
+          "static",
+          "none",
+          301
+        ],
+        [
+          "TR",
+          "border-b data-[state=selected]:bg-muted hover:bg-muted/50 border-border transition-colors",
+          "rgba(0, 0, 0, 0)",
+          "none",
+          "static",
+          "none",
+          57
+        ],
+        [
+          "TD",
+          "p-4 align-middle [&:has([role=checkbox])]:pr-0 w-10 pl-5",
+          "rgba(0, 0, 0, 0)",
+          "none",
+          "static",
+          "none",
+          57
+        ],
+        [
+          "TD",
+          "align-middle [&:has([role=checkbox])]:pr-0 w-8 p-1",
+          "rgba(0, 0, 0, 0)",
+          "none",
+          "static",
+          "none",
+          57
+        ],
+        [
+          "TD",
+          "p-4 align-middle [&:has([role=checkbox])]:pr-0 zf-sticky-col",
+          "rgb(15, 22, 48)",
+          "none",
+          "sticky",
+          "rgb(38, 50, 83) -1px 0px 0px 0px inset",
+          57
+        ],
+        [
+          "TD",
+          "p-4 align-middle [&:has([role=checkbox])]:pr-0",
+          "rgba(0, 0, 0, 0)",
+          "none",
+          "static",
+          "none",
+          57
+        ],
+        [
+          "TD",
+          "p-4 align-middle [&:has([role=checkbox])]:pr-0",
+          "rgba(0, 0, 0, 0)",
+          "none",
+          "static",
+          "none",
+          57
+        ]
+      ],
+      "excess": [],
+      "surfaces": [
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": false,
+          "border": "1px",
+          "height": 108,
+          "top": 32
+        },
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": false,
+          "border": "1px",
+          "height": 108,
+          "top": 32
+        },
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": false,
+          "border": "1px",
+          "height": 108,
+          "top": 32
+        },
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": false,
+          "border": "1px",
+          "height": 108,
+          "top": 32
+        },
+        {
+          "type": "glass-card",
+          "radius": "16px",
+          "padding": "0px",
+          "shadow": false,
+          "border": "1px",
+          "height": 550,
+          "top": 206
+        }
+      ],
+      "financial": [
+        "₹2,100.00",
+        "₹2,000.00",
+        "₹100.00",
+        "2 of 4 priced"
+      ],
+      "missingTokens": [],
+      "dark": true,
+      "width": 1440,
+      "dpr": 1,
+      "page": 0,
+      "main": 0,
+      "clipped": [],
+      "small": 0,
+      "targets": [],
+      "section": "holdings",
+      "title": "Holdings"
+    },
+    {
+      "name": "dark-1440-holdings-hover",
+      "cells": [
+        [
+          "TABLE",
+          "w-full caption-bottom text-sm c2-holdings-table",
+          "rgba(0, 0, 0, 0)",
+          "none",
+          "static",
+          "none",
+          351
+        ],
+        [
+          "TBODY",
+          "[&_tr:last-child]:border-0",
+          "rgba(0, 0, 0, 0)",
+          "none",
+          "static",
+          "none",
+          301
+        ],
+        [
+          "TR",
+          "border-b data-[state=selected]:bg-muted hover:bg-muted/50 border-border transition-colors",
+          "rgba(7, 11, 22, 0.5)",
+          "none",
+          "static",
+          "none",
+          57
+        ],
+        [
+          "TD",
+          "p-4 align-middle [&:has([role=checkbox])]:pr-0 w-10 pl-5",
+          "rgb(23, 32, 66)",
+          "none",
+          "static",
+          "none",
+          57
+        ],
+        [
+          "TD",
+          "align-middle [&:has([role=checkbox])]:pr-0 w-8 p-1",
+          "rgb(23, 32, 66)",
+          "none",
+          "static",
+          "none",
+          57
+        ],
+        [
+          "TD",
+          "p-4 align-middle [&:has([role=checkbox])]:pr-0 zf-sticky-col",
+          "rgb(15, 22, 48)",
+          "linear-gradient(rgb(23, 32, 66), rgb(23, 32, 66)), none",
+          "sticky",
+          "rgb(38, 50, 83) -1px 0px 0px 0px inset",
+          57
+        ],
+        [
+          "TD",
+          "p-4 align-middle [&:has([role=checkbox])]:pr-0",
+          "rgb(23, 32, 66)",
+          "none",
+          "static",
+          "none",
+          57
+        ],
+        [
+          "TD",
+          "p-4 align-middle [&:has([role=checkbox])]:pr-0",
+          "rgb(23, 32, 66)",
+          "none",
+          "static",
+          "none",
+          57
+        ]
+      ],
+      "excess": [],
+      "surfaces": [
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": false,
+          "border": "1px",
+          "height": 108,
+          "top": 32
+        },
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": false,
+          "border": "1px",
+          "height": 108,
+          "top": 32
+        },
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": false,
+          "border": "1px",
+          "height": 108,
+          "top": 32
+        },
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": false,
+          "border": "1px",
+          "height": 108,
+          "top": 32
+        },
+        {
+          "type": "glass-card",
+          "radius": "16px",
+          "padding": "0px",
+          "shadow": false,
+          "border": "1px",
+          "height": 550,
+          "top": 206
+        }
+      ],
+      "financial": [
+        "₹2,100.00",
+        "₹2,000.00",
+        "₹100.00",
+        "2 of 4 priced"
+      ],
+      "missingTokens": [],
+      "dark": true,
+      "width": 1440,
+      "dpr": 1,
+      "page": 0,
+      "main": 0,
+      "clipped": [],
+      "small": 0,
+      "targets": [],
+      "section": "holdings",
+      "title": "Holdings"
+    },
+    {
+      "name": "dark-1440-holdings-focus",
+      "focus": [
+        "c2-column-scroll",
+        true,
+        "rgb(124, 147, 255) solid 2px",
+        "2px"
+      ],
+      "excess": [],
+      "surfaces": [
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": false,
+          "border": "1px",
+          "height": 108,
+          "top": 32
+        },
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": false,
+          "border": "1px",
+          "height": 108,
+          "top": 32
+        },
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": false,
+          "border": "1px",
+          "height": 108,
+          "top": 32
+        },
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": false,
+          "border": "1px",
+          "height": 108,
+          "top": 32
+        },
+        {
+          "type": "glass-card",
+          "radius": "16px",
+          "padding": "0px",
+          "shadow": false,
+          "border": "1px",
+          "height": 550,
+          "top": 206
+        }
+      ],
+      "financial": [
+        "₹2,100.00",
+        "₹2,000.00",
+        "₹100.00",
+        "2 of 4 priced"
+      ],
+      "missingTokens": [],
+      "dark": true,
+      "width": 1440,
+      "dpr": 1,
+      "page": 0,
+      "main": 0,
+      "clipped": [],
+      "small": 0,
+      "targets": [],
+      "section": "holdings",
+      "title": "Holdings"
+    },
+    {
+      "name": "dark-1440-checked",
+      "cells": [
+        [
+          "TABLE",
+          "w-full caption-bottom text-sm c2-holdings-table",
+          "rgba(0, 0, 0, 0)",
+          "none",
+          "static",
+          "none",
+          351
+        ],
+        [
+          "TBODY",
+          "[&_tr:last-child]:border-0",
+          "rgba(0, 0, 0, 0)",
+          "none",
+          "static",
+          "none",
+          301
+        ],
+        [
+          "TR",
+          "border-b data-[state=selected]:bg-muted hover:bg-muted/50 border-border transition-colors bg-accent/50",
+          "rgba(23, 32, 66, 0.5)",
+          "none",
+          "static",
+          "none",
+          57
+        ],
+        [
+          "TD",
+          "p-4 align-middle [&:has([role=checkbox])]:pr-0 w-10 pl-5",
+          "rgba(0, 0, 0, 0)",
+          "none",
+          "static",
+          "none",
+          57
+        ],
+        [
+          "TD",
+          "align-middle [&:has([role=checkbox])]:pr-0 w-8 p-1",
+          "rgba(0, 0, 0, 0)",
+          "none",
+          "static",
+          "none",
+          57
+        ],
+        [
+          "TD",
+          "p-4 align-middle [&:has([role=checkbox])]:pr-0 zf-sticky-col",
+          "rgb(15, 22, 48)",
+          "linear-gradient(rgb(23, 32, 66), rgb(23, 32, 66)), none",
+          "sticky",
+          "rgb(38, 50, 83) -1px 0px 0px 0px inset",
+          57
+        ],
+        [
+          "TD",
+          "p-4 align-middle [&:has([role=checkbox])]:pr-0",
+          "rgba(0, 0, 0, 0)",
+          "none",
+          "static",
+          "none",
+          57
+        ],
+        [
+          "TD",
+          "p-4 align-middle [&:has([role=checkbox])]:pr-0",
+          "rgba(0, 0, 0, 0)",
+          "none",
+          "static",
+          "none",
+          57
+        ]
+      ],
+      "excess": [],
+      "surfaces": [
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": false,
+          "border": "1px",
+          "height": 108,
+          "top": 32
+        },
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": false,
+          "border": "1px",
+          "height": 108,
+          "top": 32
+        },
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": false,
+          "border": "1px",
+          "height": 108,
+          "top": 32
+        },
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": false,
+          "border": "1px",
+          "height": 108,
+          "top": 32
+        },
+        {
+          "type": "glass-card",
+          "radius": "16px",
+          "padding": "0px",
+          "shadow": false,
+          "border": "1px",
+          "height": 550,
+          "top": 206
+        }
+      ],
+      "financial": [
+        "₹2,100.00",
+        "₹2,000.00",
+        "₹100.00",
+        "2 of 4 priced"
+      ],
+      "missingTokens": [],
+      "dark": true,
+      "width": 1440,
+      "dpr": 1,
+      "page": 0,
+      "main": 0,
+      "clipped": [],
+      "small": 0,
+      "targets": [],
+      "section": "holdings",
+      "title": "Holdings"
+    },
+    {
+      "name": "dark-1440-selected",
+      "contrast": [],
+      "top": 0,
+      "nav": [],
+      "fab": [],
+      "rail": [],
+      "mainBox": [
+        [
+          248,
+          110,
+          1192,
+          850
+        ]
+      ],
+      "load": false,
+      "excess": [],
+      "surfaces": [
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": false,
+          "border": "1px",
+          "height": 108,
+          "top": 32
+        },
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": false,
+          "border": "1px",
+          "height": 108,
+          "top": 32
+        },
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": false,
+          "border": "1px",
+          "height": 108,
+          "top": 32
+        },
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": false,
+          "border": "1px",
+          "height": 108,
+          "top": 32
+        },
+        {
+          "type": "glass-card",
+          "radius": "16px",
+          "padding": "0px",
+          "shadow": false,
+          "border": "1px",
+          "height": 550,
+          "top": 206
+        }
+      ],
+      "financial": [
+        "₹2,100.00",
+        "₹2,000.00",
+        "₹100.00",
+        "2 of 4 priced"
+      ],
+      "missingTokens": [],
+      "dark": true,
+      "width": 1440,
+      "dpr": 1,
+      "page": 0,
+      "main": 0,
+      "clipped": [],
+      "small": 0,
+      "targets": [],
+      "section": "holdings",
+      "title": "Holdings"
+    },
+    {
+      "name": "dark-1440-selected-end",
+      "contrast": [],
+      "top": 0,
+      "nav": [],
+      "fab": [],
+      "rail": [],
+      "mainBox": [
+        [
+          248,
+          110,
+          1192,
+          850
+        ]
+      ],
+      "load": false,
+      "excess": [],
+      "surfaces": [
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": false,
+          "border": "1px",
+          "height": 108,
+          "top": 32
+        },
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": false,
+          "border": "1px",
+          "height": 108,
+          "top": 32
+        },
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": false,
+          "border": "1px",
+          "height": 108,
+          "top": 32
+        },
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": false,
+          "border": "1px",
+          "height": 108,
+          "top": 32
+        },
+        {
+          "type": "glass-card",
+          "radius": "16px",
+          "padding": "0px",
+          "shadow": false,
+          "border": "1px",
+          "height": 550,
+          "top": 206
+        }
+      ],
+      "financial": [
+        "₹2,100.00",
+        "₹2,000.00",
+        "₹100.00",
+        "2 of 4 priced"
+      ],
+      "missingTokens": [],
+      "dark": true,
+      "width": 1440,
+      "dpr": 1,
+      "page": 0,
+      "main": 0,
+      "clipped": [],
+      "small": 0,
+      "targets": [],
+      "section": "holdings",
+      "title": "Holdings",
+      "scroll": [
+        357,
+        269,
+        [
+          174,
+          174
+        ]
+      ],
+      "edge": 269,
+      "home": 0,
+      "end": 174
+    },
+    {
+      "name": "dark-1440-position",
+      "cells": [
+        [
+          "TABLE",
+          "zf-history-table",
+          "rgba(0, 0, 0, 0)",
+          "none",
+          "static",
+          "none",
+          110
+        ],
+        [
+          "TBODY",
+          "",
+          "rgba(0, 0, 0, 0)",
+          "none",
+          "static",
+          "none",
+          65
+        ],
+        [
+          "TR",
+          "zf-history-row",
+          "rgba(0, 0, 0, 0)",
+          "none",
+          "static",
+          "none",
+          65
+        ],
+        [
+          "TD",
+          "",
+          "rgba(0, 0, 0, 0)",
+          "none",
+          "static",
+          "none",
+          65
+        ],
+        [
+          "TH",
+          "zf-history-key",
+          "rgb(15, 22, 48)",
+          "none",
+          "sticky",
+          "rgb(38, 50, 83) -1px 0px 0px 0px inset",
+          65
+        ],
+        [
+          "TD",
+          "",
+          "rgba(0, 0, 0, 0)",
+          "none",
+          "static",
+          "none",
+          65
+        ],
+        [
+          "TD",
+          "",
+          "rgba(0, 0, 0, 0)",
+          "none",
+          "static",
+          "none",
+          65
+        ],
+        [
+          "TD",
+          "is-num",
+          "rgba(0, 0, 0, 0)",
+          "none",
+          "static",
+          "none",
+          65
+        ]
+      ],
+      "excess": [],
+      "surfaces": [
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": false,
+          "border": "1px",
+          "height": 108,
+          "top": 32
+        },
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": false,
+          "border": "1px",
+          "height": 108,
+          "top": 32
+        },
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": false,
+          "border": "1px",
+          "height": 108,
+          "top": 32
+        },
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": false,
+          "border": "1px",
+          "height": 108,
+          "top": 32
+        },
+        {
+          "type": "zf-card",
+          "radius": "16px",
+          "padding": "0px",
+          "shadow": false,
+          "border": "1px",
+          "height": 494,
+          "top": 206
+        }
+      ],
+      "financial": [
+        "₹2,100.00",
+        "₹2,000.00",
+        "₹100.00",
+        "2 of 4 priced"
+      ],
+      "missingTokens": [],
+      "dark": true,
+      "width": 1440,
+      "dpr": 1,
+      "page": 0,
+      "main": 0,
+      "clipped": [],
+      "small": 0,
+      "targets": [],
+      "section": "holdings",
+      "title": "Holdings"
+    },
+    {
+      "name": "dark-1440-position-hover",
+      "cells": [
+        [
+          "TABLE",
+          "zf-history-table",
+          "rgba(0, 0, 0, 0)",
+          "none",
+          "static",
+          "none",
+          110
+        ],
+        [
+          "TBODY",
+          "",
+          "rgba(0, 0, 0, 0)",
+          "none",
+          "static",
+          "none",
+          65
+        ],
+        [
+          "TR",
+          "zf-history-row",
+          "rgba(0, 0, 0, 0)",
+          "none",
+          "static",
+          "none",
+          65
+        ],
+        [
+          "TD",
+          "",
+          "rgb(23, 32, 66)",
+          "none",
+          "static",
+          "none",
+          65
+        ],
+        [
+          "TH",
+          "zf-history-key",
+          "rgb(15, 22, 48)",
+          "linear-gradient(rgb(23, 32, 66), rgb(23, 32, 66)), none",
+          "sticky",
+          "rgb(38, 50, 83) -1px 0px 0px 0px inset",
+          65
+        ],
+        [
+          "TD",
+          "",
+          "rgb(23, 32, 66)",
+          "none",
+          "static",
+          "none",
+          65
+        ],
+        [
+          "TD",
+          "",
+          "rgb(23, 32, 66)",
+          "none",
+          "static",
+          "none",
+          65
+        ],
+        [
+          "TD",
+          "is-num",
+          "rgb(23, 32, 66)",
+          "none",
+          "static",
+          "none",
+          65
+        ]
+      ],
+      "excess": [],
+      "surfaces": [
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": false,
+          "border": "1px",
+          "height": 108,
+          "top": 32
+        },
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": false,
+          "border": "1px",
+          "height": 108,
+          "top": 32
+        },
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": false,
+          "border": "1px",
+          "height": 108,
+          "top": 32
+        },
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": false,
+          "border": "1px",
+          "height": 108,
+          "top": 32
+        },
+        {
+          "type": "zf-card",
+          "radius": "16px",
+          "padding": "0px",
+          "shadow": false,
+          "border": "1px",
+          "height": 494,
+          "top": 206
+        }
+      ],
+      "financial": [
+        "₹2,100.00",
+        "₹2,000.00",
+        "₹100.00",
+        "2 of 4 priced"
+      ],
+      "missingTokens": [],
+      "dark": true,
+      "width": 1440,
+      "dpr": 1,
+      "page": 0,
+      "main": 0,
+      "clipped": [],
+      "small": 0,
+      "targets": [],
+      "section": "holdings",
+      "title": "Holdings"
+    },
+    {
+      "name": "dark-1440-position-focus",
+      "focus": [
+        "c2-column-scroll",
+        true,
+        "rgb(124, 147, 255) solid 2px",
+        "2px"
+      ],
+      "excess": [],
+      "surfaces": [
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": false,
+          "border": "1px",
+          "height": 108,
+          "top": 32
+        },
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": false,
+          "border": "1px",
+          "height": 108,
+          "top": 32
+        },
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": false,
+          "border": "1px",
+          "height": 108,
+          "top": 32
+        },
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": false,
+          "border": "1px",
+          "height": 108,
+          "top": 32
+        },
+        {
+          "type": "zf-card",
+          "radius": "16px",
+          "padding": "0px",
+          "shadow": false,
+          "border": "1px",
+          "height": 494,
+          "top": 206
+        }
+      ],
+      "financial": [
+        "₹2,100.00",
+        "₹2,000.00",
+        "₹100.00",
+        "2 of 4 priced"
+      ],
+      "missingTokens": [],
+      "dark": true,
+      "width": 1440,
+      "dpr": 1,
+      "page": 0,
+      "main": 0,
+      "clipped": [],
+      "small": 0,
+      "targets": [],
+      "section": "holdings",
+      "title": "Holdings"
+    },
+    {
+      "name": "dark-1440-position-end",
+      "contrast": [
+        [
+          "RELIANCENSE · INR\nRe",
+          15.91
+        ]
+      ],
+      "top": 0,
+      "nav": [],
+      "fab": [],
+      "rail": [],
+      "mainBox": [
+        [
+          248,
+          110,
+          1192,
+          850
+        ]
+      ],
+      "load": false,
+      "excess": [],
+      "surfaces": [
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": false,
+          "border": "1px",
+          "height": 108,
+          "top": 32
+        },
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": false,
+          "border": "1px",
+          "height": 108,
+          "top": 32
+        },
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": false,
+          "border": "1px",
+          "height": 108,
+          "top": 32
+        },
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": false,
+          "border": "1px",
+          "height": 108,
+          "top": 32
+        },
+        {
+          "type": "zf-card",
+          "radius": "16px",
+          "padding": "0px",
+          "shadow": false,
+          "border": "1px",
+          "height": 494,
+          "top": 206
+        }
+      ],
+      "financial": [
+        "₹2,100.00",
+        "₹2,000.00",
+        "₹100.00",
+        "2 of 4 priced"
+      ],
+      "missingTokens": [],
+      "dark": true,
+      "width": 1440,
+      "dpr": 1,
+      "page": 0,
+      "main": 0,
+      "clipped": [],
+      "small": 0,
+      "targets": [],
+      "section": "holdings",
+      "title": "Holdings",
+      "scroll": [
+        317,
+        269,
+        [
+          56,
+          56
+        ]
+      ],
+      "edge": 269,
+      "home": 0,
+      "end": 56
+    },
+    {
+      "name": "dark-1440-hover",
+      "hover": [
+        "rgb(23, 32, 66) none repeat scroll 0% 0% / auto padding-box border-box",
+        "linear-gradient(rgb(23, 32, 66), rgb(23, 32, 66)) repeat scroll 0% 0% / auto padding-box border-box, rgb(15, 22, 48) none repeat scroll 0% 0% / auto padding-box border-box",
+        "rgb(23, 32, 66) none repeat scroll 0% 0% / auto padding-box border-box"
+      ],
+      "excess": [],
+      "surfaces": [
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": false,
+          "border": "1px",
+          "height": 108,
+          "top": 32
+        },
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": false,
+          "border": "1px",
+          "height": 108,
+          "top": 32
+        },
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": false,
+          "border": "1px",
+          "height": 108,
+          "top": 32
+        },
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": false,
+          "border": "1px",
+          "height": 108,
+          "top": 32
+        },
+        {
+          "type": "zf-card",
+          "radius": "16px",
+          "padding": "0px",
+          "shadow": false,
+          "border": "1px",
+          "height": 754,
+          "top": 206
+        }
+      ],
+      "financial": [
+        "₹2,100.00",
+        "₹2,000.00",
+        "₹100.00",
+        "2 of 4 priced"
+      ],
+      "missingTokens": [],
+      "dark": true,
+      "width": 1440,
+      "dpr": 1,
+      "page": 0,
+      "main": 0,
+      "clipped": [],
+      "small": 0,
+      "targets": [],
+      "section": "holdings",
+      "title": "Holdings"
+    },
+    {
+      "name": "dark-1440-expanded",
+      "contrast": [
+        [
+          "ZFALPHANSE · INR\nZFA",
+          15.91
+        ],
+        [
+          "ZFBETANSE · INR\nZFBE",
+          15.91
+        ],
+        [
+          "RELIANCENSE · INR\nRe",
+          15.91
+        ],
+        [
+          "RELIANCEBSE · INR\nRE",
+          15.91
+        ],
+        [
+          "ZFGAMMANSE · INR\nZFG",
+          15.91
+        ]
+      ],
+      "top": 0,
+      "nav": [],
+      "fab": [],
+      "rail": [],
+      "mainBox": [
+        [
+          248,
+          110,
+          1192,
+          850
+        ]
+      ],
+      "load": false,
+      "excess": [],
+      "surfaces": [
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": false,
+          "border": "1px",
+          "height": 108,
+          "top": 32
+        },
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": false,
+          "border": "1px",
+          "height": 108,
+          "top": 32
+        },
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": false,
+          "border": "1px",
+          "height": 108,
+          "top": 32
+        },
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": false,
+          "border": "1px",
+          "height": 108,
+          "top": 32
+        },
+        {
+          "type": "zf-card",
+          "radius": "16px",
+          "padding": "0px",
+          "shadow": false,
+          "border": "1px",
+          "height": 871,
+          "top": 206
+        }
+      ],
+      "financial": [
+        "₹2,100.00",
+        "₹2,000.00",
+        "₹100.00",
+        "2 of 4 priced"
+      ],
+      "missingTokens": [],
+      "dark": true,
+      "width": 1440,
+      "dpr": 1,
+      "page": 0,
+      "main": 0,
+      "clipped": [],
+      "small": 0,
+      "targets": [],
+      "section": "holdings",
+      "title": "Holdings"
+    },
+    {
+      "name": "dark-320-holdings",
+      "contrast": [
+        [
+          "Home",
+          15.91
+        ],
+        [
+          "Holdings",
+          5.21
+        ],
+        [
+          "Watch",
+          15.91
+        ],
+        [
+          "Assist",
+          15.91
+        ],
+        [
+          "Menu",
+          8.68
+        ]
+      ],
+      "top": 0,
+      "nav": [
+        [
+          12,
+          726,
+          48,
+          52
+        ],
+        [
+          60,
+          726,
+          48,
+          52
+        ],
+        [
+          108,
+          726,
+          48,
+          52
+        ],
+        [
+          156,
+          726,
+          48,
+          52
+        ],
+        [
+          204,
+          726,
+          48,
+          52
+        ]
+      ],
+      "fab": [
+        [
+          264,
+          728,
+          48,
+          48
+        ]
+      ],
+      "rail": [],
+      "mainBox": [
+        [
+          0,
+          80,
+          320,
+          634
+        ]
+      ],
+      "load": false,
+      "excess": [],
+      "surfaces": [
+        {
+          "radius": "16px",
+          "padding": "16px",
+          "shadow": false,
+          "border": "1px",
+          "height": 102,
+          "top": 68
+        },
+        {
+          "radius": "16px",
+          "padding": "16px",
+          "shadow": false,
+          "border": "1px",
+          "height": 102,
+          "top": 68
+        },
+        {
+          "radius": "16px",
+          "padding": "16px",
+          "shadow": false,
+          "border": "1px",
+          "height": 102,
+          "top": 182
+        },
+        {
+          "radius": "16px",
+          "padding": "16px",
+          "shadow": false,
+          "border": "1px",
+          "height": 102,
+          "top": 182
+        },
+        {
+          "type": "glass-card",
+          "radius": "16px",
+          "padding": "0px",
+          "shadow": false,
+          "border": "1px",
+          "height": 780,
+          "top": 350
+        }
+      ],
+      "financial": [
+        "₹2,100.00",
+        "₹2,000.00",
+        "₹100.00",
+        "2 of 4 priced"
+      ],
+      "missingTokens": [],
+      "dark": true,
+      "width": 320,
+      "dpr": 1,
+      "page": 0,
+      "main": 0,
+      "clipped": [],
+      "small": 0,
+      "targets": [],
+      "section": "holdings",
+      "title": "Holdings"
+    },
+    {
+      "name": "dark-320-position",
+      "contrast": [
+        [
+          "Home",
+          15.91
+        ],
+        [
+          "Holdings",
+          5.21
+        ],
+        [
+          "Watch",
+          15.91
+        ],
+        [
+          "Assist",
+          15.91
+        ],
+        [
+          "Menu",
+          8.68
+        ]
+      ],
+      "top": 0,
+      "nav": [
+        [
+          12,
+          726,
+          48,
+          52
+        ],
+        [
+          60,
+          726,
+          48,
+          52
+        ],
+        [
+          108,
+          726,
+          48,
+          52
+        ],
+        [
+          156,
+          726,
+          48,
+          52
+        ],
+        [
+          204,
+          726,
+          48,
+          52
+        ]
+      ],
+      "fab": [
+        [
+          264,
+          728,
+          48,
+          48
+        ]
+      ],
+      "rail": [],
+      "mainBox": [
+        [
+          0,
+          80,
+          320,
+          634
+        ]
+      ],
+      "load": false,
+      "excess": [],
+      "surfaces": [
+        {
+          "radius": "16px",
+          "padding": "16px",
+          "shadow": false,
+          "border": "1px",
+          "height": 102,
+          "top": 68
+        },
+        {
+          "radius": "16px",
+          "padding": "16px",
+          "shadow": false,
+          "border": "1px",
+          "height": 102,
+          "top": 68
+        },
+        {
+          "radius": "16px",
+          "padding": "16px",
+          "shadow": false,
+          "border": "1px",
+          "height": 102,
+          "top": 182
+        },
+        {
+          "radius": "16px",
+          "padding": "16px",
+          "shadow": false,
+          "border": "1px",
+          "height": 102,
+          "top": 182
+        },
+        {
+          "type": "zf-card",
+          "radius": "16px",
+          "padding": "0px",
+          "shadow": false,
+          "border": "1px",
+          "height": 2194,
+          "top": 350
+        }
+      ],
+      "financial": [
+        "₹2,100.00",
+        "₹2,000.00",
+        "₹100.00",
+        "2 of 4 priced"
+      ],
+      "missingTokens": [],
+      "dark": true,
+      "width": 320,
+      "dpr": 1,
+      "page": 0,
+      "main": 0,
+      "clipped": [],
+      "small": 0,
+      "targets": [],
+      "section": "holdings",
+      "title": "Holdings"
+    },
+    {
+      "name": "dark-390-holdings",
+      "contrast": [
+        [
+          "Home",
+          15.91
+        ],
+        [
+          "Holdings",
+          5.21
+        ],
+        [
+          "Watch",
+          15.91
+        ],
+        [
+          "Assist",
+          15.91
+        ],
+        [
+          "Menu",
+          8.68
+        ]
+      ],
+      "top": 0,
+      "nav": [
+        [
+          20,
+          726,
+          57,
+          52
+        ],
+        [
+          77,
+          726,
+          57,
+          52
+        ],
+        [
+          135,
+          726,
+          57,
+          52
+        ],
+        [
+          192,
+          726,
+          57,
+          52
+        ],
+        [
+          250,
+          726,
+          57,
+          52
+        ]
+      ],
+      "fab": [
+        [
+          319,
+          725,
+          55,
+          55
+        ]
+      ],
+      "rail": [],
+      "mainBox": [
+        [
+          0,
+          80,
+          390,
+          634
+        ]
+      ],
+      "load": false,
+      "excess": [],
+      "surfaces": [
+        {
+          "radius": "16px",
+          "padding": "16px",
+          "shadow": false,
+          "border": "1px",
+          "height": 85,
+          "top": 68
+        },
+        {
+          "radius": "16px",
+          "padding": "16px",
+          "shadow": false,
+          "border": "1px",
+          "height": 85,
+          "top": 68
+        },
+        {
+          "radius": "16px",
+          "padding": "16px",
+          "shadow": false,
+          "border": "1px",
+          "height": 85,
+          "top": 165
+        },
+        {
+          "radius": "16px",
+          "padding": "16px",
+          "shadow": false,
+          "border": "1px",
+          "height": 85,
+          "top": 165
+        },
+        {
+          "type": "glass-card",
+          "radius": "16px",
+          "padding": "0px",
+          "shadow": false,
+          "border": "1px",
+          "height": 677,
+          "top": 315
+        }
+      ],
+      "financial": [
+        "₹2,100.00",
+        "₹2,000.00",
+        "₹100.00",
+        "2 of 4 priced"
+      ],
+      "missingTokens": [],
+      "dark": true,
+      "width": 390,
+      "dpr": 1,
+      "page": 0,
+      "main": 0,
+      "clipped": [],
+      "small": 0,
+      "targets": [],
+      "section": "holdings",
+      "title": "Holdings"
+    },
+    {
+      "name": "dark-390-position",
+      "contrast": [
+        [
+          "Home",
+          15.91
+        ],
+        [
+          "Holdings",
+          5.21
+        ],
+        [
+          "Watch",
+          15.91
+        ],
+        [
+          "Assist",
+          15.91
+        ],
+        [
+          "Menu",
+          8.68
+        ]
+      ],
+      "top": 0,
+      "nav": [
+        [
+          20,
+          726,
+          57,
+          52
+        ],
+        [
+          77,
+          726,
+          57,
+          52
+        ],
+        [
+          135,
+          726,
+          57,
+          52
+        ],
+        [
+          192,
+          726,
+          57,
+          52
+        ],
+        [
+          250,
+          726,
+          57,
+          52
+        ]
+      ],
+      "fab": [
+        [
+          319,
+          725,
+          55,
+          55
+        ]
+      ],
+      "rail": [],
+      "mainBox": [
+        [
+          0,
+          80,
+          390,
+          634
+        ]
+      ],
+      "load": false,
+      "excess": [],
+      "surfaces": [
+        {
+          "radius": "16px",
+          "padding": "16px",
+          "shadow": false,
+          "border": "1px",
+          "height": 85,
+          "top": 68
+        },
+        {
+          "radius": "16px",
+          "padding": "16px",
+          "shadow": false,
+          "border": "1px",
+          "height": 85,
+          "top": 68
+        },
+        {
+          "radius": "16px",
+          "padding": "16px",
+          "shadow": false,
+          "border": "1px",
+          "height": 85,
+          "top": 165
+        },
+        {
+          "radius": "16px",
+          "padding": "16px",
+          "shadow": false,
+          "border": "1px",
+          "height": 85,
+          "top": 165
+        },
+        {
+          "type": "zf-card",
+          "radius": "16px",
+          "padding": "0px",
+          "shadow": false,
+          "border": "1px",
+          "height": 2150,
+          "top": 315
+        }
+      ],
+      "financial": [
+        "₹2,100.00",
+        "₹2,000.00",
+        "₹100.00",
+        "2 of 4 priced"
+      ],
+      "missingTokens": [],
+      "dark": true,
+      "width": 390,
+      "dpr": 1,
+      "page": 0,
+      "main": 0,
+      "clipped": [],
+      "small": 0,
+      "targets": [],
+      "section": "holdings",
+      "title": "Holdings"
+    },
+    {
+      "name": "dark-768-holdings",
+      "contrast": [],
+      "top": 0,
+      "nav": [],
+      "fab": [],
+      "rail": [],
+      "mainBox": [
+        [
+          92,
+          94,
+          676,
+          866
+        ]
+      ],
+      "load": false,
+      "excess": [],
+      "surfaces": [
+        {
+          "radius": "16px",
+          "padding": "16px",
+          "shadow": false,
+          "border": "1px",
+          "height": 85,
+          "top": 32
+        },
+        {
+          "radius": "16px",
+          "padding": "16px",
+          "shadow": false,
+          "border": "1px",
+          "height": 85,
+          "top": 32
+        },
+        {
+          "radius": "16px",
+          "padding": "16px",
+          "shadow": false,
+          "border": "1px",
+          "height": 85,
+          "top": 133
+        },
+        {
+          "radius": "16px",
+          "padding": "16px",
+          "shadow": false,
+          "border": "1px",
+          "height": 85,
+          "top": 133
+        },
+        {
+          "type": "glass-card",
+          "radius": "16px",
+          "padding": "0px",
+          "shadow": false,
+          "border": "1px",
+          "height": 562,
+          "top": 283
+        }
+      ],
+      "financial": [
+        "₹2,100.00",
+        "₹2,000.00",
+        "₹100.00",
+        "2 of 4 priced"
+      ],
+      "missingTokens": [],
+      "dark": true,
+      "width": 768,
+      "dpr": 1,
+      "page": 0,
+      "main": 0,
+      "clipped": [],
+      "small": 0,
+      "targets": [],
+      "section": "holdings",
+      "title": "Holdings"
+    },
+    {
+      "name": "dark-768-position",
+      "contrast": [],
+      "top": 0,
+      "nav": [],
+      "fab": [],
+      "rail": [],
+      "mainBox": [
+        [
+          92,
+          94,
+          676,
+          866
+        ]
+      ],
+      "load": false,
+      "excess": [],
+      "surfaces": [
+        {
+          "radius": "16px",
+          "padding": "16px",
+          "shadow": false,
+          "border": "1px",
+          "height": 85,
+          "top": 32
+        },
+        {
+          "radius": "16px",
+          "padding": "16px",
+          "shadow": false,
+          "border": "1px",
+          "height": 85,
+          "top": 32
+        },
+        {
+          "radius": "16px",
+          "padding": "16px",
+          "shadow": false,
+          "border": "1px",
+          "height": 85,
+          "top": 133
+        },
+        {
+          "radius": "16px",
+          "padding": "16px",
+          "shadow": false,
+          "border": "1px",
+          "height": 85,
+          "top": 133
+        },
+        {
+          "type": "zf-card",
+          "radius": "16px",
+          "padding": "0px",
+          "shadow": false,
+          "border": "1px",
+          "height": 1486,
+          "top": 283
+        }
+      ],
+      "financial": [
+        "₹2,100.00",
+        "₹2,000.00",
+        "₹100.00",
+        "2 of 4 priced"
+      ],
+      "missingTokens": [],
+      "dark": true,
+      "width": 768,
+      "dpr": 1,
+      "page": 0,
+      "main": 0,
+      "clipped": [],
+      "small": 0,
+      "targets": [],
+      "section": "holdings",
+      "title": "Holdings"
+    }
+  ],
+  "errors": [],
+  "hosts": [
+    "http://127.0.0.1:5197",
+    "http://127.0.0.1:9099",
+    "http://127.0.0.1:8188"
+  ],
+  "blocked": []
+}

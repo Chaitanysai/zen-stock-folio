@@ -1,0 +1,19 @@
+{
+  "X01": {
+    "status": "OWNER ACTION REQUIRED",
+    "evidence": "auth-control.json",
+    "reason": "Matching demo project allows native sign-in but not imported password sign-in. Separate authorized synthetic staging rehearsal required."
+  },
+  "X02": {
+    "status": "OWNER ACTION REQUIRED",
+    "reason": "No authorized sandbox, broker credentials, registration or licensing evidence verified. Local adapters and mocks only."
+  },
+  "X03": {
+    "status": "NOT VERIFIED",
+    "reason": "No physical iOS/Android or screen-reader test."
+  },
+  "X04": {
+    "status": "NOT VERIFIED",
+    "reason": "Three dark calendar simulations and accent semantic checks only. No complete colour-vision or high-contrast certification."
+  }
+}

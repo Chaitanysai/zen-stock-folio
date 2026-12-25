@@ -1,0 +1,92 @@
+{
+  "verifiedAt": "2026-12-24T09:15:22Z",
+  "viewport": { "width": 1920, "height": 1100 },
+  "theme": "light",
+  "allowedOrigins": ["http://127.0.0.1:5197", "http://127.0.0.1:9099", "http://127.0.0.1:8188"],
+  "scenarios": [
+    {
+      "name": "opening-first",
+      "exitCode": 0,
+      "blockedRequests": 0,
+      "pageErrors": 0,
+      "overflowDashboard": 0,
+      "overflowHoldings": 0,
+      "reloadMatches": true,
+      "importedTrades": 2,
+      "confirmedOpenValueInr": 720,
+      "realisedPnlNative": 240,
+      "screenshots": [
+        "docs/audits/phase10.7/opening-first/preview.png",
+        "docs/audits/phase10.7/opening-first/dashboard.png",
+        "docs/audits/phase10.7/opening-first/holdings.png",
+        "docs/audits/phase10.7/opening-first/all.png",
+        "docs/audits/phase10.7/opening-first/charts.png",
+        "docs/audits/phase10.7/opening-first/analytics.png"
+      ]
+    },
+    {
+      "name": "sale-first",
+      "exitCode": 0,
+      "blockedRequests": 0,
+      "pageErrors": 0,
+      "overflowDashboard": 0,
+      "overflowHoldings": 0,
+      "reloadMatches": true,
+      "importedTrades": 2,
+      "confirmedOpenValueInr": 720,
+      "realisedPnlNative": 240,
+      "screenshots": [
+        "docs/audits/phase10.7/sale-first/preview.png",
+        "docs/audits/phase10.7/sale-first/dashboard.png",
+        "docs/audits/phase10.7/sale-first/holdings.png",
+        "docs/audits/phase10.7/sale-first/all.png",
+        "docs/audits/phase10.7/sale-first/charts.png",
+        "docs/audits/phase10.7/sale-first/analytics.png"
+      ]
+    },
+    {
+      "name": "template",
+      "exitCode": 0,
+      "blockedRequests": 0,
+      "pageErrors": 0,
+      "overflowDashboard": 0,
+      "overflowHoldings": 0,
+      "reloadMatches": true,
+      "badStateBlocked": true,
+      "partialImportDisabledBeforeConfirm": true,
+      "partialImportEnabledAfterConfirm": true,
+      "importedUnrelatedValidTrades": 2,
+      "confirmedOpenValueInr": 720,
+      "realisedPnlNative": 420,
+      "screenshots": [
+        "docs/audits/phase10.7/template/preview.png",
+        "docs/audits/phase10.7/template/dashboard.png",
+        "docs/audits/phase10.7/template/holdings.png"
+      ]
+    },
+    {
+      "name": "stored",
+      "exitCode": 0,
+      "blockedRequests": 0,
+      "pageErrors": 0,
+      "overflowDashboard": 0,
+      "overflowHoldings": 0,
+      "reloadMatches": true,
+      "brokenVoidQuarantined": true,
+      "confirmedOpenValueInr": 1920,
+      "realisedPnlNative": 120,
+      "screenshots": [
+        "docs/audits/phase10.7/stored/dashboard.png",
+        "docs/audits/phase10.7/stored/holdings.png",
+        "docs/audits/phase10.7/stored/all.png",
+        "docs/audits/phase10.7/stored/charts.png",
+        "docs/audits/phase10.7/stored/analytics.png"
+      ]
+    }
+  ],
+  "visualPreservation": {
+    "phase92DesignPreserved": true,
+    "cssFilesModified": [],
+    "existingObservation": "When a lotNotice banner renders on Overview, the pre-existing .c2-overview CSS grid allocates extra vertical whitespace above the KPI cards — identical to docs/audits/phase10.6/sale-first/dashboard.png. Left untouched to honor the strict CSS/spacing freeze."
+  }
+}

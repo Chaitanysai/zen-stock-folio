@@ -1,0 +1,119 @@
+{
+  "workbook": "ea4734bf7733056b21fa67281faf345a79bad5d9d356d1cf411160271cbdbad8",
+  "sheet": "Equity, xl/worksheets/sheet1.xml",
+  "rawNumericLiteral": {
+    "cell": "C15",
+    "label": "Charges",
+    "raw": "2384.1786"
+  },
+  "components": [
+    {
+      "cell": "C24",
+      "label": "Brokerage - Z",
+      "raw": "321.0617"
+    },
+    {
+      "cell": "C25",
+      "label": "Exchange Transaction Charges - Z",
+      "raw": "95.6612"
+    },
+    {
+      "cell": "C26",
+      "label": "Clearing Charges - Z",
+      "raw": "0.0000"
+    },
+    {
+      "cell": "C27",
+      "label": "Central GST - Z",
+      "raw": "0.0000"
+    },
+    {
+      "cell": "C28",
+      "label": "State GST - Z",
+      "raw": "0.0000"
+    },
+    {
+      "cell": "C29",
+      "label": "Integrated GST - Z",
+      "raw": "75.9735"
+    },
+    {
+      "cell": "C30",
+      "label": "Securities Transaction Tax - Z",
+      "raw": "1725.0000"
+    },
+    {
+      "cell": "C31",
+      "label": "SEBI Turnover Fees - Z",
+      "raw": "3.0971"
+    },
+    {
+      "cell": "C32",
+      "label": "Stamp Duty - Z",
+      "raw": "161.0000"
+    },
+    {
+      "cell": "C33",
+      "label": "IPFT",
+      "raw": "2.3850"
+    }
+  ],
+  "componentTotal": "2384.1785",
+  "firstDifference": "Already present between independent numeric literals C15 and SUM(C24:C33). No cell formula, application arithmetic, allocation or aggregation order required.",
+  "difference": "0.0001",
+  "decimalEquation": "321.0617 + 95.6612 + 0.0000 + 0.0000 + 0.0000 + 75.9735 + 1725.0000 + 3.0971 + 161.0000 + 2.3850 = 2384.1785",
+  "independentOracle": {
+    "rows": 41,
+    "closed": 40,
+    "gross": "-19168.1300",
+    "fees": "2384.1785",
+    "reported": "2384.1786",
+    "other": "-1113.8782",
+    "open": {
+      "SILVERBEES": "122.0000",
+      "TEMPSENS": "80.0000"
+    },
+    "cost": "80219.7400",
+    "value": "65076.70000000",
+    "unrealized": "-15143.04000000"
+  },
+  "imported": {
+    "rows": 42,
+    "fees": 2384.1786,
+    "net": -21552.3086,
+    "gross": -19168.13,
+    "matches": 0,
+    "errors": 0,
+    "open": [
+      [
+        "SILVERBEES",
+        122
+      ],
+      [
+        "TEMPSENS",
+        80
+      ]
+    ],
+    "feeFields": [],
+    "withZTotal": 0
+  },
+  "storage": "Statement preview only. No fee field or total found in 42 serialized equity positions. No transaction-specific fee allocation in the source breakdown.",
+  "exports": "No statement charge or net field in equity CSV or XLSX. Recorded charges column belongs to the separate derivatives ledger. Gross figures unaffected.",
+  "calculation": {
+    "grossFormula": "SUM(F39:F79) - SUM(E39:E79)",
+    "gross": "-19168.1300",
+    "netUsingReported": "-21552.3086",
+    "netUsingComponents": "-21552.3085",
+    "netDifference": "-0.0001",
+    "combinedGross": "-1621.1600",
+    "bothNetsAtPaise": [
+      "-21552.31",
+      "-21552.31"
+    ],
+    "roundComponentsFirst": "2384.18"
+  },
+  "precision": "Decimal from XML strings. JS parses numbers and uses Math.round(value * 10000) / 10000 on gross and net, statementImport.ts 448, 668-683. Export moneyCell uses toFixed(2) on calculated amounts. Binary representation is not the origin.",
+  "impact": "No change to individual lots, gross realized, combined portfolio P&L, cost, market, unrealized or either export. Choosing component sum would increase preview net by 0.0001 only.",
+  "unknown": "No affected individual execution is identifiable. Broker rounding of undisclosed precision is possible but cannot be proved from aggregate cells.",
+  "proposedPolicy": "Keep broker totals and every component at source scale. Use decimal arithmetic, compare without rounding and flag nonzero deltas. Use reported aggregate for statement net. Do not allocate the residual. Round once at presentation to paise, half away from zero, showing reconciliation details at full precision."
+}

@@ -1,0 +1,44 @@
+{
+  "categories": [
+    [
+      "Visual design and consistency",
+      20,
+      25,
+      "Consistent shell and accents. Dashboard notice displaces the principal KPI."
+    ],
+    [
+      "Functional completeness",
+      15,
+      20,
+      "Eight baseline downloads correct. Corrected-file workflows and import classification remain unreliable."
+    ],
+    [
+      "Financial integrity",
+      12,
+      20,
+      "Exact baseline and thresholds, but import order alters holdings and compact sale proceeds vanish."
+    ],
+    [
+      "Accessibility and responsiveness",
+      10,
+      15,
+      "Focus and keyboard reachability measured. Dialog-wide two-axis scrolling and misleading count."
+    ],
+    [
+      "Engineering quality",
+      8,
+      10,
+      "Passing integrated, type and lint checks. Missing negative cases and unresolved strict validation."
+    ],
+    [
+      "Security and release readiness",
+      7,
+      10,
+      "Clean production dependency audit. Development exposure, no standard build or emulator writes."
+    ]
+  ],
+  "score": 72,
+  "threshold": 95,
+  "decision": "C. NOT ACCEPTED",
+  "humanSignOff": false
+}

@@ -1,0 +1,47 @@
+{
+  "generatedAt": "2026-12-24T09:16:00Z",
+  "blockers": [
+    {
+      "id": "BLK-OPENSPEC-HIST",
+      "severity": "owner-gated",
+      "area": "OpenSpec repository-wide validation",
+      "detail": "6 pre-existing historical OpenSpec changes (c2-production-integration, fno-direction-costs, phase6a-integrity, phase7a-remediation, zf005-design-governance, zf007b-shell) lack delta headers/skip_specs and fail `openspec validate --all --strict`.",
+      "action": "Awaiting owner governance decision; untouched per Phase 10.7 boundary."
+    },
+    {
+      "id": "BLK-AUDIT-DEV",
+      "severity": "low",
+      "area": "Dev-only dependencies",
+      "detail": "2 moderate dev-only advisories (@tailwindcss/typography, postcss-selector-parser); runtime `npm audit --omit=dev` has 0 vulnerabilities.",
+      "action": "No dependency upgrades performed without approval."
+    },
+    {
+      "id": "BLK-BROKER-SAMPLES",
+      "severity": "info",
+      "area": "Broker statement coverage",
+      "detail": "Groww and Zerodha formats and INDmoney syncPlan are tested against synthetic fixtures. Real sample statements for Upstox, Dhan, or other broker exports are not present in the repository.",
+      "action": "Validate real broker export files when supplied by owner before enabling new broker-specific mappings."
+    },
+    {
+      "id": "BLK-OVERVIEW-LOTNOTICE-CSS",
+      "severity": "visual-deferred",
+      "area": "Dashboard CSS grid (pre-existing)",
+      "detail": "When `lotNotice` renders inside `.c2-overview`, the pre-existing Phase 9.2 CSS grid creates extra vertical whitespace above the KPI cards (identical to docs/audits/phase10.6/sale-first/dashboard.png).",
+      "action": "Deferred per global visual consistency / CSS freeze; requires owner decision if adjustment is desired."
+    },
+    {
+      "id": "BLK-MIGRATION-SKIP",
+      "severity": "info",
+      "area": "Migration emulator suite",
+      "detail": "1 test skipped in `src/lib/migration/authImport.emulator.test.ts` (4 passed | 1 skipped).",
+      "action": "Disclosed explicitly; not counted as passing."
+    },
+    {
+      "id": "BLK-INDEPENDENT-ACCEPTANCE",
+      "severity": "governance",
+      "area": "Acceptance gate",
+      "detail": "Engineering completion of Phase 10.7 does not constitute independent acceptance or release readiness. No score awarded and no git commit/push/deploy performed.",
+      "action": "Stop and await owner review and independent acceptance decision."
+    }
+  ]
+}

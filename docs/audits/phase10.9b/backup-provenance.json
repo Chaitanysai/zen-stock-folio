@@ -1,0 +1,42 @@
+{
+  "phase": "10.9B",
+  "verifiedAt": "2026-12-24T10:35:00Z",
+  "conclusion": "AUTHENTIC_PRE_FIREBASE_SUPABASE_ZENFOLIO_CLUSTER_BACKUP",
+  "confidence": "HIGH",
+  "evidence": [
+    {
+      "signal": "Filename and repo reference",
+      "detail": "scripts/migration/parse-backup.ts:15 hard-codes defaultPath = join(process.cwd(), 'db_cluster-21-10-2026@15-06-23.backup.gz'), and docs/migration/architecture.md (2026-10-28) records the exact disposition of portfolio_snapshots (0 rows), profiles (0 rows), and eod_price_cache (disposable cache) from this backup."
+    },
+    {
+      "signal": "Database engine and platform",
+      "detail": "PostgreSQL 17.6 cluster dumped by pg_dump 17.11 (Debian 17.11-1.pgdg12+2) with Supabase schemas (auth, extensions, graphql, graphql_public, pgbouncer, realtime, storage, vault), 14 roles (including supabase_admin, supabase_auth_admin, authenticator, anon, authenticated, service_role), and Supabase Auth/Realtime/Storage migration histories."
+    },
+    {
+      "signal": "Application schema match",
+      "detail": "public schema contains the exact three pre-Firebase ZenFolio tables: public.eod_price_cache, public.portfolio_snapshots, and public.profiles, with per-user RLS policies matching commit 695a1d9 ('Connected the web app to database', 2026-03-09) and d481b9c ('strict per-user isolation', 2026-10-13)."
+    },
+    {
+      "signal": "Timestamp alignment with Git history",
+      "detail": "Earliest EOD cache row: 2026-03-27 (18 days after 695a1d9 on 2026-03-09). April EOD rows: 2026-04-19 and 2026-04-20. Lone email/OTP user signed up and signed in 2026-10-13T10:38–10:50Z; 7 sample-portfolio EOD cache rows fetched 2026-10-13T10:55:07Z (~72 min before d481b9c at 12:02:56Z / 17:32:56+05:30). Backup filename date 2026-10-21@15-06-23 (downloaded 2026-10-26T17:43:33Z) predates Firebase cutover a4db426 (2026-10-28), INDmoney sync 21a9251 (2026-11-01), and the Nov 2–3 positions.ts/statementImport.ts/brokerImport.ts lineage."
+    },
+    {
+      "signal": "Environment classification",
+      "detail": "Pre-cutover ZenFolio Supabase cluster used lightly for testing/personal startup (1 email-OTP user, 48 refresh tokens issued historically via auth.refresh_tokens_id_seq, 0 saved portfolio snapshots, 0 profiles, 13 Yahoo Chart EOD cache rows)."
+    }
+  ],
+  "commitTimelineComparison": [
+    { "commit": "695a1d9", "date": "2026-03-09T20:39:03+05:30", "subject": "Connected the web app to database", "relation": "BEFORE_BACKUP" },
+    { "commit": "9c94684", "date": "2026-10-11T19:11:21+05:30", "subject": "feat: portfolio calculation engine, price cache migration, env template", "relation": "BEFORE_BACKUP" },
+    { "commit": "d481b9c", "date": "2026-10-13T17:32:56+05:30", "subject": "fix(market,security): Asia/Kolkata market status and strict per-user isolation", "relation": "BEFORE_BACKUP (same day as auth.users signup & Oct 13 EOD cache)" },
+    { "commit": "a2d56a9", "date": "2026-10-14T01:53:49+05:30", "subject": "fix(production): recover blank-page crash and ship premium dashboard polish", "relation": "BEFORE_BACKUP (same day as session refresh 2026-10-14T20:20:35Z)" },
+    { "event": "Backup filename timestamp", "date": "2026-10-21 (15:06:23)", "relation": "BACKUP_SNAPSHOT" },
+    { "commit": "a4db426", "date": "2026-10-28T02:05:15+05:30", "subject": "feat: integrate UI/UX and market-data work onto Firebase + Cloudflare", "relation": "AFTER_BACKUP" },
+    { "commit": "21a9251", "date": "2026-11-01T20:27:49+05:30", "subject": "feat(broker): add read-only INDmoney sync and U.S. holdings", "relation": "AFTER_BACKUP" },
+    { "commit": "cdd1f44", "date": "2026-12-19T14:58:54+05:30", "subject": "fix(market-calendar): harden Yahoo history endpoint...", "relation": "AFTER_BACKUP" },
+    { "commit": "d884a58", "date": "2026-12-23T01:19:18+05:30", "subject": "docs(risk): record owner-accepted Yahoo residual risk...", "relation": "CURRENT_HEAD_AFTER_BACKUP" }
+  ],
+  "limits": [
+    "Cannot prove whether the cluster originally held portfolio rows before 2026-10-21 that were later deleted, as no WAL/PITR logs exist in this pg_dumpall snapshot."
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "findings": [
+    {
+      "width": 1440,
+      "start": {
+        "focus": "SUMMARY",
+        "outline": "solid",
+        "offset": 0,
+        "max": 217,
+        "inside": true
+      },
+      "end": {
+        "focus": "SUMMARY",
+        "outline": "solid",
+        "offset": 217,
+        "max": 217,
+        "inside": true
+      },
+      "back": {
+        "focus": "SELECT",
+        "outline": "solid",
+        "offset": 217,
+        "max": 217,
+        "inside": true
+      }
+    },
+    {
+      "width": 320,
+      "start": {
+        "focus": "SUMMARY",
+        "outline": "solid",
+        "offset": 217,
+        "max": 593,
+        "inside": true
+      },
+      "end": {
+        "focus": "SUMMARY",
+        "outline": "solid",
+        "offset": 593,
+        "max": 593,
+        "inside": true
+      },
+      "back": {
+        "focus": "SELECT",
+        "outline": "solid",
+        "offset": 152,
+        "max": 593,
+        "inside": true
+      }
+    }
+  ],
+  "geometry": [
+    {
+      "missing": false,
+      "status": 110,
+      "hero": 152,
+      "rail": 152,
+      "warning": false
+    },
+    {
+      "missing": true,
+      "status": 110,
+      "hero": 720.1875,
+      "rail": 152,
+      "warning": true
+    }
+  ],
+  "issues": []
+}

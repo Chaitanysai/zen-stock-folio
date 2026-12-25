@@ -1,0 +1,23 @@
+{
+  "method": "Chrome DOM checks and native zoom reflow. Limited checks only. No WCAG certification or assistive technology test.",
+  "visits": 20,
+  "sections": [
+    "overview",
+    "holdings",
+    "analytics",
+    "charts",
+    "export"
+  ],
+  "themes": [
+    "light",
+    "dark"
+  ],
+  "observedDPR": [
+    1,
+    2
+  ],
+  "unnamedButtonHeuristicMax": 0,
+  "maxHorizontalOverflow": 0,
+  "maxLeftGutterDelta": 0,
+  "scriptErrors": []
+}

@@ -1,0 +1,349 @@
+{
+  "observations": [
+    {
+      "seq": "compact",
+      "preview": "Import statement file\n\nChoose a Groww or Zerodha equity statement, or use the portfolio template. Review the source, dates, and exchange before importing.\n\nsample.csv\n\nSupports .csv and .xlsx files\n\nDownload template CSV\nAmbiguous sale fields: SaleProceeds (unspecified-proceeds). Verify gross proceeds before import.\n\nExcluded from holdings. Save the financial fields for review without adding a trade.\n\nBroker \nChoose broker\nGroww\nZerodha\nSave evidence for review\nClose",
+      "enabled": true
+    },
+    {
+      "seq": "compact",
+      "section": "holdings",
+      "text": "1 source rows quarantined. See export for evidence.\n\nPortfolio-wide\nActive equities in INR. Broker filters apply only to the positions table.\nEquity value\nUnavailable\nPriced capital\nUnavailable\nUnrealised P&L\nUnavailable\nAwaiting quotes\n0 of 0 priced\nHoldings\nAll positions\nPortfolio Holdings\n\n0 positions · INR values · marks may be stored\n\nImport CSV/XLSX\nAll\nActive\nClosed\nOriginal\nSymbol\nQuantity\nAll columns\nNo positions yet\n\nAdd a trade or import your history from a CSV or XLSX file. Live prices and P&L show up here once you do."
+    },
+    {
+      "seq": "compact",
+      "section": "overview",
+      "text": "Awaiting quotes · Values may include stored prices.\n\n1 source rows quarantined. See export for evidence.\n\nPortfolio value\n0 of 0 equities included · Awaiting quotes\nUnavailable\nNo open equity · 0 open F&O excluded · 0 missing LTP\nEquity · INR\n—\nF&O gross · INR (0/0)\n—\nToday\nUnavailable\nToday's P&L\nUnavailable\nAwaiting quotes\n0 of 0 equities with a current-session quote\nUnrealised P&L\nUnavailable\nOn priced positions\nPriced capital\nUnavailable\n0 active · 0 closed equity\n0 priced · 0 unpriced\n0 open F&O\nEquity win rate\n—\nEquity realised —\nEquity wins 0 · Losses 0\nTop gainer and loser\n\nReturn since purchase · open holdings\n\nTop gainer\nNo holding in gain\nTop loser\nNo holding in loss\nDay movers\n\nNo current-session quote\n\nDay moves appear once a current-session quote is available.\n\nAsset mix\nEqui"
+    },
+    {
+      "seq": "compact",
+      "section": "history",
+      "text": "Trade History\n\n0 completed trades\n\n7 Days\n30 Days\nAll Time\nNo completed trades in this period\n\nClosed positions appear here with their realised P&L and holding time."
+    },
+    {
+      "seq": "compact",
+      "section": "export",
+      "text": "Export portfolio\n\n0 equity reconciled positions · 0 F&O · 0 open · 0 closed · 1 quarantined\n\nReconciled ledger\nRaw stored records\nCSV\n\nMatches the reconciled portfolio ledger, with source, exchange and cost/price status.\n\nExport CSV\nExcel (XLSX)\n\nReconciled ledger with 52-week low, invested value, current value, P&L and provenance.\n\nExport XLSX"
+    },
+    {
+      "seq": "unknown",
+      "preview": "Import statement file\n\nChoose a Groww or Zerodha equity statement, or use the portfolio template. Review the source, dates, and exchange before importing.\n\nsample.csv\n\nSupports .csv and .xlsx files\n\nDownload template CSV\nAmbiguous sale fields: OtherSaleCash (unsupported). Verify gross proceeds before import.\n\nExcluded from holdings. Save the financial fields for review without adding a trade.\n\nBroker \nChoose broker\nGroww\nZerodha\nSave evidence for review\nClose",
+      "enabled": true
+    },
+    {
+      "seq": "unknown",
+      "section": "holdings",
+      "text": "1 source rows quarantined. See export for evidence.\n\nPortfolio-wide\nActive equities in INR. Broker filters apply only to the positions table.\nEquity value\nUnavailable\nPriced capital\nUnavailable\nUnrealised P&L\nUnavailable\nAwaiting quotes\n0 of 0 priced\nHoldings\nAll positions\nPortfolio Holdings\n\n0 positions · INR values · marks may be stored\n\nImport CSV/XLSX\nAll\nActive\nClosed\nOriginal\nSymbol\nQuantity\nAll columns\nNo positions yet\n\nAdd a trade or import your history from a CSV or XLSX file. Live prices and P&L show up here once you do."
+    },
+    {
+      "seq": "unknown",
+      "section": "overview",
+      "text": "Awaiting quotes · Values may include stored prices.\n\n1 source rows quarantined. See export for evidence.\n\nPortfolio value\n0 of 0 equities included · Awaiting quotes\nUnavailable\nNo open equity · 0 open F&O excluded · 0 missing LTP\nEquity · INR\n—\nF&O gross · INR (0/0)\n—\nToday\nUnavailable\nToday's P&L\nUnavailable\nAwaiting quotes\n0 of 0 equities with a current-session quote\nUnrealised P&L\nUnavailable\nOn priced positions\nPriced capital\nUnavailable\n0 active · 0 closed equity\n0 priced · 0 unpriced\n0 open F&O\nEquity win rate\n—\nEquity realised —\nEquity wins 0 · Losses 0\nTop gainer and loser\n\nReturn since purchase · open holdings\n\nTop gainer\nNo holding in gain\nTop loser\nNo holding in loss\nDay movers\n\nNo current-session quote\n\nDay moves appear once a current-session quote is available.\n\nAsset mix\nEqui"
+    },
+    {
+      "seq": "unknown",
+      "section": "history",
+      "text": "Trade History\n\n0 completed trades\n\n7 Days\n30 Days\nAll Time\nNo completed trades in this period\n\nClosed positions appear here with their realised P&L and holding time."
+    },
+    {
+      "seq": "unknown",
+      "section": "export",
+      "text": "Export portfolio\n\n0 equity reconciled positions · 0 F&O · 0 open · 0 closed · 1 quarantined\n\nReconciled ledger\nRaw stored records\nCSV\n\nMatches the reconciled portfolio ledger, with source, exchange and cost/price status.\n\nExport CSV\nExcel (XLSX)\n\nReconciled ledger with 52-week low, invested value, current value, P&L and provenance.\n\nExport XLSX"
+    },
+    {
+      "seq": "gross",
+      "preview": "Import statement file\n\nChoose a Groww or Zerodha equity statement, or use the portfolio template. Review the source, dates, and exchange before importing.\n\nsample.csv\n\nSupports .csv and .xlsx files\n\nDownload template CSV\nStatement details\nBroker\nChoose broker\nGroww\nZerodha\n\nThe file does not identify its broker. Confirm the source.\n\nExchange for ambiguous listings\nSkip unresolved\nNSE\nBSE\n\nWe import confirmed trades. We may also save unverified opening balances for review, outside confirmed totals. Missing trade details, purchase dates and costs remain unknown. P&L uses buy and sale prices before fees. Repeated lots are skipped.\n\n1 row have no purchase date; missing dates remain unknown and are never replaced with today's import date.\n\n1 trade ready to import\nTicker\tName\tMarket\tEntry date\tEntry\tCMP\tQty\tStatus\tSale price\nRELIANCE\tRELIANCE\tNSE · INR\tUnknown\t₹83.00\t—\t3\tClosed · profit\t₹97.00\nImport 1 Trade\nClose",
+      "enabled": true
+    },
+    {
+      "seq": "gross",
+      "section": "holdings",
+      "text": "Portfolio-wide\nActive equities in INR. Broker filters apply only to the positions table.\nEquity value\nUnavailable\nPriced capital\nUnavailable\nUnrealised P&L\nUnavailable\nAwaiting quotes\n0 of 0 priced\nHoldings\nAll positions\nPortfolio Holdings\n\n1 positions · INR values · marks may be stored\n\nImport CSV/XLSX\nAll\nActive\nClosed\nOriginal\nSymbol\nQuantity\nAll columns\n\t\tTICKER\tAVG COST\tMARK / EXIT\tQTY\tINVESTED\tDAY %\tSTATUS\tP&L\tVALUE\n\t\n\t\nRELI\nRELIANCE\nNSE · INR\n\t₹83.00\t₹97.00\t3\t₹249\t—\tClosed ↑\t\n+₹42\n\t—"
+    },
+    {
+      "seq": "gross",
+      "section": "overview",
+      "text": "Awaiting quotes · Values may include stored prices.\n\nPortfolio value\n0 of 0 equities included · Awaiting quotes\nUnavailable\nNo open equity · 0 open F&O excluded · 0 missing LTP\nEquity · INR\n—\nF&O gross · INR (0/0)\n—\nToday\nUnavailable\nToday's P&L\nUnavailable\nAwaiting quotes\n0 of 0 equities with a current-session quote\nUnrealised P&L\nUnavailable\nOn priced positions\nPriced capital\nUnavailable\n0 active · 1 closed equity\n0 priced · 0 unpriced\n0 open F&O\nEquity win rate\n100%\nEquity realised +₹42\nEquity wins 1 · Losses 0\nTop gainer and loser\n\nReturn since purchase · open holdings\n\nTop gainer\nNo holding in gain\nTop loser\nNo holding in loss\nDay movers\n\nNo current-session quote\n\nDay moves appear once a current-session quote is available.\n\nAsset mix\nEquity\n0 holdings\n—\nF&O\n0 open\n—\nWatchlist\n0 symbol"
+    },
+    {
+      "seq": "gross",
+      "section": "history",
+      "text": "Trade History\n\n1 completed trades\n\n7 Days\n30 Days\nAll Time\nTICKER\tSTOCK NAME\tENTRY (₹)\tEXIT (₹)\tQTY\tP&L (₹)\tP&L %\tTRADING DAYS HELD\tRESULT\nRELIANCE\tRELIANCE\t₹83.0\t₹97.00\t3\t+₹42.00\t+16.87%\t—\t✅ Profit"
+    },
+    {
+      "seq": "gross",
+      "section": "export",
+      "text": "Export portfolio\n\n1 equity reconciled positions · 0 F&O · 0 open · 1 closed\n\nReconciled ledger\nRaw stored records\nCSV\n\nMatches the reconciled portfolio ledger, with source, exchange and cost/price status.\n\nExport CSV\nExcel (XLSX)\n\nReconciled ledger with 52-week low, invested value, current value, P&L and provenance.\n\nExport XLSX"
+    },
+    {
+      "seq": "conflict",
+      "preview": "Import statement file\n\nChoose a Groww or Zerodha equity statement, or use the portfolio template. Review the source, dates, and exchange before importing.\n\nsample.csv\n\nSupports .csv and .xlsx files\n\nDownload template CSV\nStatement details\nBroker\nChoose broker\nGroww\nZerodha\n\nThe file does not identify its broker. Confirm the source.\n\nExchange for ambiguous listings\nSkip unresolved\nNSE\nBSE\n\nWe import confirmed trades. We may also save unverified opening balances for review, outside confirmed totals. Missing trade details, purchase dates and costs remain unknown. P&L uses buy and sale prices before fees. Repeated lots are skipped.\n\nRELIANCE needs review. Reported realised P&L ₹999 differs from calculated gross ₹42.00. Only the calculated result is counted.\n\n1 row have no purchase date; missing dates remain unknown and are never replaced with today's import date.\n\n1 trade ready to import\nTicker\tName\tMarket\tEntry date\tEntry\tCMP\tQty\tStatus\tSale price\nRELIANCE\tRELIANCE\tNSE · INR\tUnknown\t₹83.00\t—\t3\tClosed · profit\t₹97.00\nImport 1 Trade\nClose",
+      "enabled": true
+    },
+    {
+      "seq": "conflict",
+      "section": "holdings",
+      "text": "RELIANCE · Reported realised P&L differs from calculated gross. Only calculated results count.\n\nPortfolio-wide\nActive equities in INR. Broker filters apply only to the positions table.\nEquity value\nUnavailable\nPriced capital\nUnavailable\nUnrealised P&L\nUnavailable\nAwaiting quotes\n0 of 0 priced\nHoldings\nAll positions\nPortfolio Holdings\n\n1 positions · INR values · marks may be stored\n\nImport CSV/XLSX\nAll\nActive\nClosed\nOriginal\nSymbol\nQuantity\nAll columns\n\t\tTICKER\tAVG COST\tMARK / EXIT\tQTY\tINVESTED\tDAY %\tSTATUS\tP&L\tVALUE\n\t\n\t\nRELI\nRELIANCE\nNSE · INR\n\t₹83.00\t₹97.00\t3\t₹249\t—\tClosed ↑\t\n+₹42\n\t—"
+    },
+    {
+      "seq": "conflict",
+      "section": "overview",
+      "text": "Awaiting quotes · Values may include stored prices.\n\nRELIANCE · Reported realised P&L differs from calculated gross. Only calculated results count.\n\nPortfolio value\n0 of 0 equities included · Awaiting quotes\nUnavailable\nNo open equity · 0 open F&O excluded · 0 missing LTP\nEquity · INR\n—\nF&O gross · INR (0/0)\n—\nToday\nUnavailable\nToday's P&L\nUnavailable\nAwaiting quotes\n0 of 0 equities with a current-session quote\nUnrealised P&L\nUnavailable\nOn priced positions\nPriced capital\nUnavailable\n0 active · 1 closed equity\n0 priced · 0 unpriced\n0 open F&O\nEquity win rate\n100%\nEquity realised +₹42\nEquity wins 1 · Losses 0\nTop gainer and loser\n\nReturn since purchase · open holdings\n\nTop gainer\nNo holding in gain\nTop loser\nNo holding in loss\nDay movers\n\nNo current-session quote\n\nDay moves appear once a cu"
+    },
+    {
+      "seq": "conflict",
+      "section": "history",
+      "text": "Trade History\n\n1 completed trades\n\n7 Days\n30 Days\nAll Time\nTICKER\tSTOCK NAME\tENTRY (₹)\tEXIT (₹)\tQTY\tP&L (₹)\tP&L %\tTRADING DAYS HELD\tRESULT\nRELIANCE\tRELIANCE\t₹83.0\t₹97.00\t3\t+₹42.00\t+16.87%\t—\t✅ Profit"
+    },
+    {
+      "seq": "conflict",
+      "section": "export",
+      "text": "Export portfolio\n\n1 equity reconciled positions · 0 F&O · 0 open · 1 closed\n\nReconciled ledger\nRaw stored records\nCSV\n\nMatches the reconciled portfolio ledger, with source, exchange and cost/price status.\n\nExport CSV\nExcel (XLSX)\n\nReconciled ledger with 52-week low, invested value, current value, P&L and provenance.\n\nExport XLSX"
+    },
+    {
+      "seq": "loss",
+      "preview": "Import statement file\n\nChoose a Groww or Zerodha equity statement, or use the portfolio template. Review the source, dates, and exchange before importing.\n\nsample.csv\n\nSupports .csv and .xlsx files\n\nDownload template CSV\nStatement details\nBroker\nChoose broker\nGroww\nZerodha\n\nThe file does not identify its broker. Confirm the source.\n\nExchange for ambiguous listings\nSkip unresolved\nNSE\nBSE\n\nWe import confirmed trades. We may also save unverified opening balances for review, outside confirmed totals. Missing trade details, purchase dates and costs remain unknown. P&L uses buy and sale prices before fees. Repeated lots are skipped.\n\nRELIANCE needs review. Reported realised P&L ₹-999 differs from calculated gross ₹42.00. Only the calculated result is counted.\n\n1 row have no purchase date; missing dates remain unknown and are never replaced with today's import date.\n\n1 trade ready to import\nTicker\tName\tMarket\tEntry date\tEntry\tCMP\tQty\tStatus\tSale price\nRELIANCE\tRELIANCE\tNSE · INR\tUnknown\t₹83.00\t—\t3\tClosed · profit\t₹97.00\nImport 1 Trade\nClose",
+      "enabled": true
+    },
+    {
+      "seq": "loss",
+      "section": "holdings",
+      "text": "RELIANCE · Reported realised P&L differs from calculated gross. Only calculated results count.\n\nPortfolio-wide\nActive equities in INR. Broker filters apply only to the positions table.\nEquity value\nUnavailable\nPriced capital\nUnavailable\nUnrealised P&L\nUnavailable\nAwaiting quotes\n0 of 0 priced\nHoldings\nAll positions\nPortfolio Holdings\n\n1 positions · INR values · marks may be stored\n\nImport CSV/XLSX\nAll\nActive\nClosed\nOriginal\nSymbol\nQuantity\nAll columns\n\t\tTICKER\tAVG COST\tMARK / EXIT\tQTY\tINVESTED\tDAY %\tSTATUS\tP&L\tVALUE\n\t\n\t\nRELI\nRELIANCE\nNSE · INR\n\t₹83.00\t₹97.00\t3\t₹249\t—\tClosed ↑\t\n+₹42\n\t—"
+    },
+    {
+      "seq": "loss",
+      "section": "overview",
+      "text": "Awaiting quotes · Values may include stored prices.\n\nRELIANCE · Reported realised P&L differs from calculated gross. Only calculated results count.\n\nPortfolio value\n0 of 0 equities included · Awaiting quotes\nUnavailable\nNo open equity · 0 open F&O excluded · 0 missing LTP\nEquity · INR\n—\nF&O gross · INR (0/0)\n—\nToday\nUnavailable\nToday's P&L\nUnavailable\nAwaiting quotes\n0 of 0 equities with a current-session quote\nUnrealised P&L\nUnavailable\nOn priced positions\nPriced capital\nUnavailable\n0 active · 1 closed equity\n0 priced · 0 unpriced\n0 open F&O\nEquity win rate\n100%\nEquity realised +₹42\nEquity wins 1 · Losses 0\nTop gainer and loser\n\nReturn since purchase · open holdings\n\nTop gainer\nNo holding in gain\nTop loser\nNo holding in loss\nDay movers\n\nNo current-session quote\n\nDay moves appear once a cu"
+    },
+    {
+      "seq": "loss",
+      "section": "history",
+      "text": "Trade History\n\n1 completed trades\n\n7 Days\n30 Days\nAll Time\nTICKER\tSTOCK NAME\tENTRY (₹)\tEXIT (₹)\tQTY\tP&L (₹)\tP&L %\tTRADING DAYS HELD\tRESULT\nRELIANCE\tRELIANCE\t₹83.0\t₹97.00\t3\t+₹42.00\t+16.87%\t—\t✅ Profit"
+    },
+    {
+      "seq": "loss",
+      "section": "export",
+      "text": "Export portfolio\n\n1 equity reconciled positions · 0 F&O · 0 open · 1 closed\n\nReconciled ledger\nRaw stored records\nCSV\n\nMatches the reconciled portfolio ledger, with source, exchange and cost/price status.\n\nExport CSV\nExcel (XLSX)\n\nReconciled ledger with 52-week low, invested value, current value, P&L and provenance.\n\nExport XLSX"
+    }
+  ],
+  "visual": [],
+  "trace": [
+    {
+      "ledgerBefore": "dce44103706cf3ed199bb358ba61e075ed20ffaf6621993fa9bb4d438312d1d0",
+      "ledgerAfter": "dce44103706cf3ed199bb358ba61e075ed20ffaf6621993fa9bb4d438312d1d0",
+      "files": 1,
+      "seq": "compact",
+      "k": "probe",
+      "count": 0,
+      "before": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "after": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "hero": [],
+      "sale": null
+    },
+    {
+      "ledgerBefore": "bab25143d8ce1b458e3f34b49d6ffff9c83b8cac06cae8fdfe0434c44d2cbcc2",
+      "ledgerAfter": "bab25143d8ce1b458e3f34b49d6ffff9c83b8cac06cae8fdfe0434c44d2cbcc2",
+      "files": 1,
+      "seq": "unknown",
+      "k": "probe",
+      "count": 0,
+      "before": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "after": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "hero": [],
+      "sale": null
+    },
+    {
+      "ledgerBefore": "764e28ba7f52d590f9f375411e0015b0c302f457f999fcdb8354715a2e0e3ffb",
+      "ledgerAfter": "764e28ba7f52d590f9f375411e0015b0c302f457f999fcdb8354715a2e0e3ffb",
+      "files": 1,
+      "seq": "gross",
+      "k": "probe",
+      "count": 1,
+      "before": "1f84ff2a52a34679ca61e1821a2ffe404518740ef023b0a77e7fdcbd3df3808c",
+      "after": "1f84ff2a52a34679ca61e1821a2ffe404518740ef023b0a77e7fdcbd3df3808c",
+      "hero": [],
+      "sale": [
+        "RELIANCE",
+        3,
+        "Sold Profit",
+        "trade",
+        291,
+        249,
+        null,
+        null,
+        null,
+        97
+      ]
+    },
+    {
+      "ledgerBefore": "9e918974eae239cf9c5a63fd573b65c4d9f4f83d3317ea2e7c944edc992eb675",
+      "ledgerAfter": "9e918974eae239cf9c5a63fd573b65c4d9f4f83d3317ea2e7c944edc992eb675",
+      "files": 1,
+      "seq": "conflict",
+      "k": "probe",
+      "count": 1,
+      "before": "90b79b04d7dcc8f4a54e315b546839e834527b32bb6385299057d6c46bd96bd5",
+      "after": "90b79b04d7dcc8f4a54e315b546839e834527b32bb6385299057d6c46bd96bd5",
+      "hero": [],
+      "sale": [
+        "RELIANCE",
+        3,
+        "Sold Profit",
+        "trade",
+        291,
+        249,
+        999,
+        null,
+        null,
+        97
+      ]
+    },
+    {
+      "ledgerBefore": "f974f8227f689c244ff9c9ac54968410fab6e8b47728adff8959374797381eeb",
+      "ledgerAfter": "f974f8227f689c244ff9c9ac54968410fab6e8b47728adff8959374797381eeb",
+      "files": 1,
+      "seq": "loss",
+      "k": "probe",
+      "count": 1,
+      "before": "8befd6406526ac0923d3b0703a37d090b67488a6a8caacc12ff285714594a392",
+      "after": "8befd6406526ac0923d3b0703a37d090b67488a6a8caacc12ff285714594a392",
+      "hero": [],
+      "sale": [
+        "RELIANCE",
+        3,
+        "Sold Profit",
+        "trade",
+        291,
+        249,
+        -999,
+        null,
+        null,
+        97
+      ]
+    }
+  ],
+  "exports": [
+    {
+      "seq": "compact",
+      "mode": "Raw stored records",
+      "format": "XLSX",
+      "file": "probe2-compact-Raw.xlsx"
+    },
+    {
+      "seq": "compact",
+      "mode": "Raw stored records",
+      "format": "CSV",
+      "file": "probe2-compact-Raw.csv"
+    },
+    {
+      "seq": "compact",
+      "mode": "Reconciled ledger",
+      "format": "XLSX",
+      "file": "probe2-compact-Reconciled.xlsx"
+    },
+    {
+      "seq": "compact",
+      "mode": "Reconciled ledger",
+      "format": "CSV",
+      "file": "probe2-compact-Reconciled.csv"
+    },
+    {
+      "seq": "unknown",
+      "mode": "Raw stored records",
+      "format": "XLSX",
+      "file": "probe2-unknown-Raw.xlsx"
+    },
+    {
+      "seq": "unknown",
+      "mode": "Raw stored records",
+      "format": "CSV",
+      "file": "probe2-unknown-Raw.csv"
+    },
+    {
+      "seq": "unknown",
+      "mode": "Reconciled ledger",
+      "format": "XLSX",
+      "file": "probe2-unknown-Reconciled.xlsx"
+    },
+    {
+      "seq": "unknown",
+      "mode": "Reconciled ledger",
+      "format": "CSV",
+      "file": "probe2-unknown-Reconciled.csv"
+    },
+    {
+      "seq": "gross",
+      "mode": "Raw stored records",
+      "format": "XLSX",
+      "file": "probe2-gross-Raw.xlsx"
+    },
+    {
+      "seq": "gross",
+      "mode": "Raw stored records",
+      "format": "CSV",
+      "file": "probe2-gross-Raw.csv"
+    },
+    {
+      "seq": "gross",
+      "mode": "Reconciled ledger",
+      "format": "XLSX",
+      "file": "probe2-gross-Reconciled.xlsx"
+    },
+    {
+      "seq": "gross",
+      "mode": "Reconciled ledger",
+      "format": "CSV",
+      "file": "probe2-gross-Reconciled.csv"
+    },
+    {
+      "seq": "conflict",
+      "mode": "Raw stored records",
+      "format": "XLSX",
+      "file": "probe2-conflict-Raw.xlsx"
+    },
+    {
+      "seq": "conflict",
+      "mode": "Raw stored records",
+      "format": "CSV",
+      "file": "probe2-conflict-Raw.csv"
+    },
+    {
+      "seq": "conflict",
+      "mode": "Reconciled ledger",
+      "format": "XLSX",
+      "file": "probe2-conflict-Reconciled.xlsx"
+    },
+    {
+      "seq": "conflict",
+      "mode": "Reconciled ledger",
+      "format": "CSV",
+      "file": "probe2-conflict-Reconciled.csv"
+    },
+    {
+      "seq": "loss",
+      "mode": "Raw stored records",
+      "format": "XLSX",
+      "file": "probe2-loss-Raw.xlsx"
+    },
+    {
+      "seq": "loss",
+      "mode": "Raw stored records",
+      "format": "CSV",
+      "file": "probe2-loss-Raw.csv"
+    },
+    {
+      "seq": "loss",
+      "mode": "Reconciled ledger",
+      "format": "XLSX",
+      "file": "probe2-loss-Reconciled.xlsx"
+    },
+    {
+      "seq": "loss",
+      "mode": "Reconciled ledger",
+      "format": "CSV",
+      "file": "probe2-loss-Reconciled.csv"
+    }
+  ],
+  "issues": [],
+  "stored": []
+}

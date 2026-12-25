@@ -1,0 +1,148 @@
+{
+  "light": {
+    "folder": "final-light",
+    "hosts": [
+      "http://127.0.0.1:5197",
+      "http://127.0.0.1:9099",
+      "http://127.0.0.1:8188"
+    ],
+    "errors": [],
+    "blocked": [],
+    "reloadSameRows": true,
+    "views": {
+      "dashboard": {
+        "dark": false,
+        "overflow": 0,
+        "screenshot": "final-light/dashboard.png"
+      },
+      "holdings": {
+        "dark": false,
+        "overflow": 0,
+        "screenshot": "final-light/holdings.png"
+      },
+      "all": {
+        "dark": false,
+        "overflow": 0,
+        "screenshot": "final-light/all.png"
+      },
+      "expanded": {
+        "dark": false,
+        "overflow": 0,
+        "screenshot": "final-light/expanded.png"
+      },
+      "all2": {
+        "dark": false,
+        "overflow": 0,
+        "screenshot": "final-light/all2.png"
+      },
+      "expanded2": {
+        "dark": false,
+        "overflow": 0,
+        "screenshot": "final-light/expanded2.png"
+      },
+      "analytics": {
+        "dark": false,
+        "overflow": 0,
+        "screenshot": "final-light/analytics.png"
+      },
+      "charts": {
+        "dark": false,
+        "overflow": 0,
+        "screenshot": "final-light/charts.png"
+      },
+      "history": {
+        "dark": false,
+        "overflow": 0,
+        "screenshot": "final-light/history.png"
+      },
+      "export": {
+        "dark": false,
+        "overflow": 0,
+        "screenshot": "final-light/export.png"
+      },
+      "reloaded": {
+        "dark": false,
+        "overflow": 0,
+        "screenshot": "final-light/reloaded.png"
+      },
+      "mobile": {
+        "dark": false,
+        "overflow": 0,
+        "screenshot": "final-light/mobile.png"
+      }
+    }
+  },
+  "dark": {
+    "folder": "final-dark",
+    "hosts": [
+      "http://127.0.0.1:5197",
+      "http://127.0.0.1:9099",
+      "http://127.0.0.1:8188"
+    ],
+    "errors": [],
+    "blocked": [],
+    "reloadSameRows": true,
+    "views": {
+      "dashboard": {
+        "dark": true,
+        "overflow": 0,
+        "screenshot": "final-dark/dashboard.png"
+      },
+      "holdings": {
+        "dark": true,
+        "overflow": 0,
+        "screenshot": "final-dark/holdings.png"
+      },
+      "all": {
+        "dark": true,
+        "overflow": 0,
+        "screenshot": "final-dark/all.png"
+      },
+      "expanded": {
+        "dark": true,
+        "overflow": 0,
+        "screenshot": "final-dark/expanded.png"
+      },
+      "all2": {
+        "dark": true,
+        "overflow": 0,
+        "screenshot": "final-dark/all2.png"
+      },
+      "expanded2": {
+        "dark": true,
+        "overflow": 0,
+        "screenshot": "final-dark/expanded2.png"
+      },
+      "analytics": {
+        "dark": true,
+        "overflow": 0,
+        "screenshot": "final-dark/analytics.png"
+      },
+      "charts": {
+        "dark": true,
+        "overflow": 0,
+        "screenshot": "final-dark/charts.png"
+      },
+      "history": {
+        "dark": true,
+        "overflow": 0,
+        "screenshot": "final-dark/history.png"
+      },
+      "export": {
+        "dark": true,
+        "overflow": 0,
+        "screenshot": "final-dark/export.png"
+      },
+      "reloaded": {
+        "dark": true,
+        "overflow": 0,
+        "screenshot": "final-dark/reloaded.png"
+      },
+      "mobile": {
+        "dark": true,
+        "overflow": 0,
+        "screenshot": "final-dark/mobile.png"
+      }
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "phase": "10.9B",
+  "verifiedAt": "2026-12-24T10:35:00Z",
+  "overallFinancialDataQuality": "NOT_AVAILABLE_EMPTY_PORTFOLIO_STORE",
+  "checks": {
+    "missingDates": "NOT_APPLICABLE (0 transaction/portfolio rows)",
+    "missingAcquisitionCosts": "NOT_APPLICABLE (0 transaction/portfolio rows)",
+    "missingQuantities": "NOT_APPLICABLE (0 transaction/portfolio rows)",
+    "missingTradeIds": "NOT_APPLICABLE (schema had only portfolio_snapshots JSONB, no trade_id column)",
+    "duplicateTransactionIdentities": "NOT_APPLICABLE (0 rows)",
+    "conflictingTradeIdentities": "NOT_APPLICABLE (0 rows)",
+    "invalidTransactionStatuses": "NOT_APPLICABLE (0 rows)",
+    "contradictoryDirections": "NOT_APPLICABLE (0 rows)",
+    "missingIsin": "NOT_APPLICABLE (0 ISIN fields in schema or data)",
+    "missingExchange": "eod_price_cache stores bare ticker without exchange suffix or currency column (e.g., RELIANCE, WIPRO, SILVERBEES).",
+    "inconsistentAccountReferences": "portfolio_snapshots and profiles both have strict FK to auth.users(id) ON DELETE CASCADE, but both contain 0 rows.",
+    "currencyInconsistencies": "eod_price_cache has no currency column (numeric prices only; tickers are Indian NSE/ETF equities).",
+    "corporateActions": "NOT_AVAILABLE (0 rows, no table)",
+    "fnoExpiryAndSettlement": "NOT_AVAILABLE (0 rows, no table)",
+    "partialClosures": "NOT_AVAILABLE (0 rows, no table)",
+    "reversedTransactions": "NOT_AVAILABLE (0 rows, no table)"
+  },
+  "valueTaxonomy": {
+    "originalSourceValues": "13 Yahoo Chart EOD market-quote cache rows (price, 52w high/low, change, change_percent, fetched_at, source='yahoo-chart').",
+    "storedNormalizedValues": "None (0 portfolio_snapshots, 0 profiles).",
+    "derivedValues": "None.",
+    "inferredValues": "None promoted to fact.",
+    "unknownValues": ["Whether any portfolio_snapshots rows existed and were deleted before 2026-10-21 (no WAL/PITR logs).", "Whether any user portfolio existed only in browser localStorage."]
+  }
+}

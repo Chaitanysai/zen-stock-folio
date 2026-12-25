@@ -1,0 +1,15 @@
+{
+  "phase": "10.9C",
+  "verifiedAt": "2026-12-24T11:05:00Z",
+  "blockers": [
+    "R109C-01: Zerodha auto-detection fails on real filename pnl-***099.xlsx (returns 'unknown', 0 preview rows until manually selected).",
+    "R109C-02: Zerodha open positions (TEMPSENS 80 open, SILVERBEES 122 open; ₹80,219.74 cost, ₹65,076.70 MV, -₹15,143.04 unrealised) are completely lost because Open Quantity / Open Value / Previous Closing Price / Unrealized P&L are unmapped.",
+    "R109C-03: Groww HEROMOTORS (144 open + 9 closed delivery from same date/price) triggers false-positive ambiguous-overlap in reconcileLots across disjoint P&L sections, dropping the owner's sole open Groww holding.",
+    "R109C-04: 19 Groww rows across 6 historical/corporate-action ISINs (₹2,225.05 P&L) are skipped even with venue='NSE' due to static listing map coverage.",
+    "R109C-05: statementImport.ts maps 'Unrealised P&L' into realizedPnl on open lots (closed: false).",
+    "R109C-06: Standalone Groww Scrip Level rights-issue row (INE549A20018, buy=0, sell=0) has literal #NUM! cell I49 and is misclassified as open (closed=false).",
+    "Execution-level tradebooks (containing tradeId, orderId, executionId, unit fill dates/prices) are still unavailable for both Groww and Zerodha, so duplicate execution detection and F108-05 cannot be validated from P&L reports alone.",
+    "Existing Phase 10.8 P2 findings (F108-01, F108-02, F108-03, F108-05), 6 historical OpenSpec strict failures, and external items X01–X04 remain open.",
+    "INDmoney remains explicitly deferred per owner instruction."
+  ]
+}

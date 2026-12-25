@@ -9,7 +9,9 @@
 // - Return %    = P/L ÷ cost × 100, and 0 when cost is 0 (never divide by zero)
 // Money is kept as plain numbers here; all inputs are validated upstream.
 
-export type PositionStatus = "Active" | "Sold Profit" | "Sold Loss";
+import { isClosedPosition } from "./transactionContract";
+
+export type PositionStatus = "Active" | "Sold Profit" | "Sold Loss" | "Sold";
 
 export interface Position {
   quantity: number;
@@ -24,7 +26,7 @@ export function costBasis(p: Position): number {
 }
 
 export function marketValue(p: Position): number {
-  const closed = p.status !== "Active" && p.exitPrice !== undefined;
+  const closed = isClosedPosition(p) && p.exitPrice !== undefined;
   return (closed ? p.exitPrice! : p.cmp) * p.quantity;
 }
 

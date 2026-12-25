@@ -1,0 +1,868 @@
+{
+  "synthetic": true,
+  "replayAccepted": 0,
+  "baseline": {
+    "active": [
+      [
+        "HEROMOTORS",
+        10
+      ]
+    ],
+    "closed": [
+      [
+        "JPL",
+        10
+      ]
+    ],
+    "issues": [
+      {
+        "index": 1,
+        "kind": "duplicate",
+        "of": 0,
+        "ticker": "HEROMOTORS"
+      },
+      {
+        "index": 2,
+        "kind": "superseded",
+        "of": 3,
+        "ticker": "JPL"
+      }
+    ],
+    "totals": {
+      "investedInr": 1000,
+      "valueInr": 1200,
+      "pricePnlInr": 200,
+      "fxPnlInr": null,
+      "fxEstimated": false,
+      "pricedCount": 1,
+      "unpricedCount": 0,
+      "costKnownCount": 1,
+      "unknownCostCount": 0,
+      "usdExposureInr": 0,
+      "incomplete": false
+    },
+    "openPnl": {
+      "holdings": [
+        {
+          "key": "NSE:HEROMOTORS",
+          "label": "HEROMOTORS",
+          "name": "Synthetic",
+          "value": 200,
+          "lots": 1
+        }
+      ],
+      "total": 200,
+      "excluded": 0
+    },
+    "realised": {
+      "months": [
+        {
+          "key": "2026-02",
+          "label": "Feb '26",
+          "value": 300,
+          "lots": 1
+        }
+      ],
+      "years": [
+        {
+          "key": "2026",
+          "label": "2026",
+          "value": 300,
+          "lots": 1
+        }
+      ],
+      "total": 300,
+      "undated": 0,
+      "unscoreable": 0,
+      "fxExcluded": 0
+    },
+    "history": [
+      {
+        "key": "NSE:HEROMOTORS|manual",
+        "ticker": "HEROMOTORS",
+        "name": "Synthetic",
+        "sector": "",
+        "market": "NSE",
+        "currency": "INR",
+        "source": "manual",
+        "sourceLabel": "Manual",
+        "lots": [
+          {
+            "stock": {
+              "ticker": "HEROMOTORS",
+              "stockName": "Synthetic",
+              "entryDate": "2026-02-02",
+              "status": "Active",
+              "market": "NSE",
+              "currency": "INR",
+              "entryPrice": 100,
+              "quantity": 10,
+              "cmp": 120,
+              "weekHigh52": 130
+            },
+            "index": 0,
+            "ref": "NSE:HEROMOTORS#0",
+            "counted": true,
+            "isOpen": true,
+            "costNative": 1000,
+            "resultNative": 200,
+            "resultInr": 200,
+            "valueInr": 1200,
+            "entryIso": "2026-02-02",
+            "exitIso": null
+          }
+        ],
+        "status": "open",
+        "heldQty": 10,
+        "soldQty": 0,
+        "countedLots": 1,
+        "unknownCostLots": 0,
+        "unknownResultLots": 0,
+        "avgBuy": 100,
+        "price": 120,
+        "fx": 1,
+        "investedInr": 1000,
+        "marketValueInr": 1200,
+        "realisedNative": null,
+        "unrealisedNative": 200,
+        "totalNative": 200,
+        "realisedInr": null,
+        "unrealisedInr": 200,
+        "totalInr": 200,
+        "firstEntryIso": "2026-02-02",
+        "lastExitIso": null
+      },
+      {
+        "key": "NSE: heromotors.NS |manual",
+        "ticker": " heromotors.NS ",
+        "name": "Synthetic",
+        "sector": "",
+        "market": "NSE",
+        "currency": "INR",
+        "source": "manual",
+        "sourceLabel": "Manual",
+        "lots": [
+          {
+            "stock": {
+              "ticker": " heromotors.NS ",
+              "stockName": "Synthetic",
+              "entryDate": "2026-02-02",
+              "status": "Active",
+              "market": "NSE",
+              "currency": "INR",
+              "entryPrice": 100,
+              "quantity": 10,
+              "cmp": 120,
+              "weekHigh52": 130
+            },
+            "index": 1,
+            "ref": "NSE: heromotors.NS #0",
+            "counted": false,
+            "exclusion": "Duplicate of another stored row",
+            "isOpen": true,
+            "costNative": null,
+            "resultNative": null,
+            "resultInr": null,
+            "valueInr": null,
+            "entryIso": "2026-02-02",
+            "exitIso": null
+          }
+        ],
+        "status": "not-counted",
+        "heldQty": 0,
+        "soldQty": 0,
+        "countedLots": 0,
+        "unknownCostLots": 0,
+        "unknownResultLots": 0,
+        "avgBuy": null,
+        "price": null,
+        "fx": 1,
+        "investedInr": null,
+        "marketValueInr": null,
+        "realisedNative": null,
+        "unrealisedNative": null,
+        "totalNative": null,
+        "realisedInr": null,
+        "unrealisedInr": null,
+        "totalInr": null,
+        "firstEntryIso": "2026-02-02",
+        "lastExitIso": null
+      },
+      {
+        "key": "NSE:JPL|manual",
+        "ticker": "JPL",
+        "name": "Synthetic",
+        "sector": "",
+        "market": "NSE",
+        "currency": "INR",
+        "source": "manual",
+        "sourceLabel": "Manual",
+        "lots": [
+          {
+            "stock": {
+              "ticker": "JPL",
+              "stockName": "Synthetic",
+              "entryDate": "2026-02-02",
+              "status": "Active",
+              "market": "NSE",
+              "currency": "INR",
+              "entryPrice": 100,
+              "quantity": 10,
+              "cmp": 120,
+              "weekHigh52": 130
+            },
+            "index": 2,
+            "ref": "NSE:JPL#0",
+            "counted": false,
+            "exclusion": "Open copy of a lot recorded as sold",
+            "isOpen": true,
+            "costNative": null,
+            "resultNative": null,
+            "resultInr": null,
+            "valueInr": null,
+            "entryIso": "2026-02-02",
+            "exitIso": null
+          },
+          {
+            "stock": {
+              "ticker": "JPL",
+              "stockName": "Synthetic",
+              "entryDate": "2026-02-02",
+              "status": "Sold Profit",
+              "market": "NSE",
+              "currency": "INR",
+              "entryPrice": 100,
+              "quantity": 10,
+              "cmp": 120,
+              "weekHigh52": 130,
+              "exitPrice": 130,
+              "exitDate": "2026-02-05"
+            },
+            "index": 3,
+            "ref": "NSE:JPL#1",
+            "counted": true,
+            "isOpen": false,
+            "costNative": 1000,
+            "resultNative": 300,
+            "resultInr": 300,
+            "valueInr": null,
+            "entryIso": "2026-02-02",
+            "exitIso": "2026-02-05"
+          }
+        ],
+        "status": "closed",
+        "heldQty": 0,
+        "soldQty": 10,
+        "countedLots": 1,
+        "unknownCostLots": 0,
+        "unknownResultLots": 0,
+        "avgBuy": 100,
+        "price": null,
+        "fx": 1,
+        "investedInr": 1000,
+        "marketValueInr": null,
+        "realisedNative": 300,
+        "unrealisedNative": null,
+        "totalNative": 300,
+        "realisedInr": 300,
+        "unrealisedInr": null,
+        "totalInr": 300,
+        "firstEntryIso": "2026-02-02",
+        "lastExitIso": "2026-02-05"
+      }
+    ]
+  },
+  "mixed": {
+    "active": [
+      [
+        "JPL",
+        6
+      ],
+      [
+        "STALE",
+        10
+      ],
+      [
+        "COST",
+        10
+      ]
+    ],
+    "closed": [
+      [
+        "JPL",
+        4
+      ],
+      [
+        "REVIEW",
+        4
+      ],
+      [
+        "OVER",
+        12
+      ],
+      [
+        "FULL",
+        10
+      ]
+    ],
+    "issues": [
+      {
+        "index": 3,
+        "kind": "ambiguous-overlap",
+        "of": 4,
+        "ticker": "REVIEW"
+      },
+      {
+        "index": 5,
+        "kind": "over-closed",
+        "of": 6,
+        "ticker": "OVER"
+      },
+      {
+        "index": 8,
+        "kind": "superseded",
+        "of": 9,
+        "ticker": "FULL"
+      }
+    ],
+    "totals": {
+      "investedInr": 1600,
+      "valueInr": 1920,
+      "pricePnlInr": 320,
+      "fxPnlInr": null,
+      "fxEstimated": false,
+      "pricedCount": 2,
+      "unpricedCount": 1,
+      "costKnownCount": 2,
+      "unknownCostCount": 0,
+      "usdExposureInr": 0,
+      "incomplete": false
+    },
+    "openPnl": {
+      "holdings": [
+        {
+          "key": "NSE:COST",
+          "label": "COST",
+          "name": "COST",
+          "value": 200,
+          "lots": 1
+        },
+        {
+          "key": "NSE:JPL",
+          "label": "JPL",
+          "name": "Synthetic",
+          "value": 120,
+          "lots": 1
+        }
+      ],
+      "total": 320,
+      "excluded": 1
+    },
+    "realised": {
+      "months": [
+        {
+          "key": "2026-02",
+          "label": "Feb '26",
+          "value": 900,
+          "lots": 4
+        }
+      ],
+      "years": [
+        {
+          "key": "2026",
+          "label": "2026",
+          "value": 900,
+          "lots": 4
+        }
+      ],
+      "total": 900,
+      "undated": 0,
+      "unscoreable": 0,
+      "fxExcluded": 0
+    },
+    "history": [
+      {
+        "key": "NSE:JPL|manual",
+        "ticker": "JPL",
+        "name": "Synthetic",
+        "sector": "",
+        "market": "NSE",
+        "currency": "INR",
+        "source": "manual",
+        "sourceLabel": "Manual",
+        "lots": [
+          {
+            "stock": {
+              "ticker": "JPL",
+              "stockName": "Synthetic",
+              "entryDate": "2026-02-02",
+              "status": "Active",
+              "market": "NSE",
+              "currency": "INR",
+              "entryPrice": 100,
+              "quantity": 6,
+              "cmp": 120,
+              "lotId": "L",
+              "tradeId": "T1",
+              "weekHigh52": 130
+            },
+            "index": 0,
+            "ref": "NSE:JPL#0",
+            "counted": true,
+            "isOpen": true,
+            "costNative": 600,
+            "resultNative": 120,
+            "resultInr": 120,
+            "valueInr": 720,
+            "entryIso": "2026-02-02",
+            "exitIso": null
+          },
+          {
+            "stock": {
+              "ticker": "JPL",
+              "stockName": "Synthetic",
+              "entryDate": "2026-02-02",
+              "status": "Sold Profit",
+              "market": "NSE",
+              "currency": "INR",
+              "entryPrice": 100,
+              "quantity": 4,
+              "cmp": 120,
+              "tradeId": "T1",
+              "weekHigh52": 130,
+              "parentLotId": "L",
+              "exitPrice": 130,
+              "exitDate": "2026-02-05"
+            },
+            "index": 1,
+            "ref": "NSE:JPL#1",
+            "counted": true,
+            "isOpen": false,
+            "costNative": 400,
+            "resultNative": 120,
+            "resultInr": 120,
+            "valueInr": null,
+            "entryIso": "2026-02-02",
+            "exitIso": "2026-02-05"
+          }
+        ],
+        "status": "partial",
+        "heldQty": 6,
+        "soldQty": 4,
+        "countedLots": 2,
+        "unknownCostLots": 0,
+        "unknownResultLots": 0,
+        "avgBuy": 100,
+        "price": 120,
+        "fx": 1,
+        "investedInr": 1000,
+        "marketValueInr": 720,
+        "realisedNative": 120,
+        "unrealisedNative": 120,
+        "totalNative": 240,
+        "realisedInr": 120,
+        "unrealisedInr": 120,
+        "totalInr": 240,
+        "firstEntryIso": "2026-02-02",
+        "lastExitIso": "2026-02-05"
+      },
+      {
+        "key": "NSE:STALE|zerodha",
+        "ticker": "STALE",
+        "name": "COST",
+        "sector": "",
+        "market": "NSE",
+        "currency": "INR",
+        "source": "zerodha",
+        "sourceLabel": "Zerodha",
+        "lots": [
+          {
+            "stock": {
+              "ticker": "STALE",
+              "stockName": "COST",
+              "entryDate": "",
+              "entryPrice": 100,
+              "costKnown": true,
+              "cmp": 0,
+              "market": "NSE",
+              "currency": "INR",
+              "quantity": 10,
+              "status": "Active",
+              "broker": {
+                "provider": "zerodha",
+                "connectionId": "fixture",
+                "key": "zerodha:fixture:I",
+                "instrumentId": "S",
+                "exchange": "NSE",
+                "source": "holding",
+                "quantity": 10,
+                "averagePrice": 100,
+                "costKnown": true,
+                "priceKnown": false,
+                "lastPriceAsOf": "2026-02-06T06:00:00Z",
+                "acquisitionDateKnown": false,
+                "snapshotState": "present",
+                "lastSyncedAt": "2026-02-06T06:00:00Z"
+              }
+            },
+            "index": 2,
+            "ref": "NSE:STALE#0",
+            "counted": true,
+            "isOpen": true,
+            "costNative": 1000,
+            "resultNative": null,
+            "resultInr": null,
+            "valueInr": null,
+            "entryIso": null,
+            "exitIso": null
+          }
+        ],
+        "status": "open",
+        "heldQty": 10,
+        "soldQty": 0,
+        "countedLots": 1,
+        "unknownCostLots": 0,
+        "unknownResultLots": 0,
+        "avgBuy": 100,
+        "price": null,
+        "fx": 1,
+        "investedInr": 1000,
+        "marketValueInr": null,
+        "realisedNative": null,
+        "unrealisedNative": null,
+        "totalNative": null,
+        "realisedInr": null,
+        "unrealisedInr": null,
+        "totalInr": null,
+        "firstEntryIso": null,
+        "lastExitIso": null
+      },
+      {
+        "key": "NSE:REVIEW|manual",
+        "ticker": "REVIEW",
+        "name": "Synthetic",
+        "sector": "",
+        "market": "NSE",
+        "currency": "INR",
+        "source": "manual",
+        "sourceLabel": "Manual",
+        "lots": [
+          {
+            "stock": {
+              "ticker": "REVIEW",
+              "stockName": "Synthetic",
+              "entryDate": "2026-02-02",
+              "status": "Active",
+              "market": "NSE",
+              "currency": "INR",
+              "entryPrice": 100,
+              "quantity": 10,
+              "cmp": 120,
+              "lotId": "L",
+              "weekHigh52": 130
+            },
+            "index": 3,
+            "ref": "NSE:REVIEW#0",
+            "counted": false,
+            "exclusion": "Needs reconciliation: unlinked partial sale overlap, remaining quantity unknown",
+            "isOpen": true,
+            "costNative": null,
+            "resultNative": null,
+            "resultInr": null,
+            "valueInr": null,
+            "entryIso": "2026-02-02",
+            "exitIso": null
+          },
+          {
+            "stock": {
+              "ticker": "REVIEW",
+              "stockName": "Synthetic",
+              "entryDate": "2026-02-02",
+              "status": "Sold Profit",
+              "market": "NSE",
+              "currency": "INR",
+              "entryPrice": 100,
+              "quantity": 4,
+              "cmp": 120,
+              "weekHigh52": 130,
+              "exitPrice": 130,
+              "exitDate": "2026-02-05"
+            },
+            "index": 4,
+            "ref": "NSE:REVIEW#1",
+            "counted": true,
+            "isOpen": false,
+            "costNative": 400,
+            "resultNative": 120,
+            "resultInr": 120,
+            "valueInr": null,
+            "entryIso": "2026-02-02",
+            "exitIso": "2026-02-05"
+          }
+        ],
+        "status": "review",
+        "heldQty": 0,
+        "soldQty": 4,
+        "countedLots": 1,
+        "unknownCostLots": 0,
+        "unknownResultLots": 0,
+        "avgBuy": 100,
+        "price": null,
+        "fx": 1,
+        "investedInr": 400,
+        "marketValueInr": null,
+        "realisedNative": 120,
+        "unrealisedNative": null,
+        "totalNative": 120,
+        "realisedInr": 120,
+        "unrealisedInr": null,
+        "totalInr": 120,
+        "firstEntryIso": "2026-02-02",
+        "lastExitIso": "2026-02-05"
+      },
+      {
+        "key": "NSE:OVER|manual",
+        "ticker": "OVER",
+        "name": "Synthetic",
+        "sector": "",
+        "market": "NSE",
+        "currency": "INR",
+        "source": "manual",
+        "sourceLabel": "Manual",
+        "lots": [
+          {
+            "stock": {
+              "ticker": "OVER",
+              "stockName": "Synthetic",
+              "entryDate": "2026-02-02",
+              "status": "Active",
+              "market": "NSE",
+              "currency": "INR",
+              "entryPrice": 100,
+              "quantity": 10,
+              "cmp": 120,
+              "lotId": "L",
+              "tradeId": "T1",
+              "weekHigh52": 130
+            },
+            "index": 5,
+            "ref": "NSE:OVER#0",
+            "counted": false,
+            "exclusion": "Needs reconciliation: linked sales exceed the opening quantity",
+            "isOpen": true,
+            "costNative": null,
+            "resultNative": null,
+            "resultInr": null,
+            "valueInr": null,
+            "entryIso": "2026-02-02",
+            "exitIso": null
+          },
+          {
+            "stock": {
+              "ticker": "OVER",
+              "stockName": "Synthetic",
+              "entryDate": "2026-02-02",
+              "status": "Sold Profit",
+              "market": "NSE",
+              "currency": "INR",
+              "entryPrice": 100,
+              "quantity": 12,
+              "cmp": 120,
+              "tradeId": "T1",
+              "weekHigh52": 130,
+              "parentLotId": "L",
+              "exitPrice": 130,
+              "exitDate": "2026-02-05"
+            },
+            "index": 6,
+            "ref": "NSE:OVER#1",
+            "counted": true,
+            "isOpen": false,
+            "costNative": 1200,
+            "resultNative": 360,
+            "resultInr": 360,
+            "valueInr": null,
+            "entryIso": "2026-02-02",
+            "exitIso": "2026-02-05"
+          }
+        ],
+        "status": "review",
+        "heldQty": 0,
+        "soldQty": 12,
+        "countedLots": 1,
+        "unknownCostLots": 0,
+        "unknownResultLots": 0,
+        "avgBuy": 100,
+        "price": null,
+        "fx": 1,
+        "investedInr": 1200,
+        "marketValueInr": null,
+        "realisedNative": 360,
+        "unrealisedNative": null,
+        "totalNative": 360,
+        "realisedInr": 360,
+        "unrealisedInr": null,
+        "totalInr": 360,
+        "firstEntryIso": "2026-02-02",
+        "lastExitIso": "2026-02-05"
+      },
+      {
+        "key": "NSE:COST|zerodha",
+        "ticker": "COST",
+        "name": "COST",
+        "sector": "",
+        "market": "NSE",
+        "currency": "INR",
+        "source": "zerodha",
+        "sourceLabel": "Zerodha",
+        "lots": [
+          {
+            "stock": {
+              "ticker": "COST",
+              "stockName": "COST",
+              "entryDate": "",
+              "entryPrice": 100,
+              "costKnown": true,
+              "cmp": 120,
+              "market": "NSE",
+              "currency": "INR",
+              "quantity": 10,
+              "status": "Active",
+              "broker": {
+                "provider": "zerodha",
+                "connectionId": "fixture",
+                "key": "zerodha:fixture:I",
+                "instrumentId": "I",
+                "exchange": "NSE",
+                "source": "holding",
+                "quantity": 10,
+                "averagePrice": 100,
+                "costKnown": true,
+                "priceKnown": true,
+                "lastPriceAsOf": "2026-02-06T06:00:00Z",
+                "acquisitionDateKnown": false,
+                "snapshotState": "present",
+                "lastSyncedAt": "2026-02-06T06:00:00Z"
+              }
+            },
+            "index": 7,
+            "ref": "NSE:COST#0",
+            "counted": true,
+            "isOpen": true,
+            "costNative": 1000,
+            "resultNative": 200,
+            "resultInr": 200,
+            "valueInr": 1200,
+            "entryIso": null,
+            "exitIso": null
+          }
+        ],
+        "status": "open",
+        "heldQty": 10,
+        "soldQty": 0,
+        "countedLots": 1,
+        "unknownCostLots": 0,
+        "unknownResultLots": 0,
+        "avgBuy": 100,
+        "price": 120,
+        "fx": 1,
+        "investedInr": 1000,
+        "marketValueInr": 1200,
+        "realisedNative": null,
+        "unrealisedNative": 200,
+        "totalNative": 200,
+        "realisedInr": null,
+        "unrealisedInr": 200,
+        "totalInr": 200,
+        "firstEntryIso": null,
+        "lastExitIso": null
+      },
+      {
+        "key": "NSE:FULL|manual",
+        "ticker": "FULL",
+        "name": "Synthetic",
+        "sector": "",
+        "market": "NSE",
+        "currency": "INR",
+        "source": "manual",
+        "sourceLabel": "Manual",
+        "lots": [
+          {
+            "stock": {
+              "ticker": "FULL",
+              "stockName": "Synthetic",
+              "entryDate": "2026-02-02",
+              "status": "Active",
+              "market": "NSE",
+              "currency": "INR",
+              "entryPrice": 100,
+              "quantity": 10,
+              "cmp": 120,
+              "lotId": "L",
+              "tradeId": "T1",
+              "weekHigh52": 130
+            },
+            "index": 8,
+            "ref": "NSE:FULL#0",
+            "counted": false,
+            "exclusion": "Open copy of a lot recorded as sold",
+            "isOpen": true,
+            "costNative": null,
+            "resultNative": null,
+            "resultInr": null,
+            "valueInr": null,
+            "entryIso": "2026-02-02",
+            "exitIso": null
+          },
+          {
+            "stock": {
+              "ticker": "FULL",
+              "stockName": "Synthetic",
+              "entryDate": "2026-02-02",
+              "status": "Sold Profit",
+              "market": "NSE",
+              "currency": "INR",
+              "entryPrice": 100,
+              "quantity": 10,
+              "cmp": 120,
+              "tradeId": "T1",
+              "weekHigh52": 130,
+              "parentLotId": "L",
+              "exitPrice": 130,
+              "exitDate": "2026-02-05"
+            },
+            "index": 9,
+            "ref": "NSE:FULL#1",
+            "counted": true,
+            "isOpen": false,
+            "costNative": 1000,
+            "resultNative": 300,
+            "resultInr": 300,
+            "valueInr": null,
+            "entryIso": "2026-02-02",
+            "exitIso": "2026-02-05"
+          }
+        ],
+        "status": "closed",
+        "heldQty": 0,
+        "soldQty": 10,
+        "countedLots": 1,
+        "unknownCostLots": 0,
+        "unknownResultLots": 0,
+        "avgBuy": 100,
+        "price": null,
+        "fx": 1,
+        "investedInr": 1000,
+        "marketValueInr": null,
+        "realisedNative": 300,
+        "unrealisedNative": null,
+        "totalNative": 300,
+        "realisedInr": 300,
+        "unrealisedInr": null,
+        "totalInr": 300,
+        "firstEntryIso": "2026-02-02",
+        "lastExitIso": "2026-02-05"
+      }
+    ]
+  }
+}

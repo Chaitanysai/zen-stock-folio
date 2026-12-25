@@ -1,0 +1,45 @@
+{
+  "phase": "10.9H-stage1",
+  "finding": "H02",
+  "title": "Duplicate summary evidence and import order change unresolved quantity",
+  "priority": "P1",
+  "status": "CONFIRMED",
+  "summary": "The reconciliation model stores evidence as optional fields on PortfolioStock rows and deduplicates by a partial record key. Evidence that is not in the key (statementControl, statementEvidence) cannot influence deduplication, and the corroboration rule requires statementEvidence.length === 1. Identical statement sets therefore resolve the same 144-unit HEROMOTORS opening to 0 or 144 unresolved units depending on which copy was admitted first.",
+  "reproduction": {
+    "source": "docs/audits/phase10.9g-stage3/INDEPENDENT-ACCEPTANCE.md table under P1 'The order of equivalent summary evidence still changes reconciliation'",
+    "orders": ["Z I C D", "Z D C I"],
+    "identicalEconomics": true,
+    "difference": { "confirmedUnits": 0, "confirmedUnitsBoth": 346, "unresolvedUnits": 144, "unresolvedUnitsBothForOneOrder": 0 },
+    "corroboration": "fresh-ZCIC-Reconciled.csv and fresh-ZICI-Reconciled.csv have zero summary-unresolved rows; retry-ZDCI-Reconciled.csv has one summary-open-unresolved HEROMOTORS 144-unit row with reason 'duplicate opening evidence'."
+  },
+  "firstDivergence": {
+    "file": "src/lib/portfolio/positions.ts",
+    "function": "findDuplicateImports (lines 499-573) and reconcileLots (lines 203-287, 450-469)",
+    "recordKey": "lines 180-199: sourceOf | buyKey | isin | fill ids | statementBasis-specific fields | statementId | orderId | status | exitPrice | exitDate | currency | costKnown | open-balance fields | lotId | parentLotId",
+    "notInRecordKey": ["statementControl", "statementEvidence", "statementFingerprint", "statementPnl"]
+  },
+  "mechanism": [
+    "parseStatementSheets (statementImport.ts lines 618-680) emits one summary-open-unresolved row carrying statementEvidence; the detail row is spliced out when observations disagree or are missing.",
+    "statementPreview (lines 755-771) maps the unresolved lot to a PortfolioStock with statementBasis summary-open-unresolved and the nested statementEvidence array.",
+    "findDuplicateImports compares rows with recordKey, which contains statementBasis but not statementControl or statementEvidence. The unresolved summary and the confirmed open-balance row therefore never collide and both survive admission. A second identical summary row collides and is skipped.",
+    "reconcileLots excludes summary-unresolved rows at line 226 and counts open-balance rows through the fillless record key; when two rows share recordKey only the first index survives.",
+    "The corroboration pass (lines 450-469) turns summary-unresolved into summary-corroborated only if statementEvidence.length === 1 and an active open-balance row matches quantity, cost, value, asOf and PnL plus statementControl equality via the evidence mark.",
+    "With a duplicate summary (D) the statementEvidence array carries both Scrip Level and duplicate observations, so length is greater than one and corroboration never fires.",
+    "The admitted row set and the evidence length depend on which copy arrived first, and that first copy is chosen by array order, not by a deterministic evidence rule."
+  ],
+  "evidenceClasses": {
+    "duplicateTransactionRecord": "Different rows with the same execution/trade/week identity — handled by fillKey.",
+    "duplicateStatementFile": "Same file twice — fillless recordKey (exact) or fillKey (identified).",
+    "corroboratingStatementEvidence": "Scrip Level summary that agrees with Trade Level detail — stored in statementEvidence and compared with the length-1 rule.",
+    "openingBalanceSnapshot": "Trade Level closing balance at a date — statementBasis open-balance with statementControl and statementAsOf.",
+    "historicalPositionSummary": "Scrip Level aggregate — value and PnL are aggregate observations, never a position.",
+    "transactionHistory": "Realised rows — trade section rows; may supply statementControl binding."
+  },
+  "interchangeabilityError": "The model treats the first admitted row for a balance as authoritative for both economic identity (recordKey) and provenance (statementEvidence/statementControl). It uses row-shape presence rather than an evidence-merge rule. Corroboration is an all-or-nothing check on a length-1 array, so duplicate evidence converts a corroborable state into an unresolved state.",
+  "hasPersistentLedger": false,
+  "ledgerDescription": "There is no persistent evidence ledger. Evidence is nested in one PortfolioStock row and is lost or preserved only by that row's admission.",
+  "why144Disappears": "In the order where the complete Trade Level detail is admitted before the Scrip Level summary, the detail's open-balance row is in activeIndexes and the summary gets corroborated or skipped. In the opposite order, the summary admitted first lacks a matching control (or carries evidence of length > 1 once the duplicate Scrip row is parsed), so reconcileLots leaves it in summary-unresolved and excludes it from confirmed totals. Market value and confirmed units are unaffected because the open-balance row is also absent in that order.",
+  "expectedUnderApprovedPolicy": "Given the complete sequence contains both statements, the one 144-unit balance is confirmed once at 21,951.36 cost and 14,561.28 market with 0 unresolved. Given only an incomplete statement (summary alone), the row is reported unresolved at 144 with zero confirmed contribution. No order should produce both a confirmed balance, a corroborated summary and an unresolved 144 at once.",
+  "architecturalCause": "Identity, evidence and economic projection are conflated on one mutable row. The duplicate key is a projection of selected fields (recordKey) and therefore silently drops source evidence; the corroboration rule is a scalar length test on an array attached to a single row. Deterministic reconciliation needs an evidence ledger keyed by scoped balance identity with a merge rule that is a function of the whole observation set.",
+  "confidence": "CONFIRMED for the Stage 3 reproductions and the direct pipeline probe. The exact per-order internal state differs between the Stage 3 browser path and the headless parser probe, but both reproduce order dependence through the same key and length-1 functions."
+}

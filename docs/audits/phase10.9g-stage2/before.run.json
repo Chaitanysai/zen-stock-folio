@@ -1,0 +1,5 @@
+{
+  "ms": 5179,
+  "exit": 1,
+  "command": "node node_modules/vitest/vitest.mjs run --no-cache --maxWorkers=2 --reporter=verbose src/lib/statement109d.test.ts -t \"G-E0\""
+}

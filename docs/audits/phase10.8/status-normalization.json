@@ -1,0 +1,310 @@
+{
+  "testedCount": 28,
+  "rows": [
+    {
+      "raw": "Active",
+      "ok": true,
+      "status": "Active",
+      "direction": "BUY",
+      "lifecycle": "ACTIVE",
+      "isOpen": true,
+      "isClosed": false,
+      "label": "Open"
+    },
+    {
+      "raw": "  active  ",
+      "ok": true,
+      "status": "Active",
+      "direction": "BUY",
+      "lifecycle": "ACTIVE",
+      "isOpen": true,
+      "isClosed": false,
+      "label": "Open"
+    },
+    {
+      "raw": "OPEN",
+      "ok": true,
+      "status": "Active",
+      "direction": "BUY",
+      "lifecycle": "ACTIVE",
+      "isOpen": true,
+      "isClosed": false,
+      "label": "Open"
+    },
+    {
+      "raw": "Holding",
+      "ok": true,
+      "status": "Active",
+      "direction": "BUY",
+      "lifecycle": "ACTIVE",
+      "isOpen": true,
+      "isClosed": false,
+      "label": "Open"
+    },
+    {
+      "raw": "Sold",
+      "ok": true,
+      "status": "Sold",
+      "direction": "SELL",
+      "lifecycle": "CLOSED",
+      "isOpen": false,
+      "isClosed": true,
+      "label": "Closed"
+    },
+    {
+      "raw": "Closed",
+      "ok": true,
+      "status": "Sold",
+      "direction": "SELL",
+      "lifecycle": "CLOSED",
+      "isOpen": false,
+      "isClosed": true,
+      "label": "Closed"
+    },
+    {
+      "raw": "Exited",
+      "ok": true,
+      "status": "Sold",
+      "direction": "SELL",
+      "lifecycle": "CLOSED",
+      "isOpen": false,
+      "isClosed": true,
+      "label": "Closed"
+    },
+    {
+      "raw": "Sold Profit",
+      "ok": true,
+      "status": "Sold Profit",
+      "direction": "SELL",
+      "lifecycle": "CLOSED",
+      "isOpen": false,
+      "isClosed": true,
+      "label": "Closed · profit"
+    },
+    {
+      "raw": "Sold Loss",
+      "ok": true,
+      "status": "Sold Loss",
+      "direction": "SELL",
+      "lifecycle": "CLOSED",
+      "isOpen": false,
+      "isClosed": true,
+      "label": "Closed · loss"
+    },
+    {
+      "raw": "Sold Flat",
+      "ok": true,
+      "status": "Sold",
+      "direction": "SELL",
+      "lifecycle": "CLOSED",
+      "isOpen": false,
+      "isClosed": true,
+      "label": "Closed"
+    },
+    {
+      "raw": "VOID",
+      "ok": false,
+      "status": null,
+      "direction": "UNKNOWN",
+      "lifecycle": "INVALID",
+      "isOpen": false,
+      "isClosed": false,
+      "label": "Invalid status"
+    },
+    {
+      "raw": "voided",
+      "ok": false,
+      "status": null,
+      "direction": "UNKNOWN",
+      "lifecycle": "INVALID",
+      "isOpen": false,
+      "isClosed": false,
+      "label": "Invalid status"
+    },
+    {
+      "raw": "Cancelled",
+      "ok": false,
+      "status": null,
+      "direction": "UNKNOWN",
+      "lifecycle": "CANCELLED",
+      "isOpen": false,
+      "isClosed": false,
+      "label": "Cancelled"
+    },
+    {
+      "raw": "canceled",
+      "ok": false,
+      "status": null,
+      "direction": "UNKNOWN",
+      "lifecycle": "CANCELLED",
+      "isOpen": false,
+      "isClosed": false,
+      "label": "Cancelled"
+    },
+    {
+      "raw": "Rejected",
+      "ok": false,
+      "status": null,
+      "direction": "UNKNOWN",
+      "lifecycle": "REJECTED",
+      "isOpen": false,
+      "isClosed": false,
+      "label": "Rejected"
+    },
+    {
+      "raw": "Reversed",
+      "ok": false,
+      "status": null,
+      "direction": "UNKNOWN",
+      "lifecycle": "REVERSED",
+      "isOpen": false,
+      "isClosed": false,
+      "label": "Reversed"
+    },
+    {
+      "raw": "trade reversal",
+      "ok": false,
+      "status": null,
+      "direction": "UNKNOWN",
+      "lifecycle": "REVERSED",
+      "isOpen": false,
+      "isClosed": false,
+      "label": "Reversed"
+    },
+    {
+      "raw": "Pending",
+      "ok": false,
+      "status": null,
+      "direction": "UNKNOWN",
+      "lifecycle": "PENDING",
+      "isOpen": false,
+      "isClosed": false,
+      "label": "Pending"
+    },
+    {
+      "raw": "Processing",
+      "ok": false,
+      "status": null,
+      "direction": "UNKNOWN",
+      "lifecycle": "PENDING",
+      "isOpen": false,
+      "isClosed": false,
+      "label": "Pending"
+    },
+    {
+      "raw": "Failed",
+      "ok": false,
+      "status": null,
+      "direction": "UNKNOWN",
+      "lifecycle": "INVALID",
+      "isOpen": false,
+      "isClosed": false,
+      "label": "Invalid status"
+    },
+    {
+      "raw": "Error",
+      "ok": false,
+      "status": null,
+      "direction": "UNKNOWN",
+      "lifecycle": "INVALID",
+      "isOpen": false,
+      "isClosed": false,
+      "label": "Invalid status"
+    },
+    {
+      "raw": "",
+      "ok": false,
+      "status": null,
+      "direction": "UNKNOWN",
+      "lifecycle": "INVALID",
+      "isOpen": false,
+      "isClosed": false,
+      "label": "Invalid status"
+    },
+    {
+      "raw": "   ",
+      "ok": false,
+      "status": null,
+      "direction": "UNKNOWN",
+      "lifecycle": "INVALID",
+      "isOpen": false,
+      "isClosed": false,
+      "label": "Invalid status"
+    },
+    {
+      "raw": "not sold",
+      "ok": false,
+      "status": null,
+      "direction": "UNKNOWN",
+      "lifecycle": "INVALID",
+      "isOpen": false,
+      "isClosed": false,
+      "label": "Invalid status"
+    },
+    {
+      "raw": "profitless",
+      "ok": false,
+      "status": null,
+      "direction": "UNKNOWN",
+      "lifecycle": "INVALID",
+      "isOpen": false,
+      "isClosed": false,
+      "label": "Invalid status"
+    },
+    {
+      "raw": "sold profitless",
+      "ok": false,
+      "status": null,
+      "direction": "UNKNOWN",
+      "lifecycle": "INVALID",
+      "isOpen": false,
+      "isClosed": false,
+      "label": "Invalid status"
+    },
+    {
+      "raw": "active void",
+      "ok": false,
+      "status": null,
+      "direction": "UNKNOWN",
+      "lifecycle": "INVALID",
+      "isOpen": false,
+      "isClosed": false,
+      "label": "Invalid status"
+    },
+    {
+      "raw": "UNKNOWN",
+      "ok": false,
+      "status": null,
+      "direction": "UNKNOWN",
+      "lifecycle": "INVALID",
+      "isOpen": false,
+      "isClosed": false,
+      "label": "Invalid status"
+    }
+  ],
+  "allInvalidZeroExposure": true,
+  "contradictoryProfitLossFinding": {
+    "errors": [],
+    "parsedStatuses": [
+      {
+        "ticker": "CONTRAP",
+        "entry": 100,
+        "exit": 80,
+        "status": "Sold Profit"
+      },
+      {
+        "ticker": "CONTRAL",
+        "entry": 100,
+        "exit": 120,
+        "status": "Sold Loss"
+      }
+    ],
+    "defected": true
+  },
+  "syncPlanVoidBreakEvenFinding": {
+    "evenRowStatus": "Sold Profit",
+    "voidedRowStatusAfterSync": "Sold Profit",
+    "defectedBreakEven": true,
+    "defectedVoidOverwrite": true
+  }
+}

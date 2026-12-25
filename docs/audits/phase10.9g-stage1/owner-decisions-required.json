@@ -1,0 +1,9 @@
+{
+  "now": "Review diagnosis and authorize a separately scoped Stage 2 before any implementation.",
+  "beforePersistentChanges": [
+    "Approve provenance storage only if existing fields cannot prove exact membership and backward compatibility.",
+    "Confirm policy for indistinguishable file accounts or conflicting same-period observations. Default proposed review without automatic selection.",
+    "Confirm supported amount and direction labels for unfamiliar layouts. Default proposed quarantine."
+  ],
+  "separate": "Any remediation of existing portfolio data requires separate source-backed authorization. No changes made."
+}

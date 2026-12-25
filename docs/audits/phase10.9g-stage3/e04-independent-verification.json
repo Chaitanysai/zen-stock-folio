@@ -1,0 +1,2227 @@
+{
+  "original": {
+    "all": [
+      194,
+      264
+    ],
+    "required": [
+      162,
+      228
+    ],
+    "paired": [
+      96,
+      96
+    ],
+    "exceptions": [
+      {
+        "name": "SaleValue",
+        "reverse": false,
+        "headers": [
+          "Ticker",
+          "Stock Name",
+          "Entry Price",
+          "CMP",
+          "Quantity",
+          "ISIN",
+          "SaleValue"
+        ],
+        "values": [
+          "RELIANCE",
+          "Reliance",
+          83,
+          90,
+          3,
+          "INE002A01018",
+          291
+        ],
+        "want": "ambiguous",
+        "route": "ambiguous",
+        "blocked": false,
+        "open": 0,
+        "rows": 1,
+        "status": "Sold Profit",
+        "proceeds": 291,
+        "pass": false
+      },
+      {
+        "name": "SaleValue",
+        "reverse": true,
+        "headers": [
+          "SaleValue",
+          "ISIN",
+          "Quantity",
+          "CMP",
+          "Entry Price",
+          "Stock Name",
+          "Ticker"
+        ],
+        "values": [
+          291,
+          "INE002A01018",
+          3,
+          90,
+          83,
+          "Reliance",
+          "RELIANCE"
+        ],
+        "want": "ambiguous",
+        "route": "ambiguous",
+        "blocked": false,
+        "open": 0,
+        "rows": 1,
+        "status": "Sold Profit",
+        "proceeds": 291,
+        "pass": false
+      },
+      {
+        "name": "Sale Value",
+        "reverse": false,
+        "headers": [
+          "Ticker",
+          "Stock Name",
+          "Entry Price",
+          "CMP",
+          "Quantity",
+          "ISIN",
+          "Sale Value"
+        ],
+        "values": [
+          "RELIANCE",
+          "Reliance",
+          83,
+          90,
+          3,
+          "INE002A01018",
+          291
+        ],
+        "want": "ambiguous",
+        "route": "ambiguous",
+        "blocked": false,
+        "open": 0,
+        "rows": 1,
+        "status": "Sold Profit",
+        "proceeds": 291,
+        "pass": false
+      },
+      {
+        "name": "Sale Value",
+        "reverse": true,
+        "headers": [
+          "Sale Value",
+          "ISIN",
+          "Quantity",
+          "CMP",
+          "Entry Price",
+          "Stock Name",
+          "Ticker"
+        ],
+        "values": [
+          291,
+          "INE002A01018",
+          3,
+          90,
+          83,
+          "Reliance",
+          "RELIANCE"
+        ],
+        "want": "ambiguous",
+        "route": "ambiguous",
+        "blocked": false,
+        "open": 0,
+        "rows": 1,
+        "status": "Sold Profit",
+        "proceeds": 291,
+        "pass": false
+      },
+      {
+        "name": "SALEVALUE",
+        "reverse": false,
+        "headers": [
+          "Ticker",
+          "Stock Name",
+          "Entry Price",
+          "CMP",
+          "Quantity",
+          "ISIN",
+          "SALEVALUE"
+        ],
+        "values": [
+          "RELIANCE",
+          "Reliance",
+          83,
+          90,
+          3,
+          "INE002A01018",
+          291
+        ],
+        "want": "ambiguous",
+        "route": "ambiguous",
+        "blocked": false,
+        "open": 0,
+        "rows": 1,
+        "status": "Sold Profit",
+        "proceeds": 291,
+        "pass": false
+      },
+      {
+        "name": "SALEVALUE",
+        "reverse": true,
+        "headers": [
+          "SALEVALUE",
+          "ISIN",
+          "Quantity",
+          "CMP",
+          "Entry Price",
+          "Stock Name",
+          "Ticker"
+        ],
+        "values": [
+          291,
+          "INE002A01018",
+          3,
+          90,
+          83,
+          "Reliance",
+          "RELIANCE"
+        ],
+        "want": "ambiguous",
+        "route": "ambiguous",
+        "blocked": false,
+        "open": 0,
+        "rows": 1,
+        "status": "Sold Profit",
+        "proceeds": 291,
+        "pass": false
+      },
+      {
+        "name": "sale_value",
+        "reverse": false,
+        "headers": [
+          "Ticker",
+          "Stock Name",
+          "Entry Price",
+          "CMP",
+          "Quantity",
+          "ISIN",
+          "sale_value"
+        ],
+        "values": [
+          "RELIANCE",
+          "Reliance",
+          83,
+          90,
+          3,
+          "INE002A01018",
+          291
+        ],
+        "want": "ambiguous",
+        "route": "ambiguous",
+        "blocked": false,
+        "open": 0,
+        "rows": 1,
+        "status": "Sold Profit",
+        "proceeds": 291,
+        "pass": false
+      },
+      {
+        "name": "sale_value",
+        "reverse": true,
+        "headers": [
+          "sale_value",
+          "ISIN",
+          "Quantity",
+          "CMP",
+          "Entry Price",
+          "Stock Name",
+          "Ticker"
+        ],
+        "values": [
+          291,
+          "INE002A01018",
+          3,
+          90,
+          83,
+          "Reliance",
+          "RELIANCE"
+        ],
+        "want": "ambiguous",
+        "route": "ambiguous",
+        "blocked": false,
+        "open": 0,
+        "rows": 1,
+        "status": "Sold Profit",
+        "proceeds": 291,
+        "pass": false
+      },
+      {
+        "name": "Sale Amount",
+        "reverse": false,
+        "headers": [
+          "Ticker",
+          "Stock Name",
+          "Entry Price",
+          "CMP",
+          "Quantity",
+          "ISIN",
+          "Sale Amount"
+        ],
+        "values": [
+          "RELIANCE",
+          "Reliance",
+          83,
+          90,
+          3,
+          "INE002A01018",
+          291
+        ],
+        "want": "ambiguous",
+        "route": "ambiguous",
+        "blocked": false,
+        "open": 0,
+        "rows": 1,
+        "status": "Sold Profit",
+        "proceeds": 291,
+        "pass": false
+      },
+      {
+        "name": "Sale Amount",
+        "reverse": true,
+        "headers": [
+          "Sale Amount",
+          "ISIN",
+          "Quantity",
+          "CMP",
+          "Entry Price",
+          "Stock Name",
+          "Ticker"
+        ],
+        "values": [
+          291,
+          "INE002A01018",
+          3,
+          90,
+          83,
+          "Reliance",
+          "RELIANCE"
+        ],
+        "want": "ambiguous",
+        "route": "ambiguous",
+        "blocked": false,
+        "open": 0,
+        "rows": 1,
+        "status": "Sold Profit",
+        "proceeds": 291,
+        "pass": false
+      },
+      {
+        "name": "Sale / value",
+        "reverse": false,
+        "headers": [
+          "Ticker",
+          "Stock Name",
+          "Entry Price",
+          "CMP",
+          "Quantity",
+          "ISIN",
+          "Sale / value"
+        ],
+        "values": [
+          "RELIANCE",
+          "Reliance",
+          83,
+          90,
+          3,
+          "INE002A01018",
+          291
+        ],
+        "want": "ambiguous",
+        "route": "ambiguous",
+        "blocked": false,
+        "open": 0,
+        "rows": 1,
+        "status": "Sold Profit",
+        "proceeds": 291,
+        "pass": false
+      },
+      {
+        "name": "Sale / value",
+        "reverse": true,
+        "headers": [
+          "Sale / value",
+          "ISIN",
+          "Quantity",
+          "CMP",
+          "Entry Price",
+          "Stock Name",
+          "Ticker"
+        ],
+        "values": [
+          291,
+          "INE002A01018",
+          3,
+          90,
+          83,
+          "Reliance",
+          "RELIANCE"
+        ],
+        "want": "ambiguous",
+        "route": "ambiguous",
+        "blocked": false,
+        "open": 0,
+        "rows": 1,
+        "status": "Sold Profit",
+        "proceeds": 291,
+        "pass": false
+      },
+      {
+        "name": " Sale   VaLuE ",
+        "reverse": false,
+        "headers": [
+          "Ticker",
+          "Stock Name",
+          "Entry Price",
+          "CMP",
+          "Quantity",
+          "ISIN",
+          " Sale   VaLuE "
+        ],
+        "values": [
+          "RELIANCE",
+          "Reliance",
+          83,
+          90,
+          3,
+          "INE002A01018",
+          291
+        ],
+        "want": "ambiguous",
+        "route": "ambiguous",
+        "blocked": false,
+        "open": 0,
+        "rows": 1,
+        "status": "Sold Profit",
+        "proceeds": 291,
+        "pass": false
+      },
+      {
+        "name": " Sale   VaLuE ",
+        "reverse": true,
+        "headers": [
+          " Sale   VaLuE ",
+          "ISIN",
+          "Quantity",
+          "CMP",
+          "Entry Price",
+          "Stock Name",
+          "Ticker"
+        ],
+        "values": [
+          291,
+          "INE002A01018",
+          3,
+          90,
+          83,
+          "Reliance",
+          "RELIANCE"
+        ],
+        "want": "ambiguous",
+        "route": "ambiguous",
+        "blocked": false,
+        "open": 0,
+        "rows": 1,
+        "status": "Sold Profit",
+        "proceeds": 291,
+        "pass": false
+      },
+      {
+        "name": "Sale(Value)",
+        "reverse": false,
+        "headers": [
+          "Ticker",
+          "Stock Name",
+          "Entry Price",
+          "CMP",
+          "Quantity",
+          "ISIN",
+          "Sale(Value)"
+        ],
+        "values": [
+          "RELIANCE",
+          "Reliance",
+          83,
+          90,
+          3,
+          "INE002A01018",
+          291
+        ],
+        "want": "ambiguous",
+        "route": "ambiguous",
+        "blocked": false,
+        "open": 0,
+        "rows": 1,
+        "status": "Sold Profit",
+        "proceeds": 291,
+        "pass": false
+      },
+      {
+        "name": "Sale(Value)",
+        "reverse": true,
+        "headers": [
+          "Sale(Value)",
+          "ISIN",
+          "Quantity",
+          "CMP",
+          "Entry Price",
+          "Stock Name",
+          "Ticker"
+        ],
+        "values": [
+          291,
+          "INE002A01018",
+          3,
+          90,
+          83,
+          "Reliance",
+          "RELIANCE"
+        ],
+        "want": "ambiguous",
+        "route": "ambiguous",
+        "blocked": false,
+        "open": 0,
+        "rows": 1,
+        "status": "Sold Profit",
+        "proceeds": 291,
+        "pass": false
+      },
+      {
+        "name": "SalesValue",
+        "reverse": false,
+        "headers": [
+          "Ticker",
+          "Stock Name",
+          "Entry Price",
+          "CMP",
+          "Quantity",
+          "ISIN",
+          "SalesValue"
+        ],
+        "values": [
+          "RELIANCE",
+          "Reliance",
+          83,
+          90,
+          3,
+          "INE002A01018",
+          291
+        ],
+        "want": "ambiguous",
+        "route": "ambiguous",
+        "blocked": false,
+        "open": 0,
+        "rows": 1,
+        "status": "Sold Profit",
+        "proceeds": 291,
+        "pass": false
+      },
+      {
+        "name": "SalesValue",
+        "reverse": true,
+        "headers": [
+          "SalesValue",
+          "ISIN",
+          "Quantity",
+          "CMP",
+          "Entry Price",
+          "Stock Name",
+          "Ticker"
+        ],
+        "values": [
+          291,
+          "INE002A01018",
+          3,
+          90,
+          83,
+          "Reliance",
+          "RELIANCE"
+        ],
+        "want": "ambiguous",
+        "route": "ambiguous",
+        "blocked": false,
+        "open": 0,
+        "rows": 1,
+        "status": "Sold Profit",
+        "proceeds": 291,
+        "pass": false
+      },
+      {
+        "name": "Sales Value",
+        "reverse": false,
+        "headers": [
+          "Ticker",
+          "Stock Name",
+          "Entry Price",
+          "CMP",
+          "Quantity",
+          "ISIN",
+          "Sales Value"
+        ],
+        "values": [
+          "RELIANCE",
+          "Reliance",
+          83,
+          90,
+          3,
+          "INE002A01018",
+          291
+        ],
+        "want": "ambiguous",
+        "route": "ambiguous",
+        "blocked": false,
+        "open": 0,
+        "rows": 1,
+        "status": "Sold Profit",
+        "proceeds": 291,
+        "pass": false
+      },
+      {
+        "name": "Sales Value",
+        "reverse": true,
+        "headers": [
+          "Sales Value",
+          "ISIN",
+          "Quantity",
+          "CMP",
+          "Entry Price",
+          "Stock Name",
+          "Ticker"
+        ],
+        "values": [
+          291,
+          "INE002A01018",
+          3,
+          90,
+          83,
+          "Reliance",
+          "RELIANCE"
+        ],
+        "want": "ambiguous",
+        "route": "ambiguous",
+        "blocked": false,
+        "open": 0,
+        "rows": 1,
+        "status": "Sold Profit",
+        "proceeds": 291,
+        "pass": false
+      },
+      {
+        "name": "SALESVALUE",
+        "reverse": false,
+        "headers": [
+          "Ticker",
+          "Stock Name",
+          "Entry Price",
+          "CMP",
+          "Quantity",
+          "ISIN",
+          "SALESVALUE"
+        ],
+        "values": [
+          "RELIANCE",
+          "Reliance",
+          83,
+          90,
+          3,
+          "INE002A01018",
+          291
+        ],
+        "want": "ambiguous",
+        "route": "ambiguous",
+        "blocked": false,
+        "open": 0,
+        "rows": 1,
+        "status": "Sold Profit",
+        "proceeds": 291,
+        "pass": false
+      },
+      {
+        "name": "SALESVALUE",
+        "reverse": true,
+        "headers": [
+          "SALESVALUE",
+          "ISIN",
+          "Quantity",
+          "CMP",
+          "Entry Price",
+          "Stock Name",
+          "Ticker"
+        ],
+        "values": [
+          291,
+          "INE002A01018",
+          3,
+          90,
+          83,
+          "Reliance",
+          "RELIANCE"
+        ],
+        "want": "ambiguous",
+        "route": "ambiguous",
+        "blocked": false,
+        "open": 0,
+        "rows": 1,
+        "status": "Sold Profit",
+        "proceeds": 291,
+        "pass": false
+      },
+      {
+        "name": "sales_value",
+        "reverse": false,
+        "headers": [
+          "Ticker",
+          "Stock Name",
+          "Entry Price",
+          "CMP",
+          "Quantity",
+          "ISIN",
+          "sales_value"
+        ],
+        "values": [
+          "RELIANCE",
+          "Reliance",
+          83,
+          90,
+          3,
+          "INE002A01018",
+          291
+        ],
+        "want": "ambiguous",
+        "route": "ambiguous",
+        "blocked": false,
+        "open": 0,
+        "rows": 1,
+        "status": "Sold Profit",
+        "proceeds": 291,
+        "pass": false
+      },
+      {
+        "name": "sales_value",
+        "reverse": true,
+        "headers": [
+          "sales_value",
+          "ISIN",
+          "Quantity",
+          "CMP",
+          "Entry Price",
+          "Stock Name",
+          "Ticker"
+        ],
+        "values": [
+          291,
+          "INE002A01018",
+          3,
+          90,
+          83,
+          "Reliance",
+          "RELIANCE"
+        ],
+        "want": "ambiguous",
+        "route": "ambiguous",
+        "blocked": false,
+        "open": 0,
+        "rows": 1,
+        "status": "Sold Profit",
+        "proceeds": 291,
+        "pass": false
+      },
+      {
+        "name": "Sales Amount",
+        "reverse": false,
+        "headers": [
+          "Ticker",
+          "Stock Name",
+          "Entry Price",
+          "CMP",
+          "Quantity",
+          "ISIN",
+          "Sales Amount"
+        ],
+        "values": [
+          "RELIANCE",
+          "Reliance",
+          83,
+          90,
+          3,
+          "INE002A01018",
+          291
+        ],
+        "want": "ambiguous",
+        "route": "ambiguous",
+        "blocked": false,
+        "open": 0,
+        "rows": 1,
+        "status": "Sold Profit",
+        "proceeds": 291,
+        "pass": false
+      },
+      {
+        "name": "Sales Amount",
+        "reverse": true,
+        "headers": [
+          "Sales Amount",
+          "ISIN",
+          "Quantity",
+          "CMP",
+          "Entry Price",
+          "Stock Name",
+          "Ticker"
+        ],
+        "values": [
+          291,
+          "INE002A01018",
+          3,
+          90,
+          83,
+          "Reliance",
+          "RELIANCE"
+        ],
+        "want": "ambiguous",
+        "route": "ambiguous",
+        "blocked": false,
+        "open": 0,
+        "rows": 1,
+        "status": "Sold Profit",
+        "proceeds": 291,
+        "pass": false
+      },
+      {
+        "name": "Sales / value",
+        "reverse": false,
+        "headers": [
+          "Ticker",
+          "Stock Name",
+          "Entry Price",
+          "CMP",
+          "Quantity",
+          "ISIN",
+          "Sales / value"
+        ],
+        "values": [
+          "RELIANCE",
+          "Reliance",
+          83,
+          90,
+          3,
+          "INE002A01018",
+          291
+        ],
+        "want": "ambiguous",
+        "route": "ambiguous",
+        "blocked": false,
+        "open": 0,
+        "rows": 1,
+        "status": "Sold Profit",
+        "proceeds": 291,
+        "pass": false
+      },
+      {
+        "name": "Sales / value",
+        "reverse": true,
+        "headers": [
+          "Sales / value",
+          "ISIN",
+          "Quantity",
+          "CMP",
+          "Entry Price",
+          "Stock Name",
+          "Ticker"
+        ],
+        "values": [
+          291,
+          "INE002A01018",
+          3,
+          90,
+          83,
+          "Reliance",
+          "RELIANCE"
+        ],
+        "want": "ambiguous",
+        "route": "ambiguous",
+        "blocked": false,
+        "open": 0,
+        "rows": 1,
+        "status": "Sold Profit",
+        "proceeds": 291,
+        "pass": false
+      },
+      {
+        "name": " Sales   VaLuE ",
+        "reverse": false,
+        "headers": [
+          "Ticker",
+          "Stock Name",
+          "Entry Price",
+          "CMP",
+          "Quantity",
+          "ISIN",
+          " Sales   VaLuE "
+        ],
+        "values": [
+          "RELIANCE",
+          "Reliance",
+          83,
+          90,
+          3,
+          "INE002A01018",
+          291
+        ],
+        "want": "ambiguous",
+        "route": "ambiguous",
+        "blocked": false,
+        "open": 0,
+        "rows": 1,
+        "status": "Sold Profit",
+        "proceeds": 291,
+        "pass": false
+      },
+      {
+        "name": " Sales   VaLuE ",
+        "reverse": true,
+        "headers": [
+          " Sales   VaLuE ",
+          "ISIN",
+          "Quantity",
+          "CMP",
+          "Entry Price",
+          "Stock Name",
+          "Ticker"
+        ],
+        "values": [
+          291,
+          "INE002A01018",
+          3,
+          90,
+          83,
+          "Reliance",
+          "RELIANCE"
+        ],
+        "want": "ambiguous",
+        "route": "ambiguous",
+        "blocked": false,
+        "open": 0,
+        "rows": 1,
+        "status": "Sold Profit",
+        "proceeds": 291,
+        "pass": false
+      },
+      {
+        "name": "Sales(Value)",
+        "reverse": false,
+        "headers": [
+          "Ticker",
+          "Stock Name",
+          "Entry Price",
+          "CMP",
+          "Quantity",
+          "ISIN",
+          "Sales(Value)"
+        ],
+        "values": [
+          "RELIANCE",
+          "Reliance",
+          83,
+          90,
+          3,
+          "INE002A01018",
+          291
+        ],
+        "want": "ambiguous",
+        "route": "ambiguous",
+        "blocked": false,
+        "open": 0,
+        "rows": 1,
+        "status": "Sold Profit",
+        "proceeds": 291,
+        "pass": false
+      },
+      {
+        "name": "Sales(Value)",
+        "reverse": true,
+        "headers": [
+          "Sales(Value)",
+          "ISIN",
+          "Quantity",
+          "CMP",
+          "Entry Price",
+          "Stock Name",
+          "Ticker"
+        ],
+        "values": [
+          291,
+          "INE002A01018",
+          3,
+          90,
+          83,
+          "Reliance",
+          "RELIANCE"
+        ],
+        "want": "ambiguous",
+        "route": "ambiguous",
+        "blocked": false,
+        "open": 0,
+        "rows": 1,
+        "status": "Sold Profit",
+        "proceeds": 291,
+        "pass": false
+      },
+      {
+        "name": "SoldValue",
+        "reverse": false,
+        "headers": [
+          "Ticker",
+          "Stock Name",
+          "Entry Price",
+          "CMP",
+          "Quantity",
+          "ISIN",
+          "SoldValue"
+        ],
+        "values": [
+          "RELIANCE",
+          "Reliance",
+          83,
+          90,
+          3,
+          "INE002A01018",
+          291
+        ],
+        "want": "ambiguous",
+        "route": "ambiguous",
+        "blocked": false,
+        "open": 0,
+        "rows": 1,
+        "status": "Sold Profit",
+        "proceeds": 291,
+        "pass": false
+      },
+      {
+        "name": "SoldValue",
+        "reverse": true,
+        "headers": [
+          "SoldValue",
+          "ISIN",
+          "Quantity",
+          "CMP",
+          "Entry Price",
+          "Stock Name",
+          "Ticker"
+        ],
+        "values": [
+          291,
+          "INE002A01018",
+          3,
+          90,
+          83,
+          "Reliance",
+          "RELIANCE"
+        ],
+        "want": "ambiguous",
+        "route": "ambiguous",
+        "blocked": false,
+        "open": 0,
+        "rows": 1,
+        "status": "Sold Profit",
+        "proceeds": 291,
+        "pass": false
+      },
+      {
+        "name": "Sold Value",
+        "reverse": false,
+        "headers": [
+          "Ticker",
+          "Stock Name",
+          "Entry Price",
+          "CMP",
+          "Quantity",
+          "ISIN",
+          "Sold Value"
+        ],
+        "values": [
+          "RELIANCE",
+          "Reliance",
+          83,
+          90,
+          3,
+          "INE002A01018",
+          291
+        ],
+        "want": "ambiguous",
+        "route": "ambiguous",
+        "blocked": false,
+        "open": 0,
+        "rows": 1,
+        "status": "Sold Profit",
+        "proceeds": 291,
+        "pass": false
+      },
+      {
+        "name": "Sold Value",
+        "reverse": true,
+        "headers": [
+          "Sold Value",
+          "ISIN",
+          "Quantity",
+          "CMP",
+          "Entry Price",
+          "Stock Name",
+          "Ticker"
+        ],
+        "values": [
+          291,
+          "INE002A01018",
+          3,
+          90,
+          83,
+          "Reliance",
+          "RELIANCE"
+        ],
+        "want": "ambiguous",
+        "route": "ambiguous",
+        "blocked": false,
+        "open": 0,
+        "rows": 1,
+        "status": "Sold Profit",
+        "proceeds": 291,
+        "pass": false
+      },
+      {
+        "name": "SOLDVALUE",
+        "reverse": false,
+        "headers": [
+          "Ticker",
+          "Stock Name",
+          "Entry Price",
+          "CMP",
+          "Quantity",
+          "ISIN",
+          "SOLDVALUE"
+        ],
+        "values": [
+          "RELIANCE",
+          "Reliance",
+          83,
+          90,
+          3,
+          "INE002A01018",
+          291
+        ],
+        "want": "ambiguous",
+        "route": "ambiguous",
+        "blocked": false,
+        "open": 0,
+        "rows": 1,
+        "status": "Sold Profit",
+        "proceeds": 291,
+        "pass": false
+      },
+      {
+        "name": "SOLDVALUE",
+        "reverse": true,
+        "headers": [
+          "SOLDVALUE",
+          "ISIN",
+          "Quantity",
+          "CMP",
+          "Entry Price",
+          "Stock Name",
+          "Ticker"
+        ],
+        "values": [
+          291,
+          "INE002A01018",
+          3,
+          90,
+          83,
+          "Reliance",
+          "RELIANCE"
+        ],
+        "want": "ambiguous",
+        "route": "ambiguous",
+        "blocked": false,
+        "open": 0,
+        "rows": 1,
+        "status": "Sold Profit",
+        "proceeds": 291,
+        "pass": false
+      },
+      {
+        "name": "sold_value",
+        "reverse": false,
+        "headers": [
+          "Ticker",
+          "Stock Name",
+          "Entry Price",
+          "CMP",
+          "Quantity",
+          "ISIN",
+          "sold_value"
+        ],
+        "values": [
+          "RELIANCE",
+          "Reliance",
+          83,
+          90,
+          3,
+          "INE002A01018",
+          291
+        ],
+        "want": "ambiguous",
+        "route": "ambiguous",
+        "blocked": false,
+        "open": 0,
+        "rows": 1,
+        "status": "Sold Profit",
+        "proceeds": 291,
+        "pass": false
+      },
+      {
+        "name": "sold_value",
+        "reverse": true,
+        "headers": [
+          "sold_value",
+          "ISIN",
+          "Quantity",
+          "CMP",
+          "Entry Price",
+          "Stock Name",
+          "Ticker"
+        ],
+        "values": [
+          291,
+          "INE002A01018",
+          3,
+          90,
+          83,
+          "Reliance",
+          "RELIANCE"
+        ],
+        "want": "ambiguous",
+        "route": "ambiguous",
+        "blocked": false,
+        "open": 0,
+        "rows": 1,
+        "status": "Sold Profit",
+        "proceeds": 291,
+        "pass": false
+      },
+      {
+        "name": "Sold Amount",
+        "reverse": false,
+        "headers": [
+          "Ticker",
+          "Stock Name",
+          "Entry Price",
+          "CMP",
+          "Quantity",
+          "ISIN",
+          "Sold Amount"
+        ],
+        "values": [
+          "RELIANCE",
+          "Reliance",
+          83,
+          90,
+          3,
+          "INE002A01018",
+          291
+        ],
+        "want": "ambiguous",
+        "route": "ambiguous",
+        "blocked": false,
+        "open": 0,
+        "rows": 1,
+        "status": "Sold Profit",
+        "proceeds": 291,
+        "pass": false
+      },
+      {
+        "name": "Sold Amount",
+        "reverse": true,
+        "headers": [
+          "Sold Amount",
+          "ISIN",
+          "Quantity",
+          "CMP",
+          "Entry Price",
+          "Stock Name",
+          "Ticker"
+        ],
+        "values": [
+          291,
+          "INE002A01018",
+          3,
+          90,
+          83,
+          "Reliance",
+          "RELIANCE"
+        ],
+        "want": "ambiguous",
+        "route": "ambiguous",
+        "blocked": false,
+        "open": 0,
+        "rows": 1,
+        "status": "Sold Profit",
+        "proceeds": 291,
+        "pass": false
+      },
+      {
+        "name": "Sold / value",
+        "reverse": false,
+        "headers": [
+          "Ticker",
+          "Stock Name",
+          "Entry Price",
+          "CMP",
+          "Quantity",
+          "ISIN",
+          "Sold / value"
+        ],
+        "values": [
+          "RELIANCE",
+          "Reliance",
+          83,
+          90,
+          3,
+          "INE002A01018",
+          291
+        ],
+        "want": "ambiguous",
+        "route": "ambiguous",
+        "blocked": false,
+        "open": 0,
+        "rows": 1,
+        "status": "Sold Profit",
+        "proceeds": 291,
+        "pass": false
+      },
+      {
+        "name": "Sold / value",
+        "reverse": true,
+        "headers": [
+          "Sold / value",
+          "ISIN",
+          "Quantity",
+          "CMP",
+          "Entry Price",
+          "Stock Name",
+          "Ticker"
+        ],
+        "values": [
+          291,
+          "INE002A01018",
+          3,
+          90,
+          83,
+          "Reliance",
+          "RELIANCE"
+        ],
+        "want": "ambiguous",
+        "route": "ambiguous",
+        "blocked": false,
+        "open": 0,
+        "rows": 1,
+        "status": "Sold Profit",
+        "proceeds": 291,
+        "pass": false
+      },
+      {
+        "name": " Sold   VaLuE ",
+        "reverse": false,
+        "headers": [
+          "Ticker",
+          "Stock Name",
+          "Entry Price",
+          "CMP",
+          "Quantity",
+          "ISIN",
+          " Sold   VaLuE "
+        ],
+        "values": [
+          "RELIANCE",
+          "Reliance",
+          83,
+          90,
+          3,
+          "INE002A01018",
+          291
+        ],
+        "want": "ambiguous",
+        "route": "ambiguous",
+        "blocked": false,
+        "open": 0,
+        "rows": 1,
+        "status": "Sold Profit",
+        "proceeds": 291,
+        "pass": false
+      },
+      {
+        "name": " Sold   VaLuE ",
+        "reverse": true,
+        "headers": [
+          " Sold   VaLuE ",
+          "ISIN",
+          "Quantity",
+          "CMP",
+          "Entry Price",
+          "Stock Name",
+          "Ticker"
+        ],
+        "values": [
+          291,
+          "INE002A01018",
+          3,
+          90,
+          83,
+          "Reliance",
+          "RELIANCE"
+        ],
+        "want": "ambiguous",
+        "route": "ambiguous",
+        "blocked": false,
+        "open": 0,
+        "rows": 1,
+        "status": "Sold Profit",
+        "proceeds": 291,
+        "pass": false
+      },
+      {
+        "name": "Sold(Value)",
+        "reverse": false,
+        "headers": [
+          "Ticker",
+          "Stock Name",
+          "Entry Price",
+          "CMP",
+          "Quantity",
+          "ISIN",
+          "Sold(Value)"
+        ],
+        "values": [
+          "RELIANCE",
+          "Reliance",
+          83,
+          90,
+          3,
+          "INE002A01018",
+          291
+        ],
+        "want": "ambiguous",
+        "route": "ambiguous",
+        "blocked": false,
+        "open": 0,
+        "rows": 1,
+        "status": "Sold Profit",
+        "proceeds": 291,
+        "pass": false
+      },
+      {
+        "name": "Sold(Value)",
+        "reverse": true,
+        "headers": [
+          "Sold(Value)",
+          "ISIN",
+          "Quantity",
+          "CMP",
+          "Entry Price",
+          "Stock Name",
+          "Ticker"
+        ],
+        "values": [
+          291,
+          "INE002A01018",
+          3,
+          90,
+          83,
+          "Reliance",
+          "RELIANCE"
+        ],
+        "want": "ambiguous",
+        "route": "ambiguous",
+        "blocked": false,
+        "open": 0,
+        "rows": 1,
+        "status": "Sold Profit",
+        "proceeds": 291,
+        "pass": false
+      },
+      {
+        "name": "SellValue",
+        "reverse": false,
+        "headers": [
+          "Ticker",
+          "Stock Name",
+          "Entry Price",
+          "CMP",
+          "Quantity",
+          "ISIN",
+          "SellValue"
+        ],
+        "values": [
+          "RELIANCE",
+          "Reliance",
+          83,
+          90,
+          3,
+          "INE002A01018",
+          291
+        ],
+        "want": "ambiguous",
+        "route": "ambiguous",
+        "blocked": false,
+        "open": 0,
+        "rows": 1,
+        "status": "Sold Profit",
+        "proceeds": 291,
+        "pass": false
+      },
+      {
+        "name": "SellValue",
+        "reverse": true,
+        "headers": [
+          "SellValue",
+          "ISIN",
+          "Quantity",
+          "CMP",
+          "Entry Price",
+          "Stock Name",
+          "Ticker"
+        ],
+        "values": [
+          291,
+          "INE002A01018",
+          3,
+          90,
+          83,
+          "Reliance",
+          "RELIANCE"
+        ],
+        "want": "ambiguous",
+        "route": "ambiguous",
+        "blocked": false,
+        "open": 0,
+        "rows": 1,
+        "status": "Sold Profit",
+        "proceeds": 291,
+        "pass": false
+      },
+      {
+        "name": "Sell Value",
+        "reverse": false,
+        "headers": [
+          "Ticker",
+          "Stock Name",
+          "Entry Price",
+          "CMP",
+          "Quantity",
+          "ISIN",
+          "Sell Value"
+        ],
+        "values": [
+          "RELIANCE",
+          "Reliance",
+          83,
+          90,
+          3,
+          "INE002A01018",
+          291
+        ],
+        "want": "ambiguous",
+        "route": "ambiguous",
+        "blocked": false,
+        "open": 0,
+        "rows": 1,
+        "status": "Sold Profit",
+        "proceeds": 291,
+        "pass": false
+      },
+      {
+        "name": "Sell Value",
+        "reverse": true,
+        "headers": [
+          "Sell Value",
+          "ISIN",
+          "Quantity",
+          "CMP",
+          "Entry Price",
+          "Stock Name",
+          "Ticker"
+        ],
+        "values": [
+          291,
+          "INE002A01018",
+          3,
+          90,
+          83,
+          "Reliance",
+          "RELIANCE"
+        ],
+        "want": "ambiguous",
+        "route": "ambiguous",
+        "blocked": false,
+        "open": 0,
+        "rows": 1,
+        "status": "Sold Profit",
+        "proceeds": 291,
+        "pass": false
+      },
+      {
+        "name": "SELLVALUE",
+        "reverse": false,
+        "headers": [
+          "Ticker",
+          "Stock Name",
+          "Entry Price",
+          "CMP",
+          "Quantity",
+          "ISIN",
+          "SELLVALUE"
+        ],
+        "values": [
+          "RELIANCE",
+          "Reliance",
+          83,
+          90,
+          3,
+          "INE002A01018",
+          291
+        ],
+        "want": "ambiguous",
+        "route": "ambiguous",
+        "blocked": false,
+        "open": 0,
+        "rows": 1,
+        "status": "Sold Profit",
+        "proceeds": 291,
+        "pass": false
+      },
+      {
+        "name": "SELLVALUE",
+        "reverse": true,
+        "headers": [
+          "SELLVALUE",
+          "ISIN",
+          "Quantity",
+          "CMP",
+          "Entry Price",
+          "Stock Name",
+          "Ticker"
+        ],
+        "values": [
+          291,
+          "INE002A01018",
+          3,
+          90,
+          83,
+          "Reliance",
+          "RELIANCE"
+        ],
+        "want": "ambiguous",
+        "route": "ambiguous",
+        "blocked": false,
+        "open": 0,
+        "rows": 1,
+        "status": "Sold Profit",
+        "proceeds": 291,
+        "pass": false
+      },
+      {
+        "name": "sell_value",
+        "reverse": false,
+        "headers": [
+          "Ticker",
+          "Stock Name",
+          "Entry Price",
+          "CMP",
+          "Quantity",
+          "ISIN",
+          "sell_value"
+        ],
+        "values": [
+          "RELIANCE",
+          "Reliance",
+          83,
+          90,
+          3,
+          "INE002A01018",
+          291
+        ],
+        "want": "ambiguous",
+        "route": "ambiguous",
+        "blocked": false,
+        "open": 0,
+        "rows": 1,
+        "status": "Sold Profit",
+        "proceeds": 291,
+        "pass": false
+      },
+      {
+        "name": "sell_value",
+        "reverse": true,
+        "headers": [
+          "sell_value",
+          "ISIN",
+          "Quantity",
+          "CMP",
+          "Entry Price",
+          "Stock Name",
+          "Ticker"
+        ],
+        "values": [
+          291,
+          "INE002A01018",
+          3,
+          90,
+          83,
+          "Reliance",
+          "RELIANCE"
+        ],
+        "want": "ambiguous",
+        "route": "ambiguous",
+        "blocked": false,
+        "open": 0,
+        "rows": 1,
+        "status": "Sold Profit",
+        "proceeds": 291,
+        "pass": false
+      },
+      {
+        "name": "Sell Amount",
+        "reverse": false,
+        "headers": [
+          "Ticker",
+          "Stock Name",
+          "Entry Price",
+          "CMP",
+          "Quantity",
+          "ISIN",
+          "Sell Amount"
+        ],
+        "values": [
+          "RELIANCE",
+          "Reliance",
+          83,
+          90,
+          3,
+          "INE002A01018",
+          291
+        ],
+        "want": "ambiguous",
+        "route": "ambiguous",
+        "blocked": false,
+        "open": 0,
+        "rows": 1,
+        "status": "Sold Profit",
+        "proceeds": 291,
+        "pass": false
+      },
+      {
+        "name": "Sell Amount",
+        "reverse": true,
+        "headers": [
+          "Sell Amount",
+          "ISIN",
+          "Quantity",
+          "CMP",
+          "Entry Price",
+          "Stock Name",
+          "Ticker"
+        ],
+        "values": [
+          291,
+          "INE002A01018",
+          3,
+          90,
+          83,
+          "Reliance",
+          "RELIANCE"
+        ],
+        "want": "ambiguous",
+        "route": "ambiguous",
+        "blocked": false,
+        "open": 0,
+        "rows": 1,
+        "status": "Sold Profit",
+        "proceeds": 291,
+        "pass": false
+      },
+      {
+        "name": "Sell / value",
+        "reverse": false,
+        "headers": [
+          "Ticker",
+          "Stock Name",
+          "Entry Price",
+          "CMP",
+          "Quantity",
+          "ISIN",
+          "Sell / value"
+        ],
+        "values": [
+          "RELIANCE",
+          "Reliance",
+          83,
+          90,
+          3,
+          "INE002A01018",
+          291
+        ],
+        "want": "ambiguous",
+        "route": "ambiguous",
+        "blocked": false,
+        "open": 0,
+        "rows": 1,
+        "status": "Sold Profit",
+        "proceeds": 291,
+        "pass": false
+      },
+      {
+        "name": "Sell / value",
+        "reverse": true,
+        "headers": [
+          "Sell / value",
+          "ISIN",
+          "Quantity",
+          "CMP",
+          "Entry Price",
+          "Stock Name",
+          "Ticker"
+        ],
+        "values": [
+          291,
+          "INE002A01018",
+          3,
+          90,
+          83,
+          "Reliance",
+          "RELIANCE"
+        ],
+        "want": "ambiguous",
+        "route": "ambiguous",
+        "blocked": false,
+        "open": 0,
+        "rows": 1,
+        "status": "Sold Profit",
+        "proceeds": 291,
+        "pass": false
+      },
+      {
+        "name": " Sell   VaLuE ",
+        "reverse": false,
+        "headers": [
+          "Ticker",
+          "Stock Name",
+          "Entry Price",
+          "CMP",
+          "Quantity",
+          "ISIN",
+          " Sell   VaLuE "
+        ],
+        "values": [
+          "RELIANCE",
+          "Reliance",
+          83,
+          90,
+          3,
+          "INE002A01018",
+          291
+        ],
+        "want": "ambiguous",
+        "route": "ambiguous",
+        "blocked": false,
+        "open": 0,
+        "rows": 1,
+        "status": "Sold Profit",
+        "proceeds": 291,
+        "pass": false
+      },
+      {
+        "name": " Sell   VaLuE ",
+        "reverse": true,
+        "headers": [
+          " Sell   VaLuE ",
+          "ISIN",
+          "Quantity",
+          "CMP",
+          "Entry Price",
+          "Stock Name",
+          "Ticker"
+        ],
+        "values": [
+          291,
+          "INE002A01018",
+          3,
+          90,
+          83,
+          "Reliance",
+          "RELIANCE"
+        ],
+        "want": "ambiguous",
+        "route": "ambiguous",
+        "blocked": false,
+        "open": 0,
+        "rows": 1,
+        "status": "Sold Profit",
+        "proceeds": 291,
+        "pass": false
+      },
+      {
+        "name": "Sell(Value)",
+        "reverse": false,
+        "headers": [
+          "Ticker",
+          "Stock Name",
+          "Entry Price",
+          "CMP",
+          "Quantity",
+          "ISIN",
+          "Sell(Value)"
+        ],
+        "values": [
+          "RELIANCE",
+          "Reliance",
+          83,
+          90,
+          3,
+          "INE002A01018",
+          291
+        ],
+        "want": "ambiguous",
+        "route": "ambiguous",
+        "blocked": false,
+        "open": 0,
+        "rows": 1,
+        "status": "Sold Profit",
+        "proceeds": 291,
+        "pass": false
+      },
+      {
+        "name": "Sell(Value)",
+        "reverse": true,
+        "headers": [
+          "Sell(Value)",
+          "ISIN",
+          "Quantity",
+          "CMP",
+          "Entry Price",
+          "Stock Name",
+          "Ticker"
+        ],
+        "values": [
+          291,
+          "INE002A01018",
+          3,
+          90,
+          83,
+          "Reliance",
+          "RELIANCE"
+        ],
+        "want": "ambiguous",
+        "route": "ambiguous",
+        "blocked": false,
+        "open": 0,
+        "rows": 1,
+        "status": "Sold Profit",
+        "proceeds": 291,
+        "pass": false
+      },
+      {
+        "name": "Amount Sold",
+        "reverse": false,
+        "headers": [
+          "Ticker",
+          "Stock Name",
+          "Entry Price",
+          "CMP",
+          "Quantity",
+          "ISIN",
+          "Amount Sold"
+        ],
+        "values": [
+          "RELIANCE",
+          "Reliance",
+          83,
+          90,
+          3,
+          "INE002A01018",
+          291
+        ],
+        "want": "ambiguous",
+        "route": "ambiguous",
+        "blocked": false,
+        "open": 0,
+        "rows": 1,
+        "status": "Sold Profit",
+        "proceeds": 291,
+        "pass": false
+      },
+      {
+        "name": "Amount Sold",
+        "reverse": true,
+        "headers": [
+          "Amount Sold",
+          "ISIN",
+          "Quantity",
+          "CMP",
+          "Entry Price",
+          "Stock Name",
+          "Ticker"
+        ],
+        "values": [
+          291,
+          "INE002A01018",
+          3,
+          90,
+          83,
+          "Reliance",
+          "RELIANCE"
+        ],
+        "want": "ambiguous",
+        "route": "ambiguous",
+        "blocked": false,
+        "open": 0,
+        "rows": 1,
+        "status": "Sold Profit",
+        "proceeds": 291,
+        "pass": false
+      },
+      {
+        "name": "proceeds conflict",
+        "reverse": false,
+        "headers": [
+          "Symbol",
+          "Exchange",
+          "Quantity",
+          "Buy Price",
+          "SaleValue",
+          "Realised P&L"
+        ],
+        "values": [
+          "RELIANCE",
+          "NSE",
+          3,
+          83,
+          291,
+          999
+        ],
+        "want": "reject",
+        "route": "statement",
+        "blocked": false,
+        "open": 0,
+        "rows": 1,
+        "status": "Sold Profit",
+        "proceeds": 291,
+        "pass": false
+      },
+      {
+        "name": "proceeds conflict",
+        "reverse": true,
+        "headers": [
+          "Realised P&L",
+          "SaleValue",
+          "Buy Price",
+          "Quantity",
+          "Exchange",
+          "Symbol"
+        ],
+        "values": [
+          999,
+          291,
+          83,
+          3,
+          "NSE",
+          "RELIANCE"
+        ],
+        "want": "reject",
+        "route": "statement",
+        "blocked": false,
+        "open": 0,
+        "rows": 1,
+        "status": "Sold Profit",
+        "proceeds": 291,
+        "pass": false
+      },
+      {
+        "name": "unsupported compact",
+        "reverse": false,
+        "headers": [
+          "Symbol",
+          "Exchange",
+          "Quantity",
+          "Buy Price",
+          "SaleProceeds"
+        ],
+        "values": [
+          "RELIANCE",
+          "NSE",
+          3,
+          83,
+          291
+        ],
+        "want": "reject",
+        "route": "statement",
+        "blocked": false,
+        "open": 1,
+        "rows": 1,
+        "status": "Active",
+        "pass": false
+      },
+      {
+        "name": "unsupported compact",
+        "reverse": true,
+        "headers": [
+          "SaleProceeds",
+          "Buy Price",
+          "Quantity",
+          "Exchange",
+          "Symbol"
+        ],
+        "values": [
+          291,
+          83,
+          3,
+          "NSE",
+          "RELIANCE"
+        ],
+        "want": "reject",
+        "route": "statement",
+        "blocked": false,
+        "open": 1,
+        "rows": 1,
+        "status": "Active",
+        "pass": false
+      }
+    ]
+  },
+  "corrected": {
+    "method": "ImportTradesDialog.tsx lines 130-132 stop ambiguous routes before statement preview. The direct parser was invoked even for that route in headers.cjs. Keep its original output. Evaluate admission separately.",
+    "rawAmbiguousParserDifferences": 66,
+    "passes": 260,
+    "total": 264,
+    "exceptions": [
+      {
+        "name": "proceeds conflict",
+        "reverse": false,
+        "headers": [
+          "Symbol",
+          "Exchange",
+          "Quantity",
+          "Buy Price",
+          "SaleValue",
+          "Realised P&L"
+        ],
+        "values": [
+          "RELIANCE",
+          "NSE",
+          3,
+          83,
+          291,
+          999
+        ],
+        "want": "reject",
+        "route": "statement",
+        "blocked": false,
+        "open": 0,
+        "rows": 1,
+        "status": "Sold Profit",
+        "proceeds": 291,
+        "pass": false,
+        "passAtAdmission": false
+      },
+      {
+        "name": "proceeds conflict",
+        "reverse": true,
+        "headers": [
+          "Realised P&L",
+          "SaleValue",
+          "Buy Price",
+          "Quantity",
+          "Exchange",
+          "Symbol"
+        ],
+        "values": [
+          999,
+          291,
+          83,
+          3,
+          "NSE",
+          "RELIANCE"
+        ],
+        "want": "reject",
+        "route": "statement",
+        "blocked": false,
+        "open": 0,
+        "rows": 1,
+        "status": "Sold Profit",
+        "proceeds": 291,
+        "pass": false,
+        "passAtAdmission": false
+      },
+      {
+        "name": "unsupported compact",
+        "reverse": false,
+        "headers": [
+          "Symbol",
+          "Exchange",
+          "Quantity",
+          "Buy Price",
+          "SaleProceeds"
+        ],
+        "values": [
+          "RELIANCE",
+          "NSE",
+          3,
+          83,
+          291
+        ],
+        "want": "reject",
+        "route": "statement",
+        "blocked": false,
+        "open": 1,
+        "rows": 1,
+        "status": "Active",
+        "pass": false,
+        "passAtAdmission": false
+      },
+      {
+        "name": "unsupported compact",
+        "reverse": true,
+        "headers": [
+          "SaleProceeds",
+          "Buy Price",
+          "Quantity",
+          "Exchange",
+          "Symbol"
+        ],
+        "values": [
+          291,
+          83,
+          3,
+          "NSE",
+          "RELIANCE"
+        ],
+        "want": "reject",
+        "route": "statement",
+        "blocked": false,
+        "open": 1,
+        "rows": 1,
+        "status": "Active",
+        "pass": false,
+        "passAtAdmission": false
+      }
+    ]
+  },
+  "paired": [
+    96,
+    96
+  ],
+  "requiredAliasCases": "228/228 at application routing. Includes all 25 specified aliases and variants. Browser confirms four compact names in mixed and sale-only files."
+}

@@ -1,0 +1,27 @@
+{
+  "phase": "10.9C",
+  "verifiedAt": "2026-12-24T11:05:00Z",
+  "issueConfirmed": true,
+  "rootCause": "Go Excelize emitted <dimension ref=\"A1\"/> on both worksheets even though actual populated XML cell references span B7:N79 (Equity) and B7:E59 (Other Debits and Credits).",
+  "independentXmlRecovery": {
+    "method": "Pure Node.js zlib ZIP inflate + XML <row>/<c r=\"...\"> cell-reference scanning (ignoring <dimension>)",
+    "sheet1Equity": { "declaredDimension": "A1", "recoveredBounds": "B7:N79", "populatedCells": 540, "populatedRows": 61, "symbolRecords": 41 },
+    "sheet2OtherDebitsCredits": { "declaredDimension": "A1", "recoveredBounds": "B7:E59", "populatedCells": 183, "populatedRows": 47, "ledgerRecords": 44 },
+    "originalWorkbookModified": false
+  },
+  "sheetJsBehaviorInV2": {
+    "library": "xlsx@0.20.3 (exact version bundled in ZenFolio V2)",
+    "options": "ImportTradesDialog.tsx:100-108 ({ type: 'array', raw: true, sheetRows: 5002, cellFormula: false, cellHTML: false, cellStyles: false, WTF: false })",
+    "sheet1RefComputedBySheetJs": "B1:N79",
+    "sheet1CellKeysCount": 582,
+    "sheet1NonEmptyRows": 61,
+    "sheet2RefComputedBySheetJs": "B1:E59",
+    "sheet2CellKeysCount": 184,
+    "sheet2NonEmptyRows": 47,
+    "conclusion": "SheetJS 0.20.3 automatically recomputes !ref from actual cell tags and DOES recover all populated rows from Zerodha's bogus <dimension ref=\"A1\"/>. Compatibility failures on Zerodha occur downstream in broker auto-detection and missing Open Quantity/Value aliases, NOT in XML dimension reading."
+  },
+  "notes": [
+    "Naive readers that trust <dimension ref=\"A1\"/> (e.g., openpyxl read_only=True) incorrectly see a 1x1 empty sheet.",
+    "Both sheet1.xml and sheet2.xml use open/close XML tags (<sheet ...></sheet>, <Relationship ...></Relationship>) rather than self-closing tags — custom XML parsers must support both forms."
+  ]
+}

@@ -1,0 +1,248 @@
+[
+  {
+    "seq": "C",
+    "stable": true,
+    "same": true,
+    "digest": "6edd6f548042467388a51cd226f0f4577b52635b2e671abf4eefeb3f97168b40"
+  },
+  {
+    "seq": "I",
+    "stable": true,
+    "same": true,
+    "digest": "97c99158edcd1c4b9d3a2d21fe3132b598637141be8caefbda583a42edf60b64"
+  },
+  {
+    "seq": "Z",
+    "stable": true,
+    "same": true,
+    "digest": "bc97b3f7a07eaffbb2e049d915e25e5c699bdf27801dc913086cb9b1b077a881"
+  },
+  {
+    "seq": "CZ",
+    "stable": true,
+    "same": true,
+    "digest": "920e5dd4e63282797ff87095974747b8253320e6e1198379ed830613b47149c0"
+  },
+  {
+    "seq": "ZC",
+    "stable": true,
+    "same": true,
+    "digest": "920e5dd4e63282797ff87095974747b8253320e6e1198379ed830613b47149c0"
+  },
+  {
+    "seq": "IZ",
+    "stable": true,
+    "same": true,
+    "digest": "e3fdbaec297874eb57e9491478b2299ab50f0ebcaf49f93a78dc895955459f64"
+  },
+  {
+    "seq": "ZI",
+    "stable": true,
+    "same": true,
+    "digest": "e3fdbaec297874eb57e9491478b2299ab50f0ebcaf49f93a78dc895955459f64"
+  },
+  {
+    "seq": "ICZ",
+    "stable": true,
+    "same": true,
+    "digest": "1d8f47d6f09099925def27b3ead114b7780e791b94554a9982b50a5d9233ac9e"
+  },
+  {
+    "seq": "IZC",
+    "stable": true,
+    "same": true,
+    "digest": "1d8f47d6f09099925def27b3ead114b7780e791b94554a9982b50a5d9233ac9e"
+  },
+  {
+    "seq": "CIZ",
+    "stable": true,
+    "same": true,
+    "digest": "1d8f47d6f09099925def27b3ead114b7780e791b94554a9982b50a5d9233ac9e"
+  },
+  {
+    "seq": "CZI",
+    "stable": true,
+    "same": true,
+    "digest": "1d8f47d6f09099925def27b3ead114b7780e791b94554a9982b50a5d9233ac9e"
+  },
+  {
+    "seq": "ZIC",
+    "stable": true,
+    "same": true,
+    "digest": "1d8f47d6f09099925def27b3ead114b7780e791b94554a9982b50a5d9233ac9e"
+  },
+  {
+    "seq": "ZCI",
+    "stable": true,
+    "same": true,
+    "digest": "1d8f47d6f09099925def27b3ead114b7780e791b94554a9982b50a5d9233ac9e"
+  },
+  {
+    "seq": "IC",
+    "stable": true,
+    "same": true,
+    "digest": "3071c6e357345956d2529097d83b924d4a088aef626e7051df5bacc791faeea6"
+  },
+  {
+    "seq": "CI",
+    "stable": true,
+    "same": true,
+    "digest": "3071c6e357345956d2529097d83b924d4a088aef626e7051df5bacc791faeea6"
+  },
+  {
+    "seq": "IIC",
+    "stable": true,
+    "same": true,
+    "digest": "3071c6e357345956d2529097d83b924d4a088aef626e7051df5bacc791faeea6"
+  },
+  {
+    "seq": "ZIIC",
+    "stable": true,
+    "same": true,
+    "digest": "1d8f47d6f09099925def27b3ead114b7780e791b94554a9982b50a5d9233ac9e"
+  },
+  {
+    "seq": "IICZ",
+    "stable": true,
+    "same": true,
+    "digest": "1d8f47d6f09099925def27b3ead114b7780e791b94554a9982b50a5d9233ac9e"
+  },
+  {
+    "seq": "CII",
+    "stable": true,
+    "same": true,
+    "digest": "3071c6e357345956d2529097d83b924d4a088aef626e7051df5bacc791faeea6"
+  },
+  {
+    "seq": "ZCII",
+    "stable": true,
+    "same": true,
+    "digest": "1d8f47d6f09099925def27b3ead114b7780e791b94554a9982b50a5d9233ac9e"
+  },
+  {
+    "seq": "CIIZ",
+    "stable": true,
+    "same": true,
+    "digest": "1d8f47d6f09099925def27b3ead114b7780e791b94554a9982b50a5d9233ac9e"
+  },
+  {
+    "seq": "CC",
+    "stable": true,
+    "same": true,
+    "digest": "6edd6f548042467388a51cd226f0f4577b52635b2e671abf4eefeb3f97168b40"
+  },
+  {
+    "seq": "ZCC",
+    "stable": true,
+    "same": true,
+    "digest": "920e5dd4e63282797ff87095974747b8253320e6e1198379ed830613b47149c0"
+  },
+  {
+    "seq": "CCZ",
+    "stable": true,
+    "same": true,
+    "digest": "920e5dd4e63282797ff87095974747b8253320e6e1198379ed830613b47149c0"
+  },
+  {
+    "seq": "II",
+    "stable": true,
+    "same": true,
+    "digest": "97c99158edcd1c4b9d3a2d21fe3132b598637141be8caefbda583a42edf60b64"
+  },
+  {
+    "seq": "ZII",
+    "stable": true,
+    "same": true,
+    "digest": "e3fdbaec297874eb57e9491478b2299ab50f0ebcaf49f93a78dc895955459f64"
+  },
+  {
+    "seq": "IIZ",
+    "stable": true,
+    "same": true,
+    "digest": "e3fdbaec297874eb57e9491478b2299ab50f0ebcaf49f93a78dc895955459f64"
+  },
+  {
+    "seq": "CCI",
+    "stable": true,
+    "same": true,
+    "digest": "3071c6e357345956d2529097d83b924d4a088aef626e7051df5bacc791faeea6"
+  },
+  {
+    "seq": "ZCCI",
+    "stable": true,
+    "same": true,
+    "digest": "1d8f47d6f09099925def27b3ead114b7780e791b94554a9982b50a5d9233ac9e"
+  },
+  {
+    "seq": "CCIZ",
+    "stable": true,
+    "same": true,
+    "digest": "1d8f47d6f09099925def27b3ead114b7780e791b94554a9982b50a5d9233ac9e"
+  },
+  {
+    "seq": "ICI",
+    "stable": true,
+    "same": true,
+    "digest": "3071c6e357345956d2529097d83b924d4a088aef626e7051df5bacc791faeea6"
+  },
+  {
+    "seq": "ZICI",
+    "stable": true,
+    "same": true,
+    "digest": "1d8f47d6f09099925def27b3ead114b7780e791b94554a9982b50a5d9233ac9e"
+  },
+  {
+    "seq": "ICIZ",
+    "stable": true,
+    "same": true,
+    "digest": "1d8f47d6f09099925def27b3ead114b7780e791b94554a9982b50a5d9233ac9e"
+  },
+  {
+    "seq": "ICC",
+    "stable": true,
+    "same": true,
+    "digest": "3071c6e357345956d2529097d83b924d4a088aef626e7051df5bacc791faeea6"
+  },
+  {
+    "seq": "ZICC",
+    "stable": true,
+    "same": true,
+    "digest": "1d8f47d6f09099925def27b3ead114b7780e791b94554a9982b50a5d9233ac9e"
+  },
+  {
+    "seq": "ICCZ",
+    "stable": true,
+    "same": true,
+    "digest": "1d8f47d6f09099925def27b3ead114b7780e791b94554a9982b50a5d9233ac9e"
+  },
+  {
+    "seq": "CIC",
+    "stable": true,
+    "same": true,
+    "digest": "3071c6e357345956d2529097d83b924d4a088aef626e7051df5bacc791faeea6"
+  },
+  {
+    "seq": "ZCIC",
+    "stable": true,
+    "same": true,
+    "digest": "1d8f47d6f09099925def27b3ead114b7780e791b94554a9982b50a5d9233ac9e"
+  },
+  {
+    "seq": "CICZ",
+    "stable": true,
+    "same": true,
+    "digest": "1d8f47d6f09099925def27b3ead114b7780e791b94554a9982b50a5d9233ac9e"
+  },
+  {
+    "seq": "ZZ",
+    "stable": true,
+    "same": true,
+    "digest": "bc97b3f7a07eaffbb2e049d915e25e5c699bdf27801dc913086cb9b1b077a881"
+  },
+  {
+    "seq": "ZZZ",
+    "stable": true,
+    "same": true,
+    "digest": "bc97b3f7a07eaffbb2e049d915e25e5c699bdf27801dc913086cb9b1b077a881"
+  }
+]

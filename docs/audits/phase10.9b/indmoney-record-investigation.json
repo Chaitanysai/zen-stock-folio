@@ -1,0 +1,17 @@
+{
+  "phase": "10.9B",
+  "verifiedAt": "2026-12-24T10:35:00Z",
+  "status": "NOT_AVAILABLE",
+  "indmoneyRecordsFound": 0,
+  "indstocksKeywordHits": 0,
+  "indmoneyKeywordHits": 0,
+  "accountMappings": 0,
+  "holdings": 0,
+  "tradeBookRecords": 0,
+  "syncMetadata": 0,
+  "storedResponses": 0,
+  "isinMappings": 0,
+  "transactionIdentities": 0,
+  "timelineProof": "Backup timestamp (2026-10-21@15-06-23) is 11 days BEFORE commit 21a9251 ('feat(broker): add read-only INDmoney sync and U.S. holdings', 2026-11-01T20:27:49+05:30). Therefore this backup structurally could not contain INDmoney sync records.",
+  "noExternalCallsMade": true
+}

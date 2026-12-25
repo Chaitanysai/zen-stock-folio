@@ -1,0 +1,5 @@
+{
+  "ms": 2409,
+  "exit": 0,
+  "command": "node docs/audits/phase10.9g-stage2/headers.cjs"
+}

@@ -1,0 +1,32 @@
+[
+ {
+  "Exit Price": "",
+  "Exit Date": "",
+  "Stock Name": "Test",
+  "Ticker": "NODATE",
+  "Entry Price": "100",
+  "Quantity": "10",
+  "CMP": "120",
+  "Status": "Active"
+ },
+ {
+  "Exit Price": "130",
+  "Exit Date": "2026-01-04",
+  "Stock Name": "Test",
+  "Ticker": "NODATE",
+  "Entry Price": "100",
+  "Quantity": "10",
+  "CMP": "120",
+  "Status": "Sold Profit"
+ },
+ {
+  "Exit Price": "",
+  "Exit Date": "",
+  "Stock Name": "Test",
+  "Ticker": "BADSTATE",
+  "Entry Price": "100",
+  "Quantity": "10",
+  "CMP": "120",
+  "Status": "VOID"
+ }
+]

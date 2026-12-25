@@ -1,0 +1,15 @@
+{
+  "path": "src/components/ImportTradesDialog.tsx",
+  "original": "Stage 2 section 3 limited the dialog to reconciliation messaging. The separate follow-up named the model, positions and export only.",
+  "exception": "Messaging permitted. Row preparation and hasBlockingErrors admission are functional changes beyond that limit. No subsequent dialog authorization found. Generic confirmed-only sentence at 263 contradicts retained review records.",
+  "reason": "Lines 158-166 retain physical worksheet offsets for provenance and distinguish quarantined issues from blocking errors. Offsets support accurate warnings. Selective admission is required when a usable summary coexists with quarantined detail. A missing detail alone need not raise a blocking error.",
+  "policy": "Q1 Option B requires preserving supported unresolved units with explicit warnings and exclusion from confirmed valuation.",
+  "subsequent": "Stage 2.2 owner authorization items 1-5 and section 3 explicitly authorize preserving this behavior and correcting the message. This does not change the original approval record.",
+  "coverage": [
+    "statement109d.test.ts E01 matrix for missing, malformed and conflicting support, reversal, exclusion and replay",
+    "ImportTradesDialog.test.tsx partial admission and blocking controls",
+    "Stage 2 browser.cjs repeated missing-detail upload, inspector and real downloads",
+    "observe-dialog.cjs rendered statement notice, warning and saved unknown basis"
+  ],
+  "limits": "CSV control tests do not on their own verify statement quarantine. No additional scope required or taken. No new validation or mixed-error rules tested beyond existing cases."
+}

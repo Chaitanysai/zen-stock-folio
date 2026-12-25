@@ -1,0 +1,43 @@
+{
+  "phase": "10.9B",
+  "verifiedAt": "2026-12-24T10:35:00Z",
+  "classifications": [
+    {
+      "dataset": "public.portfolio_snapshots (0 rows)",
+      "classification": "NOT_AVAILABLE",
+      "evidence": "Empty COPY block (0 rows); confirmed by docs/migration/architecture.md (2026-10-28)."
+    },
+    {
+      "dataset": "public.profiles (0 rows)",
+      "classification": "NOT_AVAILABLE",
+      "evidence": "Empty COPY block (0 rows)."
+    },
+    {
+      "dataset": "public.eod_price_cache — 7 Oct-13 rows (ASTERDM, WIPRO, TCS, INFY, SBIN, RELIANCE, HDFCBANK)",
+      "classification": "PROBABLE HISTORICAL DATA (live market quotes triggered by sample/default portfolio)",
+      "evidence": "Prices differ from static sampleData.ts CMPs (e.g., RELIANCE 1166.7 vs sample 2612.35; TCS 2269.3 vs sample 3845.2), proving live Yahoo Chart fetches on 2026-10-13T10:55:07Z (~4 min after auth sign-in) for the exact 7 INITIAL_PORTFOLIO sample tickers — while portfolio_snapshots remained empty."
+    },
+    {
+      "dataset": "public.eod_price_cache — 4 Mar-27 rows (GENUSPOWER, IRCTC, POLYCAB, DEEPAKNTR)",
+      "classification": "PROBABLE HISTORICAL DATA (live market quotes triggered by sample watchlist)",
+      "evidence": "Fetched 2026-03-27T06:09:21Z from yahoo-chart for the exact 4 INITIAL_WATCHLIST tickers in sampleData.ts."
+    },
+    {
+      "dataset": "public.eod_price_cache — 2 Apr-19/20 rows (SARDAEN, SILVERBEES)",
+      "classification": "PROBABLE HISTORICAL DATA (live market quotes; not in INITIAL_PORTFOLIO/WATCHLIST)",
+      "evidence": "Fetched 2026-04-19 and 2026-04-20 from yahoo-chart; both tickers appear only in sampleData.ts sector map (lines 128–129), suggesting exploratory watchlist/quote lookups in April 2026 without any saved portfolio_snapshots row."
+    },
+    {
+      "dataset": "auth.users (1), auth.identities (1), auth.sessions (1), auth.mfa_amr_claims (1), auth.refresh_tokens (4, seq=48)",
+      "classification": "VERIFIED HISTORICAL PRODUCTION/CLUSTER METADATA (non-financial auth)",
+      "evidence": "Single email/OTP account created 2026-10-13T10:38Z; sequence high-water mark 48 indicates prior token refreshes across cluster lifetime, though only 4 rows remained by backup time. Masked strictly; no PII extracted."
+    },
+    {
+      "dataset": "auth.schema_migrations (82), realtime.schema_migrations (68), storage.migrations (73)",
+      "classification": "SUPABASE PLATFORM METADATA",
+      "evidence": "Standard internal Supabase migration tables."
+    }
+  ],
+  "verifiedHistoricalProductionFinancialDataCount": 0,
+  "note": "Zero rows in the entire backup represent verified historical user holdings, trades, broker statements, or P&L."
+}

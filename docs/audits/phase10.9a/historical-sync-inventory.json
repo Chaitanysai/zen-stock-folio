@@ -1,0 +1,21 @@
+{
+  "phase": "10.9A",
+  "status": "PARTIAL_CODE_AND_AUDIT_DOC_ONLY",
+  "liveSyncLogsFound": 0,
+  "livePayloadsCaptured": 0,
+  "recoveredAuditEvidence": {
+    "source": "E:/Projects/Zen-Stock-Folio/ZENFOLIO-INDMONEY-PRODUCTION-MAPPING-AUDIT.md",
+    "auditDate": "2026-11-18",
+    "keyFindings": [
+      "Only GET /user/profile was exercised live on 2026-11-01.",
+      "Holdings and trade-book endpoints were NEVER successfully parsed from a live INDstocks response.",
+      "Documented holdings shape lacks 'exchange'; documented trade-book shape lacks 'symbol', 'exchange', 'side' — yet indstocks.ts requires all three and fails closed.",
+      "Unit tests injected the undocumented fields (exchange, symbol, transaction_type).",
+      "ISIN parsed by adapter but omitted from syncPlan.ts open-row construction."
+    ]
+  },
+  "historicalSyncSemantics": {
+    "indmoneySyncPlan": "Read-only preview-then-apply merge by ticker/source; preserves manual rows; replaces synced open rows and derives FIFO closed rows; falls back to formatTradeDate(now) when BUY fill missing in cdd1f44 (fixed in V2 Phase 10.7).",
+    "growwZerodhaBrokerImport": "cdd1f44 brokerImport.ts replaced all previous rows for that broker source using statementFingerprint + occurrence suffix (not carried into V2)."
+  }
+}

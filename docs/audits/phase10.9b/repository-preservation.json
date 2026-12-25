@@ -1,0 +1,26 @@
+{
+  "phase": "10.9B",
+  "verifiedAt": "2026-12-24T10:35:00Z",
+  "branch": "release/zenfolio-c2",
+  "expectedBranch": "release/zenfolio-c2",
+  "head": "d884a58729435e906b24c9399b264dc665ff2c46",
+  "expectedHead": "d884a58729435e906b24c9399b264dc665ff2c46",
+  "stagedCount": 0,
+  "gitStatusShortLines": 164,
+  "originalBackupUnchanged": true,
+  "originalBackupBytes": 47823,
+  "originalBackupMtimeIso": "2026-10-26T17:43:33.452Z",
+  "originalBackupSha256": "4d9468abaa771bb67665468f9f74f1c41eec21948bd81bec69a4c5f5d9401604",
+  "priorAuditsIntact": {
+    "phase10.6": true,
+    "phase10.7a": true,
+    "phase10.7": true,
+    "phase10.8": true,
+    "phase10.9a": true,
+    "phase10.9aFileCount": 23
+  },
+  "onlyAuthorizedAdditions": "docs/audits/phase10.9b/",
+  "sourceOrTestFilesModified": false,
+  "databaseWritesOrMigrations": false,
+  "preservationPass": true
+}

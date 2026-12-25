@@ -1,0 +1,29 @@
+{
+  "phase": "10.9C",
+  "verifiedAt": "2026-12-24T11:05:00Z",
+  "groww": {
+    "missingTradeIds": "368/368 (not exported in P&L report)",
+    "missingOrderIds": "368/368",
+    "missingExchange": "368/368 (requires NSE/BSE disambiguation for dual-listed ISINs)",
+    "missingPerTradeCharges": "368/368 (charges provided at statement summary level only: ₹12,104.17)",
+    "missingDates": "0/368 (all DD-MM-YYYY strings valid)",
+    "invertedDates": 0,
+    "zeroCostAndZeroProceedsRows": 1,
+    "zeroCostDetail": "Row 55 INE549A20018 ('New shares credit from Right issue', qty 1, buy=0, sell=0, pnl=0); produces literal #NUM! in Scrip Level cell I49.",
+    "breakEvenRows": 3,
+    "multiIsinSameStockName": ["HINDUSTAN CONSTRUCTION CO (INE549A01026 / INE549A20018)", "MAZAGON DOCK SHIPBUIL LTD (INE249Z01012 / INE249Z01020)"],
+    "exactDuplicateRows": 0,
+    "formulas": 0
+  },
+  "zerodha": {
+    "bogusDimensionAttribute": "Both sheets declare <dimension ref=\"A1\"/> while spanning B7:N79 and B7:E59.",
+    "missingBuyAndSellDates": "41/41 (not exported in Equity P&L sheet)",
+    "missingTradeAndOrderIds": "41/41",
+    "missingUnitPrices": "41/41 (aggregate Buy Value / Sell Value / Open Value only)",
+    "missingExchange": "41/41",
+    "emptyOpenQtyType": "2/2 open positions have blank 'Open Quantity Type'",
+    "subPaisaRounding": "Charges breakdown sums to 2384.1785 vs summary 2384.1786 (-0.0001)",
+    "mixedOpenAndClosedRow": "SILVERBEES (INF204KC1402) carries BOTH 51 closed shares AND 122 open shares on one row.",
+    "formulas": 0
+  }
+}

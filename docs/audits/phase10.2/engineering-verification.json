@@ -1,0 +1,84 @@
+{
+  "phase": "10.2",
+  "auditDate": "2026-12-24",
+  "commandsExecutedIndependently": {
+    "tscApp": { "command": "npx tsc -p tsconfig.app.json --noEmit", "exitCode": 0, "status": "PASS" },
+    "tscFunctions": { "command": "npx tsc -p tsconfig.functions.json --noEmit", "exitCode": 0, "status": "PASS" },
+    "eslint": { "command": "npm run lint", "exitCode": 0, "warnings": 0, "status": "PASS" },
+    "viteConfigTests": { "command": "node --test local/vite-config.test.mjs", "exitCode": 0, "passed": 18, "failed": 0, "status": "PASS" },
+    "integratedVitest": {
+      "command": "npx vitest run --maxWorkers=3 --reporter=verbose --reporter=json --outputFile.json=docs/audits/phase10.2/p102-tests.json",
+      "exitCode": 0,
+      "totalFiles": 172,
+      "activePassedFiles": 169,
+      "skippedEmulatorFiles": 3,
+      "totalTests": 1977,
+      "passedTests": 1950,
+      "failedTests": 0,
+      "skippedTests": 27,
+      "durationSec": 522.70,
+      "priceAlerts": { "status": "passed", "tests": 6, "ms": 1463 },
+      "warnings": { "reactActWarnings": 281, "missingDescriptionWarnings": 4, "rechartsWarnings": 0 },
+      "status": "PASS"
+    },
+    "firestoreRulesEmulator": {
+      "command": "npm run test:rules",
+      "exitCode": 0,
+      "evidence": ".zf/7a-rules-DPVQeB/results.json",
+      "passed": 22,
+      "failed": 0,
+      "skipped": 0,
+      "status": "PASS"
+    },
+    "migrationEmulator": {
+      "command": "npm run test:migration",
+      "exitCode": 0,
+      "evidence": ".zf/7a-migration-TyoTv1/results.json",
+      "passed": 4,
+      "failed": 0,
+      "skipped": 1,
+      "skipReason": "X01: authImport.emulator.test.ts:75 — Auth emulator importUsers->sign-in EMAIL_NOT_FOUND limitation across firebase-tools 13.29.2, 14.11.0, 15.34.1.",
+      "status": "PASS_WITH_EXTERNAL_SKIP"
+    },
+    "productionBuild": {
+      "command": "npm run build (synthetic 39-char build-only Firebase env vars)",
+      "exitCode": 0,
+      "viteVersion": "6.4.6",
+      "duration": "32.68s",
+      "evidence": "docs/audits/phase10.2/p102-build.log",
+      "staleBrowserslist": false,
+      "devChunkFileHits": 0,
+      "qaContentHits": 0,
+      "chunksOver500kB": [
+        { "file": "Index-COsqYtZU.js", "sizeKB": 1482.04, "gzipKB": 428.66 },
+        { "file": "firestore-DYaYVb2e.js", "sizeKB": 549.36, "gzipKB": 147.59 },
+        { "file": "xlsx-BGhuli8m.js", "sizeKB": 500.06, "gzipKB": 163.12 }
+      ],
+      "benignNotices": [
+        "zod/v4/core/util.js & regexes.js @__PURE__ comment position",
+        "lightweight-charts static+dynamic import (CloseBarCard.tsx)",
+        "chunk size > 500 kB (E02)"
+      ],
+      "status": "PASS"
+    },
+    "openSpecStrictAll": {
+      "command": "openspec validate --all --strict --no-interactive",
+      "exitCode": 1,
+      "passed": ["phase6b-completeness", "phase91-visual-corrections", "phase92-table-surfaces", "v2-dashboard-restoration"],
+      "failed": ["c2-production-integration", "fno-direction-costs", "phase6a-integrity", "phase7a-remediation", "zf005-design-governance", "zf007b-shell"],
+      "failureCause": "All 6 failed changes are pre-existing legacy changes lacking delta specs (or skip_specs: true). Active Phase 9/10 changes all pass.",
+      "status": "PARTIAL (P102-G1)"
+    }
+  },
+  "disjointTotals": {
+    "passed": 1976,
+    "failed": 0,
+    "skippedExternal": 1,
+    "skippedVitestBreakdown": {
+      "src/lib/firestore.rules.test.ts": "22 tests — executed and passed in npm run test:rules",
+      "src/lib/migration/firestoreImport.emulator.test.ts": "3 tests — executed and passed in npm run test:migration",
+      "src/lib/migration/authImport.emulator.test.ts": "2 tests — 1 passed and 1 skipped (X01) in npm run test:migration"
+    }
+  },
+  "openEngineeringItems": ["P102-G1 (6 legacy OpenSpec changes)", "E02 (chunk sizes > 500 kB)", "E04 (281 act + 4 missing Description test warnings)", "E05 (42 Recharts fixed 130x130 ResponsiveContainer warnings + 1 deprecated apple-mobile-web-app-capable meta tag)"]
+}

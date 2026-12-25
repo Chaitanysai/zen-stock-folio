@@ -1,0 +1,33 @@
+{
+  "phase": "10.9F-Stage1",
+  "unresolvedOwnerDecisions": [
+    {
+      "id": "Q1-E01-POLICY",
+      "topic": "Missing open trade detail when Scrip Level summary exists (E01)",
+      "options": [
+        "Option A (Recommended): Fail closed with blocking error on unpaired/excluded open summary vs detail (zero silent loss, smallest change, matches missingOpenControl/mismatchedScrip).",
+        "Option B: Persist summary-only open balance as distinct unresolved record (`statementBasis: 'summary-open-unresolved'`, unknown date, excluded from confirmed acquisition history, disclosed in UI/exports)."
+      ]
+    },
+    {
+      "id": "Q2-E02-TOLERANCE",
+      "topic": "Unit-price × qty vs total-value rounding tolerance (E02)",
+      "detail": "Genuine Groww max residual is 1.46e-11 INR. Recommend <= ₹0.011 INR for gross lot checks (and <= ₹0.005 INR unit price match on Groww open corroboration). Confirm whether future brokers printing 2-decimal rounded averages should use a separate aggregate tolerance (e.g. qty * 0.005) or remain strict."
+    },
+    {
+      "id": "Q3-E03-EXECUTION-ID",
+      "topic": "Should Execution ID remain aliased to tradeId or become its own field? (E03)",
+      "detail": "Aliasing to tradeId (matching statementImport.ts) rejects coexisting Trade ID + Execution ID safely; modeling executionId separately allows brokers that supply both alongside Order ID."
+    },
+    {
+      "id": "Q4-NOTES-DUP",
+      "topic": "Duplicate Notes/Note columns",
+      "detail": "probes.json headers[8] shows ['Notes', 'Notes'] passes on both paths because statementImport skips field==='remark'. Confirm whether to keep ignoring duplicate Notes or reject them too."
+    },
+    {
+      "id": "Q5-PRIOR-EXTERNAL-BLOCKERS",
+      "topic": "Standing governance & external items (outside Stage 1)",
+      "detail": "6 historical OpenSpec strict failures, 2 dev-only moderate npm advisories, INDmoney deferral, Upstox/Dhan real fixtures, external items X01–X04, and malformed external stage2.patch digest."
+    }
+  ]
+}

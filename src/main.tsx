@@ -2,6 +2,7 @@ import { createRoot } from "react-dom/client";
 import App from "./App.tsx";
 import { ErrorBoundary } from "./components/ErrorBoundary.tsx";
 import "./index.css";
+import { startAccentSync } from "./hooks/useAccent.ts";
 
 // Resolve a returning user before first paint. Index retires the legacy key.
 try {
@@ -18,6 +19,9 @@ try {
 } catch {
   document.documentElement.classList.add("light");
 }
+
+// Accent after the theme class, so the first paint already has both.
+startAccentSync();
 
 // The boundary sits OUTSIDE the app on purpose: a failure in any provider
 // (theme, query, auth) must still produce a readable screen and a report,

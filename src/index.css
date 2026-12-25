@@ -28,17 +28,50 @@
     --warning-surface: 48 100% 96.078%; /* #FFFBEB */
     --chart-5: 201.266 96.341% 32.157%; /* #0369A1 */
     --chart-6: 215.294 19.318% 34.51%; /* #475569 */
+    /* Categorical identity order, validated with dataviz validate_palette.js on
+       #FFFFFF: lightness, chroma, adjacent CVD (worst 12.6), normal-vision floor
+       and 3:1 contrast all pass. Every hue sits >= 15 ΔE from --profit and --loss,
+       so no series reads as a gain or loss. */
+    --cat-1: 231.329 68.924% 49.216%; /* #2740D4 */
+    --cat-2: 202.55 63.404% 46.078%; /* #2B88C0 */
+    --cat-3: 33.649 85.057% 34.118%; /* #A1600D */
+    --cat-4: 261.5 47.244% 50.196%; /* #6F44BC */
+    --cat-5: 313.973 30.544% 53.137%; /* #AC639B */
+    --cat-6: 240.976 72.781% 66.863%; /* #6F6DE8 */
     --hero-contour: 0 0% 100% / .12;
+    /* Additional categorical colours are provisional until CVD review. */
+    --cat-7: 185 75% 26%;
+    --cat-8: 220 21% 38%;
+    --gold: #805500;
+    --gold-surface: #ffedb6;
+    --gold-on-hero: #f0c65b;
+    --gain-on-hero: #56dfa6;
+    --loss-on-hero: #ff9d99;
+    --type-hero: 2.25rem;
+    --type-page: 1.5rem;
+    --type-heading: 1.125rem;
+    --type-body: .875rem;
+    --type-label: .75rem;
+    --leading-hero: 2.75rem;
+    --leading-page: 2rem;
+    --leading-heading: 1.5rem;
+    --leading-body: 1.25rem;
+    --leading-label: 1rem;
+    --type-support: var(--type-label);
+    --type-metric: var(--type-page);
+    --space-intermediate: .75rem;
     --radius-small: 4px;
     --font-ui: "Segoe UI", system-ui, sans-serif;
     --space-unit: 4px;
+    --space-hairline: 2px;
+    --space-large: 32px;
     --space-base: 8px;
     --space-compact: 16px;
     --space-section: 24px;
-    --radius-control: 12px;
+    --radius-control: 8px;
     --radius-pill: 9999px;
     --radius-circle: 50%;
-    --radius-card: 20px;
+    --radius-card: 16px;
     --radius-hero: 20px;
     --target: 44px;
     --focus-width: 2px;
@@ -83,6 +116,17 @@
     --warning-surface: 33.6 28.09% 17.451%; /* #392E20 */
     --chart-5: 198.438 93.204% 59.608%; /* #38BDF8 */
     --chart-6: 215 20.225% 65.098%; /* #94A3B8 */
+    /* Validated on #0F1630: all six clear 3:1. */
+    --cat-1: 229.466 100% 74.314%; /* #7C93FF */
+    --cat-2: 20.308 80.247% 52.353%; /* #E76624 */
+    --cat-3: 168.571 100% 32.941%; /* #00A888 */
+    --cat-4: 40.098 95.349% 42.157%; /* #D28E05 */
+    --cat-5: 335.034 71.981% 59.412%; /* #E24D8B */
+    --cat-7: 187 55% 66%;
+    --cat-8: 219 18% 75%;
+    --gold: #f0c65b;
+    --gold-surface: #362c17;
+    --cat-6: 249.808 76.471% 73.333%; /* #9887EF */
   }
 
   /* Bind aliases at each theme boundary, never at the dashboard mount. */

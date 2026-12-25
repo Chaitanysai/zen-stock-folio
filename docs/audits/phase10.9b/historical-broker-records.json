@@ -1,0 +1,18 @@
+{
+  "phase": "10.9B",
+  "verifiedAt": "2026-12-24T10:35:00Z",
+  "status": "NOT_AVAILABLE",
+  "brokerRecordsFound": 0,
+  "keywordScanCounts": {
+    "groww": 0,
+    "zerodha": 0,
+    "indmoney": 0,
+    "indstocks": 0,
+    "upstox": 0,
+    "dhan": 0,
+    "broker": 0
+  },
+  "storageObjectsCount": 0,
+  "vaultTablesCount": 0,
+  "reason": "Backup predates INDmoney sync commit 21a9251 (2026-11-01) and Nov 2–3 broker statement import commits. Zero broker tables, rows, stored statements, or keyword occurrences exist anywhere in the 8,260-line SQL dump."
+}

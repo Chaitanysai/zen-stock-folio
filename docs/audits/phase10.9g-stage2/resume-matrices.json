@@ -1,0 +1,42 @@
+[
+  {
+    "file": "broker-financial-reconciliation.json",
+    "identical": true
+  },
+  {
+    "file": "e01-import-order-results.json",
+    "identical": true
+  },
+  {
+    "file": "persistence-reload-verification.json",
+    "identical": true
+  },
+  {
+    "file": "e01-quantity-conservation.json",
+    "identical": true
+  },
+  {
+    "file": "e01-evidence-preservation.json",
+    "identical": true
+  },
+  {
+    "file": "e04-header-classification-results.json",
+    "identical": true
+  },
+  {
+    "file": "e04-ambiguity-rejection-results.json",
+    "identical": true
+  },
+  {
+    "file": "e02-regression-verification.json",
+    "identical": true
+  },
+  {
+    "file": "e03-regression-verification.json",
+    "identical": true
+  },
+  {
+    "file": "protected-regression-verification.json",
+    "identical": true
+  }
+]

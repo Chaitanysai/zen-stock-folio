@@ -1,0 +1,1094 @@
+{
+ "independent": {
+  "manual": [
+   {
+    "i": 0,
+    "ticker": "JPL",
+    "q": 6,
+    "mark": 120,
+    "cost": 600,
+    "value": 720,
+    "pnl": 120
+   },
+   {
+    "i": 8,
+    "ticker": "HEROMOTORS",
+    "q": 10,
+    "mark": 120,
+    "cost": 1000,
+    "value": 1200,
+    "pnl": 200
+   },
+   {
+    "i": 10,
+    "ticker": "STALE",
+    "q": 10,
+    "mark": null,
+    "cost": null,
+    "value": null,
+    "pnl": null
+   },
+   {
+    "i": 11,
+    "ticker": "BASIS",
+    "q": 10,
+    "mark": 120,
+    "cost": null,
+    "value": 1200,
+    "pnl": null
+   },
+   {
+    "i": 12,
+    "ticker": "COST",
+    "q": 10,
+    "mark": 120,
+    "cost": 1000,
+    "value": 1200,
+    "pnl": 200
+   },
+   {
+    "i": 13,
+    "ticker": "UPDATED",
+    "q": 10,
+    "mark": 125,
+    "cost": 1000,
+    "value": 1250,
+    "pnl": 250
+   }
+  ],
+  "exits": [
+   {
+    "i": 1,
+    "ticker": "JPL",
+    "pnl": 120
+   },
+   {
+    "i": 3,
+    "ticker": "FULL",
+    "pnl": 300
+   },
+   {
+    "i": 5,
+    "ticker": "OVER",
+    "pnl": 360
+   },
+   {
+    "i": 7,
+    "ticker": "REVIEW",
+    "pnl": 120
+   },
+   {
+    "i": 15,
+    "ticker": "RELIANCE",
+    "pnl": 120
+   },
+   {
+    "i": 18,
+    "ticker": "TWIN",
+    "pnl": 300
+   }
+  ],
+  "value": 5570,
+  "pricedCapital": 3600,
+  "unrealised": 770,
+  "realised": 1320,
+  "combined": 2090,
+  "removed": 1200
+ },
+ "supplied": {
+  "active": [
+   [
+    "JPL",
+    6
+   ],
+   [
+    "HEROMOTORS",
+    10
+   ],
+   [
+    "STALE",
+    10
+   ],
+   [
+    "BASIS",
+    10
+   ],
+   [
+    "COST",
+    10
+   ],
+   [
+    "UPDATED",
+    10
+   ]
+  ],
+  "sales": [
+   [
+    "JPL",
+    4
+   ],
+   [
+    "FULL",
+    10
+   ],
+   [
+    "OVER",
+    12
+   ],
+   [
+    "REVIEW",
+    4
+   ],
+   [
+    "RELIANCE",
+    4
+   ],
+   [
+    "TWIN",
+    10
+   ]
+  ],
+  "issues": [
+   {
+    "index": 2,
+    "kind": "superseded",
+    "of": 3,
+    "ticker": "FULL"
+   },
+   {
+    "index": 4,
+    "kind": "over-closed",
+    "of": 5,
+    "ticker": "OVER"
+   },
+   {
+    "index": 6,
+    "kind": "ambiguous-overlap",
+    "of": 7,
+    "ticker": "REVIEW"
+   },
+   {
+    "index": 9,
+    "kind": "duplicate",
+    "of": 8,
+    "ticker": "HEROMOTORS"
+   },
+   {
+    "index": 14,
+    "kind": "ambiguous-overlap",
+    "of": 15,
+    "ticker": "RELIANCE"
+   },
+   {
+    "index": 16,
+    "kind": "ambiguous-overlap",
+    "of": 18,
+    "ticker": "TWIN"
+   },
+   {
+    "index": 17,
+    "kind": "ambiguous-overlap",
+    "of": 18,
+    "ticker": "TWIN"
+   },
+   {
+    "index": 19,
+    "kind": "missing-parent",
+    "of": 20,
+    "ticker": "DANGLING"
+   },
+   {
+    "index": 20,
+    "kind": "missing-parent",
+    "ticker": "DANGLING"
+   },
+   {
+    "index": 21,
+    "kind": "conflicting-sale",
+    "of": 22,
+    "ticker": "REVISION"
+   },
+   {
+    "index": 22,
+    "kind": "conflicting-sale",
+    "ticker": "REVISION"
+   },
+   {
+    "index": 23,
+    "kind": "conflicting-sale",
+    "ticker": "REVISION"
+   }
+  ],
+  "allocations": [
+   [
+    1,
+    0
+   ],
+   [
+    3,
+    2
+   ]
+  ],
+  "totals": {
+   "investedInr": 3600,
+   "valueInr": 5570,
+   "pricePnlInr": 770,
+   "fxPnlInr": null,
+   "fxEstimated": false,
+   "pricedCount": 5,
+   "unpricedCount": 1,
+   "costKnownCount": 4,
+   "unknownCostCount": 1,
+   "usdExposureInr": 0,
+   "incomplete": false
+  },
+  "realised": 1320,
+  "combined": 2090
+ },
+ "exact": {
+  "matrix": [
+   [
+    "Zerodha Console"
+   ],
+   [
+    "Symbol",
+    "ISIN",
+    "Qty",
+    "Buy average",
+    "Sell average",
+    "Exchange",
+    "CMP"
+   ],
+   [
+    "RELIANCE",
+    "INE002A01018",
+    10,
+    100,
+    "",
+    "NSE",
+    120
+   ],
+   [
+    "RELIANCE",
+    "INE002A01018",
+    4,
+    100,
+    130,
+    "NSE",
+    120
+   ]
+  ],
+  "preview": {
+   "rows": [
+    {
+     "ticker": "RELIANCE",
+     "market": "NSE",
+     "isin": "INE002A01018",
+     "currency": "INR",
+     "source": "zerodha",
+     "stockName": "RELIANCE",
+     "entryDate": "",
+     "entryPrice": 100,
+     "quantity": 10,
+     "cmp": 120,
+     "status": "Active"
+    },
+    {
+     "ticker": "RELIANCE",
+     "market": "NSE",
+     "isin": "INE002A01018",
+     "currency": "INR",
+     "source": "zerodha",
+     "stockName": "RELIANCE",
+     "entryDate": "",
+     "entryPrice": 100,
+     "quantity": 4,
+     "cmp": 120,
+     "status": "Sold Profit",
+     "exitPrice": 130
+    }
+   ],
+   "messages": []
+  },
+  "observed": {
+   "active": [],
+   "sales": [
+    [
+     "RELIANCE",
+     4
+    ]
+   ],
+   "issues": [
+    {
+     "index": 0,
+     "kind": "ambiguous-overlap",
+     "of": 1,
+     "ticker": "RELIANCE"
+    }
+   ],
+   "allocations": [],
+   "totals": {
+    "investedInr": 0,
+    "valueInr": 0,
+    "pricePnlInr": 0,
+    "fxPnlInr": null,
+    "fxEstimated": false,
+    "pricedCount": 0,
+    "unpricedCount": 0,
+    "costKnownCount": 0,
+    "unknownCostCount": 0,
+    "usdExposureInr": 0,
+    "incomplete": false
+   },
+   "realised": 120,
+   "combined": 120
+  }
+ },
+ "missingIsin": {
+  "matrix": [
+   [
+    "Zerodha Console"
+   ],
+   [
+    "Symbol",
+    "ISIN",
+    "Qty",
+    "Buy average",
+    "Sell average",
+    "Exchange",
+    "CMP"
+   ],
+   [
+    "RELIANCE",
+    "INE002A01018",
+    10,
+    100,
+    "",
+    "NSE",
+    120
+   ],
+   [
+    "RELIANCE",
+    "",
+    4,
+    100,
+    130,
+    "NSE",
+    120
+   ]
+  ],
+  "preview": {
+   "rows": [
+    {
+     "ticker": "RELIANCE",
+     "market": "NSE",
+     "isin": "INE002A01018",
+     "currency": "INR",
+     "source": "zerodha",
+     "stockName": "RELIANCE",
+     "entryDate": "",
+     "entryPrice": 100,
+     "quantity": 10,
+     "cmp": 120,
+     "status": "Active"
+    },
+    {
+     "ticker": "RELIANCE",
+     "market": "NSE",
+     "isin": "INE002A01018",
+     "currency": "INR",
+     "source": "zerodha",
+     "stockName": "RELIANCE",
+     "entryDate": "",
+     "entryPrice": 100,
+     "quantity": 4,
+     "cmp": 120,
+     "status": "Sold Profit",
+     "exitPrice": 130
+    }
+   ],
+   "messages": []
+  },
+  "observed": {
+   "active": [],
+   "sales": [
+    [
+     "RELIANCE",
+     4
+    ]
+   ],
+   "issues": [
+    {
+     "index": 0,
+     "kind": "ambiguous-overlap",
+     "of": 1,
+     "ticker": "RELIANCE"
+    }
+   ],
+   "allocations": [],
+   "totals": {
+    "investedInr": 0,
+    "valueInr": 0,
+    "pricePnlInr": 0,
+    "fxPnlInr": null,
+    "fxEstimated": false,
+    "pricedCount": 0,
+    "unpricedCount": 0,
+    "costKnownCount": 0,
+    "unknownCostCount": 0,
+    "usdExposureInr": 0,
+    "incomplete": false
+   },
+   "realised": 120,
+   "combined": 120
+  }
+ },
+ "conflictingSymbol": {
+  "matrix": [
+   [
+    "Zerodha Console"
+   ],
+   [
+    "Symbol",
+    "ISIN",
+    "Qty",
+    "Buy average",
+    "Sell average",
+    "Exchange",
+    "CMP"
+   ],
+   [
+    "RELIANCE",
+    "INE002A01018",
+    10,
+    100,
+    "",
+    "NSE",
+    120
+   ],
+   [
+    "INFY",
+    "INE002A01018",
+    4,
+    100,
+    130,
+    "NSE",
+    120
+   ]
+  ],
+  "preview": {
+   "rows": [
+    {
+     "ticker": "RELIANCE",
+     "market": "NSE",
+     "isin": "INE002A01018",
+     "currency": "INR",
+     "source": "zerodha",
+     "stockName": "RELIANCE",
+     "entryDate": "",
+     "entryPrice": 100,
+     "quantity": 10,
+     "cmp": 120,
+     "status": "Active"
+    }
+   ],
+   "messages": [
+    "INFY skipped. Missing, conflicting or ambiguous exchange listing."
+   ]
+  },
+  "observed": {
+   "active": [
+    [
+     "RELIANCE",
+     10
+    ]
+   ],
+   "sales": [],
+   "issues": [],
+   "allocations": [],
+   "totals": {
+    "investedInr": 1000,
+    "valueInr": 1200,
+    "pricePnlInr": 200,
+    "fxPnlInr": null,
+    "fxEstimated": false,
+    "pricedCount": 1,
+    "unpricedCount": 0,
+    "costKnownCount": 1,
+    "unknownCostCount": 0,
+    "usdExposureInr": 0,
+    "incomplete": false
+   },
+   "realised": 0,
+   "combined": 200
+  }
+ },
+ "twin": {
+  "active": [],
+  "sales": [
+   [
+    "TWIN",
+    10
+   ]
+  ],
+  "issues": [
+   {
+    "index": 0,
+    "kind": "ambiguous-overlap",
+    "of": 2,
+    "ticker": "TWIN"
+   },
+   {
+    "index": 1,
+    "kind": "ambiguous-overlap",
+    "of": 2,
+    "ticker": "TWIN"
+   }
+  ],
+  "allocations": [],
+  "totals": {
+   "investedInr": 0,
+   "valueInr": 0,
+   "pricePnlInr": 0,
+   "fxPnlInr": null,
+   "fxEstimated": false,
+   "pricedCount": 0,
+   "unpricedCount": 0,
+   "costKnownCount": 0,
+   "unknownCostCount": 0,
+   "usdExposureInr": 0,
+   "incomplete": false
+  },
+  "realised": 300,
+  "combined": 300
+ },
+ "orphan": {
+  "active": [],
+  "sales": [],
+  "issues": [
+   {
+    "index": 0,
+    "kind": "missing-parent",
+    "of": 1,
+    "ticker": "DANGLING"
+   },
+   {
+    "index": 1,
+    "kind": "missing-parent",
+    "ticker": "DANGLING"
+   }
+  ],
+  "allocations": [],
+  "totals": {
+   "investedInr": 0,
+   "valueInr": 0,
+   "pricePnlInr": 0,
+   "fxPnlInr": null,
+   "fxEstimated": false,
+   "pricedCount": 0,
+   "unpricedCount": 0,
+   "costKnownCount": 0,
+   "unknownCostCount": 0,
+   "usdExposureInr": 0,
+   "incomplete": false
+  },
+  "realised": 0,
+  "combined": 0
+ },
+ "revisions": {
+  "active": [],
+  "sales": [],
+  "issues": [
+   {
+    "index": 0,
+    "kind": "conflicting-sale",
+    "of": 1,
+    "ticker": "REVISION"
+   },
+   {
+    "index": 1,
+    "kind": "conflicting-sale",
+    "ticker": "REVISION"
+   },
+   {
+    "index": 2,
+    "kind": "conflicting-sale",
+    "ticker": "REVISION"
+   }
+  ],
+  "allocations": [],
+  "totals": {
+   "investedInr": 0,
+   "valueInr": 0,
+   "pricePnlInr": 0,
+   "fxPnlInr": null,
+   "fxEstimated": false,
+   "pricedCount": 0,
+   "unpricedCount": 0,
+   "costKnownCount": 0,
+   "unknownCostCount": 0,
+   "usdExposureInr": 0,
+   "incomplete": false
+  },
+  "realised": 0,
+  "combined": 0
+ },
+ "generic": {
+  "parsed": [
+   {
+    "ticker": "NODATE",
+    "stockName": "Test",
+    "entryDate": "24 Dec 2026",
+    "entryPrice": 100,
+    "cmp": 120,
+    "weekHigh52": 120,
+    "weekLow52": 100,
+    "quantity": 10,
+    "status": "Active",
+    "market": "NSE",
+    "currency": "INR",
+    "source": "manual"
+   },
+   {
+    "ticker": "NODATE",
+    "stockName": "Test",
+    "entryDate": "24 Dec 2026",
+    "entryPrice": 100,
+    "cmp": 120,
+    "weekHigh52": 120,
+    "weekLow52": 100,
+    "quantity": 10,
+    "status": "Sold Profit",
+    "market": "NSE",
+    "currency": "INR",
+    "source": "manual",
+    "exitPrice": 130,
+    "exitDate": "2026-01-04"
+   },
+   {
+    "ticker": "BADSTATE",
+    "stockName": "Test",
+    "entryDate": "24 Dec 2026",
+    "entryPrice": 100,
+    "cmp": 120,
+    "weekHigh52": 120,
+    "weekLow52": 100,
+    "quantity": 10,
+    "status": "Active",
+    "market": "NSE",
+    "currency": "INR",
+    "source": "manual"
+   }
+  ],
+  "errors": []
+ },
+ "malformed": {
+  "stocks": [
+   {
+    "ticker": "JPL",
+    "stockName": "JPL",
+    "market": "NSE",
+    "source": "manual",
+    "currency": "INR",
+    "entryDate": "2025-03-09",
+    "quantity": 10,
+    "entryPrice": 100,
+    "cmp": 120,
+    "status": "Active",
+    "lotId": "P-JPL",
+    "tradeId": "E-JPL"
+   },
+   {
+    "ticker": "JPL",
+    "stockName": "JPL",
+    "market": "NSE",
+    "source": "manual",
+    "currency": "INR",
+    "entryDate": "2025-03-09",
+    "quantity": 4,
+    "entryPrice": 100,
+    "cmp": 120,
+    "status": "VOID",
+    "exitDate": "2026-01-04",
+    "exitPrice": 130,
+    "parentLotId": "P-JPL",
+    "tradeId": "E-JPL"
+   }
+  ],
+  "trades": [],
+  "watchlist": [],
+  "alerts": [],
+  "fnoTrades": [],
+  "executions": []
+ },
+ "kept": [
+  {
+   "ticker": "KEPT",
+   "stockName": "KEPT",
+   "entryDate": "2025-02-03",
+   "entryPrice": 72,
+   "costKnown": true,
+   "cmp": 100,
+   "market": "NSE",
+   "currency": "INR",
+   "quantity": 9,
+   "status": "Active",
+   "broker": {
+    "provider": "zerodha",
+    "connectionId": "acct-z106",
+    "key": "zerodha:acct-z106:basis-106",
+    "instrumentId": "basis-106",
+    "exchange": "NSE",
+    "source": "holding",
+    "quantity": 9,
+    "averagePrice": 72,
+    "costKnown": true,
+    "priceKnown": true,
+    "lastPriceAsOf": "2026-01-01T07:00:00Z",
+    "acquisitionDateKnown": true,
+    "snapshotState": "present",
+    "lastSyncedAt": "2026-01-01T07:00:00Z"
+   }
+  }
+ ],
+ "fno": [
+  {
+   "trade": {
+    "symbol": "FUT106",
+    "side": "short",
+    "status": "Closed",
+    "settlementKind": "trade",
+    "instrumentType": "FUT",
+    "lots": 3,
+    "lotSize": 9,
+    "entryPrice": 95,
+    "exitPrice": 83,
+    "chargesInr": 17
+   },
+   "sha256": "ec96551815844c71be83b0017a8dc70a75fd0cc19a4f087b195763d0850c3a94",
+   "got": {
+    "gross": 324,
+    "net": 307,
+    "side": "Short",
+    "status": "Closed Profit",
+    "discrepancy": false,
+    "availability": "Complete"
+   },
+   "expect": 324
+  },
+  {
+   "trade": {
+    "symbol": "FUT106",
+    "side": "long",
+    "status": "Closed",
+    "settlementKind": "trade",
+    "instrumentType": "FUT",
+    "lots": 3,
+    "lotSize": 9,
+    "entryPrice": 95,
+    "exitPrice": 83,
+    "chargesInr": 17
+   },
+   "sha256": "6a55b9cc9af5a113a9f62715c09acf1b1410298f56a85155ee9ba18911cc6a95",
+   "got": {
+    "gross": -324,
+    "net": -341,
+    "side": "Long",
+    "status": "Closed Loss",
+    "discrepancy": false,
+    "availability": "Complete"
+   },
+   "expect": -324
+  },
+  {
+   "trade": {
+    "symbol": "FUT106",
+    "status": "Closed",
+    "settlementKind": "trade",
+    "instrumentType": "FUT",
+    "lots": 3,
+    "lotSize": 9,
+    "entryPrice": 95,
+    "exitPrice": 83,
+    "chargesInr": 17
+   },
+   "sha256": "0e0d6510ed586f6ee2d5770ea198efa23373f05efac593efb88a37c2e849e612",
+   "got": {
+    "gross": null,
+    "net": null,
+    "side": "Unknown",
+    "status": "Closed",
+    "discrepancy": false,
+    "availability": "Confirm direction"
+   },
+   "expect": null
+  }
+ ],
+ "custom": {
+  "active": [
+   [
+    "JPL",
+    6
+   ],
+   [
+    "BASIS",
+    3
+   ],
+   [
+    "UNPRICED",
+    2
+   ],
+   [
+    "USDONE",
+    2
+   ],
+   [
+    "HERO",
+    5
+   ],
+   [
+    "KEPT",
+    9
+   ]
+  ],
+  "sales": [
+   [
+    "JPL",
+    4
+   ],
+   [
+    "RELIANCE",
+    4
+   ],
+   [
+    "TWIN",
+    10
+   ],
+   [
+    "OVER",
+    13
+   ],
+   [
+    "LOSS",
+    2
+   ],
+   [
+    "FULL",
+    10
+   ]
+  ],
+  "issues": [
+   {
+    "index": 2,
+    "kind": "ambiguous-overlap",
+    "of": 3,
+    "ticker": "RELIANCE"
+   },
+   {
+    "index": 4,
+    "kind": "ambiguous-overlap",
+    "of": 6,
+    "ticker": "TWIN"
+   },
+   {
+    "index": 5,
+    "kind": "ambiguous-overlap",
+    "of": 6,
+    "ticker": "TWIN"
+   },
+   {
+    "index": 7,
+    "kind": "missing-parent",
+    "of": 8,
+    "ticker": "DANGLING"
+   },
+   {
+    "index": 8,
+    "kind": "missing-parent",
+    "ticker": "DANGLING"
+   },
+   {
+    "index": 9,
+    "kind": "conflicting-sale",
+    "of": 10,
+    "ticker": "REVISION"
+   },
+   {
+    "index": 10,
+    "kind": "conflicting-sale",
+    "ticker": "REVISION"
+   },
+   {
+    "index": 11,
+    "kind": "conflicting-sale",
+    "ticker": "REVISION"
+   },
+   {
+    "index": 12,
+    "kind": "over-closed",
+    "of": 13,
+    "ticker": "OVER"
+   },
+   {
+    "index": 19,
+    "kind": "duplicate",
+    "of": 18,
+    "ticker": "HERO"
+   },
+   {
+    "index": 20,
+    "kind": "superseded",
+    "of": 21,
+    "ticker": "FULL"
+   }
+  ],
+  "allocations": [
+   [
+    1,
+    0
+   ],
+   [
+    21,
+    20
+   ]
+  ],
+  "totals": {
+   "investedInr": 1748,
+   "valueInr": 2580,
+   "pricePnlInr": 472,
+   "fxPnlInr": null,
+   "fxEstimated": false,
+   "pricedCount": 4,
+   "unpricedCount": 1,
+   "costKnownCount": 3,
+   "unknownCostCount": 1,
+   "usdExposureInr": null,
+   "incomplete": true
+  },
+  "realised": 1190,
+  "combined": 1662
+ },
+ "original": {
+  "active": [
+   [
+    "JPL",
+    6
+   ],
+   [
+    "HEROMOTORS",
+    10
+   ],
+   [
+    "STALE",
+    10
+   ],
+   [
+    "BASIS",
+    10
+   ],
+   [
+    "COST",
+    10
+   ],
+   [
+    "UPDATED",
+    10
+   ]
+  ],
+  "sales": [
+   [
+    "JPL",
+    4
+   ],
+   [
+    "FULL",
+    10
+   ],
+   [
+    "OVER",
+    12
+   ],
+   [
+    "REVIEW",
+    4
+   ],
+   [
+    "RELIANCE",
+    4
+   ],
+   [
+    "TWIN",
+    10
+   ]
+  ],
+  "issues": [
+   {
+    "index": 2,
+    "kind": "superseded",
+    "of": 3,
+    "ticker": "FULL"
+   },
+   {
+    "index": 4,
+    "kind": "over-closed",
+    "of": 5,
+    "ticker": "OVER"
+   },
+   {
+    "index": 6,
+    "kind": "ambiguous-overlap",
+    "of": 7,
+    "ticker": "REVIEW"
+   },
+   {
+    "index": 9,
+    "kind": "duplicate",
+    "of": 8,
+    "ticker": "HEROMOTORS"
+   },
+   {
+    "index": 14,
+    "kind": "ambiguous-overlap",
+    "of": 15,
+    "ticker": "RELIANCE"
+   },
+   {
+    "index": 16,
+    "kind": "ambiguous-overlap",
+    "of": 18,
+    "ticker": "TWIN"
+   },
+   {
+    "index": 17,
+    "kind": "ambiguous-overlap",
+    "of": 18,
+    "ticker": "TWIN"
+   }
+  ],
+  "allocations": [
+   [
+    1,
+    0
+   ],
+   [
+    3,
+    2
+   ]
+  ],
+  "totals": {
+   "investedInr": 3600,
+   "valueInr": 5570,
+   "pricePnlInr": 770,
+   "fxPnlInr": null,
+   "fxEstimated": false,
+   "pricedCount": 5,
+   "unpricedCount": 1,
+   "costKnownCount": 4,
+   "unknownCostCount": 1,
+   "usdExposureInr": 0,
+   "incomplete": false
+  },
+  "realised": 1320,
+  "combined": 2090
+ }
+}

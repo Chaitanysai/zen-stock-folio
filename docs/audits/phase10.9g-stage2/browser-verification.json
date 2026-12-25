@@ -1,0 +1,570 @@
+{
+  "stored": [
+    {
+      "key": "zerodha",
+      "missing": false,
+      "button": "Import 42 Trades",
+      "alert": false,
+      "charges": "Reported charges ₹2384.1786 · Statement gross ₹-19168.13 · After charges ₹-21552.3086 · Other credits less debits ₹-1113.8782",
+      "warning": false,
+      "stored": 42,
+      "summary": 0,
+      "open": [
+        [
+          "SILVERBEES",
+          122,
+          "open-balance",
+          null
+        ],
+        [
+          "TEMPSENS",
+          80,
+          "open-balance",
+          null
+        ]
+      ]
+    },
+    {
+      "key": "groww",
+      "missing": true,
+      "button": "Import 367 Trades",
+      "alert": true,
+      "charges": "Reported charges ₹12104.17 · Statement gross ₹17546.97 · After charges ₹5442.8",
+      "warning": true,
+      "stored": 409,
+      "summary": 1,
+      "open": [
+        [
+          "SILVERBEES",
+          122,
+          "open-balance",
+          null
+        ],
+        [
+          "TEMPSENS",
+          80,
+          "open-balance",
+          null
+        ],
+        [
+          "HEROMOTORS",
+          144,
+          "summary-open-unresolved",
+          false
+        ]
+      ]
+    },
+    {
+      "key": "groww",
+      "missing": false,
+      "button": "Import 367 Trades",
+      "alert": false,
+      "charges": "Reported charges ₹12104.17 · Statement gross ₹17546.97 · After charges ₹5442.8",
+      "warning": false,
+      "stored": 410,
+      "summary": 1,
+      "open": [
+        [
+          "SILVERBEES",
+          122,
+          "open-balance",
+          null
+        ],
+        [
+          "TEMPSENS",
+          80,
+          "open-balance",
+          null
+        ],
+        [
+          "HEROMOTORS",
+          144,
+          "summary-open-unresolved",
+          false
+        ],
+        [
+          "HEROMOTORS",
+          144,
+          "open-balance",
+          null
+        ]
+      ]
+    },
+    {
+      "key": "groww",
+      "missing": false,
+      "button": "Import 367 Trades",
+      "alert": false,
+      "charges": "Reported charges ₹12104.17 · Statement gross ₹17546.97 · After charges ₹5442.8",
+      "warning": false,
+      "stored": 410,
+      "summary": 1,
+      "open": [
+        [
+          "SILVERBEES",
+          122,
+          "open-balance",
+          null
+        ],
+        [
+          "TEMPSENS",
+          80,
+          "open-balance",
+          null
+        ],
+        [
+          "HEROMOTORS",
+          144,
+          "summary-open-unresolved",
+          false
+        ],
+        [
+          "HEROMOTORS",
+          144,
+          "open-balance",
+          null
+        ]
+      ]
+    },
+    {
+      "key": "zerodha",
+      "missing": false,
+      "button": "Import 42 Trades",
+      "alert": false,
+      "charges": "Reported charges ₹2384.1786 · Statement gross ₹-19168.13 · After charges ₹-21552.3086 · Other credits less debits ₹-1113.8782",
+      "warning": false,
+      "stored": 42,
+      "summary": 0,
+      "open": [
+        [
+          "SILVERBEES",
+          122,
+          "open-balance",
+          null
+        ],
+        [
+          "TEMPSENS",
+          80,
+          "open-balance",
+          null
+        ]
+      ]
+    },
+    {
+      "key": "groww",
+      "missing": false,
+      "button": "Import 367 Trades",
+      "alert": false,
+      "charges": "Reported charges ₹12104.17 · Statement gross ₹17546.97 · After charges ₹5442.8",
+      "warning": false,
+      "stored": 409,
+      "summary": 0,
+      "open": [
+        [
+          "SILVERBEES",
+          122,
+          "open-balance",
+          null
+        ],
+        [
+          "TEMPSENS",
+          80,
+          "open-balance",
+          null
+        ],
+        [
+          "HEROMOTORS",
+          144,
+          "open-balance",
+          null
+        ]
+      ]
+    },
+    {
+      "key": "groww",
+      "missing": true,
+      "button": "Import 367 Trades",
+      "alert": true,
+      "charges": "Reported charges ₹12104.17 · Statement gross ₹17546.97 · After charges ₹5442.8",
+      "warning": true,
+      "stored": 410,
+      "summary": 1,
+      "open": [
+        [
+          "SILVERBEES",
+          122,
+          "open-balance",
+          null
+        ],
+        [
+          "TEMPSENS",
+          80,
+          "open-balance",
+          null
+        ],
+        [
+          "HEROMOTORS",
+          144,
+          "open-balance",
+          null
+        ],
+        [
+          "HEROMOTORS",
+          144,
+          "summary-open-unresolved",
+          false
+        ]
+      ]
+    },
+    {
+      "key": "groww",
+      "missing": true,
+      "button": "Import 367 Trades",
+      "alert": true,
+      "charges": "Reported charges ₹12104.17 · Statement gross ₹17546.97 · After charges ₹5442.8",
+      "warning": true,
+      "stored": 410,
+      "summary": 1,
+      "open": [
+        [
+          "SILVERBEES",
+          122,
+          "open-balance",
+          null
+        ],
+        [
+          "TEMPSENS",
+          80,
+          "open-balance",
+          null
+        ],
+        [
+          "HEROMOTORS",
+          144,
+          "open-balance",
+          null
+        ],
+        [
+          "HEROMOTORS",
+          144,
+          "summary-open-unresolved",
+          false
+        ]
+      ]
+    },
+    {
+      "key": "zerodha",
+      "missing": false,
+      "button": "Import 42 Trades",
+      "alert": false,
+      "charges": "Reported charges ₹2384.1786 · Statement gross ₹-19168.13 · After charges ₹-21552.3086 · Other credits less debits ₹-1113.8782",
+      "warning": false,
+      "stored": 42,
+      "summary": 0,
+      "open": [
+        [
+          "SILVERBEES",
+          122,
+          "open-balance",
+          null
+        ],
+        [
+          "TEMPSENS",
+          80,
+          "open-balance",
+          null
+        ]
+      ]
+    },
+    {
+      "key": "groww",
+      "missing": true,
+      "button": "Import 367 Trades",
+      "alert": true,
+      "charges": "Reported charges ₹12104.17 · Statement gross ₹17546.97 · After charges ₹5442.8",
+      "warning": true,
+      "stored": 409,
+      "summary": 1,
+      "open": [
+        [
+          "SILVERBEES",
+          122,
+          "open-balance",
+          null
+        ],
+        [
+          "TEMPSENS",
+          80,
+          "open-balance",
+          null
+        ],
+        [
+          "HEROMOTORS",
+          144,
+          "summary-open-unresolved",
+          false
+        ]
+      ]
+    },
+    {
+      "key": "groww",
+      "missing": true,
+      "button": "Import 367 Trades",
+      "alert": true,
+      "charges": "Reported charges ₹12104.17 · Statement gross ₹17546.97 · After charges ₹5442.8",
+      "warning": true,
+      "stored": 409,
+      "summary": 1,
+      "open": [
+        [
+          "SILVERBEES",
+          122,
+          "open-balance",
+          null
+        ],
+        [
+          "TEMPSENS",
+          80,
+          "open-balance",
+          null
+        ],
+        [
+          "HEROMOTORS",
+          144,
+          "summary-open-unresolved",
+          false
+        ]
+      ]
+    }
+  ],
+  "surfaces": [
+    {
+      "seq": "ZIC",
+      "section": "export",
+      "text": "Export portfolio\n\n409 equity reconciled positions · 0 F&O · 3 open · 406 closed · 1 excluded row omitted\n\nReconciled ledger\nRaw stored records\nCSV\n\nMatches the reconciled portfolio ledger, with source, exchange and cost/price status.\n\nExport CSV\nExcel (XLSX)\n\nReconciled ledger with 52-week low, invested value, current value, P&L and provenance.\n\nExport XLSX",
+      "inspectors": []
+    },
+    {
+      "seq": "ZIC",
+      "section": "holdings",
+      "text": "Review them in Holdings.\n\nPortfolio-wide\nActive equities in INR. Broker filters apply only to the positions table.\nEquity value\n₹79,637.98\nPriced capital\n₹1,02,171.10\nUnrealised P&L\n−₹22,533.12\nAwaiting quotes\n3 of 3 priced\nHoldings\nAll positions\nPortfolio Holdings\n\n410 positions · INR values · marks may be stored\n\nImport CSV/XLSX\nAll\nActive\nClosed\nOriginal\nSymbol\nQuantity\nAll columns\n\t\tTICKER\tAVG COST\tMARK / EXIT\tQTY\tINVESTED\tDAY %\tSTATUS\tP&L\tVALUE\n\t\n\t\n63MO\n63MOONS\nNSE · INR\n\t₹1,076.00\t₹1,026.22\t21\t₹22,596\t—\tClosed ↓\t\n−₹1,045\n\t—\n\t\n\t\nADAN\nADANIENSOL\nNSE · INR\n\t₹951.35\t₹942.05\t31\t₹29,492\t—\tClosed ↓\t\n−₹288\n\t—\n\t\n\t\nADAN\nADANIGREEN\nNSE · INR\n\t₹1,174.50\t₹1,150.20\t19\t₹22,316\t—\tClosed ↓\t\n−₹462\n\t—\n\t\n\t\nANAN\nANANTRAJ\nNSE · INR\n\t₹728.68\t₹690.45\t20\t₹14,574\t—\tClosed ↓\t\n−₹765\n\t—\n\t\n\t\nARSS\nARSSBL\nNSE · INR\n\t₹521.40\t₹496.23\t39\t₹20,335\t—\tClosed ↓\t\n−₹982\n\t—\n\t\n\t\nASHA\nASHAPURMIN\nNSE · INR\n\t₹659.12\t₹666.26\t29\t₹19,115\t—\tClosed ↑\t\n+₹207\n\t—\n\t\n\t\nASTE\nASTERDM\nNSE · INR\n\t₹608.80\t₹674.25\t38\t₹23,134\t—\tClosed ↑\t\n+₹2,487\n\t—\n\t\n\t\nBEML\nBEML\nNSE · INR\n\t₹4,475.62\t₹4,416.47\t9\t₹40,281\t—\tClosed ↓\t\n−₹532\n\t—\n\t\n\t\nBLAC\nBLACKBUCK\nNSE · INR\n\t₹672.03\t₹679.78\t42\t₹28,225\t—\tClosed ↑\t\n+₹326\n\t—\n\t\n\t\nBLIS\nBLISSGVS\nNSE · INR\n\t₹184.00\t₹172.81\t135\t₹24,840\t—\tClosed ↓\t\n−₹1,511\n\t—\n\t\n\t\nCART\nCARTRADE\nNSE · INR\n\t₹2,120.00\t₹2,136.30\t75\t₹1,59,000\t—\tClosed ↑\t\n+₹1,222\n\t—\n\t\n\t\nDAMC\nDAMCAPITAL\nNSE · INR\n\t₹232.32\t₹242.70\t101\t₹23,465\t—\tClosed ↑\t\n+₹1,048\n\t—\n\t\n\t\nDCBB\nDCBBANK\nNSE · INR\n\t₹184.44\t₹185.40\t73\t₹13,464\t—\tClosed ↑\t\n+₹71\n\t—\n\t\n\t\nDEED\nDEEDEV\nNSE · INR\n\t₹298.75\t₹300.32\t300\t₹89,624\t—\tClosed ↑\t\n+₹471\n\t—\n\t\n\t\nDRED\nDREDGECORP\nNSE · INR\n\t₹1,105.83\t₹1,072.48\t43\t₹47,551\t—\tClosed ↓\t\n−₹1,434\n\t—\n\t\n\t\nGROW\nGROWW\nNSE · INR\n\t₹169.19\t₹169.33\t150\t₹25,379\t—\tClosed ↑\t\n+₹21\n\t—\n\t\n\t\nHPL\nHPL\nNSE · INR\n\t₹637.53\t₹615.00\t54\t₹34,427\t—\tClosed ↓\t\n−₹1,217\n\t—\n\t\n\t\nIFCI\nIFCI\nNSE · INR\n\t₹63.75\t₹60.96\t398\t₹25,373\t—\tClosed ↓\t\n−₹1,112\n\t—\n\t\n\t\nMAMA\nMAMATA\nNSE · INR\n\t₹478.15\t₹484.11\t52\t₹24,864\t—\tClosed ↑\t\n+₹310\n\t—\n\t\n\t\nMETA\nMETALIETF\nNSE · INR\n\t₹10.41\t₹10.22\t1923\t₹20,018\t—\tClosed ↓\t\n−₹365\n\t—\n\t\n\t\nMODE\nMODEFENCE\nNSE · INR\n\t₹90.00\t₹91.15\t395\t₹35,551\t—\tClosed ↑\t\n+₹452\n\t—\n\t\n\t\nNETW\nNETWEB\nNSE · INR\n\t₹3,835.41\t₹3,739.82\t16\t₹61,367\t—\tClosed ↓\t\n−₹1,529\n\t—\n\t\n\t\nNSDL\nNSDL\nBSE · INR\n\t₹1,307.27\t₹1,255.42\t33\t₹43,140\t—\tClosed ↓\t\n−₹1,711\n\t—\n\t\n\t\nOLAE\nOLAELEC\nNSE · INR\n\t₹54.50\t₹54.38\t2690\t₹1,46,593\t—\tClosed ↓\t\n−₹299\n\t—\n\t\n\t\nROHL\nROHLTD\nNSE · INR\n\t₹537.85\t₹542.05\t49\t₹26,355\t—\tClosed ↑\t\n+",
+      "inspectors": [
+        "HEROMOTORS · NSE\n\nHERO MOTORS LIMITED\n\nStatus\nClosed · profit\nSector\nUnclassified\nQuantity\n9\nEntry price\n₹152.44\nStored price\nUnavailable\nEntry date\n2026-09-30\nEdit position\nClose",
+        "HEROMOTORS · NSE\n\nHERO MOTORS LIMITED\n\nStatus\nClosed · loss\nSector\nUnclassified\nQuantity\n144\nEntry price\n₹172.86\nStored price\nUnavailable\nEntry date\n2026-10-05\nEdit position\nClose",
+        "HEROMOTORS · NSE\n\nHERO MOTORS LIMITED\n\nStatus\nSupporting summary for a confirmed opening. Already counted in the trade balance\nSector\nUnclassified\nQuantity\n144\nEntry price\nUnknown\nStored price\nUnavailable\nEntry date\nUnknown\nEdit position\nClose",
+        "HEROMOTORS · NSE\n\nHERO MOTORS LIMITED\n\nStatus\nOpen\nSector\nUnclassified\nQuantity\n144\nEntry price\n₹152.44\nStored price\n₹101.12\nEntry date\n2026-09-30\nShare of priced equity · 18.3%\nEdit position\nClose"
+      ],
+      "history": "Review them in Holdings.\n\nPortfolio-wide\nActive equities in INR. Broker filters apply only to the positions table.\nEquity value\n₹79,637.98\nPriced capital\n₹1,02,171.10\nUnrealised P&L\n−₹22,533.12\nAwaiting quotes\n3 of 3 priced\nHoldings\nAll positions\nAll positions\n\n180 positions · 410 lots · open and closed · INR totals, native prices\n\nExport CSV\nDelete all history\nSearch\nStatus\nAll positions\nActive\nPartially sold\nClosed\nHistorical · unvalued\nRealised gain\nRealised loss\nUnrealised gain\nUnrealised loss\nUnknown cost\nBroker / source\nAll sources\nGroww\nZerodha\nFrom\nFormat YYYY-MM-DD\nTo\nFormat YYYY-MM-DD\nTotal P&L\nAll\nIn gain\nIn loss\n\nDate range matches a position when any lot was entered or exited inside it. Status and gain/loss use counted lots only.\n\n180 of 180 positions shown. Sorted by Status, ascending.\n\nScroll for more columns\nPosition history, one row per position; expand a row to see its lots.\nLOTS\n\tPosition\n↕\n\tSOURCE\tStatus\n↑\n\tHeld\n↕\n\tSOLD\tAvg buy\n↕\n\tCMP\n↕\n\tInvested\n↕\n\tMarket value\n↕\n\tRealised\n↕\n\tUnrealised\n↕\n\tTotal P&L\n↕\n\tEntry\n↕\n\tExit\n↕\n\n\n\tTEMPSENSNSE · INR\nTEMPSENS\n\tZerodha\tActive\t80\t—\t₹571.52\t₹604.00\t₹45,722\t₹48,320\t—\t+₹2,598\t+₹2,598\t—\t—\n\n\tSILVERBEESNSE · INR\nSILVERBEES\n\tZerodh"
+    },
+    {
+      "seq": "ZIC",
+      "section": "overview",
+      "text": "Awaiting quotes · Values may include stored prices.\n\nReview them in Holdings.\n\nPortfolio value\n3 of 3 equities included · Awaiting quotes\n₹79,637.98\n−₹22.5K (−22.1%)\nUnrealised on ₹1.02L invested · 0 open F&O excluded · 0 missing LTP\nPriced positions · Cost vs current value\nCost ₹1,02,171\nLoss ₹22,533\nFull bar = cost before loss\nEquity · INR\n₹79.6K\nF&O gross · INR (0/0)\n—\nToday\nUnavailable\nToday's P&L\nUnavailable\nAwaiting quotes\n0 of 3 equities with a current-session quote\nNot included: 3 no quote\nUnrealised P&L\n−₹22.5K\nOn priced positions\nHighest · TEMPSENS 5.7%\nLowest · SILVERBEES -51.4%\nPriced capital\n₹1.02L\n3 active · 406 closed equity\n3 priced · 0 unpriced\n0 open F&O\nEquity win rate\n40%\nEquity realised −₹1.6K\nEquity wins 162 · Losses 242\nTop gainer and loser\n\nReturn since purchase · open holdings\n\nTop gainer\nTEMPSENS\n+5.68%\n+₹2,598\nTop loser\nSILVERBEES\n−51.43%\n−₹17,741\nDay movers\n\nNo current-session quote\n\nDay moves appear once a current-session quote is available.\n\n3 holdings without a current-session quote\n\nAsset mix\nEquity\n3 holdings\n₹79,638\nF&O\n0 open\n—\nWatchlist\n0 symbols\n0\n\nEquity at the current mark · F&O as open gross\n\nSector summary\n\nTop · ETF 33.8% of invested cost\n\nETF\n33.8%\nOther\n66.2%\nSector details\nHoldings breakdown\nLargest priced equities · Outline = cost · Fill = value\nCompare\nValue\nInvested\nP&L\n+5.7%\nTEMPSENS\n₹45.7K → ₹48.3K\n−51.4%\nSILVERBEES\n₹34.5K → ₹16.8K\n−33.7%\nHEROMOTORS\n₹22.0K → ₹14.6K\nSector weights\nDetails\n\nActive equity · Invested cost in INR · Includes holdings without quotes. F&O excluded.\n\nOther / unclassified\n₹67.7K · 66.2%\nETF\n₹34.5K · 33.8%\nCurrent holdings\nView all\nASSET\nQTY\nAVG\nMARK\nP&L\nSILV\nSILVERBEES\n122\n₹282.77\n₹137.35\n−₹17,741.24\n−51.4%\nTEMP\nTEMPSENS\n80\n₹571.52\n₹604.00\n+₹2,598.20\n+5.7%\nHERO\nHERO MOTORS LIMITED\n144\n₹152.44\n₹101.12\n−₹7,390.08\n−33.7%\nWatchlist\n+ Add\n\nStored prices are historical · Only current quotes can trigger signals\n\nNothing on your watchlist yet. Add a symbol\nAI insights\nAsk for a review of your positions. Highest recorded return: TEMPSENS +5.7%.\nReview observations\nPrice alerts · 0 saved\nDaily closes\n\nOne bar per trading day for each active holding, with volume below · Charts by TradingView\n\nSILVERBEES\n\nSILVERBEES\n\n—\n1M\n3M\n1Y\n\nChart unavailable\n\nRetry\nTEMPSENS\n\nTEMPSENS\n\n—\n1M\n3M\n1Y\n\nChart unavailable\n\nRetry\nHEROMOTORS\n\nHERO MOTORS LIMITED\n\n—\n1M\n3M\n1Y\n\nChart unavailable\n\nRetry\nSILVERBEES · Price\n",
+      "inspectors": []
+    },
+    {
+      "seq": "ZIC",
+      "section": "analytics",
+      "text": "Trade Performance\n\nBased on 406 priced equity exits\n\nAnalytics\nWin Rate\n\n39.9%\n\n406 closed trades\n\nAvg Profit / Trade\n\n+₹458\n\nper winning trade\n\nAvg Loss / Trade\n\n−₹313\n\nper losing trade\n\nRisk / Reward\n\n1:1.5\n\nreward to risk\n\nLargest Win\n\n+₹8,640\n\nsingle best trade\n\nLargest Loss\n\n−₹3,408\n\nsingle worst trade\n\nTotal Trades\n\n409\n\n406 closed\n\nAvg Holding\n\n7d\n\ndays per trade\n\nRisk Analysis\nAll values in ₹ INR",
+      "inspectors": []
+    },
+    {
+      "seq": "ZIC",
+      "section": "history",
+      "text": "Trade History\n\n406 completed trades\n\n7 Days\n30 Days\nAll Time\nTICKER\tSTOCK NAME\tENTRY (₹)\tEXIT (₹)\tQTY\tP&L (₹)\tP&L %\tTRADING DAYS HELD\tRESULT\n63MOONS\t63MOONS\t₹1076.0\t₹1026.22\t21\t-₹1,045.40\t-4.63%\t—\t❌ Loss\nADANIENSOL\tADANIENSOL\t₹951.3\t₹942.05\t31\t-₹288.30\t-0.98%\t—\t❌ Loss\nADANIGREEN\tADANIGREEN\t₹1174.5\t₹1150.20\t19\t-₹461.70\t-2.07%\t—\t❌ Loss\nANANTRAJ\tANANTRAJ\t₹728.7\t₹690.45\t20\t-₹764.65\t-5.25%\t—\t❌ Loss\nARSSBL\tARSSBL\t₹521.4\t₹496.23\t39\t-₹981.55\t-4.83%\t—\t❌ Loss\nASHAPURMIN\tASHAPURMIN\t₹659.1\t₹666.26\t29\t+₹207.10\t+1.08%\t—\t✅ Profit\nASTERDM\tASTERDM\t₹608.8\t₹674.25\t38\t+₹2,487.20\t+10.75%\t—\t✅ Profit\nBEML\tBEML\t₹4475.6\t₹4416.47\t9\t-₹532.35\t-1.32%\t—\t❌ Loss\nBLACKBUCK\tBLACKBUCK\t₹672.0\t₹679.78\t42\t+₹325.60\t+1.15%\t—\t✅ Profit\nBLISSGVS\tBLISSGVS\t₹184.0\t₹172.81\t135\t-₹1,510.65\t-6.08%\t—\t❌ Loss\nCARTRADE\tCARTRADE\t₹2120.0\t₹2136.30\t75\t+₹1,222.20\t+0.77%\t—\t✅ Profit\nDAMCAPITAL\tDAMCAPITAL\t₹232.3\t₹242.70\t101\t+₹1,047.97\t+4.47%\t—\t✅ Profit\nDCBBANK\tDCBBANK\t₹184.4\t₹185.40\t73\t+₹70.68\t+0.52%\t—\t✅ Profit\nDEEDEV\tDEEDEV\t₹298.7\t₹300.32\t300\t+₹471.15\t+0.53%\t—\t✅ Profit\nDREDGECORP\tDREDGECORP\t₹1105.8\t₹1072.48\t43\t-₹1,433.95\t-3.02%\t—\t❌ Loss\nGROWW\tGROWW\t₹169.2\t₹169.33\t150\t+₹21.00\t+0.08%\t—\t✅ Profit\nHPL\tHPL\t₹637.5\t₹615.00\t54\t-₹1,216.80\t-3.53%\t—\t❌ Loss\nIFCI\tIFCI\t₹63.8\t₹60.96\t398\t-₹1,112.10\t-4.38%\t—\t❌ Loss\nMAMATA\tMAMATA\t₹478.1\t₹484.11\t52\t+₹309.70\t+1.25%\t—\t✅ Profit\nMETALIETF\tMETALIETF\t₹10.4\t₹10.22\t1923\t-₹365.37\t-1.83%\t—\t❌ Loss\nMODEFENCE\tMODEFENCE\t₹90.0\t₹91.15\t395\t+₹451.67\t+1.27%\t—\t✅ Profit\nNETWEB\tNETWEB\t₹3835.4\t₹3739.82\t16\t-₹1,529.45\t-2.49%\t—\t❌ Loss\nNSDL\tNSDL\t₹1307.3\t₹1255.42\t33\t-₹1,711.05\t-3.97%\t—\t❌ Loss\nOLAELEC\tOLAELEC\t₹54.5\t₹54.38\t2690\t-₹299.44\t-0.20%\t—\t❌ Loss\nROHLTD\tROHLTD\t₹537.9\t₹542.05\t49\t+₹205.50\t+0.78%\t—\t✅ Profit\nSAKSOFT\tSAKSOFT\t₹225.4\t₹228.75\t162\t+₹540.44\t+1.48%\t—\t✅ Profit\nSAMBHV\tSAMBHV\t₹123.9\t₹116.10\t300\t-₹2,337.40\t-6.29%\t—\t❌ Loss\nSARDAEN\tSARDAEN\t₹555.7\t₹525.78\t46\t-₹1,376.00\t-5.38%\t—\t❌ Loss\nSCI\tSCI\t₹270.8\t₹265.01\t68\t-₹396.30\t-2.15%\t—\t❌ Loss\nSILVERBEES\tSILVERBEES\t₹294.0\t₹271.10\t51\t-₹1,169.31\t-7.80%\t—\t❌ Loss\nSMCGLOBAL\tSMCGLOBAL\t₹86.9\t₹78.52\t299\t-₹2,505.77\t-9.64%\t—\t❌ Loss\nTATSILV\tTATSILV\t₹17.0\t₹17.01\t1139\t+₹5.99\t+0.03%\t—\t✅ Profit\nTCPLPACK\tTCPLPACK\t₹3329.4\t₹3177.04\t15\t-₹2,285.10\t-4.58%\t—\t❌ Loss\nTDPOWERSYS\tTDPOWERSYS\t₹773.0\t₹641.92\t26\t-₹3,408.20\t-16.96%\t—\t❌ Loss\nTRANSRAILL\tTRANSRAILL\t₹837.9\t₹845.15\t115\t+₹833.75\t+0.87%\t—\t✅ Profit\nTRAVELFOOD\tTRAVELFOOD\t₹1120.0\t₹1126.77\t29\t+₹195.40\t+0.60%\t—\t✅ Profit\nURBANCO\tURBANCO\t₹176.9\t₹18",
+      "inspectors": []
+    },
+    {
+      "seq": "ZCI",
+      "section": "export",
+      "text": "Export portfolio\n\n409 equity reconciled positions · 0 F&O · 3 open · 406 closed · 1 excluded row omitted\n\nReconciled ledger\nRaw stored records\nCSV\n\nMatches the reconciled portfolio ledger, with source, exchange and cost/price status.\n\nExport CSV\nExcel (XLSX)\n\nReconciled ledger with 52-week low, invested value, current value, P&L and provenance.\n\nExport XLSX",
+      "inspectors": []
+    },
+    {
+      "seq": "ZCI",
+      "section": "holdings",
+      "text": "Review them in Holdings.\n\nPortfolio-wide\nActive equities in INR. Broker filters apply only to the positions table.\nEquity value\n₹79,637.98\nPriced capital\n₹1,02,171.10\nUnrealised P&L\n−₹22,533.12\nAwaiting quotes\n3 of 3 priced\nHoldings\nAll positions\nPortfolio Holdings\n\n410 positions · INR values · marks may be stored\n\nImport CSV/XLSX\nAll\nActive\nClosed\nOriginal\nSymbol\nQuantity\nAll columns\n\t\tTICKER\tAVG COST\tMARK / EXIT\tQTY\tINVESTED\tDAY %\tSTATUS\tP&L\tVALUE\n\t\n\t\n63MO\n63MOONS\nNSE · INR\n\t₹1,076.00\t₹1,026.22\t21\t₹22,596\t—\tClosed ↓\t\n−₹1,045\n\t—\n\t\n\t\nADAN\nADANIENSOL\nNSE · INR\n\t₹951.35\t₹942.05\t31\t₹29,492\t—\tClosed ↓\t\n−₹288\n\t—\n\t\n\t\nADAN\nADANIGREEN\nNSE · INR\n\t₹1,174.50\t₹1,150.20\t19\t₹22,316\t—\tClosed ↓\t\n−₹462\n\t—\n\t\n\t\nANAN\nANANTRAJ\nNSE · INR\n\t₹728.68\t₹690.45\t20\t₹14,574\t—\tClosed ↓\t\n−₹765\n\t—\n\t\n\t\nARSS\nARSSBL\nNSE · INR\n\t₹521.40\t₹496.23\t39\t₹20,335\t—\tClosed ↓\t\n−₹982\n\t—\n\t\n\t\nASHA\nASHAPURMIN\nNSE · INR\n\t₹659.12\t₹666.26\t29\t₹19,115\t—\tClosed ↑\t\n+₹207\n\t—\n\t\n\t\nASTE\nASTERDM\nNSE · INR\n\t₹608.80\t₹674.25\t38\t₹23,134\t—\tClosed ↑\t\n+₹2,487\n\t—\n\t\n\t\nBEML\nBEML\nNSE · INR\n\t₹4,475.62\t₹4,416.47\t9\t₹40,281\t—\tClosed ↓\t\n−₹532\n\t—\n\t\n\t\nBLAC\nBLACKBUCK\nNSE · INR\n\t₹672.03\t₹679.78\t42\t₹28,225\t—\tClosed ↑\t\n+₹326\n\t—\n\t\n\t\nBLIS\nBLISSGVS\nNSE · INR\n\t₹184.00\t₹172.81\t135\t₹24,840\t—\tClosed ↓\t\n−₹1,511\n\t—\n\t\n\t\nCART\nCARTRADE\nNSE · INR\n\t₹2,120.00\t₹2,136.30\t75\t₹1,59,000\t—\tClosed ↑\t\n+₹1,222\n\t—\n\t\n\t\nDAMC\nDAMCAPITAL\nNSE · INR\n\t₹232.32\t₹242.70\t101\t₹23,465\t—\tClosed ↑\t\n+₹1,048\n\t—\n\t\n\t\nDCBB\nDCBBANK\nNSE · INR\n\t₹184.44\t₹185.40\t73\t₹13,464\t—\tClosed ↑\t\n+₹71\n\t—\n\t\n\t\nDEED\nDEEDEV\nNSE · INR\n\t₹298.75\t₹300.32\t300\t₹89,624\t—\tClosed ↑\t\n+₹471\n\t—\n\t\n\t\nDRED\nDREDGECORP\nNSE · INR\n\t₹1,105.83\t₹1,072.48\t43\t₹47,551\t—\tClosed ↓\t\n−₹1,434\n\t—\n\t\n\t\nGROW\nGROWW\nNSE · INR\n\t₹169.19\t₹169.33\t150\t₹25,379\t—\tClosed ↑\t\n+₹21\n\t—\n\t\n\t\nHPL\nHPL\nNSE · INR\n\t₹637.53\t₹615.00\t54\t₹34,427\t—\tClosed ↓\t\n−₹1,217\n\t—\n\t\n\t\nIFCI\nIFCI\nNSE · INR\n\t₹63.75\t₹60.96\t398\t₹25,373\t—\tClosed ↓\t\n−₹1,112\n\t—\n\t\n\t\nMAMA\nMAMATA\nNSE · INR\n\t₹478.15\t₹484.11\t52\t₹24,864\t—\tClosed ↑\t\n+₹310\n\t—\n\t\n\t\nMETA\nMETALIETF\nNSE · INR\n\t₹10.41\t₹10.22\t1923\t₹20,018\t—\tClosed ↓\t\n−₹365\n\t—\n\t\n\t\nMODE\nMODEFENCE\nNSE · INR\n\t₹90.00\t₹91.15\t395\t₹35,551\t—\tClosed ↑\t\n+₹452\n\t—\n\t\n\t\nNETW\nNETWEB\nNSE · INR\n\t₹3,835.41\t₹3,739.82\t16\t₹61,367\t—\tClosed ↓\t\n−₹1,529\n\t—\n\t\n\t\nNSDL\nNSDL\nBSE · INR\n\t₹1,307.27\t₹1,255.42\t33\t₹43,140\t—\tClosed ↓\t\n−₹1,711\n\t—\n\t\n\t\nOLAE\nOLAELEC\nNSE · INR\n\t₹54.50\t₹54.38\t2690\t₹1,46,593\t—\tClosed ↓\t\n−₹299\n\t—\n\t\n\t\nROHL\nROHLTD\nNSE · INR\n\t₹537.85\t₹542.05\t49\t₹26,355\t—\tClosed ↑\t\n+",
+      "inspectors": [
+        "HEROMOTORS · NSE\n\nHERO MOTORS LIMITED\n\nStatus\nClosed · profit\nSector\nUnclassified\nQuantity\n9\nEntry price\n₹152.44\nStored price\nUnavailable\nEntry date\n2026-09-30\nEdit position\nClose",
+        "HEROMOTORS · NSE\n\nHERO MOTORS LIMITED\n\nStatus\nClosed · loss\nSector\nUnclassified\nQuantity\n144\nEntry price\n₹172.86\nStored price\nUnavailable\nEntry date\n2026-10-05\nEdit position\nClose",
+        "HEROMOTORS · NSE\n\nHERO MOTORS LIMITED\n\nStatus\nOpen\nSector\nUnclassified\nQuantity\n144\nEntry price\n₹152.44\nStored price\n₹101.12\nEntry date\n2026-09-30\nShare of priced equity · 18.3%\nEdit position\nClose",
+        "HEROMOTORS · NSE\n\nHERO MOTORS LIMITED\n\nStatus\nSupporting summary for a confirmed opening. Already counted in the trade balance\nSector\nUnclassified\nQuantity\n144\nEntry price\nUnknown\nStored price\nUnavailable\nEntry date\nUnknown\nEdit position\nClose"
+      ],
+      "history": "Review them in Holdings.\n\nPortfolio-wide\nActive equities in INR. Broker filters apply only to the positions table.\nEquity value\n₹79,637.98\nPriced capital\n₹1,02,171.10\nUnrealised P&L\n−₹22,533.12\nAwaiting quotes\n3 of 3 priced\nHoldings\nAll positions\nAll positions\n\n180 positions · 410 lots · open and closed · INR totals, native prices\n\nExport CSV\nDelete all history\nSearch\nStatus\nAll positions\nActive\nPartially sold\nClosed\nHistorical · unvalued\nRealised gain\nRealised loss\nUnrealised gain\nUnrealised loss\nUnknown cost\nBroker / source\nAll sources\nGroww\nZerodha\nFrom\nFormat YYYY-MM-DD\nTo\nFormat YYYY-MM-DD\nTotal P&L\nAll\nIn gain\nIn loss\n\nDate range matches a position when any lot was entered or exited inside it. Status and gain/loss use counted lots only.\n\n180 of 180 positions shown. Sorted by Status, ascending.\n\nScroll for more columns\nPosition history, one row per position; expand a row to see its lots.\nLOTS\n\tPosition\n↕\n\tSOURCE\tStatus\n↑\n\tHeld\n↕\n\tSOLD\tAvg buy\n↕\n\tCMP\n↕\n\tInvested\n↕\n\tMarket value\n↕\n\tRealised\n↕\n\tUnrealised\n↕\n\tTotal P&L\n↕\n\tEntry\n↕\n\tExit\n↕\n\n\n\tTEMPSENSNSE · INR\nTEMPSENS\n\tZerodha\tActive\t80\t—\t₹571.52\t₹604.00\t₹45,722\t₹48,320\t—\t+₹2,598\t+₹2,598\t—\t—\n\n\tSILVERBEESNSE · INR\nSILVERBEES\n\tZerodh"
+    },
+    {
+      "seq": "ZCI",
+      "section": "overview",
+      "text": "Awaiting quotes · Values may include stored prices.\n\nReview them in Holdings.\n\nPortfolio value\n3 of 3 equities included · Awaiting quotes\n₹79,637.98\n−₹22.5K (−22.1%)\nUnrealised on ₹1.02L invested · 0 open F&O excluded · 0 missing LTP\nPriced positions · Cost vs current value\nCost ₹1,02,171\nLoss ₹22,533\nFull bar = cost before loss\nEquity · INR\n₹79.6K\nF&O gross · INR (0/0)\n—\nToday\nUnavailable\nToday's P&L\nUnavailable\nAwaiting quotes\n0 of 3 equities with a current-session quote\nNot included: 3 no quote\nUnrealised P&L\n−₹22.5K\nOn priced positions\nHighest · TEMPSENS 5.7%\nLowest · SILVERBEES -51.4%\nPriced capital\n₹1.02L\n3 active · 406 closed equity\n3 priced · 0 unpriced\n0 open F&O\nEquity win rate\n40%\nEquity realised −₹1.6K\nEquity wins 162 · Losses 242\nTop gainer and loser\n\nReturn since purchase · open holdings\n\nTop gainer\nTEMPSENS\n+5.68%\n+₹2,598\nTop loser\nSILVERBEES\n−51.43%\n−₹17,741\nDay movers\n\nNo current-session quote\n\nDay moves appear once a current-session quote is available.\n\n3 holdings without a current-session quote\n\nAsset mix\nEquity\n3 holdings\n₹79,638\nF&O\n0 open\n—\nWatchlist\n0 symbols\n0\n\nEquity at the current mark · F&O as open gross\n\nSector summary\n\nTop · ETF 33.8% of invested cost\n\nETF\n33.8%\nOther\n66.2%\nSector details\nHoldings breakdown\nLargest priced equities · Outline = cost · Fill = value\nCompare\nValue\nInvested\nP&L\n+5.7%\nTEMPSENS\n₹45.7K → ₹48.3K\n−51.4%\nSILVERBEES\n₹34.5K → ₹16.8K\n−33.7%\nHEROMOTORS\n₹22.0K → ₹14.6K\nSector weights\nDetails\n\nActive equity · Invested cost in INR · Includes holdings without quotes. F&O excluded.\n\nOther / unclassified\n₹67.7K · 66.2%\nETF\n₹34.5K · 33.8%\nCurrent holdings\nView all\nASSET\nQTY\nAVG\nMARK\nP&L\nSILV\nSILVERBEES\n122\n₹282.77\n₹137.35\n−₹17,741.24\n−51.4%\nTEMP\nTEMPSENS\n80\n₹571.52\n₹604.00\n+₹2,598.20\n+5.7%\nHERO\nHERO MOTORS LIMITED\n144\n₹152.44\n₹101.12\n−₹7,390.08\n−33.7%\nWatchlist\n+ Add\n\nStored prices are historical · Only current quotes can trigger signals\n\nNothing on your watchlist yet. Add a symbol\nAI insights\nAsk for a review of your positions. Highest recorded return: TEMPSENS +5.7%.\nReview observations\nPrice alerts · 0 saved\nDaily closes\n\nOne bar per trading day for each active holding, with volume below · Charts by TradingView\n\nSILVERBEES\n\nSILVERBEES\n\n—\n1M\n3M\n1Y\n\nChart unavailable\n\nRetry\nTEMPSENS\n\nTEMPSENS\n\n—\n1M\n3M\n1Y\n\nChart unavailable\n\nRetry\nHEROMOTORS\n\nHERO MOTORS LIMITED\n\n—\n1M\n3M\n1Y\n\nChart unavailable\n\nRetry\nSILVERBEES · Price\n",
+      "inspectors": []
+    },
+    {
+      "seq": "ZCI",
+      "section": "analytics",
+      "text": "Trade Performance\n\nBased on 406 priced equity exits\n\nAnalytics\nWin Rate\n\n39.9%\n\n406 closed trades\n\nAvg Profit / Trade\n\n+₹458\n\nper winning trade\n\nAvg Loss / Trade\n\n−₹313\n\nper losing trade\n\nRisk / Reward\n\n1:1.5\n\nreward to risk\n\nLargest Win\n\n+₹8,640\n\nsingle best trade\n\nLargest Loss\n\n−₹3,408\n\nsingle worst trade\n\nTotal Trades\n\n409\n\n406 closed\n\nAvg Holding\n\n7d\n\ndays per trade\n\nRisk Analysis\nAll values in ₹ INR",
+      "inspectors": []
+    },
+    {
+      "seq": "ZCI",
+      "section": "history",
+      "text": "Trade History\n\n406 completed trades\n\n7 Days\n30 Days\nAll Time\nTICKER\tSTOCK NAME\tENTRY (₹)\tEXIT (₹)\tQTY\tP&L (₹)\tP&L %\tTRADING DAYS HELD\tRESULT\n63MOONS\t63MOONS\t₹1076.0\t₹1026.22\t21\t-₹1,045.40\t-4.63%\t—\t❌ Loss\nADANIENSOL\tADANIENSOL\t₹951.3\t₹942.05\t31\t-₹288.30\t-0.98%\t—\t❌ Loss\nADANIGREEN\tADANIGREEN\t₹1174.5\t₹1150.20\t19\t-₹461.70\t-2.07%\t—\t❌ Loss\nANANTRAJ\tANANTRAJ\t₹728.7\t₹690.45\t20\t-₹764.65\t-5.25%\t—\t❌ Loss\nARSSBL\tARSSBL\t₹521.4\t₹496.23\t39\t-₹981.55\t-4.83%\t—\t❌ Loss\nASHAPURMIN\tASHAPURMIN\t₹659.1\t₹666.26\t29\t+₹207.10\t+1.08%\t—\t✅ Profit\nASTERDM\tASTERDM\t₹608.8\t₹674.25\t38\t+₹2,487.20\t+10.75%\t—\t✅ Profit\nBEML\tBEML\t₹4475.6\t₹4416.47\t9\t-₹532.35\t-1.32%\t—\t❌ Loss\nBLACKBUCK\tBLACKBUCK\t₹672.0\t₹679.78\t42\t+₹325.60\t+1.15%\t—\t✅ Profit\nBLISSGVS\tBLISSGVS\t₹184.0\t₹172.81\t135\t-₹1,510.65\t-6.08%\t—\t❌ Loss\nCARTRADE\tCARTRADE\t₹2120.0\t₹2136.30\t75\t+₹1,222.20\t+0.77%\t—\t✅ Profit\nDAMCAPITAL\tDAMCAPITAL\t₹232.3\t₹242.70\t101\t+₹1,047.97\t+4.47%\t—\t✅ Profit\nDCBBANK\tDCBBANK\t₹184.4\t₹185.40\t73\t+₹70.68\t+0.52%\t—\t✅ Profit\nDEEDEV\tDEEDEV\t₹298.7\t₹300.32\t300\t+₹471.15\t+0.53%\t—\t✅ Profit\nDREDGECORP\tDREDGECORP\t₹1105.8\t₹1072.48\t43\t-₹1,433.95\t-3.02%\t—\t❌ Loss\nGROWW\tGROWW\t₹169.2\t₹169.33\t150\t+₹21.00\t+0.08%\t—\t✅ Profit\nHPL\tHPL\t₹637.5\t₹615.00\t54\t-₹1,216.80\t-3.53%\t—\t❌ Loss\nIFCI\tIFCI\t₹63.8\t₹60.96\t398\t-₹1,112.10\t-4.38%\t—\t❌ Loss\nMAMATA\tMAMATA\t₹478.1\t₹484.11\t52\t+₹309.70\t+1.25%\t—\t✅ Profit\nMETALIETF\tMETALIETF\t₹10.4\t₹10.22\t1923\t-₹365.37\t-1.83%\t—\t❌ Loss\nMODEFENCE\tMODEFENCE\t₹90.0\t₹91.15\t395\t+₹451.67\t+1.27%\t—\t✅ Profit\nNETWEB\tNETWEB\t₹3835.4\t₹3739.82\t16\t-₹1,529.45\t-2.49%\t—\t❌ Loss\nNSDL\tNSDL\t₹1307.3\t₹1255.42\t33\t-₹1,711.05\t-3.97%\t—\t❌ Loss\nOLAELEC\tOLAELEC\t₹54.5\t₹54.38\t2690\t-₹299.44\t-0.20%\t—\t❌ Loss\nROHLTD\tROHLTD\t₹537.9\t₹542.05\t49\t+₹205.50\t+0.78%\t—\t✅ Profit\nSAKSOFT\tSAKSOFT\t₹225.4\t₹228.75\t162\t+₹540.44\t+1.48%\t—\t✅ Profit\nSAMBHV\tSAMBHV\t₹123.9\t₹116.10\t300\t-₹2,337.40\t-6.29%\t—\t❌ Loss\nSARDAEN\tSARDAEN\t₹555.7\t₹525.78\t46\t-₹1,376.00\t-5.38%\t—\t❌ Loss\nSCI\tSCI\t₹270.8\t₹265.01\t68\t-₹396.30\t-2.15%\t—\t❌ Loss\nSILVERBEES\tSILVERBEES\t₹294.0\t₹271.10\t51\t-₹1,169.31\t-7.80%\t—\t❌ Loss\nSMCGLOBAL\tSMCGLOBAL\t₹86.9\t₹78.52\t299\t-₹2,505.77\t-9.64%\t—\t❌ Loss\nTATSILV\tTATSILV\t₹17.0\t₹17.01\t1139\t+₹5.99\t+0.03%\t—\t✅ Profit\nTCPLPACK\tTCPLPACK\t₹3329.4\t₹3177.04\t15\t-₹2,285.10\t-4.58%\t—\t❌ Loss\nTDPOWERSYS\tTDPOWERSYS\t₹773.0\t₹641.92\t26\t-₹3,408.20\t-16.96%\t—\t❌ Loss\nTRANSRAILL\tTRANSRAILL\t₹837.9\t₹845.15\t115\t+₹833.75\t+0.87%\t—\t✅ Profit\nTRAVELFOOD\tTRAVELFOOD\t₹1120.0\t₹1126.77\t29\t+₹195.40\t+0.60%\t—\t✅ Profit\nURBANCO\tURBANCO\t₹176.9\t₹18",
+      "inspectors": []
+    },
+    {
+      "seq": "ZI",
+      "section": "export",
+      "text": "Export portfolio\n\n409 equity reconciled positions · 0 F&O · 2 open · 1 unresolved · 406 closed\n\nReconciled ledger\nRaw stored records\nCSV\n\nMatches the reconciled portfolio ledger, with source, exchange and cost/price status.\n\nExport CSV\nExcel (XLSX)\n\nReconciled ledger with 52-week low, invested value, current value, P&L and provenance.\n\nExport XLSX",
+      "inspectors": []
+    },
+    {
+      "seq": "ZI",
+      "section": "holdings",
+      "text": "HEROMOTORS: Needs reconciliation: broker summary only. Quantity is reported, cost and value excluded. 1 row not counted. Review them in Holdings.\n\nPortfolio-wide\nActive equities in INR. Broker filters apply only to the positions table.\nEquity value\n₹65,076.70\nPriced capital\n₹80,219.74\nUnrealised P&L\n−₹15,143.04\nAwaiting quotes\n2 of 2 priced\nHoldings\nAll positions\nPortfolio Holdings\n\n409 positions · INR values · marks may be stored\n\nImport CSV/XLSX\nAll\nActive\nClosed\nOriginal\nSymbol\nQuantity\nAll columns\n\t\tTICKER\tAVG COST\tMARK / EXIT\tQTY\tINVESTED\tDAY %\tSTATUS\tP&L\tVALUE\n\t\n\t\n63MO\n63MOONS\nNSE · INR\n\t₹1,076.00\t₹1,026.22\t21\t₹22,596\t—\tClosed ↓\t\n−₹1,045\n\t—\n\t\n\t\nADAN\nADANIENSOL\nNSE · INR\n\t₹951.35\t₹942.05\t31\t₹29,492\t—\tClosed ↓\t\n−₹288\n\t—\n\t\n\t\nADAN\nADANIGREEN\nNSE · INR\n\t₹1,174.50\t₹1,150.20\t19\t₹22,316\t—\tClosed ↓\t\n−₹462\n\t—\n\t\n\t\nANAN\nANANTRAJ\nNSE · INR\n\t₹728.68\t₹690.45\t20\t₹14,574\t—\tClosed ↓\t\n−₹765\n\t—\n\t\n\t\nARSS\nARSSBL\nNSE · INR\n\t₹521.40\t₹496.23\t39\t₹20,335\t—\tClosed ↓\t\n−₹982\n\t—\n\t\n\t\nASHA\nASHAPURMIN\nNSE · INR\n\t₹659.12\t₹666.26\t29\t₹19,115\t—\tClosed ↑\t\n+₹207\n\t—\n\t\n\t\nASTE\nASTERDM\nNSE · INR\n\t₹608.80\t₹674.25\t38\t₹23,134\t—\tClosed ↑\t\n+₹2,487\n\t—\n\t\n\t\nBEML\nBEML\nNSE · INR\n\t₹4,475.62\t₹4,416.47\t9\t₹40,281\t—\tClosed ↓\t\n−₹532\n\t—\n\t\n\t\nBLAC\nBLACKBUCK\nNSE · INR\n\t₹672.03\t₹679.78\t42\t₹28,225\t—\tClosed ↑\t\n+₹326\n\t—\n\t\n\t\nBLIS\nBLISSGVS\nNSE · INR\n\t₹184.00\t₹172.81\t135\t₹24,840\t—\tClosed ↓\t\n−₹1,511\n\t—\n\t\n\t\nCART\nCARTRADE\nNSE · INR\n\t₹2,120.00\t₹2,136.30\t75\t₹1,59,000\t—\tClosed ↑\t\n+₹1,222\n\t—\n\t\n\t\nDAMC\nDAMCAPITAL\nNSE · INR\n\t₹232.32\t₹242.70\t101\t₹23,465\t—\tClosed ↑\t\n+₹1,048\n\t—\n\t\n\t\nDCBB\nDCBBANK\nNSE · INR\n\t₹184.44\t₹185.40\t73\t₹13,464\t—\tClosed ↑\t\n+₹71\n\t—\n\t\n\t\nDEED\nDEEDEV\nNSE · INR\n\t₹298.75\t₹300.32\t300\t₹89,624\t—\tClosed ↑\t\n+₹471\n\t—\n\t\n\t\nDRED\nDREDGECORP\nNSE · INR\n\t₹1,105.83\t₹1,072.48\t43\t₹47,551\t—\tClosed ↓\t\n−₹1,434\n\t—\n\t\n\t\nGROW\nGROWW\nNSE · INR\n\t₹169.19\t₹169.33\t150\t₹25,379\t—\tClosed ↑\t\n+₹21\n\t—\n\t\n\t\nHPL\nHPL\nNSE · INR\n\t₹637.53\t₹615.00\t54\t₹34,427\t—\tClosed ↓\t\n−₹1,217\n\t—\n\t\n\t\nIFCI\nIFCI\nNSE · INR\n\t₹63.75\t₹60.96\t398\t₹25,373\t—\tClosed ↓\t\n−₹1,112\n\t—\n\t\n\t\nMAMA\nMAMATA\nNSE · INR\n\t₹478.15\t₹484.11\t52\t₹24,864\t—\tClosed ↑\t\n+₹310\n\t—\n\t\n\t\nMETA\nMETALIETF\nNSE · INR\n\t₹10.41\t₹10.22\t1923\t₹20,018\t—\tClosed ↓\t\n−₹365\n\t—\n\t\n\t\nMODE\nMODEFENCE\nNSE · INR\n\t₹90.00\t₹91.15\t395\t₹35,551\t—\tClosed ↑\t\n+₹452\n\t—\n\t\n\t\nNETW\nNETWEB\nNSE · INR\n\t₹3,835.41\t₹3,739.82\t16\t₹61,367\t—\tClosed ↓\t\n−₹1,529\n\t—\n\t\n\t\nNSDL\nNSDL\nBSE · INR\n\t₹1,307.27\t₹1,255.42\t33\t₹43,140\t—\tClosed ↓\t\n−₹1,711\n\t—\n\t\n\t\nOLAE\nOLAELEC\nNSE · INR",
+      "inspectors": [
+        "HEROMOTORS · NSE\n\nHERO MOTORS LIMITED\n\nStatus\nClosed · profit\nSector\nUnclassified\nQuantity\n9\nEntry price\n₹152.44\nStored price\nUnavailable\nEntry date\n2026-09-30\nEdit position\nClose",
+        "HEROMOTORS · NSE\n\nHERO MOTORS LIMITED\n\nStatus\nClosed · loss\nSector\nUnclassified\nQuantity\n144\nEntry price\n₹172.86\nStored price\nUnavailable\nEntry date\n2026-10-05\nEdit position\nClose",
+        "HEROMOTORS · NSE\n\nHERO MOTORS LIMITED\n\nStatus\nNeeds reconciliation: broker summary only. Quantity is reported, cost and value excluded\nSector\nUnclassified\nQuantity\n144\nEntry price\nUnknown\nStored price\nUnavailable\nEntry date\nUnknown\nEdit position\nClose"
+      ],
+      "history": "HEROMOTORS: Needs reconciliation: broker summary only. Quantity is reported, cost and value excluded. 1 row not counted. Review them in Holdings.\n\nPortfolio-wide\nActive equities in INR. Broker filters apply only to the positions table.\nEquity value\n₹65,076.70\nPriced capital\n₹80,219.74\nUnrealised P&L\n−₹15,143.04\nAwaiting quotes\n2 of 2 priced\nHoldings\nAll positions\nAll positions\n\n180 positions · 409 lots · open and closed · INR totals, native prices\n\nExport CSV\nDelete all history\nSearch\nStatus\nAll positions\nActive\nPartially sold\nClosed\nHistorical · unvalued\nRealised gain\nRealised loss\nUnrealised gain\nUnrealised loss\nUnknown cost\nBroker / source\nAll sources\nGroww\nZerodha\nFrom\nFormat YYYY-MM-DD\nTo\nFormat YYYY-MM-DD\nTotal P&L\nAll\nIn gain\nIn loss\n\nDate range matches a position when any lot was entered or exited inside it. Status and gain/loss use counted lots only.\n\n180 of 180 positions shown. Sorted by Status, ascending.\n\nScroll for more columns\nPosition history, one row per position; expand a row to see its lots.\nLOTS\n\tPosition\n↕\n\tSOURCE\tStatus\n↑\n\tHeld\n↕\n\tSOLD\tAvg buy\n↕\n\tCMP\n↕\n\tInvested\n↕\n\tMarket value\n↕\n\tRealised\n↕\n\tUnrealised\n↕\n\tTotal P&L\n↕\n\tEntry\n↕\n\tExit\n↕\n\n\n\tTEMPSENSNSE · INR\nTEMPS"
+    },
+    {
+      "seq": "ZI",
+      "section": "overview",
+      "text": "Awaiting quotes · Values may include stored prices.\n\nHEROMOTORS: Needs reconciliation: broker summary only. Quantity is reported, cost and value excluded. 1 row not counted. Review them in Holdings.\n\nPortfolio value\n2 of 2 equities included · Awaiting quotes\n₹65,076.70\n−₹15.1K (−18.9%)\nUnrealised on ₹80.2K invested · 0 open F&O excluded · 0 missing LTP\nPriced positions · Cost vs current value\nCost ₹80,220\nLoss ₹15,143\nFull bar = cost before loss\nEquity · INR\n₹65.1K\nF&O gross · INR (0/0)\n—\nToday\nUnavailable\nToday's P&L\nUnavailable\nAwaiting quotes\n0 of 2 equities with a current-session quote\nNot included: 2 no quote\nUnrealised P&L\n−₹15.1K\nOn priced positions\nHighest · TEMPSENS 5.7%\nLowest · SILVERBEES -51.4%\nPriced capital\n₹80.2K\n2 active · 406 closed equity\n2 priced · 0 unpriced\n0 open F&O\nEquity win rate\n40%\nEquity realised −₹1.6K\nEquity wins 162 · Losses 242\nTop gainer and loser\n\nReturn since purchase · open holdings\n\nTop gainer\nTEMPSENS\n+5.68%\n+₹2,598\nTop loser\nSILVERBEES\n−51.43%\n−₹17,741\nDay movers\n\nNo current-session quote\n\nDay moves appear once a current-session quote is available.\n\n2 holdings without a current-session quote\n\nAsset mix\nEquity\n2 holdings\n₹65,077\nF&O\n0 open\n—\nWatchlist\n0 symbols\n0\n\nEquity at the current mark · F&O as open gross\n\nSector summary\n\nTop · ETF 43.0% of invested cost\n\nETF\n43.0%\nOther\n57.0%\n\nConcentrated: ETF is at or above 40%.\n\nSector details\nHoldings breakdown\nLargest priced equities · Outline = cost · Fill = value\nCompare\nValue\nInvested\nP&L\n+5.7%\nTEMPSENS\n₹45.7K → ₹48.3K\n−51.4%\nSILVERBEES\n₹34.5K → ₹16.8K\nSector weights\nDetails\n\nActive equity · Invested cost in INR · Includes holdings without quotes. F&O excluded.\n\nOther / unclassified\n₹45.7K · 57.0%\nETF\n₹34.5K · 43.0%\nCurrent holdings\nView all\nASSET\nQTY\nAVG\nMARK\nP&L\nSILV\nSILVERBEES\n122\n₹282.77\n₹137.35\n−₹17,741.24\n−51.4%\nTEMP\nTEMPSENS\n80\n₹571.52\n₹604.00\n+₹2,598.20\n+5.7%\nWatchlist\n+ Add\n\nStored prices are historical · Only current quotes can trigger signals\n\nNothing on your watchlist yet. Add a symbol\nAI insights\nAsk for a review of your positions. Highest recorded return: TEMPSENS +5.7%.\nReview observations\nPrice alerts · 0 saved\nDaily closes\n\nOne bar per trading day for each active holding, with volume below · Charts by TradingView\n\nSILVERBEES\n\nSILVERBEES\n\n—\n1M\n3M\n1Y\n\nChart unavailable\n\nRetry\nTEMPSENS\n\nTEMPSENS\n\n—\n1M\n3M\n1Y\n\nChart unavailable\n\nRetry\nSILVERBEES · Price\nSILVERBE",
+      "inspectors": []
+    },
+    {
+      "seq": "ZI",
+      "section": "analytics",
+      "text": "Trade Performance\n\nBased on 406 priced equity exits\n\nAnalytics\nWin Rate\n\n39.9%\n\n406 closed trades\n\nAvg Profit / Trade\n\n+₹458\n\nper winning trade\n\nAvg Loss / Trade\n\n−₹313\n\nper losing trade\n\nRisk / Reward\n\n1:1.5\n\nreward to risk\n\nLargest Win\n\n+₹8,640\n\nsingle best trade\n\nLargest Loss\n\n−₹3,408\n\nsingle worst trade\n\nTotal Trades\n\n408\n\n406 closed\n\nAvg Holding\n\n7d\n\ndays per trade\n\nRisk Analysis\nAll values in ₹ INR",
+      "inspectors": []
+    },
+    {
+      "seq": "ZI",
+      "section": "history",
+      "text": "Trade History\n\n406 completed trades\n\n7 Days\n30 Days\nAll Time\nTICKER\tSTOCK NAME\tENTRY (₹)\tEXIT (₹)\tQTY\tP&L (₹)\tP&L %\tTRADING DAYS HELD\tRESULT\n63MOONS\t63MOONS\t₹1076.0\t₹1026.22\t21\t-₹1,045.40\t-4.63%\t—\t❌ Loss\nADANIENSOL\tADANIENSOL\t₹951.3\t₹942.05\t31\t-₹288.30\t-0.98%\t—\t❌ Loss\nADANIGREEN\tADANIGREEN\t₹1174.5\t₹1150.20\t19\t-₹461.70\t-2.07%\t—\t❌ Loss\nANANTRAJ\tANANTRAJ\t₹728.7\t₹690.45\t20\t-₹764.65\t-5.25%\t—\t❌ Loss\nARSSBL\tARSSBL\t₹521.4\t₹496.23\t39\t-₹981.55\t-4.83%\t—\t❌ Loss\nASHAPURMIN\tASHAPURMIN\t₹659.1\t₹666.26\t29\t+₹207.10\t+1.08%\t—\t✅ Profit\nASTERDM\tASTERDM\t₹608.8\t₹674.25\t38\t+₹2,487.20\t+10.75%\t—\t✅ Profit\nBEML\tBEML\t₹4475.6\t₹4416.47\t9\t-₹532.35\t-1.32%\t—\t❌ Loss\nBLACKBUCK\tBLACKBUCK\t₹672.0\t₹679.78\t42\t+₹325.60\t+1.15%\t—\t✅ Profit\nBLISSGVS\tBLISSGVS\t₹184.0\t₹172.81\t135\t-₹1,510.65\t-6.08%\t—\t❌ Loss\nCARTRADE\tCARTRADE\t₹2120.0\t₹2136.30\t75\t+₹1,222.20\t+0.77%\t—\t✅ Profit\nDAMCAPITAL\tDAMCAPITAL\t₹232.3\t₹242.70\t101\t+₹1,047.97\t+4.47%\t—\t✅ Profit\nDCBBANK\tDCBBANK\t₹184.4\t₹185.40\t73\t+₹70.68\t+0.52%\t—\t✅ Profit\nDEEDEV\tDEEDEV\t₹298.7\t₹300.32\t300\t+₹471.15\t+0.53%\t—\t✅ Profit\nDREDGECORP\tDREDGECORP\t₹1105.8\t₹1072.48\t43\t-₹1,433.95\t-3.02%\t—\t❌ Loss\nGROWW\tGROWW\t₹169.2\t₹169.33\t150\t+₹21.00\t+0.08%\t—\t✅ Profit\nHPL\tHPL\t₹637.5\t₹615.00\t54\t-₹1,216.80\t-3.53%\t—\t❌ Loss\nIFCI\tIFCI\t₹63.8\t₹60.96\t398\t-₹1,112.10\t-4.38%\t—\t❌ Loss\nMAMATA\tMAMATA\t₹478.1\t₹484.11\t52\t+₹309.70\t+1.25%\t—\t✅ Profit\nMETALIETF\tMETALIETF\t₹10.4\t₹10.22\t1923\t-₹365.37\t-1.83%\t—\t❌ Loss\nMODEFENCE\tMODEFENCE\t₹90.0\t₹91.15\t395\t+₹451.67\t+1.27%\t—\t✅ Profit\nNETWEB\tNETWEB\t₹3835.4\t₹3739.82\t16\t-₹1,529.45\t-2.49%\t—\t❌ Loss\nNSDL\tNSDL\t₹1307.3\t₹1255.42\t33\t-₹1,711.05\t-3.97%\t—\t❌ Loss\nOLAELEC\tOLAELEC\t₹54.5\t₹54.38\t2690\t-₹299.44\t-0.20%\t—\t❌ Loss\nROHLTD\tROHLTD\t₹537.9\t₹542.05\t49\t+₹205.50\t+0.78%\t—\t✅ Profit\nSAKSOFT\tSAKSOFT\t₹225.4\t₹228.75\t162\t+₹540.44\t+1.48%\t—\t✅ Profit\nSAMBHV\tSAMBHV\t₹123.9\t₹116.10\t300\t-₹2,337.40\t-6.29%\t—\t❌ Loss\nSARDAEN\tSARDAEN\t₹555.7\t₹525.78\t46\t-₹1,376.00\t-5.38%\t—\t❌ Loss\nSCI\tSCI\t₹270.8\t₹265.01\t68\t-₹396.30\t-2.15%\t—\t❌ Loss\nSILVERBEES\tSILVERBEES\t₹294.0\t₹271.10\t51\t-₹1,169.31\t-7.80%\t—\t❌ Loss\nSMCGLOBAL\tSMCGLOBAL\t₹86.9\t₹78.52\t299\t-₹2,505.77\t-9.64%\t—\t❌ Loss\nTATSILV\tTATSILV\t₹17.0\t₹17.01\t1139\t+₹5.99\t+0.03%\t—\t✅ Profit\nTCPLPACK\tTCPLPACK\t₹3329.4\t₹3177.04\t15\t-₹2,285.10\t-4.58%\t—\t❌ Loss\nTDPOWERSYS\tTDPOWERSYS\t₹773.0\t₹641.92\t26\t-₹3,408.20\t-16.96%\t—\t❌ Loss\nTRANSRAILL\tTRANSRAILL\t₹837.9\t₹845.15\t115\t+₹833.75\t+0.87%\t—\t✅ Profit\nTRAVELFOOD\tTRAVELFOOD\t₹1120.0\t₹1126.77\t29\t+₹195.40\t+0.60%\t—\t✅ Profit\nURBANCO\tURBANCO\t₹176.9\t₹18",
+      "inspectors": []
+    }
+  ],
+  "exports": [
+    {
+      "seq": "ZIC",
+      "mode": "Raw stored records",
+      "format": "CSV",
+      "file": "verified-ZIC-Raw.csv"
+    },
+    {
+      "seq": "ZIC",
+      "mode": "Raw stored records",
+      "format": "XLSX",
+      "file": "verified-ZIC-Raw.xlsx"
+    },
+    {
+      "seq": "ZIC",
+      "mode": "Reconciled ledger",
+      "format": "CSV",
+      "file": "verified-ZIC-Reconciled.csv"
+    },
+    {
+      "seq": "ZIC",
+      "mode": "Reconciled ledger",
+      "format": "XLSX",
+      "file": "verified-ZIC-Reconciled.xlsx"
+    },
+    {
+      "seq": "ZCI",
+      "mode": "Raw stored records",
+      "format": "CSV",
+      "file": "verified-ZCI-Raw.csv"
+    },
+    {
+      "seq": "ZCI",
+      "mode": "Raw stored records",
+      "format": "XLSX",
+      "file": "verified-ZCI-Raw.xlsx"
+    },
+    {
+      "seq": "ZCI",
+      "mode": "Reconciled ledger",
+      "format": "CSV",
+      "file": "verified-ZCI-Reconciled.csv"
+    },
+    {
+      "seq": "ZCI",
+      "mode": "Reconciled ledger",
+      "format": "XLSX",
+      "file": "verified-ZCI-Reconciled.xlsx"
+    },
+    {
+      "seq": "ZI",
+      "mode": "Raw stored records",
+      "format": "CSV",
+      "file": "verified-ZI-Raw.csv"
+    },
+    {
+      "seq": "ZI",
+      "mode": "Raw stored records",
+      "format": "XLSX",
+      "file": "verified-ZI-Raw.xlsx"
+    },
+    {
+      "seq": "ZI",
+      "mode": "Reconciled ledger",
+      "format": "CSV",
+      "file": "verified-ZI-Reconciled.csv"
+    },
+    {
+      "seq": "ZI",
+      "mode": "Reconciled ledger",
+      "format": "XLSX",
+      "file": "verified-ZI-Reconciled.xlsx"
+    }
+  ],
+  "issues": [],
+  "checks": [
+    {
+      "seq": "ZIC",
+      "reloaded": {
+        "rows": 410,
+        "controls": 6,
+        "sale": null
+      }
+    },
+    {
+      "seq": "ZCI",
+      "reloaded": {
+        "rows": 410,
+        "controls": 6,
+        "sale": null
+      }
+    },
+    {
+      "seq": "ZI",
+      "reloaded": {
+        "rows": 409,
+        "controls": 3,
+        "sale": null
+      }
+    },
+    {
+      "field": "SaleValue",
+      "blocked": true,
+      "count": 0
+    },
+    {
+      "field": "SalesValue",
+      "blocked": true,
+      "count": 0
+    },
+    {
+      "field": "SoldValue",
+      "blocked": true,
+      "count": 0
+    },
+    {
+      "field": "SellValue",
+      "blocked": true,
+      "count": 0
+    }
+  ]
+}

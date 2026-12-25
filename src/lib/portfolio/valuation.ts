@@ -22,6 +22,7 @@
 import { normalizeSymbol } from "../market-data/symbols.ts";
 import type { PortfolioStock } from "../../data/sampleData.ts";
 import type { DataMode, Market, QuoteEnvelope } from "../market-data/types.ts";
+import { isClosedPosition, isOpenPosition } from "./transactionContract.ts";
 
 export interface ValuationPosition {
   ticker: string;
@@ -81,6 +82,26 @@ const MODE_RANK: Record<DataMode, number> = { realtime: 0, delayed: 1, eod: 2, u
 /** A usable market price: finite and strictly positive. */
 export function isValidPrice(value: unknown): value is number {
   return typeof value === "number" && Number.isFinite(value) && value > 0;
+}
+
+/**
+ * Whether a lot's acquisition cost basis is known.
+ *
+ * A zero cost is treated as unknown unless provenance explicitly affirms it
+ * (`costKnown: true` or `broker.costKnown: true`), preventing missing broker
+ * cost basis encoded as `0` from fabricating gains or losses.
+ */
+export function isCostKnown(
+  stock: Pick<PortfolioStock, "entryPrice" | "costKnown" | "broker">,
+): boolean {
+  if (typeof stock.entryPrice !== "number" || !Number.isFinite(stock.entryPrice)) return false;
+  if (stock.entryPrice > 0) {
+    return stock.costKnown !== false && stock.broker?.costKnown !== false;
+  }
+  if (stock.entryPrice === 0) {
+    return stock.costKnown === true || stock.broker?.costKnown === true;
+  }
+  return false;
 }
 
 /**
@@ -226,7 +247,7 @@ export function valueInr(
   usdInr: number | null,
 ): number | null {
   const fx = rateFor(stock, usdInr);
-  return fx === null || !isValidPrice(price) ? null : price * stock.quantity * fx;
+  return fx === null || (isOpenPosition(stock) && stock.broker?.priceKnown === false) || !isValidPrice(price) ? null : price * stock.quantity * fx;
 }
 
 export function pricePnlInr(
@@ -235,7 +256,8 @@ export function pricePnlInr(
   usdInr: number | null,
 ): number | null {
   const fx = rateFor(stock, usdInr);
-  return fx === null || !isValidPrice(price) ? null : (price - stock.entryPrice) * stock.quantity * fx;
+  if (fx === null || (isOpenPosition(stock) && stock.broker?.priceKnown === false) || !isValidPrice(price) || !isCostKnown(stock)) return null;
+  return (price - stock.entryPrice) * stock.quantity * fx;
 }
 
 export function fxPnlInr(stock: PortfolioStock, usdInr: number | null): number | null {
@@ -244,6 +266,7 @@ export function fxPnlInr(stock: PortfolioStock, usdInr: number | null): number |
   if (
     currencyOf(stock) !== "USD" ||
     !isValidPrice(usdInr) ||
+    !isCostKnown(stock) ||
     stock.fxAtCost == null ||
     !isValidPrice(stock.fxAtCost)
   ) {
@@ -259,9 +282,17 @@ export interface TotalsRow {
 }
 
 export interface PortfolioTotals {
-  investedInr: number;
+  /**
+   * Cost basis in INR for priced rows with known cost. `null` when priced rows
+   * exist but none have a known cost basis, so unknown cost is never `₹0`.
+   */
+  investedInr: number | null;
   valueInr: number;
-  pricePnlInr: number;
+  /**
+   * Price P&L in INR for priced rows with known cost. `null` when priced rows
+   * exist but none have a known cost basis, so unknown cost never fabricates P&L.
+   */
+  pricePnlInr: number | null;
   /**
    * Sum of the FX P&L that can be computed. `null` when there is nothing to
    * report: no USD rows, or no USD lot carries `fxAtCost`.
@@ -269,10 +300,14 @@ export interface PortfolioTotals {
   fxPnlInr: number | null;
   /** True when at least one USD lot lacks `fxAtCost`, so the total is partial. */
   fxEstimated: boolean;
-  /** Rows that contributed to value, cost and P&L. */
+  /** Rows that contributed to market value (`valueInr`). */
   pricedCount: number;
   /** Rows skipped because `cmp` was not a finite positive price. */
   unpricedCount: number;
+  /** Priced rows whose acquisition cost basis is known and included in cost/P&L. */
+  costKnownCount: number;
+  /** Priced rows whose acquisition cost basis is unknown and excluded from cost/P&L. */
+  unknownCostCount: number;
   /**
    * USD market value converted at the current rate. `0` when the portfolio has
    * no USD rows; `null` when USD rows exist but `usdInr` is unknown **or** a
@@ -286,7 +321,9 @@ export interface PortfolioTotals {
 /**
  * INR totals for the active rows. An unpriced row (`cmp` is not a finite
  * positive price) contributes to neither value, cost, nor P&L and is counted
- * in `unpricedCount`; it is never valued at zero.
+ * in `unpricedCount`; it is never valued at zero. A priced row with unknown
+ * cost basis still contributes to `valueInr`, is counted in `unknownCostCount`,
+ * and is excluded from `investedInr` and `pricePnlInr`.
  */
 export function portfolioTotals(rows: TotalsRow[], usdInr: number | null): PortfolioTotals {
   let investedInr = 0;
@@ -300,13 +337,15 @@ export function portfolioTotals(rows: TotalsRow[], usdInr: number | null): Portf
   let incomplete = false;
   let pricedCount = 0;
   let unpricedCount = 0;
+  let costKnownCount = 0;
+  let unknownCostCount = 0;
   let usdUnpriced = false;
 
   for (const { stock, cmp } of rows) {
     const isUsd = currencyOf(stock) === "USD";
     if (isUsd) usdRows += 1;
     if (rateFor(stock, usdInr) === null) incomplete = true;
-    if (!isValidPrice(cmp)) {
+    if (stock.broker?.priceKnown === false || !isValidPrice(cmp)) {
       unpricedCount += 1;
       if (isUsd) usdUnpriced = true;
       continue;
@@ -317,11 +356,18 @@ export function portfolioTotals(rows: TotalsRow[], usdInr: number | null): Portf
       continue;
     }
     pricedCount += 1;
-    investedInr += stock.entryPrice * stock.quantity * fx;
     valueInrTotal += cmp * stock.quantity * fx;
+    if (isUsd) usdExposure += cmp * stock.quantity;
+
+    if (!isCostKnown(stock)) {
+      unknownCostCount += 1;
+      continue;
+    }
+
+    costKnownCount += 1;
+    investedInr += stock.entryPrice * stock.quantity * fx;
     pricePnlTotal += (cmp - stock.entryPrice) * stock.quantity * fx;
     if (isUsd) {
-      usdExposure += cmp * stock.quantity;
       const fxPnl = fxPnlInr(stock, usdInr);
       if (fxPnl === null) {
         fxEstimated = true;
@@ -332,25 +378,42 @@ export function portfolioTotals(rows: TotalsRow[], usdInr: number | null): Portf
     }
   }
 
+  const allCostUnknown = unknownCostCount > 0 && costKnownCount === 0;
   return {
-    investedInr,
+    investedInr: allCostUnknown ? null : investedInr,
     valueInr: valueInrTotal,
-    pricePnlInr: pricePnlTotal,
+    pricePnlInr: allCostUnknown ? null : pricePnlTotal,
     fxPnlInr: fxLots > 0 ? fxPnlTotal : null,
     fxEstimated,
     pricedCount,
     unpricedCount,
+    costKnownCount,
+    unknownCostCount,
     usdExposureInr:
       usdRows === 0 ? 0 : !isValidPrice(usdInr) || usdUnpriced ? null : usdExposure * usdInr,
     incomplete,
   };
 }
 
-/** Realised P&L in INR for a closed row. `null` when its rate is unavailable. */
+/** Realised P&L in INR for a closed row. `null` when its rate or cost is unavailable. */
+/** Gross native economics. Charges belong to the statement, never prorated. */
+export function saleEconomics(stock: PortfolioStock) {
+  const closed=isClosedPosition(stock);
+  const cost=closed&&isCostKnown(stock)?stock.quantity*stock.entryPrice:null;
+  const proceeds=closed&&isValidPrice(stock.exitPrice)?stock.quantity*stock.exitPrice:null;
+  const calculatedPnl=proceeds!==null&&cost!==null?proceeds-cost:null;
+  const reported=stock.statementPnl??null;
+  const difference=reported!==null&&calculatedPnl!==null?reported-calculatedPnl:null;
+  const noise=Math.min(1e-10,4*Number.EPSILON*Math.max(1,Math.abs(reported??0),Math.abs(calculatedPnl??0)));
+  const pnlValidation=!closed?"NOT_APPLICABLE":difference===null?"NOT_COMPARABLE":
+    Math.abs(difference)<=.011+noise?"EQUAL":"MATERIAL_DIFFERENCE";
+  return {reported,calculatedPnl,difference,pnlValidation};
+}
+
 export function realisedPnlInr(stock: PortfolioStock, usdInr: number | null): number | null {
   const fx = rateFor(stock, usdInr);
   if (fx === null) return null;
-  if (stock.status === "Active" || !isValidPrice(stock.exitPrice)) return null;
+  if (!isClosedPosition(stock) || !isValidPrice(stock.exitPrice) || !isCostKnown(stock)) return null;
   return (stock.exitPrice - stock.entryPrice) * stock.quantity * fx;
 }
 
@@ -387,10 +450,10 @@ export function toInrStocks(stocks: PortfolioStock[], usdInr: number | null): Po
     // null) value must stay unknown, never become a converted zero.
     if (Number.isFinite(stock.entryPrice)) converted.entryPrice = stock.entryPrice * fx;
     if (Number.isFinite(stock.cmp)) converted.cmp = stock.cmp * fx;
-    if (Number.isFinite(stock.weekHigh52)) converted.weekHigh52 = stock.weekHigh52 * fx;
-    if (Number.isFinite(stock.weekLow52)) converted.weekLow52 = stock.weekLow52 * fx;
+    if (stock.weekHigh52 != null && Number.isFinite(stock.weekHigh52)) converted.weekHigh52 = stock.weekHigh52 * fx;
+    if (stock.weekLow52 != null && Number.isFinite(stock.weekLow52)) converted.weekLow52 = stock.weekLow52 * fx;
     if (Number.isFinite(stock.dailyChange)) converted.dailyChange = stock.dailyChange! * fx;
-    if (Number.isFinite(stock.exitPrice)) converted.exitPrice = stock.exitPrice * fx;
+    if (stock.exitPrice != null && Number.isFinite(stock.exitPrice)) converted.exitPrice = stock.exitPrice * fx;
     // A converted row is INR: its USD rate at cost no longer means anything.
     delete converted.fxAtCost;
     out.push(converted);

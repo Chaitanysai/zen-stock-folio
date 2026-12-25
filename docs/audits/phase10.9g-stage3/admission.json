@@ -1,0 +1,118 @@
+{
+  "method": "ImportTradesDialog.tsx lines 130-132 stop ambiguous routes before statement preview. The direct parser was invoked even for that route in headers.cjs. Keep its original output. Evaluate admission separately.",
+  "rawAmbiguousParserDifferences": 66,
+  "passes": 260,
+  "total": 264,
+  "exceptions": [
+    {
+      "name": "proceeds conflict",
+      "reverse": false,
+      "headers": [
+        "Symbol",
+        "Exchange",
+        "Quantity",
+        "Buy Price",
+        "SaleValue",
+        "Realised P&L"
+      ],
+      "values": [
+        "RELIANCE",
+        "NSE",
+        3,
+        83,
+        291,
+        999
+      ],
+      "want": "reject",
+      "route": "statement",
+      "blocked": false,
+      "open": 0,
+      "rows": 1,
+      "status": "Sold Profit",
+      "proceeds": 291,
+      "pass": false,
+      "passAtAdmission": false
+    },
+    {
+      "name": "proceeds conflict",
+      "reverse": true,
+      "headers": [
+        "Realised P&L",
+        "SaleValue",
+        "Buy Price",
+        "Quantity",
+        "Exchange",
+        "Symbol"
+      ],
+      "values": [
+        999,
+        291,
+        83,
+        3,
+        "NSE",
+        "RELIANCE"
+      ],
+      "want": "reject",
+      "route": "statement",
+      "blocked": false,
+      "open": 0,
+      "rows": 1,
+      "status": "Sold Profit",
+      "proceeds": 291,
+      "pass": false,
+      "passAtAdmission": false
+    },
+    {
+      "name": "unsupported compact",
+      "reverse": false,
+      "headers": [
+        "Symbol",
+        "Exchange",
+        "Quantity",
+        "Buy Price",
+        "SaleProceeds"
+      ],
+      "values": [
+        "RELIANCE",
+        "NSE",
+        3,
+        83,
+        291
+      ],
+      "want": "reject",
+      "route": "statement",
+      "blocked": false,
+      "open": 1,
+      "rows": 1,
+      "status": "Active",
+      "pass": false,
+      "passAtAdmission": false
+    },
+    {
+      "name": "unsupported compact",
+      "reverse": true,
+      "headers": [
+        "SaleProceeds",
+        "Buy Price",
+        "Quantity",
+        "Exchange",
+        "Symbol"
+      ],
+      "values": [
+        291,
+        83,
+        3,
+        "NSE",
+        "RELIANCE"
+      ],
+      "want": "reject",
+      "route": "statement",
+      "blocked": false,
+      "open": 1,
+      "rows": 1,
+      "status": "Active",
+      "pass": false,
+      "passAtAdmission": false
+    }
+  ]
+}

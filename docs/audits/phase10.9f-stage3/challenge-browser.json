@@ -1,0 +1,327 @@
+{
+  "sequence": [
+    {
+      "missingFlags": [
+        false
+      ],
+      "mode": "Raw stored records",
+      "rows": 409,
+      "units": 346,
+      "review": 0,
+      "market": 79637.98,
+      "cost": 102171.1,
+      "gross": -1621.16,
+      "hero": [
+        [
+          "open-balance",
+          144,
+          "Active",
+          "Yes"
+        ]
+      ]
+    },
+    {
+      "missingFlags": [
+        false
+      ],
+      "mode": "Reconciled ledger",
+      "rows": 409,
+      "units": 346,
+      "review": 0,
+      "market": 79637.98,
+      "cost": 102171.1,
+      "gross": -1621.16,
+      "hero": [
+        [
+          "open-balance",
+          144,
+          "Active",
+          "Yes"
+        ]
+      ]
+    },
+    {
+      "missingFlags": [
+        true,
+        false
+      ],
+      "mode": "Raw stored records",
+      "rows": 410,
+      "units": 202,
+      "review": 288,
+      "market": 65076.7,
+      "cost": 80219.74,
+      "gross": -1621.16,
+      "hero": [
+        [
+          "summary-open-unresolved",
+          144,
+          "Needs reconciliation",
+          "No"
+        ],
+        [
+          "open-balance",
+          144,
+          "Needs reconciliation",
+          "No"
+        ]
+      ]
+    },
+    {
+      "missingFlags": [
+        true,
+        false
+      ],
+      "mode": "Reconciled ledger",
+      "rows": 409,
+      "units": 202,
+      "review": 144,
+      "market": 65076.7,
+      "cost": 80219.74,
+      "gross": -1621.16,
+      "hero": [
+        [
+          "summary-open-unresolved",
+          144,
+          "Needs reconciliation",
+          "No"
+        ]
+      ]
+    },
+    {
+      "missingFlags": [
+        false,
+        true
+      ],
+      "mode": "Raw stored records",
+      "rows": 410,
+      "units": 346,
+      "review": 144,
+      "market": 79637.98,
+      "cost": 102171.1,
+      "gross": -1621.16,
+      "hero": [
+        [
+          "open-balance",
+          144,
+          "Active",
+          "Yes"
+        ],
+        [
+          "summary-open-unresolved",
+          144,
+          "Needs reconciliation",
+          "No"
+        ]
+      ]
+    },
+    {
+      "missingFlags": [
+        false,
+        true
+      ],
+      "mode": "Reconciled ledger",
+      "rows": 410,
+      "units": 346,
+      "review": 144,
+      "market": 79637.98,
+      "cost": 102171.1,
+      "gross": -1621.16,
+      "hero": [
+        [
+          "open-balance",
+          144,
+          "Active",
+          "Yes"
+        ],
+        [
+          "summary-open-unresolved",
+          144,
+          "Needs reconciliation",
+          "No"
+        ]
+      ]
+    }
+  ],
+  "csv": [
+    {
+      "field": "Sale Value",
+      "permitted": false,
+      "stored": []
+    },
+    {
+      "field": "SaleValue",
+      "permitted": true,
+      "stored": [
+        [
+          "Active",
+          2,
+          100,
+          105,
+          null
+        ]
+      ]
+    },
+    {
+      "field": "Sale_Value",
+      "permitted": false,
+      "stored": []
+    },
+    {
+      "field": "SalesValue",
+      "permitted": true,
+      "stored": [
+        [
+          "Active",
+          2,
+          100,
+          105,
+          null
+        ]
+      ]
+    },
+    {
+      "field": "SoldValue",
+      "permitted": true,
+      "stored": [
+        [
+          "Active",
+          2,
+          100,
+          105,
+          null
+        ]
+      ]
+    },
+    {
+      "field": "SellValue",
+      "permitted": true,
+      "stored": [
+        [
+          "Active",
+          2,
+          100,
+          105,
+          null
+        ]
+      ]
+    },
+    {
+      "field": "Sale-Value",
+      "permitted": false,
+      "stored": []
+    }
+  ],
+  "inspectors": [
+    {
+      "order": [
+        false
+      ],
+      "info": {
+        "Status": "Closed · loss",
+        "Sector": "Unclassified",
+        "Quantity": "144",
+        "Entry price": "₹172.86",
+        "Stored price": "Unavailable",
+        "Entry date": "2026-10-05"
+      }
+    },
+    {
+      "order": [
+        false
+      ],
+      "info": {
+        "Status": "Open",
+        "Sector": "Unclassified",
+        "Quantity": "144",
+        "Entry price": "₹152.44",
+        "Stored price": "₹101.12",
+        "Entry date": "2026-09-30"
+      }
+    },
+    {
+      "order": [
+        true,
+        false
+      ],
+      "info": {
+        "Status": "Closed · loss",
+        "Sector": "Unclassified",
+        "Quantity": "144",
+        "Entry price": "₹172.86",
+        "Stored price": "Unavailable",
+        "Entry date": "2026-10-05"
+      }
+    },
+    {
+      "order": [
+        true,
+        false
+      ],
+      "info": {
+        "Status": "Needs reconciliation: broker summary only. Quantity is reported, cost and value excluded",
+        "Sector": "Unclassified",
+        "Quantity": "144",
+        "Entry price": "Unknown",
+        "Stored price": "Unavailable",
+        "Entry date": "Unknown"
+      }
+    },
+    {
+      "order": [
+        true,
+        false
+      ],
+      "info": {
+        "Status": "Needs reconciliation: unlinked partial sale or uncertain lot match, remaining quantity unknown",
+        "Sector": "Unclassified",
+        "Quantity": "144",
+        "Entry price": "₹152.44",
+        "Stored price": "₹101.12",
+        "Entry date": "2026-09-30"
+      }
+    },
+    {
+      "order": [
+        false,
+        true
+      ],
+      "info": {
+        "Status": "Closed · loss",
+        "Sector": "Unclassified",
+        "Quantity": "144",
+        "Entry price": "₹172.86",
+        "Stored price": "Unavailable",
+        "Entry date": "2026-10-05"
+      }
+    },
+    {
+      "order": [
+        false,
+        true
+      ],
+      "info": {
+        "Status": "Open",
+        "Sector": "Unclassified",
+        "Quantity": "144",
+        "Entry price": "₹152.44",
+        "Stored price": "₹101.12",
+        "Entry date": "2026-09-30"
+      }
+    },
+    {
+      "order": [
+        false,
+        true
+      ],
+      "info": {
+        "Status": "Needs reconciliation: broker summary only. Quantity is reported, cost and value excluded",
+        "Sector": "Unclassified",
+        "Quantity": "144",
+        "Entry price": "Unknown",
+        "Stored price": "Unavailable",
+        "Entry date": "Unknown"
+      }
+    }
+  ]
+}

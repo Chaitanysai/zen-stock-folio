@@ -1,0 +1,113 @@
+{
+  "runs": [
+    {
+      "command": "node node_modules/vitest/vitest.mjs run --no-cache --maxWorkers=3 --reporter=verbose src/lib/statement109d.test.ts src/lib/statementImport.test.ts src/lib/portfolio/positions src/lib/portfolio/csvImport src/lib/portfolio/transactionContract src/lib/portfolio/workbookGuard src/components/ImportTradesDialog src/components/ExportPortfolio",
+      "exit": 0,
+      "log": "focused.log"
+    },
+    {
+      "command": "& \"$env:PYTHON\" docs/audits/phase10.9f-stage3/decimal.py",
+      "exit": 1,
+      "log": "oracle.log"
+    },
+    {
+      "command": "& \"$env:PYTHON\" -I docs/audits/phase10.9f-stage3/decimal.py",
+      "exit": 0,
+      "log": "decimal.log"
+    },
+    {
+      "command": "node docs/audits/phase10.9f-stage3/probe.cjs",
+      "exit": 0,
+      "log": "probes.log"
+    },
+    {
+      "command": "node node_modules/vitest/vitest.mjs run --no-cache --maxWorkers=3",
+      "exit": 0,
+      "log": "full.log"
+    },
+    {
+      "command": "$env:OPENSPEC_TELEMETRY='0'; openspec.cmd validate --all --strict",
+      "exit": 1,
+      "log": "spec.log"
+    },
+    {
+      "command": "node node_modules/typescript/bin/tsc -p tsconfig.app.json --noEmit",
+      "exit": 0,
+      "log": "app.log"
+    },
+    {
+      "command": "node node_modules/typescript/bin/tsc -p tsconfig.functions.json --noEmit",
+      "exit": 0,
+      "log": "functions.log"
+    },
+    {
+      "command": "node docs/audits/phase10.9f-stage3/challenge.cjs",
+      "exit": 0,
+      "log": "challenge.log"
+    },
+    {
+      "command": "node docs/audits/phase10.9f-stage3/audit.cjs",
+      "exit": 0,
+      "log": "chrome.log"
+    },
+    {
+      "command": "node docs/audits/phase10.9f-stage3/keyboard.cjs",
+      "exit": 0,
+      "log": "keyboard.log"
+    },
+    {
+      "command": "npm.cmd run lint",
+      "exit": 0,
+      "log": "lint.log"
+    },
+    {
+      "command": "node docs/audits/phase10.9f-stage3/lineage.cjs",
+      "exit": 0,
+      "log": "lineage.log"
+    },
+    {
+      "command": "node docs/audits/phase10.9f-stage3/accents.cjs",
+      "exit": 0,
+      "log": "accents.log"
+    },
+    {
+      "command": "npm.cmd audit --omit=dev --json",
+      "exit": 0,
+      "log": "prod.log"
+    },
+    {
+      "command": "npm.cmd audit --json",
+      "exit": 1,
+      "log": "dev.log"
+    }
+  ],
+  "execution": "Commands from repo root. PYTHON is local Python 3.13 executable. GROWW_BOOK and ZERODHA_BOOK point to originals, ZF_FIXTURES to protected sanitized fixtures. Use isolated Python -I. Harnesses must run in a separate copy to avoid overwriting evidence.",
+  "focused": {
+    "files": 8,
+    "passed": 174,
+    "failed": 0,
+    "skipped": 0
+  },
+  "full": {
+    "filesPassed": 172,
+    "filesSkipped": 3,
+    "passed": 2093,
+    "failed": 0,
+    "skipped": 27
+  },
+  "exceptions": [
+    "First decimal.py run shadowed the standard library module. Corrected invocation with -I exited zero.",
+    "No standard build. Prior config error and template-only checkout. No synthetic substitution.",
+    "Three emulator-gated files skipped including rules and migration. No Firestore writes permitted.",
+    "Two development audit findings. Six OpenSpec validation failures.",
+    "Harness exit 0 means execution completed. Business verdicts are in the individual files. No timeout changes."
+  ],
+  "browser": {
+    "standardDownloads": 8,
+    "additionalCsv": 6,
+    "compactAndControlCases": 7,
+    "viewChecks": 28,
+    "dialogChecks": 14,
+    "pageErrors": []
+  }
+}

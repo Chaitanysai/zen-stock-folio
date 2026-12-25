@@ -1,0 +1,233 @@
+{
+ "matrix": "browser/runtime.json",
+ "visits": 210,
+ "themes": [
+  "light",
+  "dark"
+ ],
+ "widths": [
+  320,
+  390,
+  768,
+  1024,
+  1440,
+  1920
+ ],
+ "zoom200": 30,
+ "destinations": [
+  "ai",
+  "alerts",
+  "analytics",
+  "brokers",
+  "calendar",
+  "charts",
+  "export",
+  "history",
+  "holdings",
+  "journal",
+  "news",
+  "overview",
+  "sector",
+  "trades",
+  "watchlist"
+ ],
+ "accents": {
+  "light": {
+   "names": [
+    "Ember",
+    "Teal",
+    "Emerald",
+    "Violet",
+    "Rose",
+    "Steel blue"
+   ],
+   "distinctPrimary": 6,
+   "semanticsUnchanged": true
+  },
+  "dark": {
+   "names": [
+    "Ember",
+    "Teal",
+    "Emerald",
+    "Violet",
+    "Rose",
+    "Steel blue"
+   ],
+   "distinctPrimary": 6,
+   "semanticsUnchanged": true
+  }
+ },
+ "geometry": [
+  {
+   "name": "light-1440-overview",
+   "rowHeight": null,
+   "identicalSurfaceArrays": true,
+   "different": []
+  },
+  {
+   "name": "light-1440-holdings",
+   "rowHeight": 65,
+   "identicalSurfaceArrays": true,
+   "different": []
+  },
+  {
+   "name": "light-1440-position",
+   "rowHeight": 65,
+   "identicalSurfaceArrays": false,
+   "different": [
+    {
+     "baseline": {
+      "type": "zf-card",
+      "radius": "16px",
+      "padding": "0px",
+      "shadow": true,
+      "border": "0px",
+      "height": 489,
+      "top": 204
+     },
+     "current": {
+      "type": "zf-card",
+      "radius": "16px",
+      "padding": "0px",
+      "shadow": true,
+      "border": "0px",
+      "height": 749,
+      "top": 204
+     }
+    }
+   ]
+  },
+  {
+   "name": "dark-1440-overview",
+   "rowHeight": null,
+   "identicalSurfaceArrays": true,
+   "different": []
+  },
+  {
+   "name": "dark-1440-holdings",
+   "rowHeight": 65,
+   "identicalSurfaceArrays": true,
+   "different": []
+  },
+  {
+   "name": "dark-1440-position",
+   "rowHeight": 65,
+   "identicalSurfaceArrays": false,
+   "different": [
+    {
+     "baseline": {
+      "type": "zf-card",
+      "radius": "16px",
+      "padding": "0px",
+      "shadow": false,
+      "border": "1px",
+      "height": 494,
+      "top": 206
+     },
+     "current": {
+      "type": "zf-card",
+      "radius": "16px",
+      "padding": "0px",
+      "shadow": false,
+      "border": "1px",
+      "height": 754,
+      "top": 206
+     }
+    }
+   ]
+  }
+ ],
+ "baseline": "docs/screenshots/phase92/final/results.json",
+ "geometryImports": [
+  "phase9 import groww 1 count after reload 1",
+  "phase9 import groww 2 count after reload 1",
+  "phase9 import zerodha 1 count after reload 2",
+  "phase9 import zerodha 2 count after reload 2"
+ ],
+ "exceptions": [],
+ "blocked": [],
+ "warnings": {
+  "other": 1,
+  "width": 45
+ },
+ "disabledResponses": {
+  "/api/access 503": 1,
+  "/api/brokers/connections 503": 1,
+  "/api/quotes 503": 22,
+  "/api/candles 503": 63,
+  "/api/index-history 503": 30,
+  "/api/news 503": 14,
+  "/api/ai 503": 14,
+  "/api/brokers/providers 503": 14
+ },
+ "importChecks": [
+  {
+   "case": "spoofed-xlsx-rejected",
+   "pass": true
+  },
+  {
+   "case": "groww-xlsx-0.20.3-preview",
+   "pass": true
+  },
+  {
+   "case": "zerodha-xlsx-bse",
+   "pass": true
+  },
+  {
+   "case": "zerodha-csv-distinct-trade-ids-preview",
+   "pass": true
+  }
+ ],
+ "ledgerRuns": {
+  "supplied": {
+   "hosts": [
+    "http://127.0.0.1:5197",
+    "http://127.0.0.1:9099",
+    "http://127.0.0.1:8188"
+   ],
+   "blocked": [],
+   "errors": [],
+   "results": []
+  },
+  "independent": {
+   "hosts": [
+    "http://127.0.0.1:5197",
+    "http://127.0.0.1:9099",
+    "http://127.0.0.1:8188"
+   ],
+   "blocked": [],
+   "errors": [],
+   "results": []
+  },
+  "challenge": {
+   "hosts": [
+    "http://127.0.0.1:5197",
+    "http://127.0.0.1:9099",
+    "http://127.0.0.1:8188"
+   ],
+   "blocked": [],
+   "errors": [],
+   "results": []
+  },
+  "opening-first": {
+   "hosts": [
+    "http://127.0.0.1:5197",
+    "http://127.0.0.1:9099",
+    "http://127.0.0.1:8188"
+   ],
+   "blocked": [],
+   "errors": [],
+   "results": []
+  },
+  "sale-first": {
+   "hosts": [
+    "http://127.0.0.1:5197",
+    "http://127.0.0.1:9099",
+    "http://127.0.0.1:8188"
+   ],
+   "blocked": [],
+   "errors": [],
+   "results": []
+  }
+ }
+}

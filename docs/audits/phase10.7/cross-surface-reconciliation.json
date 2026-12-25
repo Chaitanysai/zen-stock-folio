@@ -1,0 +1,60 @@
+{
+  "scenarios": {
+    "opening-first": {
+      "reloadMatches": true,
+      "overflowDashboard": 0,
+      "overflowHoldings": 0,
+      "holdingsRows": 4,
+      "rawExportRows": 4,
+      "reconciledExportRows": 3,
+      "reconciledOpenValueInr": 720,
+      "reconciledRealisedPnlNative": 240,
+      "dashboardHasOpenValue": true,
+      "previewSnippet": "Import statement file\n\nChoose a Groww or Zerodha equity statement, or use the portfolio template. Review the source, dates, and exchange before importing.\n\nopening-first.csv\n\nSupports .csv and .xlsx files\n\nDownload template CSV\n\n2 rows have no purchase date; missing dates remain unknown and are never replaced with today's import date.\n\n2 trades ready to import\nTicker\tName\tMarket\tEntry date\tEntry\tCMP\tQty\tStatus\nNODATE\tTest\tNSE · INR\tUnknown\t₹100.00\t₹120.00\t10\tOpen\nNODATE\tTest\tNSE · INR\tUnknown\t₹100.00\t₹120.00\t4\tClosed · profit\nImport 2 Trades\nClose",
+      "importDisabledBeforeConfirm": null,
+      "importDisabledAfterConfirm": null
+    },
+    "sale-first": {
+      "reloadMatches": true,
+      "overflowDashboard": 0,
+      "overflowHoldings": 0,
+      "holdingsRows": 4,
+      "rawExportRows": 4,
+      "reconciledExportRows": 3,
+      "reconciledOpenValueInr": 720,
+      "reconciledRealisedPnlNative": 240,
+      "dashboardHasOpenValue": true,
+      "previewSnippet": "Import statement file\n\nChoose a Groww or Zerodha equity statement, or use the portfolio template. Review the source, dates, and exchange before importing.\n\nsale-first.csv\n\nSupports .csv and .xlsx files\n\nDownload template CSV\n\n2 rows have no purchase date; missing dates remain unknown and are never replaced with today's import date.\n\n2 trades ready to import\nTicker\tName\tMarket\tEntry date\tEntry\tCMP\tQty\tStatus\nNODATE\tTest\tNSE · INR\tUnknown\t₹100.00\t₹120.00\t4\tClosed · profit\nNODATE\tTest\tNSE · INR\tUnknown\t₹100.00\t₹120.00\t10\tOpen\nImport 2 Trades\nClose",
+      "importDisabledBeforeConfirm": null,
+      "importDisabledAfterConfirm": null
+    },
+    "template": {
+      "reloadMatches": true,
+      "overflowDashboard": 0,
+      "overflowHoldings": 0,
+      "holdingsRows": 4,
+      "rawExportRows": 4,
+      "reconciledExportRows": 3,
+      "reconciledOpenValueInr": 720,
+      "reconciledRealisedPnlNative": 420,
+      "dashboardHasOpenValue": true,
+      "previewSnippet": "Import statement file\n\nChoose a Groww or Zerodha equity statement, or use the portfolio template. Review the source, dates, and exchange before importing.\n\ntemplate.csv\n\nSupports .csv and .xlsx files\n\nDownload template CSV\n\nBlocked ticker (not imported): BADSTATE\n\nRow 4: Status \"VOID\" is invalid/void and cannot become an active purchase or closed sale. (BADSTATE)\n\n2 rows have no purchase date; missing dates remain unknown and are never replaced with today's import date.\n\n2 unrelated valid trades ready to import\nTicker\tName\tMarket\tEntry date\tEntry\tCMP\tQty\tStatus\nNODATE\tTest\tNSE · INR\tUnknown\t₹1",
+      "importDisabledBeforeConfirm": true,
+      "importDisabledAfterConfirm": false
+    },
+    "stored": {
+      "reloadMatches": true,
+      "overflowDashboard": 0,
+      "overflowHoldings": 0,
+      "holdingsRows": 4,
+      "rawExportRows": 4,
+      "reconciledExportRows": 3,
+      "reconciledOpenValueInr": 1920,
+      "reconciledRealisedPnlNative": 120,
+      "dashboardHasOpenValue": true,
+      "previewSnippet": "",
+      "importDisabledBeforeConfirm": null,
+      "importDisabledAfterConfirm": null
+    }
+  }
+}

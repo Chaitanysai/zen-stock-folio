@@ -1,0 +1,68 @@
+{
+  "phase": "10.9A",
+  "generatedAt": "2026-12-24T10:15:00Z",
+  "runtimeStatus": "VERIFIED_ON_SYNTHETIC_FIXTURES_ONLY",
+  "realDataRuntimeStatus": "NOT_VERIFIED_NO_REAL_HISTORICAL_DATA",
+  "evidenceSource": "docs/audits/phase10.7a/legacy-v2-results.json (executed 2026-12-24T08:44:46.624Z on Node v24.22.3)",
+  "caveat": "All historical runtime checks below executed extracted cdd1f44 modules against synthetic fixtures in an isolated temp harness (%TEMP%/zf107a). No live broker connection, production credential, or real historical statement was used. Current V2 results shown reflect Phase 10.7/10.8 re-verification.",
+  "scenarios": [
+    {
+      "id": "S1-partial-sale-JPL",
+      "fixtureType": "synthetic",
+      "description": "10-share opening + 4-share linked sale (JPL)",
+      "legacyCdd1f44": { "marketValue": 1200, "realised": 120, "remainingQty": 10, "boughtQty": 14, "defect": "Did not subtract linked sale from opening (overstated open value by ₹480)." },
+      "v2PostPhase107": { "openValueInr": 720, "realisedInr": 120, "effectiveQty": 6, "orderInvariant": true }
+    },
+    {
+      "id": "S2-multiple-purchases-one-sale-TWIN",
+      "fixtureType": "synthetic",
+      "description": "Two 10-share openings + one unlinked sale (10 or 4)",
+      "legacyCdd1f44": { "unlinkedSale10": { "mv": 2400, "realised": 300 }, "unlinkedSale4": { "mv": 2400, "realised": 120 }, "defect": "Double-counted open quantity (20 remaining alongside closed sale)." },
+      "v2PostPhase107": { "unlinkedSale10": { "openValueInr": 0, "realisedInr": 300, "issues": ["ambiguous-overlap", "ambiguous-overlap"] }, "unlinkedSale4": { "openValueInr": 0, "realisedInr": 120, "issues": ["ambiguous-overlap", "ambiguous-overlap"] }, "orderInvariant": true }
+    },
+    {
+      "id": "S3-duplicate-HEROMOTORS",
+      "fixtureType": "synthetic",
+      "description": "Two identical manual Active rows of 10 (HEROMOTORS)",
+      "legacyCdd1f44": { "mv": 2400, "remainingQty": 20, "issues": [], "defect": "No deduplication inside positions.ts." },
+      "v2PostPhase107": { "openValueInr": 1200, "activeQty": 10, "issues": ["duplicate"] }
+    },
+    {
+      "id": "S4-missing-purchase-dates",
+      "fixtureType": "synthetic",
+      "description": "Missing entryDate in manual.ts, template CSV, and Zerodha statement",
+      "legacyCdd1f44": { "manualEntryDate": "24 Dec 2026 (fabricated)", "statementEntryDateKeyPresent": false, "zerodhaUndated": { "mv": 1200, "realised": 120, "issues": [] } },
+      "v2PrePhase107": { "manualEntryDate": "24 Dec 2026 (fabricated)", "templateEqualSaleFirst": { "openValueInr": 0, "realisedInr": 300, "issues": ["superseded"] } },
+      "v2PostPhase107": { "csvBlankPreserved": true, "manualBlankPreserved": true, "syncMissingBuyPreserved": true, "nodateOpenExcluded": true, "nodateHasFabricatedEntryDate": false }
+    },
+    {
+      "id": "S5-invalid-statuses-VOID",
+      "fixtureType": "synthetic",
+      "description": "VOID, Cancelled, Canceled, Rejected, Reversed, Pending, Failed, blank",
+      "legacyCdd1f44": { "dialogCsvPath": "Ignored Status column (no-exit -> Active, with-exit -> Sold)", "directParseRows": "Defaulted unknown statuses to Active", "storedSnapshot": "Treated all non-Active values as closed sales (MV 2400, realised 240, brokenSoldQty 4, brokenRemainingQty 10)" },
+      "v2PostPhase107": { "templateBadStateBlocked": true, "storedVoidResult": { "openQtyByTicker": [["BROKEN", 10], ["JPL", 6]], "closedQtyByTicker": [["JPL", 4]], "issueKinds": ["BROKEN:invalid-status"], "realisedInr": 120 } }
+    },
+    {
+      "id": "S6-conflicting-trade-identities",
+      "fixtureType": "synthetic",
+      "description": "Conflicting tradeId openings (AB vs BA) and conflicting sale revisions",
+      "legacyCdd1f44": { "support": "No tradeId conflict detection in legacy schema or positions.ts." },
+      "v2PostPhase107": { "newImports": "Blocked by findDuplicateImports.", "preStoredOpeningConflict": "F108-05 P2: AB invests ₹1,000, BA invests ₹1,500 (index 0 wins)." }
+    },
+    {
+      "id": "S7-import-orders",
+      "fixtureType": "synthetic",
+      "description": "Opening-first, sale-first, and 7 shuffled 3-row orders",
+      "legacyCdd1f44": { "openingFirst": { "route": "statement", "rows": 2, "mv": 1200, "realised": 0, "entryPrice": [null, null] }, "saleFirst": { "route": "statement", "rows": 2, "mv": 1200, "realised": 0, "entryPrice": [null, null] }, "shuffled7": "3 rows in all 7 orders, entryPrice null (missing 'entry price' alias in statementImport)." },
+      "v2PrePhase107": { "openingFirstWithJpl": { "rows": 1, "openValueInr": 1920, "realisedInr": 120 }, "saleFirstWithJpl": { "rows": 2, "openValueInr": 720, "realisedInr": 240 } },
+      "v2PostPhase107": { "openingFirstWithJpl": { "rows": 2, "openValueInr": 720, "realisedInr": 240, "issues": ["NODATE:ambiguous-overlap"] }, "saleFirstWithJpl": { "rows": 2, "openValueInr": 720, "realisedInr": 240, "issues": ["NODATE:ambiguous-overlap"] }, "phase108Permutations": "1,220/1,220 passed (Mulberry32 seed 108202612)." }
+    },
+    {
+      "id": "S8-broker-synchronization",
+      "fixtureType": "synthetic-and-audit-doc",
+      "description": "INDmoney syncPlan, Groww/Zerodha parsers",
+      "legacyCdd1f44": "syncPlan.ts fabricated today's date when BUY fill missing and overwrote invalid stored status (!isOpen); brokerImport.ts replaced whole broker source.",
+      "v2PostPhase107": "syncPlan.ts preserves missing BUY date; retains F108-04 (!isOpen invalid-status overwrite + break-even Sold Profit) and omits ISIN. Real live INDstocks holdings/trade-book payloads NOT_VERIFIED."
+    }
+  ]
+}

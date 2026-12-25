@@ -1,0 +1,2009 @@
+{
+  "results": [
+    {
+      "name": "light-1440-overview",
+      "nav": [],
+      "fab": [],
+      "rail": [
+        [
+          1128,
+          152,
+          288,
+          479
+        ],
+        [
+          1152,
+          369,
+          240,
+          144
+        ],
+        [
+          1152,
+          529,
+          240,
+          78
+        ]
+      ],
+      "mainBox": [
+        [
+          248,
+          110,
+          1192,
+          850
+        ]
+      ],
+      "load": false,
+      "excess": [],
+      "surfaces": [
+        {
+          "type": "zf-kpi",
+          "radius": "20px",
+          "padding": "24px",
+          "shadow": true,
+          "border": "0px",
+          "height": 515,
+          "top": 42
+        },
+        {
+          "type": "zf-kpi",
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": true,
+          "border": "0px",
+          "height": 287,
+          "top": 42
+        },
+        {
+          "type": "zf-kpi",
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": true,
+          "border": "0px",
+          "height": 287,
+          "top": 42
+        },
+        {
+          "type": "zf-kpi",
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": true,
+          "border": "0px",
+          "height": 212,
+          "top": 345
+        },
+        {
+          "type": "zf-kpi",
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": true,
+          "border": "0px",
+          "height": 212,
+          "top": 345
+        },
+        {
+          "type": "zf-card",
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": true,
+          "border": "0px",
+          "height": 378,
+          "top": 581
+        },
+        {
+          "type": "zf-card",
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": true,
+          "border": "0px",
+          "height": 378,
+          "top": 581
+        },
+        {
+          "type": "zf-card",
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": true,
+          "border": "0px",
+          "height": 378,
+          "top": 581
+        },
+        {
+          "type": "zf-card",
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": true,
+          "border": "0px",
+          "height": 378,
+          "top": 581
+        },
+        {
+          "type": "zf-card",
+          "radius": "16px",
+          "padding": "0px",
+          "shadow": true,
+          "border": "0px",
+          "height": 364,
+          "top": 983
+        },
+        {
+          "type": "zf-card",
+          "radius": "16px",
+          "padding": "0px",
+          "shadow": true,
+          "border": "0px",
+          "height": 212,
+          "top": 983
+        },
+        {
+          "type": "zf-card",
+          "radius": "16px",
+          "padding": "0px",
+          "shadow": true,
+          "border": "0px",
+          "height": 387,
+          "top": 1371
+        },
+        {
+          "type": "zf-card",
+          "radius": "16px",
+          "padding": "0px",
+          "shadow": true,
+          "border": "0px",
+          "height": 479,
+          "top": 42
+        },
+        {
+          "type": "zf-card",
+          "radius": "16px",
+          "padding": "0px",
+          "shadow": true,
+          "border": "0px",
+          "height": 425,
+          "top": 1774
+        },
+        {
+          "type": "c2-closecard",
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": true,
+          "border": "1px",
+          "height": 286,
+          "top": 1897
+        },
+        {
+          "type": "c2-closecard",
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": true,
+          "border": "1px",
+          "height": 286,
+          "top": 1897
+        },
+        {
+          "type": "c2-closecard",
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": true,
+          "border": "1px",
+          "height": 286,
+          "top": 1897
+        },
+        {
+          "type": "zf-card",
+          "radius": "16px",
+          "padding": "0px",
+          "shadow": true,
+          "border": "0px",
+          "height": 343,
+          "top": 2215
+        }
+      ],
+      "financial": [
+        "₹2,100.00",
+        "Unavailable",
+        "+₹100",
+        "₹2.0K",
+        "100%"
+      ],
+      "missingTokens": [],
+      "dark": false,
+      "width": 1440,
+      "dpr": 1,
+      "page": 0,
+      "main": 0,
+      "clipped": [],
+      "small": 0,
+      "targets": [],
+      "section": "overview",
+      "title": "Dashboard"
+    },
+    {
+      "name": "light-1440-selected",
+      "nav": [],
+      "fab": [],
+      "rail": [],
+      "mainBox": [
+        [
+          248,
+          110,
+          1192,
+          850
+        ]
+      ],
+      "load": false,
+      "excess": [],
+      "surfaces": [
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": true,
+          "border": "0px",
+          "height": 106,
+          "top": 32
+        },
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": true,
+          "border": "0px",
+          "height": 106,
+          "top": 32
+        },
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": true,
+          "border": "0px",
+          "height": 106,
+          "top": 32
+        },
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": true,
+          "border": "0px",
+          "height": 106,
+          "top": 32
+        },
+        {
+          "type": "glass-card",
+          "radius": "16px",
+          "padding": "0px",
+          "shadow": true,
+          "border": "0px",
+          "height": 550,
+          "top": 204
+        }
+      ],
+      "financial": [
+        "₹2,100.00",
+        "₹2,000.00",
+        "₹100.00",
+        "2 of 4 priced"
+      ],
+      "missingTokens": [],
+      "dark": false,
+      "width": 1440,
+      "dpr": 1,
+      "page": 0,
+      "main": 0,
+      "clipped": [],
+      "small": 0,
+      "targets": [],
+      "section": "holdings",
+      "title": "Holdings"
+    },
+    {
+      "name": "light-1440-selected-end",
+      "nav": [],
+      "fab": [],
+      "rail": [],
+      "mainBox": [
+        [
+          248,
+          110,
+          1192,
+          850
+        ]
+      ],
+      "load": false,
+      "excess": [],
+      "surfaces": [
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": true,
+          "border": "0px",
+          "height": 106,
+          "top": 32
+        },
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": true,
+          "border": "0px",
+          "height": 106,
+          "top": 32
+        },
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": true,
+          "border": "0px",
+          "height": 106,
+          "top": 32
+        },
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": true,
+          "border": "0px",
+          "height": 106,
+          "top": 32
+        },
+        {
+          "type": "glass-card",
+          "radius": "16px",
+          "padding": "0px",
+          "shadow": true,
+          "border": "0px",
+          "height": 550,
+          "top": 204
+        }
+      ],
+      "financial": [
+        "₹2,100.00",
+        "₹2,000.00",
+        "₹100.00",
+        "2 of 4 priced"
+      ],
+      "missingTokens": [],
+      "dark": false,
+      "width": 1440,
+      "dpr": 1,
+      "page": 0,
+      "main": 0,
+      "clipped": [],
+      "small": 0,
+      "targets": [],
+      "section": "holdings",
+      "title": "Holdings",
+      "scroll": [
+        356,
+        184,
+        [
+          172,
+          172
+        ]
+      ]
+    },
+    {
+      "name": "light-1440-position",
+      "nav": [],
+      "fab": [],
+      "rail": [],
+      "mainBox": [
+        [
+          248,
+          110,
+          1192,
+          850
+        ]
+      ],
+      "load": false,
+      "excess": [],
+      "surfaces": [
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": true,
+          "border": "0px",
+          "height": 106,
+          "top": 32
+        },
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": true,
+          "border": "0px",
+          "height": 106,
+          "top": 32
+        },
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": true,
+          "border": "0px",
+          "height": 106,
+          "top": 32
+        },
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": true,
+          "border": "0px",
+          "height": 106,
+          "top": 32
+        },
+        {
+          "type": "zf-card",
+          "radius": "16px",
+          "padding": "0px",
+          "shadow": true,
+          "border": "0px",
+          "height": 489,
+          "top": 204
+        }
+      ],
+      "financial": [
+        "₹2,100.00",
+        "₹2,000.00",
+        "₹100.00",
+        "2 of 4 priced"
+      ],
+      "missingTokens": [],
+      "dark": false,
+      "width": 1440,
+      "dpr": 1,
+      "page": 0,
+      "main": 0,
+      "clipped": [],
+      "small": 0,
+      "targets": [],
+      "section": "holdings",
+      "title": "Holdings"
+    },
+    {
+      "name": "light-1440-position-end",
+      "nav": [],
+      "fab": [],
+      "rail": [],
+      "mainBox": [
+        [
+          248,
+          110,
+          1192,
+          850
+        ]
+      ],
+      "load": false,
+      "excess": [],
+      "surfaces": [
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": true,
+          "border": "0px",
+          "height": 106,
+          "top": 32
+        },
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": true,
+          "border": "0px",
+          "height": 106,
+          "top": 32
+        },
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": true,
+          "border": "0px",
+          "height": 106,
+          "top": 32
+        },
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": true,
+          "border": "0px",
+          "height": 106,
+          "top": 32
+        },
+        {
+          "type": "zf-card",
+          "radius": "16px",
+          "padding": "0px",
+          "shadow": true,
+          "border": "0px",
+          "height": 489,
+          "top": 204
+        }
+      ],
+      "financial": [
+        "₹2,100.00",
+        "₹2,000.00",
+        "₹100.00",
+        "2 of 4 priced"
+      ],
+      "missingTokens": [],
+      "dark": false,
+      "width": 1440,
+      "dpr": 1,
+      "page": 0,
+      "main": 0,
+      "clipped": [],
+      "small": 0,
+      "targets": [],
+      "section": "holdings",
+      "title": "Holdings",
+      "scroll": [
+        316,
+        262,
+        [
+          54,
+          54
+        ]
+      ]
+    },
+    {
+      "name": "light-1440-hover",
+      "excess": [],
+      "surfaces": [
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": true,
+          "border": "0px",
+          "height": 106,
+          "top": 32
+        },
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": true,
+          "border": "0px",
+          "height": 106,
+          "top": 32
+        },
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": true,
+          "border": "0px",
+          "height": 106,
+          "top": 32
+        },
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": true,
+          "border": "0px",
+          "height": 106,
+          "top": 32
+        },
+        {
+          "type": "zf-card",
+          "radius": "16px",
+          "padding": "0px",
+          "shadow": true,
+          "border": "0px",
+          "height": 749,
+          "top": 204
+        }
+      ],
+      "financial": [
+        "₹2,100.00",
+        "₹2,000.00",
+        "₹100.00",
+        "2 of 4 priced"
+      ],
+      "missingTokens": [],
+      "dark": false,
+      "width": 1440,
+      "dpr": 1,
+      "page": 0,
+      "main": 0,
+      "clipped": [],
+      "small": 0,
+      "targets": [],
+      "section": "holdings",
+      "title": "Holdings"
+    },
+    {
+      "name": "light-320-calendar",
+      "nav": [
+        [
+          16,
+          730,
+          44,
+          48
+        ],
+        [
+          60,
+          730,
+          48,
+          48
+        ],
+        [
+          108,
+          730,
+          44,
+          48
+        ],
+        [
+          152,
+          730,
+          44,
+          48
+        ],
+        [
+          196,
+          730,
+          44,
+          48
+        ]
+      ],
+      "fab": [
+        [
+          254,
+          728,
+          54,
+          54
+        ]
+      ],
+      "rail": [],
+      "mainBox": [
+        [
+          0,
+          80,
+          320,
+          646
+        ]
+      ],
+      "load": false,
+      "excess": [],
+      "surfaces": [
+        {
+          "type": "zf-card",
+          "radius": "16px",
+          "padding": "0px",
+          "shadow": true,
+          "border": "0px",
+          "height": 1207,
+          "top": 0
+        }
+      ],
+      "financial": [],
+      "missingTokens": [],
+      "dark": false,
+      "width": 320,
+      "dpr": 1,
+      "page": 0,
+      "main": 0,
+      "clipped": [],
+      "small": 0,
+      "targets": [],
+      "section": "calendar",
+      "title": "Market Calendar"
+    },
+    {
+      "name": "light-320-bottom",
+      "nav": [
+        [
+          16,
+          730,
+          44,
+          48
+        ],
+        [
+          60,
+          730,
+          48,
+          48
+        ],
+        [
+          108,
+          730,
+          44,
+          48
+        ],
+        [
+          152,
+          730,
+          44,
+          48
+        ],
+        [
+          196,
+          730,
+          44,
+          48
+        ]
+      ],
+      "fab": [
+        [
+          254,
+          728,
+          54,
+          54
+        ]
+      ],
+      "rail": [],
+      "mainBox": [
+        [
+          0,
+          80,
+          320,
+          646
+        ]
+      ],
+      "load": false,
+      "excess": [],
+      "surfaces": [
+        {
+          "type": "zf-card",
+          "radius": "16px",
+          "padding": "0px",
+          "shadow": true,
+          "border": "0px",
+          "height": 1207,
+          "top": 0
+        }
+      ],
+      "financial": [],
+      "missingTokens": [],
+      "dark": false,
+      "width": 320,
+      "dpr": 1,
+      "page": 0,
+      "main": 0,
+      "clipped": [],
+      "small": 0,
+      "targets": [],
+      "section": "calendar",
+      "title": "Market Calendar",
+      "vertical": [
+        585,
+        585
+      ]
+    },
+    {
+      "name": "light-390-calendar",
+      "nav": [
+        [
+          20,
+          730,
+          54,
+          48
+        ],
+        [
+          74,
+          730,
+          70,
+          48
+        ],
+        [
+          144,
+          730,
+          54,
+          48
+        ],
+        [
+          198,
+          730,
+          54,
+          48
+        ],
+        [
+          252,
+          730,
+          54,
+          48
+        ]
+      ],
+      "fab": [
+        [
+          320,
+          728,
+          54,
+          54
+        ]
+      ],
+      "rail": [],
+      "mainBox": [
+        [
+          0,
+          80,
+          390,
+          646
+        ]
+      ],
+      "load": false,
+      "excess": [],
+      "surfaces": [
+        {
+          "type": "zf-card",
+          "radius": "16px",
+          "padding": "0px",
+          "shadow": true,
+          "border": "0px",
+          "height": 1083,
+          "top": 0
+        }
+      ],
+      "financial": [],
+      "missingTokens": [],
+      "dark": false,
+      "width": 390,
+      "dpr": 1,
+      "page": 0,
+      "main": 0,
+      "clipped": [],
+      "small": 0,
+      "targets": [],
+      "section": "calendar",
+      "title": "Market Calendar"
+    },
+    {
+      "name": "light-390-bottom",
+      "nav": [
+        [
+          20,
+          730,
+          54,
+          48
+        ],
+        [
+          74,
+          730,
+          70,
+          48
+        ],
+        [
+          144,
+          730,
+          54,
+          48
+        ],
+        [
+          198,
+          730,
+          54,
+          48
+        ],
+        [
+          252,
+          730,
+          54,
+          48
+        ]
+      ],
+      "fab": [
+        [
+          320,
+          728,
+          54,
+          54
+        ]
+      ],
+      "rail": [],
+      "mainBox": [
+        [
+          0,
+          80,
+          390,
+          646
+        ]
+      ],
+      "load": false,
+      "excess": [],
+      "surfaces": [
+        {
+          "type": "zf-card",
+          "radius": "16px",
+          "padding": "0px",
+          "shadow": true,
+          "border": "0px",
+          "height": 1083,
+          "top": 0
+        }
+      ],
+      "financial": [],
+      "missingTokens": [],
+      "dark": false,
+      "width": 390,
+      "dpr": 1,
+      "page": 0,
+      "main": 0,
+      "clipped": [],
+      "small": 0,
+      "targets": [],
+      "section": "calendar",
+      "title": "Market Calendar",
+      "vertical": [
+        461,
+        461
+      ]
+    },
+    {
+      "name": "light-768-calendar",
+      "nav": [],
+      "fab": [],
+      "rail": [],
+      "mainBox": [
+        [
+          92,
+          94,
+          676,
+          866
+        ]
+      ],
+      "load": false,
+      "excess": [],
+      "surfaces": [
+        {
+          "type": "zf-card",
+          "radius": "16px",
+          "padding": "0px",
+          "shadow": true,
+          "border": "0px",
+          "height": 1118,
+          "top": 0
+        }
+      ],
+      "financial": [],
+      "missingTokens": [],
+      "dark": false,
+      "width": 768,
+      "dpr": 1,
+      "page": 0,
+      "main": 0,
+      "clipped": [],
+      "small": 0,
+      "targets": [],
+      "section": "calendar",
+      "title": "Market Calendar"
+    },
+    {
+      "name": "light-768-bottom",
+      "nav": [],
+      "fab": [],
+      "rail": [],
+      "mainBox": [
+        [
+          92,
+          94,
+          676,
+          866
+        ]
+      ],
+      "load": false,
+      "excess": [],
+      "surfaces": [
+        {
+          "type": "zf-card",
+          "radius": "16px",
+          "padding": "0px",
+          "shadow": true,
+          "border": "0px",
+          "height": 1118,
+          "top": 0
+        }
+      ],
+      "financial": [],
+      "missingTokens": [],
+      "dark": false,
+      "width": 768,
+      "dpr": 1,
+      "page": 0,
+      "main": 0,
+      "clipped": [],
+      "small": 0,
+      "targets": [],
+      "section": "calendar",
+      "title": "Market Calendar",
+      "vertical": [
+        284,
+        284
+      ]
+    },
+    {
+      "name": "dark-1440-overview",
+      "nav": [],
+      "fab": [],
+      "rail": [
+        [
+          1128,
+          152,
+          288,
+          481
+        ],
+        [
+          1153,
+          370,
+          238,
+          144
+        ],
+        [
+          1153,
+          530,
+          238,
+          78
+        ]
+      ],
+      "mainBox": [
+        [
+          248,
+          110,
+          1192,
+          850
+        ]
+      ],
+      "load": false,
+      "excess": [],
+      "surfaces": [
+        {
+          "type": "zf-kpi",
+          "radius": "20px",
+          "padding": "24px",
+          "shadow": false,
+          "border": "1px",
+          "height": 519,
+          "top": 42
+        },
+        {
+          "type": "zf-kpi",
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": false,
+          "border": "1px",
+          "height": 289,
+          "top": 42
+        },
+        {
+          "type": "zf-kpi",
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": false,
+          "border": "1px",
+          "height": 289,
+          "top": 42
+        },
+        {
+          "type": "zf-kpi",
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": false,
+          "border": "1px",
+          "height": 214,
+          "top": 347
+        },
+        {
+          "type": "zf-kpi",
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": false,
+          "border": "1px",
+          "height": 214,
+          "top": 347
+        },
+        {
+          "type": "zf-card",
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": false,
+          "border": "1px",
+          "height": 380,
+          "top": 585
+        },
+        {
+          "type": "zf-card",
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": false,
+          "border": "1px",
+          "height": 380,
+          "top": 585
+        },
+        {
+          "type": "zf-card",
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": false,
+          "border": "1px",
+          "height": 380,
+          "top": 585
+        },
+        {
+          "type": "zf-card",
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": false,
+          "border": "1px",
+          "height": 380,
+          "top": 585
+        },
+        {
+          "type": "zf-card",
+          "radius": "16px",
+          "padding": "0px",
+          "shadow": false,
+          "border": "1px",
+          "height": 366,
+          "top": 989
+        },
+        {
+          "type": "zf-card",
+          "radius": "16px",
+          "padding": "0px",
+          "shadow": false,
+          "border": "1px",
+          "height": 214,
+          "top": 989
+        },
+        {
+          "type": "zf-card",
+          "radius": "16px",
+          "padding": "0px",
+          "shadow": false,
+          "border": "1px",
+          "height": 389,
+          "top": 1379
+        },
+        {
+          "type": "zf-card",
+          "radius": "16px",
+          "padding": "0px",
+          "shadow": false,
+          "border": "1px",
+          "height": 481,
+          "top": 42
+        },
+        {
+          "type": "zf-card",
+          "radius": "16px",
+          "padding": "0px",
+          "shadow": false,
+          "border": "1px",
+          "height": 427,
+          "top": 1784
+        },
+        {
+          "type": "c2-closecard",
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": false,
+          "border": "1px",
+          "height": 286,
+          "top": 1908
+        },
+        {
+          "type": "c2-closecard",
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": false,
+          "border": "1px",
+          "height": 286,
+          "top": 1908
+        },
+        {
+          "type": "c2-closecard",
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": false,
+          "border": "1px",
+          "height": 286,
+          "top": 1908
+        },
+        {
+          "type": "zf-card",
+          "radius": "16px",
+          "padding": "0px",
+          "shadow": false,
+          "border": "1px",
+          "height": 345,
+          "top": 2227
+        }
+      ],
+      "financial": [
+        "₹2,100.00",
+        "Unavailable",
+        "+₹100",
+        "₹2.0K",
+        "100%"
+      ],
+      "missingTokens": [],
+      "dark": true,
+      "width": 1440,
+      "dpr": 1,
+      "page": 0,
+      "main": 0,
+      "clipped": [],
+      "small": 0,
+      "targets": [],
+      "section": "overview",
+      "title": "Dashboard"
+    },
+    {
+      "name": "dark-1440-selected",
+      "nav": [],
+      "fab": [],
+      "rail": [],
+      "mainBox": [
+        [
+          248,
+          110,
+          1192,
+          850
+        ]
+      ],
+      "load": false,
+      "excess": [],
+      "surfaces": [
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": false,
+          "border": "1px",
+          "height": 108,
+          "top": 32
+        },
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": false,
+          "border": "1px",
+          "height": 108,
+          "top": 32
+        },
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": false,
+          "border": "1px",
+          "height": 108,
+          "top": 32
+        },
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": false,
+          "border": "1px",
+          "height": 108,
+          "top": 32
+        },
+        {
+          "type": "glass-card",
+          "radius": "16px",
+          "padding": "0px",
+          "shadow": false,
+          "border": "1px",
+          "height": 552,
+          "top": 206
+        }
+      ],
+      "financial": [
+        "₹2,100.00",
+        "₹2,000.00",
+        "₹100.00",
+        "2 of 4 priced"
+      ],
+      "missingTokens": [],
+      "dark": true,
+      "width": 1440,
+      "dpr": 1,
+      "page": 0,
+      "main": 0,
+      "clipped": [],
+      "small": 0,
+      "targets": [],
+      "section": "holdings",
+      "title": "Holdings"
+    },
+    {
+      "name": "dark-1440-selected-end",
+      "nav": [],
+      "fab": [],
+      "rail": [],
+      "mainBox": [
+        [
+          248,
+          110,
+          1192,
+          850
+        ]
+      ],
+      "load": false,
+      "excess": [],
+      "surfaces": [
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": false,
+          "border": "1px",
+          "height": 108,
+          "top": 32
+        },
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": false,
+          "border": "1px",
+          "height": 108,
+          "top": 32
+        },
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": false,
+          "border": "1px",
+          "height": 108,
+          "top": 32
+        },
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": false,
+          "border": "1px",
+          "height": 108,
+          "top": 32
+        },
+        {
+          "type": "glass-card",
+          "radius": "16px",
+          "padding": "0px",
+          "shadow": false,
+          "border": "1px",
+          "height": 552,
+          "top": 206
+        }
+      ],
+      "financial": [
+        "₹2,100.00",
+        "₹2,000.00",
+        "₹100.00",
+        "2 of 4 priced"
+      ],
+      "missingTokens": [],
+      "dark": true,
+      "width": 1440,
+      "dpr": 1,
+      "page": 0,
+      "main": 0,
+      "clipped": [],
+      "small": 0,
+      "targets": [],
+      "section": "holdings",
+      "title": "Holdings",
+      "scroll": [
+        357,
+        183,
+        [
+          174,
+          174
+        ]
+      ]
+    },
+    {
+      "name": "dark-1440-position",
+      "nav": [],
+      "fab": [],
+      "rail": [],
+      "mainBox": [
+        [
+          248,
+          110,
+          1192,
+          850
+        ]
+      ],
+      "load": false,
+      "excess": [],
+      "surfaces": [
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": false,
+          "border": "1px",
+          "height": 108,
+          "top": 32
+        },
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": false,
+          "border": "1px",
+          "height": 108,
+          "top": 32
+        },
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": false,
+          "border": "1px",
+          "height": 108,
+          "top": 32
+        },
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": false,
+          "border": "1px",
+          "height": 108,
+          "top": 32
+        },
+        {
+          "type": "zf-card",
+          "radius": "16px",
+          "padding": "0px",
+          "shadow": false,
+          "border": "1px",
+          "height": 494,
+          "top": 206
+        }
+      ],
+      "financial": [
+        "₹2,100.00",
+        "₹2,000.00",
+        "₹100.00",
+        "2 of 4 priced"
+      ],
+      "missingTokens": [],
+      "dark": true,
+      "width": 1440,
+      "dpr": 1,
+      "page": 0,
+      "main": 0,
+      "clipped": [],
+      "small": 0,
+      "targets": [],
+      "section": "holdings",
+      "title": "Holdings"
+    },
+    {
+      "name": "dark-1440-position-end",
+      "nav": [],
+      "fab": [],
+      "rail": [],
+      "mainBox": [
+        [
+          248,
+          110,
+          1192,
+          850
+        ]
+      ],
+      "load": false,
+      "excess": [],
+      "surfaces": [
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": false,
+          "border": "1px",
+          "height": 108,
+          "top": 32
+        },
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": false,
+          "border": "1px",
+          "height": 108,
+          "top": 32
+        },
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": false,
+          "border": "1px",
+          "height": 108,
+          "top": 32
+        },
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": false,
+          "border": "1px",
+          "height": 108,
+          "top": 32
+        },
+        {
+          "type": "zf-card",
+          "radius": "16px",
+          "padding": "0px",
+          "shadow": false,
+          "border": "1px",
+          "height": 494,
+          "top": 206
+        }
+      ],
+      "financial": [
+        "₹2,100.00",
+        "₹2,000.00",
+        "₹100.00",
+        "2 of 4 priced"
+      ],
+      "missingTokens": [],
+      "dark": true,
+      "width": 1440,
+      "dpr": 1,
+      "page": 0,
+      "main": 0,
+      "clipped": [],
+      "small": 0,
+      "targets": [],
+      "section": "holdings",
+      "title": "Holdings",
+      "scroll": [
+        317,
+        261,
+        [
+          56,
+          56
+        ]
+      ]
+    },
+    {
+      "name": "dark-1440-hover",
+      "excess": [],
+      "surfaces": [
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": false,
+          "border": "1px",
+          "height": 108,
+          "top": 32
+        },
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": false,
+          "border": "1px",
+          "height": 108,
+          "top": 32
+        },
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": false,
+          "border": "1px",
+          "height": 108,
+          "top": 32
+        },
+        {
+          "radius": "16px",
+          "padding": "24px",
+          "shadow": false,
+          "border": "1px",
+          "height": 108,
+          "top": 32
+        },
+        {
+          "type": "zf-card",
+          "radius": "16px",
+          "padding": "0px",
+          "shadow": false,
+          "border": "1px",
+          "height": 754,
+          "top": 206
+        }
+      ],
+      "financial": [
+        "₹2,100.00",
+        "₹2,000.00",
+        "₹100.00",
+        "2 of 4 priced"
+      ],
+      "missingTokens": [],
+      "dark": true,
+      "width": 1440,
+      "dpr": 1,
+      "page": 0,
+      "main": 0,
+      "clipped": [],
+      "small": 0,
+      "targets": [],
+      "section": "holdings",
+      "title": "Holdings"
+    },
+    {
+      "name": "dark-320-calendar",
+      "nav": [
+        [
+          16,
+          730,
+          44,
+          48
+        ],
+        [
+          60,
+          730,
+          48,
+          48
+        ],
+        [
+          108,
+          730,
+          44,
+          48
+        ],
+        [
+          152,
+          730,
+          44,
+          48
+        ],
+        [
+          196,
+          730,
+          44,
+          48
+        ]
+      ],
+      "fab": [
+        [
+          254,
+          728,
+          54,
+          54
+        ]
+      ],
+      "rail": [],
+      "mainBox": [
+        [
+          0,
+          80,
+          320,
+          646
+        ]
+      ],
+      "load": false,
+      "excess": [],
+      "surfaces": [
+        {
+          "type": "zf-card",
+          "radius": "16px",
+          "padding": "0px",
+          "shadow": false,
+          "border": "1px",
+          "height": 1225,
+          "top": 0
+        }
+      ],
+      "financial": [],
+      "missingTokens": [],
+      "dark": true,
+      "width": 320,
+      "dpr": 1,
+      "page": 0,
+      "main": 0,
+      "clipped": [],
+      "small": 0,
+      "targets": [],
+      "section": "calendar",
+      "title": "Market Calendar"
+    },
+    {
+      "name": "dark-320-bottom",
+      "nav": [
+        [
+          16,
+          730,
+          44,
+          48
+        ],
+        [
+          60,
+          730,
+          48,
+          48
+        ],
+        [
+          108,
+          730,
+          44,
+          48
+        ],
+        [
+          152,
+          730,
+          44,
+          48
+        ],
+        [
+          196,
+          730,
+          44,
+          48
+        ]
+      ],
+      "fab": [
+        [
+          254,
+          728,
+          54,
+          54
+        ]
+      ],
+      "rail": [],
+      "mainBox": [
+        [
+          0,
+          80,
+          320,
+          646
+        ]
+      ],
+      "load": false,
+      "excess": [],
+      "surfaces": [
+        {
+          "type": "zf-card",
+          "radius": "16px",
+          "padding": "0px",
+          "shadow": false,
+          "border": "1px",
+          "height": 1225,
+          "top": 0
+        }
+      ],
+      "financial": [],
+      "missingTokens": [],
+      "dark": true,
+      "width": 320,
+      "dpr": 1,
+      "page": 0,
+      "main": 0,
+      "clipped": [],
+      "small": 0,
+      "targets": [],
+      "section": "calendar",
+      "title": "Market Calendar",
+      "vertical": [
+        603,
+        603
+      ]
+    },
+    {
+      "name": "dark-390-calendar",
+      "nav": [
+        [
+          20,
+          730,
+          54,
+          48
+        ],
+        [
+          74,
+          730,
+          70,
+          48
+        ],
+        [
+          144,
+          730,
+          54,
+          48
+        ],
+        [
+          198,
+          730,
+          54,
+          48
+        ],
+        [
+          252,
+          730,
+          54,
+          48
+        ]
+      ],
+      "fab": [
+        [
+          320,
+          728,
+          54,
+          54
+        ]
+      ],
+      "rail": [],
+      "mainBox": [
+        [
+          0,
+          80,
+          390,
+          646
+        ]
+      ],
+      "load": false,
+      "excess": [],
+      "surfaces": [
+        {
+          "type": "zf-card",
+          "radius": "16px",
+          "padding": "0px",
+          "shadow": false,
+          "border": "1px",
+          "height": 1084,
+          "top": 0
+        }
+      ],
+      "financial": [],
+      "missingTokens": [],
+      "dark": true,
+      "width": 390,
+      "dpr": 1,
+      "page": 0,
+      "main": 0,
+      "clipped": [],
+      "small": 0,
+      "targets": [],
+      "section": "calendar",
+      "title": "Market Calendar"
+    },
+    {
+      "name": "dark-390-bottom",
+      "nav": [
+        [
+          20,
+          730,
+          54,
+          48
+        ],
+        [
+          74,
+          730,
+          70,
+          48
+        ],
+        [
+          144,
+          730,
+          54,
+          48
+        ],
+        [
+          198,
+          730,
+          54,
+          48
+        ],
+        [
+          252,
+          730,
+          54,
+          48
+        ]
+      ],
+      "fab": [
+        [
+          320,
+          728,
+          54,
+          54
+        ]
+      ],
+      "rail": [],
+      "mainBox": [
+        [
+          0,
+          80,
+          390,
+          646
+        ]
+      ],
+      "load": false,
+      "excess": [],
+      "surfaces": [
+        {
+          "type": "zf-card",
+          "radius": "16px",
+          "padding": "0px",
+          "shadow": false,
+          "border": "1px",
+          "height": 1084,
+          "top": 0
+        }
+      ],
+      "financial": [],
+      "missingTokens": [],
+      "dark": true,
+      "width": 390,
+      "dpr": 1,
+      "page": 0,
+      "main": 0,
+      "clipped": [],
+      "small": 0,
+      "targets": [],
+      "section": "calendar",
+      "title": "Market Calendar",
+      "vertical": [
+        462,
+        462
+      ]
+    },
+    {
+      "name": "dark-768-calendar",
+      "nav": [],
+      "fab": [],
+      "rail": [],
+      "mainBox": [
+        [
+          92,
+          94,
+          676,
+          866
+        ]
+      ],
+      "load": false,
+      "excess": [],
+      "surfaces": [
+        {
+          "type": "zf-card",
+          "radius": "16px",
+          "padding": "0px",
+          "shadow": false,
+          "border": "1px",
+          "height": 1120,
+          "top": 0
+        }
+      ],
+      "financial": [],
+      "missingTokens": [],
+      "dark": true,
+      "width": 768,
+      "dpr": 1,
+      "page": 0,
+      "main": 0,
+      "clipped": [],
+      "small": 0,
+      "targets": [],
+      "section": "calendar",
+      "title": "Market Calendar"
+    },
+    {
+      "name": "dark-768-bottom",
+      "nav": [],
+      "fab": [],
+      "rail": [],
+      "mainBox": [
+        [
+          92,
+          94,
+          676,
+          866
+        ]
+      ],
+      "load": false,
+      "excess": [],
+      "surfaces": [
+        {
+          "type": "zf-card",
+          "radius": "16px",
+          "padding": "0px",
+          "shadow": false,
+          "border": "1px",
+          "height": 1120,
+          "top": 0
+        }
+      ],
+      "financial": [],
+      "missingTokens": [],
+      "dark": true,
+      "width": 768,
+      "dpr": 1,
+      "page": 0,
+      "main": 0,
+      "clipped": [],
+      "small": 0,
+      "targets": [],
+      "section": "calendar",
+      "title": "Market Calendar",
+      "vertical": [
+        286,
+        286
+      ]
+    }
+  ],
+  "errors": [],
+  "hosts": [
+    "http://127.0.0.1:5197",
+    "http://127.0.0.1:9099",
+    "http://127.0.0.1:8188"
+  ],
+  "blocked": []
+}

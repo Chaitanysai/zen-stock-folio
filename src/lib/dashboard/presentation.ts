@@ -70,10 +70,12 @@ export function describeAiTeaser(
   return "Add holdings to unlock AI-powered portfolio analysis and trade recommendations.";
 }
 
+import { isOpenPosition } from "@/lib/portfolio/transactionContract";
+
 /** Best performer by unrealised return on entry price, or null when pointless. */
 export function bestPerformer(stocks: PortfolioStock[]): { ticker: string; pct: number } | null {
   const scored = stocks
-    .filter((stock) => stock.status === "Active" && stock.entryPrice > 0 && Number.isFinite(stock.cmp))
+    .filter((stock) => isOpenPosition(stock) && stock.entryPrice > 0 && Number.isFinite(stock.cmp))
     .map((stock) => ({ ticker: stock.ticker, pct: ((stock.cmp - stock.entryPrice) / stock.entryPrice) * 100 }));
   if (scored.length === 0) return null;
   return scored.reduce((best, item) => (item.pct > best.pct ? item : best));

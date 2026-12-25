@@ -1,0 +1,724 @@
+{
+  "comparison": "Existing Phase 9.2 direction and prior six viewport matrix. Live CSS and geometry review, no pixel-perfect baseline claim.",
+  "samples": 28,
+  "views": [
+    {
+      "section": "overview",
+      "width": 1920,
+      "dpr": 1,
+      "theme": "dark",
+      "overflow": 0,
+      "main": 0,
+      "heads": 10,
+      "accent": {
+        "blue": "229.47 100.00% 74.31%",
+        "teal": "174 72% 40%",
+        "ember": "24 86% 48%",
+        "emerald": "152 62% 40%",
+        "violet": "262 68% 68%",
+        "rose": "344 74% 62%"
+      },
+      "reduced": true,
+      "warning": true,
+      "gutter": 0,
+      "clippedHeadings": 0
+    },
+    {
+      "section": "overview",
+      "width": 1920,
+      "dpr": 1,
+      "theme": "light",
+      "overflow": 0,
+      "main": 0,
+      "heads": 10,
+      "accent": {
+        "blue": "231.33 68.92% 49.22%",
+        "teal": "174 72% 27%",
+        "ember": "24 86% 37%",
+        "emerald": "152 62% 29%",
+        "violet": "262 68% 57%",
+        "rose": "344 74% 46%"
+      },
+      "reduced": true,
+      "warning": true,
+      "gutter": 0,
+      "clippedHeadings": 0
+    },
+    {
+      "section": "holdings",
+      "width": 1920,
+      "dpr": 1,
+      "theme": "light",
+      "overflow": 0,
+      "main": 0,
+      "heads": 1,
+      "accent": {
+        "blue": "231.33 68.92% 49.22%",
+        "teal": "174 72% 27%",
+        "ember": "24 86% 37%",
+        "emerald": "152 62% 29%",
+        "violet": "262 68% 57%",
+        "rose": "344 74% 46%"
+      },
+      "reduced": true,
+      "warning": true,
+      "gutter": 0,
+      "clippedHeadings": 0
+    },
+    {
+      "section": "holdings",
+      "width": 1920,
+      "dpr": 1,
+      "theme": "dark",
+      "overflow": 0,
+      "main": 0,
+      "heads": 1,
+      "accent": {
+        "blue": "229.47 100.00% 74.31%",
+        "teal": "174 72% 40%",
+        "ember": "24 86% 48%",
+        "emerald": "152 62% 40%",
+        "violet": "262 68% 68%",
+        "rose": "344 74% 62%"
+      },
+      "reduced": true,
+      "warning": true,
+      "gutter": 0,
+      "clippedHeadings": 0
+    },
+    {
+      "section": "overview",
+      "width": 1440,
+      "dpr": 1,
+      "theme": "dark",
+      "overflow": 0,
+      "main": 0,
+      "heads": 10,
+      "accent": {
+        "blue": "229.47 100.00% 74.31%",
+        "teal": "174 72% 40%",
+        "ember": "24 86% 48%",
+        "emerald": "152 62% 40%",
+        "violet": "262 68% 68%",
+        "rose": "344 74% 62%"
+      },
+      "reduced": true,
+      "warning": true,
+      "gutter": 0,
+      "clippedHeadings": 0
+    },
+    {
+      "section": "overview",
+      "width": 1440,
+      "dpr": 1,
+      "theme": "light",
+      "overflow": 0,
+      "main": 0,
+      "heads": 10,
+      "accent": {
+        "blue": "231.33 68.92% 49.22%",
+        "teal": "174 72% 27%",
+        "ember": "24 86% 37%",
+        "emerald": "152 62% 29%",
+        "violet": "262 68% 57%",
+        "rose": "344 74% 46%"
+      },
+      "reduced": true,
+      "warning": true,
+      "gutter": 0,
+      "clippedHeadings": 0
+    },
+    {
+      "section": "holdings",
+      "width": 1440,
+      "dpr": 1,
+      "theme": "light",
+      "overflow": 0,
+      "main": 0,
+      "heads": 1,
+      "accent": {
+        "blue": "231.33 68.92% 49.22%",
+        "teal": "174 72% 27%",
+        "ember": "24 86% 37%",
+        "emerald": "152 62% 29%",
+        "violet": "262 68% 57%",
+        "rose": "344 74% 46%"
+      },
+      "reduced": true,
+      "warning": true,
+      "gutter": 0,
+      "clippedHeadings": 0
+    },
+    {
+      "section": "holdings",
+      "width": 1440,
+      "dpr": 1,
+      "theme": "dark",
+      "overflow": 0,
+      "main": 0,
+      "heads": 1,
+      "accent": {
+        "blue": "229.47 100.00% 74.31%",
+        "teal": "174 72% 40%",
+        "ember": "24 86% 48%",
+        "emerald": "152 62% 40%",
+        "violet": "262 68% 68%",
+        "rose": "344 74% 62%"
+      },
+      "reduced": true,
+      "warning": true,
+      "gutter": 0,
+      "clippedHeadings": 0
+    },
+    {
+      "section": "overview",
+      "width": 1024,
+      "dpr": 1,
+      "theme": "dark",
+      "overflow": 0,
+      "main": 0,
+      "heads": 10,
+      "accent": {
+        "blue": "229.47 100.00% 74.31%",
+        "teal": "174 72% 40%",
+        "ember": "24 86% 48%",
+        "emerald": "152 62% 40%",
+        "violet": "262 68% 68%",
+        "rose": "344 74% 62%"
+      },
+      "reduced": true,
+      "warning": true,
+      "gutter": 0,
+      "clippedHeadings": 0
+    },
+    {
+      "section": "overview",
+      "width": 1024,
+      "dpr": 1,
+      "theme": "light",
+      "overflow": 0,
+      "main": 0,
+      "heads": 10,
+      "accent": {
+        "blue": "231.33 68.92% 49.22%",
+        "teal": "174 72% 27%",
+        "ember": "24 86% 37%",
+        "emerald": "152 62% 29%",
+        "violet": "262 68% 57%",
+        "rose": "344 74% 46%"
+      },
+      "reduced": true,
+      "warning": true,
+      "gutter": 0,
+      "clippedHeadings": 0
+    },
+    {
+      "section": "holdings",
+      "width": 1024,
+      "dpr": 1,
+      "theme": "light",
+      "overflow": 0,
+      "main": 0,
+      "heads": 1,
+      "accent": {
+        "blue": "231.33 68.92% 49.22%",
+        "teal": "174 72% 27%",
+        "ember": "24 86% 37%",
+        "emerald": "152 62% 29%",
+        "violet": "262 68% 57%",
+        "rose": "344 74% 46%"
+      },
+      "reduced": true,
+      "warning": true,
+      "gutter": 0,
+      "clippedHeadings": 0
+    },
+    {
+      "section": "holdings",
+      "width": 1024,
+      "dpr": 1,
+      "theme": "dark",
+      "overflow": 0,
+      "main": 0,
+      "heads": 1,
+      "accent": {
+        "blue": "229.47 100.00% 74.31%",
+        "teal": "174 72% 40%",
+        "ember": "24 86% 48%",
+        "emerald": "152 62% 40%",
+        "violet": "262 68% 68%",
+        "rose": "344 74% 62%"
+      },
+      "reduced": true,
+      "warning": true,
+      "gutter": 0,
+      "clippedHeadings": 0
+    },
+    {
+      "section": "overview",
+      "width": 768,
+      "dpr": 1,
+      "theme": "dark",
+      "overflow": 0,
+      "main": 0,
+      "heads": 10,
+      "accent": {
+        "blue": "229.47 100.00% 74.31%",
+        "teal": "174 72% 40%",
+        "ember": "24 86% 48%",
+        "emerald": "152 62% 40%",
+        "violet": "262 68% 68%",
+        "rose": "344 74% 62%"
+      },
+      "reduced": true,
+      "warning": true,
+      "gutter": 0,
+      "clippedHeadings": 0
+    },
+    {
+      "section": "overview",
+      "width": 768,
+      "dpr": 1,
+      "theme": "light",
+      "overflow": 0,
+      "main": 0,
+      "heads": 10,
+      "accent": {
+        "blue": "231.33 68.92% 49.22%",
+        "teal": "174 72% 27%",
+        "ember": "24 86% 37%",
+        "emerald": "152 62% 29%",
+        "violet": "262 68% 57%",
+        "rose": "344 74% 46%"
+      },
+      "reduced": true,
+      "warning": true,
+      "gutter": 0,
+      "clippedHeadings": 0
+    },
+    {
+      "section": "holdings",
+      "width": 768,
+      "dpr": 1,
+      "theme": "light",
+      "overflow": 0,
+      "main": 0,
+      "heads": 1,
+      "accent": {
+        "blue": "231.33 68.92% 49.22%",
+        "teal": "174 72% 27%",
+        "ember": "24 86% 37%",
+        "emerald": "152 62% 29%",
+        "violet": "262 68% 57%",
+        "rose": "344 74% 46%"
+      },
+      "reduced": true,
+      "warning": true,
+      "gutter": 0,
+      "clippedHeadings": 0
+    },
+    {
+      "section": "holdings",
+      "width": 768,
+      "dpr": 1,
+      "theme": "dark",
+      "overflow": 0,
+      "main": 0,
+      "heads": 1,
+      "accent": {
+        "blue": "229.47 100.00% 74.31%",
+        "teal": "174 72% 40%",
+        "ember": "24 86% 48%",
+        "emerald": "152 62% 40%",
+        "violet": "262 68% 68%",
+        "rose": "344 74% 62%"
+      },
+      "reduced": true,
+      "warning": true,
+      "gutter": 0,
+      "clippedHeadings": 0
+    },
+    {
+      "section": "overview",
+      "width": 390,
+      "dpr": 1,
+      "theme": "dark",
+      "overflow": 0,
+      "main": 0,
+      "heads": 10,
+      "accent": {
+        "blue": "229.47 100.00% 74.31%",
+        "teal": "174 72% 40%",
+        "ember": "24 86% 48%",
+        "emerald": "152 62% 40%",
+        "violet": "262 68% 68%",
+        "rose": "344 74% 62%"
+      },
+      "reduced": true,
+      "warning": true,
+      "gutter": 0,
+      "clippedHeadings": 0
+    },
+    {
+      "section": "overview",
+      "width": 390,
+      "dpr": 1,
+      "theme": "light",
+      "overflow": 0,
+      "main": 0,
+      "heads": 10,
+      "accent": {
+        "blue": "231.33 68.92% 49.22%",
+        "teal": "174 72% 27%",
+        "ember": "24 86% 37%",
+        "emerald": "152 62% 29%",
+        "violet": "262 68% 57%",
+        "rose": "344 74% 46%"
+      },
+      "reduced": true,
+      "warning": true,
+      "gutter": 0,
+      "clippedHeadings": 0
+    },
+    {
+      "section": "holdings",
+      "width": 390,
+      "dpr": 1,
+      "theme": "light",
+      "overflow": 0,
+      "main": 0,
+      "heads": 1,
+      "accent": {
+        "blue": "231.33 68.92% 49.22%",
+        "teal": "174 72% 27%",
+        "ember": "24 86% 37%",
+        "emerald": "152 62% 29%",
+        "violet": "262 68% 57%",
+        "rose": "344 74% 46%"
+      },
+      "reduced": true,
+      "warning": true,
+      "gutter": 0,
+      "clippedHeadings": 0
+    },
+    {
+      "section": "holdings",
+      "width": 390,
+      "dpr": 1,
+      "theme": "dark",
+      "overflow": 0,
+      "main": 0,
+      "heads": 1,
+      "accent": {
+        "blue": "229.47 100.00% 74.31%",
+        "teal": "174 72% 40%",
+        "ember": "24 86% 48%",
+        "emerald": "152 62% 40%",
+        "violet": "262 68% 68%",
+        "rose": "344 74% 62%"
+      },
+      "reduced": true,
+      "warning": true,
+      "gutter": 0,
+      "clippedHeadings": 0
+    },
+    {
+      "section": "overview",
+      "width": 320,
+      "dpr": 1,
+      "theme": "dark",
+      "overflow": 0,
+      "main": 0,
+      "heads": 10,
+      "accent": {
+        "blue": "229.47 100.00% 74.31%",
+        "teal": "174 72% 40%",
+        "ember": "24 86% 48%",
+        "emerald": "152 62% 40%",
+        "violet": "262 68% 68%",
+        "rose": "344 74% 62%"
+      },
+      "reduced": true,
+      "warning": true,
+      "gutter": 0,
+      "clippedHeadings": 0
+    },
+    {
+      "section": "overview",
+      "width": 320,
+      "dpr": 1,
+      "theme": "light",
+      "overflow": 0,
+      "main": 0,
+      "heads": 10,
+      "accent": {
+        "blue": "231.33 68.92% 49.22%",
+        "teal": "174 72% 27%",
+        "ember": "24 86% 37%",
+        "emerald": "152 62% 29%",
+        "violet": "262 68% 57%",
+        "rose": "344 74% 46%"
+      },
+      "reduced": true,
+      "warning": true,
+      "gutter": 0,
+      "clippedHeadings": 0
+    },
+    {
+      "section": "holdings",
+      "width": 320,
+      "dpr": 1,
+      "theme": "light",
+      "overflow": 0,
+      "main": 0,
+      "heads": 1,
+      "accent": {
+        "blue": "231.33 68.92% 49.22%",
+        "teal": "174 72% 27%",
+        "ember": "24 86% 37%",
+        "emerald": "152 62% 29%",
+        "violet": "262 68% 57%",
+        "rose": "344 74% 46%"
+      },
+      "reduced": true,
+      "warning": true,
+      "gutter": 0,
+      "clippedHeadings": 0
+    },
+    {
+      "section": "holdings",
+      "width": 320,
+      "dpr": 1,
+      "theme": "dark",
+      "overflow": 0,
+      "main": 0,
+      "heads": 1,
+      "accent": {
+        "blue": "229.47 100.00% 74.31%",
+        "teal": "174 72% 40%",
+        "ember": "24 86% 48%",
+        "emerald": "152 62% 40%",
+        "violet": "262 68% 68%",
+        "rose": "344 74% 62%"
+      },
+      "reduced": true,
+      "warning": true,
+      "gutter": 0,
+      "clippedHeadings": 0
+    },
+    {
+      "section": "overview",
+      "width": 720,
+      "dpr": 2,
+      "theme": "dark",
+      "overflow": 0,
+      "main": 0,
+      "heads": 10,
+      "accent": {
+        "blue": "229.47 100.00% 74.31%",
+        "teal": "174 72% 40%",
+        "ember": "24 86% 48%",
+        "emerald": "152 62% 40%",
+        "violet": "262 68% 68%",
+        "rose": "344 74% 62%"
+      },
+      "reduced": true,
+      "warning": true,
+      "gutter": 0,
+      "clippedHeadings": 0
+    },
+    {
+      "section": "overview",
+      "width": 720,
+      "dpr": 2,
+      "theme": "light",
+      "overflow": 0,
+      "main": 0,
+      "heads": 10,
+      "accent": {
+        "blue": "231.33 68.92% 49.22%",
+        "teal": "174 72% 27%",
+        "ember": "24 86% 37%",
+        "emerald": "152 62% 29%",
+        "violet": "262 68% 57%",
+        "rose": "344 74% 46%"
+      },
+      "reduced": true,
+      "warning": true,
+      "gutter": 0,
+      "clippedHeadings": 0
+    },
+    {
+      "section": "holdings",
+      "width": 720,
+      "dpr": 2,
+      "theme": "dark",
+      "overflow": 0,
+      "main": 0,
+      "heads": 1,
+      "accent": {
+        "blue": "229.47 100.00% 74.31%",
+        "teal": "174 72% 40%",
+        "ember": "24 86% 48%",
+        "emerald": "152 62% 40%",
+        "violet": "262 68% 68%",
+        "rose": "344 74% 62%"
+      },
+      "reduced": true,
+      "warning": true,
+      "gutter": 0,
+      "clippedHeadings": 0
+    },
+    {
+      "section": "holdings",
+      "width": 720,
+      "dpr": 2,
+      "theme": "dark",
+      "overflow": 0,
+      "main": 0,
+      "heads": 1,
+      "accent": {
+        "blue": "229.47 100.00% 74.31%",
+        "teal": "174 72% 40%",
+        "ember": "24 86% 48%",
+        "emerald": "152 62% 40%",
+        "violet": "262 68% 68%",
+        "rose": "344 74% 62%"
+      },
+      "reduced": true,
+      "warning": true,
+      "gutter": 0,
+      "clippedHeadings": 0
+    }
+  ],
+  "dialogAccents": {
+    "captures": [
+      {
+        "theme": "light",
+        "id": "blue",
+        "primary": "231.33 68.92% 49.22%",
+        "width": 670,
+        "content": 887,
+        "copyVisible": true,
+        "alert": true
+      },
+      {
+        "theme": "light",
+        "id": "ember",
+        "primary": "24 86% 37%",
+        "width": 670,
+        "content": 887,
+        "copyVisible": true,
+        "alert": true
+      },
+      {
+        "theme": "light",
+        "id": "teal",
+        "primary": "174 72% 27%",
+        "width": 670,
+        "content": 887,
+        "copyVisible": true,
+        "alert": true
+      },
+      {
+        "theme": "light",
+        "id": "violet",
+        "primary": "262 68% 57%",
+        "width": 670,
+        "content": 887,
+        "copyVisible": true,
+        "alert": true
+      },
+      {
+        "theme": "light",
+        "id": "emerald",
+        "primary": "152 62% 29%",
+        "width": 670,
+        "content": 887,
+        "copyVisible": true,
+        "alert": true
+      },
+      {
+        "theme": "light",
+        "id": "rose",
+        "primary": "344 74% 46%",
+        "width": 670,
+        "content": 887,
+        "copyVisible": true,
+        "alert": true
+      },
+      {
+        "theme": "dark",
+        "id": "blue",
+        "primary": "229.47 100.00% 74.31%",
+        "width": 670,
+        "content": 887,
+        "copyVisible": true,
+        "alert": true
+      },
+      {
+        "theme": "dark",
+        "id": "ember",
+        "primary": "24 86% 48%",
+        "width": 670,
+        "content": 887,
+        "copyVisible": true,
+        "alert": true
+      },
+      {
+        "theme": "dark",
+        "id": "teal",
+        "primary": "174 72% 40%",
+        "width": 670,
+        "content": 887,
+        "copyVisible": true,
+        "alert": true
+      },
+      {
+        "theme": "dark",
+        "id": "violet",
+        "primary": "262 68% 68%",
+        "width": 670,
+        "content": 887,
+        "copyVisible": true,
+        "alert": true
+      },
+      {
+        "theme": "dark",
+        "id": "emerald",
+        "primary": "152 62% 40%",
+        "width": 670,
+        "content": 887,
+        "copyVisible": true,
+        "alert": true
+      },
+      {
+        "theme": "dark",
+        "id": "rose",
+        "primary": "344 74% 62%",
+        "width": 670,
+        "content": 887,
+        "copyVisible": true,
+        "alert": true
+      }
+    ],
+    "issues": []
+  },
+  "pairedGeometry": [
+    {
+      "missing": false,
+      "status": 110,
+      "hero": 152,
+      "rail": 152,
+      "warning": false
+    },
+    {
+      "missing": true,
+      "status": 110,
+      "hero": 720.1875,
+      "rail": 152,
+      "warning": true
+    }
+  ],
+  "assessment": "Dashboard and Holdings root/main overflow, heading clipping and gutter delta all zero. Six distinct primary tokens in both themes, reduced motion enabled, genuine native DPR 2 zoom. Not an exhaustive visual evaluation of each accent. Full-width notice pushes KPI below an explicitly placed right rail on desktop. 568.1875 CSS pixel downward shift at 1440. See overview-dark-1440.png and Index.tsx 952-955, c2.css 88-95. No historical causation assigned."
+}

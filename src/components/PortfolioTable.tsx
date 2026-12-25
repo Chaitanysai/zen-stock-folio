@@ -1,3 +1,4 @@
+import ColumnScroller from "@/components/ColumnScroller";
 import IssuerIcon from "./IssuerIcon";
 import CompanyArtwork from "@/components/CompanyArtwork";
 import { currentQuote } from "@/lib/financialIntegrity";
@@ -27,8 +28,11 @@ import {
   AlertDialogContent, AlertDialogDescription,
   AlertDialogFooter, AlertDialogHeader, AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
-import { useLivePrices } from "@/hooks/useLivePrices";
-import { quoteFor, positionKey, currencyOf, isValidPrice, portfolioTotals, valueInr } from "@/lib/portfolio/valuation";
+import { useLivePrices, type UseLivePricesResult } from "@/hooks/useLivePrices";
+import { positionView } from "@/lib/portfolio/positions";
+import { quoteFor, positionKey, currencyOf, isCostKnown, isValidPrice, portfolioTotals, valueInr } from "@/lib/portfolio/valuation";
+import { classifyTransactionStatus, isClosedPosition, isOpenPosition, transactionStatusLabel } from "@/lib/portfolio/transactionContract";
+import { rowRef } from "@/lib/portfolio/rowRef";
 import { formatInr, formatNative, marketCode } from "@/lib/portfolio/display";
 import type { ListingInstrument } from "@/hooks/useLivePrices";
 
@@ -40,38 +44,68 @@ interface PortfolioTableProps {
   onDelete: (key: string) => void;
   /** Current USD→INR rate. `null` means a USD row's INR value is unavailable. */
   usdInr?: number | null;
+  /** The dashboard's quotes. When given, the table makes no second request. */
+  quotes?: Pick<UseLivePricesResult, "prices" | "envelopes" | "error">;
+  /** Rows left out of totals, keyed by row reference, with the reason shown to the user. */
+  effectiveQuantities?: ReadonlyMap<number, number>;
+  excluded?: ReadonlyMap<string, string>;
 }
 
 const StatusBadge = ({ status }: { status: string }) => {
-  if (status === "Active")
+  const classified = classifyTransactionStatus(status);
+  if (classified.ok && classified.status === "Active")
     return (
       <Badge
         variant="outline"
-        className="border-primary/30 text-primary bg-primary/8 text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full"
+        data-status="open"
+        className="text-xs font-mono font-semibold px-2 py-0.5 rounded-full"
       >
         Open
       </Badge>
     );
-  if (status === "Sold Profit")
+  if (classified.ok && classified.status === "Sold Profit")
     return (
       <Badge
         variant="outline"
-        className="border-profit/30 text-profit bg-profit/8 text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full"
+        data-status="profit"
+        className="text-xs font-mono font-semibold px-2 py-0.5 rounded-full"
       >
         Closed ↑
+      </Badge>
+    );
+  if (classified.ok && classified.status === "Sold Loss")
+    return (
+      <Badge
+        variant="outline"
+        data-status="loss"
+        className="text-xs font-mono font-semibold px-2 py-0.5 rounded-full"
+      >
+        Closed ↓
+      </Badge>
+    );
+  if (classified.ok)
+    return (
+      <Badge
+        variant="outline"
+        data-status="closed"
+        className="text-xs font-mono font-semibold px-2 py-0.5 rounded-full"
+      >
+        Closed
       </Badge>
     );
   return (
     <Badge
       variant="outline"
-      className="border-loss/30 text-loss bg-loss/8 text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full"
+      data-status="not-counted"
+      title={classified.reason}
+      className="text-xs font-mono font-semibold px-2 py-0.5 rounded-full"
     >
-      Closed ↓
+      {transactionStatusLabel(status)}
     </Badge>
   );
 };
 
-const PortfolioTable = ({ stocks, lookup, onImport, onEdit, onDelete, usdInr = null }: PortfolioTableProps) => {
+const PortfolioTable = ({ stocks, lookup, onImport, onEdit, onDelete, usdInr = null, quotes, excluded, effectiveQuantities }: PortfolioTableProps) => {
   const [query,setQuery]=useState(lookup?.symbol??"")
   const [status,setStatus]=useState("All")
   const [order,setOrder]=useState("Original")
@@ -86,35 +120,46 @@ const PortfolioTable = ({ stocks, lookup, onImport, onEdit, onDelete, usdInr = n
   const [selected, setSelected] = useState<Set<string>>(new Set());
   const [bulkDeleteOpen, setBulkDeleteOpen] = useState(false);
 
-  // Selection and edit/delete identity are `market:ticker`, so a U.S. row and
-  // an NSE row with the same ticker are two different positions.
-  const instruments: ListingInstrument[] = stocks.map((s) => ({
+  // Selection, edit and delete address one stored row (`rowRef`), because
+  // several lots can share an instrument key.
+  const instruments: ListingInstrument[] = quotes ? [] : stocks.map((s) => ({
     market: s.market ?? "NSE",
     ticker: s.ticker,
   }));
-  const { prices, envelopes, error:quoteError } = useLivePrices(instruments);
-  const visible=stocks.filter(s=>
+  const own = useLivePrices(instruments);
+  const { prices, envelopes, error:quoteError } = quotes ?? own;
+  const refs = stocks.map((_, i) => rowRef(stocks, i));
+  const rows = stocks.map((stored, i) => {
+    const price = quoteFor(prices, stored)?.price;
+    const stock = stored.broker?.priceKnown === false && isValidPrice(price)
+      ? { ...stored, cmp: price, broker: { ...stored.broker, priceKnown: true } }
+      : stored;
+    return { stock: positionView(stock, effectiveQuantities?.get(i)), ref: refs[i] };
+  });
+  const visible=rows.filter(({stock:s})=>
     (s.ticker+" "+(s.stockName??"")).toLowerCase().includes(query.toLowerCase()) &&
-    (status==="All" || (status==="Active"?s.status==="Active":s.status!=="Active")))
-  if(order==="Symbol")visible.sort((a,b)=>a.ticker.localeCompare(b.ticker))
-  if(order==="Quantity")visible.sort((a,b)=>b.quantity-a.quantity)
-  const inspected=stocks.find(s=>positionKey(s)===detail)
+    (status==="All" || (status==="Active"?isOpenPosition(s):status==="Closed"?isClosedPosition(s):!classifyTransactionStatus(s.status).ok)))
+  if(order==="Symbol")visible.sort((a,b)=>a.stock.ticker.localeCompare(b.stock.ticker))
+  if(order==="Quantity")visible.sort((a,b)=>b.stock.quantity-a.stock.quantity)
+  const inspected=detail ? rows[refs.indexOf(detail)]?.stock : undefined
   const quote=inspected&&quoteFor(prices,inspected)
-  const total = portfolioTotals(stocks.filter(s=>s.status==="Active").map(stock=>({
+  const total = portfolioTotals(rows.filter(({stock,ref})=>isOpenPosition(stock) && !excluded?.has(ref)).map(({stock})=>({
     stock, cmp:quoteFor(prices,stock)?.price ?? stock.cmp
   })),usdInr).valueInr
-  const mark = inspected?.status==="Active" ? valueInr(inspected,quote?.price??inspected.cmp,usdInr) : null
+  const mark = inspected && isOpenPosition(inspected) && !excluded?.has(detail) ? valueInr(inspected,quote?.price??inspected.cmp,usdInr) : null
   const deleteTargetStock = deleteTarget
-    ? stocks.find((s) => positionKey(s) === deleteTarget)
+    ? stocks[refs.indexOf(deleteTarget)]
     : undefined;
 
-  const handleEdit = (stock: PortfolioStock) => {
-    setEditingStock(stock);
+  const [editingRef, setEditingRef] = useState<string | null>(null);
+  const handleEdit = (ref: string) => {
+    setEditingStock(stocks[refs.indexOf(ref)]);
+    setEditingRef(ref);
     setEditOpen(true);
   };
 
   const handleSaveEdit = (updated: PortfolioStock) => {
-    return editingStock ? onEdit(positionKey(editingStock), updated) : Promise.resolve(false);
+    return editingRef ? onEdit(editingRef, updated) : Promise.resolve(false);
   };
 
   const confirmDelete = () => {
@@ -135,12 +180,15 @@ const PortfolioTable = ({ stocks, lookup, onImport, onEdit, onDelete, usdInr = n
 
   const toggleAll = () => {
     setSelected(
-      selected.size === stocks.length ? new Set() : new Set(stocks.map(positionKey))
+      selected.size === stocks.length ? new Set() : new Set(refs)
     );
   };
 
   const confirmBulkDelete = () => {
-    selected.forEach((key) => onDelete(key));
+    // Deletions are applied in order to the latest snapshot. Going from the
+    // last row backwards keeps every earlier reference pointing at its row.
+    [...selected].map(ref => ({ ref, at: refs.indexOf(ref) })).filter(r => r.at >= 0)
+      .sort((a, b) => b.at - a.at).forEach(({ ref }) => onDelete(ref));
     setSelected(new Set());
     setBulkDeleteOpen(false);
   };
@@ -152,13 +200,13 @@ const PortfolioTable = ({ stocks, lookup, onImport, onEdit, onDelete, usdInr = n
           <DialogHeader><DialogTitle><IssuerIcon market={inspected.market ?? "NSE"} ticker={inspected.ticker} />{inspected.ticker} · {marketCode(inspected)}</DialogTitle></DialogHeader>
           <p>{inspected.stockName}</p>
           <dl>{[
-            ["Status",inspected.status],["Sector",inspected.sector||"Unclassified"],["Quantity",inspected.quantity],
-            ["Entry price",formatNative(inspected.entryPrice,currencyOf(inspected),2)],
+            ["Status",excluded?.get(detail) ?? transactionStatusLabel(inspected.status)],["Sector",inspected.sector||"Unclassified"],["Quantity",inspected.quantity],
+            ["Entry price",isCostKnown(inspected)?formatNative(inspected.entryPrice,currencyOf(inspected),2):"Unknown"],
             [quote?"Provider mark":"Stored price",isValidPrice(quote?.price??inspected.cmp)?formatNative(quote?.price??inspected.cmp,currencyOf(inspected),2):"Unavailable"],
-            ["Entry date",inspected.entryDate]
+            ["Entry date",inspected.entryDate||"Unknown"]
           ].map(([label,value])=><div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
           {mark!==null && total>0 && <label>Share of priced equity · {(100*mark/total).toFixed(1)}%<progress className="block w-full accent-primary" max={total} value={mark} /></label>}
-          <Button onClick={()=>{setInspectorOpen(false);setDetail("");handleEdit(inspected)}}>Edit position</Button>
+          <Button onClick={()=>{setInspectorOpen(false);const ref=detail;setDetail("");handleEdit(ref)}}>Edit position</Button>
         </DialogContent>}
       </Dialog>
       <div className="glass-card overflow-hidden c2-positions" data-expanded={expanded}>
@@ -168,7 +216,7 @@ const PortfolioTable = ({ stocks, lookup, onImport, onEdit, onDelete, usdInr = n
             <h2 className="text-base font-semibold text-foreground tracking-tight">
               Portfolio Holdings
             </h2>
-            <p className="text-[11px] text-muted-foreground font-mono mt-0.5">
+            <p className="text-xs text-muted-foreground font-mono mt-0.5">
               {stocks.length} positions · INR values · marks may be stored
             </p>
           </div>
@@ -205,8 +253,8 @@ const PortfolioTable = ({ stocks, lookup, onImport, onEdit, onDelete, usdInr = n
             </p>
           </div>
         ) : (
-        <div className="overflow-x-auto">
-          <Table className="min-w-[1320px] [font-variant-numeric:tabular-nums]">
+        <ColumnScroller label="Portfolio holdings columns">
+          <Table className="c2-holdings-table">
             <TableHeader>
               <TableRow className="border-border hover:bg-transparent">
                 <TableHead className="w-10 pl-5">
@@ -233,33 +281,37 @@ const PortfolioTable = ({ stocks, lookup, onImport, onEdit, onDelete, usdInr = n
               </TableRow>
             </TableHeader>
             <TableBody>
-              {visible.map((stock) => {
+              {visible.map(({ stock, ref }) => {
+                const exclusion = excluded?.get(ref);
                 const live = quoteFor(prices, stock);
-                const cmp = stock.status==='Active' ? live?.price ?? stock.cmp : stock.exitPrice ?? NaN;
+                const isOpen = isOpenPosition(stock);
+                const isClosed = isClosedPosition(stock);
+                const cmp = isOpen ? live?.price ?? stock.cmp : isClosed ? stock.exitPrice ?? NaN : NaN;
                 const priced = isValidPrice(cmp);
                 // Each row is priced and P&L'd in its own currency; only the
                 // Value column is converted, and only when the rate is known.
                 const currency = currencyOf(stock);
-                const inrValue = valueInr(stock, cmp, usdInr);
-                const changePct = stock.status==='Active' && !quoteError &&
+                const inrValue = exclusion || !isOpen ? null : valueInr(stock, cmp, usdInr);
+                const changePct = isOpen && !quoteError &&
                   currentQuote(envelopes?.[positionKey(stock)],stock.market ?? "NSE",Date.now())
                   ? live?.changePercent ?? null : null;
-                const invested = stock.entryPrice * stock.quantity;
+                const costKnown = isCostKnown(stock);
+                const invested = costKnown && !exclusion ? stock.entryPrice * stock.quantity : null;
                 const currentValue = cmp * stock.quantity;
-                const pl = currentValue - invested;
-                const isPos = pl >= 0;
+                const pl = priced && invested !== null ? currentValue - invested : null;
+                const isPos = (pl ?? 0) >= 0;
 
                 return (
                   <TableRow
-                    key={positionKey(stock)}
-                    className={`border-border transition-colors ${
-                      selected.has(positionKey(stock)) ? "bg-accent/50" : ""
-                    }`}
+                    key={ref}
+                    data-excluded={exclusion ? "true" : undefined}
+                    aria-selected={selected.has(ref)}
+                    className="border-border transition-colors"
                   >
                     <TableCell className="w-10 pl-5">
                       <Checkbox
-                        checked={selected.has(positionKey(stock))}
-                        onCheckedChange={() => toggleSelect(positionKey(stock))}
+                        checked={selected.has(ref)}
+                        onCheckedChange={() => toggleSelect(ref)}
                         aria-label={`Select ${stock.ticker}`}
                       />
                     </TableCell>
@@ -271,11 +323,11 @@ const PortfolioTable = ({ stocks, lookup, onImport, onEdit, onDelete, usdInr = n
                           </Button>
                         </DropdownMenuTrigger>
                         <DropdownMenuContent align="start" className="text-xs">
-                          <DropdownMenuItem onClick={() => handleEdit(stock)} className="gap-2 text-xs">
+                          <DropdownMenuItem onClick={() => handleEdit(ref)} className="gap-2 text-xs">
                             <Pencil className="h-3 w-3" /> Edit
                           </DropdownMenuItem>
                           <DropdownMenuItem
-                            onClick={() => setDeleteTarget(positionKey(stock))}
+                            onClick={() => setDeleteTarget(ref)}
                             className="gap-2 text-xs text-loss focus:text-loss"
                           >
                             <Trash2 className="h-3 w-3" /> Delete
@@ -287,43 +339,44 @@ const PortfolioTable = ({ stocks, lookup, onImport, onEdit, onDelete, usdInr = n
                     <TableCell className="zf-sticky-col">
                       <div className="flex items-center gap-1.5">
                         <span className="zf-logo-wrap hidden lg:grid" aria-hidden="true"><CompanyArtwork market={stock.market ?? "NSE"} ticker={stock.ticker} /></span>
-                        <button className="c2-ticker" aria-label={"Inspect "+stock.ticker} onClick={e=>{opener.current=e.currentTarget;setDetail(positionKey(stock));setInspectorOpen(true)}}>{stock.ticker}</button>
-                        <Badge variant="outline" className="min-h-4 shrink-0 whitespace-nowrap px-1 text-[9px] font-mono">
+                        <button className="c2-ticker" aria-label={"Inspect "+stock.ticker} onClick={e=>{opener.current=e.currentTarget;setDetail(ref);setInspectorOpen(true)}}>{stock.ticker}</button>
+                        <Badge variant="outline" className="min-h-4 shrink-0 whitespace-nowrap px-1 text-xs font-mono">
                           {marketCode(stock)} · {currency}
                         </Badge>
+                        {exclusion && <Badge variant="outline" data-status="not-counted" className="min-h-4 shrink-0 whitespace-nowrap px-1 text-xs font-mono" title={exclusion}>Not counted</Badge>}
                       </div>
                     </TableCell>
                     <TableCell>
-                      <span className="text-[13px] text-foreground font-medium max-w-[150px] block truncate">
+                      <span className="text-sm text-foreground font-medium max-w-[150px] block truncate">
                         {stock.stockName}
                       </span>
                     </TableCell>
                     <TableCell>
-                      <span className="text-[11px] text-muted-foreground font-mono">
-                        {stock.entryDate}
+                      <span className="text-xs text-muted-foreground font-mono">
+                        {stock.entryDate || "—"}
                       </span>
                     </TableCell>
-                    <TableCell className="text-right font-mono text-[12px] text-foreground">
-                      {formatNative(stock.entryPrice, currency, 2)}
+                    <TableCell className="text-right font-mono text-xs text-foreground">
+                      {costKnown ? formatNative(stock.entryPrice, currency, 2) : "—"}
                     </TableCell>
-                    <TableCell className="text-right font-mono text-[12px] font-medium text-foreground">
+                    <TableCell className="text-right font-mono text-xs font-medium text-foreground">
                       {priced ? formatNative(cmp, currency, 2) : "—"}
                     </TableCell>
-                    <TableCell className="text-right font-mono text-[12px] text-muted-foreground">
+                    <TableCell className="text-right font-mono text-xs text-muted-foreground">
                       {formatNative(live?.weekHigh52 ?? stock.weekHigh52, currency, 1)}
                     </TableCell>
-                    <TableCell className="text-right font-mono text-[12px] text-foreground">
+                    <TableCell className="text-right font-mono text-xs text-foreground">
                       {stock.quantity}
                     </TableCell>
-                    <TableCell className="text-right font-mono text-[12px] text-foreground">
-                      {formatNative(invested, currency, 0)}
+                    <TableCell className="text-right font-mono text-xs text-foreground">
+                      {invested !== null ? formatNative(invested, currency, 0) : "—"}
                     </TableCell>
                     <TableCell className="text-right">
                       {changePct === null ? (
-                        <span className="font-mono text-[12px] text-muted-foreground">—</span>
+                        <span className="font-mono text-xs text-muted-foreground">—</span>
                       ) : (
                         <span
-                          className={`font-mono text-[12px] font-semibold ${
+                          className={`font-mono text-xs font-semibold ${
                             !changePct ? "" : changePct > 0 ? "text-profit" : "text-loss"
                           }`}
                         >
@@ -331,26 +384,26 @@ const PortfolioTable = ({ stocks, lookup, onImport, onEdit, onDelete, usdInr = n
                         </span>
                       )}
                     </TableCell>
-                    <TableCell className="text-right font-mono text-[12px] text-muted-foreground">
+                    <TableCell className="text-right font-mono text-xs text-muted-foreground">
                       {stock.exitPrice ? formatNative(stock.exitPrice, currency, 2) : "—"}
                     </TableCell>
                     <TableCell>
-                      <StatusBadge status={stock.status} />
+                      {exclusion?.startsWith("Needs reconciliation") ? <span title={exclusion}>Needs reconciliation</span> : <StatusBadge status={stock.status} />}
                     </TableCell>
                     <TableCell className="text-right">
-                      {!priced ? (
-                        <div className="text-right font-mono text-[12px] text-muted-foreground">—</div>
+                      {pl === null ? (
+                        <div className="text-right font-mono text-xs text-muted-foreground">—</div>
                       ) : (
-                        <div className={`font-mono text-[12px] font-semibold ${!pl ? "" : isPos ? "text-profit" : "text-loss"}`}>
+                        <div className={`font-mono text-xs font-semibold ${!pl ? "" : isPos ? "text-profit" : "text-loss"}`}>
                           {!pl ? "" : isPos ? "+" : "−"}{formatNative(Math.abs(pl), currency, 0)}
                         </div>
                       )}
                     </TableCell>
-                    <TableCell className="text-right font-mono text-[12px] text-foreground pr-5">
+                    <TableCell className="text-right font-mono text-xs text-foreground pr-5">
                       {inrValue === null || !priced
                         ? <span title={currency==="Unknown" ? "Currency unknown" : priced ? "USD→INR rate unavailable" : "No market price"}>—</span>
                         : formatInr(inrValue)}
-                      {stock.status==="Active" && priced && inrValue!==null && total>0 &&
+                      {isOpen && !exclusion && priced && inrValue!==null && total>0 &&
                         <span className="c2-weight"><progress aria-label={stock.ticker+" share of priced equity"} value={inrValue} max={total} />{(100*inrValue/total).toFixed(1)}%</span>}
                     </TableCell>
                   </TableRow>
@@ -358,7 +411,7 @@ const PortfolioTable = ({ stocks, lookup, onImport, onEdit, onDelete, usdInr = n
               })}
             </TableBody>
           </Table>
-        </div>
+        </ColumnScroller>
         )}
       </div>
 

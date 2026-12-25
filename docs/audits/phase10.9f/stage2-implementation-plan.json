@@ -1,0 +1,49 @@
+{
+  "phase": "10.9F-Stage1",
+  "note": "Design plan ONLY — NOT started. Requires explicit owner approval before Stage 2.",
+  "sequence": [
+    {
+      "step": 1,
+      "id": "HEADER-SCHEMA",
+      "addresses": ["E03", "E04"],
+      "action": "Create dependency-free `src/lib/portfolio/headerSchema.ts` exporting unified `normalizeHeaderToken` (replacing NBSP/ZWSP and `[._\\-/:]+` with spaces + collapsed lookup fallback), canonical alias dictionaries (including `execution id`, `fill id`, `transaction id`, `trade no`, `order no`, `sale value`, `sold quantity`, `sale quantity`, `quantity sold`, `buy quantity`, `purchase quantity`, `trade type`, `transaction type`, `direction`), and shared `detectHeaderCollisions`."
+    },
+    {
+      "step": 2,
+      "id": "WIRE-CSV-LAYOUT",
+      "addresses": ["E03", "E04"],
+      "action": "Refactor `src/lib/portfolio/csvImport.ts` (`COLUMN_MAP`, `normalizeHeader`, `classifyLayout`, `parseEntries`) to consume `headerSchema.ts`, eliminating the 5-term regex in `classifyLayout` and failing closed on unrecognized sale/exit/direction headers."
+    },
+    {
+      "step": 3,
+      "id": "WIRE-STATEMENT-HEADERS",
+      "addresses": ["E03"],
+      "action": "Refactor `src/lib/statementImport.ts` (`ALIASES`, `normalizeHeaderCell`, duplicate-header check in `parseStatementSheets`) to consume `headerSchema.ts`, fixing punctuation collisions like `Trade.ID` and `Buy.Value` in both column orders."
+    },
+    {
+      "step": 4,
+      "id": "STATEMENT-SYMMETRY-E01",
+      "addresses": ["E01"],
+      "action": "In `src/lib/statementImport.ts` (`parseStatementSheets`), add symmetric open-position check: every open `summary.lots` ISIN must match a unique valid open `detail.lots` lot (not merely any closed lot of the same ISIN). Any missing, excluded, zeroed, or duplicated open detail row triggers a blocking error naming the ISIN (unless owner explicitly selects Option B unresolved-summary policy)."
+    },
+    {
+      "step": 5,
+      "id": "STATEMENT-PRICE-CONSISTENCY-E02",
+      "addresses": ["E02"],
+      "action": "In `src/lib/statementImport.ts` (`lotsFromSheet` and `parseStatementSheets` open corroboration), validate `|buyPrice * qty - buyValue| <= 0.011`, `|sellPrice * qty - sellValue| <= 0.011`, `|cmp * qty - marketValue| <= 0.011`, `|(sellValue - buyValue) - realizedPnl| <= 0.011`, `|(marketValue - buyValue) - unrealizedPnl| <= 0.011`, and `|lot.buyPrice - control.buyPrice| <= 0.005` on Groww open corroboration."
+    },
+    {
+      "step": 6,
+      "id": "REGRESSION-TESTS",
+      "addresses": ["E01", "E02", "E03", "E04"],
+      "action": "Add targeted adversarial tests covering `T-E01-01..09`, `T-E02-01..09`, `T-E03-01..08`, `T-E04-01..07` in `src/lib/statement109d.test.ts` and `src/lib/portfolio/csvImport.test.ts` without modifying or weakening any protected Phase 10.9D test."
+    },
+    {
+      "step": 7,
+      "id": "VERIFICATION",
+      "addresses": ["ALL"],
+      "action": "Run focused Vitest, full integrated Vitest, app/functions tsc, ESLint, synthetic build, OpenSpec validation for new change (leaving 6 historical changes untouched), and fresh 4-export read-back verifying oracle preservation."
+    }
+  ],
+  "estimatedRisk": "LOW — all edits confined to header normalization, layout classification, and statement import validation; reconciliation (`positions.ts`), valuation (`valuation.ts`), merge (`brokers/merge.ts`), and export (`ExportPortfolio.tsx`) stay untouched under Option A."
+}

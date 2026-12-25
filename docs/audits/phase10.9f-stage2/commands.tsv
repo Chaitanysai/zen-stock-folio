@@ -1,0 +1,22 @@
+schema	0	node node_modules/vitest/vitest.mjs run --maxWorkers=3 src/lib/portfolio/csvImport.test.ts -t shared
+headers	0	node node_modules/vitest/vitest.mjs run --maxWorkers=3 src/lib/portfolio/csvImport.test.ts -t shared
+csv	0	node node_modules/vitest/vitest.mjs run --maxWorkers=3 src/lib/portfolio/csvImport.test.ts
+initial	0	node node_modules/vitest/vitest.mjs run --maxWorkers=3 src/lib/statement109d.test.ts src/lib/statementImport.test.ts src/lib/portfolio/positions src/lib/portfolio/csvImport src/lib/portfolio/transactionContract src/lib/portfolio/workbookGuard src/components/ImportTradesDialog src/components/ExportPortfolio
+audit	1	npm.cmd audit --json
+build	1	npm.cmd run build
+functions	0	node node_modules/typescript/bin/tsc -p tsconfig.functions.json --noEmit
+app	0	node node_modules/typescript/bin/tsc -p tsconfig.app.json --noEmit
+matrix	0	node node_modules/vitest/vitest.mjs run --maxWorkers=3 src/lib/statement109d.test.ts src/lib/statementImport.test.ts src/lib/portfolio/positions src/lib/portfolio/csvImport src/lib/portfolio/transactionContract src/lib/portfolio/workbookGuard src/components/ImportTradesDialog src/components/ExportPortfolio
+app-tests	0	node node_modules/typescript/bin/tsc -p tsconfig.app.json --noEmit
+synthetic	0	node docs/audits/phase10.8/build.mjs
+probes	0	node docs/audits/phase10.9f-stage2/probes.cjs
+properties	0	node docs/audits/phase10.9f-stage2/properties.cjs
+negative	0	node docs/audits/phase10.9f-stage2/downloads.cjs --negative
+lint	1	npm.cmd run lint
+downloads	0	node docs/audits/phase10.9f-stage2/downloads.cjs
+browser	1	node docs/audits/phase10.9f-stage2/browser.cjs
+focused-final	0	node node_modules/vitest/vitest.mjs run --maxWorkers=3 src/lib/statement109d.test.ts src/lib/statementImport.test.ts src/lib/portfolio/positions src/lib/portfolio/csvImport src/lib/portfolio/transactionContract src/lib/portfolio/workbookGuard src/components/ImportTradesDialog src/components/ExportPortfolio
+integrated	0	node node_modules/vitest/vitest.mjs run --maxWorkers=3
+browser-final	1	node docs/audits/phase10.9f-stage2/browser.cjs
+lint-final	0	npm.cmd run lint
+browser-inspector	0	node docs/audits/phase10.9f-stage2/browser.cjs

@@ -1,0 +1,50 @@
+{
+  "phase": "10.9A",
+  "generatedAt": "2026-12-24T10:15:00Z",
+  "dataClassification": "SYNTHETIC_BENCHMARK_COMPARISON_ONLY_NOT_REAL_HISTORICAL_REPLAY",
+  "note": "Real historical broker records are unavailable (see historical-financial-replay.json). This table compares extracted legacy cdd1f44, current V2 (post-Phase 10.7 / Phase 10.8), and independent hand-computed arithmetic on identical synthetic regression fixtures.",
+  "cases": [
+    {
+      "id": "HEROMOTORS-duplicate",
+      "inputs": "Two identical manual Active rows: 10 shares @ ₹100, CMP ₹120",
+      "independentArithmetic": { "effectiveOpenQty": 10, "openValueInr": 1200, "realisedInr": 0, "reason": "Exact duplicate row counted once." },
+      "legacyCdd1f44": { "effectiveOpenQty": 20, "openValueInr": 2400, "realisedInr": 0, "matchesIndependent": false, "cause": "No deduplication inside positions.ts." },
+      "v2Phase108": { "effectiveOpenQty": 10, "openValueInr": 1200, "realisedInr": 0, "issues": ["HEROMOTORS:duplicate"], "matchesIndependent": true }
+    },
+    {
+      "id": "JPL-partial-closure",
+      "inputs": "10-share open @ ₹100, CMP ₹120 + 4-share linked sale @ ₹130",
+      "independentArithmetic": { "effectiveOpenQty": 6, "closedQty": 4, "openValueInr": 720, "realisedInr": 120, "reason": "10 - 4 = 6 open (6 * 120 = 720); 4 * (130 - 100) = 120 realised." },
+      "legacyCdd1f44": { "effectiveOpenQty": 10, "closedQty": 4, "openValueInr": 1200, "realisedInr": 120, "matchesIndependent": false, "cause": "No opening-to-sale subtraction." },
+      "v2Phase108": { "effectiveOpenQty": 6, "closedQty": 4, "openValueInr": 720, "realisedInr": 120, "matchesIndependent": true }
+    },
+    {
+      "id": "TWIN-ambiguous-unlinked-sale",
+      "inputs": "Two 10-share openings @ ₹100, CMP ₹120 + one unlinked sale of 4 @ ₹130",
+      "independentArithmetic": { "confirmedOpenValueInr": 0, "realisedInr": 120, "reason": "Unlinked sale cannot safely be assigned to Lot A vs Lot B; both openings excluded pending review." },
+      "legacyCdd1f44": { "confirmedOpenValueInr": 2400, "realisedInr": 120, "matchesIndependent": false, "cause": "Double-counted both openings." },
+      "v2Phase108": { "confirmedOpenValueInr": 0, "realisedInr": 120, "issues": ["ambiguous-overlap", "ambiguous-overlap"], "matchesIndependent": true }
+    },
+    {
+      "id": "NODATE-phase106-base-jpl",
+      "inputs": "JPL (10 open + 4 linked sale @ 100->130, CMP 120) + NODATE (10 undated open @ 100, CMP 120 + 4 undated closed Sold Profit @ 100->130, exitDate 2026-01-04)",
+      "independentArithmetic": { "confirmedOpenValueInr": 720, "realisedInr": 240, "reason": "JPL open 6 * 120 = 720; JPL realised 4 * 30 = 120; self-contained NODATE closed row realised 4 * 30 = 120 (total 240); NODATE open excluded as ambiguous-overlap with zero fabricated entryDate." },
+      "legacyCdd1f44": { "openingFirst": { "openValueInr": 2400, "realisedInr": 120 }, "saleFirst": { "openValueInr": 2400, "realisedInr": 120 }, "matchesIndependent": false, "cause": "Statement route lacked 'entry price' alias so entryPrice was null and NODATE closed P&L dropped; JPL not subtracted." },
+      "v2Phase108": { "confirmedOpenValueInr": 720, "realisedInr": 240, "nodateHasFabricatedEntryDate": false, "nodateHasAllocationEdge": false, "nodateOpenExcluded": true, "matchesIndependent": true }
+    },
+    {
+      "id": "BROKEN-stored-VOID",
+      "inputs": "JPL (10 open + 4 linked sale) + BROKEN (10 open @ 100, CMP 120 + 4 stored status='VOID' linked sale @ 100->130)",
+      "independentArithmetic": { "openValueInr": 1920, "realisedInr": 120, "reason": "VOID row must not close BROKEN opening or fabricate realised P&L; BROKEN 10 * 120 + JPL 6 * 120 = 1920; realised JPL only = 120." },
+      "legacyCdd1f44": { "openValueInr": 2400, "realisedInr": 240, "matchesIndependent": false, "cause": "Treated VOID as closed sale (+₹120 fake realised) and did not subtract JPL (10 * 120 + 10 * 120 = 2400)." },
+      "v2Phase108": { "openValueInr": 1920, "realisedInr": 120, "issues": ["BROKEN:invalid-status"], "matchesIndependent": true }
+    },
+    {
+      "id": "PHASE105-full-ledger-regression",
+      "inputs": "Phase 10.5 multi-issue ledger (BASIS, COST, HEROMOTORS, JPL, STALE, UPDATED, FULL, OVER, RELIANCE, REVIEW, TWIN, DANGLING, REVISION)",
+      "independentArithmetic": { "marketValueInr": 5570, "investedInr": 3600, "unrealisedInr": 770, "realisedInr": 1320, "combinedInr": 2090 },
+      "legacyCdd1f44": { "status": "Not evaluated as single combined run in 10.7A; lacks lot reconciliation/dedup/conflict quarantine required by this fixture." },
+      "v2Phase108": { "marketValueInr": 5570, "investedInr": 3600, "unrealisedInr": 770, "realisedInr": 1320, "combinedInr": 2090, "matchesIndependent": true }
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "version": "14.11.0",
+  "projectId": "demo-zenfolio-migration",
+  "results": [
+    {
+      "id": "demo-zenfolio-migration",
+      "method": "create",
+      "count": 1,
+      "retrieved": true,
+      "status": 200,
+      "sameUid": true,
+      "reason": null
+    },
+    {
+      "id": "demo-zenfolio-migration",
+      "method": "import",
+      "count": 1,
+      "retrieved": true,
+      "status": 400,
+      "sameUid": false,
+      "reason": "INVALID_PASSWORD"
+    },
+    {
+      "id": "demo-zenfolio-auth",
+      "method": "create",
+      "count": 1,
+      "retrieved": true,
+      "status": 400,
+      "sameUid": false,
+      "reason": "EMAIL_NOT_FOUND"
+    },
+    {
+      "id": "demo-zenfolio-auth",
+      "method": "import",
+      "count": 1,
+      "retrieved": true,
+      "status": 400,
+      "sameUid": false,
+      "reason": "EMAIL_NOT_FOUND"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "P1": [
+    "SaleProceeds interpreted as active acquisition",
+    "Duplicate summary or missing date changes unresolved quantity by 144 across permutations"
+  ],
+  "P2": [
+    "Conflicting reported P&L admitted",
+    "Desktop Dashboard gap and orphaned review notice"
+  ],
+  "governance": [
+    "c2-production-integration",
+    "fno-direction-costs",
+    "phase6a-integrity",
+    "phase7a-remediation",
+    "zf005-design-governance",
+    "zf007b-shell"
+  ],
+  "external": [
+    "Legitimate Firebase build configuration unavailable"
+  ],
+  "scope": "No fixes authorized. No Phase 10.10 or deployment."
+}

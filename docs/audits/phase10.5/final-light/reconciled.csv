@@ -1,0 +1,13 @@
+﻿Ticker,Stock Name,Sector,Entry Date,Entry Price,CMP,52W High,52W Low,Quantity,Exit Price,Exit Date,Status,Currency,Invested Value,Current/Final Value,P&L,Open Value INR,Coverage,Market,Source,Trade ID,Counted,Exclusion Reason,Cost Status,Price Status,Original Quantity,Effective Counted Quantity,Closed Quantity,Unresolved Quantity,Reconciliation Status,Effective Open Cost (Native),Effective Open P&L (Native),Amount Basis
+JPL,JPL,,2026-01-06,100,120,,,6,,,Active,INR,600,720,120,720,INR reference value,NSE,Manual,JPL,Partial,Only the remaining quantity contributes to open value,Known,Priced,10,6,4,0,Partially closed,600,120,Reconciled record
+JPL,JPL,,2026-01-06,100,120,,,4,130,2026-02-15,Sold Profit,INR,400,520,120,,"Historical, native only",NSE,Manual,JPL,Historical,,Known,Recorded exit,4,0,4,0,Historical sale,,,Reconciled record
+FULL,FULL,,2026-01-06,100,120,,,10,130,2026-02-15,Sold Profit,INR,1000,1300,300,,"Historical, native only",NSE,Manual,FULL,Historical,,Known,Recorded exit,10,0,10,0,Historical sale,,,Reconciled record
+OVER,OVER,,2026-01-06,100,120,,,12,130,2026-02-15,Sold Profit,INR,1200,1560,360,,"Historical, native only",NSE,Manual,OVER,Historical,,Known,Recorded exit,12,0,12,0,Historical sale,,,Reconciled record
+REVIEW,REVIEW,,2026-01-06,100,120,,,4,130,2026-02-15,Sold Profit,INR,400,520,120,,"Historical, native only",NSE,Manual,,Historical,,Known,Recorded exit,4,0,4,0,Historical sale,,,Reconciled record
+HEROMOTORS,HEROMOTORS,,2026-01-06,100,120,,,10,,,Active,INR,1000,1200,200,1200,INR reference value,NSE,Manual,,Yes,,Known,Priced,10,10,0,0,Active,1000,200,Reconciled record
+STALE,STALE,,2026-01-06,100,,,,10,,,Active,INR,1000,,,,Unpriced,NSE,Zerodha,,Yes,,Known,Unknown,10,10,0,0,Active,1000,,Reconciled record
+BASIS,BASIS,,2026-01-06,,120,,,10,,,Active,INR,,1200,,1200,INR reference value; cost basis unknown,NSE,Zerodha,,Yes,,Unknown,Priced,10,10,0,0,Active,,,Reconciled record
+COST,COST,,2026-01-06,100,120,,,10,,,Active,INR,1000,1200,200,1200,INR reference value,NSE,Zerodha,,Yes,,Known,Priced,10,10,0,0,Active,1000,200,Reconciled record
+UPDATED,UPDATED,,2026-01-06,100,125,,,10,,,Active,INR,1000,1250,250,1250,INR reference value,NSE,Zerodha,,Yes,,Known,Priced,10,10,0,0,Active,1000,250,Reconciled record
+RELIANCE,RELIANCE,,,100,120,,,4,130,,Sold Profit,INR,400,520,120,,"Historical, native only",NSE,Zerodha,,Historical,,Known,Recorded exit,4,0,4,0,Historical sale,,,Reconciled record
+TWIN,TWIN,,2026-01-06,100,120,,,10,130,2026-02-15,Sold Profit,INR,1000,1300,300,,"Historical, native only",NSE,Manual,,Historical,,Known,Recorded exit,10,0,10,0,Historical sale,,,Reconciled record

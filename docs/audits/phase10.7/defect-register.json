@@ -1,0 +1,54 @@
+{
+  "defects": [
+    {
+      "id": "F106-01",
+      "priority": "P1",
+      "title": "Transaction-order-dependent CSV import and portfolio valuation",
+      "beforePhase106": {
+        "openingFirstImported": 1,
+        "saleFirstImported": 2,
+        "openingFirstValueInr": 1920,
+        "saleFirstValueInr": 720
+      },
+      "afterPhase107": {
+        "openingFirstImported": 2,
+        "saleFirstImported": 2,
+        "openingFirstValueInr": 0,
+        "saleFirstValueInr": 0,
+        "identicalRecords": true,
+        "identicalSummary": true,
+        "xlsxIdentical": true,
+        "permutationsIdentical": true
+      },
+      "status": "REMEDIATED_LOCAL"
+    },
+    {
+      "id": "F106-02",
+      "priority": "P1",
+      "title": "Missing purchase dates become import dates",
+      "beforePhase106": "manual.ts defaulted missing entryDate to today local date; syncPlan.ts defaulted missing BUY fill to formatTradeDate(now); positions.ts lacked chronology guard.",
+      "afterPhase107": {
+        "manualBlankEntryDate": null,
+        "manualBlankAcquisitionDateKnown": false,
+        "csvBlankPreservedAcrossDays": true,
+        "syncPlanMissingBuyEntryDate": "",
+        "invertedChronologyBlocked": true
+      },
+      "status": "REMEDIATED_LOCAL"
+    },
+    {
+      "id": "F106-03",
+      "priority": "P1",
+      "title": "Invalid VOID status becomes an active purchase or closed sale",
+      "beforePhase106": "csvImport.parseStatus coerced VOID/Cancelled/Rejected/Reversed/Pending/Failed/blank to Active; parseSnapshot passed VOID verbatim; downstream treated !== \"Active\" as closed sale.",
+      "afterPhase107": {
+        "csvBadStateBlocked": true,
+        "storedVoidQuarantined": true,
+        "storedVoidRealisedInr": 120,
+        "storedVoidBrokenOpenQty": 10,
+        "allInvalidRejected": true
+      },
+      "status": "REMEDIATED_LOCAL"
+    }
+  ]
+}

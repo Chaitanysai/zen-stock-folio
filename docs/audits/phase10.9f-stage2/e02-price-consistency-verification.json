@@ -1,0 +1,64 @@
+{
+  "original": {
+    "pending": [],
+    "detected": "groww",
+    "errors": 0,
+    "exclusions": 4,
+    "matched": 140,
+    "rows": 367,
+    "open": 1,
+    "qty": 144,
+    "cost": 21951.36,
+    "reportedCost": 21951.36,
+    "value": 14561.28,
+    "unrealized": -7390.08,
+    "reportedOpen": -7390.08,
+    "gross": 17546.97,
+    "reportedGross": 17546.97,
+    "charges": 12104.17,
+    "net": 5442.8,
+    "undated": 0,
+    "rightsIncluded": false
+  },
+  "preImplementation": {
+    "tradeRows": 368,
+    "maxAbsoluteResidual": 1.4551915228366852e-11,
+    "openCrossSheetDifferences": 0,
+    "method": "Maximum absolute difference between quantity times unit price and gross buy, sale or closing amount over sanitized Trade Level rows."
+  },
+  "comparisons": [
+    "INR gross legs before presentation rounding, inclusive 0.011 with machine precision guard. Buy, sale and mark times units against corresponding values. Sale minus purchase vs realized and mark value minus purchase vs unrealized when available.",
+    "One matching open control and detail, equal units and mark, average buy within 0.005 inclusive, cost, market and unrealized within 0.011. Rounded aggregate sale averages are not transaction prices.",
+    "Charges remain separate and deducted only for net. No gross to net price comparison."
+  ],
+  "plusOne": {
+    "pending": [],
+    "detected": "groww",
+    "errors": 1,
+    "exclusions": 5,
+    "matched": 140,
+    "rows": 0,
+    "open": 0,
+    "qty": 0,
+    "cost": 0,
+    "reportedCost": 0,
+    "value": 0,
+    "unrealized": 0,
+    "reportedOpen": 0,
+    "gross": 0,
+    "reportedGross": 0,
+    "charges": 12104.17,
+    "undated": 0,
+    "rightsIncluded": false
+  },
+  "dialog": {
+    "test": "alterPrice",
+    "grossMismatch": true,
+    "accepted": false,
+    "ambiguous": false,
+    "duplicate": false,
+    "stored": 0,
+    "active": null
+  },
+  "boundaryTests": "statement109d.test.ts E02"
+}

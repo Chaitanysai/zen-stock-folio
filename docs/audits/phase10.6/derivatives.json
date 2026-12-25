@@ -1,0 +1,49 @@
+[
+ {
+  "symbol": "DOWN",
+  "side": "short",
+  "status": "Closed",
+  "settlementKind": "trade",
+  "instrumentType": "FUT",
+  "lots": 3,
+  "lotSize": 9,
+  "entryPrice": 95,
+  "exitPrice": 83,
+  "chargesInr": 17,
+  "id": "0",
+  "expiry": "27-Mar-2025",
+  "entryDate": "01-Mar-2025",
+  "exitDate": "20-Mar-2025"
+ },
+ {
+  "symbol": "UP",
+  "side": "long",
+  "status": "Closed",
+  "settlementKind": "trade",
+  "instrumentType": "FUT",
+  "lots": 3,
+  "lotSize": 9,
+  "entryPrice": 95,
+  "exitPrice": 83,
+  "chargesInr": 17,
+  "id": "1",
+  "expiry": "27-Mar-2025",
+  "entryDate": "01-Mar-2025",
+  "exitDate": "20-Mar-2025"
+ },
+ {
+  "symbol": "UNKNOWN",
+  "status": "Closed",
+  "settlementKind": "trade",
+  "instrumentType": "FUT",
+  "lots": 3,
+  "lotSize": 9,
+  "entryPrice": 95,
+  "exitPrice": 83,
+  "chargesInr": 17,
+  "id": "2",
+  "expiry": "27-Mar-2025",
+  "entryDate": "01-Mar-2025",
+  "exitDate": "20-Mar-2025"
+ }
+]

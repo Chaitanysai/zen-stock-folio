@@ -1,0 +1,274 @@
+{
+  "count": 210,
+  "unique": 210,
+  "routes": [
+    "overview",
+    "holdings",
+    "trades",
+    "history",
+    "journal",
+    "charts",
+    "sector",
+    "analytics",
+    "calendar",
+    "watchlist",
+    "alerts",
+    "news",
+    "ai",
+    "brokers",
+    "export"
+  ],
+  "themes": [
+    "light",
+    "dark"
+  ],
+  "widths": [
+    1920,
+    1440,
+    1024,
+    768,
+    390,
+    320
+  ],
+  "actualZoom": 30,
+  "issues": [],
+  "exceptions": [],
+  "blocked": [],
+  "console": {
+    "info": 1,
+    "error": 208,
+    "warning": 42
+  },
+  "warningGroups": {
+    "width": 42
+  },
+  "responses": {
+    "/api/access 503": 1,
+    "/api/brokers/connections 503": 1,
+    "/api/quotes 503": 23,
+    "/api/candles 503": 63,
+    "/api/index-history 503": 32,
+    "/api/news 503": 14,
+    "/api/ai 503": 14,
+    "/api/brokers/providers 503": 14
+  },
+  "imports": [
+    {
+      "case": "spoofed-xlsx-rejected",
+      "pass": true
+    },
+    {
+      "case": "groww-xlsx-0.20.3-preview",
+      "pass": true
+    },
+    {
+      "case": "zerodha-xlsx-bse",
+      "pass": true
+    },
+    {
+      "case": "zerodha-csv-distinct-trade-ids-preview",
+      "pass": true
+    }
+  ],
+  "repeatAfterReload": [
+    "phase9 import groww 1 count after reload 1\r",
+    "phase9 import groww 2 count after reload 1\r",
+    "phase9 import zerodha 1 count after reload 2\r",
+    "phase9 import zerodha 2 count after reload 2\r"
+  ],
+  "geo": [
+    {
+      "name": "light-1440-overview",
+      "allSurfacesEqual": true,
+      "currentHeights": [
+        515,
+        287,
+        287,
+        212,
+        212,
+        318,
+        318,
+        318,
+        318,
+        364,
+        212,
+        387,
+        233,
+        166,
+        84,
+        425,
+        286,
+        286,
+        286,
+        343
+      ],
+      "baselineHeights": [
+        515,
+        287,
+        287,
+        212,
+        212,
+        318,
+        318,
+        318,
+        318,
+        364,
+        212,
+        387,
+        233,
+        166,
+        84,
+        425,
+        286,
+        286,
+        286,
+        343
+      ]
+    },
+    {
+      "name": "light-1440-holdings",
+      "allSurfacesEqual": true,
+      "currentHeights": [
+        106,
+        106,
+        106,
+        106,
+        548
+      ],
+      "baselineHeights": [
+        106,
+        106,
+        106,
+        106,
+        548
+      ],
+      "firstRowHeight": 65,
+      "baselineSampleRow": 57
+    },
+    {
+      "name": "light-1440-position",
+      "allSurfacesEqual": false,
+      "currentHeights": [
+        106,
+        106,
+        106,
+        106,
+        749
+      ],
+      "baselineHeights": [
+        106,
+        106,
+        106,
+        106,
+        489
+      ],
+      "firstRowHeight": 65,
+      "baselineSampleRow": 65
+    },
+    {
+      "name": "dark-1440-overview",
+      "allSurfacesEqual": true,
+      "currentHeights": [
+        519,
+        289,
+        289,
+        214,
+        214,
+        320,
+        320,
+        320,
+        320,
+        366,
+        214,
+        389,
+        237,
+        166,
+        84,
+        427,
+        286,
+        286,
+        286,
+        345
+      ],
+      "baselineHeights": [
+        519,
+        289,
+        289,
+        214,
+        214,
+        320,
+        320,
+        320,
+        320,
+        366,
+        214,
+        389,
+        237,
+        166,
+        84,
+        427,
+        286,
+        286,
+        286,
+        345
+      ]
+    },
+    {
+      "name": "dark-1440-holdings",
+      "allSurfacesEqual": true,
+      "currentHeights": [
+        108,
+        108,
+        108,
+        108,
+        550
+      ],
+      "baselineHeights": [
+        108,
+        108,
+        108,
+        108,
+        550
+      ],
+      "firstRowHeight": 65,
+      "baselineSampleRow": 57
+    },
+    {
+      "name": "dark-1440-position",
+      "allSurfacesEqual": false,
+      "currentHeights": [
+        108,
+        108,
+        108,
+        108,
+        754
+      ],
+      "baselineHeights": [
+        108,
+        108,
+        108,
+        108,
+        494
+      ],
+      "firstRowHeight": 65,
+      "baselineSampleRow": 65
+    }
+  ],
+  "pixelSample": [
+    {
+      "theme": "dark",
+      "sampled": 169764,
+      "changed": 10287
+    },
+    {
+      "theme": "light",
+      "sampled": 169764,
+      "changed": 6268
+    }
+  ],
+  "notes": [
+    "Approved 9.2 overview and Holdings matched measured surfaces with matching imports. First row and filtered RELIANCE samples differ.",
+    "9.2 All positions filtered to Groww, fresh capture all sources. Different total height expected.",
+    "Matrix covers baseline fixture. Separate 19-row fixture has raw downloads and rendered views."
+  ]
+}

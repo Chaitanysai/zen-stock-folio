@@ -1,0 +1,16 @@
+{
+  "phase": "10.9A",
+  "generatedAt": "2026-12-24T10:15:00Z",
+  "unknowns": [
+    { "id": "U109A-01", "topic": "Actual live INDstocks holdings and trade-book API payload schemas", "detail": "2026-11-18 audit confirms documented shapes omit exchange/symbol/side while indstocks.ts requires them. Requires authorized read-only live API probe (X02)." },
+    { "id": "U109A-02", "topic": "Real Groww, Zerodha, Upstox, and Dhan statement quirks", "detail": "No real statement exports exist locally to verify broker-specific statuses, multi-currency rows, corporate actions, F&O expiry/settlement rows, or duplicate-header edge cases." },
+    { "id": "U109A-03", "topic": "Contents of db_cluster-21-10-2026@15-06-23.backup.gz", "detail": "Pre-Nov-2026 database backup intentionally uninspected; unknown whether it holds historical transaction records or only earlier schema/user rows." },
+    { "id": "U109A-04", "topic": "Exact real-world portfolio discrepancy observed by owner prior to Phase 10", "detail": "Without the original real statement(s) or snapshot the owner imported, we cannot replay the exact failing user dataset; however source inspection strongly points to legacy bugs (no partial-sale subtraction, no dedup, missing 'entry price' alias, fabricated today date, VOID coerced to Active/closed, INDstocks missing fields) plus V2 Phase 10.6 upstream regressions." },
+    { "id": "U109A-05", "topic": "Owner policy for F108-05 (pre-stored conflicting opening tradeIds)", "detail": "Decide whether positions.ts should quarantine both conflicting pre-stored opening tradeId rows (matching conflicting-sale behaviour) or keep a deterministic tie-break." },
+    { "id": "U109A-06", "topic": "Owner policy for brokerImport.ts replacement vs incremental import", "detail": "Legacy cdd1f44 replaced all rows for a broker source on re-import; V2 uses incremental findDuplicateImports. Needs explicit owner decision." },
+    { "id": "U109A-07", "topic": "Owner policy for break-even and contradictory Sold Profit / Sold Loss labels (F108-03, F108-04)", "detail": "Confirm using 'Sold' for break-even (exitPrice === entryPrice) and rejecting contradictory profit/loss labels on CSV/manual entry." },
+    { "id": "U109A-08", "topic": "Six historical OpenSpec strict validation failures", "detail": "Owner-gated (repo-wide gate FAIL in Phase 10.8: 6 passed, 6 failed)." },
+    { "id": "U109A-09", "topic": "External verification items X01–X04", "detail": "X01 (imported-password staging rehearsal) and X02 (authorized broker sandbox/licensing) are OWNER ACTION REQUIRED; X03 (physical mobile/screen readers) and X04 (full colour-vision/high-contrast) are NOT VERIFIED." },
+    { "id": "U109A-10", "topic": "External pre-Nov-1 codebase", "detail": "No local source earlier than 21a9251 (2026-11-01) was found; unknown whether an older repo/backup exists on another machine or remote." }
+  ]
+}

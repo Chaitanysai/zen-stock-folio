@@ -1,0 +1,2 @@
+﻿Source,Source section,Source row,Source observations,Quarantine evidence,Exclusion Reason,Counted,Reconciliation Status,Effective Counted Quantity
+zerodha,Sheet1,2,"[""833938b5e6cb56a6fd178671ae5b9ba5ca3de2099f3a9cba86651955bb91d71b"",""zerodha"","""",""quarantine""]","[[""Symbol"",""RELIANCE""],[""Exchange"",""NSE""],[""Quantity"",""3""],[""Buy Price"",""83""],[""SaleProceeds"",""291""]]",Ambiguous sale fields: SaleProceeds (unspecified-proceeds). Verify gross proceeds before import.,No,Quarantined,0

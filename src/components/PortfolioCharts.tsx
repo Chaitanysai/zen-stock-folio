@@ -14,11 +14,9 @@ import { isValidPrice, candleMarket, marketOf, positionKey, quoteFor } from "@/l
 import type { ListingInstrument } from "@/hooks/useLivePrices";
 import type { Market } from "@/lib/market-data/types";
 import { useEffect, useRef, useState } from "react";
+import { chartThemeOptions, useChartColors } from "@/hooks/useChartTheme";
 
-const PALETTE = [
-  "hsl(var(--chart-1))", "hsl(var(--chart-2))", "hsl(var(--chart-3))",
-  "hsl(var(--chart-4))", "hsl(var(--chart-5))",
-];
+const PALETTE = Array.from({length: 8}, (_, i) => "hsl(var(--cat-" + (i + 1) + "))");
 
 // ── Custom Tooltip ────────────────────────────────────────────────────────────
 const CustomTooltip = ({ active, payload, label, unit }: {active?:boolean; payload?: {value?:number}[]; label?:string | number; unit:string}) => {
@@ -26,7 +24,7 @@ const CustomTooltip = ({ active, payload, label, unit }: {active?:boolean; paylo
   return (
     <div className="bg-popover border border-border rounded-lg px-3 py-2 shadow-lg">
       {label && (
-        <p className="text-[11px] text-muted-foreground mb-0.5 font-mono">{label}</p>
+        <p className="text-xs text-muted-foreground mb-0.5 font-mono">{label}</p>
       )}
       <p className="text-sm font-mono font-semibold text-foreground">
         {payload[0]?.value === null || payload[0]?.value === undefined
@@ -51,6 +49,7 @@ function CandlestickPanel({ ticker, market, range }: CandlestickPanelProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const chartRef = useRef<import("lightweight-charts").IChartApi>(null);
   const seriesRef = useRef<import("lightweight-charts").ISeriesApi<"Candlestick">>(null);
+  const colors = useChartColors();
   // The chart is created by an async import, so the data effect would otherwise
   // run before the series exists and never be retried.
   const [attempt,retry] = useState(0);
@@ -147,6 +146,20 @@ function CandlestickPanel({ ticker, market, range }: CandlestickPanelProps) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // Keep canvas palette in sync when the user switches light/dark theme or accent (P05).
+  useEffect(() => {
+    if (!ready || !chartRef.current || !seriesRef.current) return;
+    chartRef.current.applyOptions(chartThemeOptions(colors));
+    seriesRef.current.applyOptions({
+      upColor: colors.up,
+      downColor: colors.down,
+      borderUpColor: colors.up,
+      borderDownColor: colors.down,
+      wickUpColor: colors.up,
+      wickDownColor: colors.down,
+    });
+  }, [ready, colors]);
+
   // Fetch OHLC data whenever ticker, market or range changes
   useEffect(() => {
     if (!ready || !seriesRef.current) return;
@@ -223,6 +236,8 @@ interface PortfolioChartsProps {
   stocks: PortfolioStock[];
 }
 
+import { isOpenPosition } from "@/lib/portfolio/transactionContract";
+
 const PortfolioCharts = ({ stocks }: PortfolioChartsProps) => {
   const unit=stocks.length && currencyOf(stocks[0])==="USD"?"$":"₹";
   const instruments: ListingInstrument[] = stocks.map((s) => ({
@@ -232,7 +247,7 @@ const PortfolioCharts = ({ stocks }: PortfolioChartsProps) => {
   const { prices } = useLivePrices(instruments);
   const market = useMarketStatus();
 
-  const activeStocks = stocks.filter((s) => s.status === "Active");
+  const activeStocks = stocks.filter((s) => isOpenPosition(s));
   const chartStocks = activeStocks.length > 0 ? activeStocks : stocks;
 
   // The selection is a listing (`market:ticker`), not a ticker: `INFY` on NSE
@@ -253,7 +268,7 @@ const PortfolioCharts = ({ stocks }: PortfolioChartsProps) => {
     : null;
 
   // P&L per stock
-  const openStocks=stocks.filter(s=>s.status==="Active");
+  const openStocks=stocks.filter(s=>isOpenPosition(s));
   const label = (s: PortfolioStock) => openStocks.some(other =>
     s.ticker === other.ticker && marketOf(other) !== marketOf(s)) ? positionKey(s) : s.ticker;
   const plData = openStocks.map((s) => {
@@ -272,7 +287,7 @@ const PortfolioCharts = ({ stocks }: PortfolioChartsProps) => {
 
   const axisStyle = {
     fill: "hsl(var(--muted-foreground))",
-    fontSize: 10,
+    fontSize: "var(--type-label)",
     fontFamily: '"Segoe UI", system-ui, sans-serif',
   };
 
@@ -293,7 +308,7 @@ const PortfolioCharts = ({ stocks }: PortfolioChartsProps) => {
             <h3 className="text-sm font-semibold text-foreground">
               Candlestick{selectedLabel ? ` — ${selectedLabel}` : ""}
             </h3>
-            <p className="text-[11px] text-muted-foreground font-mono mt-0.5">
+            <p className="text-xs text-muted-foreground font-mono mt-0.5">
               Historical OHLC · Yahoo Finance
             </p>
           </div>
@@ -321,7 +336,7 @@ const PortfolioCharts = ({ stocks }: PortfolioChartsProps) => {
                   type="button"
                   aria-pressed={candleRange === r}
                   onClick={() => setCandleRange(r)}
-                  className={`min-h-7 rounded-md px-2.5 py-1 text-[10px] font-mono transition-colors ${
+                  className={`min-h-7 rounded-md px-2.5 py-1 text-xs font-mono transition-colors ${
                     candleRange === r
                       ? "bg-primary text-primary-foreground font-semibold shadow-sm"
                       : "text-muted-foreground hover:bg-background/70 hover:text-foreground"
@@ -335,7 +350,7 @@ const PortfolioCharts = ({ stocks }: PortfolioChartsProps) => {
             {/* Market status badge — shared market-status service, not API state */}
             {feed === "NSE" && <span
               title={market.description}
-              className={`text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full border ${
+              className={`text-xs font-mono font-semibold px-2 py-0.5 rounded-full border ${
                 market.isOpen
                   ? "bg-profit/10 text-profit border-profit/20"
                   : "bg-muted text-muted-foreground border-border"
@@ -368,11 +383,11 @@ const PortfolioCharts = ({ stocks }: PortfolioChartsProps) => {
           <div className="flex items-center justify-between mb-4">
             <div>
               <h3 className="text-sm font-semibold text-foreground">P&L per Stock</h3>
-              <p className="text-[11px] text-muted-foreground font-mono mt-0.5">
+              <p className="text-xs text-muted-foreground font-mono mt-0.5">
                 Open positions · marks may be stored
               </p>
               {unpricedCount > 0 && (
-                <p className="text-[11px] text-muted-foreground font-mono mt-0.5">
+                <p className="text-xs text-muted-foreground font-mono mt-0.5">
                   {unpricedCount} position{unpricedCount === 1 ? "" : "s"} without a market price {unpricedCount === 1 ? "is" : "are"} excluded from this chart.
                 </p>
               )}
@@ -417,7 +432,7 @@ const PortfolioCharts = ({ stocks }: PortfolioChartsProps) => {
           <div className="flex items-center justify-between mb-4">
             <div>
               <h3 className="text-sm font-semibold text-foreground">Allocation</h3>
-              <p className="text-[11px] text-muted-foreground font-mono mt-0.5">
+              <p className="text-xs text-muted-foreground font-mono mt-0.5">
                 Open positions by invested value
               </p>
             </div>
@@ -457,10 +472,10 @@ const PortfolioCharts = ({ stocks }: PortfolioChartsProps) => {
                       className="w-2 h-2 rounded-sm flex-shrink-0"
                       style={{ background: PALETTE[i % PALETTE.length] }}
                     />
-                    <span className="text-[11px] text-muted-foreground font-mono truncate flex-1">
+                    <span className="text-xs text-muted-foreground font-mono truncate flex-1">
                       {item.name}
                     </span>
-                    <span className="text-[11px] font-mono font-semibold text-foreground flex-shrink-0">
+                    <span className="text-xs font-mono font-semibold text-foreground flex-shrink-0">
                       {pct}%
                     </span>
                   </div>

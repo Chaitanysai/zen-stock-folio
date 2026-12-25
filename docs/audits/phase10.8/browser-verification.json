@@ -1,0 +1,29 @@
+{
+  "verifiedAt": "2026-12-24T09:57:37Z",
+  "fullMatrix": {
+    "captures": 212,
+    "destinations": 15,
+    "themes": ["light", "dark"],
+    "viewports": [1920, 1440, 1024, 768, 390, 320],
+    "genuineZoom200Visits": 30,
+    "blockedOrigins": 0,
+    "pageErrors": 0,
+    "overflowFailures": 0,
+    "clippedElements": 0,
+    "missingDesignTokens": 0,
+    "subPixelTargetNote": "accent-teal-overview reported 3 buttons at 23.999755859375px (0.00024px float rounding below 24px threshold); 0 flagged across all 180 viewport and 30 zoom-200 visits.",
+    "accentPersistenceVerified": "Teal persisted across reload with --profit unchanged",
+    "reducedMotionVerified": "animationName === 'none' on refresh icon",
+    "sixAccentBulkLoopStatus": "INCOMPLETE — geometry108.mjs hit accent popover animation timing race on Ember (Groww/Zerodha repeat-import idempotency and light-1440-overview capture passed)."
+  },
+  "financialScenarios": {
+    "openingFirst": { "exitCode": 0, "blocked": 0, "exceptions": 0, "overflowDashboard": 0, "overflowHoldings": 0, "reloadMatches": true },
+    "saleFirst": { "exitCode": 0, "blocked": 0, "exceptions": 0, "overflowDashboard": 0, "overflowHoldings": 0, "reloadMatches": true },
+    "template": { "exitCode": 0, "blocked": 0, "exceptions": 0, "overflowDashboard": 0, "overflowHoldings": 0, "reloadMatches": true },
+    "stored": { "exitCode": 0, "blocked": 0, "exceptions": 0, "overflowDashboard": 0, "overflowHoldings": 0, "reloadMatches": true }
+  },
+  "phase92Comparison": {
+    "radiiPaddingBordersShadowsMatch": true,
+    "rowCountDifferenceNote": "Phase 9.2 final results.json had 3 open holdings (after Groww+Zerodha import); browser/results.json had 2 open holdings (unimported base sample). Existing .c2-overview lotNotice grid spacing quirk remains unchanged per CSS freeze."
+  }
+}

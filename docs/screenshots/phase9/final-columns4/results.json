@@ -1,0 +1,720 @@
+{
+ "hosts": [
+  "http://127.0.0.1:5197",
+  "http://127.0.0.1:9099",
+  "http://127.0.0.1:8188"
+ ],
+ "blocked": [],
+ "errors": [],
+ "results": [
+  {
+   "name": "preview-groww",
+   "broker": "groww",
+   "width": 1440,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "holdings",
+   "title": "Holdings"
+  },
+  {
+   "name": "preview-zerodha",
+   "broker": "zerodha",
+   "width": 1440,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "holdings",
+   "title": "Holdings"
+  },
+  {
+   "name": "stored-groww",
+   "broker": "groww",
+   "summary": "Equity value\n₹2,100.00\nPriced capital\n₹2,000.00\nUnrealised P&L\n₹100.00\nRefresh unavailable\n2 of 4 priced",
+   "width": 1440,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "holdings",
+   "title": "Holdings"
+  },
+  {
+   "name": "stored-zerodha",
+   "broker": "zerodha",
+   "summary": "Equity value\n₹2,100.00\nPriced capital\n₹2,000.00\nUnrealised P&L\n₹100.00\nRefresh unavailable\n2 of 4 priced",
+   "width": 1440,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "holdings",
+   "title": "Holdings"
+  },
+  {
+   "name": "columns-1440-first",
+   "start": {
+    "x": 0,
+    "max": 172,
+    "first": true,
+    "last": false
+   },
+   "width": 1440,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "holdings",
+   "title": "Holdings"
+  },
+  {
+   "name": "columns-1440",
+   "methods": [
+    "keyboard",
+    "mouse",
+    "touch"
+   ],
+   "start": {
+    "x": 0,
+    "max": 172,
+    "first": true,
+    "last": false
+   },
+   "end": {
+    "x": 172,
+    "max": 172,
+    "first": false,
+    "last": true
+   },
+   "width": 1440,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "holdings",
+   "title": "Holdings"
+  },
+  {
+   "name": "history-1440-first",
+   "start": {
+    "x": 0,
+    "max": 54,
+    "first": true,
+    "last": false
+   },
+   "width": 1440,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "holdings",
+   "title": "Holdings"
+  },
+  {
+   "name": "history-1440",
+   "methods": [
+    "keyboard",
+    "mouse",
+    "touch"
+   ],
+   "start": {
+    "x": 0,
+    "max": 54,
+    "first": true,
+    "last": false
+   },
+   "end": {
+    "x": 54,
+    "max": 54,
+    "first": false,
+    "last": true
+   },
+   "width": 1440,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "holdings",
+   "title": "Holdings"
+  },
+  {
+   "name": "lots-1440",
+   "cards": false,
+   "zoom": 1,
+   "width": 1440,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "holdings",
+   "title": "Holdings"
+  },
+  {
+   "name": "lot-actions-1440",
+   "width": 1440,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "holdings",
+   "title": "Holdings"
+  },
+  {
+   "name": "columns-1024-first",
+   "start": {
+    "x": 0,
+    "max": 424,
+    "first": true,
+    "last": false
+   },
+   "width": 1024,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "holdings",
+   "title": "Holdings"
+  },
+  {
+   "name": "columns-1024",
+   "methods": [
+    "keyboard",
+    "mouse",
+    "touch"
+   ],
+   "start": {
+    "x": 0,
+    "max": 424,
+    "first": true,
+    "last": false
+   },
+   "end": {
+    "x": 424,
+    "max": 424,
+    "first": false,
+    "last": true
+   },
+   "width": 1024,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "holdings",
+   "title": "Holdings"
+  },
+  {
+   "name": "history-1024-first",
+   "start": {
+    "x": 0,
+    "max": 306,
+    "first": true,
+    "last": false
+   },
+   "width": 1024,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "holdings",
+   "title": "Holdings"
+  },
+  {
+   "name": "history-1024",
+   "methods": [
+    "keyboard",
+    "mouse",
+    "touch"
+   ],
+   "start": {
+    "x": 0,
+    "max": 306,
+    "first": true,
+    "last": false
+   },
+   "end": {
+    "x": 306,
+    "max": 306,
+    "first": false,
+    "last": true
+   },
+   "width": 1024,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "holdings",
+   "title": "Holdings"
+  },
+  {
+   "name": "lots-1024",
+   "cards": false,
+   "zoom": 1,
+   "width": 1024,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "holdings",
+   "title": "Holdings"
+  },
+  {
+   "name": "lot-actions-1024",
+   "width": 1024,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "holdings",
+   "title": "Holdings"
+  },
+  {
+   "name": "columns-768-first",
+   "start": {
+    "x": 0,
+    "max": 680,
+    "first": true,
+    "last": false
+   },
+   "width": 768,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "holdings",
+   "title": "Holdings"
+  },
+  {
+   "name": "columns-768",
+   "methods": [
+    "keyboard",
+    "mouse",
+    "touch"
+   ],
+   "start": {
+    "x": 0,
+    "max": 680,
+    "first": true,
+    "last": false
+   },
+   "end": {
+    "x": 680,
+    "max": 680,
+    "first": false,
+    "last": true
+   },
+   "width": 768,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "holdings",
+   "title": "Holdings"
+  },
+  {
+   "name": "lots-768",
+   "cards": true,
+   "zoom": 1,
+   "width": 768,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "holdings",
+   "title": "Holdings"
+  },
+  {
+   "name": "columns-390-first",
+   "start": {
+    "x": 0,
+    "max": 962,
+    "first": true,
+    "last": false
+   },
+   "width": 390,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "holdings",
+   "title": "Holdings"
+  },
+  {
+   "name": "columns-390",
+   "methods": [
+    "keyboard",
+    "mouse",
+    "touch"
+   ],
+   "start": {
+    "x": 0,
+    "max": 962,
+    "first": true,
+    "last": false
+   },
+   "end": {
+    "x": 962,
+    "max": 962,
+    "first": false,
+    "last": true
+   },
+   "width": 390,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "holdings",
+   "title": "Holdings"
+  },
+  {
+   "name": "lots-390",
+   "cards": true,
+   "zoom": 1,
+   "width": 390,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "holdings",
+   "title": "Holdings"
+  },
+  {
+   "name": "columns-320-first",
+   "start": {
+    "x": 0,
+    "max": 1024,
+    "first": true,
+    "last": false
+   },
+   "width": 320,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "holdings",
+   "title": "Holdings"
+  },
+  {
+   "name": "columns-320",
+   "methods": [
+    "keyboard",
+    "mouse",
+    "touch"
+   ],
+   "start": {
+    "x": 0,
+    "max": 1024,
+    "first": true,
+    "last": false
+   },
+   "end": {
+    "x": 1024,
+    "max": 1024,
+    "first": false,
+    "last": true
+   },
+   "width": 320,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "holdings",
+   "title": "Holdings"
+  },
+  {
+   "name": "lots-320",
+   "cards": true,
+   "zoom": 1,
+   "width": 320,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "holdings",
+   "title": "Holdings"
+  },
+  {
+   "name": "columns-1920-first",
+   "start": {
+    "x": 0,
+    "max": 0,
+    "first": true,
+    "last": true
+   },
+   "width": 1920,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "holdings",
+   "title": "Holdings"
+  },
+  {
+   "name": "columns-1920",
+   "methods": [],
+   "start": {
+    "x": 0,
+    "max": 0,
+    "first": true,
+    "last": true
+   },
+   "end": {
+    "x": 0,
+    "max": 0,
+    "first": true,
+    "last": true
+   },
+   "width": 1920,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "holdings",
+   "title": "Holdings"
+  },
+  {
+   "name": "history-1920-first",
+   "start": {
+    "x": 0,
+    "max": 0,
+    "first": true,
+    "last": true
+   },
+   "width": 1920,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "holdings",
+   "title": "Holdings"
+  },
+  {
+   "name": "history-1920",
+   "methods": [],
+   "start": {
+    "x": 0,
+    "max": 0,
+    "first": true,
+    "last": true
+   },
+   "end": {
+    "x": 0,
+    "max": 0,
+    "first": true,
+    "last": true
+   },
+   "width": 1920,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "holdings",
+   "title": "Holdings"
+  },
+  {
+   "name": "lots-1920",
+   "cards": false,
+   "zoom": 1,
+   "width": 1920,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "holdings",
+   "title": "Holdings"
+  },
+  {
+   "name": "lot-actions-1920",
+   "width": 1920,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "holdings",
+   "title": "Holdings"
+  },
+  {
+   "name": "columns-720-first",
+   "start": {
+    "x": 0,
+    "max": 632,
+    "first": true,
+    "last": false
+   },
+   "width": 720,
+   "dpr": 2,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "holdings",
+   "title": "Holdings"
+  },
+  {
+   "name": "columns-720",
+   "methods": [
+    "keyboard",
+    "mouse",
+    "touch"
+   ],
+   "start": {
+    "x": 0,
+    "max": 632,
+    "first": true,
+    "last": false
+   },
+   "end": {
+    "x": 632,
+    "max": 632,
+    "first": false,
+    "last": true
+   },
+   "width": 720,
+   "dpr": 2,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "holdings",
+   "title": "Holdings"
+  },
+  {
+   "name": "history-720-first",
+   "start": {
+    "x": 0,
+    "max": 514,
+    "first": true,
+    "last": false
+   },
+   "width": 720,
+   "dpr": 2,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "holdings",
+   "title": "Holdings"
+  },
+  {
+   "name": "history-720",
+   "methods": [
+    "keyboard",
+    "mouse",
+    "touch"
+   ],
+   "start": {
+    "x": 0,
+    "max": 514,
+    "first": true,
+    "last": false
+   },
+   "end": {
+    "x": 514.5,
+    "max": 514,
+    "first": false,
+    "last": true
+   },
+   "width": 720,
+   "dpr": 2,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "holdings",
+   "title": "Holdings"
+  },
+  {
+   "name": "lots-720",
+   "cards": false,
+   "zoom": 2,
+   "width": 720,
+   "dpr": 2,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "holdings",
+   "title": "Holdings"
+  },
+  {
+   "name": "lot-actions-720",
+   "width": 720,
+   "dpr": 2,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "holdings",
+   "title": "Holdings"
+  }
+ ]
+}

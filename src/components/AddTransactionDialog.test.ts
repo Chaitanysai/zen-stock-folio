@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   EMPTY_FORM,
   buildDialogPosition,
+  createDefaultForm,
   fxAtCostAt,
   isCurrentQuote,
   quoteRequestKey,
@@ -39,9 +40,9 @@ describe("quote request identity", () => {
 });
 
 describe("fxAtCostAt", () => {
-  it("uses today's rate for a trade entered today or with no date", () => {
+  it("uses today's rate only when entry date is explicitly today", () => {
     expect(fxAtCostAt("US", "2026-11-01", 85, now)).toBe(85);
-    expect(fxAtCostAt("US", "", 85, now)).toBe(85);
+    expect(fxAtCostAt("US", "", 85, now)).toBeUndefined();
   });
 
   it("omits the rate for a back-dated entry instead of passing off today's rate", () => {
@@ -66,8 +67,14 @@ describe("buildDialogPosition", () => {
     ).toBe(130);
   });
 
-  it("persists today's rate as fxAtCost but omits it for a back-dated lot", () => {
-    expect(buildDialogPosition(usForm(), quote, 85, now)?.fxAtCost).toBe(85);
+  it("persists today's rate as fxAtCost for explicit default date and omits it for blank or back-dated lots", () => {
+    expect(createDefaultForm(now).entryDate).toBe("2026-11-01");
+    expect(buildDialogPosition(usForm({ entryDate: createDefaultForm(now).entryDate }), quote, 85, now)?.fxAtCost).toBe(85);
+    expect(buildDialogPosition(usForm({ entryDate: "" }), quote, 85, now)).toMatchObject({
+      acquisitionDateKnown: false,
+    });
+    expect(buildDialogPosition(usForm({ entryDate: "" }), quote, 85, now)?.fxAtCost).toBeUndefined();
+    expect(buildDialogPosition(usForm({ entryDate: "" }), quote, 85, now)?.entryDate).toBeUndefined();
     expect(
       buildDialogPosition(usForm({ entryDate: "2026-10-31" }), quote, 85, now)?.fxAtCost,
     ).toBeUndefined();

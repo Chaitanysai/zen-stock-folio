@@ -1,0 +1,305 @@
+{
+  "phase105Recomputed": {
+    "activeCount": 6,
+    "openQtyByTicker": [
+      [
+        "BASIS",
+        10
+      ],
+      [
+        "COST",
+        10
+      ],
+      [
+        "HEROMOTORS",
+        10
+      ],
+      [
+        "JPL",
+        6
+      ],
+      [
+        "STALE",
+        10
+      ],
+      [
+        "UPDATED",
+        10
+      ]
+    ],
+    "closedCount": 6,
+    "closedQtyByTicker": [
+      [
+        "FULL",
+        10
+      ],
+      [
+        "JPL",
+        4
+      ],
+      [
+        "OVER",
+        12
+      ],
+      [
+        "RELIANCE",
+        4
+      ],
+      [
+        "REVIEW",
+        4
+      ],
+      [
+        "TWIN",
+        10
+      ]
+    ],
+    "allocatedQty": 14,
+    "issueKinds": [
+      "DANGLING:missing-parent",
+      "DANGLING:missing-parent",
+      "FULL:superseded",
+      "HEROMOTORS:duplicate",
+      "OVER:over-closed",
+      "RELIANCE:ambiguous-overlap",
+      "REVIEW:ambiguous-overlap",
+      "REVISION:conflicting-sale",
+      "REVISION:conflicting-sale",
+      "REVISION:conflicting-sale",
+      "TWIN:ambiguous-overlap",
+      "TWIN:ambiguous-overlap"
+    ],
+    "marketValueInr": 5570,
+    "investedInr": 3600,
+    "unrealisedInr": 770,
+    "realisedInr": 1320,
+    "combinedInr": 2090,
+    "rawAllocations": [
+      [
+        1,
+        0
+      ],
+      [
+        3,
+        2
+      ]
+    ],
+    "rawIssues": [
+      {
+        "index": 2,
+        "kind": "superseded",
+        "of": 3,
+        "ticker": "FULL"
+      },
+      {
+        "index": 4,
+        "kind": "over-closed",
+        "of": 5,
+        "ticker": "OVER"
+      },
+      {
+        "index": 6,
+        "kind": "ambiguous-overlap",
+        "of": 7,
+        "ticker": "REVIEW"
+      },
+      {
+        "index": 9,
+        "kind": "duplicate",
+        "of": 8,
+        "ticker": "HEROMOTORS"
+      },
+      {
+        "index": 14,
+        "kind": "ambiguous-overlap",
+        "of": 15,
+        "ticker": "RELIANCE"
+      },
+      {
+        "index": 16,
+        "kind": "ambiguous-overlap",
+        "of": 18,
+        "ticker": "TWIN"
+      },
+      {
+        "index": 17,
+        "kind": "ambiguous-overlap",
+        "of": 18,
+        "ticker": "TWIN"
+      },
+      {
+        "index": 19,
+        "kind": "missing-parent",
+        "of": 20,
+        "ticker": "DANGLING"
+      },
+      {
+        "index": 20,
+        "kind": "missing-parent",
+        "ticker": "DANGLING"
+      },
+      {
+        "index": 21,
+        "kind": "conflicting-sale",
+        "of": 22,
+        "ticker": "REVISION"
+      },
+      {
+        "index": 22,
+        "kind": "conflicting-sale",
+        "ticker": "REVISION"
+      },
+      {
+        "index": 23,
+        "kind": "conflicting-sale",
+        "ticker": "REVISION"
+      }
+    ]
+  },
+  "phase105ExactMatch": true,
+  "nodateBreakdown": {
+    "jplRealised": 120,
+    "nodateSaleRecord": {
+      "ticker": "NODATE",
+      "stockName": "Test",
+      "acquisitionDateKnown": false,
+      "entryPrice": 100,
+      "cmp": 120,
+      "weekHigh52": 120,
+      "weekLow52": 100,
+      "quantity": 4,
+      "status": "Sold Profit",
+      "market": "NSE",
+      "currency": "INR",
+      "source": "manual",
+      "exitPrice": 130,
+      "exitDate": "2026-01-04",
+      "importedAt": "2026-12-24T09:00:00Z"
+    },
+    "nodateOpenRecord": {
+      "ticker": "NODATE",
+      "stockName": "Test",
+      "acquisitionDateKnown": false,
+      "entryPrice": 100,
+      "cmp": 120,
+      "weekHigh52": 120,
+      "weekLow52": 100,
+      "quantity": 10,
+      "status": "Active",
+      "market": "NSE",
+      "currency": "INR",
+      "source": "manual",
+      "importedAt": "2026-12-24T09:00:00Z"
+    },
+    "nodateHasFabricatedEntryDate": false,
+    "nodateHasAllocationEdge": false,
+    "nodateOpenExcluded": true,
+    "totalRealisedInr": 240
+  },
+  "fnoCases": [
+    {
+      "side": "long",
+      "expectedGross": -900,
+      "gross": -900,
+      "net": -923,
+      "ok": true
+    },
+    {
+      "side": "short",
+      "expectedGross": 900,
+      "gross": 900,
+      "net": 877,
+      "ok": true
+    },
+    {
+      "side": null,
+      "expectedGross": null,
+      "gross": null,
+      "net": null,
+      "ok": true
+    }
+  ],
+  "storedVoidSummary": {
+    "activeCount": 2,
+    "openQtyByTicker": [
+      [
+        "BROKEN",
+        10
+      ],
+      [
+        "JPL",
+        6
+      ]
+    ],
+    "closedCount": 1,
+    "closedQtyByTicker": [
+      [
+        "JPL",
+        4
+      ]
+    ],
+    "allocatedQty": 4,
+    "issueKinds": [
+      "BROKEN:invalid-status"
+    ],
+    "marketValueInr": 1920,
+    "investedInr": 1600,
+    "unrealisedInr": 320,
+    "realisedInr": 120,
+    "combinedInr": 440,
+    "rawAllocations": [
+      [
+        1,
+        0
+      ]
+    ],
+    "rawIssues": [
+      {
+        "index": 3,
+        "kind": "invalid-status",
+        "ticker": "BROKEN"
+      }
+    ]
+  },
+  "subtleFindings": {
+    "duplicateIdenticalHeader": {
+      "errors": [],
+      "importedEntryPrice": 999,
+      "defected": true
+    },
+    "templateWithIsinRouting": {
+      "routedToTemplate": false,
+      "stmtFallbackBroker": "unknown",
+      "stmtFallbackErrors": []
+    },
+    "contradictoryProfitLossLabels": {
+      "errors": [],
+      "parsedStatuses": [
+        {
+          "ticker": "CONTRAP",
+          "entry": 100,
+          "exit": 80,
+          "status": "Sold Profit"
+        },
+        {
+          "ticker": "CONTRAL",
+          "entry": 100,
+          "exit": 120,
+          "status": "Sold Loss"
+        }
+      ],
+      "defected": true
+    },
+    "syncPlanVoidAndBreakEven": {
+      "evenRowStatus": "Sold Profit",
+      "voidedRowStatusAfterSync": "Sold Profit",
+      "defectedBreakEven": true,
+      "defectedVoidOverwrite": true
+    },
+    "preStoredConflictingOpeningTradeIdOrderDependence": {
+      "abInvested": 1000,
+      "baInvested": 1500,
+      "orderDependent": true
+    }
+  }
+}

@@ -73,6 +73,7 @@ export const RATE_LIMITS = {
   fnoPrices: { limit: 20, windowMs: 60_000 },
   /** /api/ai — user-initiated analysis/chat. */
   ai: { limit: 10, windowMs: 60_000 },
+  assistant: { limit: 20, windowMs: 60_000 },
   /** /api/news — 5 min auto-refresh plus manual refreshes. */
   news: { limit: 10, windowMs: 60_000 },
   /** /api/quotes — market-data poller: client batches ≤40 symbols on a ≥15 s cadence. */
@@ -92,4 +93,23 @@ export const RATE_LIMITS = {
   fx: { limit: 30, windowMs: 60_000 },
   /** /api/broker/** — link + preview/apply; also bounded to 20/day per user. */
   broker: { limit: 6, windowMs: 60_000, daily: 20 },
+  /** /api/brokers/providers and /connections reads. */
+  brokerRead: { limit: 60, windowMs: 60_000 },
+  /** Connection creation and credential replacement. */
+  brokerWrite: { limit: 20, windowMs: 60_000 },
+  /** Authorization start; each start creates a one-time state record. */
+  brokerAuthorize: { limit: 10, windowMs: 60_000 },
+  /** Unauthenticated provider callback, keyed by client IP. */
+  brokerCallback: { limit: 30, windowMs: 60_000 },
+  /** Connection test; may mint a Groww token. */
+  brokerTest: { limit: 10, windowMs: 60_000 },
+  /** Sync is expensive on both sides; avoid overlapping runs. */
+  brokerSync: { limit: 6, windowMs: 60_000 },
+  /**
+   * /api/index-history — one request per month view, plus a neighbour month
+   * when a month's first session needs its previous-session baseline. Cached
+   * per (index, month) server-side and per (index, month) client-side, so
+   * steady state is far below this even while navigating months quickly.
+   */
+  indexHistory: { limit: 60, windowMs: 60_000 },
 } as const;

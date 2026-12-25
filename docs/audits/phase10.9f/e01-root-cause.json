@@ -1,0 +1,49 @@
+{
+  "id": "E01",
+  "severity": "High",
+  "title": "Groww opening balance disappears when trade detail is missing",
+  "epistemicStatus": "INDEPENDENTLY_REPRODUCED_AND_SOURCE_TRACED",
+  "reproduction": {
+    "inputs": [
+      "missingOpenTrade: delete Trade Level row 399 (HEROMOTORS 144 open) while retaining Scrip Level row 149.",
+      "zeroOpenTrade: set Trade Level row 399 quantity to 0 while retaining Scrip Level row 149.",
+      "badClosingPrice: set Trade Level row 399 closing price to '#NUM!' while retaining Scrip Level row 149.",
+      "control (missingOpenControl): retain Trade Level row 399 and delete Scrip Level row 149."
+    ],
+    "observed": {
+      "missingOpenTrade": { "errors": 0, "exclusions": 5, "rows": 366, "open": 0, "qty": 0, "cost": 0, "value": 0, "dialogAccepted": true },
+      "zeroOpenTrade": { "errors": 0, "exclusions": 5, "rows": 366, "open": 0, "qty": 0, "cost": 0, "value": 0 },
+      "badClosingPrice": { "errors": 0, "exclusions": 5, "rows": 366, "open": 0, "qty": 0, "cost": 0, "value": 0 },
+      "missingOpenControl": { "errors": 1, "exclusions": 4, "rows": 0, "reason": "Open position lacks matching independent scrip evidence." }
+    },
+    "expected": "Unpaired open summary row (144 units, ₹14,561.28 MV) must NEVER vanish silently with zero error."
+  },
+  "exactRootCause": [
+    {
+      "location": "src/lib/statementImport.ts:546-564 (summarisedBy)",
+      "defect": "Checks instrument-level membership only (`known.has('isin:INE012G01022')`). Closed Trade Level rows 391 (9 delivery) and 392 (144 intraday) satisfy membership for INE012G01022, suppressing Scrip Level even though Scrip Level contains an open position (!l.closed) with no open detail row."
+    },
+    {
+      "location": "src/lib/statementImport.ts:688-700 (parseStatementSheets)",
+      "defect": "Open-position corroboration loop iterates strictly over `detail.lots.filter(l => !l.closed)` and never checks the reverse direction (`summary.lots.filter(l => !l.closed)` having no matching detail open lot). Also, excluded Trade Level open rows (zeroOpenTrade / badClosingPrice) land in `exclusions` without triggering an error against the open summary."
+    }
+  ],
+  "historicalComparison": "cdd1f44:src/lib/statementImport.ts:563-578 had the identical instrument-only `summarisedBy` check (from 7388ae7) and lacked any open-balance corroboration loop.",
+  "architecturalRecommendation": {
+    "primaryOption": "FAIL_CLOSED_SYMMETRIC_CORROBORATION (smallest safe fix): In parseStatementSheets, check symmetric set equality between open `detail.lots` and open `summary.lots` keyed by `isin` (matching the existing `missingOpenControl` and `mismatchedScrip` behavior). Any unpaired open summary row, duplicate open summary row, or missing/excluded open detail row emits a blocking error naming the ISIN and section.",
+    "alternativeOwnerOption": "SUMMARY_UNRESOLVED_BALANCE: If the owner wants a summary-only open balance surfaced when trade detail is absent, persist it with a distinct `statementBasis: 'summary-open-unresolved'`, `entryDate: ''`, `acquisitionDateKnown: false`, warning message, excluded from confirmed acquisition history and confirmed P&L (rendered in a reconciliation-required state and distinguished in exports). Requires explicit owner policy approval.",
+    "forbidden": "Never fabricate missing BUY executions, purchase dates, or unit acquisition costs."
+  },
+  "dataModelDistinction": {
+    "openingBalance": "Broker-reported aggregate open position as of a statement closing date (`asOf`); proves quantity/mark, not execution history.",
+    "individualExecution": "Single broker fill with execution/trade ID, timestamp, price, qty.",
+    "historicalTrade": "Matched buy->sell lot with realised P&L.",
+    "summarySnapshot": "Per-ISIN aggregate sheet (Scrip Level) — control/corroboration source.",
+    "unresolvedAcquisitionHistory": "Open balance whose underlying lot/date detail is missing or excluded."
+  },
+  "proposedFiles": ["src/lib/statementImport.ts", "src/lib/statement109d.test.ts"],
+  "complexity": "LOW",
+  "dependencies": [],
+  "risks": ["Check whether genuine Groww workbooks with zero open rows remain unaffected (empty open sets match symmetrically).", "Ensure Groww single-sheet Trade Level import (without Scrip Level) stays unaffected."],
+  "rollback": "Revert only the symmetric open-summary check block in parseStatementSheets."
+}

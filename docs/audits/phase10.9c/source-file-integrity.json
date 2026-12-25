@@ -1,0 +1,38 @@
+{
+  "phase": "10.9C",
+  "verifiedAt": "2026-12-24T11:05:00Z",
+  "allHashesMatched": true,
+  "workbooks": [
+    {
+      "broker": "zerodha",
+      "maskedDisplayName": "pnl-***099.xlsx",
+      "mountedPath": "C:/Users/chait/.gemini/antigravity/brain/25794a57-dfa4-4d2d-ae5c-196dd65fc95a/.user_uploaded/media_1798109848679_84100552.xlsx",
+      "bytes": 22951,
+      "birthtimeIso": "2026-12-24T10:57:35.884Z",
+      "mtimeIso": "2026-12-24T10:57:35.884Z",
+      "expectedSha256": "ea4734bf7733056b21fa67281faf345a79bad5d9d356d1cf411160271cbdbad8",
+      "actualSha256Before": "ea4734bf7733056b21fa67281faf345a79bad5d9d356d1cf411160271cbdbad8",
+      "actualSha256After": "ea4734bf7733056b21fa67281faf345a79bad5d9d356d1cf411160271cbdbad8",
+      "sha256Match": true,
+      "zipEntryCount": 18,
+      "zipAllCrcOk": true,
+      "originalBytesUnchanged": true
+    },
+    {
+      "broker": "groww",
+      "maskedDisplayName": "Stocks_PnL_Report_****6467_01-11-2023_23-12-2026.xlsx",
+      "mountedPath": "C:/Users/chait/.gemini/antigravity/brain/25794a57-dfa4-4d2d-ae5c-196dd65fc95a/.user_uploaded/media_1798109848679_cfb27fab.xlsx",
+      "bytes": 37821,
+      "birthtimeIso": "2026-12-24T10:57:35.882Z",
+      "mtimeIso": "2026-12-24T10:57:35.883Z",
+      "expectedSha256": "e9369c82cbab3bea175495cb15256aa1d6b2e8fde161b6a92156e59158875fce",
+      "actualSha256Before": "e9369c82cbab3bea175495cb15256aa1d6b2e8fde161b6a92156e59158875fce",
+      "actualSha256After": "e9369c82cbab3bea175495cb15256aa1d6b2e8fde161b6a92156e59158875fce",
+      "sha256Match": true,
+      "zipEntryCount": 10,
+      "zipAllCrcOk": true,
+      "originalBytesUnchanged": true
+    }
+  ],
+  "excludedBrokers": ["INDmoney (deferred; owner will manage single holding manually)", "Upstox", "Dhan"]
+}

@@ -173,7 +173,7 @@ describe("POST /api/broker/indmoney/sync", () => {
 
     const write = commitWrite(mock);
     expect(write.currentDocument).toEqual({ updateTime: PREVIEWED_AT });
-    expect(write.updateMask.fieldPaths).toEqual(["uid", "snapshot"]);
+    expect(write.updateMask.fieldPaths).toEqual(["uid", "snapshot.stocks", "snapshot.executions"]);
   });
 
   it("writes nothing when the snapshot changed after the preview", async () => {

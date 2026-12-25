@@ -1,0 +1,44 @@
+{
+  "verdict": "FAIL",
+  "score": 85,
+  "minimum": 95,
+  "points": {
+    "visual": [
+      24,
+      25
+    ],
+    "functional": [
+      17,
+      20
+    ],
+    "financial": [
+      14,
+      20
+    ],
+    "accessibility": [
+      13,
+      15
+    ],
+    "engineering": [
+      9,
+      10
+    ],
+    "securityRelease": [
+      8,
+      10
+    ]
+  },
+  "mandatory": {
+    "antiAiSlop": "PASS",
+    "financial": "FAIL",
+    "security": "PASS in tested local scope only",
+    "preservation": "PASS for observable inventory",
+    "governance": "FAIL",
+    "zeroP0P1": "FAIL"
+  },
+  "P1": [
+    "F104-01",
+    "F104-02"
+  ],
+  "releaseAuthorized": false
+}

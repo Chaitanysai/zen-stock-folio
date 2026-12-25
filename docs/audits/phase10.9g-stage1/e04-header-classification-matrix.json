@@ -1,0 +1,10633 @@
+{
+  "aliases": [
+    "SaleValue",
+    "SalesValue",
+    "SoldValue",
+    "SellValue",
+    "Sale Value",
+    "Sales Value",
+    "Sold Value",
+    "Sell Value",
+    "SALEVALUE",
+    "SALESVALUE",
+    "SOLDVALUE",
+    "SELLVALUE",
+    "sale_value",
+    "sales_value",
+    "sold_value",
+    "sell_value",
+    "Sale Amount",
+    "Sales Amount",
+    "Sold Amount",
+    "Amount Sold",
+    "Quantity Sold",
+    "Sell Quantity",
+    "Sold Quantity",
+    "Sale Quantity",
+    "Quantity Sell",
+    "Buy Value",
+    "Purchase Value",
+    "Buy Quantity",
+    "Purchase Quantity",
+    "Transaction Type",
+    "Trade Type",
+    "Action",
+    "Side"
+  ],
+  "legend": "template [Ticker, Stock Name, Entry Price, CMP, Quantity, ISIN] RELIANCE/Reliance/100/105/2/INE002A01018 or statement Symbol/Quantity/Buy Price/Exchange RELIANCE/2/100/NSE. Last, first, entire reverse. csv and statement are independent direct probes [status, qty, entry, exit, statementValue, cmp]. Units and market use selected route, ambiguous blocked. Synthetic filename independent.xlsx, sheet Zerodha.",
+  "tests": [
+    {
+      "name": "SaleValue",
+      "isTemplate": true,
+      "order": "last",
+      "keys": [
+        "SaleValue"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "salevalue"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "template",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 1,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "SaleValue",
+      "isTemplate": true,
+      "order": "first",
+      "keys": [
+        "SaleValue"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "salevalue"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "template",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 1,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "SaleValue",
+      "isTemplate": true,
+      "order": "reverse",
+      "keys": [
+        "SaleValue"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "salevalue"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "template",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 1,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "SaleValue",
+      "isTemplate": false,
+      "order": "last",
+      "keys": [
+        "SaleValue"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "salevalue"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [
+        [
+          "Active",
+          2,
+          100,
+          null,
+          null,
+          0
+        ]
+      ],
+      "statementErrors": 0,
+      "units": 2,
+      "market": 0,
+      "reloadUnits": 2
+    },
+    {
+      "name": "SaleValue",
+      "isTemplate": false,
+      "order": "first",
+      "keys": [
+        "SaleValue"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "salevalue"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [
+        [
+          "Active",
+          2,
+          100,
+          null,
+          null,
+          0
+        ]
+      ],
+      "statementErrors": 0,
+      "units": 2,
+      "market": 0,
+      "reloadUnits": 2
+    },
+    {
+      "name": "SaleValue",
+      "isTemplate": false,
+      "order": "reverse",
+      "keys": [
+        "SaleValue"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "salevalue"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [
+        [
+          "Active",
+          2,
+          100,
+          null,
+          null,
+          0
+        ]
+      ],
+      "statementErrors": 0,
+      "units": 2,
+      "market": 0,
+      "reloadUnits": 2
+    },
+    {
+      "name": "SalesValue",
+      "isTemplate": true,
+      "order": "last",
+      "keys": [
+        "SalesValue"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "salesvalue"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "template",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 1,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "SalesValue",
+      "isTemplate": true,
+      "order": "first",
+      "keys": [
+        "SalesValue"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "salesvalue"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "template",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 1,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "SalesValue",
+      "isTemplate": true,
+      "order": "reverse",
+      "keys": [
+        "SalesValue"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "salesvalue"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "template",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 1,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "SalesValue",
+      "isTemplate": false,
+      "order": "last",
+      "keys": [
+        "SalesValue"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "salesvalue"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [
+        [
+          "Active",
+          2,
+          100,
+          null,
+          null,
+          0
+        ]
+      ],
+      "statementErrors": 0,
+      "units": 2,
+      "market": 0,
+      "reloadUnits": 2
+    },
+    {
+      "name": "SalesValue",
+      "isTemplate": false,
+      "order": "first",
+      "keys": [
+        "SalesValue"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "salesvalue"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [
+        [
+          "Active",
+          2,
+          100,
+          null,
+          null,
+          0
+        ]
+      ],
+      "statementErrors": 0,
+      "units": 2,
+      "market": 0,
+      "reloadUnits": 2
+    },
+    {
+      "name": "SalesValue",
+      "isTemplate": false,
+      "order": "reverse",
+      "keys": [
+        "SalesValue"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "salesvalue"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [
+        [
+          "Active",
+          2,
+          100,
+          null,
+          null,
+          0
+        ]
+      ],
+      "statementErrors": 0,
+      "units": 2,
+      "market": 0,
+      "reloadUnits": 2
+    },
+    {
+      "name": "SoldValue",
+      "isTemplate": true,
+      "order": "last",
+      "keys": [
+        "SoldValue"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "soldvalue"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "template",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 1,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "SoldValue",
+      "isTemplate": true,
+      "order": "first",
+      "keys": [
+        "SoldValue"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "soldvalue"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "template",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 1,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "SoldValue",
+      "isTemplate": true,
+      "order": "reverse",
+      "keys": [
+        "SoldValue"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "soldvalue"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "template",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 1,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "SoldValue",
+      "isTemplate": false,
+      "order": "last",
+      "keys": [
+        "SoldValue"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "soldvalue"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [
+        [
+          "Active",
+          2,
+          100,
+          null,
+          null,
+          0
+        ]
+      ],
+      "statementErrors": 0,
+      "units": 2,
+      "market": 0,
+      "reloadUnits": 2
+    },
+    {
+      "name": "SoldValue",
+      "isTemplate": false,
+      "order": "first",
+      "keys": [
+        "SoldValue"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "soldvalue"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [
+        [
+          "Active",
+          2,
+          100,
+          null,
+          null,
+          0
+        ]
+      ],
+      "statementErrors": 0,
+      "units": 2,
+      "market": 0,
+      "reloadUnits": 2
+    },
+    {
+      "name": "SoldValue",
+      "isTemplate": false,
+      "order": "reverse",
+      "keys": [
+        "SoldValue"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "soldvalue"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [
+        [
+          "Active",
+          2,
+          100,
+          null,
+          null,
+          0
+        ]
+      ],
+      "statementErrors": 0,
+      "units": 2,
+      "market": 0,
+      "reloadUnits": 2
+    },
+    {
+      "name": "SellValue",
+      "isTemplate": true,
+      "order": "last",
+      "keys": [
+        "SellValue"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "sellvalue"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "template",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 1,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "SellValue",
+      "isTemplate": true,
+      "order": "first",
+      "keys": [
+        "SellValue"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "sellvalue"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "template",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 1,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "SellValue",
+      "isTemplate": true,
+      "order": "reverse",
+      "keys": [
+        "SellValue"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "sellvalue"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "template",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 1,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "SellValue",
+      "isTemplate": false,
+      "order": "last",
+      "keys": [
+        "SellValue"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "sellvalue"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [
+        [
+          "Active",
+          2,
+          100,
+          null,
+          null,
+          0
+        ]
+      ],
+      "statementErrors": 0,
+      "units": 2,
+      "market": 0,
+      "reloadUnits": 2
+    },
+    {
+      "name": "SellValue",
+      "isTemplate": false,
+      "order": "first",
+      "keys": [
+        "SellValue"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "sellvalue"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [
+        [
+          "Active",
+          2,
+          100,
+          null,
+          null,
+          0
+        ]
+      ],
+      "statementErrors": 0,
+      "units": 2,
+      "market": 0,
+      "reloadUnits": 2
+    },
+    {
+      "name": "SellValue",
+      "isTemplate": false,
+      "order": "reverse",
+      "keys": [
+        "SellValue"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "sellvalue"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [
+        [
+          "Active",
+          2,
+          100,
+          null,
+          null,
+          0
+        ]
+      ],
+      "statementErrors": 0,
+      "units": 2,
+      "market": 0,
+      "reloadUnits": 2
+    },
+    {
+      "name": "Sale Value",
+      "isTemplate": true,
+      "order": "last",
+      "keys": [
+        "Sale Value"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "sale value"
+      ],
+      "mapping": [
+        "sellValue"
+      ],
+      "route": "ambiguous",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Sale Value",
+      "isTemplate": true,
+      "order": "first",
+      "keys": [
+        "Sale Value"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "sale value"
+      ],
+      "mapping": [
+        "sellValue"
+      ],
+      "route": "ambiguous",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Sale Value",
+      "isTemplate": true,
+      "order": "reverse",
+      "keys": [
+        "Sale Value"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "sale value"
+      ],
+      "mapping": [
+        "sellValue"
+      ],
+      "route": "ambiguous",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Sale Value",
+      "isTemplate": false,
+      "order": "last",
+      "keys": [
+        "Sale Value"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "sale value"
+      ],
+      "mapping": [
+        "sellValue"
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [
+        [
+          "Sold Loss",
+          2,
+          100,
+          95,
+          190,
+          0
+        ]
+      ],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Sale Value",
+      "isTemplate": false,
+      "order": "first",
+      "keys": [
+        "Sale Value"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "sale value"
+      ],
+      "mapping": [
+        "sellValue"
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [
+        [
+          "Sold Loss",
+          2,
+          100,
+          95,
+          190,
+          0
+        ]
+      ],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Sale Value",
+      "isTemplate": false,
+      "order": "reverse",
+      "keys": [
+        "Sale Value"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "sale value"
+      ],
+      "mapping": [
+        "sellValue"
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [
+        [
+          "Sold Loss",
+          2,
+          100,
+          95,
+          190,
+          0
+        ]
+      ],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Sales Value",
+      "isTemplate": true,
+      "order": "last",
+      "keys": [
+        "Sales Value"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "sales value"
+      ],
+      "mapping": [
+        "sellValue"
+      ],
+      "route": "ambiguous",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Sales Value",
+      "isTemplate": true,
+      "order": "first",
+      "keys": [
+        "Sales Value"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "sales value"
+      ],
+      "mapping": [
+        "sellValue"
+      ],
+      "route": "ambiguous",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Sales Value",
+      "isTemplate": true,
+      "order": "reverse",
+      "keys": [
+        "Sales Value"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "sales value"
+      ],
+      "mapping": [
+        "sellValue"
+      ],
+      "route": "ambiguous",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Sales Value",
+      "isTemplate": false,
+      "order": "last",
+      "keys": [
+        "Sales Value"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "sales value"
+      ],
+      "mapping": [
+        "sellValue"
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [
+        [
+          "Sold Loss",
+          2,
+          100,
+          95,
+          190,
+          0
+        ]
+      ],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Sales Value",
+      "isTemplate": false,
+      "order": "first",
+      "keys": [
+        "Sales Value"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "sales value"
+      ],
+      "mapping": [
+        "sellValue"
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [
+        [
+          "Sold Loss",
+          2,
+          100,
+          95,
+          190,
+          0
+        ]
+      ],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Sales Value",
+      "isTemplate": false,
+      "order": "reverse",
+      "keys": [
+        "Sales Value"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "sales value"
+      ],
+      "mapping": [
+        "sellValue"
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [
+        [
+          "Sold Loss",
+          2,
+          100,
+          95,
+          190,
+          0
+        ]
+      ],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Sold Value",
+      "isTemplate": true,
+      "order": "last",
+      "keys": [
+        "Sold Value"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "sold value"
+      ],
+      "mapping": [
+        "sellValue"
+      ],
+      "route": "ambiguous",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Sold Value",
+      "isTemplate": true,
+      "order": "first",
+      "keys": [
+        "Sold Value"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "sold value"
+      ],
+      "mapping": [
+        "sellValue"
+      ],
+      "route": "ambiguous",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Sold Value",
+      "isTemplate": true,
+      "order": "reverse",
+      "keys": [
+        "Sold Value"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "sold value"
+      ],
+      "mapping": [
+        "sellValue"
+      ],
+      "route": "ambiguous",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Sold Value",
+      "isTemplate": false,
+      "order": "last",
+      "keys": [
+        "Sold Value"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "sold value"
+      ],
+      "mapping": [
+        "sellValue"
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [
+        [
+          "Sold Loss",
+          2,
+          100,
+          95,
+          190,
+          0
+        ]
+      ],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Sold Value",
+      "isTemplate": false,
+      "order": "first",
+      "keys": [
+        "Sold Value"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "sold value"
+      ],
+      "mapping": [
+        "sellValue"
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [
+        [
+          "Sold Loss",
+          2,
+          100,
+          95,
+          190,
+          0
+        ]
+      ],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Sold Value",
+      "isTemplate": false,
+      "order": "reverse",
+      "keys": [
+        "Sold Value"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "sold value"
+      ],
+      "mapping": [
+        "sellValue"
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [
+        [
+          "Sold Loss",
+          2,
+          100,
+          95,
+          190,
+          0
+        ]
+      ],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Sell Value",
+      "isTemplate": true,
+      "order": "last",
+      "keys": [
+        "Sell Value"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "sell value"
+      ],
+      "mapping": [
+        "sellValue"
+      ],
+      "route": "ambiguous",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Sell Value",
+      "isTemplate": true,
+      "order": "first",
+      "keys": [
+        "Sell Value"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "sell value"
+      ],
+      "mapping": [
+        "sellValue"
+      ],
+      "route": "ambiguous",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Sell Value",
+      "isTemplate": true,
+      "order": "reverse",
+      "keys": [
+        "Sell Value"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "sell value"
+      ],
+      "mapping": [
+        "sellValue"
+      ],
+      "route": "ambiguous",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Sell Value",
+      "isTemplate": false,
+      "order": "last",
+      "keys": [
+        "Sell Value"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "sell value"
+      ],
+      "mapping": [
+        "sellValue"
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [
+        [
+          "Sold Loss",
+          2,
+          100,
+          95,
+          190,
+          0
+        ]
+      ],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Sell Value",
+      "isTemplate": false,
+      "order": "first",
+      "keys": [
+        "Sell Value"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "sell value"
+      ],
+      "mapping": [
+        "sellValue"
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [
+        [
+          "Sold Loss",
+          2,
+          100,
+          95,
+          190,
+          0
+        ]
+      ],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Sell Value",
+      "isTemplate": false,
+      "order": "reverse",
+      "keys": [
+        "Sell Value"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "sell value"
+      ],
+      "mapping": [
+        "sellValue"
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [
+        [
+          "Sold Loss",
+          2,
+          100,
+          95,
+          190,
+          0
+        ]
+      ],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "SALEVALUE",
+      "isTemplate": true,
+      "order": "last",
+      "keys": [
+        "SALEVALUE"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "salevalue"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "template",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 1,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "SALEVALUE",
+      "isTemplate": true,
+      "order": "first",
+      "keys": [
+        "SALEVALUE"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "salevalue"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "template",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 1,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "SALEVALUE",
+      "isTemplate": true,
+      "order": "reverse",
+      "keys": [
+        "SALEVALUE"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "salevalue"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "template",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 1,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "SALEVALUE",
+      "isTemplate": false,
+      "order": "last",
+      "keys": [
+        "SALEVALUE"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "salevalue"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [
+        [
+          "Active",
+          2,
+          100,
+          null,
+          null,
+          0
+        ]
+      ],
+      "statementErrors": 0,
+      "units": 2,
+      "market": 0,
+      "reloadUnits": 2
+    },
+    {
+      "name": "SALEVALUE",
+      "isTemplate": false,
+      "order": "first",
+      "keys": [
+        "SALEVALUE"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "salevalue"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [
+        [
+          "Active",
+          2,
+          100,
+          null,
+          null,
+          0
+        ]
+      ],
+      "statementErrors": 0,
+      "units": 2,
+      "market": 0,
+      "reloadUnits": 2
+    },
+    {
+      "name": "SALEVALUE",
+      "isTemplate": false,
+      "order": "reverse",
+      "keys": [
+        "SALEVALUE"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "salevalue"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [
+        [
+          "Active",
+          2,
+          100,
+          null,
+          null,
+          0
+        ]
+      ],
+      "statementErrors": 0,
+      "units": 2,
+      "market": 0,
+      "reloadUnits": 2
+    },
+    {
+      "name": "SALESVALUE",
+      "isTemplate": true,
+      "order": "last",
+      "keys": [
+        "SALESVALUE"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "salesvalue"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "template",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 1,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "SALESVALUE",
+      "isTemplate": true,
+      "order": "first",
+      "keys": [
+        "SALESVALUE"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "salesvalue"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "template",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 1,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "SALESVALUE",
+      "isTemplate": true,
+      "order": "reverse",
+      "keys": [
+        "SALESVALUE"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "salesvalue"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "template",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 1,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "SALESVALUE",
+      "isTemplate": false,
+      "order": "last",
+      "keys": [
+        "SALESVALUE"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "salesvalue"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [
+        [
+          "Active",
+          2,
+          100,
+          null,
+          null,
+          0
+        ]
+      ],
+      "statementErrors": 0,
+      "units": 2,
+      "market": 0,
+      "reloadUnits": 2
+    },
+    {
+      "name": "SALESVALUE",
+      "isTemplate": false,
+      "order": "first",
+      "keys": [
+        "SALESVALUE"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "salesvalue"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [
+        [
+          "Active",
+          2,
+          100,
+          null,
+          null,
+          0
+        ]
+      ],
+      "statementErrors": 0,
+      "units": 2,
+      "market": 0,
+      "reloadUnits": 2
+    },
+    {
+      "name": "SALESVALUE",
+      "isTemplate": false,
+      "order": "reverse",
+      "keys": [
+        "SALESVALUE"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "salesvalue"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [
+        [
+          "Active",
+          2,
+          100,
+          null,
+          null,
+          0
+        ]
+      ],
+      "statementErrors": 0,
+      "units": 2,
+      "market": 0,
+      "reloadUnits": 2
+    },
+    {
+      "name": "SOLDVALUE",
+      "isTemplate": true,
+      "order": "last",
+      "keys": [
+        "SOLDVALUE"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "soldvalue"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "template",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 1,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "SOLDVALUE",
+      "isTemplate": true,
+      "order": "first",
+      "keys": [
+        "SOLDVALUE"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "soldvalue"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "template",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 1,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "SOLDVALUE",
+      "isTemplate": true,
+      "order": "reverse",
+      "keys": [
+        "SOLDVALUE"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "soldvalue"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "template",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 1,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "SOLDVALUE",
+      "isTemplate": false,
+      "order": "last",
+      "keys": [
+        "SOLDVALUE"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "soldvalue"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [
+        [
+          "Active",
+          2,
+          100,
+          null,
+          null,
+          0
+        ]
+      ],
+      "statementErrors": 0,
+      "units": 2,
+      "market": 0,
+      "reloadUnits": 2
+    },
+    {
+      "name": "SOLDVALUE",
+      "isTemplate": false,
+      "order": "first",
+      "keys": [
+        "SOLDVALUE"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "soldvalue"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [
+        [
+          "Active",
+          2,
+          100,
+          null,
+          null,
+          0
+        ]
+      ],
+      "statementErrors": 0,
+      "units": 2,
+      "market": 0,
+      "reloadUnits": 2
+    },
+    {
+      "name": "SOLDVALUE",
+      "isTemplate": false,
+      "order": "reverse",
+      "keys": [
+        "SOLDVALUE"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "soldvalue"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [
+        [
+          "Active",
+          2,
+          100,
+          null,
+          null,
+          0
+        ]
+      ],
+      "statementErrors": 0,
+      "units": 2,
+      "market": 0,
+      "reloadUnits": 2
+    },
+    {
+      "name": "SELLVALUE",
+      "isTemplate": true,
+      "order": "last",
+      "keys": [
+        "SELLVALUE"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "sellvalue"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "template",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 1,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "SELLVALUE",
+      "isTemplate": true,
+      "order": "first",
+      "keys": [
+        "SELLVALUE"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "sellvalue"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "template",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 1,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "SELLVALUE",
+      "isTemplate": true,
+      "order": "reverse",
+      "keys": [
+        "SELLVALUE"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "sellvalue"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "template",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 1,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "SELLVALUE",
+      "isTemplate": false,
+      "order": "last",
+      "keys": [
+        "SELLVALUE"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "sellvalue"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [
+        [
+          "Active",
+          2,
+          100,
+          null,
+          null,
+          0
+        ]
+      ],
+      "statementErrors": 0,
+      "units": 2,
+      "market": 0,
+      "reloadUnits": 2
+    },
+    {
+      "name": "SELLVALUE",
+      "isTemplate": false,
+      "order": "first",
+      "keys": [
+        "SELLVALUE"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "sellvalue"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [
+        [
+          "Active",
+          2,
+          100,
+          null,
+          null,
+          0
+        ]
+      ],
+      "statementErrors": 0,
+      "units": 2,
+      "market": 0,
+      "reloadUnits": 2
+    },
+    {
+      "name": "SELLVALUE",
+      "isTemplate": false,
+      "order": "reverse",
+      "keys": [
+        "SELLVALUE"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "sellvalue"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [
+        [
+          "Active",
+          2,
+          100,
+          null,
+          null,
+          0
+        ]
+      ],
+      "statementErrors": 0,
+      "units": 2,
+      "market": 0,
+      "reloadUnits": 2
+    },
+    {
+      "name": "sale_value",
+      "isTemplate": true,
+      "order": "last",
+      "keys": [
+        "sale_value"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "sale value"
+      ],
+      "mapping": [
+        "sellValue"
+      ],
+      "route": "ambiguous",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "sale_value",
+      "isTemplate": true,
+      "order": "first",
+      "keys": [
+        "sale_value"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "sale value"
+      ],
+      "mapping": [
+        "sellValue"
+      ],
+      "route": "ambiguous",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "sale_value",
+      "isTemplate": true,
+      "order": "reverse",
+      "keys": [
+        "sale_value"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "sale value"
+      ],
+      "mapping": [
+        "sellValue"
+      ],
+      "route": "ambiguous",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "sale_value",
+      "isTemplate": false,
+      "order": "last",
+      "keys": [
+        "sale_value"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "sale value"
+      ],
+      "mapping": [
+        "sellValue"
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [
+        [
+          "Sold Loss",
+          2,
+          100,
+          95,
+          190,
+          0
+        ]
+      ],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "sale_value",
+      "isTemplate": false,
+      "order": "first",
+      "keys": [
+        "sale_value"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "sale value"
+      ],
+      "mapping": [
+        "sellValue"
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [
+        [
+          "Sold Loss",
+          2,
+          100,
+          95,
+          190,
+          0
+        ]
+      ],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "sale_value",
+      "isTemplate": false,
+      "order": "reverse",
+      "keys": [
+        "sale_value"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "sale value"
+      ],
+      "mapping": [
+        "sellValue"
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [
+        [
+          "Sold Loss",
+          2,
+          100,
+          95,
+          190,
+          0
+        ]
+      ],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "sales_value",
+      "isTemplate": true,
+      "order": "last",
+      "keys": [
+        "sales_value"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "sales value"
+      ],
+      "mapping": [
+        "sellValue"
+      ],
+      "route": "ambiguous",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "sales_value",
+      "isTemplate": true,
+      "order": "first",
+      "keys": [
+        "sales_value"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "sales value"
+      ],
+      "mapping": [
+        "sellValue"
+      ],
+      "route": "ambiguous",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "sales_value",
+      "isTemplate": true,
+      "order": "reverse",
+      "keys": [
+        "sales_value"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "sales value"
+      ],
+      "mapping": [
+        "sellValue"
+      ],
+      "route": "ambiguous",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "sales_value",
+      "isTemplate": false,
+      "order": "last",
+      "keys": [
+        "sales_value"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "sales value"
+      ],
+      "mapping": [
+        "sellValue"
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [
+        [
+          "Sold Loss",
+          2,
+          100,
+          95,
+          190,
+          0
+        ]
+      ],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "sales_value",
+      "isTemplate": false,
+      "order": "first",
+      "keys": [
+        "sales_value"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "sales value"
+      ],
+      "mapping": [
+        "sellValue"
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [
+        [
+          "Sold Loss",
+          2,
+          100,
+          95,
+          190,
+          0
+        ]
+      ],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "sales_value",
+      "isTemplate": false,
+      "order": "reverse",
+      "keys": [
+        "sales_value"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "sales value"
+      ],
+      "mapping": [
+        "sellValue"
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [
+        [
+          "Sold Loss",
+          2,
+          100,
+          95,
+          190,
+          0
+        ]
+      ],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "sold_value",
+      "isTemplate": true,
+      "order": "last",
+      "keys": [
+        "sold_value"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "sold value"
+      ],
+      "mapping": [
+        "sellValue"
+      ],
+      "route": "ambiguous",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "sold_value",
+      "isTemplate": true,
+      "order": "first",
+      "keys": [
+        "sold_value"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "sold value"
+      ],
+      "mapping": [
+        "sellValue"
+      ],
+      "route": "ambiguous",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "sold_value",
+      "isTemplate": true,
+      "order": "reverse",
+      "keys": [
+        "sold_value"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "sold value"
+      ],
+      "mapping": [
+        "sellValue"
+      ],
+      "route": "ambiguous",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "sold_value",
+      "isTemplate": false,
+      "order": "last",
+      "keys": [
+        "sold_value"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "sold value"
+      ],
+      "mapping": [
+        "sellValue"
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [
+        [
+          "Sold Loss",
+          2,
+          100,
+          95,
+          190,
+          0
+        ]
+      ],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "sold_value",
+      "isTemplate": false,
+      "order": "first",
+      "keys": [
+        "sold_value"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "sold value"
+      ],
+      "mapping": [
+        "sellValue"
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [
+        [
+          "Sold Loss",
+          2,
+          100,
+          95,
+          190,
+          0
+        ]
+      ],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "sold_value",
+      "isTemplate": false,
+      "order": "reverse",
+      "keys": [
+        "sold_value"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "sold value"
+      ],
+      "mapping": [
+        "sellValue"
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [
+        [
+          "Sold Loss",
+          2,
+          100,
+          95,
+          190,
+          0
+        ]
+      ],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "sell_value",
+      "isTemplate": true,
+      "order": "last",
+      "keys": [
+        "sell_value"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "sell value"
+      ],
+      "mapping": [
+        "sellValue"
+      ],
+      "route": "ambiguous",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "sell_value",
+      "isTemplate": true,
+      "order": "first",
+      "keys": [
+        "sell_value"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "sell value"
+      ],
+      "mapping": [
+        "sellValue"
+      ],
+      "route": "ambiguous",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "sell_value",
+      "isTemplate": true,
+      "order": "reverse",
+      "keys": [
+        "sell_value"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "sell value"
+      ],
+      "mapping": [
+        "sellValue"
+      ],
+      "route": "ambiguous",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "sell_value",
+      "isTemplate": false,
+      "order": "last",
+      "keys": [
+        "sell_value"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "sell value"
+      ],
+      "mapping": [
+        "sellValue"
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [
+        [
+          "Sold Loss",
+          2,
+          100,
+          95,
+          190,
+          0
+        ]
+      ],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "sell_value",
+      "isTemplate": false,
+      "order": "first",
+      "keys": [
+        "sell_value"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "sell value"
+      ],
+      "mapping": [
+        "sellValue"
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [
+        [
+          "Sold Loss",
+          2,
+          100,
+          95,
+          190,
+          0
+        ]
+      ],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "sell_value",
+      "isTemplate": false,
+      "order": "reverse",
+      "keys": [
+        "sell_value"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "sell value"
+      ],
+      "mapping": [
+        "sellValue"
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [
+        [
+          "Sold Loss",
+          2,
+          100,
+          95,
+          190,
+          0
+        ]
+      ],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Sale Amount",
+      "isTemplate": true,
+      "order": "last",
+      "keys": [
+        "Sale Amount"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "sale amount"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "ambiguous",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 1,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Sale Amount",
+      "isTemplate": true,
+      "order": "first",
+      "keys": [
+        "Sale Amount"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "sale amount"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "ambiguous",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 1,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Sale Amount",
+      "isTemplate": true,
+      "order": "reverse",
+      "keys": [
+        "Sale Amount"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "sale amount"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "ambiguous",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 1,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Sale Amount",
+      "isTemplate": false,
+      "order": "last",
+      "keys": [
+        "Sale Amount"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "sale amount"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 1,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Sale Amount",
+      "isTemplate": false,
+      "order": "first",
+      "keys": [
+        "Sale Amount"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "sale amount"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 1,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Sale Amount",
+      "isTemplate": false,
+      "order": "reverse",
+      "keys": [
+        "Sale Amount"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "sale amount"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 1,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Sales Amount",
+      "isTemplate": true,
+      "order": "last",
+      "keys": [
+        "Sales Amount"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "sales amount"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "ambiguous",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 1,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Sales Amount",
+      "isTemplate": true,
+      "order": "first",
+      "keys": [
+        "Sales Amount"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "sales amount"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "ambiguous",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 1,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Sales Amount",
+      "isTemplate": true,
+      "order": "reverse",
+      "keys": [
+        "Sales Amount"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "sales amount"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "ambiguous",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 1,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Sales Amount",
+      "isTemplate": false,
+      "order": "last",
+      "keys": [
+        "Sales Amount"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "sales amount"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 1,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Sales Amount",
+      "isTemplate": false,
+      "order": "first",
+      "keys": [
+        "Sales Amount"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "sales amount"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 1,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Sales Amount",
+      "isTemplate": false,
+      "order": "reverse",
+      "keys": [
+        "Sales Amount"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "sales amount"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 1,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Sold Amount",
+      "isTemplate": true,
+      "order": "last",
+      "keys": [
+        "Sold Amount"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "sold amount"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "ambiguous",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 1,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Sold Amount",
+      "isTemplate": true,
+      "order": "first",
+      "keys": [
+        "Sold Amount"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "sold amount"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "ambiguous",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 1,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Sold Amount",
+      "isTemplate": true,
+      "order": "reverse",
+      "keys": [
+        "Sold Amount"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "sold amount"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "ambiguous",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 1,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Sold Amount",
+      "isTemplate": false,
+      "order": "last",
+      "keys": [
+        "Sold Amount"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "sold amount"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 1,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Sold Amount",
+      "isTemplate": false,
+      "order": "first",
+      "keys": [
+        "Sold Amount"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "sold amount"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 1,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Sold Amount",
+      "isTemplate": false,
+      "order": "reverse",
+      "keys": [
+        "Sold Amount"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "sold amount"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 1,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Amount Sold",
+      "isTemplate": true,
+      "order": "last",
+      "keys": [
+        "Amount Sold"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "amount sold"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "ambiguous",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 1,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Amount Sold",
+      "isTemplate": true,
+      "order": "first",
+      "keys": [
+        "Amount Sold"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "amount sold"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "ambiguous",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 1,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Amount Sold",
+      "isTemplate": true,
+      "order": "reverse",
+      "keys": [
+        "Amount Sold"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "amount sold"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "ambiguous",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 1,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Amount Sold",
+      "isTemplate": false,
+      "order": "last",
+      "keys": [
+        "Amount Sold"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "amount sold"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 1,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Amount Sold",
+      "isTemplate": false,
+      "order": "first",
+      "keys": [
+        "Amount Sold"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "amount sold"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 1,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Amount Sold",
+      "isTemplate": false,
+      "order": "reverse",
+      "keys": [
+        "Amount Sold"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "amount sold"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 1,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Quantity Sold",
+      "isTemplate": true,
+      "order": "last",
+      "keys": [
+        "Quantity Sold"
+      ],
+      "vals": [
+        2
+      ],
+      "override": {},
+      "normalized": [
+        "quantity sold"
+      ],
+      "mapping": [
+        "sellQuantity"
+      ],
+      "route": "ambiguous",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Quantity Sold",
+      "isTemplate": true,
+      "order": "first",
+      "keys": [
+        "Quantity Sold"
+      ],
+      "vals": [
+        2
+      ],
+      "override": {},
+      "normalized": [
+        "quantity sold"
+      ],
+      "mapping": [
+        "sellQuantity"
+      ],
+      "route": "ambiguous",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Quantity Sold",
+      "isTemplate": true,
+      "order": "reverse",
+      "keys": [
+        "Quantity Sold"
+      ],
+      "vals": [
+        2
+      ],
+      "override": {},
+      "normalized": [
+        "quantity sold"
+      ],
+      "mapping": [
+        "sellQuantity"
+      ],
+      "route": "ambiguous",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Quantity Sold",
+      "isTemplate": false,
+      "order": "last",
+      "keys": [
+        "Quantity Sold"
+      ],
+      "vals": [
+        2
+      ],
+      "override": {},
+      "normalized": [
+        "quantity sold"
+      ],
+      "mapping": [
+        "sellQuantity"
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Quantity Sold",
+      "isTemplate": false,
+      "order": "first",
+      "keys": [
+        "Quantity Sold"
+      ],
+      "vals": [
+        2
+      ],
+      "override": {},
+      "normalized": [
+        "quantity sold"
+      ],
+      "mapping": [
+        "sellQuantity"
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Quantity Sold",
+      "isTemplate": false,
+      "order": "reverse",
+      "keys": [
+        "Quantity Sold"
+      ],
+      "vals": [
+        2
+      ],
+      "override": {},
+      "normalized": [
+        "quantity sold"
+      ],
+      "mapping": [
+        "sellQuantity"
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Sell Quantity",
+      "isTemplate": true,
+      "order": "last",
+      "keys": [
+        "Sell Quantity"
+      ],
+      "vals": [
+        2
+      ],
+      "override": {},
+      "normalized": [
+        "sell quantity"
+      ],
+      "mapping": [
+        "sellQuantity"
+      ],
+      "route": "ambiguous",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Sell Quantity",
+      "isTemplate": true,
+      "order": "first",
+      "keys": [
+        "Sell Quantity"
+      ],
+      "vals": [
+        2
+      ],
+      "override": {},
+      "normalized": [
+        "sell quantity"
+      ],
+      "mapping": [
+        "sellQuantity"
+      ],
+      "route": "ambiguous",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Sell Quantity",
+      "isTemplate": true,
+      "order": "reverse",
+      "keys": [
+        "Sell Quantity"
+      ],
+      "vals": [
+        2
+      ],
+      "override": {},
+      "normalized": [
+        "sell quantity"
+      ],
+      "mapping": [
+        "sellQuantity"
+      ],
+      "route": "ambiguous",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Sell Quantity",
+      "isTemplate": false,
+      "order": "last",
+      "keys": [
+        "Sell Quantity"
+      ],
+      "vals": [
+        2
+      ],
+      "override": {},
+      "normalized": [
+        "sell quantity"
+      ],
+      "mapping": [
+        "sellQuantity"
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Sell Quantity",
+      "isTemplate": false,
+      "order": "first",
+      "keys": [
+        "Sell Quantity"
+      ],
+      "vals": [
+        2
+      ],
+      "override": {},
+      "normalized": [
+        "sell quantity"
+      ],
+      "mapping": [
+        "sellQuantity"
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Sell Quantity",
+      "isTemplate": false,
+      "order": "reverse",
+      "keys": [
+        "Sell Quantity"
+      ],
+      "vals": [
+        2
+      ],
+      "override": {},
+      "normalized": [
+        "sell quantity"
+      ],
+      "mapping": [
+        "sellQuantity"
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Sold Quantity",
+      "isTemplate": true,
+      "order": "last",
+      "keys": [
+        "Sold Quantity"
+      ],
+      "vals": [
+        2
+      ],
+      "override": {},
+      "normalized": [
+        "sold quantity"
+      ],
+      "mapping": [
+        "sellQuantity"
+      ],
+      "route": "ambiguous",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Sold Quantity",
+      "isTemplate": true,
+      "order": "first",
+      "keys": [
+        "Sold Quantity"
+      ],
+      "vals": [
+        2
+      ],
+      "override": {},
+      "normalized": [
+        "sold quantity"
+      ],
+      "mapping": [
+        "sellQuantity"
+      ],
+      "route": "ambiguous",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Sold Quantity",
+      "isTemplate": true,
+      "order": "reverse",
+      "keys": [
+        "Sold Quantity"
+      ],
+      "vals": [
+        2
+      ],
+      "override": {},
+      "normalized": [
+        "sold quantity"
+      ],
+      "mapping": [
+        "sellQuantity"
+      ],
+      "route": "ambiguous",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Sold Quantity",
+      "isTemplate": false,
+      "order": "last",
+      "keys": [
+        "Sold Quantity"
+      ],
+      "vals": [
+        2
+      ],
+      "override": {},
+      "normalized": [
+        "sold quantity"
+      ],
+      "mapping": [
+        "sellQuantity"
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Sold Quantity",
+      "isTemplate": false,
+      "order": "first",
+      "keys": [
+        "Sold Quantity"
+      ],
+      "vals": [
+        2
+      ],
+      "override": {},
+      "normalized": [
+        "sold quantity"
+      ],
+      "mapping": [
+        "sellQuantity"
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Sold Quantity",
+      "isTemplate": false,
+      "order": "reverse",
+      "keys": [
+        "Sold Quantity"
+      ],
+      "vals": [
+        2
+      ],
+      "override": {},
+      "normalized": [
+        "sold quantity"
+      ],
+      "mapping": [
+        "sellQuantity"
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Sale Quantity",
+      "isTemplate": true,
+      "order": "last",
+      "keys": [
+        "Sale Quantity"
+      ],
+      "vals": [
+        2
+      ],
+      "override": {},
+      "normalized": [
+        "sale quantity"
+      ],
+      "mapping": [
+        "sellQuantity"
+      ],
+      "route": "ambiguous",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Sale Quantity",
+      "isTemplate": true,
+      "order": "first",
+      "keys": [
+        "Sale Quantity"
+      ],
+      "vals": [
+        2
+      ],
+      "override": {},
+      "normalized": [
+        "sale quantity"
+      ],
+      "mapping": [
+        "sellQuantity"
+      ],
+      "route": "ambiguous",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Sale Quantity",
+      "isTemplate": true,
+      "order": "reverse",
+      "keys": [
+        "Sale Quantity"
+      ],
+      "vals": [
+        2
+      ],
+      "override": {},
+      "normalized": [
+        "sale quantity"
+      ],
+      "mapping": [
+        "sellQuantity"
+      ],
+      "route": "ambiguous",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Sale Quantity",
+      "isTemplate": false,
+      "order": "last",
+      "keys": [
+        "Sale Quantity"
+      ],
+      "vals": [
+        2
+      ],
+      "override": {},
+      "normalized": [
+        "sale quantity"
+      ],
+      "mapping": [
+        "sellQuantity"
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Sale Quantity",
+      "isTemplate": false,
+      "order": "first",
+      "keys": [
+        "Sale Quantity"
+      ],
+      "vals": [
+        2
+      ],
+      "override": {},
+      "normalized": [
+        "sale quantity"
+      ],
+      "mapping": [
+        "sellQuantity"
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Sale Quantity",
+      "isTemplate": false,
+      "order": "reverse",
+      "keys": [
+        "Sale Quantity"
+      ],
+      "vals": [
+        2
+      ],
+      "override": {},
+      "normalized": [
+        "sale quantity"
+      ],
+      "mapping": [
+        "sellQuantity"
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Quantity Sell",
+      "isTemplate": true,
+      "order": "last",
+      "keys": [
+        "Quantity Sell"
+      ],
+      "vals": [
+        2
+      ],
+      "override": {},
+      "normalized": [
+        "quantity sell"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "ambiguous",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 1,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Quantity Sell",
+      "isTemplate": true,
+      "order": "first",
+      "keys": [
+        "Quantity Sell"
+      ],
+      "vals": [
+        2
+      ],
+      "override": {},
+      "normalized": [
+        "quantity sell"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "ambiguous",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 1,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Quantity Sell",
+      "isTemplate": true,
+      "order": "reverse",
+      "keys": [
+        "Quantity Sell"
+      ],
+      "vals": [
+        2
+      ],
+      "override": {},
+      "normalized": [
+        "quantity sell"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "ambiguous",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 1,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Quantity Sell",
+      "isTemplate": false,
+      "order": "last",
+      "keys": [
+        "Quantity Sell"
+      ],
+      "vals": [
+        2
+      ],
+      "override": {},
+      "normalized": [
+        "quantity sell"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 1,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Quantity Sell",
+      "isTemplate": false,
+      "order": "first",
+      "keys": [
+        "Quantity Sell"
+      ],
+      "vals": [
+        2
+      ],
+      "override": {},
+      "normalized": [
+        "quantity sell"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 1,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Quantity Sell",
+      "isTemplate": false,
+      "order": "reverse",
+      "keys": [
+        "Quantity Sell"
+      ],
+      "vals": [
+        2
+      ],
+      "override": {},
+      "normalized": [
+        "quantity sell"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 1,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Buy Value",
+      "isTemplate": true,
+      "order": "last",
+      "keys": [
+        "Buy Value"
+      ],
+      "vals": [
+        200
+      ],
+      "override": {},
+      "normalized": [
+        "buy value"
+      ],
+      "mapping": [
+        "buyValue"
+      ],
+      "route": "ambiguous",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Buy Value",
+      "isTemplate": true,
+      "order": "first",
+      "keys": [
+        "Buy Value"
+      ],
+      "vals": [
+        200
+      ],
+      "override": {},
+      "normalized": [
+        "buy value"
+      ],
+      "mapping": [
+        "buyValue"
+      ],
+      "route": "ambiguous",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Buy Value",
+      "isTemplate": true,
+      "order": "reverse",
+      "keys": [
+        "Buy Value"
+      ],
+      "vals": [
+        200
+      ],
+      "override": {},
+      "normalized": [
+        "buy value"
+      ],
+      "mapping": [
+        "buyValue"
+      ],
+      "route": "ambiguous",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Buy Value",
+      "isTemplate": false,
+      "order": "last",
+      "keys": [
+        "Buy Value"
+      ],
+      "vals": [
+        200
+      ],
+      "override": {},
+      "normalized": [
+        "buy value"
+      ],
+      "mapping": [
+        "buyValue"
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [
+        [
+          "Active",
+          2,
+          100,
+          null,
+          null,
+          0
+        ]
+      ],
+      "statementErrors": 0,
+      "units": 2,
+      "market": 0,
+      "reloadUnits": 2
+    },
+    {
+      "name": "Buy Value",
+      "isTemplate": false,
+      "order": "first",
+      "keys": [
+        "Buy Value"
+      ],
+      "vals": [
+        200
+      ],
+      "override": {},
+      "normalized": [
+        "buy value"
+      ],
+      "mapping": [
+        "buyValue"
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [
+        [
+          "Active",
+          2,
+          100,
+          null,
+          null,
+          0
+        ]
+      ],
+      "statementErrors": 0,
+      "units": 2,
+      "market": 0,
+      "reloadUnits": 2
+    },
+    {
+      "name": "Buy Value",
+      "isTemplate": false,
+      "order": "reverse",
+      "keys": [
+        "Buy Value"
+      ],
+      "vals": [
+        200
+      ],
+      "override": {},
+      "normalized": [
+        "buy value"
+      ],
+      "mapping": [
+        "buyValue"
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [
+        [
+          "Active",
+          2,
+          100,
+          null,
+          null,
+          0
+        ]
+      ],
+      "statementErrors": 0,
+      "units": 2,
+      "market": 0,
+      "reloadUnits": 2
+    },
+    {
+      "name": "Purchase Value",
+      "isTemplate": true,
+      "order": "last",
+      "keys": [
+        "Purchase Value"
+      ],
+      "vals": [
+        200
+      ],
+      "override": {},
+      "normalized": [
+        "purchase value"
+      ],
+      "mapping": [
+        "buyValue"
+      ],
+      "route": "ambiguous",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Purchase Value",
+      "isTemplate": true,
+      "order": "first",
+      "keys": [
+        "Purchase Value"
+      ],
+      "vals": [
+        200
+      ],
+      "override": {},
+      "normalized": [
+        "purchase value"
+      ],
+      "mapping": [
+        "buyValue"
+      ],
+      "route": "ambiguous",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Purchase Value",
+      "isTemplate": true,
+      "order": "reverse",
+      "keys": [
+        "Purchase Value"
+      ],
+      "vals": [
+        200
+      ],
+      "override": {},
+      "normalized": [
+        "purchase value"
+      ],
+      "mapping": [
+        "buyValue"
+      ],
+      "route": "ambiguous",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Purchase Value",
+      "isTemplate": false,
+      "order": "last",
+      "keys": [
+        "Purchase Value"
+      ],
+      "vals": [
+        200
+      ],
+      "override": {},
+      "normalized": [
+        "purchase value"
+      ],
+      "mapping": [
+        "buyValue"
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [
+        [
+          "Active",
+          2,
+          100,
+          null,
+          null,
+          0
+        ]
+      ],
+      "statementErrors": 0,
+      "units": 2,
+      "market": 0,
+      "reloadUnits": 2
+    },
+    {
+      "name": "Purchase Value",
+      "isTemplate": false,
+      "order": "first",
+      "keys": [
+        "Purchase Value"
+      ],
+      "vals": [
+        200
+      ],
+      "override": {},
+      "normalized": [
+        "purchase value"
+      ],
+      "mapping": [
+        "buyValue"
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [
+        [
+          "Active",
+          2,
+          100,
+          null,
+          null,
+          0
+        ]
+      ],
+      "statementErrors": 0,
+      "units": 2,
+      "market": 0,
+      "reloadUnits": 2
+    },
+    {
+      "name": "Purchase Value",
+      "isTemplate": false,
+      "order": "reverse",
+      "keys": [
+        "Purchase Value"
+      ],
+      "vals": [
+        200
+      ],
+      "override": {},
+      "normalized": [
+        "purchase value"
+      ],
+      "mapping": [
+        "buyValue"
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [
+        [
+          "Active",
+          2,
+          100,
+          null,
+          null,
+          0
+        ]
+      ],
+      "statementErrors": 0,
+      "units": 2,
+      "market": 0,
+      "reloadUnits": 2
+    },
+    {
+      "name": "Buy Quantity",
+      "isTemplate": true,
+      "order": "last",
+      "keys": [
+        "Buy Quantity"
+      ],
+      "vals": [
+        2
+      ],
+      "override": {},
+      "normalized": [
+        "buy quantity"
+      ],
+      "mapping": [
+        "buyQuantity"
+      ],
+      "route": "ambiguous",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Buy Quantity",
+      "isTemplate": true,
+      "order": "first",
+      "keys": [
+        "Buy Quantity"
+      ],
+      "vals": [
+        2
+      ],
+      "override": {},
+      "normalized": [
+        "buy quantity"
+      ],
+      "mapping": [
+        "buyQuantity"
+      ],
+      "route": "ambiguous",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Buy Quantity",
+      "isTemplate": true,
+      "order": "reverse",
+      "keys": [
+        "Buy Quantity"
+      ],
+      "vals": [
+        2
+      ],
+      "override": {},
+      "normalized": [
+        "buy quantity"
+      ],
+      "mapping": [
+        "buyQuantity"
+      ],
+      "route": "ambiguous",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Buy Quantity",
+      "isTemplate": false,
+      "order": "last",
+      "keys": [
+        "Buy Quantity"
+      ],
+      "vals": [
+        2
+      ],
+      "override": {},
+      "normalized": [
+        "buy quantity"
+      ],
+      "mapping": [
+        "buyQuantity"
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [
+        [
+          "Active",
+          2,
+          100,
+          null,
+          null,
+          0
+        ]
+      ],
+      "statementErrors": 0,
+      "units": 2,
+      "market": 0,
+      "reloadUnits": 2
+    },
+    {
+      "name": "Buy Quantity",
+      "isTemplate": false,
+      "order": "first",
+      "keys": [
+        "Buy Quantity"
+      ],
+      "vals": [
+        2
+      ],
+      "override": {},
+      "normalized": [
+        "buy quantity"
+      ],
+      "mapping": [
+        "buyQuantity"
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [
+        [
+          "Active",
+          2,
+          100,
+          null,
+          null,
+          0
+        ]
+      ],
+      "statementErrors": 0,
+      "units": 2,
+      "market": 0,
+      "reloadUnits": 2
+    },
+    {
+      "name": "Buy Quantity",
+      "isTemplate": false,
+      "order": "reverse",
+      "keys": [
+        "Buy Quantity"
+      ],
+      "vals": [
+        2
+      ],
+      "override": {},
+      "normalized": [
+        "buy quantity"
+      ],
+      "mapping": [
+        "buyQuantity"
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [
+        [
+          "Active",
+          2,
+          100,
+          null,
+          null,
+          0
+        ]
+      ],
+      "statementErrors": 0,
+      "units": 2,
+      "market": 0,
+      "reloadUnits": 2
+    },
+    {
+      "name": "Purchase Quantity",
+      "isTemplate": true,
+      "order": "last",
+      "keys": [
+        "Purchase Quantity"
+      ],
+      "vals": [
+        2
+      ],
+      "override": {},
+      "normalized": [
+        "purchase quantity"
+      ],
+      "mapping": [
+        "buyQuantity"
+      ],
+      "route": "ambiguous",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Purchase Quantity",
+      "isTemplate": true,
+      "order": "first",
+      "keys": [
+        "Purchase Quantity"
+      ],
+      "vals": [
+        2
+      ],
+      "override": {},
+      "normalized": [
+        "purchase quantity"
+      ],
+      "mapping": [
+        "buyQuantity"
+      ],
+      "route": "ambiguous",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Purchase Quantity",
+      "isTemplate": true,
+      "order": "reverse",
+      "keys": [
+        "Purchase Quantity"
+      ],
+      "vals": [
+        2
+      ],
+      "override": {},
+      "normalized": [
+        "purchase quantity"
+      ],
+      "mapping": [
+        "buyQuantity"
+      ],
+      "route": "ambiguous",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Purchase Quantity",
+      "isTemplate": false,
+      "order": "last",
+      "keys": [
+        "Purchase Quantity"
+      ],
+      "vals": [
+        2
+      ],
+      "override": {},
+      "normalized": [
+        "purchase quantity"
+      ],
+      "mapping": [
+        "buyQuantity"
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [
+        [
+          "Active",
+          2,
+          100,
+          null,
+          null,
+          0
+        ]
+      ],
+      "statementErrors": 0,
+      "units": 2,
+      "market": 0,
+      "reloadUnits": 2
+    },
+    {
+      "name": "Purchase Quantity",
+      "isTemplate": false,
+      "order": "first",
+      "keys": [
+        "Purchase Quantity"
+      ],
+      "vals": [
+        2
+      ],
+      "override": {},
+      "normalized": [
+        "purchase quantity"
+      ],
+      "mapping": [
+        "buyQuantity"
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [
+        [
+          "Active",
+          2,
+          100,
+          null,
+          null,
+          0
+        ]
+      ],
+      "statementErrors": 0,
+      "units": 2,
+      "market": 0,
+      "reloadUnits": 2
+    },
+    {
+      "name": "Purchase Quantity",
+      "isTemplate": false,
+      "order": "reverse",
+      "keys": [
+        "Purchase Quantity"
+      ],
+      "vals": [
+        2
+      ],
+      "override": {},
+      "normalized": [
+        "purchase quantity"
+      ],
+      "mapping": [
+        "buyQuantity"
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [
+        [
+          "Active",
+          2,
+          100,
+          null,
+          null,
+          0
+        ]
+      ],
+      "statementErrors": 0,
+      "units": 2,
+      "market": 0,
+      "reloadUnits": 2
+    },
+    {
+      "name": "Transaction Type",
+      "isTemplate": true,
+      "order": "last",
+      "keys": [
+        "Transaction Type"
+      ],
+      "vals": [
+        "Sell"
+      ],
+      "override": {},
+      "normalized": [
+        "transaction type"
+      ],
+      "mapping": [
+        "direction"
+      ],
+      "route": "ambiguous",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 1,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Transaction Type",
+      "isTemplate": true,
+      "order": "first",
+      "keys": [
+        "Transaction Type"
+      ],
+      "vals": [
+        "Sell"
+      ],
+      "override": {},
+      "normalized": [
+        "transaction type"
+      ],
+      "mapping": [
+        "direction"
+      ],
+      "route": "ambiguous",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 1,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Transaction Type",
+      "isTemplate": true,
+      "order": "reverse",
+      "keys": [
+        "Transaction Type"
+      ],
+      "vals": [
+        "Sell"
+      ],
+      "override": {},
+      "normalized": [
+        "transaction type"
+      ],
+      "mapping": [
+        "direction"
+      ],
+      "route": "ambiguous",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 1,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Transaction Type",
+      "isTemplate": false,
+      "order": "last",
+      "keys": [
+        "Transaction Type"
+      ],
+      "vals": [
+        "Sell"
+      ],
+      "override": {},
+      "normalized": [
+        "transaction type"
+      ],
+      "mapping": [
+        "direction"
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Transaction Type",
+      "isTemplate": false,
+      "order": "first",
+      "keys": [
+        "Transaction Type"
+      ],
+      "vals": [
+        "Sell"
+      ],
+      "override": {},
+      "normalized": [
+        "transaction type"
+      ],
+      "mapping": [
+        "direction"
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Transaction Type",
+      "isTemplate": false,
+      "order": "reverse",
+      "keys": [
+        "Transaction Type"
+      ],
+      "vals": [
+        "Sell"
+      ],
+      "override": {},
+      "normalized": [
+        "transaction type"
+      ],
+      "mapping": [
+        "direction"
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Trade Type",
+      "isTemplate": true,
+      "order": "last",
+      "keys": [
+        "Trade Type"
+      ],
+      "vals": [
+        "Sell"
+      ],
+      "override": {},
+      "normalized": [
+        "trade type"
+      ],
+      "mapping": [
+        "direction"
+      ],
+      "route": "ambiguous",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 1,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Trade Type",
+      "isTemplate": true,
+      "order": "first",
+      "keys": [
+        "Trade Type"
+      ],
+      "vals": [
+        "Sell"
+      ],
+      "override": {},
+      "normalized": [
+        "trade type"
+      ],
+      "mapping": [
+        "direction"
+      ],
+      "route": "ambiguous",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 1,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Trade Type",
+      "isTemplate": true,
+      "order": "reverse",
+      "keys": [
+        "Trade Type"
+      ],
+      "vals": [
+        "Sell"
+      ],
+      "override": {},
+      "normalized": [
+        "trade type"
+      ],
+      "mapping": [
+        "direction"
+      ],
+      "route": "ambiguous",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 1,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Trade Type",
+      "isTemplate": false,
+      "order": "last",
+      "keys": [
+        "Trade Type"
+      ],
+      "vals": [
+        "Sell"
+      ],
+      "override": {},
+      "normalized": [
+        "trade type"
+      ],
+      "mapping": [
+        "direction"
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Trade Type",
+      "isTemplate": false,
+      "order": "first",
+      "keys": [
+        "Trade Type"
+      ],
+      "vals": [
+        "Sell"
+      ],
+      "override": {},
+      "normalized": [
+        "trade type"
+      ],
+      "mapping": [
+        "direction"
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Trade Type",
+      "isTemplate": false,
+      "order": "reverse",
+      "keys": [
+        "Trade Type"
+      ],
+      "vals": [
+        "Sell"
+      ],
+      "override": {},
+      "normalized": [
+        "trade type"
+      ],
+      "mapping": [
+        "direction"
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Action",
+      "isTemplate": true,
+      "order": "last",
+      "keys": [
+        "Action"
+      ],
+      "vals": [
+        "Sell"
+      ],
+      "override": {},
+      "normalized": [
+        "action"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "template",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 1,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Action",
+      "isTemplate": true,
+      "order": "first",
+      "keys": [
+        "Action"
+      ],
+      "vals": [
+        "Sell"
+      ],
+      "override": {},
+      "normalized": [
+        "action"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "template",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 1,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Action",
+      "isTemplate": true,
+      "order": "reverse",
+      "keys": [
+        "Action"
+      ],
+      "vals": [
+        "Sell"
+      ],
+      "override": {},
+      "normalized": [
+        "action"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "template",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 1,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Action",
+      "isTemplate": false,
+      "order": "last",
+      "keys": [
+        "Action"
+      ],
+      "vals": [
+        "Sell"
+      ],
+      "override": {},
+      "normalized": [
+        "action"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [
+        [
+          "Active",
+          2,
+          100,
+          null,
+          null,
+          0
+        ]
+      ],
+      "statementErrors": 0,
+      "units": 2,
+      "market": 0,
+      "reloadUnits": 2
+    },
+    {
+      "name": "Action",
+      "isTemplate": false,
+      "order": "first",
+      "keys": [
+        "Action"
+      ],
+      "vals": [
+        "Sell"
+      ],
+      "override": {},
+      "normalized": [
+        "action"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [
+        [
+          "Active",
+          2,
+          100,
+          null,
+          null,
+          0
+        ]
+      ],
+      "statementErrors": 0,
+      "units": 2,
+      "market": 0,
+      "reloadUnits": 2
+    },
+    {
+      "name": "Action",
+      "isTemplate": false,
+      "order": "reverse",
+      "keys": [
+        "Action"
+      ],
+      "vals": [
+        "Sell"
+      ],
+      "override": {},
+      "normalized": [
+        "action"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [
+        [
+          "Active",
+          2,
+          100,
+          null,
+          null,
+          0
+        ]
+      ],
+      "statementErrors": 0,
+      "units": 2,
+      "market": 0,
+      "reloadUnits": 2
+    },
+    {
+      "name": "Side",
+      "isTemplate": true,
+      "order": "last",
+      "keys": [
+        "Side"
+      ],
+      "vals": [
+        "Sell"
+      ],
+      "override": {},
+      "normalized": [
+        "side"
+      ],
+      "mapping": [
+        "direction"
+      ],
+      "route": "ambiguous",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 1,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Side",
+      "isTemplate": true,
+      "order": "first",
+      "keys": [
+        "Side"
+      ],
+      "vals": [
+        "Sell"
+      ],
+      "override": {},
+      "normalized": [
+        "side"
+      ],
+      "mapping": [
+        "direction"
+      ],
+      "route": "ambiguous",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 1,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Side",
+      "isTemplate": true,
+      "order": "reverse",
+      "keys": [
+        "Side"
+      ],
+      "vals": [
+        "Sell"
+      ],
+      "override": {},
+      "normalized": [
+        "side"
+      ],
+      "mapping": [
+        "direction"
+      ],
+      "route": "ambiguous",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 1,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Side",
+      "isTemplate": false,
+      "order": "last",
+      "keys": [
+        "Side"
+      ],
+      "vals": [
+        "Sell"
+      ],
+      "override": {},
+      "normalized": [
+        "side"
+      ],
+      "mapping": [
+        "direction"
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Side",
+      "isTemplate": false,
+      "order": "first",
+      "keys": [
+        "Side"
+      ],
+      "vals": [
+        "Sell"
+      ],
+      "override": {},
+      "normalized": [
+        "side"
+      ],
+      "mapping": [
+        "direction"
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Side",
+      "isTemplate": false,
+      "order": "reverse",
+      "keys": [
+        "Side"
+      ],
+      "vals": [
+        "Sell"
+      ],
+      "override": {},
+      "normalized": [
+        "side"
+      ],
+      "mapping": [
+        "direction"
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Sale.Value",
+      "isTemplate": true,
+      "order": "last",
+      "keys": [
+        "Sale.Value"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "sale value"
+      ],
+      "mapping": [
+        "sellValue"
+      ],
+      "route": "ambiguous",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Sale.Value",
+      "isTemplate": true,
+      "order": "first",
+      "keys": [
+        "Sale.Value"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "sale value"
+      ],
+      "mapping": [
+        "sellValue"
+      ],
+      "route": "ambiguous",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Sale.Value",
+      "isTemplate": true,
+      "order": "reverse",
+      "keys": [
+        "Sale.Value"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "sale value"
+      ],
+      "mapping": [
+        "sellValue"
+      ],
+      "route": "ambiguous",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Sale.Value",
+      "isTemplate": false,
+      "order": "last",
+      "keys": [
+        "Sale.Value"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "sale value"
+      ],
+      "mapping": [
+        "sellValue"
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [
+        [
+          "Sold Loss",
+          2,
+          100,
+          95,
+          190,
+          0
+        ]
+      ],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Sale.Value",
+      "isTemplate": false,
+      "order": "first",
+      "keys": [
+        "Sale.Value"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "sale value"
+      ],
+      "mapping": [
+        "sellValue"
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [
+        [
+          "Sold Loss",
+          2,
+          100,
+          95,
+          190,
+          0
+        ]
+      ],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Sale.Value",
+      "isTemplate": false,
+      "order": "reverse",
+      "keys": [
+        "Sale.Value"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "sale value"
+      ],
+      "mapping": [
+        "sellValue"
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [
+        [
+          "Sold Loss",
+          2,
+          100,
+          95,
+          190,
+          0
+        ]
+      ],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Sale-Value",
+      "isTemplate": true,
+      "order": "last",
+      "keys": [
+        "Sale-Value"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "sale value"
+      ],
+      "mapping": [
+        "sellValue"
+      ],
+      "route": "ambiguous",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Sale-Value",
+      "isTemplate": true,
+      "order": "first",
+      "keys": [
+        "Sale-Value"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "sale value"
+      ],
+      "mapping": [
+        "sellValue"
+      ],
+      "route": "ambiguous",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Sale-Value",
+      "isTemplate": true,
+      "order": "reverse",
+      "keys": [
+        "Sale-Value"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "sale value"
+      ],
+      "mapping": [
+        "sellValue"
+      ],
+      "route": "ambiguous",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Sale-Value",
+      "isTemplate": false,
+      "order": "last",
+      "keys": [
+        "Sale-Value"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "sale value"
+      ],
+      "mapping": [
+        "sellValue"
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [
+        [
+          "Sold Loss",
+          2,
+          100,
+          95,
+          190,
+          0
+        ]
+      ],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Sale-Value",
+      "isTemplate": false,
+      "order": "first",
+      "keys": [
+        "Sale-Value"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "sale value"
+      ],
+      "mapping": [
+        "sellValue"
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [
+        [
+          "Sold Loss",
+          2,
+          100,
+          95,
+          190,
+          0
+        ]
+      ],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Sale-Value",
+      "isTemplate": false,
+      "order": "reverse",
+      "keys": [
+        "Sale-Value"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "sale value"
+      ],
+      "mapping": [
+        "sellValue"
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [
+        [
+          "Sold Loss",
+          2,
+          100,
+          95,
+          190,
+          0
+        ]
+      ],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Sale/Value",
+      "isTemplate": true,
+      "order": "last",
+      "keys": [
+        "Sale/Value"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "sale value"
+      ],
+      "mapping": [
+        "sellValue"
+      ],
+      "route": "ambiguous",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Sale/Value",
+      "isTemplate": true,
+      "order": "first",
+      "keys": [
+        "Sale/Value"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "sale value"
+      ],
+      "mapping": [
+        "sellValue"
+      ],
+      "route": "ambiguous",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Sale/Value",
+      "isTemplate": true,
+      "order": "reverse",
+      "keys": [
+        "Sale/Value"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "sale value"
+      ],
+      "mapping": [
+        "sellValue"
+      ],
+      "route": "ambiguous",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Sale/Value",
+      "isTemplate": false,
+      "order": "last",
+      "keys": [
+        "Sale/Value"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "sale value"
+      ],
+      "mapping": [
+        "sellValue"
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [
+        [
+          "Sold Loss",
+          2,
+          100,
+          95,
+          190,
+          0
+        ]
+      ],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Sale/Value",
+      "isTemplate": false,
+      "order": "first",
+      "keys": [
+        "Sale/Value"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "sale value"
+      ],
+      "mapping": [
+        "sellValue"
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [
+        [
+          "Sold Loss",
+          2,
+          100,
+          95,
+          190,
+          0
+        ]
+      ],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Sale/Value",
+      "isTemplate": false,
+      "order": "reverse",
+      "keys": [
+        "Sale/Value"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "sale value"
+      ],
+      "mapping": [
+        "sellValue"
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [
+        [
+          "Sold Loss",
+          2,
+          100,
+          95,
+          190,
+          0
+        ]
+      ],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": " Sale   Value ",
+      "isTemplate": true,
+      "order": "last",
+      "keys": [
+        " Sale   Value "
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "sale value"
+      ],
+      "mapping": [
+        "sellValue"
+      ],
+      "route": "ambiguous",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": " Sale   Value ",
+      "isTemplate": true,
+      "order": "first",
+      "keys": [
+        " Sale   Value "
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "sale value"
+      ],
+      "mapping": [
+        "sellValue"
+      ],
+      "route": "ambiguous",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": " Sale   Value ",
+      "isTemplate": true,
+      "order": "reverse",
+      "keys": [
+        " Sale   Value "
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "sale value"
+      ],
+      "mapping": [
+        "sellValue"
+      ],
+      "route": "ambiguous",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": " Sale   Value ",
+      "isTemplate": false,
+      "order": "last",
+      "keys": [
+        " Sale   Value "
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "sale value"
+      ],
+      "mapping": [
+        "sellValue"
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [
+        [
+          "Sold Loss",
+          2,
+          100,
+          95,
+          190,
+          0
+        ]
+      ],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": " Sale   Value ",
+      "isTemplate": false,
+      "order": "first",
+      "keys": [
+        " Sale   Value "
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "sale value"
+      ],
+      "mapping": [
+        "sellValue"
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [
+        [
+          "Sold Loss",
+          2,
+          100,
+          95,
+          190,
+          0
+        ]
+      ],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": " Sale   Value ",
+      "isTemplate": false,
+      "order": "reverse",
+      "keys": [
+        " Sale   Value "
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "sale value"
+      ],
+      "mapping": [
+        "sellValue"
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [
+        [
+          "Sold Loss",
+          2,
+          100,
+          95,
+          190,
+          0
+        ]
+      ],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "sale:value",
+      "isTemplate": true,
+      "order": "last",
+      "keys": [
+        "sale:value"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "sale value"
+      ],
+      "mapping": [
+        "sellValue"
+      ],
+      "route": "ambiguous",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "sale:value",
+      "isTemplate": true,
+      "order": "first",
+      "keys": [
+        "sale:value"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "sale value"
+      ],
+      "mapping": [
+        "sellValue"
+      ],
+      "route": "ambiguous",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "sale:value",
+      "isTemplate": true,
+      "order": "reverse",
+      "keys": [
+        "sale:value"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "sale value"
+      ],
+      "mapping": [
+        "sellValue"
+      ],
+      "route": "ambiguous",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "sale:value",
+      "isTemplate": false,
+      "order": "last",
+      "keys": [
+        "sale:value"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "sale value"
+      ],
+      "mapping": [
+        "sellValue"
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [
+        [
+          "Sold Loss",
+          2,
+          100,
+          95,
+          190,
+          0
+        ]
+      ],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "sale:value",
+      "isTemplate": false,
+      "order": "first",
+      "keys": [
+        "sale:value"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "sale value"
+      ],
+      "mapping": [
+        "sellValue"
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [
+        [
+          "Sold Loss",
+          2,
+          100,
+          95,
+          190,
+          0
+        ]
+      ],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "sale:value",
+      "isTemplate": false,
+      "order": "reverse",
+      "keys": [
+        "sale:value"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "sale value"
+      ],
+      "mapping": [
+        "sellValue"
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [
+        [
+          "Sold Loss",
+          2,
+          100,
+          95,
+          190,
+          0
+        ]
+      ],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Sale(Value)",
+      "isTemplate": true,
+      "order": "last",
+      "keys": [
+        "Sale(Value)"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "salevalue"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "template",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 1,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Sale(Value)",
+      "isTemplate": true,
+      "order": "first",
+      "keys": [
+        "Sale(Value)"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "salevalue"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "template",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 1,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Sale(Value)",
+      "isTemplate": true,
+      "order": "reverse",
+      "keys": [
+        "Sale(Value)"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "salevalue"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "template",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 1,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Sale(Value)",
+      "isTemplate": false,
+      "order": "last",
+      "keys": [
+        "Sale(Value)"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "salevalue"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [
+        [
+          "Active",
+          2,
+          100,
+          null,
+          null,
+          0
+        ]
+      ],
+      "statementErrors": 0,
+      "units": 2,
+      "market": 0,
+      "reloadUnits": 2
+    },
+    {
+      "name": "Sale(Value)",
+      "isTemplate": false,
+      "order": "first",
+      "keys": [
+        "Sale(Value)"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "salevalue"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [
+        [
+          "Active",
+          2,
+          100,
+          null,
+          null,
+          0
+        ]
+      ],
+      "statementErrors": 0,
+      "units": 2,
+      "market": 0,
+      "reloadUnits": 2
+    },
+    {
+      "name": "Sale(Value)",
+      "isTemplate": false,
+      "order": "reverse",
+      "keys": [
+        "Sale(Value)"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "salevalue"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [
+        [
+          "Active",
+          2,
+          100,
+          null,
+          null,
+          0
+        ]
+      ],
+      "statementErrors": 0,
+      "units": 2,
+      "market": 0,
+      "reloadUnits": 2
+    },
+    {
+      "name": "Wholesale",
+      "isTemplate": true,
+      "order": "last",
+      "keys": [
+        "Wholesale"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "wholesale"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "template",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 1,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Wholesale",
+      "isTemplate": true,
+      "order": "first",
+      "keys": [
+        "Wholesale"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "wholesale"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "template",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 1,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Wholesale",
+      "isTemplate": true,
+      "order": "reverse",
+      "keys": [
+        "Wholesale"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "wholesale"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "template",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 1,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Wholesale",
+      "isTemplate": false,
+      "order": "last",
+      "keys": [
+        "Wholesale"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "wholesale"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [
+        [
+          "Active",
+          2,
+          100,
+          null,
+          null,
+          0
+        ]
+      ],
+      "statementErrors": 0,
+      "units": 2,
+      "market": 0,
+      "reloadUnits": 2
+    },
+    {
+      "name": "Wholesale",
+      "isTemplate": false,
+      "order": "first",
+      "keys": [
+        "Wholesale"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "wholesale"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [
+        [
+          "Active",
+          2,
+          100,
+          null,
+          null,
+          0
+        ]
+      ],
+      "statementErrors": 0,
+      "units": 2,
+      "market": 0,
+      "reloadUnits": 2
+    },
+    {
+      "name": "Wholesale",
+      "isTemplate": false,
+      "order": "reverse",
+      "keys": [
+        "Wholesale"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "wholesale"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [
+        [
+          "Active",
+          2,
+          100,
+          null,
+          null,
+          0
+        ]
+      ],
+      "statementErrors": 0,
+      "units": 2,
+      "market": 0,
+      "reloadUnits": 2
+    },
+    {
+      "name": "Reseller",
+      "isTemplate": true,
+      "order": "last",
+      "keys": [
+        "Reseller"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "reseller"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "template",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 1,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Reseller",
+      "isTemplate": true,
+      "order": "first",
+      "keys": [
+        "Reseller"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "reseller"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "template",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 1,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Reseller",
+      "isTemplate": true,
+      "order": "reverse",
+      "keys": [
+        "Reseller"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "reseller"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "template",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 1,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Reseller",
+      "isTemplate": false,
+      "order": "last",
+      "keys": [
+        "Reseller"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "reseller"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [
+        [
+          "Active",
+          2,
+          100,
+          null,
+          null,
+          0
+        ]
+      ],
+      "statementErrors": 0,
+      "units": 2,
+      "market": 0,
+      "reloadUnits": 2
+    },
+    {
+      "name": "Reseller",
+      "isTemplate": false,
+      "order": "first",
+      "keys": [
+        "Reseller"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "reseller"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [
+        [
+          "Active",
+          2,
+          100,
+          null,
+          null,
+          0
+        ]
+      ],
+      "statementErrors": 0,
+      "units": 2,
+      "market": 0,
+      "reloadUnits": 2
+    },
+    {
+      "name": "Reseller",
+      "isTemplate": false,
+      "order": "reverse",
+      "keys": [
+        "Reseller"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "reseller"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [
+        [
+          "Active",
+          2,
+          100,
+          null,
+          null,
+          0
+        ]
+      ],
+      "statementErrors": 0,
+      "units": 2,
+      "market": 0,
+      "reloadUnits": 2
+    },
+    {
+      "name": "Sales Tax",
+      "isTemplate": true,
+      "order": "last",
+      "keys": [
+        "Sales Tax"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "sales tax"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "ambiguous",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 1,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Sales Tax",
+      "isTemplate": true,
+      "order": "first",
+      "keys": [
+        "Sales Tax"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "sales tax"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "ambiguous",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 1,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Sales Tax",
+      "isTemplate": true,
+      "order": "reverse",
+      "keys": [
+        "Sales Tax"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "sales tax"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "ambiguous",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 1,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Sales Tax",
+      "isTemplate": false,
+      "order": "last",
+      "keys": [
+        "Sales Tax"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "sales tax"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 1,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Sales Tax",
+      "isTemplate": false,
+      "order": "first",
+      "keys": [
+        "Sales Tax"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "sales tax"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 1,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Sales Tax",
+      "isTemplate": false,
+      "order": "reverse",
+      "keys": [
+        "Sales Tax"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "sales tax"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 1,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Sell Amount",
+      "isTemplate": true,
+      "order": "last",
+      "keys": [
+        "Sell Amount"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "sell amount"
+      ],
+      "mapping": [
+        "sellValue"
+      ],
+      "route": "ambiguous",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Sell Amount",
+      "isTemplate": true,
+      "order": "first",
+      "keys": [
+        "Sell Amount"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "sell amount"
+      ],
+      "mapping": [
+        "sellValue"
+      ],
+      "route": "ambiguous",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Sell Amount",
+      "isTemplate": true,
+      "order": "reverse",
+      "keys": [
+        "Sell Amount"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "sell amount"
+      ],
+      "mapping": [
+        "sellValue"
+      ],
+      "route": "ambiguous",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Sell Amount",
+      "isTemplate": false,
+      "order": "last",
+      "keys": [
+        "Sell Amount"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "sell amount"
+      ],
+      "mapping": [
+        "sellValue"
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [
+        [
+          "Sold Loss",
+          2,
+          100,
+          95,
+          190,
+          0
+        ]
+      ],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Sell Amount",
+      "isTemplate": false,
+      "order": "first",
+      "keys": [
+        "Sell Amount"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "sell amount"
+      ],
+      "mapping": [
+        "sellValue"
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [
+        [
+          "Sold Loss",
+          2,
+          100,
+          95,
+          190,
+          0
+        ]
+      ],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Sell Amount",
+      "isTemplate": false,
+      "order": "reverse",
+      "keys": [
+        "Sell Amount"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "sell amount"
+      ],
+      "mapping": [
+        "sellValue"
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [
+        [
+          "Sold Loss",
+          2,
+          100,
+          95,
+          190,
+          0
+        ]
+      ],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Sale Proceeds",
+      "isTemplate": true,
+      "order": "last",
+      "keys": [
+        "Sale Proceeds"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "sale proceeds"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "ambiguous",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 1,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Sale Proceeds",
+      "isTemplate": true,
+      "order": "first",
+      "keys": [
+        "Sale Proceeds"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "sale proceeds"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "ambiguous",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 1,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Sale Proceeds",
+      "isTemplate": true,
+      "order": "reverse",
+      "keys": [
+        "Sale Proceeds"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "sale proceeds"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "ambiguous",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 1,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Sale Proceeds",
+      "isTemplate": false,
+      "order": "last",
+      "keys": [
+        "Sale Proceeds"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "sale proceeds"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 1,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Sale Proceeds",
+      "isTemplate": false,
+      "order": "first",
+      "keys": [
+        "Sale Proceeds"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "sale proceeds"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 1,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "Sale Proceeds",
+      "isTemplate": false,
+      "order": "reverse",
+      "keys": [
+        "Sale Proceeds"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "sale proceeds"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 1,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "both",
+      "isTemplate": true,
+      "order": "last",
+      "keys": [
+        "Buy Value",
+        "Sale Value"
+      ],
+      "vals": [
+        200,
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "buy value",
+        "sale value"
+      ],
+      "mapping": [
+        "buyValue",
+        "sellValue"
+      ],
+      "route": "ambiguous",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "both",
+      "isTemplate": true,
+      "order": "first",
+      "keys": [
+        "Buy Value",
+        "Sale Value"
+      ],
+      "vals": [
+        200,
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "buy value",
+        "sale value"
+      ],
+      "mapping": [
+        "buyValue",
+        "sellValue"
+      ],
+      "route": "ambiguous",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "both",
+      "isTemplate": true,
+      "order": "reverse",
+      "keys": [
+        "Buy Value",
+        "Sale Value"
+      ],
+      "vals": [
+        200,
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "buy value",
+        "sale value"
+      ],
+      "mapping": [
+        "buyValue",
+        "sellValue"
+      ],
+      "route": "ambiguous",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "both",
+      "isTemplate": false,
+      "order": "last",
+      "keys": [
+        "Buy Value",
+        "Sale Value"
+      ],
+      "vals": [
+        200,
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "buy value",
+        "sale value"
+      ],
+      "mapping": [
+        "buyValue",
+        "sellValue"
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [
+        [
+          "Sold Loss",
+          2,
+          100,
+          95,
+          190,
+          0
+        ]
+      ],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "both",
+      "isTemplate": false,
+      "order": "first",
+      "keys": [
+        "Buy Value",
+        "Sale Value"
+      ],
+      "vals": [
+        200,
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "buy value",
+        "sale value"
+      ],
+      "mapping": [
+        "buyValue",
+        "sellValue"
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [
+        [
+          "Sold Loss",
+          2,
+          100,
+          95,
+          190,
+          0
+        ]
+      ],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "both",
+      "isTemplate": false,
+      "order": "reverse",
+      "keys": [
+        "Buy Value",
+        "Sale Value"
+      ],
+      "vals": [
+        200,
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "buy value",
+        "sale value"
+      ],
+      "mapping": [
+        "buyValue",
+        "sellValue"
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [
+        [
+          "Sold Loss",
+          2,
+          100,
+          95,
+          190,
+          0
+        ]
+      ],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "leg conflict",
+      "isTemplate": true,
+      "order": "last",
+      "keys": [
+        "Buy Quantity",
+        "Sell Quantity",
+        "Sell Value"
+      ],
+      "vals": [
+        2,
+        3,
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "buy quantity",
+        "sell quantity",
+        "sell value"
+      ],
+      "mapping": [
+        "buyQuantity",
+        "sellQuantity",
+        "sellValue"
+      ],
+      "route": "ambiguous",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "leg conflict",
+      "isTemplate": true,
+      "order": "first",
+      "keys": [
+        "Buy Quantity",
+        "Sell Quantity",
+        "Sell Value"
+      ],
+      "vals": [
+        2,
+        3,
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "buy quantity",
+        "sell quantity",
+        "sell value"
+      ],
+      "mapping": [
+        "buyQuantity",
+        "sellQuantity",
+        "sellValue"
+      ],
+      "route": "ambiguous",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "leg conflict",
+      "isTemplate": true,
+      "order": "reverse",
+      "keys": [
+        "Buy Quantity",
+        "Sell Quantity",
+        "Sell Value"
+      ],
+      "vals": [
+        2,
+        3,
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "buy quantity",
+        "sell quantity",
+        "sell value"
+      ],
+      "mapping": [
+        "buyQuantity",
+        "sellQuantity",
+        "sellValue"
+      ],
+      "route": "ambiguous",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "leg conflict",
+      "isTemplate": false,
+      "order": "last",
+      "keys": [
+        "Buy Quantity",
+        "Sell Quantity",
+        "Sell Value"
+      ],
+      "vals": [
+        2,
+        3,
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "buy quantity",
+        "sell quantity",
+        "sell value"
+      ],
+      "mapping": [
+        "buyQuantity",
+        "sellQuantity",
+        "sellValue"
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "leg conflict",
+      "isTemplate": false,
+      "order": "first",
+      "keys": [
+        "Buy Quantity",
+        "Sell Quantity",
+        "Sell Value"
+      ],
+      "vals": [
+        2,
+        3,
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "buy quantity",
+        "sell quantity",
+        "sell value"
+      ],
+      "mapping": [
+        "buyQuantity",
+        "sellQuantity",
+        "sellValue"
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "leg conflict",
+      "isTemplate": false,
+      "order": "reverse",
+      "keys": [
+        "Buy Quantity",
+        "Sell Quantity",
+        "Sell Value"
+      ],
+      "vals": [
+        2,
+        3,
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "buy quantity",
+        "sell quantity",
+        "sell value"
+      ],
+      "mapping": [
+        "buyQuantity",
+        "sellQuantity",
+        "sellValue"
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "amount conflict",
+      "isTemplate": true,
+      "order": "last",
+      "keys": [
+        "Sale Value",
+        "Sell Value"
+      ],
+      "vals": [
+        190,
+        188
+      ],
+      "override": {},
+      "normalized": [
+        "sale value",
+        "sell value"
+      ],
+      "mapping": [
+        "sellValue",
+        "sellValue"
+      ],
+      "route": "ambiguous",
+      "csv": [],
+      "csvErrors": 2,
+      "statement": [],
+      "statementErrors": 1,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "amount conflict",
+      "isTemplate": true,
+      "order": "first",
+      "keys": [
+        "Sale Value",
+        "Sell Value"
+      ],
+      "vals": [
+        190,
+        188
+      ],
+      "override": {},
+      "normalized": [
+        "sale value",
+        "sell value"
+      ],
+      "mapping": [
+        "sellValue",
+        "sellValue"
+      ],
+      "route": "ambiguous",
+      "csv": [],
+      "csvErrors": 2,
+      "statement": [],
+      "statementErrors": 1,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "amount conflict",
+      "isTemplate": true,
+      "order": "reverse",
+      "keys": [
+        "Sale Value",
+        "Sell Value"
+      ],
+      "vals": [
+        190,
+        188
+      ],
+      "override": {},
+      "normalized": [
+        "sale value",
+        "sell value"
+      ],
+      "mapping": [
+        "sellValue",
+        "sellValue"
+      ],
+      "route": "ambiguous",
+      "csv": [],
+      "csvErrors": 2,
+      "statement": [],
+      "statementErrors": 1,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "amount conflict",
+      "isTemplate": false,
+      "order": "last",
+      "keys": [
+        "Sale Value",
+        "Sell Value"
+      ],
+      "vals": [
+        190,
+        188
+      ],
+      "override": {},
+      "normalized": [
+        "sale value",
+        "sell value"
+      ],
+      "mapping": [
+        "sellValue",
+        "sellValue"
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 2,
+      "statement": [],
+      "statementErrors": 1,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "amount conflict",
+      "isTemplate": false,
+      "order": "first",
+      "keys": [
+        "Sale Value",
+        "Sell Value"
+      ],
+      "vals": [
+        190,
+        188
+      ],
+      "override": {},
+      "normalized": [
+        "sale value",
+        "sell value"
+      ],
+      "mapping": [
+        "sellValue",
+        "sellValue"
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 2,
+      "statement": [],
+      "statementErrors": 1,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "amount conflict",
+      "isTemplate": false,
+      "order": "reverse",
+      "keys": [
+        "Sale Value",
+        "Sell Value"
+      ],
+      "vals": [
+        190,
+        188
+      ],
+      "override": {},
+      "normalized": [
+        "sale value",
+        "sell value"
+      ],
+      "mapping": [
+        "sellValue",
+        "sellValue"
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 2,
+      "statement": [],
+      "statementErrors": 1,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "duplicate",
+      "isTemplate": true,
+      "order": "last",
+      "keys": [
+        "Sale Value",
+        "Sale Value"
+      ],
+      "vals": [
+        190,
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "sale value",
+        "sale value"
+      ],
+      "mapping": [
+        "sellValue",
+        "sellValue"
+      ],
+      "route": "ambiguous",
+      "csv": [],
+      "csvErrors": 2,
+      "statement": [],
+      "statementErrors": 1,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "duplicate",
+      "isTemplate": true,
+      "order": "first",
+      "keys": [
+        "Sale Value",
+        "Sale Value"
+      ],
+      "vals": [
+        190,
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "sale value",
+        "sale value"
+      ],
+      "mapping": [
+        "sellValue",
+        "sellValue"
+      ],
+      "route": "ambiguous",
+      "csv": [],
+      "csvErrors": 2,
+      "statement": [],
+      "statementErrors": 1,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "duplicate",
+      "isTemplate": true,
+      "order": "reverse",
+      "keys": [
+        "Sale Value",
+        "Sale Value"
+      ],
+      "vals": [
+        190,
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "sale value",
+        "sale value"
+      ],
+      "mapping": [
+        "sellValue",
+        "sellValue"
+      ],
+      "route": "ambiguous",
+      "csv": [],
+      "csvErrors": 2,
+      "statement": [],
+      "statementErrors": 1,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "duplicate",
+      "isTemplate": false,
+      "order": "last",
+      "keys": [
+        "Sale Value",
+        "Sale Value"
+      ],
+      "vals": [
+        190,
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "sale value",
+        "sale value"
+      ],
+      "mapping": [
+        "sellValue",
+        "sellValue"
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 2,
+      "statement": [],
+      "statementErrors": 1,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "duplicate",
+      "isTemplate": false,
+      "order": "first",
+      "keys": [
+        "Sale Value",
+        "Sale Value"
+      ],
+      "vals": [
+        190,
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "sale value",
+        "sale value"
+      ],
+      "mapping": [
+        "sellValue",
+        "sellValue"
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 2,
+      "statement": [],
+      "statementErrors": 1,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "duplicate",
+      "isTemplate": false,
+      "order": "reverse",
+      "keys": [
+        "Sale Value",
+        "Sale Value"
+      ],
+      "vals": [
+        190,
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "sale value",
+        "sale value"
+      ],
+      "mapping": [
+        "sellValue",
+        "sellValue"
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 2,
+      "statement": [],
+      "statementErrors": 1,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "multiple equivalent",
+      "isTemplate": true,
+      "order": "last",
+      "keys": [
+        "SaleValue",
+        "SoldValue"
+      ],
+      "vals": [
+        190,
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "salevalue",
+        "soldvalue"
+      ],
+      "mapping": [
+        null,
+        null
+      ],
+      "route": "template",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 1,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "multiple equivalent",
+      "isTemplate": true,
+      "order": "first",
+      "keys": [
+        "SaleValue",
+        "SoldValue"
+      ],
+      "vals": [
+        190,
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "salevalue",
+        "soldvalue"
+      ],
+      "mapping": [
+        null,
+        null
+      ],
+      "route": "template",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 1,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "multiple equivalent",
+      "isTemplate": true,
+      "order": "reverse",
+      "keys": [
+        "SaleValue",
+        "SoldValue"
+      ],
+      "vals": [
+        190,
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "salevalue",
+        "soldvalue"
+      ],
+      "mapping": [
+        null,
+        null
+      ],
+      "route": "template",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 1,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "multiple equivalent",
+      "isTemplate": false,
+      "order": "last",
+      "keys": [
+        "SaleValue",
+        "SoldValue"
+      ],
+      "vals": [
+        190,
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "salevalue",
+        "soldvalue"
+      ],
+      "mapping": [
+        null,
+        null
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [
+        [
+          "Active",
+          2,
+          100,
+          null,
+          null,
+          0
+        ]
+      ],
+      "statementErrors": 0,
+      "units": 2,
+      "market": 0,
+      "reloadUnits": 2
+    },
+    {
+      "name": "multiple equivalent",
+      "isTemplate": false,
+      "order": "first",
+      "keys": [
+        "SaleValue",
+        "SoldValue"
+      ],
+      "vals": [
+        190,
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "salevalue",
+        "soldvalue"
+      ],
+      "mapping": [
+        null,
+        null
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [
+        [
+          "Active",
+          2,
+          100,
+          null,
+          null,
+          0
+        ]
+      ],
+      "statementErrors": 0,
+      "units": 2,
+      "market": 0,
+      "reloadUnits": 2
+    },
+    {
+      "name": "multiple equivalent",
+      "isTemplate": false,
+      "order": "reverse",
+      "keys": [
+        "SaleValue",
+        "SoldValue"
+      ],
+      "vals": [
+        190,
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "salevalue",
+        "soldvalue"
+      ],
+      "mapping": [
+        null,
+        null
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [
+        [
+          "Active",
+          2,
+          100,
+          null,
+          null,
+          0
+        ]
+      ],
+      "statementErrors": 0,
+      "units": 2,
+      "market": 0,
+      "reloadUnits": 2
+    },
+    {
+      "name": "mixed",
+      "isTemplate": true,
+      "order": "last",
+      "keys": [
+        "SaleValue",
+        "Sell Value"
+      ],
+      "vals": [
+        200,
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "salevalue",
+        "sell value"
+      ],
+      "mapping": [
+        null,
+        "sellValue"
+      ],
+      "route": "ambiguous",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "mixed",
+      "isTemplate": true,
+      "order": "first",
+      "keys": [
+        "SaleValue",
+        "Sell Value"
+      ],
+      "vals": [
+        200,
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "salevalue",
+        "sell value"
+      ],
+      "mapping": [
+        null,
+        "sellValue"
+      ],
+      "route": "ambiguous",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "mixed",
+      "isTemplate": true,
+      "order": "reverse",
+      "keys": [
+        "SaleValue",
+        "Sell Value"
+      ],
+      "vals": [
+        200,
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "salevalue",
+        "sell value"
+      ],
+      "mapping": [
+        null,
+        "sellValue"
+      ],
+      "route": "ambiguous",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "mixed",
+      "isTemplate": false,
+      "order": "last",
+      "keys": [
+        "SaleValue",
+        "Sell Value"
+      ],
+      "vals": [
+        200,
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "salevalue",
+        "sell value"
+      ],
+      "mapping": [
+        null,
+        "sellValue"
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [
+        [
+          "Sold Loss",
+          2,
+          100,
+          95,
+          190,
+          0
+        ]
+      ],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "mixed",
+      "isTemplate": false,
+      "order": "first",
+      "keys": [
+        "SaleValue",
+        "Sell Value"
+      ],
+      "vals": [
+        200,
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "salevalue",
+        "sell value"
+      ],
+      "mapping": [
+        null,
+        "sellValue"
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [
+        [
+          "Sold Loss",
+          2,
+          100,
+          95,
+          190,
+          0
+        ]
+      ],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "mixed",
+      "isTemplate": false,
+      "order": "reverse",
+      "keys": [
+        "SaleValue",
+        "Sell Value"
+      ],
+      "vals": [
+        200,
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "salevalue",
+        "sell value"
+      ],
+      "mapping": [
+        null,
+        "sellValue"
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [
+        [
+          "Sold Loss",
+          2,
+          100,
+          95,
+          190,
+          0
+        ]
+      ],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "missing direction",
+      "isTemplate": true,
+      "order": "last",
+      "keys": [
+        "Side",
+        "SaleValue"
+      ],
+      "vals": [
+        "",
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "side",
+        "salevalue"
+      ],
+      "mapping": [
+        "direction",
+        null
+      ],
+      "route": "ambiguous",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 1,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "missing direction",
+      "isTemplate": true,
+      "order": "first",
+      "keys": [
+        "Side",
+        "SaleValue"
+      ],
+      "vals": [
+        "",
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "side",
+        "salevalue"
+      ],
+      "mapping": [
+        "direction",
+        null
+      ],
+      "route": "ambiguous",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 1,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "missing direction",
+      "isTemplate": true,
+      "order": "reverse",
+      "keys": [
+        "Side",
+        "SaleValue"
+      ],
+      "vals": [
+        "",
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "side",
+        "salevalue"
+      ],
+      "mapping": [
+        "direction",
+        null
+      ],
+      "route": "ambiguous",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 1,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "missing direction",
+      "isTemplate": false,
+      "order": "last",
+      "keys": [
+        "Side",
+        "SaleValue"
+      ],
+      "vals": [
+        "",
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "side",
+        "salevalue"
+      ],
+      "mapping": [
+        "direction",
+        null
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "missing direction",
+      "isTemplate": false,
+      "order": "first",
+      "keys": [
+        "Side",
+        "SaleValue"
+      ],
+      "vals": [
+        "",
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "side",
+        "salevalue"
+      ],
+      "mapping": [
+        "direction",
+        null
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "missing direction",
+      "isTemplate": false,
+      "order": "reverse",
+      "keys": [
+        "Side",
+        "SaleValue"
+      ],
+      "vals": [
+        "",
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "side",
+        "salevalue"
+      ],
+      "mapping": [
+        "direction",
+        null
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "bad direction",
+      "isTemplate": true,
+      "order": "last",
+      "keys": [
+        "Transaction Type",
+        "Sale Value"
+      ],
+      "vals": [
+        "maybe",
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "transaction type",
+        "sale value"
+      ],
+      "mapping": [
+        "direction",
+        "sellValue"
+      ],
+      "route": "ambiguous",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "bad direction",
+      "isTemplate": true,
+      "order": "first",
+      "keys": [
+        "Transaction Type",
+        "Sale Value"
+      ],
+      "vals": [
+        "maybe",
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "transaction type",
+        "sale value"
+      ],
+      "mapping": [
+        "direction",
+        "sellValue"
+      ],
+      "route": "ambiguous",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "bad direction",
+      "isTemplate": true,
+      "order": "reverse",
+      "keys": [
+        "Transaction Type",
+        "Sale Value"
+      ],
+      "vals": [
+        "maybe",
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "transaction type",
+        "sale value"
+      ],
+      "mapping": [
+        "direction",
+        "sellValue"
+      ],
+      "route": "ambiguous",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "bad direction",
+      "isTemplate": false,
+      "order": "last",
+      "keys": [
+        "Transaction Type",
+        "Sale Value"
+      ],
+      "vals": [
+        "maybe",
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "transaction type",
+        "sale value"
+      ],
+      "mapping": [
+        "direction",
+        "sellValue"
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "bad direction",
+      "isTemplate": false,
+      "order": "first",
+      "keys": [
+        "Transaction Type",
+        "Sale Value"
+      ],
+      "vals": [
+        "maybe",
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "transaction type",
+        "sale value"
+      ],
+      "mapping": [
+        "direction",
+        "sellValue"
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "bad direction",
+      "isTemplate": false,
+      "order": "reverse",
+      "keys": [
+        "Transaction Type",
+        "Sale Value"
+      ],
+      "vals": [
+        "maybe",
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "transaction type",
+        "sale value"
+      ],
+      "mapping": [
+        "direction",
+        "sellValue"
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "explicit buy",
+      "isTemplate": true,
+      "order": "last",
+      "keys": [
+        "Side",
+        "SaleValue"
+      ],
+      "vals": [
+        "BUY",
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "side",
+        "salevalue"
+      ],
+      "mapping": [
+        "direction",
+        null
+      ],
+      "route": "ambiguous",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 1,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "explicit buy",
+      "isTemplate": true,
+      "order": "first",
+      "keys": [
+        "Side",
+        "SaleValue"
+      ],
+      "vals": [
+        "BUY",
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "side",
+        "salevalue"
+      ],
+      "mapping": [
+        "direction",
+        null
+      ],
+      "route": "ambiguous",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 1,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "explicit buy",
+      "isTemplate": true,
+      "order": "reverse",
+      "keys": [
+        "Side",
+        "SaleValue"
+      ],
+      "vals": [
+        "BUY",
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "side",
+        "salevalue"
+      ],
+      "mapping": [
+        "direction",
+        null
+      ],
+      "route": "ambiguous",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 1,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "explicit buy",
+      "isTemplate": false,
+      "order": "last",
+      "keys": [
+        "Side",
+        "SaleValue"
+      ],
+      "vals": [
+        "BUY",
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "side",
+        "salevalue"
+      ],
+      "mapping": [
+        "direction",
+        null
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [
+        [
+          "Active",
+          2,
+          100,
+          null,
+          null,
+          0
+        ]
+      ],
+      "statementErrors": 0,
+      "units": 2,
+      "market": 0,
+      "reloadUnits": 2
+    },
+    {
+      "name": "explicit buy",
+      "isTemplate": false,
+      "order": "first",
+      "keys": [
+        "Side",
+        "SaleValue"
+      ],
+      "vals": [
+        "BUY",
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "side",
+        "salevalue"
+      ],
+      "mapping": [
+        "direction",
+        null
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [
+        [
+          "Active",
+          2,
+          100,
+          null,
+          null,
+          0
+        ]
+      ],
+      "statementErrors": 0,
+      "units": 2,
+      "market": 0,
+      "reloadUnits": 2
+    },
+    {
+      "name": "explicit buy",
+      "isTemplate": false,
+      "order": "reverse",
+      "keys": [
+        "Side",
+        "SaleValue"
+      ],
+      "vals": [
+        "BUY",
+        190
+      ],
+      "override": {},
+      "normalized": [
+        "side",
+        "salevalue"
+      ],
+      "mapping": [
+        "direction",
+        null
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [
+        [
+          "Active",
+          2,
+          100,
+          null,
+          null,
+          0
+        ]
+      ],
+      "statementErrors": 0,
+      "units": 2,
+      "market": 0,
+      "reloadUnits": 2
+    },
+    {
+      "name": "negative",
+      "isTemplate": true,
+      "order": "last",
+      "keys": [
+        "SaleValue"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {
+        "Quantity": -2
+      },
+      "normalized": [
+        "salevalue"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "template",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "negative",
+      "isTemplate": true,
+      "order": "first",
+      "keys": [
+        "SaleValue"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {
+        "Quantity": -2
+      },
+      "normalized": [
+        "salevalue"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "template",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "negative",
+      "isTemplate": true,
+      "order": "reverse",
+      "keys": [
+        "SaleValue"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {
+        "Quantity": -2
+      },
+      "normalized": [
+        "salevalue"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "template",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "negative",
+      "isTemplate": false,
+      "order": "last",
+      "keys": [
+        "SaleValue"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {
+        "Quantity": -2
+      },
+      "normalized": [
+        "salevalue"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "negative",
+      "isTemplate": false,
+      "order": "first",
+      "keys": [
+        "SaleValue"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {
+        "Quantity": -2
+      },
+      "normalized": [
+        "salevalue"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "negative",
+      "isTemplate": false,
+      "order": "reverse",
+      "keys": [
+        "SaleValue"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {
+        "Quantity": -2
+      },
+      "normalized": [
+        "salevalue"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "zero",
+      "isTemplate": true,
+      "order": "last",
+      "keys": [
+        "SaleValue"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {
+        "Quantity": 0
+      },
+      "normalized": [
+        "salevalue"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "template",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "zero",
+      "isTemplate": true,
+      "order": "first",
+      "keys": [
+        "SaleValue"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {
+        "Quantity": 0
+      },
+      "normalized": [
+        "salevalue"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "template",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "zero",
+      "isTemplate": true,
+      "order": "reverse",
+      "keys": [
+        "SaleValue"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {
+        "Quantity": 0
+      },
+      "normalized": [
+        "salevalue"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "template",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "zero",
+      "isTemplate": false,
+      "order": "last",
+      "keys": [
+        "SaleValue"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {
+        "Quantity": 0
+      },
+      "normalized": [
+        "salevalue"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "zero",
+      "isTemplate": false,
+      "order": "first",
+      "keys": [
+        "SaleValue"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {
+        "Quantity": 0
+      },
+      "normalized": [
+        "salevalue"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "zero",
+      "isTemplate": false,
+      "order": "reverse",
+      "keys": [
+        "SaleValue"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {
+        "Quantity": 0
+      },
+      "normalized": [
+        "salevalue"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "missing price",
+      "isTemplate": true,
+      "order": "last",
+      "keys": [
+        "SaleValue"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {
+        "Entry Price": "",
+        "Buy Price": ""
+      },
+      "normalized": [
+        "salevalue"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "template",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 1,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "missing price",
+      "isTemplate": true,
+      "order": "first",
+      "keys": [
+        "SaleValue"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {
+        "Entry Price": "",
+        "Buy Price": ""
+      },
+      "normalized": [
+        "salevalue"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "template",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 1,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "missing price",
+      "isTemplate": true,
+      "order": "reverse",
+      "keys": [
+        "SaleValue"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {
+        "Entry Price": "",
+        "Buy Price": ""
+      },
+      "normalized": [
+        "salevalue"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "template",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 1,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "missing price",
+      "isTemplate": false,
+      "order": "last",
+      "keys": [
+        "SaleValue"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {
+        "Entry Price": "",
+        "Buy Price": ""
+      },
+      "normalized": [
+        "salevalue"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "missing price",
+      "isTemplate": false,
+      "order": "first",
+      "keys": [
+        "SaleValue"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {
+        "Entry Price": "",
+        "Buy Price": ""
+      },
+      "normalized": [
+        "salevalue"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "missing price",
+      "isTemplate": false,
+      "order": "reverse",
+      "keys": [
+        "SaleValue"
+      ],
+      "vals": [
+        190
+      ],
+      "override": {
+        "Entry Price": "",
+        "Buy Price": ""
+      },
+      "normalized": [
+        "salevalue"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "missing proceeds",
+      "isTemplate": true,
+      "order": "last",
+      "keys": [
+        "Sale Value"
+      ],
+      "vals": [
+        ""
+      ],
+      "override": {},
+      "normalized": [
+        "sale value"
+      ],
+      "mapping": [
+        "sellValue"
+      ],
+      "route": "ambiguous",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 1,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "missing proceeds",
+      "isTemplate": true,
+      "order": "first",
+      "keys": [
+        "Sale Value"
+      ],
+      "vals": [
+        ""
+      ],
+      "override": {},
+      "normalized": [
+        "sale value"
+      ],
+      "mapping": [
+        "sellValue"
+      ],
+      "route": "ambiguous",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 1,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "missing proceeds",
+      "isTemplate": true,
+      "order": "reverse",
+      "keys": [
+        "Sale Value"
+      ],
+      "vals": [
+        ""
+      ],
+      "override": {},
+      "normalized": [
+        "sale value"
+      ],
+      "mapping": [
+        "sellValue"
+      ],
+      "route": "ambiguous",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 1,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "missing proceeds",
+      "isTemplate": false,
+      "order": "last",
+      "keys": [
+        "Sale Value"
+      ],
+      "vals": [
+        ""
+      ],
+      "override": {},
+      "normalized": [
+        "sale value"
+      ],
+      "mapping": [
+        "sellValue"
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [
+        [
+          "Active",
+          2,
+          100,
+          null,
+          null,
+          0
+        ]
+      ],
+      "statementErrors": 0,
+      "units": 2,
+      "market": 0,
+      "reloadUnits": 2
+    },
+    {
+      "name": "missing proceeds",
+      "isTemplate": false,
+      "order": "first",
+      "keys": [
+        "Sale Value"
+      ],
+      "vals": [
+        ""
+      ],
+      "override": {},
+      "normalized": [
+        "sale value"
+      ],
+      "mapping": [
+        "sellValue"
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [
+        [
+          "Active",
+          2,
+          100,
+          null,
+          null,
+          0
+        ]
+      ],
+      "statementErrors": 0,
+      "units": 2,
+      "market": 0,
+      "reloadUnits": 2
+    },
+    {
+      "name": "missing proceeds",
+      "isTemplate": false,
+      "order": "reverse",
+      "keys": [
+        "Sale Value"
+      ],
+      "vals": [
+        ""
+      ],
+      "override": {},
+      "normalized": [
+        "sale value"
+      ],
+      "mapping": [
+        "sellValue"
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [
+        [
+          "Active",
+          2,
+          100,
+          null,
+          null,
+          0
+        ]
+      ],
+      "statementErrors": 0,
+      "units": 2,
+      "market": 0,
+      "reloadUnits": 2
+    },
+    {
+      "name": "compact blank",
+      "isTemplate": true,
+      "order": "last",
+      "keys": [
+        "SaleValue"
+      ],
+      "vals": [
+        ""
+      ],
+      "override": {},
+      "normalized": [
+        "salevalue"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "template",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 1,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "compact blank",
+      "isTemplate": true,
+      "order": "first",
+      "keys": [
+        "SaleValue"
+      ],
+      "vals": [
+        ""
+      ],
+      "override": {},
+      "normalized": [
+        "salevalue"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "template",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 1,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "compact blank",
+      "isTemplate": true,
+      "order": "reverse",
+      "keys": [
+        "SaleValue"
+      ],
+      "vals": [
+        ""
+      ],
+      "override": {},
+      "normalized": [
+        "salevalue"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "template",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 1,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "compact blank",
+      "isTemplate": false,
+      "order": "last",
+      "keys": [
+        "SaleValue"
+      ],
+      "vals": [
+        ""
+      ],
+      "override": {},
+      "normalized": [
+        "salevalue"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [
+        [
+          "Active",
+          2,
+          100,
+          null,
+          null,
+          0
+        ]
+      ],
+      "statementErrors": 0,
+      "units": 2,
+      "market": 0,
+      "reloadUnits": 2
+    },
+    {
+      "name": "compact blank",
+      "isTemplate": false,
+      "order": "first",
+      "keys": [
+        "SaleValue"
+      ],
+      "vals": [
+        ""
+      ],
+      "override": {},
+      "normalized": [
+        "salevalue"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [
+        [
+          "Active",
+          2,
+          100,
+          null,
+          null,
+          0
+        ]
+      ],
+      "statementErrors": 0,
+      "units": 2,
+      "market": 0,
+      "reloadUnits": 2
+    },
+    {
+      "name": "compact blank",
+      "isTemplate": false,
+      "order": "reverse",
+      "keys": [
+        "SaleValue"
+      ],
+      "vals": [
+        ""
+      ],
+      "override": {},
+      "normalized": [
+        "salevalue"
+      ],
+      "mapping": [
+        null
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [
+        [
+          "Active",
+          2,
+          100,
+          null,
+          null,
+          0
+        ]
+      ],
+      "statementErrors": 0,
+      "units": 2,
+      "market": 0,
+      "reloadUnits": 2
+    },
+    {
+      "name": "no proceeds sell",
+      "isTemplate": true,
+      "order": "last",
+      "keys": [
+        "Side"
+      ],
+      "vals": [
+        "sell"
+      ],
+      "override": {},
+      "normalized": [
+        "side"
+      ],
+      "mapping": [
+        "direction"
+      ],
+      "route": "ambiguous",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 1,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "no proceeds sell",
+      "isTemplate": true,
+      "order": "first",
+      "keys": [
+        "Side"
+      ],
+      "vals": [
+        "sell"
+      ],
+      "override": {},
+      "normalized": [
+        "side"
+      ],
+      "mapping": [
+        "direction"
+      ],
+      "route": "ambiguous",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 1,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "no proceeds sell",
+      "isTemplate": true,
+      "order": "reverse",
+      "keys": [
+        "Side"
+      ],
+      "vals": [
+        "sell"
+      ],
+      "override": {},
+      "normalized": [
+        "side"
+      ],
+      "mapping": [
+        "direction"
+      ],
+      "route": "ambiguous",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 1,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "no proceeds sell",
+      "isTemplate": false,
+      "order": "last",
+      "keys": [
+        "Side"
+      ],
+      "vals": [
+        "sell"
+      ],
+      "override": {},
+      "normalized": [
+        "side"
+      ],
+      "mapping": [
+        "direction"
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "no proceeds sell",
+      "isTemplate": false,
+      "order": "first",
+      "keys": [
+        "Side"
+      ],
+      "vals": [
+        "sell"
+      ],
+      "override": {},
+      "normalized": [
+        "side"
+      ],
+      "mapping": [
+        "direction"
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "no proceeds sell",
+      "isTemplate": false,
+      "order": "reverse",
+      "keys": [
+        "Side"
+      ],
+      "vals": [
+        "sell"
+      ],
+      "override": {},
+      "normalized": [
+        "side"
+      ],
+      "mapping": [
+        "direction"
+      ],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 0,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "control",
+      "isTemplate": true,
+      "order": "last",
+      "keys": [],
+      "vals": [],
+      "override": {},
+      "normalized": [],
+      "mapping": [],
+      "route": "template",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 1,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "control",
+      "isTemplate": true,
+      "order": "first",
+      "keys": [],
+      "vals": [],
+      "override": {},
+      "normalized": [],
+      "mapping": [],
+      "route": "template",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 1,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "control",
+      "isTemplate": true,
+      "order": "reverse",
+      "keys": [],
+      "vals": [],
+      "override": {},
+      "normalized": [],
+      "mapping": [],
+      "route": "template",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [],
+      "statementErrors": 1,
+      "units": 0,
+      "market": 0,
+      "reloadUnits": 0
+    },
+    {
+      "name": "control",
+      "isTemplate": false,
+      "order": "last",
+      "keys": [],
+      "vals": [],
+      "override": {},
+      "normalized": [],
+      "mapping": [],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [
+        [
+          "Active",
+          2,
+          100,
+          null,
+          null,
+          0
+        ]
+      ],
+      "statementErrors": 0,
+      "units": 2,
+      "market": 0,
+      "reloadUnits": 2
+    },
+    {
+      "name": "control",
+      "isTemplate": false,
+      "order": "first",
+      "keys": [],
+      "vals": [],
+      "override": {},
+      "normalized": [],
+      "mapping": [],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [
+        [
+          "Active",
+          2,
+          100,
+          null,
+          null,
+          0
+        ]
+      ],
+      "statementErrors": 0,
+      "units": 2,
+      "market": 0,
+      "reloadUnits": 2
+    },
+    {
+      "name": "control",
+      "isTemplate": false,
+      "order": "reverse",
+      "keys": [],
+      "vals": [],
+      "override": {},
+      "normalized": [],
+      "mapping": [],
+      "route": "statement",
+      "csv": [],
+      "csvErrors": 1,
+      "statement": [
+        [
+          "Active",
+          2,
+          100,
+          null,
+          null,
+          0
+        ]
+      ],
+      "statementErrors": 0,
+      "units": 2,
+      "market": 0,
+      "reloadUnits": 2
+    }
+  ]
+}

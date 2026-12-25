@@ -1,0 +1,90 @@
+{
+  "phase": "10.9B",
+  "verifiedAt": "2026-12-24T10:35:00Z",
+  "schemasCreated": ["auth", "extensions", "graphql", "graphql_public", "pgbouncer", "realtime", "storage", "vault"],
+  "schemasWithTables": ["auth", "public", "realtime", "storage"],
+  "vaultTablesCount": 0,
+  "totalTables": 41,
+  "totalCopyBlocks": 41,
+  "totalInsertStatements": 0,
+  "enumsCount": 12,
+  "triggersCount": 8,
+  "publicTriggersCount": 0,
+  "publicIndexesCount": 0,
+  "publicFunctionsCount": 1,
+  "publicFunctionsNote": "Single stub function graphql_public.graphql(...) returning 'pg_graphql extension is not enabled.'",
+  "applicationTables": [
+    {
+      "schema": "public",
+      "table": "eod_price_cache",
+      "ddlLine": 4347,
+      "rowCount": 13,
+      "columns": [
+        { "name": "ticker", "type": "text", "nullable": false, "default": null },
+        { "name": "price", "type": "numeric", "nullable": false, "default": "0" },
+        { "name": "week_high52", "type": "numeric", "nullable": false, "default": "0" },
+        { "name": "week_low52", "type": "numeric", "nullable": false, "default": "0" },
+        { "name": "change_percent", "type": "numeric", "nullable": false, "default": "0" },
+        { "name": "change", "type": "numeric", "nullable": false, "default": "0" },
+        { "name": "fetched_at", "type": "timestamp with time zone", "nullable": false, "default": "now()" },
+        { "name": "source", "type": "text", "nullable": true, "default": null }
+      ],
+      "primaryKey": ["ticker"],
+      "foreignKeys": [],
+      "rlsPolicies": [
+        "allow public read (SELECT, USING true)",
+        "allow public update (UPDATE, USING true)",
+        "allow public upsert (INSERT, WITH CHECK true)"
+      ],
+      "grants": ["anon: ALL", "authenticated: ALL", "service_role: ALL"],
+      "purpose": "Disposable EOD market-quote cache populated from Yahoo Chart API; contains no user ownership, quantities, or transactions."
+    },
+    {
+      "schema": "public",
+      "table": "portfolio_snapshots",
+      "ddlLine": 4365,
+      "rowCount": 0,
+      "columns": [
+        { "name": "user_id", "type": "uuid", "nullable": false, "default": null },
+        { "name": "snapshot", "type": "jsonb", "nullable": false, "default": "'{}'::jsonb" },
+        { "name": "updated_at", "type": "timestamp with time zone", "nullable": false, "default": "now()" }
+      ],
+      "primaryKey": ["user_id"],
+      "foreignKeys": ["user_id REFERENCES auth.users(id) ON DELETE CASCADE"],
+      "rlsPolicies": [
+        "Users can read own snapshot (SELECT, authenticated, auth.uid() = user_id)",
+        "Users can upsert own snapshot (INSERT, authenticated, auth.uid() = user_id)",
+        "Users can update own snapshot (UPDATE, authenticated, auth.uid() = user_id)",
+        "Users can delete own snapshot (DELETE, authenticated, auth.uid() = user_id)"
+      ],
+      "grants": ["anon: ALL", "authenticated: ALL", "service_role: ALL"],
+      "purpose": "Per-user single JSONB blob intended to hold the user's entire portfolio snapshot (no normalized trade/lot/transaction tables existed)."
+    },
+    {
+      "schema": "public",
+      "table": "profiles",
+      "ddlLine": 4378,
+      "rowCount": 0,
+      "columns": [
+        { "name": "id", "type": "uuid", "nullable": false, "default": null },
+        { "name": "display_name", "type": "text", "nullable": true, "default": null },
+        { "name": "updated_at", "type": "timestamp with time zone", "nullable": true, "default": "now()" }
+      ],
+      "primaryKey": ["id"],
+      "foreignKeys": ["id REFERENCES auth.users(id) ON DELETE CASCADE"],
+      "rlsPolicies": [
+        "Users can read own profile (SELECT, authenticated, auth.uid() = id)",
+        "Users can insert own profile (INSERT, authenticated, auth.uid() = id)",
+        "Users can update own profile (UPDATE, authenticated, auth.uid() = id)"
+      ],
+      "grants": ["anon: ALL", "authenticated: ALL", "service_role: ALL"],
+      "purpose": "Per-user display name metadata."
+    }
+  ],
+  "missingFinancialDomainTables": [
+    "accounts", "portfolios", "holdings", "positions", "trades", "transactions",
+    "orders", "executions", "broker_accounts", "broker_integrations", "import_histories",
+    "sync_histories", "corporate_actions", "instruments", "fno_records", "financial_summaries"
+  ],
+  "note": "All remaining 38 tables belong to standard Supabase internal schemas (auth: 27, realtime: 3, storage: 8)."
+}

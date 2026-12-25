@@ -1,0 +1,827 @@
+/* Market Calendar styles (restored H-11), restyled onto the C2 token system.
+   Every colour resolves to a theme token from index.css / dashboard.css, so the
+   panel follows both themes and the user's accent preset. The accent is used for
+   selection and focus only; gains and losses always use --profit / --loss. */
+
+.zf-mc {
+  --mc-cell: 40px;
+  --mc-cell-max: 60px;
+  --mc-gap: var(--space-unit);
+  --mc-grid-max: calc(7 * var(--mc-cell-max) + 6 * var(--mc-gap));
+  --mc-radius: var(--r-sm);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-compact);
+  min-height: 0;
+
+  /* ── Heat ramp (red ← neutral → green) ───────────────────────────────────
+     Gains are green, losses are red, and nothing else is on the ramp: no
+     blue, amber, orange, yellow or purple may stand for a market direction.
+     The two arms are built from the same lightness and saturation with the
+     hue flipped, so a +1.2% day and a −1.2% day carry equal visual weight —
+     intensity is bounded, and it is the magnitude of the daily move that sets
+     it, never the calendar position.
+     The hue is never the only cue: every painted cell also carries its signed
+     percentage as text and an accessible label naming its state, so the grid
+     still reads in greyscale. Unchanged is neutral grey, and an unpainted day
+     (weekend, holiday, unavailable, future) keeps a treatment that cannot be
+     mistaken for a flat session. */
+  /* Fills are calendar-local: the theme's --profit and --loss channels differ
+     in saturation and lightness, so tinting from them would make a loss read
+     louder than an equal gain. Text uses the theme's contrast-checked gain and
+     loss inks, so the accent preset can never stand in for a direction. */
+  --mc-up-1:   hsl(152 68% 34% / .16);
+  --mc-up-2:   hsl(152 68% 34% / .36);
+  --mc-down-1: hsl(356 68% 34% / .16);
+  --mc-down-2: hsl(356 68% 34% / .36);
+  --mc-flat:   var(--bg-surface);
+  --mc-up-tx:   var(--green);
+  --mc-down-tx: var(--red);
+}
+.dark .zf-mc {
+  --mc-up-1:   hsl(152 68% 58% / .20);
+  --mc-up-2:   hsl(152 68% 58% / .44);
+  --mc-down-1: hsl(356 68% 58% / .20);
+  --mc-down-2: hsl(356 68% 58% / .44);
+  --mc-flat:   hsl(0 0% 100% / .05);
+}
+
+/* ── Controls ────────────────────────────────────────────────────────────── */
+.zf-mc-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-base);
+  flex-wrap: wrap;
+}
+.zf-mc-bar-spacer { flex: 1 1 auto; }
+
+/* The panel's own heading. It follows the header pattern of the neighbouring
+   Analytics cards — a title with its description beneath — rather than a large
+   page title, because this is a tab inside a dashboard, not a page. */
+.zf-mc-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-intermediate);
+  flex-wrap: wrap;
+}
+.zf-mc-head-text { min-width: 0; }
+.zf-mc-title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-base);
+  margin: 0;
+  font: 650 var(--type-body)/1.2 var(--ff-body);
+  color: var(--tx-900);
+  letter-spacing: -.01em;
+}
+.zf-mc-title-icon { color: var(--tx-400); flex: none; }
+.zf-mc-desc {
+  margin: 3px 0 0;
+  font: 400 var(--type-label)/1.4 var(--ff-body);
+  color: var(--tx-500);
+}
+/* Which index and exchange the figures belong to. Stated in words as well as by
+   the selector, because the currency grouping changes what a number means. */
+.zf-mc-scope {
+  margin: 0;
+  align-self: center;
+  font: 600 var(--type-label)/1 var(--ff-body);
+  color: var(--tx-400);
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+/* The grid and its legend, beside the summary. */
+.zf-mc-grid-col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-intermediate);
+  min-width: 0;
+}
+
+/* The summary and the selected-day detail, stacked in their own column.
+   `.zf-mc-main`'s `align-items: start` would otherwise let each child stretch
+   to the row's height; here that is wanted for the detail, which should fill
+   the space the shorter summary leaves rather than sit as a stub above a gap. */
+.zf-mc-side-col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-intermediate);
+  min-width: 0;
+}
+.zf-mc-side-col > .zf-mc-detail { flex: 1 1 auto; }
+
+.zf-mc-index {
+  display: flex;
+  gap: var(--space-unit);
+  flex-wrap: wrap;
+}
+.zf-mc-index-btn {
+  font: 550 var(--type-label)/1 var(--ff-body);
+  color: var(--tx-500);
+  background: transparent;
+  border: 1px solid var(--bd-100);
+  border-radius:var(--radius-pill);
+  padding: var(--space-base) var(--space-intermediate);
+  cursor: pointer;
+  transition: color var(--dur-fast) var(--ease-std), background var(--dur-fast) var(--ease-std),
+              border-color var(--dur-fast) var(--ease-std);
+}
+.zf-mc-index-btn:hover { color: var(--tx-900); border-color: var(--bd-200); }
+.zf-mc-index-btn[aria-pressed="true"] {
+  color: var(--action-ink);
+  background: var(--accent-dim);
+  border-color: var(--accent-bd);
+  font-weight: 650;
+}
+.zf-mc-index-btn:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+
+.zf-mc-nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-unit);
+}
+.zf-mc-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  color: var(--tx-500);
+  background: transparent;
+  border: 1px solid var(--bd-100);
+  border-radius: var(--r-sm);
+  cursor: pointer;
+}
+.zf-mc-nav-btn:hover:not(:disabled) { color: var(--tx-900); background: var(--bg-hover); border-color: var(--bd-200); }
+.zf-mc-nav-btn:disabled { opacity: .4; cursor: not-allowed; }
+.zf-mc-nav-btn:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+
+.zf-mc-month {
+  font: 650 var(--type-body)/1 var(--ff-body);
+  color: var(--tx-900);
+  letter-spacing: -.01em;
+  min-width: 148px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.zf-mc-today {
+  font: 600 var(--type-label)/1 var(--ff-body);
+  color: var(--tx-500);
+  background: transparent;
+  border: 1px solid var(--bd-100);
+  border-radius: var(--r-sm);
+  padding: var(--space-base) var(--space-intermediate);
+  cursor: pointer;
+}
+.zf-mc-today:hover:not(:disabled) { color: var(--tx-900); background: var(--bg-hover); border-color: var(--bd-200); }
+.zf-mc-today:disabled { opacity: .45; cursor: not-allowed; }
+.zf-mc-today:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+
+/* ── Grid layout ─────────────────────────────────────────────────────────── */
+.zf-mc-main {
+  display: grid;
+  grid-template-columns: minmax(0, var(--mc-grid-max)) minmax(268px, 340px);
+  gap: var(--space-section);
+  align-items: start;
+  min-height: 0;
+}
+.zf-mc-grid-wrap {
+  width: 100%;
+  max-width: var(--mc-grid-max);
+  min-width: 0;
+}
+
+.zf-mc-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: var(--mc-gap);
+  margin-bottom: 6px;
+}
+.zf-mc-weekday {
+  font: 600 var(--type-label)/1 var(--ff-body);
+  color: var(--tx-400);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  text-align: center;
+  padding-bottom: var(--space-hairline);
+}
+.zf-mc-weekday--weekend { color: var(--tx-300); }
+
+.zf-mc-weeks {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mc-gap);
+}
+.zf-mc-week {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: var(--mc-gap);
+}
+
+/* ── Cells ───────────────────────────────────────────────────────────────── */
+.zf-mc-cell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-hairline);
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  min-height: var(--mc-cell);
+  padding: var(--space-unit) var(--space-base);
+  border: 1px solid var(--bd-50);
+  border-radius: var(--mc-radius);
+  background: var(--mc-flat);
+  color: var(--tx-700);
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+  transition: border-color var(--dur-fast) var(--ease-std), box-shadow var(--dur-fast) var(--ease-std);
+}
+.zf-mc-cell:hover { border-color: var(--bd-200); }
+.zf-mc-cell:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+
+.zf-mc-day {
+  font: 600 var(--type-label)/1 var(--ff-body);
+  color: var(--tx-400);
+  font-variant-numeric: tabular-nums;
+}
+.zf-mc-change {
+  font: 650 var(--type-label)/1 var(--ff-mono);
+  font-variant-numeric: tabular-nums;
+  align-self: flex-end;
+}
+
+.zf-mc-cell--pos-1 { background: var(--mc-up-1);   border-color: transparent; }
+.zf-mc-cell--pos-2 { background: var(--mc-up-2);   border-color: transparent; }
+.zf-mc-cell--neg-1 { background: var(--mc-down-1); border-color: transparent; }
+.zf-mc-cell--neg-2 { background: var(--mc-down-2); border-color: transparent; }
+.zf-mc-cell--flat  { background: var(--mc-flat);   color: var(--tx-500); }
+
+.zf-mc-cell--pos-1 .zf-mc-change,
+.zf-mc-cell--pos-1 .zf-mc-day,
+.zf-mc-cell--pos-2 .zf-mc-change,
+.zf-mc-cell--pos-2 .zf-mc-day { color: var(--mc-up-tx); }
+.zf-mc-cell--neg-1 .zf-mc-change,
+.zf-mc-cell--neg-1 .zf-mc-day,
+.zf-mc-cell--neg-2 .zf-mc-change,
+.zf-mc-cell--neg-2 .zf-mc-day { color: var(--mc-down-tx); }
+
+/* Weekend: recessed and unstriped. Never the same treatment as a holiday
+   (diagonal stripe) or an unavailable day (dashed outline). */
+.zf-mc-cell--weekend {
+  background-color: var(--bg-surface);
+  border-color: var(--bd-50);
+  cursor: default;
+}
+.zf-mc-cell--weekend .zf-mc-day { color: var(--tx-300); opacity: .6; }
+.zf-mc-cell--weekend .zf-mc-change { display: none; }
+
+/* Holiday: closed on a weekday. */
+.zf-mc-cell--holiday {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    var(--bd-100) 0 1px,
+    transparent 1px 5px
+  );
+  background-color: var(--bg-surface);
+  border-color: var(--bd-100);
+  cursor: default;
+}
+.zf-mc-cell--holiday .zf-mc-day { color: var(--tx-400); }
+.zf-mc-cell--holiday .zf-mc-change { display: none; }
+
+/* Unavailable: a trading day with no result. Must never look like a flat
+   session, so it gets no fill at all and a dashed boundary. */
+.zf-mc-cell--unavailable {
+  background: transparent;
+  border: 1px dashed var(--bd-input);
+  color: var(--tx-300);
+}
+.zf-mc-cell--unavailable .zf-mc-change { color: var(--tx-300); }
+
+/* Pending: an in-progress session — a dot, never a number. */
+.zf-mc-cell--pending {
+  background: var(--accent-dim);
+  border-color: var(--accent-bd);
+}
+.zf-mc-cell--pending .zf-mc-change {
+  display: block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--action-ink);
+  align-self: flex-end;
+  animation: zf-mc-pulse 1.4s var(--ease-std) infinite;
+}
+@keyframes zf-mc-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .35; }
+}
+
+/* Leading / trailing blanks: column alignment only, and inert. */
+.zf-mc-blank {
+  border: 1px solid transparent;
+  background: transparent;
+  pointer-events: none;
+}
+
+/* Future: a date the exchange has not reached. It is not a result, so it takes
+   no fill and no number — a dotted boundary and a muted day number keep it
+   visible without ever reading as a flat session or a holiday. */
+.zf-mc-cell--future {
+  background: transparent;
+  border: 1px dotted var(--bd-100);
+  cursor: default;
+}
+.zf-mc-cell--future .zf-mc-day { color: var(--tx-300); opacity: .55; }
+.zf-mc-cell--future .zf-mc-change { display: none; }
+
+/* Selected cell: a ring, not a colour change, so selection stays legible
+   whatever the cell's heat step is. */
+.zf-mc-cell[aria-pressed="true"] {
+  box-shadow: 0 0 0 2px var(--bg-solid), 0 0 0 4px var(--action-ink);
+  border-color: transparent;
+}
+.zf-mc-cell[aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  border-radius: calc(var(--mc-radius) - 2px);
+  border: 1px solid var(--accent-bd);
+}
+
+/* ── Legend ──────────────────────────────────────────────────────────────── */
+.zf-mc-legend {
+  display: flex;
+  align-items: center;
+  gap: var(--space-compact);
+  flex-wrap: wrap;
+  padding-top: var(--space-hairline);
+}
+.zf-mc-legend-group {
+  display: flex;
+  align-items: center;
+  gap: var(--space-base);
+  /* The parent wraps between groups, but without this a group cannot break
+     inside itself: at 360px the "Daily change" row stayed one 378px line and
+     overflowed the viewport, clipping its last swatches. Wrapping here is what
+     actually lets the legend fit the narrowest width the brief checks. */
+  flex-wrap: wrap;
+}
+.zf-mc-legend-cap {
+  font: 600 var(--type-label)/1 var(--ff-body);
+  color: var(--tx-400);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  margin-right: 2px;
+}
+.zf-mc-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-unit);
+  font: 500 var(--type-label)/1 var(--ff-body);
+  color: var(--tx-500);
+}
+.zf-mc-swatch {
+  width: 14px;
+  height: 14px;
+  border-radius:var(--radius-small);
+  border: 1px solid var(--bd-50);
+  flex: none;
+}
+.zf-mc-swatch--pos-1 { background: var(--mc-up-1);   border-color: transparent; }
+.zf-mc-swatch--pos-2 { background: var(--mc-up-2);   border-color: transparent; }
+.zf-mc-swatch--neg-1 { background: var(--mc-down-1); border-color: transparent; }
+.zf-mc-swatch--neg-2 { background: var(--mc-down-2); border-color: transparent; }
+.zf-mc-swatch--flat  { background: var(--mc-flat); }
+.zf-mc-swatch--weekend { background: transparent; border-color: transparent; }
+.zf-mc-swatch--holiday {
+  background-color: var(--bg-surface);
+  background-image: repeating-linear-gradient(-45deg, var(--bd-100) 0 1px, transparent 1px 5px);
+  border-color: var(--bd-100);
+}
+.zf-mc-swatch--unavailable {
+  background: transparent;
+  border: 1px dashed var(--bd-input);
+}
+.zf-mc-swatch--pending { background: var(--accent-dim); border-color: var(--accent-bd); }
+.zf-mc-swatch--future { background: transparent; border: 1px dotted var(--bd-100); }
+
+/* ── Summary ─────────────────────────────────────────────────────────────── */
+.zf-mc-summary {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-base);
+  min-width: 0;
+}
+.zf-mc-sum-lead {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-unit);
+  padding: var(--space-intermediate) var(--space-intermediate);
+  border: 1px solid var(--bd-100);
+  border-radius: var(--r-md);
+  background: var(--bg-surface);
+}
+.zf-mc-sum-label {
+  font: 600 var(--type-label)/1 var(--ff-body);
+  color: var(--tx-400);
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+.zf-mc-sum-value {
+  font: 700 var(--type-page)/1.1 var(--ff-body);
+  letter-spacing: -.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--tx-900);
+}
+.zf-mc-sum-value--pos { color: var(--mc-up-tx); }
+.zf-mc-sum-value--neg { color: var(--mc-down-tx); }
+.zf-mc-sum-value--none { color: var(--tx-300); }
+.zf-mc-sum-sub {
+  font: 500 var(--type-label)/1.35 var(--ff-body);
+  color: var(--tx-400);
+}
+/* The summed-daily figure is boxed off from the compounded headline on purpose:
+   they are different quantities and must not be read as one number. */
+.zf-mc-sum-sep {
+  padding: var(--space-base) var(--space-intermediate);
+  border: 1px dashed var(--bd-100);
+  border-radius: var(--r-md);
+}
+.zf-mc-sum-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border: 1px solid var(--bd-100);
+  border-radius: var(--r-md);
+  overflow: hidden;
+}
+.zf-mc-sum-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-base);
+  padding: var(--space-base) var(--space-intermediate);
+  font: 500 var(--type-label)/1.3 var(--ff-body);
+  color: var(--tx-500);
+}
+.zf-mc-sum-row + .zf-mc-sum-row { border-top: 1px solid var(--bd-50); }
+.zf-mc-sum-row > span:last-child {
+  color: var(--tx-900);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.zf-mc-sum-dot {
+  display: inline-block;
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  margin-right: 6px;
+  vertical-align: baseline;
+}
+.zf-mc-sum-dot--pos { background: var(--mc-up-tx); }
+.zf-mc-sum-dot--neg { background: var(--mc-down-tx); }
+.zf-mc-sum-dot--flat { background: var(--tx-300); }
+.zf-mc-sum-dot--none { background: transparent; border: 1px dashed var(--bd-input); }
+
+.zf-mc-partial {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-unit);
+  font: 600 var(--type-label)/1 var(--ff-body);
+  color: var(--amber);
+  background: var(--amber-bg);
+  border: 1px solid var(--amber-bd);
+  border-radius:var(--radius-pill);
+  padding: var(--space-unit) var(--space-base);
+  align-self: flex-start;
+}
+
+/* ── Session detail ──────────────────────────────────────────────────────── */
+.zf-mc-detail {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-intermediate);
+  padding: var(--space-compact);
+  border: 1px solid var(--bd-100);
+  border-radius: var(--r-md);
+  background: var(--bg-card);
+  min-width: 0;
+}
+.zf-mc-detail-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-base);
+}
+.zf-mc-detail-date {
+  font: 650 var(--type-body)/1.25 var(--ff-body);
+  color: var(--tx-900);
+  margin: 0;
+  letter-spacing: -.01em;
+}
+.zf-mc-detail-index {
+  font: 600 var(--type-label)/1 var(--ff-body);
+  color: var(--tx-400);
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  margin-top: 3px;
+}
+.zf-mc-detail-close {
+  background: none;
+  border: none;
+  color: var(--tx-400);
+  cursor: pointer;
+  padding: var(--space-unit);
+  border-radius: var(--r-sm);
+  line-height: 0;
+}
+.zf-mc-detail-close:hover { color: var(--tx-900); background: var(--bg-hover); }
+.zf-mc-detail-close:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+
+.zf-mc-detail-hero {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-base);
+  flex-wrap: wrap;
+}
+.zf-mc-detail-price {
+  font: 700 var(--type-page)/1.1 var(--ff-body);
+  letter-spacing: -.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--tx-900);
+}
+.zf-mc-detail-price--none { color: var(--tx-300); }
+
+.zf-mc-detail-rows {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--bd-50);
+}
+.zf-mc-detail-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-base);
+  padding: var(--space-base) 0;
+  font: 500 var(--type-label)/1.3 var(--ff-body);
+  color: var(--tx-500);
+}
+.zf-mc-detail-row + .zf-mc-detail-row { border-top: 1px solid var(--bd-50); }
+.zf-mc-detail-row > span:last-child {
+  color: var(--tx-900);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  min-width: 0;
+}
+.zf-mc-detail-row--none > span:last-child { color: var(--tx-300); font-weight: 500; }
+
+.zf-mc-state-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-unit);
+  font: 650 var(--type-label)/1 var(--ff-body);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  border-radius:var(--radius-pill);
+  padding: var(--space-unit) var(--space-base);
+  border: 1px solid transparent;
+}
+.zf-mc-state-chip--pos   { color: var(--mc-up-tx);   background: var(--mc-up-1); }
+.zf-mc-state-chip--neg   { color: var(--mc-down-tx); background: var(--mc-down-1); }
+.zf-mc-state-chip--flat  { color: var(--tx-500);     background: var(--mc-flat); border-color: var(--bd-100); }
+.zf-mc-state-chip--none  { color: var(--tx-400);     background: transparent; border-color: var(--bd-100); border-style: dashed; }
+.zf-mc-state-chip--holiday { color: var(--tx-500);   background: var(--bg-surface); border-color: var(--bd-100); }
+
+.zf-mc-detail-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-base);
+  padding: var(--space-section) var(--space-compact);
+  text-align: center;
+  color: var(--tx-400);
+  font: 500 var(--type-label)/1.5 var(--ff-body);
+  border: 1px dashed var(--bd-100);
+  border-radius: var(--r-md);
+}
+
+/* ── Month states: loading / empty / unavailable / stale / auth / rate-limit */
+.zf-mc-notice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-intermediate);
+  flex-wrap: wrap;
+  padding: var(--space-base) var(--space-compact);
+  border-radius: var(--r-md);
+  border: 1px solid var(--bd-100);
+  background: var(--bg-surface);
+  font: 500 var(--type-label)/1.45 var(--ff-body);
+  color: var(--tx-500);
+}
+.zf-mc-notice-copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-hairline);
+  min-width: 0;
+  flex: 1 1 220px;
+}
+.zf-mc-notice--stale {
+  border-color: var(--amber-bd);
+  background: var(--amber-bg);
+  color: var(--tx-700);
+}
+/* An empty month is a neutral fact, not a warning: no red, no amber. */
+.zf-mc-notice--empty {
+  border-color: var(--bd-100);
+  background: var(--bg-surface);
+  color: var(--tx-700);
+}
+.zf-mc-notice--unauthenticated,
+.zf-mc-notice--email-unverified {
+  border-color: var(--bd-200);
+  background: var(--bg-surface);
+  color: var(--tx-700);
+}
+.zf-mc-notice--rate-limited {
+  border-color: var(--amber-bd);
+  background: var(--amber-bg);
+  color: var(--tx-700);
+}
+.zf-mc-notice--error {
+  border-color: var(--red-bd);
+  background: var(--red-bg);
+  color: var(--tx-700);
+}
+.zf-mc-notice-title { font-weight: 650; color: var(--tx-900); margin: 0; }
+.zf-mc-retry-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 30px;
+  padding: 0 var(--space-intermediate);
+  font: 600 var(--type-label)/1 var(--ff-body);
+  color: var(--tx-900);
+  background: var(--bg-card);
+  border: 1px solid var(--bd-200);
+  border-radius: var(--r-sm);
+  cursor: pointer;
+  flex: none;
+}
+.zf-mc-retry-btn:hover { background: var(--bg-hover); border-color: var(--bd-input); }
+.zf-mc-retry-btn:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+
+/* A month still loading shows placeholder cells shaped like the real ones, so
+   the grid does not jump when the data lands. */
+.zf-mc-cell--skeleton {
+  background: linear-gradient(90deg, var(--bd-50) 25%, var(--bd-100) 37%, var(--bd-50) 63%);
+  background-size: 400% 100%;
+  animation: zf-mc-shimmer 1.4s ease-in-out infinite;
+  border-color: transparent;
+  cursor: default;
+}
+@keyframes zf-mc-shimmer {
+  0% { background-position: 100% 50%; }
+  100% { background-position: 0 50%; }
+}
+
+/* The loading indicator: a rotating ring beside a word. Only the ring spins —
+   rotating the wrapper would carry the label around with it. */
+.zf-mc-spin {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-base);
+  color: var(--tx-500);
+  font: 500 var(--type-label)/1 var(--ff-body);
+}
+.zf-mc-spin-ring {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid var(--bd-200);
+  border-top-color: var(--action-ink);
+  animation: zf-mc-spin 900ms linear infinite;
+}
+.zf-mc-spin-text { letter-spacing: .01em; }
+@keyframes zf-mc-spin { to { transform: rotate(360deg); } }
+
+/* The whole month body while its first request is in flight. The spinner sits
+   above the skeleton so "loading" is stated in words as well as shown. */
+.zf-mc-body-state {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-intermediate);
+}
+.zf-mc-notice-body { color: var(--tx-500); }
+
+/* The selected index chip. `aria-pressed` and `aria-checked` are the states the
+   markup actually carries; the class is the presentation, and either attribute
+   selecting the chip is what the stylesheet keys off. */
+.zf-mc-index-btn--on,
+.zf-mc-index-btn[aria-checked="true"] {
+  color: var(--action-ink);
+  background: var(--accent-dim);
+  border-color: var(--accent-bd);
+  font-weight: 650;
+}
+
+/* ── Mobile: the detail becomes a bottom sheet ───────────────────────────── */
+
+/* The sheet frame, and the desktop panel, are mutually exclusive by viewport.
+   Both carry the same detail component, so a figure can only be stated one way;
+   what changes is which surface is mounted, not what either one says. */
+.zf-mc-sheet { display: none; }
+
+@media (max-width: 1024px) {
+  /* Below the breakpoint the grid is full width and the panel would have nowhere
+     to sit beside it, so the detail moves into the sheet underneath. */
+  .zf-mc .zf-mc-detail { display: none; }
+  .zf-mc-sheet { display: block; }
+}
+
+.zf-mc-sheet-content {
+  background: var(--bg-card);
+  border-color: var(--bd-100);
+}
+
+.zf-mc-sheet-body {
+  max-height: 74vh;
+  overflow-y: auto;
+  padding: var(--space-unit) var(--space-section) var(--space-section);
+}
+.zf-mc-sheet-handle {
+  width: 40px;
+  height: 4px;
+  border-radius:var(--radius-pill);
+  background: var(--bd-200);
+  margin: 10px auto 12px;
+}
+
+/* The sheet's copy of the detail drops its own card chrome: it is already
+   inside one, and a bordered box inside a bordered box reads as two panels. */
+.zf-mc-sheet-body .zf-mc-detail {
+  position: static;
+  border: 0;
+  padding: 0;
+  background: transparent;
+}
+
+@media (max-width: 1024px) {
+  .zf-mc-main {
+    grid-template-columns: minmax(0, var(--mc-grid-max));
+    justify-content: center;
+  }
+  .zf-mc-body-state .zf-mc-grid-wrap {
+    margin-inline: auto;
+  }
+  .zf-mc-detail { position: static; }
+}
+
+/* At narrow widths the cell drops its percentage text — seven columns cannot
+   carry it legibly — and the accessible label plus the detail panel carry the
+   meaning instead. Colour is still never the only cue, because a selected cell
+   opens a panel that states the figure in words. */
+@media (max-width: 640px) {
+  .zf-mc { --mc-cell: 42px; --mc-gap: 3px; }
+  .zf-mc-main {
+    grid-template-columns: minmax(0, 1fr);
+    justify-content: stretch;
+  }
+  .zf-mc-grid-wrap { max-width: 100%; }
+  .zf-mc-change { display: none; }
+  .zf-mc-cell--pending .zf-mc-change { display: block; }
+  .zf-mc-weekday { font-size: var(--type-label); letter-spacing: .04em; }
+  .zf-mc-month { min-width: 0; }
+  .zf-mc-bar { gap: var(--space-base); }
+}
+
+/* Visually hidden but read by assistive technology. */
+.zf-mc-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ── C2 card frame (MarketCalendar.tsx) ──────────────────────────────────── */
+.zf-mc-card { overflow: visible; }
+.zf-mc-card .zf-card-head .zf-mc-desc { margin-top: 3px; }
+.zf-mc-card .zf-mc-coverage { margin: 0; padding: var(--space-intermediate) var(--space-compact) 0; }
+.zf-mc-card-body { padding: var(--space-compact) var(--space-compact) var(--space-compact); min-width: 0; }
+@media (max-width: 640px) {
+  .zf-mc-card .zf-mc-coverage { padding: var(--space-base) var(--space-intermediate) 0; }
+  .zf-mc-card-body { padding: var(--space-intermediate); }
+}

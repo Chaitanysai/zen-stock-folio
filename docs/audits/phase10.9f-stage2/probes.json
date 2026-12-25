@@ -1,0 +1,681 @@
+{
+  "genuine": {
+    "groww": {
+      "pending": [],
+      "detected": "groww",
+      "errors": 0,
+      "exclusions": 4,
+      "matched": 140,
+      "rows": 367,
+      "open": 1,
+      "qty": 144,
+      "cost": 21951.36,
+      "reportedCost": 21951.36,
+      "value": 14561.28,
+      "unrealized": -7390.08,
+      "reportedOpen": -7390.08,
+      "gross": 17546.97,
+      "reportedGross": 17546.97,
+      "charges": 12104.17,
+      "net": 5442.8,
+      "undated": 0,
+      "rightsIncluded": false
+    },
+    "zerodha": {
+      "pending": [],
+      "detected": "zerodha",
+      "errors": 0,
+      "exclusions": 0,
+      "matched": 0,
+      "rows": 42,
+      "open": 2,
+      "qty": 202,
+      "cost": 80219.74,
+      "reportedCost": 80219.74,
+      "value": 65076.7,
+      "unrealized": -15143.04,
+      "reportedOpen": -15143.04,
+      "gross": -19168.13,
+      "reportedGross": -19168.13,
+      "charges": 2384.1786,
+      "net": -21552.3086,
+      "adjustments": -1113.8782,
+      "undated": 40,
+      "rightsIncluded": false
+    }
+  },
+  "negative": {
+    "pricePlusOne": {
+      "pending": [],
+      "detected": "groww",
+      "errors": 1,
+      "exclusions": 5,
+      "matched": 140,
+      "rows": 0,
+      "open": 0,
+      "qty": 0,
+      "cost": 0,
+      "reportedCost": 0,
+      "value": 0,
+      "unrealized": 0,
+      "reportedOpen": 0,
+      "gross": 0,
+      "reportedGross": 0,
+      "charges": 12104.17,
+      "undated": 0,
+      "rightsIncluded": false
+    },
+    "missingOpenTrade": {
+      "pending": [
+        {
+          "qty": 144,
+          "source": "Scrip Level",
+          "row": 149,
+          "reportedCost": 21951.36,
+          "reportedValue": 14561.28,
+          "confirmedCost": false,
+          "warning": true
+        }
+      ],
+      "detected": "groww",
+      "errors": 0,
+      "exclusions": 5,
+      "matched": 140,
+      "rows": 367,
+      "open": 0,
+      "qty": 0,
+      "cost": 0,
+      "reportedCost": 0,
+      "value": 0,
+      "unrealized": 0,
+      "reportedOpen": 0,
+      "gross": 17546.97,
+      "reportedGross": 17546.97,
+      "charges": 12104.17,
+      "net": 5442.8,
+      "undated": 0,
+      "rightsIncluded": false
+    },
+    "zeroOpenTrade": {
+      "pending": [
+        {
+          "qty": 144,
+          "source": "Scrip Level",
+          "row": 149,
+          "reportedCost": 21951.36,
+          "reportedValue": 14561.28,
+          "confirmedCost": false,
+          "warning": true
+        }
+      ],
+      "detected": "groww",
+      "errors": 0,
+      "exclusions": 5,
+      "matched": 140,
+      "rows": 367,
+      "open": 0,
+      "qty": 0,
+      "cost": 0,
+      "reportedCost": 0,
+      "value": 0,
+      "unrealized": 0,
+      "reportedOpen": 0,
+      "gross": 17546.97,
+      "reportedGross": 17546.97,
+      "charges": 12104.17,
+      "net": 5442.8,
+      "undated": 0,
+      "rightsIncluded": false
+    },
+    "mismatchedScrip": {
+      "pending": [
+        {
+          "qty": 145,
+          "source": "Scrip Level",
+          "row": 149,
+          "reportedCost": 21951.36,
+          "reportedValue": 14561.28,
+          "confirmedCost": false,
+          "warning": true
+        }
+      ],
+      "detected": "groww",
+      "errors": 1,
+      "exclusions": 4,
+      "matched": 140,
+      "rows": 367,
+      "open": 0,
+      "qty": 0,
+      "cost": 0,
+      "reportedCost": 0,
+      "value": 0,
+      "unrealized": 0,
+      "reportedOpen": 0,
+      "gross": 17546.97,
+      "reportedGross": 17546.97,
+      "charges": 12104.17,
+      "net": 5442.8,
+      "undated": 0,
+      "rightsIncluded": false
+    },
+    "reversed": {
+      "pending": [],
+      "detected": "groww",
+      "errors": 0,
+      "exclusions": 4,
+      "matched": 140,
+      "rows": 367,
+      "open": 1,
+      "qty": 144,
+      "cost": 21951.36,
+      "reportedCost": 21951.36,
+      "value": 14561.28,
+      "unrealized": -7390.08,
+      "reportedOpen": -7390.08,
+      "gross": 17546.97,
+      "reportedGross": 17546.97,
+      "charges": 12104.17,
+      "net": 5442.8,
+      "undated": 0,
+      "rightsIncluded": false
+    },
+    "badClosingPrice": {
+      "pending": [
+        {
+          "qty": 144,
+          "source": "Scrip Level",
+          "row": 149,
+          "reportedCost": 21951.36,
+          "reportedValue": 14561.28,
+          "confirmedCost": false,
+          "warning": true
+        }
+      ],
+      "detected": "groww",
+      "errors": 0,
+      "exclusions": 5,
+      "matched": 140,
+      "rows": 367,
+      "open": 0,
+      "qty": 0,
+      "cost": 0,
+      "reportedCost": 0,
+      "value": 0,
+      "unrealized": 0,
+      "reportedOpen": 0,
+      "gross": 17546.97,
+      "reportedGross": 17546.97,
+      "charges": 12104.17,
+      "net": 5442.8,
+      "undated": 0,
+      "rightsIncluded": false
+    },
+    "missingOpenControl": {
+      "pending": [],
+      "detected": "groww",
+      "errors": 1,
+      "exclusions": 4,
+      "matched": 140,
+      "rows": 0,
+      "open": 0,
+      "qty": 0,
+      "cost": 0,
+      "reportedCost": 0,
+      "value": 0,
+      "unrealized": 0,
+      "reportedOpen": 0,
+      "gross": 0,
+      "reportedGross": 0,
+      "charges": 12104.17,
+      "undated": 0,
+      "rightsIncluded": false
+    }
+  },
+  "routing": {
+    "reversedZ": {
+      "pending": [],
+      "detected": "zerodha",
+      "errors": 0,
+      "exclusions": 0,
+      "matched": 0,
+      "rows": 42,
+      "open": 2,
+      "qty": 202,
+      "cost": 80219.74,
+      "reportedCost": 80219.74,
+      "value": 65076.7,
+      "unrealized": -15143.04,
+      "reportedOpen": -15143.04,
+      "gross": -19168.13,
+      "reportedGross": -19168.13,
+      "charges": 2384.1786,
+      "net": -21552.3086,
+      "adjustments": -1113.8782,
+      "undated": 40,
+      "rightsIncluded": false
+    },
+    "unknown": {
+      "pending": [],
+      "detected": "unknown",
+      "errors": 0,
+      "exclusions": 0,
+      "matched": 0,
+      "rows": 0,
+      "open": 0,
+      "qty": 0,
+      "cost": 0,
+      "reportedCost": 0,
+      "value": 0,
+      "unrealized": 0,
+      "reportedOpen": 0,
+      "gross": 0,
+      "reportedGross": 0,
+      "undated": 0,
+      "rightsIncluded": false
+    },
+    "lookalike": {
+      "pending": [],
+      "detected": "unknown",
+      "errors": 0,
+      "exclusions": 0,
+      "matched": 0,
+      "rows": 0,
+      "open": 0,
+      "qty": 0,
+      "cost": 0,
+      "reportedCost": 0,
+      "value": 0,
+      "unrealized": 0,
+      "reportedOpen": 0,
+      "gross": 0,
+      "reportedGross": 0,
+      "undated": 0,
+      "rightsIncluded": false
+    },
+    "single": {
+      "pending": [],
+      "detected": "unknown",
+      "errors": 0,
+      "exclusions": 0,
+      "matched": 0,
+      "rows": 0,
+      "open": 0,
+      "qty": 0,
+      "cost": 0,
+      "reportedCost": 0,
+      "value": 0,
+      "unrealized": 0,
+      "reportedOpen": 0,
+      "gross": 0,
+      "reportedGross": 0,
+      "undated": 0,
+      "rightsIncluded": false
+    },
+    "mixed": {
+      "pending": [],
+      "detected": "unknown",
+      "errors": 1,
+      "exclusions": 4,
+      "matched": 140,
+      "rows": 0,
+      "open": 0,
+      "qty": 0,
+      "cost": 0,
+      "reportedCost": 0,
+      "value": 0,
+      "unrealized": 0,
+      "reportedOpen": 0,
+      "gross": 0,
+      "reportedGross": 0,
+      "charges": 2384.1786,
+      "adjustments": -1113.8782,
+      "undated": 0,
+      "rightsIncluded": false
+    },
+    "corrupt": false
+  },
+  "headers": [
+    {
+      "add": [
+        "Quantity"
+      ],
+      "route": "template",
+      "templateRows": 0,
+      "templateErrors": 1,
+      "statementRows": 0,
+      "statementErrors": 1
+    },
+    {
+      "add": [
+        " qty "
+      ],
+      "route": "template",
+      "templateRows": 0,
+      "templateErrors": 1,
+      "statementRows": 0,
+      "statementErrors": 1
+    },
+    {
+      "add": [
+        "Buy Price"
+      ],
+      "route": "template",
+      "templateRows": 0,
+      "templateErrors": 1,
+      "statementRows": 0,
+      "statementErrors": 1
+    },
+    {
+      "add": [
+        "Trade ID",
+        "Trade-ID"
+      ],
+      "route": "template",
+      "templateRows": 0,
+      "templateErrors": 1,
+      "statementRows": 0,
+      "statementErrors": 1
+    },
+    {
+      "add": [
+        "Trade ID",
+        "Execution ID"
+      ],
+      "route": "template",
+      "templateRows": 1,
+      "templateErrors": 0,
+      "statementRows": 1,
+      "statementErrors": 0,
+      "templateTrade": "10",
+      "statementTrade": "10"
+    },
+    {
+      "add": [
+        "Buy.Value",
+        "Buy Value"
+      ],
+      "route": "ambiguous",
+      "templateRows": 0,
+      "templateErrors": 2,
+      "statementRows": 0,
+      "statementErrors": 2
+    },
+    {
+      "add": [
+        "Sell Price",
+        "Exit Price"
+      ],
+      "route": "template",
+      "templateRows": 0,
+      "templateErrors": 1,
+      "statementRows": 0,
+      "statementErrors": 1
+    },
+    {
+      "add": [
+        "Trade ID",
+        "Trade.ID"
+      ],
+      "route": "template",
+      "templateRows": 0,
+      "templateErrors": 1,
+      "statementRows": 0,
+      "statementErrors": 1
+    },
+    {
+      "add": [
+        "Notes",
+        "Notes"
+      ],
+      "route": "template",
+      "templateRows": 1,
+      "templateErrors": 0,
+      "statementRows": 1,
+      "statementErrors": 0
+    }
+  ],
+  "layout": {
+    "template": "template",
+    "mixed": "ambiguous",
+    "missingCMP": "statement",
+    "missingTemplateErrors": 1,
+    "afterBrokerSelection": 1
+  },
+  "status": [
+    "Sold",
+    "Sold Profit",
+    "Sold Loss",
+    "Sold"
+  ],
+  "identity": {
+    "price": [
+      {
+        "stored": 2,
+        "open": 0,
+        "units": 0,
+        "sales": 0,
+        "issues": [
+          "conflicting-revision",
+          "conflicting-revision"
+        ],
+        "replayed": 0
+      },
+      {
+        "stored": 2,
+        "open": 0,
+        "units": 0,
+        "sales": 0,
+        "issues": [
+          "conflicting-revision",
+          "conflicting-revision"
+        ],
+        "replayed": 0
+      }
+    ],
+    "quantity": [
+      {
+        "stored": 2,
+        "open": 0,
+        "units": 0,
+        "sales": 0,
+        "issues": [
+          "conflicting-revision",
+          "conflicting-revision"
+        ],
+        "replayed": 0
+      },
+      {
+        "stored": 2,
+        "open": 0,
+        "units": 0,
+        "sales": 0,
+        "issues": [
+          "conflicting-revision",
+          "conflicting-revision"
+        ],
+        "replayed": 0
+      }
+    ],
+    "fills": [
+      {
+        "stored": 2,
+        "open": 2,
+        "units": 20,
+        "sales": 0,
+        "issues": [],
+        "replayed": 0
+      },
+      {
+        "stored": 2,
+        "open": 2,
+        "units": 20,
+        "sales": 0,
+        "issues": [],
+        "replayed": 0
+      }
+    ],
+    "duplicate": [
+      {
+        "stored": 1,
+        "open": 1,
+        "units": 10,
+        "sales": 0,
+        "issues": [],
+        "replayed": 0
+      },
+      {
+        "stored": 1,
+        "open": 1,
+        "units": 10,
+        "sales": 0,
+        "issues": [],
+        "replayed": 0
+      }
+    ],
+    "partial": [
+      {
+        "stored": 2,
+        "open": 1,
+        "units": 6,
+        "sales": 1,
+        "issues": [],
+        "replayed": 0
+      },
+      {
+        "stored": 2,
+        "open": 1,
+        "units": 6,
+        "sales": 1,
+        "issues": [],
+        "replayed": 0
+      }
+    ],
+    "full": [
+      {
+        "stored": 2,
+        "open": 0,
+        "units": 0,
+        "sales": 1,
+        "issues": [
+          "superseded"
+        ],
+        "replayed": 0
+      },
+      {
+        "stored": 2,
+        "open": 0,
+        "units": 0,
+        "sales": 1,
+        "issues": [
+          "superseded"
+        ],
+        "replayed": 0
+      }
+    ],
+    "excess": [
+      {
+        "stored": 2,
+        "open": 0,
+        "units": 0,
+        "sales": 1,
+        "issues": [
+          "over-closed"
+        ],
+        "replayed": 0
+      },
+      {
+        "stored": 2,
+        "open": 0,
+        "units": 0,
+        "sales": 1,
+        "issues": [
+          "over-closed"
+        ],
+        "replayed": 0
+      }
+    ],
+    "parentConflict": [
+      {
+        "stored": 3,
+        "open": 0,
+        "units": 0,
+        "sales": 0,
+        "issues": [
+          "conflicting-revision",
+          "conflicting-revision",
+          "missing-parent"
+        ],
+        "replayed": 0
+      },
+      {
+        "stored": 3,
+        "open": 0,
+        "units": 0,
+        "sales": 0,
+        "issues": [
+          "conflicting-revision",
+          "conflicting-revision",
+          "missing-parent"
+        ],
+        "replayed": 0
+      }
+    ],
+    "unlinked": [
+      {
+        "stored": 3,
+        "open": 0,
+        "units": 0,
+        "sales": 1,
+        "issues": [
+          "ambiguous-overlap",
+          "ambiguous-overlap"
+        ],
+        "replayed": 0
+      },
+      {
+        "stored": 3,
+        "open": 0,
+        "units": 0,
+        "sales": 1,
+        "issues": [
+          "ambiguous-overlap",
+          "ambiguous-overlap"
+        ],
+        "replayed": 0
+      }
+    ]
+  },
+  "permutations": {
+    "seed": 10905,
+    "permutations": 50,
+    "failures": 0
+  },
+  "headerOrder": {
+    "alias": [
+      {
+        "errors": 0,
+        "chosen": "10"
+      },
+      {
+        "errors": 0,
+        "chosen": "11"
+      }
+    ],
+    "period": [
+      {
+        "errors": 1
+      },
+      {
+        "errors": 1
+      }
+    ],
+    "normal": [
+      {
+        "errors": 1
+      },
+      {
+        "errors": 1
+      }
+    ]
+  }
+}

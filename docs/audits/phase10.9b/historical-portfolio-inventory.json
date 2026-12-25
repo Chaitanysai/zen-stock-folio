@@ -1,0 +1,25 @@
+{
+  "phase": "10.9B",
+  "verifiedAt": "2026-12-24T10:35:00Z",
+  "status": "NOT_AVAILABLE_FOR_PORTFOLIOS_EOD_CACHE_ONLY",
+  "portfolioSnapshotsRows": 0,
+  "profilesRows": 0,
+  "eodPriceCacheRows": 13,
+  "eodPriceCacheNote": "public.eod_price_cache holds Yahoo Chart EOD market quotes only (no user_id, quantity, entry price, acquisition date, status, or P&L). 11 of 13 tickers match INITIAL_PORTFOLIO (7) or INITIAL_WATCHLIST (4) in sampleData.ts; the remaining 2 (SARDAEN, SILVERBEES) appear in the sampleData.ts sector map (lines 128–129).",
+  "eodPriceCacheRecords": [
+    { "ticker": "ASTERDM", "price": 689.85, "weekHigh52": 891.3, "weekLow52": 519.1, "changePercent": 1.5381218722402188, "change": 10.45, "fetchedAt": "2026-10-13T10:55:07.142Z", "source": "yahoo-chart", "sampleDataMatch": "INITIAL_PORTFOLIO (line 133); sample cmp 673.95" },
+    { "ticker": "WIPRO", "price": 169, "weekHigh52": 273.1, "weekLow52": 156.79, "changePercent": 4.449938195302836, "change": 7.2, "fetchedAt": "2026-10-13T10:55:07.142Z", "source": "yahoo-chart", "sampleDataMatch": "INITIAL_PORTFOLIO (line 139); sample cmp 558.75" },
+    { "ticker": "TCS", "price": 2269.3, "weekHigh52": 3350, "weekLow52": 1976.8, "changePercent": 6.790588235294126, "change": 144.3, "fetchedAt": "2026-10-13T10:55:07.142Z", "source": "yahoo-chart", "sampleDataMatch": "INITIAL_PORTFOLIO (line 135); sample cmp 3845.2" },
+    { "ticker": "INFY", "price": 1062.1, "weekHigh52": 1728, "weekLow52": 980.4, "changePercent": 4.1274509803921475, "change": 42.1, "fetchedAt": "2026-10-13T10:55:07.142Z", "source": "yahoo-chart", "sampleDataMatch": "INITIAL_PORTFOLIO (line 137); sample cmp 1756.4" },
+    { "ticker": "SBIN", "price": 957, "weekHigh52": 1234.7, "weekLow52": 872.1, "changePercent": 1.7003188097768331, "change": 16, "fetchedAt": "2026-10-13T10:55:07.142Z", "source": "yahoo-chart", "sampleDataMatch": "INITIAL_PORTFOLIO (line 140); sample cmp 805.5" },
+    { "ticker": "RELIANCE", "price": 1166.7, "weekHigh52": 1611.8, "weekLow52": 1152.2, "changePercent": 0.6730520320994006, "change": 7.8, "fetchedAt": "2026-10-13T10:55:07.142Z", "source": "yahoo-chart", "sampleDataMatch": "INITIAL_PORTFOLIO (line 134); sample cmp 2612.35" },
+    { "ticker": "HDFCBANK", "price": 714, "weekHigh52": 1020.5, "weekLow52": 681.9, "changePercent": 1.2909632571996061, "change": 9.1, "fetchedAt": "2026-10-13T10:55:07.142Z", "source": "yahoo-chart", "sampleDataMatch": "INITIAL_PORTFOLIO (line 136); sample cmp 1742.8" },
+    { "ticker": "SARDAEN", "price": 595.5, "weekHigh52": 639.75, "weekLow52": 401.5, "changePercent": -0.2679618154413034, "change": -1.6, "fetchedAt": "2026-04-19T14:52:17.090Z", "source": "yahoo-chart", "sampleDataMatch": "sector map only (line 129)" },
+    { "ticker": "SILVERBEES", "price": 237.27, "weekHigh52": 360, "weekLow52": 90.47, "changePercent": -0.3653313177122601, "change": -0.87, "fetchedAt": "2026-04-20T10:50:58.639Z", "source": "yahoo-chart", "sampleDataMatch": "sector map only (line 128)" },
+    { "ticker": "GENUSPOWER", "price": 229.7, "weekHigh52": 430, "weekLow52": 206.36, "changePercent": -3.93140945211209, "change": -9.4, "fetchedAt": "2026-03-27T06:09:21.211Z", "source": "yahoo-chart", "sampleDataMatch": "INITIAL_WATCHLIST (line 152)" },
+    { "ticker": "IRCTC", "price": 510.85, "weekHigh52": 820.25, "weekLow52": 509.25, "changePercent": -2.295113321220235, "change": -12, "fetchedAt": "2026-03-27T06:09:21.211Z", "source": "yahoo-chart", "sampleDataMatch": "INITIAL_WATCHLIST (line 153)" },
+    { "ticker": "POLYCAB", "price": 7007, "weekHigh52": 8722, "weekLow52": 4567, "changePercent": -2.2869892623065122, "change": -164, "fetchedAt": "2026-03-27T06:09:21.211Z", "source": "yahoo-chart", "sampleDataMatch": "INITIAL_WATCHLIST (line 154)" },
+    { "ticker": "DEEPAKNTR", "price": 1342.5, "weekHigh52": 2174, "weekLow52": 1330.3, "changePercent": -3.4381068834064563, "change": -47.8, "fetchedAt": "2026-03-27T06:09:21.211Z", "source": "yahoo-chart", "sampleDataMatch": "INITIAL_WATCHLIST (line 155)" }
+  ],
+  "reason": "Zero portfolio_snapshots rows survived in the backup; no holdings, closed quantities, acquisition costs, or P&L totals exist."
+}

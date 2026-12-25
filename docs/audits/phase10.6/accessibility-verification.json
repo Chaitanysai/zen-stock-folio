@@ -1,0 +1,116 @@
+{
+ "keyboardDestinationFocus": 210,
+ "tabMoved": true,
+ "refreshAnimationUnderReducedMotion": "none",
+ "focus": [
+  {
+   "label": "light-holdings-scroller",
+   "tag": "DIV",
+   "matchesFocusVisible": true,
+   "outline": "rgb(15, 22, 38) none 3px",
+   "outlineOffset": "-2px",
+   "boxShadow": "none",
+   "afterContent": "\"\"",
+   "afterOutline": "rgba(0, 96, 226, 0.7) solid 2px",
+   "afterOutlineOffset": "-2px",
+   "afterBoxShadow": "none",
+   "afterZIndex": "4",
+   "surfaceBg": "rgb(255, 255, 255)"
+  },
+  {
+   "label": "light-holdings-selected-row",
+   "tag": "BUTTON",
+   "matchesFocusVisible": true,
+   "outline": "rgba(0, 96, 226, 0.7) solid 2px",
+   "outlineOffset": "2px",
+   "boxShadow": "none",
+   "afterContent": "none",
+   "afterOutline": "rgb(15, 22, 38) none 3px",
+   "afterOutlineOffset": "0px",
+   "afterBoxShadow": "none",
+   "afterZIndex": "auto",
+   "surfaceBg": "rgb(242, 245, 250)"
+  },
+  {
+   "label": "light-history-sort",
+   "tag": "BUTTON",
+   "matchesFocusVisible": true,
+   "outline": "rgba(0, 96, 226, 0.7) solid 2px",
+   "outlineOffset": "2px",
+   "boxShadow": "none",
+   "afterContent": "none",
+   "afterOutline": "rgb(15, 22, 38) none 3px",
+   "afterOutlineOffset": "0px",
+   "afterBoxShadow": "none",
+   "afterZIndex": "auto",
+   "surfaceBg": "rgb(255, 255, 255)"
+  },
+  {
+   "label": "dark-holdings-scroller",
+   "tag": "DIV",
+   "matchesFocusVisible": true,
+   "outline": "rgb(238, 242, 252) none 3px",
+   "outlineOffset": "-2px",
+   "boxShadow": "none",
+   "afterContent": "\"\"",
+   "afterOutline": "rgba(0, 96, 226, 0.7) solid 2px",
+   "afterOutlineOffset": "-2px",
+   "afterBoxShadow": "rgb(232, 238, 248) 0px 0px 0px 4px inset",
+   "afterZIndex": "4",
+   "surfaceBg": "rgb(15, 22, 48)"
+  },
+  {
+   "label": "dark-holdings-selected-row",
+   "tag": "BUTTON",
+   "matchesFocusVisible": true,
+   "outline": "rgba(0, 96, 226, 0.7) solid 2px",
+   "outlineOffset": "2px",
+   "boxShadow": "rgb(232, 238, 248) 0px 0px 0px 2px, rgb(232, 238, 248) 0px 0px 0px 4px",
+   "afterContent": "none",
+   "afterOutline": "rgb(238, 242, 252) none 3px",
+   "afterOutlineOffset": "0px",
+   "afterBoxShadow": "none",
+   "afterZIndex": "auto",
+   "surfaceBg": "rgb(23, 32, 66)"
+  },
+  {
+   "label": "dark-history-sort",
+   "tag": "BUTTON",
+   "matchesFocusVisible": true,
+   "outline": "rgba(0, 96, 226, 0.7) solid 2px",
+   "outlineOffset": "2px",
+   "boxShadow": "rgb(232, 238, 248) 0px 0px 0px 2px, rgb(232, 238, 248) 0px 0px 0px 4px",
+   "afterContent": "none",
+   "afterOutline": "rgb(238, 242, 252) none 3px",
+   "afterOutlineOffset": "0px",
+   "afterBoxShadow": "none",
+   "afterZIndex": "auto",
+   "surfaceBg": "rgb(15, 22, 48)"
+  }
+ ],
+ "simulations": [
+  {
+   "kind": "protan",
+   "surface": "dark-calendar",
+   "captured": true
+  },
+  {
+   "kind": "deutan",
+   "surface": "dark-calendar",
+   "captured": true
+  },
+  {
+   "kind": "tritan",
+   "surface": "dark-calendar",
+   "captured": true
+  }
+ ],
+ "counts": {
+  "page": 0,
+  "main": 0,
+  "clipped": 0,
+  "small": 0,
+  "missingTokens": 0
+ },
+ "scope": "Playwright Chromium simulation. Scrollers checked via pseudo-element outlines. No physical-device, full assistive technology, comprehensive contrast or motion certification."
+}

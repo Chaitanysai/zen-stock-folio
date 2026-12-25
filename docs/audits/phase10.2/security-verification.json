@@ -1,0 +1,90 @@
+{
+  "phase": "10.2",
+  "auditDate": "2026-12-24",
+  "freshNpmAudit": {
+    "source": "docs/audits/phase10.2/npm-audit-fresh.json",
+    "beforePhase10": { "total": 45, "critical": 5, "high": 17, "moderate": 22, "low": 1 },
+    "afterPhase10_2": { "total": 2, "critical": 0, "high": 0, "moderate": 2, "low": 0 },
+    "remaining": [
+      {
+        "package": "@tailwindcss/typography",
+        "version": "0.5.20",
+        "severity": "moderate",
+        "exposure": "build-time only (0 hits in dist/assets/)",
+        "fixAvailable": "SemVer-major downgrade to 0.5.4 (rejected to avoid regressions)",
+        "disposition": "ACCEPTED RESIDUAL RISK"
+      },
+      {
+        "package": "postcss-selector-parser",
+        "version": "6.0.10 (nested under @tailwindcss/typography; top-level is 6.1.6)",
+        "severity": "moderate",
+        "advisories": ["GHSA-rj75-hqrm-r3gf", "GHSA-67xj-gfww-g738"],
+        "exposure": "build-time CSS selector parsing only; not shipped to browser or Cloudflare Functions (postcssSelectorParserInDist: 0)",
+        "disposition": "ACCEPTED RESIDUAL RISK"
+      }
+    ]
+  },
+  "sheetJsVerification": {
+    "packageJsonSpec": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz",
+    "installedVersion": "0.20.3",
+    "license": "Apache-2.0",
+    "integrity": "sha512-oLDq3jw7AcLqKWH2AhCpVTZl8mf6X2YReP+Neh0SJUzV/BdZYjth94tG5toiMB1PPrYtxOCfaoUCkvtuH+3AJA==",
+    "distChunk": "xlsx-BGhuli8m.js",
+    "liveBrowserPreviewVerified": true,
+    "status": "PASS"
+  },
+  "workbookGuard": {
+    "source": "docs/audits/phase10.2/security-probe.json",
+    "validXlsxAccepted": true,
+    "malformedRejected": [
+      "unsupportedExt (.xlsm)",
+      "emptyFile",
+      "csvWithNul",
+      "spoofedXlsx",
+      "spoofedXls",
+      "truncatedZip",
+      "tooManyEntries129",
+      "uncompressedOver25MB",
+      "compressionRatioOver100x",
+      "zip64Rejected",
+      "badCdSignature"
+    ],
+    "hardeningGaps": [
+      {
+        "id": "P102-S2a",
+        "severity": "P3",
+        "finding": "totalCompressed === 0 with 24 MB declared uncompressed bypasses the compression-ratio check (still capped at 25 MB uncompressed).",
+        "location": "src/lib/portfolio/workbookGuard.ts:100"
+      },
+      {
+        "id": "P102-S2b",
+        "severity": "P3",
+        "finding": "CSV NUL byte scan inspects only the first 4,096 bytes.",
+        "location": "src/lib/portfolio/workbookGuard.ts:141"
+      }
+    ],
+    "status": "PASS_WITH_MINOR_NOTES"
+  },
+  "loggingRedaction": {
+    "source": "docs/audits/phase10.2/security-probe.json",
+    "redactedPatternsVerified": ["Bearer", "Basic", "query ?token=", "query &api_key=", "AIza...", "gsk_...", "JWT"],
+    "objectKeyRedactionVerified": true,
+    "bypassesReproduced": [
+      {
+        "id": "P102-S1",
+        "severity": "P2",
+        "finding": "Free-text values under non-sensitive keys (e.g. detailA/detailB/Error.message) do not redact client_secret=..., api_secret=..., or accessToken=... because \\bsecret= fails after '_' and camelCase accessToken lacks an underscore.",
+        "location": "functions/api/_lib/log.ts:27-33",
+        "recommendation": "Broaden key-value pattern (match [a-z_]*(?:secret|token|key) and camelCase accessToken/apiKey) and enforce error-code allowlisting for upstream errors."
+      }
+    ],
+    "status": "PARTIAL"
+  },
+  "openArchitecturalFindings": [
+    { "id": "S02", "severity": "P2", "status": "OPEN (Infra)", "note": "Per-isolate in-memory rate limits; edge WAF required before public exposure." },
+    { "id": "S03", "severity": "P2", "status": "OPEN (Before X02)", "note": "Non-atomic OAuth state read/remove in functions/api/brokers/_lib/store.ts; brokers remain disabled." },
+    { "id": "S04", "severity": "P3", "status": "OPEN (L)", "note": "public/_headers retains script-src 'unsafe-eval'." },
+    { "id": "S05", "severity": "P3", "status": "OPEN (L / Contract)", "note": "CORS Allow-Methods omits PATCH/DELETE (same-origin broker client unaffected)." }
+  ],
+  "overallGate": "PASS_LOCAL_WITH_CONDITIONS"
+}

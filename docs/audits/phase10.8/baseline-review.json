@@ -1,0 +1,188 @@
+{
+ "docs/audits/phase10.6/INDEPENDENT-ACCEPTANCE.md": {
+  "size": 19129,
+  "headings": [
+   "## What changes the verdict",
+   "## Independent checks of the five original findings",
+   "## Independent property and financial checks",
+   "## Design, navigation and accessibility",
+   "## Engineering and security",
+   "## Governance, preservation and decision",
+   "## Score rationale",
+   "## Reproduction notes"
+  ]
+ },
+ "docs/audits/phase10.7a/LEGACY-ARCHITECTURE-INVESTIGATION.md": {
+  "size": 21313,
+  "headings": [
+   "## A. Executive findings",
+   "## B. Legacy implementation inventory",
+   "## C. Component comparison",
+   "## D. F106-01 analysis \u2014 Transaction-order-dependent valuation",
+   "## E. F106-02 analysis \u2014 Missing purchase dates become import dates",
+   "## F. F106-03 analysis \u2014 Invalid `VOID` status becomes purchase or sale",
+   "## G. Financial architecture differences",
+   "## H. Recovery recommendations",
+   "## I. Regression strategy (for Phase 10.7 after owner approval \u2014 NOT executed)",
+   "## J. Repository preservation",
+   "## K. Owner decisions required before Phase 10.7 implementation"
+  ]
+ },
+ "docs/audits/phase10.7/REMEDIATION-REPORT.md": {
+  "size": 9788,
+  "headings": [
+   "## 1. Executive Summary",
+   "## 2. Historical Practices Recovered vs. V2 Components Retained",
+   "## 3. Verification Summary",
+   "## 4. Phase 10.5 & Financial Regressions Preserved",
+   "## 5. Repository Preservation",
+   "## 6. Remaining Blockers & Notes"
+  ]
+ },
+ "broker-compatibility.json": [
+  "groww",
+  "zerodha",
+  "indmoneySync",
+  "brokerIsolation",
+  "mergeCostPreservation",
+  "otherAdaptersNote"
+ ],
+ "browser-verification.json": [
+  "verifiedAt",
+  "viewport",
+  "theme",
+  "allowedOrigins",
+  "scenarios",
+  "visualPreservation"
+ ],
+ "cross-surface-reconciliation.json": [
+  "scenarios"
+ ],
+ "csv-import-verification.json": [
+  "generatedAt",
+  "openingFirst",
+  "saleFirst",
+  "sparseXlsx",
+  "templateMixed",
+  "checks"
+ ],
+ "date-normalization.json": [
+  "manualBlank",
+  "manualInvertedRejected",
+  "manualSameDayAccepted",
+  "csvBlankPreservedDay1",
+  "csvBlankPreservedDay2",
+  "syncPlanMissingBuy",
+  "parseSnapshotBlank",
+  "dateFormats",
+  "chronologyChecks"
+ ],
+ "defect-register.json": [
+  "defects"
+ ],
+ "engineering-verification.json": [
+  "verifiedAt",
+  "checks"
+ ],
+ "export-verification.json": [
+  "scenarios",
+  "assertions"
+ ],
+ "financial-regression.json": [
+  "customSummary",
+  "phase105HistorySummary",
+  "heroDuplicate",
+  "jplPartial",
+  "jplComplete",
+  "overClosed",
+  "twinAmbiguous",
+  "undatedZerodha",
+  "unknownCost",
+  "unknownPrice",
+  "fno"
+ ],
+ "openspec-verification.json": [
+  "verifiedAt",
+  "phase107Change",
+  "repositoryWide"
+ ],
+ "order-independence.json": [
+  "seed",
+  "generator",
+  "propertyRuns",
+  "propertyScenarios",
+  "failures",
+  "csvOpeningVsSaleIdentical",
+  "sparseXlsxIdentical",
+  "allSixThreeRowPermutationsIdentical",
+  "storedVoidCase",
+  "crossDayImportIdentical"
+ ],
+ "quantity-conservation.json": [
+  "runs",
+  "violations",
+  "invalidEdges",
+  "pass"
+ ],
+ "remaining-blockers.json": [
+  "generatedAt",
+  "blockers"
+ ],
+ "repository-preservation.json": [
+  "verifiedAt",
+  "branch",
+  "expectedBranch",
+  "branchMatches",
+  "head",
+  "expectedHead",
+  "headMatches",
+  "stagedCount",
+  "stagedFiles",
+  "gitStatusCount",
+  "recoveredTotal",
+  "recoveredMissing",
+  "baselineTotal",
+  "baselineMissing",
+  "startingStateKeys",
+  "hashedFilesCompared",
+  "changedFromStartingState",
+  "priorAuditsAndHistoricalSpecsModified"
+ ],
+ "security-regression.json": [
+  "verifiedAt",
+  "firestoreRules",
+  "migrationEmulator",
+  "npmAuditRuntime",
+  "npmAuditAll",
+  "inputAndExportGuards",
+  "browserNetworkIsolation"
+ ],
+ "starting-state.json": [
+  "phase",
+  "capturedAt",
+  "branch",
+  "head",
+  "staged",
+  "statusCount",
+  "status",
+  "phase106EntryKeysCount",
+  "phase106EntryMissingCount",
+  "phase107aDirExists",
+  "trackedAndUntrackedHashedCount",
+  "hashes"
+ ],
+ "status-normalization.json": [
+  "testedCount",
+  "results",
+  "storedVoidSurfaces",
+  "allInvalidExcludedFromOpenAndClosed"
+ ],
+ "transaction-ingestion-contract.json": [
+  "authoritativeModule",
+  "pipeline",
+  "retainedV2Components",
+  "adaptedComponents",
+  "reimplementedComponents",
+  "sharedContractConsumers"
+ ]
+}

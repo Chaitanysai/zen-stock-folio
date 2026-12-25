@@ -1,0 +1,5 @@
+{
+  "exit": 1,
+  "ms": 740,
+  "command": "node docs/audits/phase10.9g-stage2/sale-browser.cjs"
+}

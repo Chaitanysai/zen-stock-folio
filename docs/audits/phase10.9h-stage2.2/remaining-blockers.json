@@ -1,0 +1,56 @@
+{
+  "phase": "10.9H-stage2.2",
+  "stage22HighSeverityOpen": 0,
+  "stage3Authorized": false,
+  "externalAiIntegrationAuthorized": false,
+  "items": [
+    {
+      "id": "RB-109H22-01",
+      "category": "verification-not-run",
+      "status": "NOT RUN",
+      "summary": "Live Firebase emulator suites (npm run test:rules / test:migration; 27 skipped tests in Vitest) could not execute because local/test-emulators.mjs requires cached firebase-tools@14.11.0 (not installed/cached in this environment). No dependency changes were made."
+    },
+    {
+      "id": "RB-109H22-02",
+      "category": "build-env",
+      "status": "BLOCKED",
+      "summary": "npm run build fails closed as designed with FirebaseConfigError (missing VITE_FIREBASE_API_KEY, VITE_FIREBASE_PROJECT_ID, VITE_FIREBASE_APP_ID). Consequently, production dist/ dev-chunk gating inspection is also BLOCKED. No fabricated credentials were introduced."
+    },
+    {
+      "id": "RB-109H22-03",
+      "category": "residual-risk",
+      "status": "OPEN",
+      "summary": "Older already-deployed browser clients that write the full snapshot field without mergeFields could still drop snapshot.ledger. Newer clients exclude snapshot.ledger from mergeFields when ledger is omitted, and commitSnapshot restricts updateMask on update when ledger is present. Hardening firestore.rules requires separate owner authorization."
+    },
+    {
+      "id": "RB-109H22-04",
+      "category": "pre-existing-exception",
+      "status": "OPEN",
+      "summary": "Historical Stage 1 archive hash discrepancy for stage2.patch outside this repo remains disclosed and untouched."
+    },
+    {
+      "id": "RB-109H22-05",
+      "category": "geometry-note",
+      "status": "ACCEPTED-READABILITY",
+      "summary": "14 of 15 desktop geometry states sit on a single 18px line (kpiTop 152px, gap 24px). conflicting-revision wraps naturally to 36px (kpiTop 170px, gap 24px) to retain full diagnostic readability."
+    },
+    {
+      "id": "RB-109H22-06",
+      "category": "visual-note",
+      "status": "PRE-EXISTING",
+      "summary": "visual22.json reports inner scrollable table overflow inside ImportTradesDialog (217px desktop/tablet/zoom, 523px at 390px, 593px at 320px), identical to Stage 2 visual-resume.json. Page/main/heading overflow is 0 across all 7 widths x 2 themes x 2 sections; dialog inside/visible/focus/description/restored all pass."
+    },
+    {
+      "id": "RB-109H22-07",
+      "category": "historical-test-script",
+      "status": "NOTE",
+      "summary": "Reused Stage 3 script e04-independent-verification.json reports [196, 264] because it asserts Stage 3 expectations on 66 template+alias rows (now correctly ambiguous) and 2 proceeds-conflict rows (now retained as MATERIAL_DIFFERENCE). Paired controls pass 96/96 and F-008/F-011/F-025/F-030 pass in fixture-final.json."
+    },
+    {
+      "id": "RB-109H22-08",
+      "category": "direct-commitSnapshot-risk",
+      "status": "OPEN",
+      "summary": "If a future caller invokes commitSnapshot directly on an existing document with snapshot.ledger explicitly omitted (undefined), commitSnapshot cannot infer server-side ledger existence without reading or passing an option and falls back to updateMask ['uid','snapshot']. Current sync path (readPortfolio -> buildSyncPlan -> commitSnapshot) explicitly carries snapshot.ledger."
+    }
+  ]
+}

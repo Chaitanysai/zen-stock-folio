@@ -1,0 +1,33 @@
+{
+  "phase": "10.9B",
+  "verifiedAt": "2026-12-24T10:35:00Z",
+  "status": "NOT_AVAILABLE",
+  "transactionsFound": 0,
+  "fieldsPresent": {
+    "buySellTransactions": 0,
+    "partialSales": 0,
+    "completeClosures": 0,
+    "tradeIds": 0,
+    "orderIds": 0,
+    "executionIds": 0,
+    "isins": 0,
+    "quantities": 0,
+    "purchasePrices": 0,
+    "salePrices": 0,
+    "transactionDates": 0,
+    "lifecycleStatuses": 0,
+    "brokerageAndCharges": 0,
+    "statementProvidedPnl": 0
+  },
+  "keywordScanCounts": {
+    "trade": 0,
+    "holding": 0,
+    "isin": 0,
+    "pnl": 0,
+    "dividend": 0,
+    "corporate": 0,
+    "bonus": 0,
+    "fno": 0
+  },
+  "reason": "The backup has no trades/transactions/orders/executions tables, and public.portfolio_snapshots contains 0 rows. Keyword hits for 'order' (109), 'position' (8), 'split' (12), 'option' (115), 'future' (2), and 'execution' (1) come solely from PostgreSQL/Supabase DDL, extensions, grants, and internal function bodies (e.g., pg_stat_statements, SQL ORDER BY, storage path split)."
+}

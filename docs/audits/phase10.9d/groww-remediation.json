@@ -1,0 +1,188 @@
+{
+  "method": "Engineering measurement using real sanitized matrices first, then direct local original read without storing source data. Explicit NSE fallback for ambiguous current master matches.",
+  "sha256": "e9369c82cbab3bea175495cb15256aa1d6b2e8fde161b6a92156e59158875fce",
+  "sanitized": {
+    "detected": "groww",
+    "errors": 0,
+    "exclusions": 0,
+    "lots": 368,
+    "matched": 140,
+    "stored": 367,
+    "closed": 366,
+    "active": 1,
+    "openQuantity": 144,
+    "cost": 21951.36,
+    "value": 14561.28,
+    "unrealized": -7390.08,
+    "reportedOpen": -7390.08,
+    "gross": 17546.97,
+    "reportedRealized": 17546.97,
+    "charges": 12104.17,
+    "netAfterCharges": 5442.8,
+    "issues": 0
+  },
+  "original": {
+    "detected": "groww",
+    "errors": 0,
+    "exclusions": 4,
+    "lots": 368,
+    "matched": 140,
+    "stored": 367,
+    "closed": 366,
+    "active": 1,
+    "openQuantity": 144,
+    "cost": 21951.36,
+    "value": 14561.28,
+    "unrealized": -7390.08,
+    "reportedOpen": -7390.08,
+    "gross": 17546.97,
+    "reportedRealized": 17546.97,
+    "charges": 12104.17,
+    "netAfterCharges": 5442.8,
+    "issues": 0
+  },
+  "rights": {
+    "address": "I49",
+    "type": "e",
+    "display": "#NUM!",
+    "formula": false,
+    "quantity": 1,
+    "reason": "Zero amounts and error percentage. No economic position or invented transaction."
+  },
+  "history": [
+    {
+      "fixtureRow": "GW-TL-R-028",
+      "instrumentGroup": 1,
+      "reason": "Rights row with zero economics and invalid summary percentage",
+      "outcome": "quarantined",
+      "sourceFieldsMatched": false
+    },
+    {
+      "fixtureRow": "GW-TL-R-039",
+      "instrumentGroup": 2,
+      "reason": "Matched historical trade and scrip amounts. No current master entry. Corporate history unproven.",
+      "outcome": "historical-unmapped",
+      "sourceFieldsMatched": true
+    },
+    {
+      "fixtureRow": "GW-TL-R-102",
+      "instrumentGroup": 3,
+      "reason": "Matched historical trade and scrip amounts. No current master entry. Corporate history unproven.",
+      "outcome": "historical-unmapped",
+      "sourceFieldsMatched": true
+    },
+    {
+      "fixtureRow": "GW-TL-R-168",
+      "instrumentGroup": 3,
+      "reason": "Matched historical trade and scrip amounts. No current master entry. Corporate history unproven.",
+      "outcome": "historical-unmapped",
+      "sourceFieldsMatched": true
+    },
+    {
+      "fixtureRow": "GW-TL-R-174",
+      "instrumentGroup": 3,
+      "reason": "Matched historical trade and scrip amounts. No current master entry. Corporate history unproven.",
+      "outcome": "historical-unmapped",
+      "sourceFieldsMatched": true
+    },
+    {
+      "fixtureRow": "GW-TL-R-175",
+      "instrumentGroup": 3,
+      "reason": "Matched historical trade and scrip amounts. No current master entry. Corporate history unproven.",
+      "outcome": "historical-unmapped",
+      "sourceFieldsMatched": true
+    },
+    {
+      "fixtureRow": "GW-TL-R-176",
+      "instrumentGroup": 7,
+      "reason": "Matched historical trade and scrip amounts. No current master entry. Corporate history unproven.",
+      "outcome": "historical-unmapped",
+      "sourceFieldsMatched": true
+    },
+    {
+      "fixtureRow": "GW-TL-R-177",
+      "instrumentGroup": 7,
+      "reason": "Matched historical trade and scrip amounts. No current master entry. Corporate history unproven.",
+      "outcome": "historical-unmapped",
+      "sourceFieldsMatched": true
+    },
+    {
+      "fixtureRow": "GW-TL-R-178",
+      "instrumentGroup": 7,
+      "reason": "Matched historical trade and scrip amounts. No current master entry. Corporate history unproven.",
+      "outcome": "historical-unmapped",
+      "sourceFieldsMatched": true
+    },
+    {
+      "fixtureRow": "GW-TL-R-179",
+      "instrumentGroup": 7,
+      "reason": "Matched historical trade and scrip amounts. No current master entry. Corporate history unproven.",
+      "outcome": "historical-unmapped",
+      "sourceFieldsMatched": true
+    },
+    {
+      "fixtureRow": "GW-TL-R-185",
+      "instrumentGroup": 7,
+      "reason": "Matched historical trade and scrip amounts. No current master entry. Corporate history unproven.",
+      "outcome": "historical-unmapped",
+      "sourceFieldsMatched": true
+    },
+    {
+      "fixtureRow": "GW-TL-R-186",
+      "instrumentGroup": 3,
+      "reason": "Matched historical trade and scrip amounts. No current master entry. Corporate history unproven.",
+      "outcome": "historical-unmapped",
+      "sourceFieldsMatched": true
+    },
+    {
+      "fixtureRow": "GW-TL-R-192",
+      "instrumentGroup": 3,
+      "reason": "Matched historical trade and scrip amounts. No current master entry. Corporate history unproven.",
+      "outcome": "historical-unmapped",
+      "sourceFieldsMatched": true
+    },
+    {
+      "fixtureRow": "GW-TL-R-196",
+      "instrumentGroup": 7,
+      "reason": "Matched historical trade and scrip amounts. No current master entry. Corporate history unproven.",
+      "outcome": "historical-unmapped",
+      "sourceFieldsMatched": true
+    },
+    {
+      "fixtureRow": "GW-TL-R-219",
+      "instrumentGroup": 15,
+      "reason": "Matched historical trade and scrip amounts. No current master entry. Corporate history unproven.",
+      "outcome": "historical-unmapped",
+      "sourceFieldsMatched": true
+    },
+    {
+      "fixtureRow": "GW-TL-R-240",
+      "instrumentGroup": 3,
+      "reason": "Matched historical trade and scrip amounts. No current master entry. Corporate history unproven.",
+      "outcome": "historical-unmapped",
+      "sourceFieldsMatched": true
+    },
+    {
+      "fixtureRow": "GW-TL-R-251",
+      "instrumentGroup": 3,
+      "reason": "Matched historical trade and scrip amounts. No current master entry. Corporate history unproven.",
+      "outcome": "historical-unmapped",
+      "sourceFieldsMatched": true
+    },
+    {
+      "fixtureRow": "GW-TL-R-314",
+      "instrumentGroup": 3,
+      "reason": "Matched historical trade and scrip amounts. No current master entry. Corporate history unproven.",
+      "outcome": "historical-unmapped",
+      "sourceFieldsMatched": true
+    },
+    {
+      "fixtureRow": "GW-TL-R-316",
+      "instrumentGroup": 19,
+      "reason": "Matched historical trade and scrip amounts. No current master entry. Corporate history unproven.",
+      "outcome": "historical-unmapped",
+      "sourceFieldsMatched": true
+    }
+  ],
+  "historicalRealised": 2225.05
+}

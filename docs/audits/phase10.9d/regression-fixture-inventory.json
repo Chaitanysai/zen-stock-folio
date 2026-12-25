@@ -1,0 +1,18 @@
+[
+  {
+    "fixtureId": "SAN-GROWW-TL-109C",
+    "sha256": "96e57e4a41d004446bf8ea34e30f57a6690be75d37f66091b1fba9439fd43ced"
+  },
+  {
+    "fixtureId": "SAN-GROWW-SL-109C",
+    "sha256": "502ee0e8cdec1a6f4866dbe90ff8ea80140371dddfbbe2912a4e8547a52ec2da"
+  },
+  {
+    "fixtureId": "SAN-ZERODHA-EQ-109C",
+    "sha256": "0160e53ebb512d59782791945110cd83361944bdc80865db361a1ed55705f750"
+  },
+  {
+    "fixtureId": "MAP-SOURCE-ROWS-109C",
+    "sha256": "6722329c61b9ee8afafadb6b1b9d0ec434985a88a10887a4af731f148eb05d5a"
+  }
+]

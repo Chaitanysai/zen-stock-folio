@@ -1,0 +1,45 @@
+{
+  "phase": "10.9H-stage2.3",
+  "verdict": "PASS",
+  "passEligible": true,
+  "openMandatoryBlockers": 0,
+  "stage3Authorized": false,
+  "externalAiIntegrationAuthorized": false,
+  "items": [
+    {
+      "id": "RB-109H22-01",
+      "status": "CLOSED",
+      "category": "emulator-env",
+      "summary": "Cached firebase-tools@14.11.0 (npx cache) and cloud-firestore-emulator-v1.19.8.jar (63,634,791 bytes) without altering package.json or package-lock.json. Updated local/test-emulators.mjs line 57 rules count from 22 to 30. npm run test:rules passed 30/30 (.zf/7a-rules-ppKR0S/results.json); npm run test:migration passed 4/4 with 1 expected 'original password' skip (.zf/7a-migration-hVnnL0/results.json)."
+    },
+    {
+      "id": "RB-109H22-02",
+      "status": "CLOSED",
+      "category": "build-env",
+      "summary": "Verified local .env.local contains all 6 VITE_FIREBASE_* staging Web App client keys (no values printed) and is git-ignored (.gitignore:59:.env*) and untracked. npm run build exited 0 (3630 modules transformed, 22 files in dist/, 0 sourcemaps). dist/ inspection found 0 dev-only hits, 0 server-secret hits, 0 prod project literal hits, and confirmed staging client identifiers embedded. Sole connectFirestoreEmulator substring is an internal @firebase/firestore SDK warning string. Production deployment requires rebuilding with production Firebase Web App client config."
+    },
+    {
+      "id": "RB-109H22-03",
+      "status": "CLOSED",
+      "category": "older-client-compatibility",
+      "summary": "firestore.rules updated via firestore-rules-author with validLedgerShape, validNewLedger, and preservesLedger using list.hasAll(list) on /portfolios/{uid}. Verified against live Firestore emulator (30/30 tests). Note: CEL list.hasAll enforces set inclusion (not multiset/unique-ID); clients enforce unique IDs via validLedger. Owner account delete remains allowed by existing design."
+    },
+    {
+      "id": "RB-109H22-08",
+      "status": "CLOSED",
+      "category": "direct-call-ledger-safety",
+      "summary": "commitSnapshot in functions/api/_lib/firestore.ts now defaults existing-document updates ('updateTime' in precondition) to updateMask ['uid', 'snapshot.stocks', 'snapshot.executions'] even when snapshot.ledger is undefined, and fails closed with code 'invalid_input' on explicit mode: 'replace-snapshot' updates omitting ledger. Verified by firestore.test.ts (38/38) and sync.test.ts (26/26)."
+    },
+    {
+      "id": "RB-109H22-04",
+      "status": "CLOSED (NON-BLOCKING TYPO)",
+      "category": "historical-archive-provenance",
+      "summary": "docs/audits/phase10.9a/historical-archive-inventory.json has a 65-hex-char typo (extra '9' at index 39) for unrelated old AssistZF B1 stage2.patch. On-disk file matches sibling stage2.manifest.sha256 exactly (7fdc88275cf24b1add73cd3adb41f2fb5c9edfc397a2947436f8f0dc6cea2df2). Zero impact on current source or release provenance."
+    }
+  ],
+  "nonBlockingBuildNotes": [
+    "Rollup chunk-size warning (>500 kB minified): Index-CwUDWVNh.js (1,513.71 kB / 440.51 kB gzip), transactionContract-BlDnAU1y.js (563.30 kB / 150.98 kB gzip), xlsx-BGhuli8m.js (500.06 kB / 163.12 kB gzip).",
+    "2 Rollup @__PURE__ comment-position notices from node_modules/zod/v4/core/{util,regexes}.js.",
+    "Vite dynamic/static import notice on lightweight-charts between PortfolioCharts/Index and CloseBarCard."
+  ]
+}

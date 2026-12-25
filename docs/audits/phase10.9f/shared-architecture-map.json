@@ -1,0 +1,36 @@
+{
+  "phase": "10.9F-Stage1",
+  "assessment": "Two distinct, clean root-cause clusters across two modules — NOT a single sweeping rewrite needed.",
+  "clusters": [
+    {
+      "clusterId": "CLUSTER-A-HEADER-SCHEMA-DRIFT",
+      "blockers": ["E03", "E04"],
+      "rootCause": "Three separate, drifting header normalization / alias / layout-classification implementations exist (`csvImport.ts:25-99`, `statementImport.ts:144-239`, `classifyLayout` regex).",
+      "smallestSafeBoundary": "Extract one small dependency-free `src/lib/portfolio/headerSchema.ts` shared by `csvImport.ts` and `statementImport.ts` (and consumed by `classifyLayout`)."
+    },
+    {
+      "clusterId": "CLUSTER-B-STATEMENT-INTEGRITY-CHECKS",
+      "blockers": ["E01", "E02"],
+      "rootCause": "Dual-sheet/row validation in `statementImport.ts` is asymmetric and incomplete: (a) `summarisedBy` suppresses `Scrip Level` on instrument membership alone and open corroboration iterates only `detail.lots` (missing reverse open-summary check and excluded open detail); (b) `lotsFromSheet` / `parseStatementSheets` skip unit-price × qty vs total-value consistency checks when both are present.",
+      "smallestSafeBoundary": "Targeted additive guards inside `src/lib/statementImport.ts` (`lotsFromSheet` and `parseStatementSheets`). No changes required to `positions.ts`, `valuation.ts`, `brokers/merge.ts`, or `ExportPortfolio.tsx` (unless owner selects Option B for E01)."
+    }
+  ],
+  "dependencyMap": [
+    { "blocker": "E01", "component": "src/lib/statementImport.ts", "functions": ["summarisedBy (546-564)", "lotsFromSheet (390-411)", "parseStatementSheets (688-700)"], "downstream": ["statementPreview", "ImportTradesDialog", "reconcileLots", "Holdings/Dashboard/Exports"] },
+    { "blocker": "E02", "component": "src/lib/statementImport.ts", "functions": ["lotsFromSheet (435-439)", "parseStatementSheets (692-699)", "statementPreview (787)"], "downstream": ["valuation.ts (computes entryPrice*qty)", "Dashboard/Holdings P&L", "ExportPortfolio (calculated vs reported P&L)"] },
+    { "blocker": "E03", "component": "src/lib/portfolio/csvImport.ts & src/lib/statementImport.ts", "functions": ["COLUMN_MAP/normalizeHeader (csvImport:25-90)", "ALIASES/normalizeHeaderCell (statementImport:144-239)", "parseEntries duplicate check (csvImport:194-198)", "parseStatementSheets duplicate check (statementImport:584-590)"], "downstream": ["ImportTradesDialog", "positions.ts (tradeId/fillKey dedup)", "findDuplicateImports", "Exports"] },
+    { "blocker": "E04", "component": "src/lib/portfolio/csvImport.ts", "functions": ["classifyLayout (csvImport:92-99)", "COLUMN_MAP (csvImport:25-86)", "parseEntries status default (csvImport:283-290)"], "downstream": ["ImportTradesDialog routing", "positions.ts (active vs closed)", "valuation.ts", "Holdings/Dashboard/Exports"] }
+  ],
+  "layersInspected": {
+    "A_workbookFileDetection": "Unaffected (workbookGuard.ts + preserveWorkbookCells passed all checks).",
+    "B_headerNormalization": "DEFECTIVE (E03: '.' deleted in statementImport; missing space-collapsed fallback).",
+    "C_brokerAliasMapping": "DEFECTIVE (E03, E04: three drifting definitions).",
+    "D_canonicalTransactionContract": "HEALTHY (transactionContract.ts passed F108-03 and status tests).",
+    "E_openingPositionRepresentation": "DEFECTIVE on missing detail check (E01) and cost consistency (E02).",
+    "F_transactionIdentityResolution": "HEALTHY inside positions.ts (F108-05 passed); bypassed upstream by E03.",
+    "G_positionReconciliation": "HEALTHY inside positions.ts (6/6 protected checks & 50/50 permutations passed).",
+    "H_financialValuation": "HEALTHY inside valuation.ts (receives poisoned entryPrice from E02).",
+    "I_importPersistence": "HEALTHY (parseSnapshot round-trips cleanly).",
+    "J_csvXlsxExport": "HEALTHY on genuine files (4/4 downloads matched oracle); faithfully reflects upstream defects E01–E04."
+  }
+}

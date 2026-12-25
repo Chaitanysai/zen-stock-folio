@@ -1,0 +1,93 @@
+{
+  "phase": "10.9C",
+  "verifiedAt": "2026-12-24T11:05:00Z",
+  "brokerReportedSummary": {
+    "charges": 2384.1786,
+    "otherCreditDebit": -1113.8782,
+    "realizedPnl": -19168.13,
+    "unrealizedPnl": -15143.04
+  },
+  "chargesBreakdown": {
+    "Brokerage - Z": 321.0617,
+    "Exchange Transaction Charges - Z": 95.6612,
+    "Clearing Charges - Z": 0,
+    "Central GST - Z": 0,
+    "State GST - Z": 0,
+    "Integrated GST - Z": 75.9735,
+    "Securities Transaction Tax - Z": 1725,
+    "SEBI Turnover Fees - Z": 3.0971,
+    "Stamp Duty - Z": 161,
+    "IPFT": 2.385,
+    "recomputedSum": 2384.1785,
+    "diffVsReportedSummary": -0.0001,
+    "note": "4-decimal-place rounding difference of ₹0.0001."
+  },
+  "equityPositions": {
+    "symbolRowCount": 41,
+    "closedOnlyCount": 39,
+    "openOnlyCount": 1,
+    "bothClosedAndOpenCount": 1,
+    "breakEvenCount": 0,
+    "buyValueClosedSum": 1518011.23,
+    "sellValueClosedSum": 1498843.1,
+    "realisedPnlSum": -19168.13,
+    "diffRealisedVsSummary": 0,
+    "openCostValueSum": 80219.74,
+    "openMarketValueAtPrevClose": 65076.7,
+    "unrealisedPnlSum": -15143.04,
+    "diffUnrealisedVsSummary": 0,
+    "rowMathAnomalies": [],
+    "openPositions": [
+      {
+        "symbol": "SILVERBEES",
+        "isin": "INF204KC1402",
+        "closedQty": 51,
+        "closedBuyValue": 14995.41,
+        "closedSellValue": 13826.1,
+        "closedRealisedPnl": -1169.31,
+        "openQty": 122,
+        "openCostValue": 34497.94,
+        "previousClosingPrice": 137.35,
+        "openMarketValue": 16756.7,
+        "unrealisedPnl": -17741.24,
+        "unrealisedPnlPct": -51.427,
+        "note": "Dual closed + open row; V2 drops all 122 open shares."
+      },
+      {
+        "symbol": "TEMPSENS",
+        "isin": "INE1KZI01025",
+        "closedQty": 0,
+        "openQty": 80,
+        "openCostValue": 45721.8,
+        "previousClosingPrice": 604,
+        "openMarketValue": 48320,
+        "unrealisedPnl": 2598.2,
+        "unrealisedPnlPct": 5.6826,
+        "note": "Open-only row; V2 excludes entire row as invalid-quantity (Quantity '0')."
+      }
+    ]
+  },
+  "otherDebitsAndCredits": {
+    "rowCount": 44,
+    "dateRange": ["2025-07-09", "2026-10-15"],
+    "totalDebit": 1113.89,
+    "totalCredit": 0.0118,
+    "netCreditMinusDebit": -1113.8782,
+    "diffVsSummary": 0,
+    "categories": {
+      "DP Charges": { "count": 36, "debit": 552.24, "credit": 0 },
+      "AMC": { "count": 5, "debit": 442.5, "credit": 0 },
+      "DDPI enablement": { "count": 1, "debit": 118, "credit": 0 },
+      "Delayed payment charges": { "count": 1, "debit": 1.15, "credit": 0 },
+      "Brokerage reversal": { "count": 1, "debit": 0, "credit": 0.0118 }
+    },
+    "policyNote": "AMC, DDPI, and delayed payment charges are account-level debits, not trade-level price adjustments; keep separate from per-lot acquisition cost and proceeds."
+  },
+  "derivedNetTotals": {
+    "grossRealisedPnl": -19168.13,
+    "netRealisedAfterChargesAndOther": -22666.1867,
+    "grossTotalPnlRealisedPlusUnrealised": -34311.17,
+    "netTotalPnlAfterChargesAndOther": -37809.2267
+  },
+  "verificationLimits": "No buy/sell dates, unit execution prices, trade IDs, order IDs, or partial-sale pairings exist in this workbook."
+}

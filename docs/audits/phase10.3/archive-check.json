@@ -1,0 +1,215 @@
+{
+  "archive": [
+    {
+      "path": "src/lib/portfolio/positions.ts",
+      "sha256": "c5f36a24a6edde618b03d3a439ad03a854d89f61ec5b44bb185a8c5f32b32aa0",
+      "match": true,
+      "current": "391e2786223971da5b6f86b8356ce5e10edd8034a69fae8099157324d8de88a4"
+    },
+    {
+      "path": "src/lib/portfolio/positions.test.ts",
+      "sha256": "9c185a5c19d5fb34f55a1a8124626cae92abe5ddab14f9c05062a718c9eac467",
+      "match": true,
+      "current": "449f34616124b5e7ab1e1ce07bd76cc437a8abaa4890e15a5796c8a402a04e5b"
+    },
+    {
+      "path": "src/lib/portfolio/valuation.ts",
+      "sha256": "b6e89bcbe8a9f0064ade1ecd36c5725e5063c104f27caca8bf44d66e09886df4",
+      "match": true,
+      "current": "b6e89bcbe8a9f0064ade1ecd36c5725e5063c104f27caca8bf44d66e09886df4"
+    },
+    {
+      "path": "src/lib/brokers/merge.ts",
+      "sha256": "2b2c94fa0c517c118ef795d7b579d35288a241e64e2624fcb602cbf5696cb790",
+      "match": true,
+      "current": "11b901373dcd5484b7673b59073063edd57901b27ab90ef2e2342117553fafa6"
+    },
+    {
+      "path": "src/lib/brokers/merge.test.ts",
+      "sha256": "b6e6342677ebf08b846e4e65e78a83f5944f1f143dbe4d1320c67c94c97e751b",
+      "match": true,
+      "current": "d5e4962ad828caa80e72b076332356cfa89b2293a03d67884182a506983ec7ec"
+    },
+    {
+      "path": "src/pages/Index.tsx",
+      "sha256": "2f277197856d5aa902ff45ed20867b554ededcdd59c2658126cf4f525e7b5e64",
+      "match": true,
+      "current": "2f277197856d5aa902ff45ed20867b554ededcdd59c2658126cf4f525e7b5e64"
+    },
+    {
+      "path": "src/pages/Index.test.tsx",
+      "sha256": "89ae237b8273a5a8f5f91b3dce8fa3371e644e8b55ba236cf804a8d7a139535f",
+      "match": true,
+      "current": "89ae237b8273a5a8f5f91b3dce8fa3371e644e8b55ba236cf804a8d7a139535f"
+    },
+    {
+      "path": "src/components/PortfolioTable.tsx",
+      "sha256": "7966bcb89f98185f3e4274b3275bc5acc701d9a21641412cf55622e628bed0e0",
+      "match": true,
+      "current": "7966bcb89f98185f3e4274b3275bc5acc701d9a21641412cf55622e628bed0e0"
+    },
+    {
+      "path": "src/components/PortfolioTable.test.tsx",
+      "sha256": "06aa1e0b826ec9ec563cd1eedae80cb3c30ca3558b11dcaff4ccfdce3e224ee2",
+      "match": true,
+      "current": "e8344cb32da5daa6d4d56c4e19fdf867c526029bd6a2b1b725c62ca439952f02"
+    },
+    {
+      "path": "src/components/ExportPortfolio.tsx",
+      "sha256": "446ba84f89700667f2f68373013b29fdbad009239507584e64a5210745469646",
+      "match": true,
+      "current": "446ba84f89700667f2f68373013b29fdbad009239507584e64a5210745469646"
+    },
+    {
+      "path": "src/components/ExportPortfolio.test.tsx",
+      "sha256": "431c8bc612e828449e472fbb9b7318a427f5a225fe78e137b4bfa2ed5d1412c7",
+      "match": true,
+      "current": "724c712ee2669797f9d5b743e79657257224883fc7cd25053f21b9745d67c71b"
+    },
+    {
+      "path": "functions/api/_lib/log.ts",
+      "sha256": "930dc819594d27f4dae4a0e71b6eddad855f2977147ad8d50182daca6e8c349b",
+      "match": true,
+      "current": "930dc819594d27f4dae4a0e71b6eddad855f2977147ad8d50182daca6e8c349b"
+    },
+    {
+      "path": "functions/api/_lib/log.test.ts",
+      "sha256": "74cb9970021c9fe661946c4b0bed55262a81f2f98458ceee3456789f68c80a18",
+      "match": true,
+      "current": "58d8e71f8f4c9150ab8864761b79f29036811b49b2df8be9b8f2cb1d9eed7c17"
+    },
+    {
+      "path": "src/lib/portfolio/workbookGuard.ts",
+      "sha256": "46f9db0891b02d8eef49e7f5b6cc7c05a1046a314f86ff30e5f5d600833460c4",
+      "match": true,
+      "current": "46f9db0891b02d8eef49e7f5b6cc7c05a1046a314f86ff30e5f5d600833460c4"
+    },
+    {
+      "path": "src/lib/portfolio/workbookGuard.test.ts",
+      "sha256": "a318e76c9cbb61d3b2c16dc58c1d92131e3269012e4f813a01e2f1093142ce60",
+      "match": true,
+      "current": "79efe51e1393ef7329f41af2d227621b2dc4b129fb2075b68737d012c89c59dc"
+    },
+    {
+      "path": "src/components/history/positionHistory.ts",
+      "sha256": "4da1ec0d7596f7bd188b34ee20385603f9751e4e7585f52d784dafbdfc7196e1",
+      "match": true,
+      "current": "4da1ec0d7596f7bd188b34ee20385603f9751e4e7585f52d784dafbdfc7196e1"
+    },
+    {
+      "path": "src/components/history/PositionHistoryTable.tsx",
+      "sha256": "a947b2582a7aea8cab2ac39c731233047946664df90ec426cf18a73c93ebeac2",
+      "match": true,
+      "current": "a947b2582a7aea8cab2ac39c731233047946664df90ec426cf18a73c93ebeac2"
+    },
+    {
+      "path": "src/components/AIInsights.tsx",
+      "sha256": "e1f1c4e54790953cd060eb2334e61a1fbb868e1d284a1d9de88f017ed8027e8e",
+      "match": true,
+      "current": "e1f1c4e54790953cd060eb2334e61a1fbb868e1d284a1d9de88f017ed8027e8e"
+    },
+    {
+      "path": "src/components/DashboardStats.tsx",
+      "sha256": "37a856861b887abb543caeb6655468cfb0adcd978eb509e73a1c9f4b44400594",
+      "match": true,
+      "current": "37a856861b887abb543caeb6655468cfb0adcd978eb509e73a1c9f4b44400594"
+    },
+    {
+      "path": "src/components/PortfolioCharts.tsx",
+      "sha256": "62da14d7eafe5a648a7e6c11fc97df84634fe055f81500b4ba03fb28b01c55ba",
+      "match": true,
+      "current": "62da14d7eafe5a648a7e6c11fc97df84634fe055f81500b4ba03fb28b01c55ba"
+    },
+    {
+      "path": "src/components/PortfolioHistoryPanel.tsx",
+      "sha256": "aa11ddf6f2bdee85f2f65dfc03cfa4ca89e7431010fcf0307e69869b53c78c3b",
+      "match": true,
+      "current": "aa11ddf6f2bdee85f2f65dfc03cfa4ca89e7431010fcf0307e69869b53c78c3b"
+    },
+    {
+      "path": "functions/api/assistant/_lib/tools/portfolio.ts",
+      "sha256": "024fa82e3aae49ee7aff66e406e11ac5501ab6c9aaace3fc8df088263e97309b",
+      "match": true,
+      "current": "024fa82e3aae49ee7aff66e406e11ac5501ab6c9aaace3fc8df088263e97309b"
+    },
+    {
+      "path": "functions/api/assistant/_lib/context.ts",
+      "sha256": "24f759f4fc7d93b4a9d9916236fd69146f1d4d9ea592c96273aa5028c9ce6c7a",
+      "match": true,
+      "current": "24f759f4fc7d93b4a9d9916236fd69146f1d4d9ea592c96273aa5028c9ce6c7a"
+    },
+    {
+      "path": "src/data/sampleData.ts",
+      "sha256": "4451f81f7c4c5aea06bb2898c3b54096d7edd37294468a37d76b0b9fb975e887",
+      "match": true,
+      "current": "4451f81f7c4c5aea06bb2898c3b54096d7edd37294468a37d76b0b9fb975e887"
+    },
+    {
+      "path": "src/lib/dashboard/presentation.ts",
+      "sha256": "424f444c46823972dfea0e27c637fad515f9c4a58a5d9e0d46176096882f8125",
+      "match": true,
+      "current": "424f444c46823972dfea0e27c637fad515f9c4a58a5d9e0d46176096882f8125"
+    },
+    {
+      "path": "src/lib/portfolio/pnlCharts.ts",
+      "sha256": "c1095f4d77c708bee5ef662a806f3fc088048c1ac1ccbe8eb689ee5c34efef21",
+      "match": true,
+      "current": "c1095f4d77c708bee5ef662a806f3fc088048c1ac1ccbe8eb689ee5c34efef21"
+    },
+    {
+      "path": "src/lib/portfolio/summaryTiles.ts",
+      "sha256": "f18e30456ea98ec24dad3076f3be968939faac81bacb2e46ff9087278524a94a",
+      "match": true,
+      "current": "f18e30456ea98ec24dad3076f3be968939faac81bacb2e46ff9087278524a94a"
+    },
+    {
+      "path": "src/lib/statementImport.ts",
+      "sha256": "78c976524041b627cc414fe82bd7908e51b4af2ac2f969c7e49fd289a544f2a4",
+      "match": true,
+      "current": "78c976524041b627cc414fe82bd7908e51b4af2ac2f969c7e49fd289a544f2a4"
+    },
+    {
+      "path": "src/lib/brokers/contracts.ts",
+      "sha256": "b17a8078abc104888569be7dc026592a3f4ac1bd842dec0573e26f63c54cd884",
+      "match": true,
+      "current": "b17a8078abc104888569be7dc026592a3f4ac1bd842dec0573e26f63c54cd884"
+    },
+    {
+      "path": "src/components/RiskAnalysis.tsx",
+      "sha256": "28b4156009ffc4140b4d92bf0922bbd78470f4aa0d4e95b39ee38e2a4a9faeba",
+      "match": true,
+      "current": "28b4156009ffc4140b4d92bf0922bbd78470f4aa0d4e95b39ee38e2a4a9faeba"
+    },
+    {
+      "path": "src/components/SectorDiversification.tsx",
+      "sha256": "e5dc32353fc3b9ba36467b148a5040c41f3b761259a99ff91ed0f6dcbae8000e",
+      "match": true,
+      "current": "e5dc32353fc3b9ba36467b148a5040c41f3b761259a99ff91ed0f6dcbae8000e"
+    },
+    {
+      "path": "src/lib/portfolio/calculations.ts",
+      "sha256": "ccb591a024f970eb0933fa82e9b09881c64a3b3a307ff572d71b2811b919ab19",
+      "match": true,
+      "current": "ccb591a024f970eb0933fa82e9b09881c64a3b3a307ff572d71b2811b919ab19"
+    },
+    {
+      "path": "local/fixtures.mjs",
+      "sha256": "7685d9dfc7ea345c99604cab4d7b53b3c5ee7b94ae6d8eb01630c0a01dc8a650",
+      "match": true,
+      "current": "7685d9dfc7ea345c99604cab4d7b53b3c5ee7b94ae6d8eb01630c0a01dc8a650"
+    },
+    {
+      "path": "docs/audits/phase10.2/check.mjs",
+      "sha256": "f17286508477ff82548129b3c6d75242d0cbd55c88b0f4876086a8e0f7effd53",
+      "match": true,
+      "current": "f17286508477ff82548129b3c6d75242d0cbd55c88b0f4876086a8e0f7effd53"
+    },
+    {
+      "path": "package.json",
+      "sha256": "3360b5c4e4167ff10d04fb38f9e160990480ecf8b774b8bf3fb9aa384c5b2d21",
+      "match": true,
+      "current": "3360b5c4e4167ff10d04fb38f9e160990480ecf8b774b8bf3fb9aa384c5b2d21"
+    }
+  ],
+  "zipSha256": "AA21DB2928902474D5092BB80059BD5E363FCC3FA02C0EB9C63F529608E5332A"
+}

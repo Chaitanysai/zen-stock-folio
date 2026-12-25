@@ -1,0 +1,80 @@
+{
+  "phase": "10.9A",
+  "generatedAt": "2026-12-24T10:15:00Z",
+  "reconstructedDatasetsCreated": 0,
+  "reason": "No original real-broker source datasets were found to reconstruct; zero synthetic files were copied or promoted as reconstructed historical records.",
+  "provenanceRecords": [
+    {
+      "artifactId": "DS-SYN-MIG-01",
+      "kind": "synthetic-fixture",
+      "primaryPath": "E:/workspace/ZenFolio-V2-Release/scripts/migration/fixtures/synthetic-fixture.json",
+      "sha256": "64ae6b5900953334cb957a3f50d7643a10b8b8987c156d84795b76a675b0d838",
+      "bytes": 3027,
+      "copiesFound": 32,
+      "note": "Identical/near-identical copies distributed across checked-out worktrees."
+    },
+    {
+      "artifactId": "DS-SYN-QA-01",
+      "kind": "synthetic-qa-fixture",
+      "primaryPath": "E:/Projects/Zen-Stock-Folio/worktrees/ui-ux-refinement/ledger-qa.local/fixture.json",
+      "sha256": "407e73b6a1a436afba6acc55f6effd9e20ea1fffd9686162535488fc2113212e",
+      "bytes": 6575,
+      "copiesFound": 1,
+      "note": "Local QA fixture only; not a broker export or user portfolio."
+    },
+    {
+      "artifactId": "DS-EXCL-DB-01",
+      "kind": "excluded-sensitive-backup",
+      "primaryPath": "E:/Projects/Zen-Stock-Folio/app/db_cluster-21-10-2026@15-06-23.backup.gz",
+      "sha256": "NOT_HASHED_EXCLUDED",
+      "note": "Excluded without reading or hashing per privacy/security boundary."
+    },
+    {
+      "artifactId": "PATCH-ASSISTZF-DEDUP",
+      "kind": "source-patch-backup",
+      "paths": [
+        "E:/Projects/Zen-Stock-Folio/assistzf-b1-patch-backup/assistzf-b1-final.patch",
+        "E:/Projects/Zen-Stock-Folio/assistzf-b1-patch-backup/stage5b.patch"
+      ],
+      "sha256": "0457cf383668008bdba7c2a89c028f6e53c2c07074aba938c58914e0fad93cff",
+      "bytes": 113780,
+      "note": "Both files are byte-identical (verified by SHA-256). AI assistant feature patch, unrelated to broker/financial reconciliation."
+    },
+    {
+      "artifactId": "PATCH-UI-UX-UNCOMMITTED",
+      "kind": "source-patch-backup",
+      "paths": [
+        "E:/Projects/Zen-Stock-Folio/worktrees/ui-ux-preserved-20261109-171422-uncommitted.patch"
+      ],
+      "sha256": "7e61cff6b365319d4958e9c3ddac7b90214c3d097bfe7f4ef17011a5fbc01fc6",
+      "bytes": 1222002,
+      "note": "Preserved UI/UX uncommitted snapshot dated 2026-11-09."
+    },
+    {
+      "artifactId": "ARC-P103-ZIP",
+      "kind": "audit-evidence-archive",
+      "paths": ["E:/workspace/ZenFolio-V2-Release/docs/audits/phase10.3/phase10.3-evidence.zip"],
+      "sha256": "6917ac86667430529ff103ec0cfcba6daf32979ac888eae42288a72d354f3d1a",
+      "bytes": 1834111,
+      "entries": 49,
+      "note": "Central-directory inspected only; synthetic audit evidence, zero real broker statements."
+    },
+    {
+      "artifactId": "ARC-P104-ZIP",
+      "kind": "audit-evidence-archive",
+      "paths": ["E:/workspace/ZenFolio-V2-Release/docs/audits/phase10.4/phase10.4-evidence.zip"],
+      "sha256": "77d228b2893a8d955ef570e70caf28ebcfec98c92224795bbcbe9d9e29d28a16",
+      "bytes": 5271672,
+      "entries": 91,
+      "note": "Central-directory inspected only; synthetic audit evidence, zero real broker statements."
+    },
+    {
+      "artifactId": "SRC-CDD1F44-EXTRACTED",
+      "kind": "historical-source-extract",
+      "gitCommit": "cdd1f44a1bd8fb4699920425a70f873f953f5c64",
+      "extractDir": "%TEMP%/zf109a/legacy (outside tracked repository)",
+      "modules": 11,
+      "note": "Full per-file SHA-256 hashes recorded in historical-source-inventory.json."
+    }
+  ]
+}

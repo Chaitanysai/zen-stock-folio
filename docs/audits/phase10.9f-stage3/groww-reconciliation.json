@@ -1,0 +1,97 @@
+{
+  "decimal": {
+    "gross": "17546.97",
+    "reported": "17546.97",
+    "buy": "3151307.51",
+    "sell": "3168854.48",
+    "matched": 140,
+    "groups": 140,
+    "largestRawResidual": "2E-11",
+    "salesRows": 367,
+    "charges": "12104.17",
+    "rights": 1,
+    "open": {
+      "units": 144,
+      "cost": "21951.36",
+      "value": "14561.28",
+      "unrealized": "-7390.08"
+    }
+  },
+  "preview": {
+    "key": "groww",
+    "missing": false,
+    "button": "Import 367 Trades",
+    "alert": false,
+    "charges": "Reported charges ₹12104.17 · Statement gross ₹17546.97 · After charges ₹5442.8",
+    "warning": false,
+    "stored": 367,
+    "summary": 0,
+    "open": [
+      [
+        "HEROMOTORS",
+        144,
+        "open-balance",
+        null
+      ]
+    ]
+  },
+  "method": "Protected Trade Level sums, compared with Scrip Level using ISIN. Unrounded maximum residual in INR stated separately. Zero-cost rights row excluded from valued records. See decimal.py and focused.log.",
+  "exportComparison": [
+    {
+      "mode": "raw",
+      "format": "XLSX",
+      "missing": false,
+      "sourceSales": 406,
+      "matchedSales": 406
+    },
+    {
+      "mode": "raw",
+      "format": "CSV",
+      "missing": false,
+      "sourceSales": 406,
+      "matchedSales": 406
+    },
+    {
+      "mode": "reconciled",
+      "format": "XLSX",
+      "missing": false,
+      "sourceSales": 406,
+      "matchedSales": 406
+    },
+    {
+      "mode": "reconciled",
+      "format": "CSV",
+      "missing": false,
+      "sourceSales": 406,
+      "matchedSales": 406
+    },
+    {
+      "mode": "raw",
+      "format": "XLSX",
+      "missing": true,
+      "sourceSales": 406,
+      "matchedSales": 406
+    },
+    {
+      "mode": "raw",
+      "format": "CSV",
+      "missing": true,
+      "sourceSales": 406,
+      "matchedSales": 406
+    },
+    {
+      "mode": "reconciled",
+      "format": "XLSX",
+      "missing": true,
+      "sourceSales": 406,
+      "matchedSales": 406
+    },
+    {
+      "mode": "reconciled",
+      "format": "CSV",
+      "missing": true,
+      "sourceSales": 406,
+      "matchedSales": 406
+    }
+  ]
+}

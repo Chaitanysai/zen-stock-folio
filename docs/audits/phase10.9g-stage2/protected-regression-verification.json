@@ -1,0 +1,2040 @@
+{
+  "tests": [
+    {
+      "id": "R109C-01",
+      "area": "Zerodha structural broker recognition",
+      "testRef": "src/lib/statement109d.test.ts: 'R01 identifies structural evidence only'",
+      "mustPreserve": "Neutral filenames ('neutral.xlsx', 'pnl.xlsx') detect 'zerodha'; single-sheet Equity stays 'unknown'; mixed Groww+Zerodha produces blocking errors; corrupt workbook fails guard.",
+      "log": [
+        [
+          13,
+          "src/lib/statement109d.test.ts > R01 identifies structural evidence only 103ms"
+        ]
+      ]
+    },
+    {
+      "id": "R109C-02",
+      "area": "Zerodha open-position handling",
+      "testRef": "src/lib/statement109d.test.ts: 'R02/03/04 zerodha reconciles after storage'",
+      "mustPreserve": "40 closed undated symbols + SILVERBEES:122 + TEMPSENS:80 (cost ₹80,219.74, MV ₹65,076.70, gross -₹19,168.13, charges ₹2,384.1786, adjustments -₹1,113.8782) survive reload and export with zero invented dates.",
+      "log": [
+        [
+          16,
+          "src/lib/statement109d.test.ts > R02/03/04 zerodha reconciles after storage 17ms"
+        ]
+      ]
+    },
+    {
+      "id": "R109C-04",
+      "area": "Historical/corporate-action unmapped row classification",
+      "testRef": "src/lib/statement109d.test.ts: 'R02/03/04 groww reconciles after storage'",
+      "mustPreserve": "18 valued historical rows (₹2,225.05) preserved as statementBasis:'historical-unmapped' / market:'UNMAPPED' keyed by ISIN; 1 zero-economics rights row excluded.",
+      "log": [
+        [
+          17,
+          "src/lib/statement109d.test.ts > R02/03/04 groww reconciles after storage 84ms"
+        ]
+      ]
+    },
+    {
+      "id": "R109C-06",
+      "area": "Rights-issue & typed Excel error-cell classification",
+      "testRef": "src/lib/statement109d.test.ts: 'typed cells never conflate blanks, errors and cached numbers' & 'R06 exposes the rights exception even on a suppressed summary'",
+      "mustPreserve": "C49 qty 1 / buy 0 / sell 0 quarantined; literal I49 '#NUM!' (type e, no formula) disclosed in warnings; blanks, text, numbers, cached formulas, and formula errors stay distinct.",
+      "log": [
+        [
+          12,
+          "src/lib/statement109d.test.ts > typed cells never conflate blanks, errors and cached numbers 4ms"
+        ]
+      ]
+    },
+    {
+      "id": "F108-03",
+      "area": "Numeric price-based status derivation & flat-sale handling",
+      "testRef": "src/lib/statement109d.test.ts: 'F03 derives labels numerically'",
+      "mustPreserve": "Flat and within-8-epsilon sales resolve to 'Sold'; contradictory explicit 'Sold Profit'/'Sold Loss' labels correct from numeric prices.",
+      "log": [
+        [
+          20,
+          "src/lib/statement109d.test.ts > F03 derives labels numerically 0ms"
+        ]
+      ]
+    },
+    {
+      "id": "F108-05",
+      "area": "Conflicting opening tradeId quarantine (order-invariant)",
+      "testRef": "src/lib/statement109d.test.ts: 'F05 preserves every incompatible revision without a winner'",
+      "mustPreserve": "Conflicting opening prices/quantities retain both versions and confirm neither; distinct fills stay separate; partial/full/over-closure/ambiguous/parentConflict remain order-invariant.",
+      "log": [
+        [
+          23,
+          "src/lib/statement109d.test.ts > F05 preserves every incompatible revision without a winner 3ms"
+        ]
+      ]
+    }
+  ],
+  "sourceHash": "8613da382e4d3468e28c9657c286619c805febf6667c470b109282f5a5bd8f2a",
+  "rerun": "Unmodified Stage 3 probe executed in memory. Filesystem writes captured as objects. Workbook read only.",
+  "summary": {
+    "seed": 93017,
+    "identityPermutations": 120,
+    "failures": 0,
+    "saleMatrix": 96,
+    "saleFailures": 0
+  },
+  "log": "statement.log",
+  "paired": [
+    {
+      "q": "Sell Quantity",
+      "v": "Sell Value",
+      "rev": false,
+      "n": 5,
+      "pass": true,
+      "route": "statement",
+      "csv": 0,
+      "errors": 1,
+      "statementErrors": 0,
+      "status": [],
+      "ids": [],
+      "csvIds": [],
+      "replay": 0,
+      "newRecords": 0,
+      "open": 0
+    },
+    {
+      "q": "Sell Quantity",
+      "v": "Sell Value",
+      "rev": false,
+      "n": 7,
+      "pass": true,
+      "route": "statement",
+      "csv": 0,
+      "errors": 1,
+      "statementErrors": 0,
+      "status": [
+        "Sold Profit"
+      ],
+      "ids": [
+        [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      ],
+      "csvIds": [],
+      "replay": 0,
+      "newRecords": 1,
+      "open": 0
+    },
+    {
+      "q": "Sell Quantity",
+      "v": "Sell Value",
+      "rev": false,
+      "n": 9,
+      "pass": true,
+      "route": "statement",
+      "csv": 0,
+      "errors": 1,
+      "statementErrors": 0,
+      "status": [],
+      "ids": [],
+      "csvIds": [],
+      "replay": 0,
+      "newRecords": 0,
+      "open": 0
+    },
+    {
+      "q": "Sell Quantity",
+      "v": "Sell Value",
+      "rev": true,
+      "n": 5,
+      "pass": true,
+      "route": "statement",
+      "csv": 0,
+      "errors": 1,
+      "statementErrors": 0,
+      "status": [],
+      "ids": [],
+      "csvIds": [],
+      "replay": 0,
+      "newRecords": 0,
+      "open": 0
+    },
+    {
+      "q": "Sell Quantity",
+      "v": "Sell Value",
+      "rev": true,
+      "n": 7,
+      "pass": true,
+      "route": "statement",
+      "csv": 0,
+      "errors": 1,
+      "statementErrors": 0,
+      "status": [
+        "Sold Profit"
+      ],
+      "ids": [
+        [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      ],
+      "csvIds": [],
+      "replay": 0,
+      "newRecords": 1,
+      "open": 0
+    },
+    {
+      "q": "Sell Quantity",
+      "v": "Sell Value",
+      "rev": true,
+      "n": 9,
+      "pass": true,
+      "route": "statement",
+      "csv": 0,
+      "errors": 1,
+      "statementErrors": 0,
+      "status": [],
+      "ids": [],
+      "csvIds": [],
+      "replay": 0,
+      "newRecords": 0,
+      "open": 0
+    },
+    {
+      "q": "Sell Quantity",
+      "v": "Sold Value",
+      "rev": false,
+      "n": 5,
+      "pass": true,
+      "route": "statement",
+      "csv": 0,
+      "errors": 1,
+      "statementErrors": 0,
+      "status": [],
+      "ids": [],
+      "csvIds": [],
+      "replay": 0,
+      "newRecords": 0,
+      "open": 0
+    },
+    {
+      "q": "Sell Quantity",
+      "v": "Sold Value",
+      "rev": false,
+      "n": 7,
+      "pass": true,
+      "route": "statement",
+      "csv": 0,
+      "errors": 1,
+      "statementErrors": 0,
+      "status": [
+        "Sold Profit"
+      ],
+      "ids": [
+        [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      ],
+      "csvIds": [],
+      "replay": 0,
+      "newRecords": 1,
+      "open": 0
+    },
+    {
+      "q": "Sell Quantity",
+      "v": "Sold Value",
+      "rev": false,
+      "n": 9,
+      "pass": true,
+      "route": "statement",
+      "csv": 0,
+      "errors": 1,
+      "statementErrors": 0,
+      "status": [],
+      "ids": [],
+      "csvIds": [],
+      "replay": 0,
+      "newRecords": 0,
+      "open": 0
+    },
+    {
+      "q": "Sell Quantity",
+      "v": "Sold Value",
+      "rev": true,
+      "n": 5,
+      "pass": true,
+      "route": "statement",
+      "csv": 0,
+      "errors": 1,
+      "statementErrors": 0,
+      "status": [],
+      "ids": [],
+      "csvIds": [],
+      "replay": 0,
+      "newRecords": 0,
+      "open": 0
+    },
+    {
+      "q": "Sell Quantity",
+      "v": "Sold Value",
+      "rev": true,
+      "n": 7,
+      "pass": true,
+      "route": "statement",
+      "csv": 0,
+      "errors": 1,
+      "statementErrors": 0,
+      "status": [
+        "Sold Profit"
+      ],
+      "ids": [
+        [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      ],
+      "csvIds": [],
+      "replay": 0,
+      "newRecords": 1,
+      "open": 0
+    },
+    {
+      "q": "Sell Quantity",
+      "v": "Sold Value",
+      "rev": true,
+      "n": 9,
+      "pass": true,
+      "route": "statement",
+      "csv": 0,
+      "errors": 1,
+      "statementErrors": 0,
+      "status": [],
+      "ids": [],
+      "csvIds": [],
+      "replay": 0,
+      "newRecords": 0,
+      "open": 0
+    },
+    {
+      "q": "Sell Quantity",
+      "v": "Sale Value",
+      "rev": false,
+      "n": 5,
+      "pass": true,
+      "route": "statement",
+      "csv": 0,
+      "errors": 1,
+      "statementErrors": 0,
+      "status": [],
+      "ids": [],
+      "csvIds": [],
+      "replay": 0,
+      "newRecords": 0,
+      "open": 0
+    },
+    {
+      "q": "Sell Quantity",
+      "v": "Sale Value",
+      "rev": false,
+      "n": 7,
+      "pass": true,
+      "route": "statement",
+      "csv": 0,
+      "errors": 1,
+      "statementErrors": 0,
+      "status": [
+        "Sold Profit"
+      ],
+      "ids": [
+        [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      ],
+      "csvIds": [],
+      "replay": 0,
+      "newRecords": 1,
+      "open": 0
+    },
+    {
+      "q": "Sell Quantity",
+      "v": "Sale Value",
+      "rev": false,
+      "n": 9,
+      "pass": true,
+      "route": "statement",
+      "csv": 0,
+      "errors": 1,
+      "statementErrors": 0,
+      "status": [],
+      "ids": [],
+      "csvIds": [],
+      "replay": 0,
+      "newRecords": 0,
+      "open": 0
+    },
+    {
+      "q": "Sell Quantity",
+      "v": "Sale Value",
+      "rev": true,
+      "n": 5,
+      "pass": true,
+      "route": "statement",
+      "csv": 0,
+      "errors": 1,
+      "statementErrors": 0,
+      "status": [],
+      "ids": [],
+      "csvIds": [],
+      "replay": 0,
+      "newRecords": 0,
+      "open": 0
+    },
+    {
+      "q": "Sell Quantity",
+      "v": "Sale Value",
+      "rev": true,
+      "n": 7,
+      "pass": true,
+      "route": "statement",
+      "csv": 0,
+      "errors": 1,
+      "statementErrors": 0,
+      "status": [
+        "Sold Profit"
+      ],
+      "ids": [
+        [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      ],
+      "csvIds": [],
+      "replay": 0,
+      "newRecords": 1,
+      "open": 0
+    },
+    {
+      "q": "Sell Quantity",
+      "v": "Sale Value",
+      "rev": true,
+      "n": 9,
+      "pass": true,
+      "route": "statement",
+      "csv": 0,
+      "errors": 1,
+      "statementErrors": 0,
+      "status": [],
+      "ids": [],
+      "csvIds": [],
+      "replay": 0,
+      "newRecords": 0,
+      "open": 0
+    },
+    {
+      "q": "Sell Quantity",
+      "v": "Sales Value",
+      "rev": false,
+      "n": 5,
+      "pass": true,
+      "route": "statement",
+      "csv": 0,
+      "errors": 1,
+      "statementErrors": 0,
+      "status": [],
+      "ids": [],
+      "csvIds": [],
+      "replay": 0,
+      "newRecords": 0,
+      "open": 0
+    },
+    {
+      "q": "Sell Quantity",
+      "v": "Sales Value",
+      "rev": false,
+      "n": 7,
+      "pass": true,
+      "route": "statement",
+      "csv": 0,
+      "errors": 1,
+      "statementErrors": 0,
+      "status": [
+        "Sold Profit"
+      ],
+      "ids": [
+        [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      ],
+      "csvIds": [],
+      "replay": 0,
+      "newRecords": 1,
+      "open": 0
+    },
+    {
+      "q": "Sell Quantity",
+      "v": "Sales Value",
+      "rev": false,
+      "n": 9,
+      "pass": true,
+      "route": "statement",
+      "csv": 0,
+      "errors": 1,
+      "statementErrors": 0,
+      "status": [],
+      "ids": [],
+      "csvIds": [],
+      "replay": 0,
+      "newRecords": 0,
+      "open": 0
+    },
+    {
+      "q": "Sell Quantity",
+      "v": "Sales Value",
+      "rev": true,
+      "n": 5,
+      "pass": true,
+      "route": "statement",
+      "csv": 0,
+      "errors": 1,
+      "statementErrors": 0,
+      "status": [],
+      "ids": [],
+      "csvIds": [],
+      "replay": 0,
+      "newRecords": 0,
+      "open": 0
+    },
+    {
+      "q": "Sell Quantity",
+      "v": "Sales Value",
+      "rev": true,
+      "n": 7,
+      "pass": true,
+      "route": "statement",
+      "csv": 0,
+      "errors": 1,
+      "statementErrors": 0,
+      "status": [
+        "Sold Profit"
+      ],
+      "ids": [
+        [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      ],
+      "csvIds": [],
+      "replay": 0,
+      "newRecords": 1,
+      "open": 0
+    },
+    {
+      "q": "Sell Quantity",
+      "v": "Sales Value",
+      "rev": true,
+      "n": 9,
+      "pass": true,
+      "route": "statement",
+      "csv": 0,
+      "errors": 1,
+      "statementErrors": 0,
+      "status": [],
+      "ids": [],
+      "csvIds": [],
+      "replay": 0,
+      "newRecords": 0,
+      "open": 0
+    },
+    {
+      "q": "Sold Quantity",
+      "v": "Sell Value",
+      "rev": false,
+      "n": 5,
+      "pass": true,
+      "route": "statement",
+      "csv": 0,
+      "errors": 1,
+      "statementErrors": 0,
+      "status": [],
+      "ids": [],
+      "csvIds": [],
+      "replay": 0,
+      "newRecords": 0,
+      "open": 0
+    },
+    {
+      "q": "Sold Quantity",
+      "v": "Sell Value",
+      "rev": false,
+      "n": 7,
+      "pass": true,
+      "route": "statement",
+      "csv": 0,
+      "errors": 1,
+      "statementErrors": 0,
+      "status": [
+        "Sold Profit"
+      ],
+      "ids": [
+        [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      ],
+      "csvIds": [],
+      "replay": 0,
+      "newRecords": 1,
+      "open": 0
+    },
+    {
+      "q": "Sold Quantity",
+      "v": "Sell Value",
+      "rev": false,
+      "n": 9,
+      "pass": true,
+      "route": "statement",
+      "csv": 0,
+      "errors": 1,
+      "statementErrors": 0,
+      "status": [],
+      "ids": [],
+      "csvIds": [],
+      "replay": 0,
+      "newRecords": 0,
+      "open": 0
+    },
+    {
+      "q": "Sold Quantity",
+      "v": "Sell Value",
+      "rev": true,
+      "n": 5,
+      "pass": true,
+      "route": "statement",
+      "csv": 0,
+      "errors": 1,
+      "statementErrors": 0,
+      "status": [],
+      "ids": [],
+      "csvIds": [],
+      "replay": 0,
+      "newRecords": 0,
+      "open": 0
+    },
+    {
+      "q": "Sold Quantity",
+      "v": "Sell Value",
+      "rev": true,
+      "n": 7,
+      "pass": true,
+      "route": "statement",
+      "csv": 0,
+      "errors": 1,
+      "statementErrors": 0,
+      "status": [
+        "Sold Profit"
+      ],
+      "ids": [
+        [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      ],
+      "csvIds": [],
+      "replay": 0,
+      "newRecords": 1,
+      "open": 0
+    },
+    {
+      "q": "Sold Quantity",
+      "v": "Sell Value",
+      "rev": true,
+      "n": 9,
+      "pass": true,
+      "route": "statement",
+      "csv": 0,
+      "errors": 1,
+      "statementErrors": 0,
+      "status": [],
+      "ids": [],
+      "csvIds": [],
+      "replay": 0,
+      "newRecords": 0,
+      "open": 0
+    },
+    {
+      "q": "Sold Quantity",
+      "v": "Sold Value",
+      "rev": false,
+      "n": 5,
+      "pass": true,
+      "route": "statement",
+      "csv": 0,
+      "errors": 1,
+      "statementErrors": 0,
+      "status": [],
+      "ids": [],
+      "csvIds": [],
+      "replay": 0,
+      "newRecords": 0,
+      "open": 0
+    },
+    {
+      "q": "Sold Quantity",
+      "v": "Sold Value",
+      "rev": false,
+      "n": 7,
+      "pass": true,
+      "route": "statement",
+      "csv": 0,
+      "errors": 1,
+      "statementErrors": 0,
+      "status": [
+        "Sold Profit"
+      ],
+      "ids": [
+        [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      ],
+      "csvIds": [],
+      "replay": 0,
+      "newRecords": 1,
+      "open": 0
+    },
+    {
+      "q": "Sold Quantity",
+      "v": "Sold Value",
+      "rev": false,
+      "n": 9,
+      "pass": true,
+      "route": "statement",
+      "csv": 0,
+      "errors": 1,
+      "statementErrors": 0,
+      "status": [],
+      "ids": [],
+      "csvIds": [],
+      "replay": 0,
+      "newRecords": 0,
+      "open": 0
+    },
+    {
+      "q": "Sold Quantity",
+      "v": "Sold Value",
+      "rev": true,
+      "n": 5,
+      "pass": true,
+      "route": "statement",
+      "csv": 0,
+      "errors": 1,
+      "statementErrors": 0,
+      "status": [],
+      "ids": [],
+      "csvIds": [],
+      "replay": 0,
+      "newRecords": 0,
+      "open": 0
+    },
+    {
+      "q": "Sold Quantity",
+      "v": "Sold Value",
+      "rev": true,
+      "n": 7,
+      "pass": true,
+      "route": "statement",
+      "csv": 0,
+      "errors": 1,
+      "statementErrors": 0,
+      "status": [
+        "Sold Profit"
+      ],
+      "ids": [
+        [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      ],
+      "csvIds": [],
+      "replay": 0,
+      "newRecords": 1,
+      "open": 0
+    },
+    {
+      "q": "Sold Quantity",
+      "v": "Sold Value",
+      "rev": true,
+      "n": 9,
+      "pass": true,
+      "route": "statement",
+      "csv": 0,
+      "errors": 1,
+      "statementErrors": 0,
+      "status": [],
+      "ids": [],
+      "csvIds": [],
+      "replay": 0,
+      "newRecords": 0,
+      "open": 0
+    },
+    {
+      "q": "Sold Quantity",
+      "v": "Sale Value",
+      "rev": false,
+      "n": 5,
+      "pass": true,
+      "route": "statement",
+      "csv": 0,
+      "errors": 1,
+      "statementErrors": 0,
+      "status": [],
+      "ids": [],
+      "csvIds": [],
+      "replay": 0,
+      "newRecords": 0,
+      "open": 0
+    },
+    {
+      "q": "Sold Quantity",
+      "v": "Sale Value",
+      "rev": false,
+      "n": 7,
+      "pass": true,
+      "route": "statement",
+      "csv": 0,
+      "errors": 1,
+      "statementErrors": 0,
+      "status": [
+        "Sold Profit"
+      ],
+      "ids": [
+        [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      ],
+      "csvIds": [],
+      "replay": 0,
+      "newRecords": 1,
+      "open": 0
+    },
+    {
+      "q": "Sold Quantity",
+      "v": "Sale Value",
+      "rev": false,
+      "n": 9,
+      "pass": true,
+      "route": "statement",
+      "csv": 0,
+      "errors": 1,
+      "statementErrors": 0,
+      "status": [],
+      "ids": [],
+      "csvIds": [],
+      "replay": 0,
+      "newRecords": 0,
+      "open": 0
+    },
+    {
+      "q": "Sold Quantity",
+      "v": "Sale Value",
+      "rev": true,
+      "n": 5,
+      "pass": true,
+      "route": "statement",
+      "csv": 0,
+      "errors": 1,
+      "statementErrors": 0,
+      "status": [],
+      "ids": [],
+      "csvIds": [],
+      "replay": 0,
+      "newRecords": 0,
+      "open": 0
+    },
+    {
+      "q": "Sold Quantity",
+      "v": "Sale Value",
+      "rev": true,
+      "n": 7,
+      "pass": true,
+      "route": "statement",
+      "csv": 0,
+      "errors": 1,
+      "statementErrors": 0,
+      "status": [
+        "Sold Profit"
+      ],
+      "ids": [
+        [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      ],
+      "csvIds": [],
+      "replay": 0,
+      "newRecords": 1,
+      "open": 0
+    },
+    {
+      "q": "Sold Quantity",
+      "v": "Sale Value",
+      "rev": true,
+      "n": 9,
+      "pass": true,
+      "route": "statement",
+      "csv": 0,
+      "errors": 1,
+      "statementErrors": 0,
+      "status": [],
+      "ids": [],
+      "csvIds": [],
+      "replay": 0,
+      "newRecords": 0,
+      "open": 0
+    },
+    {
+      "q": "Sold Quantity",
+      "v": "Sales Value",
+      "rev": false,
+      "n": 5,
+      "pass": true,
+      "route": "statement",
+      "csv": 0,
+      "errors": 1,
+      "statementErrors": 0,
+      "status": [],
+      "ids": [],
+      "csvIds": [],
+      "replay": 0,
+      "newRecords": 0,
+      "open": 0
+    },
+    {
+      "q": "Sold Quantity",
+      "v": "Sales Value",
+      "rev": false,
+      "n": 7,
+      "pass": true,
+      "route": "statement",
+      "csv": 0,
+      "errors": 1,
+      "statementErrors": 0,
+      "status": [
+        "Sold Profit"
+      ],
+      "ids": [
+        [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      ],
+      "csvIds": [],
+      "replay": 0,
+      "newRecords": 1,
+      "open": 0
+    },
+    {
+      "q": "Sold Quantity",
+      "v": "Sales Value",
+      "rev": false,
+      "n": 9,
+      "pass": true,
+      "route": "statement",
+      "csv": 0,
+      "errors": 1,
+      "statementErrors": 0,
+      "status": [],
+      "ids": [],
+      "csvIds": [],
+      "replay": 0,
+      "newRecords": 0,
+      "open": 0
+    },
+    {
+      "q": "Sold Quantity",
+      "v": "Sales Value",
+      "rev": true,
+      "n": 5,
+      "pass": true,
+      "route": "statement",
+      "csv": 0,
+      "errors": 1,
+      "statementErrors": 0,
+      "status": [],
+      "ids": [],
+      "csvIds": [],
+      "replay": 0,
+      "newRecords": 0,
+      "open": 0
+    },
+    {
+      "q": "Sold Quantity",
+      "v": "Sales Value",
+      "rev": true,
+      "n": 7,
+      "pass": true,
+      "route": "statement",
+      "csv": 0,
+      "errors": 1,
+      "statementErrors": 0,
+      "status": [
+        "Sold Profit"
+      ],
+      "ids": [
+        [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      ],
+      "csvIds": [],
+      "replay": 0,
+      "newRecords": 1,
+      "open": 0
+    },
+    {
+      "q": "Sold Quantity",
+      "v": "Sales Value",
+      "rev": true,
+      "n": 9,
+      "pass": true,
+      "route": "statement",
+      "csv": 0,
+      "errors": 1,
+      "statementErrors": 0,
+      "status": [],
+      "ids": [],
+      "csvIds": [],
+      "replay": 0,
+      "newRecords": 0,
+      "open": 0
+    },
+    {
+      "q": "Sale Quantity",
+      "v": "Sell Value",
+      "rev": false,
+      "n": 5,
+      "pass": true,
+      "route": "statement",
+      "csv": 0,
+      "errors": 1,
+      "statementErrors": 0,
+      "status": [],
+      "ids": [],
+      "csvIds": [],
+      "replay": 0,
+      "newRecords": 0,
+      "open": 0
+    },
+    {
+      "q": "Sale Quantity",
+      "v": "Sell Value",
+      "rev": false,
+      "n": 7,
+      "pass": true,
+      "route": "statement",
+      "csv": 0,
+      "errors": 1,
+      "statementErrors": 0,
+      "status": [
+        "Sold Profit"
+      ],
+      "ids": [
+        [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      ],
+      "csvIds": [],
+      "replay": 0,
+      "newRecords": 1,
+      "open": 0
+    },
+    {
+      "q": "Sale Quantity",
+      "v": "Sell Value",
+      "rev": false,
+      "n": 9,
+      "pass": true,
+      "route": "statement",
+      "csv": 0,
+      "errors": 1,
+      "statementErrors": 0,
+      "status": [],
+      "ids": [],
+      "csvIds": [],
+      "replay": 0,
+      "newRecords": 0,
+      "open": 0
+    },
+    {
+      "q": "Sale Quantity",
+      "v": "Sell Value",
+      "rev": true,
+      "n": 5,
+      "pass": true,
+      "route": "statement",
+      "csv": 0,
+      "errors": 1,
+      "statementErrors": 0,
+      "status": [],
+      "ids": [],
+      "csvIds": [],
+      "replay": 0,
+      "newRecords": 0,
+      "open": 0
+    },
+    {
+      "q": "Sale Quantity",
+      "v": "Sell Value",
+      "rev": true,
+      "n": 7,
+      "pass": true,
+      "route": "statement",
+      "csv": 0,
+      "errors": 1,
+      "statementErrors": 0,
+      "status": [
+        "Sold Profit"
+      ],
+      "ids": [
+        [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      ],
+      "csvIds": [],
+      "replay": 0,
+      "newRecords": 1,
+      "open": 0
+    },
+    {
+      "q": "Sale Quantity",
+      "v": "Sell Value",
+      "rev": true,
+      "n": 9,
+      "pass": true,
+      "route": "statement",
+      "csv": 0,
+      "errors": 1,
+      "statementErrors": 0,
+      "status": [],
+      "ids": [],
+      "csvIds": [],
+      "replay": 0,
+      "newRecords": 0,
+      "open": 0
+    },
+    {
+      "q": "Sale Quantity",
+      "v": "Sold Value",
+      "rev": false,
+      "n": 5,
+      "pass": true,
+      "route": "statement",
+      "csv": 0,
+      "errors": 1,
+      "statementErrors": 0,
+      "status": [],
+      "ids": [],
+      "csvIds": [],
+      "replay": 0,
+      "newRecords": 0,
+      "open": 0
+    },
+    {
+      "q": "Sale Quantity",
+      "v": "Sold Value",
+      "rev": false,
+      "n": 7,
+      "pass": true,
+      "route": "statement",
+      "csv": 0,
+      "errors": 1,
+      "statementErrors": 0,
+      "status": [
+        "Sold Profit"
+      ],
+      "ids": [
+        [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      ],
+      "csvIds": [],
+      "replay": 0,
+      "newRecords": 1,
+      "open": 0
+    },
+    {
+      "q": "Sale Quantity",
+      "v": "Sold Value",
+      "rev": false,
+      "n": 9,
+      "pass": true,
+      "route": "statement",
+      "csv": 0,
+      "errors": 1,
+      "statementErrors": 0,
+      "status": [],
+      "ids": [],
+      "csvIds": [],
+      "replay": 0,
+      "newRecords": 0,
+      "open": 0
+    },
+    {
+      "q": "Sale Quantity",
+      "v": "Sold Value",
+      "rev": true,
+      "n": 5,
+      "pass": true,
+      "route": "statement",
+      "csv": 0,
+      "errors": 1,
+      "statementErrors": 0,
+      "status": [],
+      "ids": [],
+      "csvIds": [],
+      "replay": 0,
+      "newRecords": 0,
+      "open": 0
+    },
+    {
+      "q": "Sale Quantity",
+      "v": "Sold Value",
+      "rev": true,
+      "n": 7,
+      "pass": true,
+      "route": "statement",
+      "csv": 0,
+      "errors": 1,
+      "statementErrors": 0,
+      "status": [
+        "Sold Profit"
+      ],
+      "ids": [
+        [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      ],
+      "csvIds": [],
+      "replay": 0,
+      "newRecords": 1,
+      "open": 0
+    },
+    {
+      "q": "Sale Quantity",
+      "v": "Sold Value",
+      "rev": true,
+      "n": 9,
+      "pass": true,
+      "route": "statement",
+      "csv": 0,
+      "errors": 1,
+      "statementErrors": 0,
+      "status": [],
+      "ids": [],
+      "csvIds": [],
+      "replay": 0,
+      "newRecords": 0,
+      "open": 0
+    },
+    {
+      "q": "Sale Quantity",
+      "v": "Sale Value",
+      "rev": false,
+      "n": 5,
+      "pass": true,
+      "route": "statement",
+      "csv": 0,
+      "errors": 1,
+      "statementErrors": 0,
+      "status": [],
+      "ids": [],
+      "csvIds": [],
+      "replay": 0,
+      "newRecords": 0,
+      "open": 0
+    },
+    {
+      "q": "Sale Quantity",
+      "v": "Sale Value",
+      "rev": false,
+      "n": 7,
+      "pass": true,
+      "route": "statement",
+      "csv": 0,
+      "errors": 1,
+      "statementErrors": 0,
+      "status": [
+        "Sold Profit"
+      ],
+      "ids": [
+        [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      ],
+      "csvIds": [],
+      "replay": 0,
+      "newRecords": 1,
+      "open": 0
+    },
+    {
+      "q": "Sale Quantity",
+      "v": "Sale Value",
+      "rev": false,
+      "n": 9,
+      "pass": true,
+      "route": "statement",
+      "csv": 0,
+      "errors": 1,
+      "statementErrors": 0,
+      "status": [],
+      "ids": [],
+      "csvIds": [],
+      "replay": 0,
+      "newRecords": 0,
+      "open": 0
+    },
+    {
+      "q": "Sale Quantity",
+      "v": "Sale Value",
+      "rev": true,
+      "n": 5,
+      "pass": true,
+      "route": "statement",
+      "csv": 0,
+      "errors": 1,
+      "statementErrors": 0,
+      "status": [],
+      "ids": [],
+      "csvIds": [],
+      "replay": 0,
+      "newRecords": 0,
+      "open": 0
+    },
+    {
+      "q": "Sale Quantity",
+      "v": "Sale Value",
+      "rev": true,
+      "n": 7,
+      "pass": true,
+      "route": "statement",
+      "csv": 0,
+      "errors": 1,
+      "statementErrors": 0,
+      "status": [
+        "Sold Profit"
+      ],
+      "ids": [
+        [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      ],
+      "csvIds": [],
+      "replay": 0,
+      "newRecords": 1,
+      "open": 0
+    },
+    {
+      "q": "Sale Quantity",
+      "v": "Sale Value",
+      "rev": true,
+      "n": 9,
+      "pass": true,
+      "route": "statement",
+      "csv": 0,
+      "errors": 1,
+      "statementErrors": 0,
+      "status": [],
+      "ids": [],
+      "csvIds": [],
+      "replay": 0,
+      "newRecords": 0,
+      "open": 0
+    },
+    {
+      "q": "Sale Quantity",
+      "v": "Sales Value",
+      "rev": false,
+      "n": 5,
+      "pass": true,
+      "route": "statement",
+      "csv": 0,
+      "errors": 1,
+      "statementErrors": 0,
+      "status": [],
+      "ids": [],
+      "csvIds": [],
+      "replay": 0,
+      "newRecords": 0,
+      "open": 0
+    },
+    {
+      "q": "Sale Quantity",
+      "v": "Sales Value",
+      "rev": false,
+      "n": 7,
+      "pass": true,
+      "route": "statement",
+      "csv": 0,
+      "errors": 1,
+      "statementErrors": 0,
+      "status": [
+        "Sold Profit"
+      ],
+      "ids": [
+        [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      ],
+      "csvIds": [],
+      "replay": 0,
+      "newRecords": 1,
+      "open": 0
+    },
+    {
+      "q": "Sale Quantity",
+      "v": "Sales Value",
+      "rev": false,
+      "n": 9,
+      "pass": true,
+      "route": "statement",
+      "csv": 0,
+      "errors": 1,
+      "statementErrors": 0,
+      "status": [],
+      "ids": [],
+      "csvIds": [],
+      "replay": 0,
+      "newRecords": 0,
+      "open": 0
+    },
+    {
+      "q": "Sale Quantity",
+      "v": "Sales Value",
+      "rev": true,
+      "n": 5,
+      "pass": true,
+      "route": "statement",
+      "csv": 0,
+      "errors": 1,
+      "statementErrors": 0,
+      "status": [],
+      "ids": [],
+      "csvIds": [],
+      "replay": 0,
+      "newRecords": 0,
+      "open": 0
+    },
+    {
+      "q": "Sale Quantity",
+      "v": "Sales Value",
+      "rev": true,
+      "n": 7,
+      "pass": true,
+      "route": "statement",
+      "csv": 0,
+      "errors": 1,
+      "statementErrors": 0,
+      "status": [
+        "Sold Profit"
+      ],
+      "ids": [
+        [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      ],
+      "csvIds": [],
+      "replay": 0,
+      "newRecords": 1,
+      "open": 0
+    },
+    {
+      "q": "Sale Quantity",
+      "v": "Sales Value",
+      "rev": true,
+      "n": 9,
+      "pass": true,
+      "route": "statement",
+      "csv": 0,
+      "errors": 1,
+      "statementErrors": 0,
+      "status": [],
+      "ids": [],
+      "csvIds": [],
+      "replay": 0,
+      "newRecords": 0,
+      "open": 0
+    },
+    {
+      "q": "Quantity Sold",
+      "v": "Sell Value",
+      "rev": false,
+      "n": 5,
+      "pass": true,
+      "route": "statement",
+      "csv": 0,
+      "errors": 1,
+      "statementErrors": 0,
+      "status": [],
+      "ids": [],
+      "csvIds": [],
+      "replay": 0,
+      "newRecords": 0,
+      "open": 0
+    },
+    {
+      "q": "Quantity Sold",
+      "v": "Sell Value",
+      "rev": false,
+      "n": 7,
+      "pass": true,
+      "route": "statement",
+      "csv": 0,
+      "errors": 1,
+      "statementErrors": 0,
+      "status": [
+        "Sold Profit"
+      ],
+      "ids": [
+        [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      ],
+      "csvIds": [],
+      "replay": 0,
+      "newRecords": 1,
+      "open": 0
+    },
+    {
+      "q": "Quantity Sold",
+      "v": "Sell Value",
+      "rev": false,
+      "n": 9,
+      "pass": true,
+      "route": "statement",
+      "csv": 0,
+      "errors": 1,
+      "statementErrors": 0,
+      "status": [],
+      "ids": [],
+      "csvIds": [],
+      "replay": 0,
+      "newRecords": 0,
+      "open": 0
+    },
+    {
+      "q": "Quantity Sold",
+      "v": "Sell Value",
+      "rev": true,
+      "n": 5,
+      "pass": true,
+      "route": "statement",
+      "csv": 0,
+      "errors": 1,
+      "statementErrors": 0,
+      "status": [],
+      "ids": [],
+      "csvIds": [],
+      "replay": 0,
+      "newRecords": 0,
+      "open": 0
+    },
+    {
+      "q": "Quantity Sold",
+      "v": "Sell Value",
+      "rev": true,
+      "n": 7,
+      "pass": true,
+      "route": "statement",
+      "csv": 0,
+      "errors": 1,
+      "statementErrors": 0,
+      "status": [
+        "Sold Profit"
+      ],
+      "ids": [
+        [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      ],
+      "csvIds": [],
+      "replay": 0,
+      "newRecords": 1,
+      "open": 0
+    },
+    {
+      "q": "Quantity Sold",
+      "v": "Sell Value",
+      "rev": true,
+      "n": 9,
+      "pass": true,
+      "route": "statement",
+      "csv": 0,
+      "errors": 1,
+      "statementErrors": 0,
+      "status": [],
+      "ids": [],
+      "csvIds": [],
+      "replay": 0,
+      "newRecords": 0,
+      "open": 0
+    },
+    {
+      "q": "Quantity Sold",
+      "v": "Sold Value",
+      "rev": false,
+      "n": 5,
+      "pass": true,
+      "route": "statement",
+      "csv": 0,
+      "errors": 1,
+      "statementErrors": 0,
+      "status": [],
+      "ids": [],
+      "csvIds": [],
+      "replay": 0,
+      "newRecords": 0,
+      "open": 0
+    },
+    {
+      "q": "Quantity Sold",
+      "v": "Sold Value",
+      "rev": false,
+      "n": 7,
+      "pass": true,
+      "route": "statement",
+      "csv": 0,
+      "errors": 1,
+      "statementErrors": 0,
+      "status": [
+        "Sold Profit"
+      ],
+      "ids": [
+        [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      ],
+      "csvIds": [],
+      "replay": 0,
+      "newRecords": 1,
+      "open": 0
+    },
+    {
+      "q": "Quantity Sold",
+      "v": "Sold Value",
+      "rev": false,
+      "n": 9,
+      "pass": true,
+      "route": "statement",
+      "csv": 0,
+      "errors": 1,
+      "statementErrors": 0,
+      "status": [],
+      "ids": [],
+      "csvIds": [],
+      "replay": 0,
+      "newRecords": 0,
+      "open": 0
+    },
+    {
+      "q": "Quantity Sold",
+      "v": "Sold Value",
+      "rev": true,
+      "n": 5,
+      "pass": true,
+      "route": "statement",
+      "csv": 0,
+      "errors": 1,
+      "statementErrors": 0,
+      "status": [],
+      "ids": [],
+      "csvIds": [],
+      "replay": 0,
+      "newRecords": 0,
+      "open": 0
+    },
+    {
+      "q": "Quantity Sold",
+      "v": "Sold Value",
+      "rev": true,
+      "n": 7,
+      "pass": true,
+      "route": "statement",
+      "csv": 0,
+      "errors": 1,
+      "statementErrors": 0,
+      "status": [
+        "Sold Profit"
+      ],
+      "ids": [
+        [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      ],
+      "csvIds": [],
+      "replay": 0,
+      "newRecords": 1,
+      "open": 0
+    },
+    {
+      "q": "Quantity Sold",
+      "v": "Sold Value",
+      "rev": true,
+      "n": 9,
+      "pass": true,
+      "route": "statement",
+      "csv": 0,
+      "errors": 1,
+      "statementErrors": 0,
+      "status": [],
+      "ids": [],
+      "csvIds": [],
+      "replay": 0,
+      "newRecords": 0,
+      "open": 0
+    },
+    {
+      "q": "Quantity Sold",
+      "v": "Sale Value",
+      "rev": false,
+      "n": 5,
+      "pass": true,
+      "route": "statement",
+      "csv": 0,
+      "errors": 1,
+      "statementErrors": 0,
+      "status": [],
+      "ids": [],
+      "csvIds": [],
+      "replay": 0,
+      "newRecords": 0,
+      "open": 0
+    },
+    {
+      "q": "Quantity Sold",
+      "v": "Sale Value",
+      "rev": false,
+      "n": 7,
+      "pass": true,
+      "route": "statement",
+      "csv": 0,
+      "errors": 1,
+      "statementErrors": 0,
+      "status": [
+        "Sold Profit"
+      ],
+      "ids": [
+        [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      ],
+      "csvIds": [],
+      "replay": 0,
+      "newRecords": 1,
+      "open": 0
+    },
+    {
+      "q": "Quantity Sold",
+      "v": "Sale Value",
+      "rev": false,
+      "n": 9,
+      "pass": true,
+      "route": "statement",
+      "csv": 0,
+      "errors": 1,
+      "statementErrors": 0,
+      "status": [],
+      "ids": [],
+      "csvIds": [],
+      "replay": 0,
+      "newRecords": 0,
+      "open": 0
+    },
+    {
+      "q": "Quantity Sold",
+      "v": "Sale Value",
+      "rev": true,
+      "n": 5,
+      "pass": true,
+      "route": "statement",
+      "csv": 0,
+      "errors": 1,
+      "statementErrors": 0,
+      "status": [],
+      "ids": [],
+      "csvIds": [],
+      "replay": 0,
+      "newRecords": 0,
+      "open": 0
+    },
+    {
+      "q": "Quantity Sold",
+      "v": "Sale Value",
+      "rev": true,
+      "n": 7,
+      "pass": true,
+      "route": "statement",
+      "csv": 0,
+      "errors": 1,
+      "statementErrors": 0,
+      "status": [
+        "Sold Profit"
+      ],
+      "ids": [
+        [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      ],
+      "csvIds": [],
+      "replay": 0,
+      "newRecords": 1,
+      "open": 0
+    },
+    {
+      "q": "Quantity Sold",
+      "v": "Sale Value",
+      "rev": true,
+      "n": 9,
+      "pass": true,
+      "route": "statement",
+      "csv": 0,
+      "errors": 1,
+      "statementErrors": 0,
+      "status": [],
+      "ids": [],
+      "csvIds": [],
+      "replay": 0,
+      "newRecords": 0,
+      "open": 0
+    },
+    {
+      "q": "Quantity Sold",
+      "v": "Sales Value",
+      "rev": false,
+      "n": 5,
+      "pass": true,
+      "route": "statement",
+      "csv": 0,
+      "errors": 1,
+      "statementErrors": 0,
+      "status": [],
+      "ids": [],
+      "csvIds": [],
+      "replay": 0,
+      "newRecords": 0,
+      "open": 0
+    },
+    {
+      "q": "Quantity Sold",
+      "v": "Sales Value",
+      "rev": false,
+      "n": 7,
+      "pass": true,
+      "route": "statement",
+      "csv": 0,
+      "errors": 1,
+      "statementErrors": 0,
+      "status": [
+        "Sold Profit"
+      ],
+      "ids": [
+        [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      ],
+      "csvIds": [],
+      "replay": 0,
+      "newRecords": 1,
+      "open": 0
+    },
+    {
+      "q": "Quantity Sold",
+      "v": "Sales Value",
+      "rev": false,
+      "n": 9,
+      "pass": true,
+      "route": "statement",
+      "csv": 0,
+      "errors": 1,
+      "statementErrors": 0,
+      "status": [],
+      "ids": [],
+      "csvIds": [],
+      "replay": 0,
+      "newRecords": 0,
+      "open": 0
+    },
+    {
+      "q": "Quantity Sold",
+      "v": "Sales Value",
+      "rev": true,
+      "n": 5,
+      "pass": true,
+      "route": "statement",
+      "csv": 0,
+      "errors": 1,
+      "statementErrors": 0,
+      "status": [],
+      "ids": [],
+      "csvIds": [],
+      "replay": 0,
+      "newRecords": 0,
+      "open": 0
+    },
+    {
+      "q": "Quantity Sold",
+      "v": "Sales Value",
+      "rev": true,
+      "n": 7,
+      "pass": true,
+      "route": "statement",
+      "csv": 0,
+      "errors": 1,
+      "statementErrors": 0,
+      "status": [
+        "Sold Profit"
+      ],
+      "ids": [
+        [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      ],
+      "csvIds": [],
+      "replay": 0,
+      "newRecords": 1,
+      "open": 0
+    },
+    {
+      "q": "Quantity Sold",
+      "v": "Sales Value",
+      "rev": true,
+      "n": 9,
+      "pass": true,
+      "route": "statement",
+      "csv": 0,
+      "errors": 1,
+      "statementErrors": 0,
+      "status": [],
+      "ids": [],
+      "csvIds": [],
+      "replay": 0,
+      "newRecords": 0,
+      "open": 0
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "classification": "Missing local environment configuration",
+  "verified": [
+    "package.json:9 runs vite build",
+    "vite.config.ts:9-62 loads and validates client configuration before compilation. Local v2 mode is serve-only.",
+    "src/lib/config/firebaseConfig.ts:50-78 rejects absent mandatory fields. Firebase Auth and Firestore only.",
+    "README.md:48 and .env.example document setup. Only the template was present at the repository root. No values copied or printed in evidence.",
+    "Stage 2 hashes verified for build logs and synthetic harness. No Stage 2 source edits to build scripts or guards."
+  ],
+  "required": [
+    "VITE_FIREBASE_API_KEY",
+    "VITE_FIREBASE_PROJECT_ID",
+    "VITE_FIREBASE_APP_ID"
+  ],
+  "conditional": [
+    "VITE_FIREBASE_MESSAGING_SENDER_ID must match the app number when supplied",
+    "VITE_FIREBASE_AUTH_DOMAIN and VITE_FIREBASE_STORAGE_BUCKET validated if supplied",
+    "VITE_AUTH_PROVIDER and VITE_DATA_PROVIDER constrained if set"
+  ],
+  "priorRuns": [
+    {
+      "command": "npm.cmd run build",
+      "exit": 1,
+      "phase": "Vite config loading before transform or bundling. Three required settings absent.",
+      "evidence": "phase10.9f-stage2/build.log"
+    },
+    {
+      "command": "node docs/audits/phase10.8/build.mjs",
+      "exit": 0,
+      "evidence": "phase10.9f-stage2/synthetic.log",
+      "limits": "Process-scoped synthetic configuration, isolated .zf/p108-build-<pid> output. Production-mode assets could be confused if manually copied. Never serve or deploy. No proof of real Firebase connectivity."
+    }
+  ],
+  "rerun": false,
+  "reason": "Read-only scope excludes build output, changes to configuration and fabricated credentials. Prior logs distinguish the two invocations.",
+  "conclusion": "Expected clean checkout guard. Documentation is sufficient as procedure but template alone is not configuration. An owner-provisioned legitimate non-production Firebase Web app can check production-mode compilation without production secrets. Exact production artifact parity requires owner-controlled environment evidence.",
+  "action": "Owner to run npm.cmd run build in a separately configured environment on these source hashes and supply redacted exit status and build evidence. No service account or server secret needed. Do not deploy."
+}

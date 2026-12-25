@@ -1,0 +1,663 @@
+{
+ "hosts": [
+  "http://127.0.0.1:5197",
+  "http://127.0.0.1:9099",
+  "http://127.0.0.1:8188"
+ ],
+ "blocked": [],
+ "errors": [],
+ "results": [
+  {
+   "name": "assistant-open",
+   "theme": "initial",
+   "excess": [],
+   "surfaces": [
+    {
+     "radius": "16px",
+     "padding": "16px",
+     "shadow": true,
+     "border": "0px",
+     "height": 83,
+     "top": 68
+    },
+    {
+     "radius": "16px",
+     "padding": "16px",
+     "shadow": true,
+     "border": "0px",
+     "height": 83,
+     "top": 68
+    },
+    {
+     "radius": "16px",
+     "padding": "16px",
+     "shadow": true,
+     "border": "0px",
+     "height": 83,
+     "top": 163
+    },
+    {
+     "radius": "16px",
+     "padding": "16px",
+     "shadow": true,
+     "border": "0px",
+     "height": 83,
+     "top": 163
+    },
+    {
+     "type": "glass-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 523,
+     "top": 311
+    }
+   ],
+   "financial": [
+    "₹2,100.00",
+    "₹2,000.00",
+    "₹100.00",
+    "2 of 2 priced"
+   ],
+   "missingTokens": [],
+   "dark": false,
+   "width": 390,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "holdings",
+   "title": "Holdings"
+  },
+  {
+   "name": "light-1920-calendar",
+   "theme": "light",
+   "zoom": 1,
+   "excess": [],
+   "surfaces": [
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 639,
+     "top": 0
+    }
+   ],
+   "financial": [],
+   "missingTokens": [],
+   "dark": false,
+   "width": 1920,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "calendar",
+   "title": "Market Calendar"
+  },
+  {
+   "name": "light-1440-calendar",
+   "theme": "light",
+   "zoom": 1,
+   "excess": [],
+   "surfaces": [
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 268,
+     "top": 0
+    }
+   ],
+   "financial": [],
+   "missingTokens": [],
+   "dark": false,
+   "width": 1440,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "calendar",
+   "title": "Market Calendar"
+  },
+  {
+   "name": "light-1024-calendar",
+   "theme": "light",
+   "zoom": 1,
+   "excess": [],
+   "surfaces": [
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 268,
+     "top": 0
+    }
+   ],
+   "financial": [],
+   "missingTokens": [],
+   "dark": false,
+   "width": 1024,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "calendar",
+   "title": "Market Calendar"
+  },
+  {
+   "name": "light-768-calendar",
+   "theme": "light",
+   "zoom": 1,
+   "excess": [],
+   "surfaces": [
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 600,
+     "top": 0
+    }
+   ],
+   "financial": [],
+   "missingTokens": [],
+   "dark": false,
+   "width": 768,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "calendar",
+   "title": "Market Calendar"
+  },
+  {
+   "name": "light-390-calendar",
+   "theme": "light",
+   "zoom": 1,
+   "excess": [],
+   "surfaces": [
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 506,
+     "top": 0
+    }
+   ],
+   "financial": [],
+   "missingTokens": [],
+   "dark": false,
+   "width": 390,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "calendar",
+   "title": "Market Calendar"
+  },
+  {
+   "name": "light-320-calendar",
+   "theme": "light",
+   "zoom": 1,
+   "excess": [],
+   "surfaces": [
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 506,
+     "top": 0
+    }
+   ],
+   "financial": [],
+   "missingTokens": [],
+   "dark": false,
+   "width": 320,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "calendar",
+   "title": "Market Calendar"
+  },
+  {
+   "name": "light-zoom200-calendar",
+   "theme": "light",
+   "zoom": 2,
+   "keyboard": true,
+   "excess": [],
+   "surfaces": [
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": true,
+     "border": "0px",
+     "height": 288,
+     "top": 0
+    }
+   ],
+   "financial": [],
+   "missingTokens": [],
+   "dark": false,
+   "width": 720,
+   "dpr": 2,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "calendar",
+   "title": "Market Calendar"
+  },
+  {
+   "name": "dark-1920-calendar",
+   "theme": "dark",
+   "zoom": 1,
+   "excess": [],
+   "surfaces": [
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": false,
+     "border": "1px",
+     "height": 270,
+     "top": 0
+    }
+   ],
+   "financial": [],
+   "missingTokens": [],
+   "dark": true,
+   "width": 1920,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "calendar",
+   "title": "Market Calendar"
+  },
+  {
+   "name": "dark-1440-calendar",
+   "theme": "dark",
+   "zoom": 1,
+   "excess": [],
+   "surfaces": [
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": false,
+     "border": "1px",
+     "height": 270,
+     "top": 0
+    }
+   ],
+   "financial": [],
+   "missingTokens": [],
+   "dark": true,
+   "width": 1440,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "calendar",
+   "title": "Market Calendar"
+  },
+  {
+   "name": "dark-1024-calendar",
+   "theme": "dark",
+   "zoom": 1,
+   "excess": [],
+   "surfaces": [
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": false,
+     "border": "1px",
+     "height": 270,
+     "top": 0
+    }
+   ],
+   "financial": [],
+   "missingTokens": [],
+   "dark": true,
+   "width": 1024,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "calendar",
+   "title": "Market Calendar"
+  },
+  {
+   "name": "dark-768-calendar",
+   "theme": "dark",
+   "zoom": 1,
+   "excess": [],
+   "surfaces": [
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": false,
+     "border": "1px",
+     "height": 600,
+     "top": 0
+    }
+   ],
+   "financial": [],
+   "missingTokens": [],
+   "dark": true,
+   "width": 768,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "calendar",
+   "title": "Market Calendar"
+  },
+  {
+   "name": "dark-390-calendar",
+   "theme": "dark",
+   "zoom": 1,
+   "excess": [],
+   "surfaces": [
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": false,
+     "border": "1px",
+     "height": 506,
+     "top": 0
+    }
+   ],
+   "financial": [],
+   "missingTokens": [],
+   "dark": true,
+   "width": 390,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "calendar",
+   "title": "Market Calendar"
+  },
+  {
+   "name": "dark-320-calendar",
+   "theme": "dark",
+   "zoom": 1,
+   "excess": [],
+   "surfaces": [
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": false,
+     "border": "1px",
+     "height": 506,
+     "top": 0
+    }
+   ],
+   "financial": [],
+   "missingTokens": [],
+   "dark": true,
+   "width": 320,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "calendar",
+   "title": "Market Calendar"
+  },
+  {
+   "name": "dark-zoom200-calendar",
+   "theme": "dark",
+   "zoom": 2,
+   "keyboard": true,
+   "excess": [],
+   "surfaces": [
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": false,
+     "border": "1px",
+     "height": 288,
+     "top": 0
+    }
+   ],
+   "financial": [],
+   "missingTokens": [],
+   "dark": true,
+   "width": 720,
+   "dpr": 2,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "calendar",
+   "title": "Market Calendar"
+  },
+  {
+   "name": "accent-teal-overview",
+   "theme": "current",
+   "zoom": 1,
+   "excess": [],
+   "surfaces": [
+    {
+     "type": "zf-kpi",
+     "radius": "20px",
+     "padding": "24px",
+     "shadow": false,
+     "border": "1px",
+     "height": 519,
+     "top": 42
+    },
+    {
+     "type": "zf-kpi",
+     "radius": "16px",
+     "padding": "24px",
+     "shadow": false,
+     "border": "1px",
+     "height": 289,
+     "top": 42
+    },
+    {
+     "type": "zf-kpi",
+     "radius": "16px",
+     "padding": "24px",
+     "shadow": false,
+     "border": "1px",
+     "height": 289,
+     "top": 42
+    },
+    {
+     "type": "zf-kpi",
+     "radius": "16px",
+     "padding": "24px",
+     "shadow": false,
+     "border": "1px",
+     "height": 214,
+     "top": 347
+    },
+    {
+     "type": "zf-kpi",
+     "radius": "16px",
+     "padding": "24px",
+     "shadow": false,
+     "border": "1px",
+     "height": 214,
+     "top": 347
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "24px",
+     "shadow": false,
+     "border": "1px",
+     "height": 340,
+     "top": 585
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "24px",
+     "shadow": false,
+     "border": "1px",
+     "height": 340,
+     "top": 585
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "24px",
+     "shadow": false,
+     "border": "1px",
+     "height": 340,
+     "top": 585
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "24px",
+     "shadow": false,
+     "border": "1px",
+     "height": 340,
+     "top": 585
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": false,
+     "border": "1px",
+     "height": 366,
+     "top": 949
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": false,
+     "border": "1px",
+     "height": 165,
+     "top": 949
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": false,
+     "border": "1px",
+     "height": 259,
+     "top": 1339
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": false,
+     "border": "1px",
+     "height": 481,
+     "top": 42
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": false,
+     "border": "1px",
+     "height": 397,
+     "top": 1614
+    },
+    {
+     "type": "c2-closecard",
+     "radius": "16px",
+     "padding": "24px",
+     "shadow": false,
+     "border": "1px",
+     "height": 286,
+     "top": 1708
+    },
+    {
+     "type": "c2-closecard",
+     "radius": "16px",
+     "padding": "24px",
+     "shadow": false,
+     "border": "1px",
+     "height": 286,
+     "top": 1708
+    },
+    {
+     "type": "zf-card",
+     "radius": "16px",
+     "padding": "0px",
+     "shadow": false,
+     "border": "1px",
+     "height": 345,
+     "top": 2027
+    }
+   ],
+   "financial": [
+    "₹2,100.00",
+    "Unavailable",
+    "+₹100",
+    "₹2.0K",
+    "100%"
+   ],
+   "missingTokens": [],
+   "dark": true,
+   "width": 1440,
+   "dpr": 1,
+   "page": 0,
+   "main": 0,
+   "clipped": [],
+   "small": 0,
+   "targets": [],
+   "section": "overview",
+   "title": "Dashboard"
+  }
+ ]
+}

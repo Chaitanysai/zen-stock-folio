@@ -1,0 +1,16 @@
+{
+  "phase": "10.9A",
+  "generatedAt": "2026-12-24T10:15:00Z",
+  "unavailableItems": [
+    { "id": "UNAV-01", "category": "broker-statements", "item": "Real Groww CSV/XLSX statements (Trade-level and Scrip-level)", "searchScope": "All 6 authorized project roots", "reason": "Not present on disk." },
+    { "id": "UNAV-02", "category": "broker-statements", "item": "Real Zerodha Tradebook / Holdings / P&L CSV/XLSX statements", "searchScope": "All 6 authorized project roots", "reason": "Not present on disk." },
+    { "id": "UNAV-03", "category": "broker-statements", "item": "Real INDmoney CSV/XLSX exports and live holdings/trade-book API payloads", "searchScope": "All 6 authorized project roots + ZENFOLIO-INDMONEY-PRODUCTION-MAPPING-AUDIT.md", "reason": "Audit confirms only GET /user/profile was exercised live on 2026-11-01; holdings and trade-book payloads were never captured." },
+    { "id": "UNAV-04", "category": "broker-statements", "item": "Real Upstox statement exports or fixtures", "searchScope": "All 6 authorized project roots", "reason": "Only header aliases exist in source code; zero fixtures." },
+    { "id": "UNAV-05", "category": "broker-statements", "item": "Real Dhan statement exports or fixtures", "searchScope": "All 6 authorized project roots", "reason": "Only header aliases exist in source code; zero fixtures." },
+    { "id": "UNAV-06", "category": "snapshots", "item": "Firestore JSON exports, IndexedDB dumps, or unencrypted historical portfolio backups", "searchScope": "All 6 authorized project roots", "reason": "None exist in authorized project paths." },
+    { "id": "UNAV-07", "category": "sync-logs", "item": "Historical broker synchronization logs (sync timestamps, added/updated/rejected counts)", "searchScope": "All 6 authorized project roots", "reason": "None exist in authorized project paths." },
+    { "id": "UNAV-08", "category": "excluded-backup", "item": "E:/Projects/Zen-Stock-Folio/app/db_cluster-21-10-2026@15-06-23.backup.gz", "searchScope": "Identified by filename only", "reason": "Excluded without reading or hashing per privacy/security boundary; predates Nov 1–3, 2026 reconciliation lineage." },
+    { "id": "UNAV-09", "category": "manifest", "item": "Historical 164-path exclusion manifest", "searchScope": "All authorized project roots and prior audit folders", "reason": "Not present locally; explicitly flagged unavailable in prior phases." },
+    { "id": "UNAV-10", "category": "external-repos", "item": "Any pre-Nov-1, 2026 repository, deployment, or backup stored outside authorized local roots", "searchScope": "Local authorized paths only (no remote fetch performed)", "reason": "No local source older than commit 21a9251 (2026-11-01) exists in searched roots." }
+  ]
+}

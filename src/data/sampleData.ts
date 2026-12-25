@@ -1,8 +1,12 @@
-﻿export interface PortfolioStock {
+﻿import { isClosedPosition, isOpenPosition, parseCanonicalDate } from "@/lib/portfolio/transactionContract";
+import { isCostKnown } from "@/lib/portfolio/valuation";
+
+export interface PortfolioStock {
   ticker: string;
   stockName: string;
   sector?: string;
-  entryDate: string;
+  /** Absent or empty when the source did not state a purchase date. Never defaulted to import date. */
+  entryDate?: string;
   entryPrice: number;
   cmp: number;
   /** Absent until a quote refresh supplies it; `cmp` is the documented sentinel. */
@@ -12,7 +16,8 @@
   quantity: number;
   exitPrice?: number;
   exitDate?: string;
-  status: "Active" | "Sold Profit" | "Sold Loss";
+  /** `"Sold"` represents a closed lot whose profit/loss cannot be derived (unknown cost or flat). */
+  status: "Active" | "Sold Profit" | "Sold Loss" | "Sold";
   notes?: TradeJournalEntry;
   /** Listing market. Absent on legacy rows; `parseSnapshot` defaults it to NSE. */
   market?: string; // Original listing, including legacy US and unsupported venues.
@@ -21,9 +26,53 @@
   /** USD→INR rate when the lot was opened. Absent means FX P&L is unavailable. */
   fxAtCost?: number;
   /** Who owns the row for sync. Manual rows are never modified by a sync. */
-  source?: "manual" | "indmoney";
+  source?: "manual" | "indmoney" | "groww" | "zerodha" | "upstox";
+  isin?: string;
   /** Broker symbol/exchange as returned, e.g. "NSE:RELIANCE". */
   brokerRef?: string;
+  /** Stable execution/fill identifier from a broker statement import. */
+  tradeId?: string;
+  executionId?: string;
+  transactionId?: string;
+  /** Stable order identifier from a broker statement import. */
+  orderId?: string;
+  /** Optional statement identifier grouping rows from one import batch. */
+  statementId?: string;
+  /** Optional lot identifier used to link partial sale slices explicitly. */
+  lotId?: string;
+  /** Optional link from a closed slice back to its originating open `lotId`. */
+  parentLotId?: string;
+  /** Explicit flag when acquisition cost is known (true allows confirmed zero) or unknown (false). */
+  costKnown?: boolean;
+  /** Explicit provenance flag when the acquisition date came from a verified source vs missing. */
+  acquisitionDateKnown?: boolean;
+  /** Separate import timestamp (ISO); never substitutes for `entryDate`. */
+  importedAt?: string;
+  /** Original raw status preserved when an unsupported value is quarantined on load. */
+  rawStatus?: string;
+  /** Broker-stated realised P&L retained for reconciliation without overwriting computed P&L. */
+  statementPnl?: number;
+  statementUnrealizedPnl?: number;
+  statementRow?: number;
+  reconciliationReason?: string;
+  /** Conflicting source observations, retained outside the confirmed ledger. */
+  statementEvidence?: Array<{
+    sheet: string; row: number; quantity: number; cost: number | null;
+    unitCost: number | null; value: number | null; mark: number | null;
+    buyDate: string | null; asOf: string | null; unrealized: number | null;
+  }>;
+  statementBasis?: "summary-open-unresolved" | "aggregate-sale" | "open-balance" | "historical-unmapped" | "trade";
+  statementCost?: number;
+  statementValue?: number;
+  statementAsOf?: string;
+  statementSection?: string;
+  /** Same-instrument reconciliation controls, never an execution identity. */
+  statementControl?: string;
+  statementRemark?: string;
+  /** Deterministic content fingerprint retained for historical compatibility. */
+  statementFingerprint?: string;
+  /** Public holding provenance only. Credentials stay in the server store. */
+  broker?: import("../lib/brokers/contracts").BrokerStockProvenance;
 }
 
 export interface TradeJournalEntry {
@@ -127,26 +176,32 @@ export const watchlistData: WatchlistStock[] = [
 
 // Calculation helpers
 export function calcInvestedValue(stock: PortfolioStock): number {
-  return stock.entryPrice * stock.quantity;
+  return isCostKnown(stock) ? stock.entryPrice * stock.quantity : NaN;
 }
 
 export function calcProfitLoss(stock: PortfolioStock): number {
-  if (stock.status !== "Active" && stock.exitPrice) {
-    return (stock.exitPrice - stock.entryPrice) * stock.quantity;
+  if (!isCostKnown(stock)) return NaN;
+  if (isClosedPosition(stock) && Number.isFinite(stock.exitPrice) && stock.exitPrice! > 0) {
+    return (stock.exitPrice! - stock.entryPrice) * stock.quantity;
   }
+  if (!isOpenPosition(stock)) return NaN;
   return (stock.cmp - stock.entryPrice) * stock.quantity;
 }
 
 export function calcFinalValue(stock: PortfolioStock): number {
-  if (stock.status !== "Active" && stock.exitPrice) {
-    return stock.exitPrice * stock.quantity;
+  if (isClosedPosition(stock) && Number.isFinite(stock.exitPrice) && stock.exitPrice! > 0) {
+    return stock.exitPrice! * stock.quantity;
   }
+  if (!isOpenPosition(stock)) return NaN;
   return stock.cmp * stock.quantity;
 }
 
 export function calcWeeklyGainLoss(stock: PortfolioStock): number {
-  const price = stock.status !== "Active" && stock.exitPrice ? stock.exitPrice : stock.cmp;
-  return ((price - stock.entryPrice) / stock.entryPrice) * 100;
+  if (!isCostKnown(stock) || stock.entryPrice <= 0) return NaN;
+  const price = isClosedPosition(stock) && Number.isFinite(stock.exitPrice) && stock.exitPrice! > 0
+    ? stock.exitPrice!
+    : isOpenPosition(stock) ? stock.cmp : NaN;
+  return Number.isFinite(price) ? ((price - stock.entryPrice) / stock.entryPrice) * 100 : NaN;
 }
 
 export function calcPercentChange(entry: number, live: number): number {
@@ -183,45 +238,31 @@ export function getWatchlistStatus(stock: WatchlistStock, current?: number): { l
   return {label:"Watching",emoji:"👀",level:"neutral"};
 }
 
-export function calcHoldingDays(entryDate: string, exitDate?: string): number {
-  const parseDate = (d: string): Date => {
-    if (!d) return new Date();
-    // Format 1: YYYY-MM-DD (from HTML date input)
-    if (/^\d{4}-\d{2}-\d{2}$/.test(d)) {
-      const [y, m, day] = d.split("-").map(Number);
-      return new Date(y, m - 1, day);
-    }
-    // Format 2: DD-MMM-YYYY (e.g. 16-Feb-2026)
-    if (/^\d{1,2}-[A-Za-z]{3}-\d{4}$/.test(d)) {
-      const parts = d.split("-");
-      return new Date(`${parts[1]} ${parts[0]}, ${parts[2]}`);
-    }
-    // Format 3: DD/MM/YYYY
-    if (/^\d{1,2}\/\d{1,2}\/\d{4}$/.test(d)) {
-      const [day, m, y] = d.split("/").map(Number);
-      return new Date(y, m - 1, day);
-    }
-    // Fallback: let JS try
-    const parsed = new Date(d);
-    return isNaN(parsed.getTime()) ? new Date() : parsed;
-  };
-  const entry = parseDate(entryDate);
-  const exit  = exitDate ? parseDate(exitDate) : new Date();
-  if (isNaN(entry.getTime()) || isNaN(exit.getTime())) return 0;
-  return Math.max(0, Math.round((exit.getTime() - entry.getTime()) / (1000 * 60 * 60 * 24)));
+export function calcHoldingDays(entryDate?: string, exitDate?: string): number | null {
+  const entryIso = parseCanonicalDate(entryDate);
+  if (!entryIso) return null;
+  const exitIso = exitDate ? parseCanonicalDate(exitDate) : null;
+  if (!exitIso) return null;
+  if (exitIso < entryIso) return null;
+  return Math.round((Date.parse(exitIso) - Date.parse(entryIso)) / (1000 * 60 * 60 * 24));
 }
 
 export function getTradeAnalytics(stocks: PortfolioStock[]) {
-  const closedTrades = stocks.filter(s => s.status !== "Active" && Number.isFinite(s.exitPrice) && s.exitPrice! > 0);
+  const closedTrades = stocks.filter(
+    s => isClosedPosition(s) && isCostKnown(s) && Number.isFinite(s.exitPrice) && s.exitPrice! > 0,
+  );
   const winners = closedTrades.filter(s => calcProfitLoss(s) > 0);
   const losers = closedTrades.filter(s => calcProfitLoss(s) < 0);
-  
+
   const winRate = closedTrades.length > 0 ? (winners.length / closedTrades.length) * 100 : 0;
   const avgProfit = winners.length > 0 ? winners.reduce((s, w) => s + calcProfitLoss(w), 0) / winners.length : 0;
   const avgLoss = losers.length > 0 ? Math.abs(losers.reduce((s, l) => s + calcProfitLoss(l), 0) / losers.length) : 0;
   const riskRewardRatio = avgLoss > 0 ? avgProfit / avgLoss : 0;
   const totalTrades = stocks.length;
-  const avgHoldingDays = closedTrades.length > 0 ? closedTrades.reduce((s, t) => s + calcHoldingDays(t.entryDate, t.exitDate), 0) / closedTrades.length : 0;
+  const holdingDays = closedTrades
+    .map(t => calcHoldingDays(t.entryDate, t.exitDate))
+    .filter((days): days is number => days !== null);
+  const avgHoldingDays = holdingDays.length > 0 ? holdingDays.reduce((s, d) => s + d, 0) / holdingDays.length : null;
   const largestWin = winners.length > 0 ? Math.max(...winners.map(w => calcProfitLoss(w))) : 0;
   const largestLoss = losers.length > 0 ? Math.min(...losers.map(l => calcProfitLoss(l))) : 0;
 
@@ -230,13 +271,13 @@ export function getTradeAnalytics(stocks: PortfolioStock[]) {
 
 export function getSectorAllocation(stocks: PortfolioStock[]): { sector: string; value: number; percentage: number }[] {
   const sectorMap = new Map<string, number>();
-  const activeStocks = stocks.filter(s => s.status === "Active");
-  
+  const activeStocks = stocks.filter(s => isOpenPosition(s) && isCostKnown(s));
+
   activeStocks.forEach(s => {
     const sector = s.sector || SECTOR_MAP[s.ticker] || "Other";
     sectorMap.set(sector, (sectorMap.get(sector) || 0) + calcInvestedValue(s));
   });
-  
+
   const total = activeStocks.reduce((s, st) => s + calcInvestedValue(st), 0);
   return Array.from(sectorMap.entries()).map(([sector, value]) => ({
     sector,

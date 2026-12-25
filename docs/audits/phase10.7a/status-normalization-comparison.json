@@ -1,0 +1,63 @@
+{
+  "defect": "F106-03",
+  "summary": "Unrecognized statuses (VOID, Cancelled, Canceled, Rejected, Reversed, Pending, Failed, blank) receive OPPOSITE economic meanings at two boundaries: (1) csvImport.parseStatus silently coerces unknown text to 'Active' (active purchase); (2) parseSnapshot passes invalid status strings verbatim and reconciliation/UI code checks status === 'Active' / !== 'Active', silently treating every non-'Active' value as a closed sale.",
+  "authoritativePreviousStatusModel": {
+    "source": "cdd1f44 src/data/sampleData.ts:28",
+    "union": ["Active", "Sold Profit", "Sold Loss", "Sold"],
+    "meaningOfSold": "Closed lot whose P&L cannot be derived (missing cost or exit price) so it must not be mislabelled Profit or Loss.",
+    "hadVoidCancelledRejectedStates": false,
+    "hadRuntimeStatusValidation": false,
+    "notes": "No previous version of ZenFolio modeled VOID, Cancelled, Rejected, or Reversed as validated transaction states. Both legacy cdd1f44 and current V2 relied on the same flawed csvImport.parseStatus and unvalidated parseSnapshot."
+  },
+  "currentV2StatusModel": {
+    "source": "src/data/sampleData.ts:15",
+    "union": ["Active", "Sold Profit", "Sold Loss"],
+    "lostState": "Sold (removed in b37a98a)",
+    "hadRuntimeStatusValidation": false
+  },
+  "boundaryAnalysis": [
+    {
+      "boundary": "Template CSV status parser (src/lib/portfolio/csvImport.ts:69-75)",
+      "legacyBehavior": "Identical to V2.",
+      "v2Behavior": "Empty -> 'Active'; includes('profit') -> 'Sold Profit'; includes('loss') -> 'Sold Loss'; includes('sold'|'closed'|'exit') -> 'Sold Profit'; ELSE -> 'Active'.",
+      "impact": "VOID, Cancelled, Canceled, Rejected, Reversed, Pending, Failed all silently become 'Active' purchases (F106-03 CSV half). Also note 'Sold Loss' is substring-matched safely only because 'profit' is checked before 'loss', but 'not sold' becomes 'Sold Profit' and 'profitless' becomes 'Sold Profit'."
+    },
+    {
+      "boundary": "Statement import (src/lib/statementImport.ts)",
+      "legacyBehavior": "No 'status' column alias; closed inferred solely from sellDate !== null || derivedSellPrice !== null || sellValue !== null. Unknown P&L emitted 'Sold'.",
+      "v2Behavior": "No 'status' column alias; closed inferred solely from !!text('sellDate') || (derivedSellPrice ?? 0) !== 0 || (sellValue ?? 0) !== 0. Emits 'Sold Profit' (when exit >= entry) or 'Sold Loss'.",
+      "impact": "If a template CSV with Status='VOID' and an exit price is parsed by legacy statementImport, it becomes 'Sold' (closed!); in V2 template-first parseRows it becomes 'Active' (open!). Neither rejects or quarantines 'VOID'."
+    },
+    {
+      "boundary": "Snapshot deserialization (src/lib/data/parseSnapshot.ts:11-26)",
+      "legacyBehavior": "Did NOT validate row.status (spread ...row).",
+      "v2Behavior": "Does NOT validate row.status (spread ...row).",
+      "impact": "Stored status='VOID' survives load unchanged and enters reconciliation and UI."
+    },
+    {
+      "boundary": "Reconciliation (src/lib/portfolio/positions.ts:134,179,235,242,301,373,386)",
+      "legacyBehavior": "positions.ts:toLot used const closed = stock.status !== 'Active'.",
+      "v2Behavior": "fillKey uses row.status === 'Active' ? 'open' : 'closed'; opening index skips row.status !== 'Active'; sale loop skips sale.status === 'Active'; active loop skips row.status !== 'Active'.",
+      "impact": "Every non-'Active' string (including 'VOID', 'Cancelled', 'Rejected', 'Reversed', 'Pending', '') is treated as a closed sale that consumes parentLotId opening quantity AND emits realised P&L (F106-03 stored half)."
+    },
+    {
+      "boundary": "Downstream UI, valuation, charts & export",
+      "affectedFiles": [
+        "src/lib/portfolio/valuation.ts (line 249, 396: stock.status === 'Active')",
+        "src/lib/portfolio/pnlCharts.ts (lines 52, 114, 152, 189)",
+        "src/components/ExportPortfolio.tsx (lines 45, 76, 78, 92, 97, 102, 189)",
+        "src/components/PortfolioTable.tsx (lines 54, 118, 123, 126, 265, 271, 331, 381; StatusBadge falls through to 'Closed ↓' loss badge!)",
+        "src/components/history/positionHistory.ts (lines 136, 439; lotStatus falls through to 'Sold · loss'!)",
+        "src/components/history/PositionHistoryTable.tsx (line 95; lotStatusLabel falls through to 'Sold · loss'!)",
+        "src/components/TradeHistory.tsx (line 46: status !== 'Active')",
+        "src/data/sampleData.ts (lines 149, 156, 163, 230, 248: status !== 'Active' / === 'Active')",
+        "src/lib/portfolio/calculations.ts (line 27: status !== 'Active')",
+        "src/lib/portfolio/syncPlan.ts (line 46: status === 'Active')",
+        "src/components/PortfolioCharts.tsx (lines 248, 269)",
+        "src/components/AIInsights.tsx (lines 37, 47)"
+      ],
+      "impact": "Pervasive binary assumption: anything !== 'Active' is treated as closed (and in StatusBadge / lotStatusLabel / buildHistoryCsv rendered specifically as 'Closed ↓' / 'Sold · loss'!)."
+    }
+  ],
+  "reconciliationNote": "No broker API adapter (functions/api/brokers/_lib/providers/{zerodha,groww,upstox}.ts) writes PortfolioStock.status for holdings; holdings default to 'Active' in brokers/merge.ts. Order statuses from broker APIs are stored as NormalizedOrder.status strings and are not fed into PortfolioStock reconciliation."
+}
